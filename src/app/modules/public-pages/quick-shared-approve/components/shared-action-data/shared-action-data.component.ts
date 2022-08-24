@@ -18,7 +18,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
 		OFFER_ACTION: string;
-		JOB_REQUESTION_ACTION: string;
+		JOB_REQUISITION_ACTION: string;
 	};
 	pageTitle = '';
 	actionModalInit!: any;

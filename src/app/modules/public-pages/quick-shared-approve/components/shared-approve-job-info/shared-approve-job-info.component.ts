@@ -17,7 +17,7 @@ export class SharedApproveJobInfoComponent {
 		this.router.navigate([`/admin/man-power-plan/job-details/${this.jobPost._id}`]);
 	}
 
-	getfieldTranslation(item: any): string {
+	getFieldTranslation(item: any): string {
 		return this.translateFieldService.translateField(item, 'name');
 	}
 }

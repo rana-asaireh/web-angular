@@ -23,7 +23,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
 		OFFER_ACTION: 'offer-action',
-		JOB_REQUESTION_ACTION: 'job-requisition-action',
+		JOB_REQUISITION_ACTION: 'job-requisition-action',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -209,7 +209,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
-			[this.PUBLIC_PAGE_ACTIONS.JOB_REQUESTION_ACTION]: {
+			[this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION]: {
 				title: action ? 'talent_acquisition.accept' : 'talent_acquisition.reject',
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
@@ -221,8 +221,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		this.modalConfigInput.labels.confirmButtonLabel = actionModalInit[actionType].confirmButtonLabel;
 	}
 
-	openJobRequestionActionModal(action: boolean): void {
-		const actiotToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
+	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
 			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 			modalReference.componentInstance.body = this.translateService.instant(
@@ -230,15 +229,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			);
 			modalReference.result
 				.then(() => {
-					this.jobPostListService
-						.performAction(this.jobPost._id, actiotToPerform, { approverId: this.approver._id })
-						.subscribe(() => {
-							this.toastService.show(this.translateService.instant('man_power_plan.success'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.pageInformationReady = false;
-						});
+					this.performJobRequisitionAction(action);
 				})
 				.catch(() => {});
 		} else {
@@ -247,21 +238,27 @@ export class QuickSharedApproveComponent implements OnInit {
 			modalReference.componentInstance.enableNotifyCandidate = false;
 			modalReference.result
 				.then(data => {
-					this.jobPostListService
-						.performAction(this.jobPost._id, actiotToPerform, {
-							reason: data.comment,
-							approverId: this.approver._id,
-						})
-						.subscribe(() => {
-							this.toastService.show(this.translateService.instant('man_power_plan.success'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.pageInformationReady = false;
-						});
+					this.performJobRequisitionAction(action, data);
 				})
 				.catch(() => {});
 		}
+	}
+
+	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
+		const actiotToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
+		const bodyInfo: { approverId: string; reason?: string } = {
+			approverId: this.approver._id,
+		};
+		if (!action && data.comment) {
+			bodyInfo.reason = data.comment;
+		}
+		this.jobPostListService.performAction(this.jobPost._id, actiotToPerform, bodyInfo).subscribe(() => {
+			this.toastService.show(this.translateService.instant('man_power_plan.success'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.pageInformationReady = false;
+		});
 	}
 
 	openActionModal(actionType: string, action: boolean): void {
@@ -274,8 +271,8 @@ export class QuickSharedApproveComponent implements OnInit {
 			case this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION:
 				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;
-			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUESTION_ACTION:
-				this.openJobRequestionActionModal(action);
+			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION:
+				this.openJobRequisitionActionModal(action);
 				break;
 		}
 	}
