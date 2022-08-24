@@ -36,7 +36,6 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
@@ -115,7 +114,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	meetingLinkType!: Radio;
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
-	interviewLocation: LocationGetModel | undefined;
 	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
 	localizedDatePipe: LocalizedDatePipe;
@@ -258,13 +256,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
-			if (
-				this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-				this.activeInterview.details.address &&
-				isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
-			) {
-				this.loadLocation(this.activeInterview.details.address);
-			}
 		}
 		if (this.application && (simpleChanges.application || (this.stageToView && simpleChanges.stageToView))) {
 			// fixes the case where 2 interview stages are after each other
@@ -935,12 +926,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	locationsDropdownSearched(event: any): void {
 		this.loadLocations(event.data.term).subscribe(data => {
 			this.locationDropdown.options = populateDropDownItems(data.docs);
-		});
-	}
-
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
 		});
 	}
 

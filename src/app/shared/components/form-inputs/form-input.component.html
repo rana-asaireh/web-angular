@@ -127,8 +127,12 @@
 		</hyr-phone-input>
 	</div>
 
+	<!-- Hint message -->
+	<div *ngIf="this.input.config?.custom_hint" class=".text-secondary fs-11 mt-1">
+		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
+	</div>
 	<!--Validation messages-->
-	<div class="text-danger fs-11 text-lowercase" *ngIf="!input.config?.isReadOnly">
+	<div class="text-danger fs-11 text-lowercase mt-1" *ngIf="!input.config?.isReadOnly">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"

@@ -44,7 +44,9 @@ export class LocationsService {
 		);
 	}
 
-	getLocationById(id: string): Observable<LocationGetModel> {
-		return this.http.get<LocationGetModel>(apiPaths.admin.dropdownValues.locations.get.replace('{id}', id));
+	getLocationById(id: string, withDeleted = false): Observable<LocationGetModel> {
+		return this.http.get<LocationGetModel>(
+			apiPaths.admin.dropdownValues.locations.get.replace('{id}', id) + '?withDeleted=' + withDeleted,
+		);
 	}
 }
