@@ -12,6 +12,7 @@ import { PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -120,14 +121,24 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	openProfileActionModal(action: boolean): void {
-		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		let modalReference;
+		if (action) {
+			modalReference = this.modalService.open(AcceptProfileModalComponent);
+		} else {
+			modalReference = this.modalService.open(ReasonInputModalComponent);
+		}
 		modalReference.componentInstance.config = this.modalConfigInput;
 		modalReference.componentInstance.enableNotifyCandidate = false;
 		modalReference.result.then(
-			(data: { comment: string }) => {
+			(data: { comment: string; dates?: Date[]; timezone?: string }) => {
 				if (action) {
 					this.talentAcquisitionService
-						.acceptApplicant(this.application._id, data.comment, undefined, this.approver._id)
+						.acceptApplicant(
+							this.application._id,
+							data.comment,
+							{ dates: data.dates, timezone: data.timezone },
+							this.approver._id,
+						)
 						.subscribe(() => {
 							this.toastService.show(
 								this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
