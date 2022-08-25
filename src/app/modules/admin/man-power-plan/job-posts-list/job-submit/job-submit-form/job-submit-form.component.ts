@@ -68,6 +68,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -90,6 +91,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -999,6 +1001,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
+		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -2714,5 +2717,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
 				});
 		}
+	}
+
+	orgStructureSearch(event: SearchEvent): void {
+		this.orgStructureService
+			.getCurrentUserOrgStructures({ search: event?.data?.term || '' })
+			.subscribe((orgStructureList: OrgStructure[]) => {
+				this.orgStructureList = orgStructureList;
+				this.updateOrgStructureList.emit(orgStructureList);
+				event.input.options = orgStructureList.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			});
 	}
 }
