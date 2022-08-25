@@ -1,25 +1,46 @@
 <div>
 	<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="bg-body pb-4">
 		<div class="card w-100 mb-4 p-3">
-			<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
-			<div class="col-sm-3">
-				<hyr-button
-					label="talent_acquisition.interviews_history"
-					(clicked)="openHistoryModal()"
-					classes="btn-sm btn-outline-primary mt-2"
-				></hyr-button>
+			<div class="d-flex justify-content-between">
+				<h6 class="col-sm-3">
+					{{ 'talent_acquisition.interview_details' | translate }}
+				</h6>
+				<h6
+					class="text-success"
+					*ngIf="activeInterview.details.response && activeInterview.details.response.accepted"
+				>
+					{{ 'talent_acquisition.approved' | translate }}
+				</h6>
+				<h6
+					class="text-danger"
+					*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
+					[ngbTooltip]="activeInterview.details.response.reason"
+				>
+					{{ 'talent_acquisition.rejected' | translate }}
+				</h6>
+			</div>
+			<div class="d-flex justify-content-between">
+				<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
+				<div class="mt-2">
+					<hyr-button
+						label="talent_acquisition.interviews_history"
+						(clicked)="openHistoryModal()"
+						classes="btn-sm btn-outline-primary mt-2"
+					></hyr-button>
+				</div>
 			</div>
 			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
-				<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
-
+				<div class="col-sm-6">
+					<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
+				</div>
 				<div *ngIf="!activeInterview.details.response">
-					<div>
+					<div class="col-sm-6">
 						{{
 							('talent_acquisition.accept_reject_the_interview_on_behalf_of_the_candidate' | translate) +
 								': '
 						}}
 					</div>
-					<div class="w-100 d-flex mt-2">
+					<div class="w-100 d-flex mt-2 col-sm-6">
 						<hyr-button
 							*ngIf="editableMode"
 							type="button"

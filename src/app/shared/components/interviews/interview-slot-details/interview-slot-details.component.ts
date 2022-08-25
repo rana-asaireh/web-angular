@@ -54,7 +54,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			?.map(
 				interviewer =>
 					this.fullNamePipe.transform(interviewer.interviewer) +
-					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form.name + ')'),
+					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form?.name + ')'),
 			)
 			?.join(',');
 		this.activeInterview.start_from = UTCToTimezone(
