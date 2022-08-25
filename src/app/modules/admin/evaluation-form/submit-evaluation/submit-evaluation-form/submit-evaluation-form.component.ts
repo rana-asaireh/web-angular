@@ -9,6 +9,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import {
+	Category,
+	Criterion,
 	EvaluationFormGetModel,
 	EvaluationMarkingCriterion,
 	RecommendationOption,
@@ -289,13 +291,18 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;
+		categories.forEach((category: Category, index: number) => {
+			category._id = index + '';
+			category.criteria.forEach((criterea: Criterion, criIndex: number) => {
+				criterea._id = index + '_' + criIndex;
+			});
+		});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
-
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;
