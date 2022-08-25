@@ -2348,6 +2348,7 @@
         "both":"كلاهما"
     },
     "talent_acquisition": {
+        "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
         "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
         "notify_candidate": "اشعار المرشح",
         "add_new_tag": "اضف اشارة جديدة",

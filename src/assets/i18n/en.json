@@ -2508,6 +2508,7 @@
         "both":"Both"
     },
     "talent_acquisition": {
+        "approve_job_confirmation_msg": "Are you sure you want to approve this job. this action cannot be reverted",
         "accept_reject_the_interview_on_behalf_of_the_candidate" : "Accept/Reject the interview on behalf of the candidate",
         "view_candidate_details": "View Candidate details",
         "offer_approval":"Offer Approval",

@@ -211,7 +211,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			},
 			[this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION]: {
 				title: action ? 'talent_acquisition.accept' : 'talent_acquisition.reject',
-				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
+				confirmButtonLabel: action ? 'talent_acquisition.approve_the_job' : 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
 		};
@@ -224,8 +224,11 @@ export class QuickSharedApproveComponent implements OnInit {
 	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
 			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-			modalReference.componentInstance.body = this.translateService.instant(
+			modalReference.componentInstance.header = this.translateService.instant(
 				this.modalConfigInput.labels.modalTitle,
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'talent_acquisition.approve_job_confirmation_msg',
 			);
 			modalReference.result
 				.then(() => {
