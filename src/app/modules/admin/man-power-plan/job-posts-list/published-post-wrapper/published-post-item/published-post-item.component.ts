@@ -324,6 +324,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		let isPreviousPublishedJobIsActive = false;
 		let publishedActiveDate = new Date();
 		const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
 		for (const status of this.jobPost.status_history) {
 			if (status.status.name === JOB_STATUS.PUBLISHED_ACTIVE) {
 				publishedActiveDate = new Date(status.at);
@@ -336,7 +337,11 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		if (isPreviousPublishedJobIsActive) {
 			this.numberOfDaysOpen += getDifferenceInMS(publishedActiveDate, new Date());
 		}
-		this.numberOfDaysOpen = Math.ceil(this.numberOfDaysOpen / MS_PER_DAY);
+
+		this.numberOfDaysOpen = // if more than 60% of the day passed , ceil the last result , else floor it
+			this.numberOfDaysOpen % MS_PER_DAY >= MS_PER_DAY * 0.6
+				? Math.ceil(this.numberOfDaysOpen / MS_PER_DAY)
+				: Math.floor(this.numberOfDaysOpen / MS_PER_DAY);
 
 		// make open jobs equal 1 when open job
 		if (this.numberOfDaysOpen === 0) {
