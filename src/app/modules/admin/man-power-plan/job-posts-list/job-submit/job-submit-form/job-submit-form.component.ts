@@ -1309,7 +1309,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
-				this.assignTemplateOrgStructure(template);
+				const orgExists = this.orgStructure.options?.some(option => option.key === template.org_structure);
+				if (orgExists || !template.org_structure) {
+					this.assignTemplateOrgStructure(template);
+				} else {
+					this.orgStructureService.getItem(template.org_structure).subscribe((orgStructure: OrgStructure) => {
+						this.orgStructureList.unshift(orgStructure);
+						this.updateOrgStructureList.emit(this.orgStructureList);
+						this.orgStructure.options?.unshift({
+							id: -1,
+							key: orgStructure._id,
+							value: orgStructure.name,
+						});
+						this.assignTemplateOrgStructure(template);
+					});
+				}
 			});
 		}
 	}
