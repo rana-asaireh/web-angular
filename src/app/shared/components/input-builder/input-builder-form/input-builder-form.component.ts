@@ -46,7 +46,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
-	DEFAULT_MINIMUM_AGE = '18';
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
@@ -264,11 +263,24 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		},
 		validations: {
 			isFloat: true,
+			exists: true,
 		},
 	};
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
+	isBirthDate: DynamicInput = {
+		key: 'is_birth_date',
+		label: 'settings.form_builder.is_birth_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -360,7 +372,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
-			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || this.DEFAULT_MINIMUM_AGE];
+			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
+			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
