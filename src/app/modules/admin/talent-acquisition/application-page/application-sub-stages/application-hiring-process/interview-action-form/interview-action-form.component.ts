@@ -34,8 +34,7 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-import { LocationGetModel, LocationList } from '@shared/models/locations.model';
-import { MapComponent } from '@shared/components/map/map.component';
+import { LocationList } from '@shared/models/locations.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
@@ -890,17 +889,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
-	}
-
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
 		if (
@@ -968,7 +956,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	openHistoryModal(): void {
+	openInterviewHistoryModal(): void {
 		const modal = this.modalService.open(InterviewListHistoryModalComponent, {
 			size: 'xl',
 			centered: true,

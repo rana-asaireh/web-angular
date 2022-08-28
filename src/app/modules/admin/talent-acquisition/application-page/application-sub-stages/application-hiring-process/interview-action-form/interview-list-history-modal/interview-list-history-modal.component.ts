@@ -20,7 +20,7 @@ export class InterviewListHistoryModalComponent {
 
 	constructor(public modalService: NgbModal, public modal: NgbActiveModal) {}
 
-	viewEvaluationforms(interview: InterviewGETModel): void {
+	viewEvaluationForms(interview: InterviewGETModel): void {
 		const modal = this.modalService.open(EvaluationResultsModalComponent, {
 			centered: true,
 			size: 'xl',

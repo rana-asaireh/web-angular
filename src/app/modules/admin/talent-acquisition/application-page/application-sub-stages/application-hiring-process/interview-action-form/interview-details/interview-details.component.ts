@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { MapComponent } from '@shared/components/map/map.component';
 import { INTERVIEW_CHANNEL, TIME_ZONES } from '@shared/constants';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
@@ -30,7 +29,7 @@ export class InterviewDetailsComponent implements OnChanges {
 
 	constructor(
 		public modalService: NgbModal,
-		private locationsService: LocationsService,
+		public locationsService: LocationsService,
 		public translateService: TranslateService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
@@ -49,29 +48,12 @@ export class InterviewDetailsComponent implements OnChanges {
 		}
 	}
 
-	getInterviewersList(interview: InterviewGETModel): string {
-		return interview.interviewers
-			.map(interviewer => `${this.fullNamePipe.transform(interviewer.interviewer)}`)
-			.join(' \n');
-	}
-
 	openTimeDetailsForInterview(interview: InterviewGETModel): void {
 		this.selectedInterview = interview;
 		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
 			size: 'sm',
 		});
 		this.dateTimeDetailsForInterviewModalReference.result.then(
-			() => {},
-			() => {},
-		);
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
 			() => {},
 			() => {},
 		);
