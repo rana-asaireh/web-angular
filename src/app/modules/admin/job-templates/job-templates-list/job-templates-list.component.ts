@@ -38,8 +38,6 @@ export class JobTemplatesListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	canDownload = false;
-	canUpload = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -109,14 +107,6 @@ export class JobTemplatesListComponent implements OnInit {
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DELETE) ||
-			this.currentUserService.isSuperAdmin();
-
-		this.canDownload =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DOWNLOAD) ||
-			this.currentUserService.isSuperAdmin();
-
-		this.canUpload =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPLOAD) ||
 			this.currentUserService.isSuperAdmin();
 	}
 
