@@ -270,7 +270,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				const optionExists = this.orgStructureList.some(
 					orgStructure => orgStructure._id === changes.formValue.currentValue.org_structure,
 				);
-				if (optionExists) {
+				if (optionExists || !changes.formValue.currentValue.org_structure) {
 					this.updateOrgStructure(changes);
 				} else {
 					this.orgStructureService
