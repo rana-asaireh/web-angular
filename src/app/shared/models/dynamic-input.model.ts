@@ -74,6 +74,7 @@ export interface DynamicInputConfigs {
 	custom_hint?: string;
 	custom_hint_variable?: any;
 	icon?: string;
+	is_birth_date?: boolean;
 }
 
 export interface Validations {
