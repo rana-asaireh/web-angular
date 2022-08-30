@@ -76,7 +76,7 @@ export class InterviewDetailsComponent implements OnChanges {
 		const rows: string[][] = [];
 		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
 		interview.slots
-			// .sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
+			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
 			.forEach(slot => {
 				rows.push([
 					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),
