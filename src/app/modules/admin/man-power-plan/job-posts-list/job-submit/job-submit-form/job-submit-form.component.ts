@@ -296,6 +296,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
 			validation: {
 				required: true,
+				// from: generateDateObject(new Date()),
+				min: generateDateObject(new Date()),
 			},
 		},
 		{
@@ -1362,6 +1364,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 				};
 			}
+			if (this.formInitialValue?.jobExpiryDate) {
+				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
+				if (jobExpiryDate < new Date()) {
+					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
+				}
+			}
+
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
@@ -2605,11 +2614,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const minDate = fromNgbDateToDate(event.date);
 			minDate.setDate(minDate.getDate() + 1);
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
-				this.jobExpiryDateSchema.validation.min = {
-					day: minDate.getDate(),
-					month: minDate.getMonth() + 1,
-					year: minDate.getFullYear(),
-				};
+				minDate > new Date()
+					? (this.jobExpiryDateSchema.validation.min = {
+							day: minDate.getDate(),
+							month: minDate.getMonth() + 1,
+							year: minDate.getFullYear(),
+					  })
+					: (this.jobExpiryDateSchema.validation.min = {
+							day: new Date().getDate(),
+							month: new Date().getMonth() + 1,
+							year: new Date().getFullYear(),
+					  });
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
