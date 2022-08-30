@@ -9,6 +9,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { listToHtmlTable } from '@shared/utilities/interview-utils';
 import { isObjectId } from '@shared/utilities/object';
+import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
 
@@ -27,6 +28,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
+	timeZoneOffset?: number;
 
 	constructor(
 		public modalService: NgbModal,
@@ -39,6 +41,7 @@ export class InterviewDetailsComponent implements OnChanges {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.interview && this.interview) {
+			this.timeZoneOffset = spacetime.now().offset() / 60;
 			if (
 				this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
 				this.interview.details.address &&
@@ -73,7 +76,7 @@ export class InterviewDetailsComponent implements OnChanges {
 		const rows: string[][] = [];
 		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
 		interview.slots
-			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
+			// .sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
 			.forEach(slot => {
 				rows.push([
 					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),

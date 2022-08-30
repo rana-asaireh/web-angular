@@ -1,6 +1,6 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { TIME_ZONES } from '@shared/constants/general';
+import spacetime from 'spacetime';
 
 /**
  * format date y-m-d
@@ -71,7 +71,7 @@ export function getDifferenceInMS(date1: Date, date2: Date): number {
 }
 
 export function dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
-	const difference = TIME_ZONES[timeZone] * 3600 * 1000;
+	const difference = (spacetime.now(timeZone).offset() / 60) * 3600 * 1000;
 	utcDate -= difference;
 	return new Date(utcDate);
 }
@@ -84,7 +84,10 @@ export function UTCToTimezone(
 ): string {
 	// Mon 15 Feb 2022, 05:15 AM
 	return (
-		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT+' + TIME_ZONES[timeZone]) as string) +
-		(addTimezone ? ` ${timeZone}` : '')
+		(localizedDatePipe.transform(
+			utcDate,
+			'EEE d MMM, y  h:mm a',
+			'GMT+' + spacetime.now().offset() / 60,
+		) as string) + (addTimezone ? ` ${timeZone}` : '')
 	);
 }
