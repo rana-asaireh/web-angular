@@ -296,7 +296,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
 			validation: {
 				required: true,
-				// from: generateDateObject(new Date()),
 				min: generateDateObject(new Date()),
 			},
 		},
