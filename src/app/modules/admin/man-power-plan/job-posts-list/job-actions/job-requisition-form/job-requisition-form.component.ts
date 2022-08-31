@@ -5,7 +5,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { REQUISITION_TYPES } from '@shared/constants';
+import { REQUISITION_TYPES } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-requisition-form',

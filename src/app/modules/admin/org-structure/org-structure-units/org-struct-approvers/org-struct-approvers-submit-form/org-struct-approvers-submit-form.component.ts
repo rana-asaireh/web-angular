@@ -5,13 +5,13 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FinalApprovers } from '@shared/models/job-post.model';
 import { DropDownValue } from '@shared/models/marital.model';
 import { User } from '@shared/models/user.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-org-struct-approvers-submit-form',

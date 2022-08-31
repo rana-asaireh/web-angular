@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Survey, Surveys } from '@shared/models/survey.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -12,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SurveyService } from '../service/survey.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',

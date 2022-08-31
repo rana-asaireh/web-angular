@@ -4,9 +4,9 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

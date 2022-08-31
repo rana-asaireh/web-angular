@@ -7,7 +7,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',

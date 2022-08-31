@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-hospitals',

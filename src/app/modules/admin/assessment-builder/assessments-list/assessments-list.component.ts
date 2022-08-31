@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Assessment, AssessmentList } from '@shared/models/assessment.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -11,6 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-assessments-list',

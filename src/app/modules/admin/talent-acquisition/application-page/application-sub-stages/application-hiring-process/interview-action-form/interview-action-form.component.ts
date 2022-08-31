@@ -6,17 +6,6 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import {
-	INPUT_BUILDER_TYPES,
-	INTERVIEW_CHANNEL,
-	INTERVIEW_DURATIONS_CUSTOM,
-	MEETING_LINK_SOURCE,
-	INTERVIEW_TIME_TYPE,
-	MEETING_LINK_TYPES,
-	TIME_ZONES,
-	URL_REGEX,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { Admin, AdminsList } from '@shared/models/admin.model';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -47,6 +36,15 @@ import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
+import { TIME_ZONES, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	INTERVIEW_CHANNEL,
+	INTERVIEW_DURATIONS_CUSTOM,
+	INTERVIEW_TIME_TYPE,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+} from '@shared/constants/stages';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;

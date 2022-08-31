@@ -1,7 +1,7 @@
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
-import { INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants';
 import { SelectedDates } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { dateToTimeZoneUTC } from './dates';
+import { INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
 
 export function getInterviewPayloadSlots(formValue: any, selectedDates?: SelectedDates): any {
 	if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {

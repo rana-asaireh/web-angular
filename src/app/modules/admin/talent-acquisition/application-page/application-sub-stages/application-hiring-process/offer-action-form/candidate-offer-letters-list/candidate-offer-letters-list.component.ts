@@ -12,8 +12,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
-import { OFFER_STATUS } from '@shared/constants';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
+import { OFFER_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',

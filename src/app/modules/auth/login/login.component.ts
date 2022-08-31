@@ -2,7 +2,6 @@ import { Component, OnInit, NgZone } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { INPUT_BUILDER_TYPES, LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { environment } from 'src/environments/environment';
@@ -13,6 +12,8 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',

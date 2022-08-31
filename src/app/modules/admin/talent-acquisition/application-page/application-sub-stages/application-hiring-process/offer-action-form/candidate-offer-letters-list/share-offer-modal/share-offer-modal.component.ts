@@ -6,11 +6,11 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { User } from '@shared/models/user.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { UsersService } from '../../../../../../../users/services/users.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-share-offer-modal',

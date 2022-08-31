@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
 import { Location } from '@angular/common';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits',

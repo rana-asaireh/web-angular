@@ -1,7 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { OFFER_STATUS, ACTION_STATUS } from '@shared/constants';
 import { HiringOfferModel, Approver } from '@shared/models/hiring-offer.model';
 import { Approvers } from '@shared/models/public-action-modal';
+import { OFFER_STATUS } from '@shared/constants/general';
+import { ACTION_STATUS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-shared-approve-approver-info',

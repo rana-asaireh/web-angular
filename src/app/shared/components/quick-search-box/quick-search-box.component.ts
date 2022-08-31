@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-quick-search-box',

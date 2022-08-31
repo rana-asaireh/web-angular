@@ -5,11 +5,11 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { Item, List } from '@shared/models/dropdown-values.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-professional-information-form',

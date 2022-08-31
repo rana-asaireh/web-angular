@@ -1,11 +1,9 @@
-import { EXCEL_EXTENSIONS } from '@shared/constants';
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -19,6 +17,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { apiPaths } from '@shared/api-paths';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -38,6 +38,8 @@ export class JobTemplatesListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	canDownload = false;
+	canUpload = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -107,6 +109,14 @@ export class JobTemplatesListComponent implements OnInit {
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DELETE) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canDownload =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DOWNLOAD) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canUpload =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPLOAD) ||
 			this.currentUserService.isSuperAdmin();
 	}
 

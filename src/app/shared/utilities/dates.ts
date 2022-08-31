@@ -1,6 +1,6 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
-import { TIME_ZONES } from '@shared/constants';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { TIME_ZONES } from '@shared/constants/general';
 
 /**
  * format date y-m-d

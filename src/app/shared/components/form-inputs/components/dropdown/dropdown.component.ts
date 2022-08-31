@@ -3,9 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { DEBOUNCE_TIME } from '@shared/constants';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dropdown',

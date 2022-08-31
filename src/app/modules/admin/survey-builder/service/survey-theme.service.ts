@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { SURVEY_QUESTION_TYPES } from '@shared/constants';
 import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
 import { SurveyMarkingCriterion } from '@shared/models/survey.model';
 import { Observable } from 'rxjs';
+import { SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

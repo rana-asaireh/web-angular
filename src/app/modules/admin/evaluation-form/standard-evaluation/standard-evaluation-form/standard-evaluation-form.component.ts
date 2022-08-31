@@ -16,11 +16,11 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
+import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',

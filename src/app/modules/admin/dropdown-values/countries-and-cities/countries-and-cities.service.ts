@@ -4,10 +4,10 @@ import { Observable } from 'rxjs';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
 import { CitiesList, CountriesList, FilterOptions } from '@shared/models/countries-and-cities.model';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',

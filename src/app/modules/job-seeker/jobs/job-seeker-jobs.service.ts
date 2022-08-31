@@ -8,8 +8,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { City } from '@shared/models/countries-and-cities.model';
-import { LANGUAGE } from '@shared/constants';
 import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INTERVIEW_CHANNEL } from '@shared/constants';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Interviewer } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,6 +11,7 @@ import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { listToHtmlTable } from '@shared/utilities/interview-utils';
+import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-interview-slot-details',

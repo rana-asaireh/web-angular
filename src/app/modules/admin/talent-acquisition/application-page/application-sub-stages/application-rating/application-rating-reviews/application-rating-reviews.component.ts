@@ -1,7 +1,7 @@
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ApplicationRatingService } from '../services/application-rating.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-rating-reviews',

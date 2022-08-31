@@ -3,7 +3,6 @@ import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AgencyService } from './services/agency.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { LANGUAGE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { SubmitAgencyModalComponent } from './submit-agency-modal/submit-agency-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +11,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-agency',

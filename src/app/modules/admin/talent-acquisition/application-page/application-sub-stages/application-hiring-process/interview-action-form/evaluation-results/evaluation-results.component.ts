@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
@@ -12,6 +11,7 @@ import { EvaluationResultsService } from './evaluation-results.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
