@@ -7,10 +7,10 @@ import { map } from 'rxjs/operators';
 import * as Excel from 'exceljs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ErrorResponse } from '@shared/models/errors.model';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

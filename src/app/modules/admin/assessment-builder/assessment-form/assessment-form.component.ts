@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -14,6 +13,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-assessment-form',

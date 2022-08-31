@@ -1,12 +1,12 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
 import { LeftNavItem } from '@shared/models/left-nav.model';
-import { EXPORTABLE_FIELD_TYPE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
+import { EXPORTABLE_FIELD_TYPE } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

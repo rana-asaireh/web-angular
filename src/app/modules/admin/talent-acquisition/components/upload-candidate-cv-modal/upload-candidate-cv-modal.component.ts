@@ -6,12 +6,17 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { DOC_EXTENSIONS, DROPDOWN_VALUES_SECTION_TYPES, IMAGE_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
 import { Gender } from '@shared/models/genders.model';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	IMAGE_EXTENSIONS,
+	PDF_EXTENSIONS,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-upload-candidate-cv-modal',

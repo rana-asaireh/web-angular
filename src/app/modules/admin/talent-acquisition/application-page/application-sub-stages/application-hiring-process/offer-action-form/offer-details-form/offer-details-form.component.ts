@@ -20,7 +20,6 @@ import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -34,6 +33,8 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-offer-details-form',

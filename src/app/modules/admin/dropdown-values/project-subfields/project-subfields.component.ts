@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { DROPDOWN_VALUES } from '@shared/constants';
+import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-project-subfields',

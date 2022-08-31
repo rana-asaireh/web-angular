@@ -5,12 +5,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditCustomProfileSectionModalComponent } from './edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { Profile } from '@shared/models/profile.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
-import { COMPOSITE, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',

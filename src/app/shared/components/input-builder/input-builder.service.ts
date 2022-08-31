@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
+import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',

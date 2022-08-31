@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from '../../../../modules/admin/dropdown-values/list/list.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-geo-map',

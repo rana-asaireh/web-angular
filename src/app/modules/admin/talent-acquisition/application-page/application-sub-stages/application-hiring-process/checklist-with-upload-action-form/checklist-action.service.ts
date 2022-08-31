@@ -5,9 +5,10 @@ import { Observable } from 'rxjs';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { map } from 'rxjs/operators';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { CHECKLIST_STATUS_CODE, VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { CheckListItem } from '@shared/models/stages.model';
+import { VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants/inputs';
+import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 @Injectable({
 	providedIn: 'root',
 })

@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PROFILE_SHARE_STATUS, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -16,6 +15,8 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-shared-application-item',

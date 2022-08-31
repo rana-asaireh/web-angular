@@ -16,11 +16,11 @@ import { Gender } from '@shared/models/genders.model';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, VISA_STATUSES_KEYS } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES, VISA_STATUSES_KEYS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-single-profile-field',

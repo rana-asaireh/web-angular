@@ -4,9 +4,9 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { SALARY_BENEFITS_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { SALARY_BENEFITS_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-benefit-type-modal',

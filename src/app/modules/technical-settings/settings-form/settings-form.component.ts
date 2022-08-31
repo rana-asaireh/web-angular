@@ -6,14 +6,6 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import {
-	DROPDOWN_VALUES_SECTION_TYPES,
-	INPUT_BUILDER_TYPES,
-	LANGUAGE,
-	SERVICE_PROVIDER_GROUPS,
-	TOAST_DEFAULT_DELAY,
-	URL_REGEX,
-} from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -35,6 +27,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
+import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',

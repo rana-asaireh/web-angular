@@ -10,7 +10,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
-import { DOC_EXTENSIONS } from '@shared/constants';
+import { DOC_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',

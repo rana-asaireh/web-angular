@@ -7,16 +7,13 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import {
-	BULK_JOB_POST_IMPORT_TYPE,
-	BULK_UPLOAD_SHEET_NAME,
-	EXCEL_EXTENSIONS,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Observable, Subject } from 'rxjs';
 import { JobPostListService } from '../../job-post-list.service';
 import * as Excel from 'exceljs';
+import { BULK_UPLOAD_SHEET_NAME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { BULK_JOB_POST_IMPORT_TYPE } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-post-import-modal',

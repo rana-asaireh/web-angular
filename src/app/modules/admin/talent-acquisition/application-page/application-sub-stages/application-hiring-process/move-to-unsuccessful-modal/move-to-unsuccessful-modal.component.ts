@@ -2,10 +2,12 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ALL_OPTIONS_ID, CAUSED_BY, EMAIL, INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EmailTemplate } from '@shared/models/templates';
 import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
+import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
+import { CAUSED_BY } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',

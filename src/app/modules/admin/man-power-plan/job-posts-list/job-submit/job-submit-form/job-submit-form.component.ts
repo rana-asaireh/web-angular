@@ -28,15 +28,6 @@ import { CountriesAndCitiesService } from '../../../../dropdown-values/countries
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import {
-	ALL_OPTIONS_ID,
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	INPUT_BUILDER_TYPES,
-	LOOKUPS,
-	LANGUAGE,
-	UNLIMITED,
-} from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
@@ -68,6 +59,15 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	UNLIMITED,
+} from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { LOOKUPS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-submit-form',

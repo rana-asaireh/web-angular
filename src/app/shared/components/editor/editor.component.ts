@@ -3,10 +3,10 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { EditorService } from '@shared/components/editor/editor.service';
-import { A4_SIZE, PX_TO_CM } from '@shared/constants';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 import { FilesService } from '@shared/services/files.service.js';
 import { apiPaths } from '@shared/api-paths.js';
+import { A4_SIZE, PX_TO_CM } from '@shared/constants/general';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;

@@ -4,7 +4,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Detail, ListItem } from '@shared/models/applicant';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { DOC_EXTENSIONS, IMAGE_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
+import { DOC_EXTENSIONS, IMAGE_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-document-details',

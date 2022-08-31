@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { OfferLetterService } from '../service/offer-letter.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter } from '@shared/models/offer-letter';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',

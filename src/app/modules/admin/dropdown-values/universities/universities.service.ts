@@ -4,12 +4,12 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { UniversitiesList } from '@shared/models/universities.model';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
 import { TranslationDropdownValue } from '@shared/models/translations.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',

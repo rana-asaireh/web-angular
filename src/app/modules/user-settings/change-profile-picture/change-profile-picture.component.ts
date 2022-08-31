@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { IMAGE_EXTENSIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { UsersService } from '../../admin/users/services/users.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-change-profile-picture',

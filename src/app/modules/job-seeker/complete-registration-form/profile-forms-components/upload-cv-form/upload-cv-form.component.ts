@@ -3,7 +3,7 @@ import { FormGroup, FormBuilder } from '@angular/forms';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
+import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-upload-cv-form',

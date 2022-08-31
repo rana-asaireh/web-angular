@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-stairs-chart',

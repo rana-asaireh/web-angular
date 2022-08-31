@@ -5,17 +5,17 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import {
-	DROPDOWN_VALUES,
-	EXTENDED_INPUT_BUILDER_TYPES,
-	INPUT_BUILDER_TYPES,
-	TEXT_INPUT_DEFAULT_MIN_MAX,
-} from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
+import {
+	DROPDOWN_VALUES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	TEXT_INPUT_DEFAULT_MIN_MAX,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-input-builder-form',

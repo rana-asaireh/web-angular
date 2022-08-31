@@ -1,7 +1,7 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
-import { DROPDOWN_VALUES } from '@shared/constants';
 import { EffectAllowed } from 'ngx-drag-drop';
+import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 export interface DynamicInput {
 	_id?: string;

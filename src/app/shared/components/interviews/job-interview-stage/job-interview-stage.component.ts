@@ -4,13 +4,6 @@ import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.servi
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import {
-	TOAST_DEFAULT_DELAY,
-	INTERVIEW_TIME_TYPE,
-	INTERVIEW_CHANNEL,
-	DAYS_OF_WEEK,
-	TIME_ZONES,
-} from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -27,6 +20,8 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { DAYS_OF_WEEK, TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-job-interview-stage',

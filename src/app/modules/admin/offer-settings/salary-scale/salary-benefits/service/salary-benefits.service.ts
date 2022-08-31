@@ -5,8 +5,9 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { Benefit, BenefitItem, JobBenefit, SubBenefit } from '@shared/models/job-benefit.model';
-import { LANGUAGE, SALARY_BENEFITS_VALUES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SALARY_BENEFITS_VALUES } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
