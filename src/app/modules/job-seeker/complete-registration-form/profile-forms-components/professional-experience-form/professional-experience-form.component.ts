@@ -6,13 +6,13 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { List } from '@shared/models/dropdown-values.model';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-professional-experience-form',

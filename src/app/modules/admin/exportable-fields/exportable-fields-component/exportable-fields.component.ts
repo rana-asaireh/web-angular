@@ -4,7 +4,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ExportableFieldsService } from '../exportable-fields.service';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import {
 	ExportableField,
@@ -13,6 +12,7 @@ import {
 } from '@shared/models/exportable-fields.model';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-exportable-fields',

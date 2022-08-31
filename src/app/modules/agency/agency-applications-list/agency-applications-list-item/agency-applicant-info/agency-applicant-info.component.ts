@@ -3,9 +3,10 @@ import { Applicant } from '@shared/models/applicant';
 import { DomSanitizer } from '@angular/platform-browser';
 import { FilesService } from '@shared/services/files.service';
 import { TranslateService } from '@ngx-translate/core';
-import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-agency-applicant-info',

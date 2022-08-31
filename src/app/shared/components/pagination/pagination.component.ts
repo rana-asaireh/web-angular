@@ -1,7 +1,7 @@
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Component, Input, OnChanges, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-pagination',

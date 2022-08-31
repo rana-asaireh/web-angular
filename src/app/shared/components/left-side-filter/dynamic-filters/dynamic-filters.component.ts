@@ -5,7 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dynamic-filters',

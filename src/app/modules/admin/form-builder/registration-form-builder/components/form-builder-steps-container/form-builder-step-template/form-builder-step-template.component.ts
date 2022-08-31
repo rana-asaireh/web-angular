@@ -2,13 +2,14 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { COMPOSITE, DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { RegistrationFormSection } from '@shared/models/registration-form.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { COMPOSITE } from '@shared/constants/general';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',

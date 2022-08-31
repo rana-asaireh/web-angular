@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -16,8 +15,9 @@ import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { JOB_STATUS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

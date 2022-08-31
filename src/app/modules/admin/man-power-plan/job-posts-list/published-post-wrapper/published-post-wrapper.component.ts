@@ -1,9 +1,7 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { getPaginationInitials } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure } from '@shared/models/org-structure';
@@ -18,6 +16,7 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute } from '@angular/router';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',

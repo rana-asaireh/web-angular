@@ -6,7 +6,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { IMAGE_EXTENSIONS } from '@shared/constants';
+import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-registration-form-settings-modal',

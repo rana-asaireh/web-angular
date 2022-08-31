@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -20,6 +19,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-agencies-list',

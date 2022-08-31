@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Status } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -15,6 +14,7 @@ import { OrgStructureService } from '../../org-structure/service/org-structure.s
 import { JobPostListService } from './job-post-list.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS } from '@shared/constants/jobs';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-posts-list',

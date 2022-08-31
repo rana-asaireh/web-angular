@@ -6,7 +6,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { getPaginationInitials, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -16,6 +15,8 @@ import { OrgStructureService } from '../../org-structure/service/org-structure.s
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',

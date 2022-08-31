@@ -10,7 +10,6 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EXCEL_EXTENSIONS, getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -23,6 +22,8 @@ import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-sch
 import { AgencyService } from '../services/agency.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { apiPaths } from '@shared/api-paths';
+import { getPaginationInitials } from '@shared/constants/general';
+import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-agency-applications-list',

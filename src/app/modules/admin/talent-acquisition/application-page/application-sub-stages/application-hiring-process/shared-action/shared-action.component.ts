@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { PROFILE_SHARE_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -20,6 +19,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-shared-action',

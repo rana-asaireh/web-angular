@@ -2,7 +2,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, REMINDERS_LIST, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { RemindersService } from '../reminders.service';
 import { ReminderActionModel } from '@shared/models/reminder-action.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
@@ -13,6 +12,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { combineLatest } from 'rxjs';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-reminder-submit-form',

@@ -1,11 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { JobSeeker, UploadedBy } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-applicant-main-info',
 	templateUrl: './applicant-main-info.component.html',

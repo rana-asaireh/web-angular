@@ -5,14 +5,6 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
-import {
-	DAYS_OF_WEEK,
-	EVALUATION_APPROVAL_STATUS,
-	INPUT_BUILDER_TYPES,
-	INTERVIEW_CHANNEL,
-	NUMBER_ROUND_2_DIGITS,
-	TIME_ZONES,
-} from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
@@ -27,6 +19,9 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { DAYS_OF_WEEK, EVALUATION_APPROVAL_STATUS, NUMBER_ROUND_2_DIGITS, TIME_ZONES } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',

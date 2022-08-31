@@ -4,10 +4,10 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EducationLevel } from '@shared/models/education-levels.model';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-highest-education-form',

@@ -9,12 +9,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Category, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { SurveyService } from '../../service/survey.service';
 import { Router } from '@angular/router';
+import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-survey-form',

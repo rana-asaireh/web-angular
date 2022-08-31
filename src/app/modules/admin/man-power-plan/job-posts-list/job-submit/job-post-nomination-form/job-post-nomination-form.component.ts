@@ -8,7 +8,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
+import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-post-nomination-form',

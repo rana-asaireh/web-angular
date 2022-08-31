@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -9,6 +8,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
+import { getPaginationInitials } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-advanced-shared-applications-list',

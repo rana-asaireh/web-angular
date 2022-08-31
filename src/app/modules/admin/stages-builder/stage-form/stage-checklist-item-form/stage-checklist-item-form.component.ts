@@ -8,15 +8,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
-import {
-	BAYANATI_GRADE,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	DYNAMIC_DOCUMENT,
-	HIDDEN_FIELDS,
-	INPUT_BUILDER_TYPES,
-	IN_CHARGE,
-	VISA_MANAGEMENT,
-} from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -30,6 +21,15 @@ import { ListService } from '../../../dropdown-values/list/list.service';
 import { DynamicDocumentService } from '../../../dynamic-document/dynamic-document.service';
 import { UsersService } from '../../../users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
+import {
+	BAYANATI_GRADE,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DYNAMIC_DOCUMENT,
+	INPUT_BUILDER_TYPES,
+	VISA_MANAGEMENT,
+} from '@shared/constants/inputs';
+import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { IN_CHARGE } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',

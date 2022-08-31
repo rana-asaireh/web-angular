@@ -3,7 +3,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Role } from '@shared/models/user.model';
@@ -12,6 +11,8 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 import { Language } from '@shared/models/language';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-org-unit-submit',

@@ -1,11 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ProcessLogs } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-process-logs',
