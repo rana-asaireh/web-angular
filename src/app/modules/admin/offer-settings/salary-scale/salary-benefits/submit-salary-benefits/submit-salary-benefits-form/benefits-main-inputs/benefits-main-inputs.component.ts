@@ -3,13 +3,14 @@ import { SalaryBenefitsService } from '../../../service/salary-benefits.service'
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { HIDDEN_FIELDS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',

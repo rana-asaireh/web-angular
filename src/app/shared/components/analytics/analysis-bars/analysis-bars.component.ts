@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { ANALYTICS_BARS_DEFAULT_LIMIT, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { ANALYTICS_BARS_DEFAULT_LIMIT, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-analysis-bars',

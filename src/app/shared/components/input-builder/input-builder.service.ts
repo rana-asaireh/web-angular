@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
+import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,7 +36,7 @@ export class InputBuilderService {
 				}),
 				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
 				...(!!(isNotNullable(formValues.minAge) && (formValues.inputLength || formValues.minAge)) && {
-					minAge: formValues.minAge,
+					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 			},
 			config: {
@@ -50,8 +50,11 @@ export class InputBuilderService {
 				}),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
-					custom_hint: `fields_list.minimum_age_is`,
-					custom_hint_variable: formValues.minAge,
+					custom_hint: formValues.is_birth_date ? `fields_list.minimum_age_is` : '',
+					custom_hint_variable: formValues.is_birth_date ? formValues.minAge : '',
+				}),
+				...(isNotNullable(formValues.is_birth_date) && {
+					is_birth_date: formValues.is_birth_date,
 				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
+import { APPLICATION_STAGES } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-stages-list',

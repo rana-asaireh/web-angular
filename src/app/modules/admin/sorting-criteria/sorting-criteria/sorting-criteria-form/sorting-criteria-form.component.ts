@@ -1,7 +1,6 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { DEBOUNCE_TIME, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -9,6 +8,8 @@ import { SortingCriteriaService } from '../../sorting-criteria.service';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-sorting-criteria-form',

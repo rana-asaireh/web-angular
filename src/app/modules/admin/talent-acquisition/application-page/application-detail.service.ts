@@ -7,7 +7,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { JobOffer } from '@shared/models/applicant';
-import { JOB_OFFER_LINK_TYPES } from '@shared/constants';
+import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

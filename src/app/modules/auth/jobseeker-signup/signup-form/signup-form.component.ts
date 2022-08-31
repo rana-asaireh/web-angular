@@ -3,8 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-signup-form',

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { SuggestedJobs } from '@shared/models/suggested-jobs.model';
 import { JobsService } from '../services/jobs.service';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-suggested-jobs',

@@ -6,11 +6,11 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActiveService, SmsSettings } from '@shared/models/service-provider.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-sms-settings',

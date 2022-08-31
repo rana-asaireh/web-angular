@@ -11,3 +11,213 @@ export const CONTROLLER_TYPES = {
 	PHONE_INPUT: 'phone-input',
 	EMAIL: 'email',
 };
+export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
+	JOB_SEEKER: 'job-seeker',
+	JOB_POST: 'job-post',
+};
+export const DROPDOWN_VALUES_SECTION_TYPES = {
+	JOB_SEEKER: 'job_seeker',
+	JOB_POST: 'job_post',
+	JOB_POST_ENABLED: 'job_post_enabled',
+	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
+	INTERNAL_DATABASE: 'internal_database',
+};
+export const GRADES = [4, 5, 7, 100];
+// max file upload size in MB
+export const FILE_MAX_SIZE = 10;
+export const SEARCH_BAR_FILTER_OPTIONS = [
+	{ id: 1, key: 'all', value: 'all' },
+	{ id: 2, key: 'active', value: 'active' },
+	{ id: 3, key: 'deleted', value: 'deleted' },
+];
+export const INPUT_BUILDER_TYPES = {
+	TEXT_INPUT: 'text_input',
+	FREE_TEXT: 'free_text',
+	MULTIPLE_CHOICES: 'multiple_choices',
+	SINGLE_CHOICES: 'single_choices',
+	DROPDOWN_VALUES: 'dropdown_values',
+	DROPDOWN_LIST: 'dropdown_list',
+	UPLOAD: 'upload',
+	DATE: 'date',
+	PHONE: 'phone',
+	TIME_PICKER: 'timePicker',
+};
+export const EXTENDED_INPUT_BUILDER_TYPES = {
+	SLIDER: 'slider',
+	DATE_RANGE: 'date_range',
+};
+export const SLIDER_INITIAL_VALUES = {
+	MIN: 0,
+	MAX: 10000,
+};
+export const INPUT_DEPENDENCY_ACTIONS = {
+	DISABLE: 'disable',
+	ENABLE: 'enable',
+	OPTIONAL: 'optional',
+	REQUIRED: 'required',
+	HIDE: 'hide',
+	SHOW: 'show',
+	SET_VALUE: 'set_value',
+	GREATER_THAN: 'greater_than',
+	LESS_THAN: 'less_than',
+	MAX_IS_AFFECTING: 'max_is_affecting',
+};
+export const INPUT_DEPENDENCY_CONDITIONS = {
+	HAS_VALUE: 'has_value',
+	VALUE_EQUAL: 'value_equal',
+	TWO_INPUTS_EQUALS_VALUE: 'two_inputs_equals_value',
+	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
+};
+export const INPUT_BUILDER_INPUTS_ICONS = {
+	text_input: 'description',
+	date: 'event_available',
+	upload: 'upload_file',
+	composite: 'widgets',
+	phone: 'phone_in_talk',
+	single_choices: 'radio_button_checked',
+	dropdown_values: 'list_alt',
+	dropdown_list: 'list_alt',
+	free_text: 'text_snippet',
+	multiple_choices: 'library_add_check',
+};
+
+export enum DROPDOWN_VALUES {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	LANGUAGES = 'languages',
+	BENEFITS = 'benefits',
+	JOB_TYPES = 'jobTypes',
+	DEPARTMENTS = 'departments',
+	LOCATIONS = 'locations',
+	HIRING_TYPES = 'hiringTypes',
+	HIRING_SOURCES = 'hiringSources',
+	CURRENT_STATUS = 'current_status',
+	PERFORMANCE_RESULT = 'performance_result',
+	KEY_TALENT = 'key_talent',
+	CATEGORY = 'category',
+	PRODUCT = 'product',
+	SPECIALTY = 'specialty',
+	SPECIALTY_TYPE = 'specialty_type',
+	SPECIALTY_LEVEL = 'specialty_level',
+	AGE_GROUPS = 'ageGroups',
+	PROJECT_FIELD = 'project_field',
+	PROJECT_SUBFIELD = 'project_sub_field',
+	CERTIFICATES = 'certificates',
+	JOBTYPE = 'jobType',
+	SECTOR = 'sector',
+	FUNCTIONAL_AREA = 'functionalArea',
+	MINIMUM_EDUCATION = 'minimumEducation',
+	EXPERIENCE_LEVEL = 'experienceLevel',
+	LANGUAGES_KNOWN = 'languagesKnown',
+	VISA_STATUS = 'visaStatus',
+	NATIONALITIES = 'nationalities',
+	COUNTRY_OF_THE_JOB = 'countryOfTheJob',
+	COUNTRY = 'country',
+	GENDER = 'gender',
+	MARITAL_STATUS = 'maritalStatus',
+	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
+	CURRENCIES = 'currencies',
+	NOTICE_PERIODS = 'noticePeriods',
+	HOSPITAL = 'hospital',
+}
+
+export const REMINDERS_LIST = [
+	{ _id: 'hour', option: 'settings.reminders.hour/s' },
+	{ _id: 'day', option: 'settings.reminders.day/s' },
+	{ _id: 'month', option: 'settings.reminders.month/s' },
+];
+export const LIMIT_10 = 10;
+export const LIMIT_1000 = 1000;
+export const UNLIMITED = 1000;
+export const VISA_MANAGEMENT = 'visa_management';
+export const DYNAMIC_DOCUMENT = 'dynamic_document';
+export const BAYANATI_GRADE = 'bayanati_grade';
+export const TEXT_INPUT_DEFAULT_MIN_MAX = {
+	min: 1,
+	max: 1000,
+};
+export const IMAGE_EXTENSIONS = [
+	'apng',
+	'png',
+	'avif',
+	'jpg',
+	'jpeg',
+	'gif',
+	'jfif',
+	'pjpeg',
+	'pjp',
+	'png',
+	'svg',
+	'svg',
+	'ico',
+	'bmp',
+	'cur',
+	'tif',
+	'tiff',
+];
+export const PDF_EXTENSIONS = ['pdf'];
+export const EXCEL_EXTENSIONS = ['xls', 'xlsx'];
+export const DOC_EXTENSIONS = ['doc', 'docx'];
+export const CSV_EXTENSIONS = ['csv'];
+export const VIDEO_EXTENSIONS = [
+	'webm',
+	'mpg',
+	'mp2',
+	'mpeg',
+	'mpe',
+	'mpv',
+	'ogg',
+	'mp4',
+	'm4p',
+	'm4v',
+	'avi',
+	'wmv',
+	'mov',
+	'qt',
+	'flv',
+	'swf',
+	'avchd',
+];
+export const ALL_EXTENSIONS = [
+	...IMAGE_EXTENSIONS,
+	...PDF_EXTENSIONS,
+	...EXCEL_EXTENSIONS,
+	...DOC_EXTENSIONS,
+	...CSV_EXTENSIONS,
+	...VIDEO_EXTENSIONS,
+];
+export const EXTENSIONS_MAP = {
+	'video/*': VIDEO_EXTENSIONS,
+	'image/*': IMAGE_EXTENSIONS,
+	'.pdf': PDF_EXTENSIONS,
+	'.doc': ['doc'],
+	'.docx': ['docx'],
+};
+export const REJECTION_REASON = 'rejection_reason';
+export const PROFILE_FIELD_TYPES = {
+	DROPDOWN: 'dropdown',
+	MONEY: 'money',
+	NUMBER: 'number',
+	TEXT: 'text',
+	BOOLEAN: 'boolean',
+	AGE: 'age',
+	LANGUAGES: 'languages',
+};
+export const VISA_STATUSES_KEYS = {
+	ANY: 'any',
+	NO_VISA: 'No Visa',
+	TOURIST: 'Tourist',
+	RESIDENT_VISA_TRANSFERABLE: 'Residant Visa - Transferable',
+	RESIDENT_VISA_NON_TRANSFERABLE: 'Residant Visa - Non Transferable',
+	CITIZEN: 'Citizen',
+};

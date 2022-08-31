@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { getPaginationInitials } from '@shared/constants';
 import { InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
 import { Pagination } from '@shared/models/pagination.model';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-bulk-interview-details-modal',

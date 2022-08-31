@@ -1433,7 +1433,8 @@
             "visa_management" : "قائمة تأشيرات منسدلة",
             "bayanati_grade" : "درجة البيانات",
             "accept_custom_values":"السماح بإضافة قيم من قبل المستخدم",
-            "minimum_age":"الحد الإدنى للعمر"
+            "minimum_age":"الحد الإدنى للعمر",
+            "is_birth_date":"تاريح ميلاد"
         },
         "dictionary": {
             "Assessment builder": "منشئ التقييمات",

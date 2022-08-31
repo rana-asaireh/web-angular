@@ -2,19 +2,6 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import {
-	STAGE_ACTIONS,
-	INTERVIEW_TIME_TYPE,
-	TOAST_DEFAULT_DELAY,
-	STAGE_ORDER,
-	DYNAMIC_DOCUMENT,
-	MEETING_LINK_TYPES,
-	MEETING_LINK_SOURCE,
-	VISA_MANAGEMENT,
-	SUBMISSION_STATUS,
-	INTERVIEW_CHANNEL,
-	EVALUATION_APPROVAL_STATUS,
-} from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -46,6 +33,17 @@ import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { dateToTimeZoneUTC, generateDateObject } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
+import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DYNAMIC_DOCUMENT, VISA_MANAGEMENT } from '@shared/constants/inputs';
+import {
+	INTERVIEW_CHANNEL,
+	INTERVIEW_TIME_TYPE,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+	STAGE_ACTIONS,
+	STAGE_ORDER,
+	SUBMISSION_STATUS,
+} from '@shared/constants/stages';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',

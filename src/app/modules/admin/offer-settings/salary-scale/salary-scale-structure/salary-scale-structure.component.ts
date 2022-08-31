@@ -4,7 +4,7 @@ import { SalaryScaleService } from '../service/salary-scale.service';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-salary-scale-structure',

@@ -6,11 +6,11 @@ import { EmailTemplate, SmsTemplate } from '@shared/models/templates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { SmsTemplatesService } from '../../sms-templates/sms-templates.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-templates-container',

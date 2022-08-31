@@ -5,7 +5,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-criteria-form',

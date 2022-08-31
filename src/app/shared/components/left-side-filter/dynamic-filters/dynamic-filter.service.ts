@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',

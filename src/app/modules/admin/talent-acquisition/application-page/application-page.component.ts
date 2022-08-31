@@ -9,10 +9,11 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-application-page',

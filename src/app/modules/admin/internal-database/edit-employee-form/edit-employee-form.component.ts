@@ -3,7 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import {
 	CompensationAndBenefitItem,
@@ -15,6 +14,7 @@ import {
 import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { InternalDatabaseService } from '../service/internal-database.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-edit-employee-form',

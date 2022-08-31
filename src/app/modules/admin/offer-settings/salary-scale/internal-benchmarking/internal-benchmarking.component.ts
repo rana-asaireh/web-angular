@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CSV_EXTENSIONS, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -10,6 +9,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { CSV_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-internal-benchmarking',

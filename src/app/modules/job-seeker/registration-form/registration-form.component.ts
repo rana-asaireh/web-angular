@@ -8,9 +8,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { COMPOSITE, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { COMPOSITE } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-registration-form',

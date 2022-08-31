@@ -2,11 +2,11 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { VisaManagementService } from '../../service/visa-management.service';
 import { VisaDetailsComponent } from './visa-details/visa-details.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-visa-management-item',

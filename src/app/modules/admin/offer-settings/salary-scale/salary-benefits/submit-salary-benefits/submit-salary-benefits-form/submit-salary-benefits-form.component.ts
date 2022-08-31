@@ -19,7 +19,7 @@ import { convertNameToVariable } from '@shared/utilities/string';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
-import { SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',

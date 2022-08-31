@@ -3,14 +3,6 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import {
-	COMPOSITE,
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	INPUT_BUILDER_TYPES,
-	INPUT_DEPENDENCY_ACTIONS,
-	INPUT_DEPENDENCY_CONDITIONS,
-} from '@shared/constants';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
@@ -20,6 +12,14 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	INPUT_DEPENDENCY_ACTIONS,
+	INPUT_DEPENDENCY_CONDITIONS,
+} from '@shared/constants/inputs';
+import { COMPOSITE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-registration-form-section-form',

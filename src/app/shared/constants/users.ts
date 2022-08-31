@@ -5,3 +5,10 @@ export const USER_TYPES = {
 	SYSTEM: 'SystemUser',
 	OFFICER: 'Officer',
 };
+export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
+export const IN_CHARGE = {
+	RECRUITER: 'Recruiter',
+	AGENCY: 'Agency',
+	CANDIDATE: 'Candidate',
+	OFFICER: 'Officer',
+};

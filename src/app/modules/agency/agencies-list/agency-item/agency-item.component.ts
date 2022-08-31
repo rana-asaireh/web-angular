@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Agency } from '@shared/models/agency.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { LANGUAGE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-agency-item',
