@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',

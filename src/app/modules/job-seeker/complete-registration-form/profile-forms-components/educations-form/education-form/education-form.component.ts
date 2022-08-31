@@ -6,7 +6,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { SchemaGeneratorService } from '../../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, GRADES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -15,6 +14,7 @@ import { HighestEducation } from '@shared/models/profile.model';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DROPDOWN_VALUES_SECTION_TYPES, GRADES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-education-form',

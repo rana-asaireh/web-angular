@@ -6,7 +6,6 @@ import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
@@ -18,7 +17,8 @@ import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/or
 import { Unit } from '@shared/models/org-structure';
 import { AddRecruiterModalComponent } from '../../job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { FIXED_ROLES } from '@shared/constants/roles';
-import { JOB_STATUS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-post-selection',

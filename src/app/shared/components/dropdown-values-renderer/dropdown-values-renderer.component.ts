@@ -11,13 +11,13 @@ import {
 import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dropdown-values-renderer',

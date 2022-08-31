@@ -4,7 +4,6 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-post-list.service';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
@@ -21,6 +20,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-advanced-search',

@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { User } from '@shared/models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
 import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
-import { USER_TYPES } from '@shared/constants/users';
+import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-user-card',

@@ -2,10 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { SortingCriteriaService } from '../sorting-criteria.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-sorting-criteria',

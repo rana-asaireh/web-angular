@@ -5,12 +5,12 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-general-information',

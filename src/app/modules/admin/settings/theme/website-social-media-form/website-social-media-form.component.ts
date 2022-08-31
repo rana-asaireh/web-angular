@@ -8,7 +8,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { IMAGE_EXTENSIONS } from '@shared/constants';
+import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-website-social-media-form',

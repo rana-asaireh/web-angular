@@ -5,7 +5,6 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
-import { BULK_UPLOAD_SHEET_NAME, LANGUAGE, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -16,6 +15,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

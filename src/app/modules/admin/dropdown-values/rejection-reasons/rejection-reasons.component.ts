@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { REJECTION_REASON } from '@shared/constants';
+import { REJECTION_REASON } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-rejection-reasons',

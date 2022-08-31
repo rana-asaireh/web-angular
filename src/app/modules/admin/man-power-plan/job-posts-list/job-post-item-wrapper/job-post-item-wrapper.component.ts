@@ -1,7 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { getPaginationInitials } from 'src/app/shared/constants';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -17,6 +16,7 @@ import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/f
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOB_STATUS } from '@shared/constants/jobs';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',

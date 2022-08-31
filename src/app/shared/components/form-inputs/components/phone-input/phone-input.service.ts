@@ -3,7 +3,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { SUPPRESS_ERRORS_FLAG } from '@shared/constants';
+import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

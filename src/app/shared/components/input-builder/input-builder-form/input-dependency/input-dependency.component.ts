@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { DROPDOWN_VALUES } from '@shared/constants';
+import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-input-dependency',

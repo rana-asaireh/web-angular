@@ -2,7 +2,6 @@ import { FiltersSchemaService } from './filters-schema.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
@@ -11,6 +10,7 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-all-jobs',

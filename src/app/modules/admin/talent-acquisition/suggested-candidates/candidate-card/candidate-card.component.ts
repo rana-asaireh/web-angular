@@ -4,7 +4,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
-import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -12,6 +11,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-candidate-card',

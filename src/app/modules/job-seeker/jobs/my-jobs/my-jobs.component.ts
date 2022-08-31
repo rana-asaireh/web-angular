@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -11,6 +10,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersSchemaService } from '../all-jobs/filters-schema.service';
 import { JobsService } from '../services/jobs.service';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-my-jobs',

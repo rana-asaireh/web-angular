@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
-import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
+import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-funnel-analytics',

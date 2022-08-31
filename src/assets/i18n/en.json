@@ -1469,7 +1469,8 @@
             "flat_field": "Flat Field",
             "dynamic_document": "Dynamic Document",
             "accept_custom_values":"Accept custom values",
-            "minimum_age":"Minimum Age"
+            "minimum_age":"Minimum Age",
+            "is_birth_date":"Is Birth Date"
         },
         "dictionary": {
             "Agency": "Agency",

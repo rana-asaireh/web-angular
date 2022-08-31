@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CreateSurveySubmitModel, SurveyGetModel } from '@shared/models/survey.model';
 import { SurveyService } from '../service/survey.service';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-submit-survey',
 	templateUrl: './submit-survey.component.html',

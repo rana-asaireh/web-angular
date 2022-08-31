@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Profile } from '@shared/models/profile.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -9,6 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableData } from '@shared/utilities/object';
 import { ProfileService } from '../../../services/profile.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-personal-information-modal',

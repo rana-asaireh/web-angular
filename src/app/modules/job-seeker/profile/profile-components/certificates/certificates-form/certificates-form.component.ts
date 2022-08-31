@@ -8,7 +8,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { PDF_EXTENSIONS } from '@shared/constants';
+import { PDF_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-certificates-form',

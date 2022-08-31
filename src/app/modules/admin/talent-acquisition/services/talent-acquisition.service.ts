@@ -6,7 +6,6 @@ import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { ALL_OPTIONS_ID, APPLICATION_STAGES, LANGUAGE } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
@@ -24,6 +23,9 @@ import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

@@ -1,7 +1,7 @@
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { PROFILE_FIELD_TYPES } from '@shared/constants';
+import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
 
 @Pipe({
 	name: 'fieldParser',

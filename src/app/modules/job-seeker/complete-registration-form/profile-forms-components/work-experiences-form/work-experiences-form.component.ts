@@ -10,7 +10,6 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
@@ -19,6 +18,7 @@ import { DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { combineLatest } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-work-experiences-form',

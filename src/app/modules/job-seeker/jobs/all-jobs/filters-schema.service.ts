@@ -1,10 +1,10 @@
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { forkJoin, Observable, Subject } from 'rxjs';
 import { Injectable } from '@angular/core';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { ListService } from '../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',

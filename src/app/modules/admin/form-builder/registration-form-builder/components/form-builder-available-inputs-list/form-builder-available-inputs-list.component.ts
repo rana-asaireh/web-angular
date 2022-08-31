@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants';
+import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-form-builder-available-inputs-list',

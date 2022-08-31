@@ -5,7 +5,6 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
-import { INPUT_BUILDER_TYPES, LIMIT_10, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,6 +14,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-candidates-list',
