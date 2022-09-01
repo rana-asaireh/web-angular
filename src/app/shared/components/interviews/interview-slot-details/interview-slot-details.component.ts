@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel } from '@shared/models/locations.model';
-import { MapComponent } from '@shared/components/map/map.component';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
@@ -37,7 +36,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		public activeModal: NgbActiveModal,
 		public translateService: TranslateService,
 		private modalService: NgbModal,
-		private locationsService: LocationsService,
+		public locationsService: LocationsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -54,7 +53,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			?.map(
 				interviewer =>
 					this.fullNamePipe.transform(interviewer.interviewer) +
-					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form.name + ')'),
+					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form?.name + ')'),
 			)
 			?.join(',');
 		this.activeInterview.start_from = UTCToTimezone(
@@ -140,16 +139,5 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		this.locationsService.getLocationById(id, true).subscribe(data => {
 			this.interviewLocation = data;
 		});
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 }
