@@ -2385,6 +2385,7 @@
         "both":"كلاهما"
     },
     "talent_acquisition": {
+        "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
         "evaluation_results" : "نتائج التقييم",
         "view_evaluation_forms" : "عرض نماذج التقييم",
         "view_interview_details" : "عرض تفاصيل المقابلة",

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -15,7 +14,6 @@ export class StandardEvaluationComponent implements OnInit {
 	categories: any;
 
 	constructor(
-		private location: Location,
 		private evaluationFormService: EvaluationFormService,
 		private route: ActivatedRoute,
 		private toastService: ToastService,
@@ -36,9 +34,5 @@ export class StandardEvaluationComponent implements OnInit {
 				});
 			},
 		);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 }

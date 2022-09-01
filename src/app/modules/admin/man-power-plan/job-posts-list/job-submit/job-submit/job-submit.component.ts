@@ -103,26 +103,34 @@ export class JobSubmitComponent implements OnInit {
 					if (this.isCopy) {
 						response = this.setupUnitsApproversAndHiringManagers(response);
 					}
-					this.websiteSettingsService.websiteSettingsObservable$.subscribe(
-						(websiteSettings: WebsiteSettings) => {
-							this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-								response,
-								websiteSettings,
-								this.activatedRoute?.snapshot?.queryParams,
-							);
-							this.jobHiringManagers = response.basic_details.hiring_managers;
-							this.jobApprovers = response.basic_details.approvers;
-							this.numberOfApplications = response.applicants_count;
-							if (response?.job_extra_fields?.length) {
-								this.fillExtraFieldsValuesFromResponse(
-									jobExtraFieldsGroup?.job_extra_fields,
-									response?.job_extra_fields,
-								);
-							} else {
-								this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+					this.orgStructureService
+						.getItem(response.basic_details.org_structure._id)
+						.subscribe((orgStructure: OrgStructure) => {
+							const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
+							if (!orgExists) {
+								this.orgStructureList = [orgStructure, ...this.orgStructureList];
 							}
-						},
-					);
+							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
+								(websiteSettings: WebsiteSettings) => {
+									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+										response,
+										websiteSettings,
+										this.activatedRoute?.snapshot?.queryParams,
+									);
+									this.jobHiringManagers = response.basic_details.hiring_managers;
+									this.jobApprovers = response.basic_details.approvers;
+									this.numberOfApplications = response.applicants_count;
+									if (response?.job_extra_fields?.length) {
+										this.fillExtraFieldsValuesFromResponse(
+											jobExtraFieldsGroup?.job_extra_fields,
+											response?.job_extra_fields,
+										);
+									} else {
+										this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+									}
+								},
+							);
+						});
 				});
 			}
 		});
@@ -442,5 +450,9 @@ export class JobSubmitComponent implements OnInit {
 			}
 			this.jobExtraFields.push(field);
 		});
+	}
+
+	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
+		this.orgStructureList = orgStructureList;
 	}
 }
