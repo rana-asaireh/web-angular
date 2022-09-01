@@ -51,6 +51,25 @@ export function getDifferenceInDays(date1: Date, date2: Date): number {
 	return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
 }
 
+export function getDifferenceInMS(date1: Date, date2: Date): number {
+	const utc1 = Date.UTC(
+		date1.getUTCFullYear(),
+		date1.getUTCMonth(),
+		date1.getUTCDate(),
+		date1.getUTCHours(),
+		date1.getUTCMinutes(),
+	);
+	const utc2 = Date.UTC(
+		date2.getUTCFullYear(),
+		date2.getUTCMonth(),
+		date2.getUTCDate(),
+		date2.getUTCHours(),
+		date2.getUTCMinutes(),
+	);
+
+	return Math.abs(utc2 - utc1);
+}
+
 export function dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
 	const difference = TIME_ZONES[timeZone] * 3600 * 1000;
 	utcDate -= difference;
