@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { Level, OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -85,17 +85,17 @@ export class OrgStructureService {
 	}
 
 	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
-		return this.http.get(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
-			map((data: any) => {
+		return this.http.get<OrgStructureDocs>(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
+			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-				data.forEach((orgStructure: OrgStructure) => {
+				data.docs?.forEach((orgStructure: OrgStructure) => {
 					orgStructure.levels.forEach((level: Level) => {
-						level.units.forEach((unit: any) => {
+						level.units.forEach((unit: Unit) => {
 							unit.name = unit.translations?.[currentLanguage]?.name;
 						});
 					});
 				});
-				return data;
+				return data.docs;
 			}),
 		);
 	}
