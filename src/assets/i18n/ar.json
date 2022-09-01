@@ -2116,7 +2116,8 @@
         "total_max_size": "الحجم الكلي للملفات تجاوز الحجم الكلي للملفات",
         "extensions": "نوع الملف المختار غير مسموح",
         "upload_type": "نوع التحميل خاطئ",
-        "custom_validator": "حدث خطأ أثناء رفع الملف"
+        "custom_validator": "حدث خطأ أثناء رفع الملف",
+        "blocked_due_to_maximum_failed_login_attempts":"تم قفل الحساب لمدة 30 دقيقة ، حاول مرة أخرى لاحقًا"
     },
     "jobs": {},
     "candidates": {},

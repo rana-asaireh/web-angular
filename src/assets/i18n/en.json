@@ -2190,7 +2190,8 @@
         "total_max_size": "The total size of files exceeded the maximum total size",
         "extensions": "The file extention isn't allowed",
         "upload_type": "Wrong upload type",
-        "custom_validator": "An error occurred while uploading file"
+        "custom_validator": "An error occurred while uploading file",
+        "blocked_due_to_maximum_failed_login_attempts":"Account has been locked for 30 minutes, try again later"
     },
     "jobs": {},
     "candidates": {},
