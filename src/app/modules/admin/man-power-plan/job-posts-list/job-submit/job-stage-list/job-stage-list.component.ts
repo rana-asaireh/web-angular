@@ -170,6 +170,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			...this.stagesDropdown,
 			options: [],
 		};
+		this.form.get(this.stagesDropdown.key)?.patchValue([]);
 		this.stageTemplateSearch(event.event);
 	}
 
