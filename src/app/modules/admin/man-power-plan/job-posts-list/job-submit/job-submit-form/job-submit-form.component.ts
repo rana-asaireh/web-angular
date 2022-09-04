@@ -68,6 +68,7 @@ import {
 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -90,6 +91,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -296,6 +298,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
 			validation: {
 				required: true,
+				min: generateDateObject(new Date()),
 			},
 		},
 		{
@@ -999,6 +1002,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
+		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -1306,7 +1310,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
-				this.assignTemplateOrgStructure(template);
+				const orgExists = this.orgStructure.options?.some(option => option.key === template.org_structure);
+				if (orgExists || !template.org_structure) {
+					this.assignTemplateOrgStructure(template);
+				} else {
+					this.orgStructureService.getItem(template.org_structure).subscribe((orgStructure: OrgStructure) => {
+						this.orgStructureList.unshift(orgStructure);
+						this.updateOrgStructureList.emit(this.orgStructureList);
+						this.orgStructure.options?.unshift({
+							id: -1,
+							key: orgStructure._id,
+							value: orgStructure.name,
+						});
+						this.assignTemplateOrgStructure(template);
+					});
+				}
 			});
 		}
 	}
@@ -1362,6 +1380,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 				};
 			}
+			if (this.formInitialValue?.jobExpiryDate) {
+				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
+				if (jobExpiryDate < new Date()) {
+					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
+				}
+			}
+
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
@@ -2605,11 +2630,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const minDate = fromNgbDateToDate(event.date);
 			minDate.setDate(minDate.getDate() + 1);
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
-				this.jobExpiryDateSchema.validation.min = {
-					day: minDate.getDate(),
-					month: minDate.getMonth() + 1,
-					year: minDate.getFullYear(),
-				};
+				minDate > new Date()
+					? (this.jobExpiryDateSchema.validation.min = {
+							day: minDate.getDate(),
+							month: minDate.getMonth() + 1,
+							year: minDate.getFullYear(),
+					  })
+					: (this.jobExpiryDateSchema.validation.min = {
+							day: new Date().getDate(),
+							month: new Date().getMonth() + 1,
+							year: new Date().getFullYear(),
+					  });
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
@@ -2714,5 +2745,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
 				});
 		}
+	}
+
+	orgStructureSearch(event: SearchEvent): void {
+		this.orgStructureService
+			.getCurrentUserOrgStructures({ search: event?.data?.term || '' })
+			.subscribe((orgStructureList: OrgStructure[]) => {
+				this.orgStructureList = orgStructureList;
+				this.updateOrgStructureList.emit(orgStructureList);
+				event.input.options = orgStructureList.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			});
 	}
 }

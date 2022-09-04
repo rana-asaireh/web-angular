@@ -2,17 +2,10 @@
 	<header class="page-head">
 		<span *ngIf="!layoutId">{{ 'settings.theme.add_new_layout' | translate }}</span>
 		<span *ngIf="layoutId">{{ 'settings.theme.update_layout' | translate }}</span>
+		<hyr-back></hyr-back>
 	</header>
 
 	<section class="bg-white p-4 border-top h-100">
-		<div class="d-flex justify-content-end">
-			<hyr-button
-				type="button"
-				classes="btn-primary btn-sm"
-				label="others.back"
-				(clicked)="goBack()"
-			></hyr-button>
-		</div>
 		<form [formGroup]="formGroup" class="h-100">
 			<div class="row justify-content-between h-100">
 				<div class="col-12 col-md-4 border-right">

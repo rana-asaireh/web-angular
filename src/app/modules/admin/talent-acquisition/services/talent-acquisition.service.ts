@@ -26,6 +26,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { Filters } from '@shared/models/filterAccordionSection.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,6 +35,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 export class TalentAcquisitionService {
 	private stageToViewObservable = new BehaviorSubject<any>({});
 	stageToViewObservable$ = this.stageToViewObservable.asObservable();
+	allFiltersAggregations: Filters | null = null;
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
 		REVIEWED_STAGES: 'Applications Received By Stage',
@@ -49,6 +52,7 @@ export class TalentAcquisitionService {
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	/**
@@ -82,12 +86,23 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(params = {}): Observable<ElasticResponse> {
-		return this.http.get(apiPaths.admin.talentAcquisition.applicantsList, { params }).pipe(
-			map((data: any) => {
-				return data as ElasticResponse;
-			}),
-		);
+	getApplicantsList(params: any = {}): Observable<ElasticResponse> {
+		// will use allFiltersAggregations as a caching ref to avoid backend recalculate it all times
+		if (Object.keys(this.processFilterService.getAllAggregations()).length) {
+			this.allFiltersAggregations = this.processFilterService.getAllAggregations();
+		}
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.applicantsList, {
+				params: {
+					...params,
+					page_load: (!this.allFiltersAggregations || params?.page_load) + '',
+				},
+			})
+			.pipe(
+				map((data: any) => {
+					return data as ElasticResponse;
+				}),
+			);
 	}
 
 	/**
