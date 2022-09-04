@@ -13,7 +13,6 @@ import {
 	MultiFactorAuthenticationModalComponent,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { USER_TYPES } from '@shared/constants/users';
 import { LOGIN_PROVIDERS } from '@shared/constants/general';
 
 @Component({
@@ -46,8 +45,7 @@ export class LoginFormComponent implements OnInit {
 		label: 'login.remember_me',
 		config: { hideTopLabel: true },
 	});
-	formData: { email: string; password: string; token: string; mfa: boolean } = {
-		mfa: false,
+	formData: { email: string; password: string; token: string } = {
 		email: '',
 		password: '',
 		token: '',
@@ -73,19 +71,8 @@ export class LoginFormComponent implements OnInit {
 	onSubmit = () => {
 		if (this.form.valid) {
 			this.formData = this.form.value;
-			this.formData.mfa = this.websiteSettings.multi_factor_authentication;
-			this.authService.checkMultiFactorAuthentication(this.formData).subscribe(data => {
-				if (
-					(this.formData.mfa &&
-						[USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.OFFICER].includes(data?.user?.type)) ||
-					data?.user?.multi_factor_authentication_enabled
-				) {
-					this.openMfaModal(data);
-				} else {
-					this.formSubmitted.emit(this.formData);
-					this.isLoading = true;
-				}
-			});
+			this.formSubmitted.emit(this.formData);
+			this.isLoading = true;
 		}
 	};
 

@@ -11,8 +11,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
-import { LocationGetModel } from '@shared/models/locations.model';
-import { MapComponent } from '@shared/components/map/map.component';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -22,6 +20,7 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK, TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -72,6 +71,7 @@ export class JobInterviewStageComponent implements OnInit {
 		private datePipe: DatePipe,
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		public locationsService: LocationsService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -244,17 +244,6 @@ export class JobInterviewStageComponent implements OnInit {
 		if (this.reasonForm.valid) {
 			modal.close();
 		}
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 
 	selectInterviewTime(): void {

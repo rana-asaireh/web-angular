@@ -157,7 +157,8 @@
             "certificate": "الشهادة",
             "job_title": "المسمى الوظيفي",
             "study_major": "التخصص الدراسي",
-            "driving_license": "رخصة القيادة"
+            "driving_license": "رخصة القيادة",
+            "age": "العمر"
 
 
         },
@@ -2115,7 +2116,8 @@
         "total_max_size": "الحجم الكلي للملفات تجاوز الحجم الكلي للملفات",
         "extensions": "نوع الملف المختار غير مسموح",
         "upload_type": "نوع التحميل خاطئ",
-        "custom_validator": "حدث خطأ أثناء رفع الملف"
+        "custom_validator": "حدث خطأ أثناء رفع الملف",
+        "blocked_due_to_maximum_failed_login_attempts":"تم قفل الحساب لمدة 30 دقيقة ، حاول مرة أخرى لاحقًا"
     },
     "jobs": {},
     "candidates": {},
@@ -2384,6 +2386,11 @@
     },
     "talent_acquisition": {
         "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
+        "evaluation_results" : "نتائج التقييم",
+        "view_evaluation_forms" : "عرض نماذج التقييم",
+        "view_interview_details" : "عرض تفاصيل المقابلة",
+        "interviews_history_list" :"قائمة تاريخ المقابلات",
+        "interviews_history": "تاريخ المقابلات",
         "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
         "notify_candidate": "اشعار المرشح",
         "add_new_tag": "اضف اشارة جديدة",

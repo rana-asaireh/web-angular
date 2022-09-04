@@ -23,6 +23,13 @@
 		ngbAutofocus
 	>
 	</hyr-button>
-	<hyr-button type="button" classes="btn-primary px-4" (clicked)="submitForm()" [label]="'others.submit' | translate">
+	<hyr-button
+		type="button"
+		(clicked)="submitForm()"
+		[disabled]="!this.formGroup.valid || isLoading"
+		classes="btn-primary px-4"
+		[label]="'others.submit' | translate"
+		[loading]="isLoading"
+	>
 	</hyr-button>
 </div>
