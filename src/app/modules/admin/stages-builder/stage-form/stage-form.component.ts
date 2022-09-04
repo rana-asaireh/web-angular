@@ -21,7 +21,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
-
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-stage-form',
 	templateUrl: './stage-form.component.html',
@@ -315,7 +315,7 @@ export class StageFormComponent implements OnInit {
 					order: 3,
 					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 					allowed_joining_days: this.form.value.allowed_joining_days || [],
-					stage_template: this.templateId,
+					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
 				},
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
