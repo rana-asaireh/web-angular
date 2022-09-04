@@ -146,7 +146,7 @@
 					<a
 						*ngIf="interview.details.address && interview.details.address?.show_on_map"
 						class="text-primary text-decoration-underline-hover cursor-pointer"
-						(click)="openLocationOnMap(interview.details.address)"
+						(click)="locationsService.openLocationOnMap(interview.details.address)"
 					>
 						{{ interview.details.address?.address }}
 					</a>

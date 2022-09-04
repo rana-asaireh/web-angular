@@ -4,10 +4,8 @@ import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { MapComponent } from '@shared/components/map/map.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
-import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
@@ -22,6 +20,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { DAYS_OF_WEEK, EVALUATION_APPROVAL_STATUS, NUMBER_ROUND_2_DIGITS, TIME_ZONES } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -63,6 +62,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private interviewService: InterviewService,
+		public locationsService: LocationsService,
 	) {}
 
 	ngOnInit(): void {
@@ -217,6 +217,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
 		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
+		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +
@@ -326,17 +327,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
 				this.interview?.interviewers?.length;
 		}
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 
 	redirectToJobDetails(): void {
