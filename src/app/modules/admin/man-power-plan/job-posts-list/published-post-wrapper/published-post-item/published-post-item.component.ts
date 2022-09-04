@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { getDifferenceInDays } from '@shared/utilities/dates';
+import { getDifferenceInMS } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -25,7 +25,7 @@ import { apiPaths } from '@shared/api-paths';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -67,12 +67,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.id = this.jobPost._id;
-		if (this.jobPost.extra_details) {
-			this.numberOfDaysOpen = getDifferenceInDays(
-				new Date(this.jobPost.extra_details.expiry_date),
-				new Date(this.jobPost.extra_details.start_date),
-			);
-		}
+		this.calculateNumberOfDayOpen();
+
 		this.init();
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
@@ -321,6 +317,35 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		);
 		if (allShareOptionsOff) {
 			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
+	}
+
+	calculateNumberOfDayOpen(): void {
+		let isPreviousPublishedJobIsActive = false;
+		let publishedActiveDate = new Date();
+		const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+		for (const status of this.jobPost.status_history) {
+			if (status.status.name === JOB_STATUS.PUBLISHED_ACTIVE) {
+				publishedActiveDate = new Date(status.at);
+				isPreviousPublishedJobIsActive = true;
+			} else if (isPreviousPublishedJobIsActive) {
+				this.numberOfDaysOpen += getDifferenceInMS(publishedActiveDate, new Date(status.at));
+				isPreviousPublishedJobIsActive = false;
+			}
+		}
+		if (isPreviousPublishedJobIsActive) {
+			this.numberOfDaysOpen += getDifferenceInMS(publishedActiveDate, new Date());
+		}
+
+		this.numberOfDaysOpen = // if more than 60% of the day passed , ceil the last result , else floor it
+			this.numberOfDaysOpen % MS_PER_DAY >= MS_PER_DAY * 0.6
+				? Math.ceil(this.numberOfDaysOpen / MS_PER_DAY)
+				: Math.floor(this.numberOfDaysOpen / MS_PER_DAY);
+
+		// make open jobs equal 1 when open job
+		if (this.numberOfDaysOpen === 0) {
+			this.numberOfDaysOpen = 1;
 		}
 	}
 }

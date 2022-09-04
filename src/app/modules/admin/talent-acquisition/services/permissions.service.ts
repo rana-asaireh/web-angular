@@ -121,9 +121,7 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				(additionalData as CurrentStage).stage.order !== STAGE_ORDER.UNSUCCESSFUL &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.isRecruiter() ||
-					this.currentUserService.hasPermission(action))
+				(this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action))
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (

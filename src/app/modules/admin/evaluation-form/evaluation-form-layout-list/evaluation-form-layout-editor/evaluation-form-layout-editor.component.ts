@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -22,7 +21,7 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/gene
 })
 export class EvaluationFormLayoutEditorComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	layoutVariables = ['${logo}', '${company_name}', '${content}'];
+	layoutVariables = ['${logo}', '${company_name}', '${content}', '${candidate_name}'];
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
@@ -45,7 +44,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		private location: Location,
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
@@ -84,10 +82,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 
 	editorInputChanged(editorContent: string): void {
 		this.editorContent = editorContent;
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	preview(): void {
