@@ -25,6 +25,7 @@ const routes: Routes = [
 				component: StageFormComponent,
 				canActivate: [CreateGuard],
 			},
+			{ path: 'update/:id/update/:templateId', component: StageFormComponent, canActivate: [EditGuard] },
 		],
 	},
 ];

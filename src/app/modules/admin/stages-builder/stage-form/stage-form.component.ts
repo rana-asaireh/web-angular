@@ -356,6 +356,7 @@ export class StageFormComponent implements OnInit {
 					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
 					allowed_joining_days: this.form.value.allowed_joining_days || [],
+					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
 				},
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(

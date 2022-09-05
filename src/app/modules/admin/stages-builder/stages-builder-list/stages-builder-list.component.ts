@@ -118,7 +118,11 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	onEdit(item: Stage): void {
-		this.router.navigate([`admin/stages-builder/update/${item._id}`]);
+		if (!this.templateId) {
+			this.router.navigate([`admin/stages-builder/update/${item._id}`]);
+		} else {
+			this.router.navigate([`admin/stages-builder/templates/update/${item._id}/update/${this.templateId}`]);
+		}
 	}
 
 	onDragStart(item: any): void {
