@@ -527,7 +527,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isJoiningDateVisible',
 			children: [
-				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+				{
+					classes: 'col-md-7',
+					key: 'joiningDate',
+					placeHolder: 'joining_date',
+					validation: {
+						min: generateDateObject(new Date()),
+					},
+				},
 				{ classes: 'col-md-5', key: 'immediately' },
 			],
 			disabled: false,
@@ -851,6 +858,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplatesList: any;
 	jobQuestionsInfo!: { jobQuestionsList: JobQuestions; term: string };
 	jobExpiryDateSchema: InputBase | undefined;
+	jobJoiningDateSchema: InputBase | undefined;
 	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
@@ -1382,8 +1390,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
+
 				if (jobExpiryDate < new Date()) {
 					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
+				}
+			}
+			if (this.formInitialValue?.joiningDate) {
+				const jobJoiningDate: Date = fromNgbDateToDate(this.formInitialValue.joiningDate);
+
+				if (jobJoiningDate < new Date()) {
+					this.formInitialValue.joiningDate = generateDateObject(new Date(), true);
 				}
 			}
 
@@ -2629,6 +2645,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (field.key === 'jobStartDate') {
 			const minDate = fromNgbDateToDate(event.date);
 			minDate.setDate(minDate.getDate() + 1);
+			if (this.jobJoiningDateSchema && this.jobJoiningDateSchema.validation) {
+				minDate > new Date()
+					? (this.jobJoiningDateSchema.validation.min = {
+							day: minDate.getDate(),
+							month: minDate.getMonth() + 1,
+							year: minDate.getFullYear(),
+					  })
+					: (this.jobJoiningDateSchema.validation.min = {
+							day: new Date().getDate(),
+							month: new Date().getMonth() + 1,
+							year: new Date().getFullYear(),
+					  });
+			}
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
 					? (this.jobExpiryDateSchema.validation.min = {
@@ -2668,6 +2697,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobRequestEndDateSchema = event;
 	}
 
+	jobJoiningDateSchemaCreated(event: any): void {
+		this.jobJoiningDateSchema = event;
+	}
 	get jobDescription(): AbstractControl {
 		return this.form.controls.jobDescription;
 	}
