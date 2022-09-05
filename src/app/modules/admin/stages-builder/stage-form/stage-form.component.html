@@ -174,7 +174,7 @@
 						</div>
 						<div
 							class="d-flex fs-12"
-							*ngIf="!checkListItem.document && checkListItem.input_definition?.type != DYNAMIC_DOCUMENT"
+							*ngIf="!checkListItem.document && checkListItem.input_definition?.type !== DYNAMIC_DOCUMENT"
 						>
 							<span class="mr-2 font-italic">
 								{{ 'settings.stages_builder.variable_name' | translate }}:

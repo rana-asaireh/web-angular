@@ -11,7 +11,7 @@ import { A4_SIZE, PX_TO_CM } from '@shared/constants/general';
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
 }
-declare var CKEDITOR: CKEditor4.Editor;
+declare let CKEDITOR: CKEditor4.Editor;
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',

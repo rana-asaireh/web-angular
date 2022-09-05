@@ -152,7 +152,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	checkSharingOptions(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.socialMediaSettings = data.social_media;
-			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media;
+			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media; // eslint-disable-line  @typescript-eslint/naming-convention
 			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
 				this.isAllShareOptionsOff = true;
 			}

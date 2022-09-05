@@ -65,7 +65,7 @@ export class NgDropdownPanelComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() filterValue: any = null;
 
 	@Output() update = new EventEmitter<any[]>();
-	@Output() scroll = new EventEmitter<{ start: number; end: number }>();
+	@Output() scroll = new EventEmitter<{ start: number; end: number }>(); // eslint-disable-line  @angular-eslint/no-output-native
 	@Output() scrollToEnd = new EventEmitter<void>();
 	@Output() outsideClick = new EventEmitter<void>();
 

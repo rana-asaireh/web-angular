@@ -84,8 +84,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			return '';
 		}
 
-		let timeSlots: { time: string; jobseeker?: string; application?: string }[];
-		timeSlots = interview.time_slots.map((slot: string) => {
+		const timeSlots = interview.time_slots.map((slot: string) => {
 			return { time: slot };
 		});
 		// append the time which is already picked from applications. into the timeslots.

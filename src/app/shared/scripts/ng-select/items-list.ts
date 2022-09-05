@@ -4,7 +4,7 @@ import { NgOption } from './ng-select.types';
 import * as searchHelper from './search-helper';
 import { SelectionModel } from './selection-model';
 import { isDefined, isFunction, isObject } from './value-utils';
-
+/* eslint @typescript-eslint/consistent-type-assertions: 0 */
 type OptionGroups = Map<string | NgOption, NgOption[]>;
 
 export class ItemsList {

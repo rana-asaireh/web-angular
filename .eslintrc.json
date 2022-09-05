@@ -4,6 +4,7 @@
 	"overrides": [
 		{
 			"files": ["*.ts"],
+
 			"parserOptions": {
 				"project": ["tsconfig.json", "e2e/tsconfig.json"],
 				"createDefaultProgram": true
@@ -19,7 +20,7 @@
 					"error",
 					{
 						"type": "element",
-						"prefix": "hyr",
+						"prefix": ["hyr", "ng"],
 						"style": "kebab-case"
 					}
 				],
@@ -33,7 +34,7 @@
 				],
 				"@typescript-eslint/naming-convention": [
 					"error",
-					{ "selector": "variable", "format": ["camelCase", "snake_case"] }
+					{ "selector": "variable", "format": ["camelCase", "snake_case", "UPPER_CASE"] }
 				],
 				"@typescript-eslint/member-delimiter-style": [
 					"off",
@@ -82,7 +83,11 @@
 				],
 				"react/jsx-wrap-multilines": "off",
 				"space-before-function-paren": "off",
-				"space-in-parens": ["off", "never"]
+				"space-in-parens": ["off", "never"],
+				"@typescript-eslint/member-ordering": "off",
+				"@typescript-eslint/ban-types": "off",
+				"prefer-arrow/prefer-arrow-functions": "off",
+				"@typescript-eslint/no-unused-expressions": ["warn", { "allowTernary": true }]
 			}
 		},
 		{
