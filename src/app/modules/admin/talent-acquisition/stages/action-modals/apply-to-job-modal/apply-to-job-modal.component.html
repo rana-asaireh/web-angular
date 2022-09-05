@@ -16,7 +16,8 @@
 	<hyr-button
 		(clicked)="applyToJob()"
 		type="button"
-		[disabled]="!formGroup.valid"
+		[disabled]="!formGroup.valid || isLoading"
+		[loading]="isLoading"
 		classes="btn-primary"
 		label="others.submit"
 	></hyr-button>
