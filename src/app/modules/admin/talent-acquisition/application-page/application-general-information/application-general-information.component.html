@@ -67,9 +67,19 @@
 						>{{ 'job_seeker.last_seen' | translate }}:
 						{{ fields?.last_login_date | localizedDate: 'd MMM, y' }}</span
 					>
-					<span class="text-primary" *ngIf="fields?.uploaded_by">
-						{{ 'talent_acquisition.uploaded_by' | translate }}:
-						{{ fields?.uploaded_by?.name }}
+					<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body mt-1" *ngIf="fields?.uploaded_by">
+						<span>
+							{{
+								'talent_acquisition.' + (fields?.uploaded_by?.is_internal ? 'internal' : 'external')
+									| translate
+							}}
+							-
+							{{
+								'talent_acquisition.' +
+									(fields?.uploaded_by?.source === 'admin' ? 'referred_by' : 'registration_form')
+									| translate: fields.uploaded_by
+							}}
+						</span>
 					</span>
 					<div class="d-flex social-links mt-2">
 						<div *ngFor="let social of socialLinks()">
