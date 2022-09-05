@@ -42,10 +42,19 @@
 			{{ 'job_seeker.last_seen' | translate }}:
 			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}
 		</span>
-		<span class="text-primary fs-14" *ngIf="uploadedBy">
-			{{ 'talent_acquisition.uploaded_by' | translate }}:
-			<!--TODO:: agency will be here when ready-->
-			{{ uploadedBy?.name }}
+		<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">
+			<span>
+				{{
+					'talent_acquisition.' + (jobSeekerData.uploaded_by?.is_internal ? 'internal' : 'external')
+						| translate
+				}}
+				-
+				{{
+					'talent_acquisition.' +
+						(jobSeekerData.uploaded_by?.source === 'admin' ? 'referred_by' : 'registration_form')
+						| translate: jobSeekerData.uploaded_by
+				}}
+			</span>
 		</span>
 		<span class="fs-14 text-body">
 			<span class="text-danger" *ngIf="!jobSeekerData?.completed">
