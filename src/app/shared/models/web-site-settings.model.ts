@@ -63,6 +63,7 @@ export interface WebsiteSettings {
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
 	evaluation_form_score: number;
+	enable_salary_range: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

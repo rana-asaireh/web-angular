@@ -4459,6 +4459,8 @@
         "copyright": "Copyright ©2022- Tadawul Group"
     },
     "technical_settings": {
+        "offer_letters_settings" : "Offer Letters Settings",
+        "enable_salary_range_in_offer_latters" : "Enable Salary Range in Offer Letters",
         "allow_move_to_previous_stage": "Allow move to previous stage",
         "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head": "Scripts to be added to head",

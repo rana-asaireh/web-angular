@@ -5198,6 +5198,8 @@
         }
     },
     "technical_settings": {
+        "offer_letters_settings" : "إعدادات خطابات العرض",
+        "enable_salary_range_in_offer_latters" : "تفعيل نطاق الراتب",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",
