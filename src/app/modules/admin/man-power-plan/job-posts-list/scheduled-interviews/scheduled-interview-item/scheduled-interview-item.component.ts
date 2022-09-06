@@ -52,7 +52,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	canApprove = false;
 	allSubmitted = false;
 	websiteSettings!: WebsiteSettings;
-	timeZoneOffset?: number;
+	timeZoneOffset?: string;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -68,7 +68,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.timeZoneOffset = spacetime.now().offset() / 60;
+		const interviewTimeZoneOffset = spacetime.now().offset() / 60;
+		this.timeZoneOffset =
+			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
@@ -94,11 +96,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
-		const startTime = this.datePipe.transform(time, 'h:mm a', 'GMT+' + this.timeZoneOffset);
+		const startTime = this.datePipe.transform(time, 'h:mm a', 'GMT' + this.timeZoneOffset);
 		const endTimeDateObj = new Date(time);
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
-		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a', 'GMT+' + this.timeZoneOffset);
-		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y', 'GMT+' + this.timeZoneOffset);
+		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a', 'GMT' + this.timeZoneOffset);
+		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y', 'GMT' + this.timeZoneOffset);
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let slotStr = '';
 		if (startTime && endTime && date) {

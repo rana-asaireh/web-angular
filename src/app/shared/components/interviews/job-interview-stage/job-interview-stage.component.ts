@@ -18,10 +18,10 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { DAYS_OF_WEEK, TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DAYS_OF_WEEK, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-
+import spacetime from 'spacetime';
 @Component({
 	selector: 'hyr-job-interview-stage',
 	templateUrl: './job-interview-stage.component.html',
@@ -48,7 +48,6 @@ export class JobInterviewStageComponent implements OnInit {
 	selectedSlot = '';
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
-	TIME_ZONES = TIME_ZONES;
 	interviewAvailableTime: InputBase<any> = new Dropdown({
 		key: 'interviewAvailableTime',
 		value: '',
@@ -61,6 +60,7 @@ export class JobInterviewStageComponent implements OnInit {
 	});
 	localizedDatePipe: LocalizedDatePipe;
 	interviewSlot!: InterviewSlotGET;
+	timeZoneOffset?: string;
 
 	constructor(
 		private jobsService: JobsService,
@@ -123,6 +123,9 @@ export class JobInterviewStageComponent implements OnInit {
 				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
 				this.interview = responseData.docs[0];
 				if (this.interview) {
+					const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
+					this.timeZoneOffset =
+						interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 					this.interviewEndTime = new Date(this.interview.details.time);
 					this.interviewEndTime.setMinutes(
 						this.interviewEndTime.getMinutes() + this.interview.details.duration,

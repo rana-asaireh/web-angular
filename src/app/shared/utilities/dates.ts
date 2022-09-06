@@ -83,11 +83,10 @@ export function UTCToTimezone(
 	addTimezone: boolean = false,
 ): string {
 	// Mon 15 Feb 2022, 05:15 AM
+	const interviewTimeZoneOffset = spacetime.now().offset() / 60;
+	const timeZoneOffset = interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 	return (
-		(localizedDatePipe.transform(
-			utcDate,
-			'EEE d MMM, y  h:mm a',
-			'GMT+' + spacetime.now().offset() / 60,
-		) as string) + (addTimezone ? ` ${timeZone}` : '')
+		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT' + timeZoneOffset) as string) +
+		(addTimezone ? ` ${timeZone}` : '')
 	);
 }

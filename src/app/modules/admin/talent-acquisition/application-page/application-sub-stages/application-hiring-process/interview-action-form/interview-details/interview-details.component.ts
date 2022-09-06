@@ -28,7 +28,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
-	timeZoneOffset?: number;
+	timeZoneOffset?: string;
 
 	constructor(
 		public modalService: NgbModal,
@@ -41,7 +41,9 @@ export class InterviewDetailsComponent implements OnChanges {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.interview && this.interview) {
-			this.timeZoneOffset = spacetime.now().offset() / 60;
+			const interviewTimeZoneOffset = spacetime.now().offset() / 60;
+			this.timeZoneOffset =
+				interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 			if (
 				this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
 				this.interview.details.address &&
