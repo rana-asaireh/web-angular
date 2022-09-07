@@ -101,7 +101,7 @@
 			<ul class="list-unstyled">
 				<li *ngFor="let skill of jobDetails?.preferable?.skills" class="position-relative">
 					<span class="position-absolute mt-1">
-						{{ skill.job_post }}
+						{{ skill?.job_seeker }}
 					</span>
 				</li>
 			</ul>

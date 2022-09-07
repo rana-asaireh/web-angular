@@ -121,6 +121,10 @@ export class JobDetailsComponent implements OnInit {
 					this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
 						translateDropDownField(benefit);
 					});
+					// translate skills
+					this.jobDetails?.preferable?.skills.forEach(skill => {
+						translateDropDownField(skill);
+					});
 				}
 
 				this.jobSeekerJobsService.resetMainInfoArray();
