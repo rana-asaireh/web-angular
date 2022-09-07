@@ -61,7 +61,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() isGenerateNewOfferDisabled = false;
+	@Input() isGenerateNewOfferDisabled = true;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	editorConfig = {
 		readOnly: false,
@@ -143,9 +143,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
 	salaryScale = '';
+	salaryScaleObj: { exist: boolean; from: number; to: number; isSalaryOfferValid: boolean } = {
+		exist: false,
+		from: 0,
+		to: 0,
+		isSalaryOfferValid: false,
+	};
 	offerLettersList!: OfferLetter[];
 	routingDocsList!: RoutingDoc[];
-	salaryChanged: Subject<string> = new Subject<string>();
+	salaryChanged: Subject<any> = new Subject<any>();
 	noBenefits = false;
 	logoFullPath: any;
 	submitted = false;
@@ -292,12 +298,34 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryToBeOfferUpdated(filterText: any): void {
 		if (this.salaryChanged.observers.length === 0) {
 			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
-				this.calculateBenefits(filterQuery);
+				if (this.websiteSettings.enable_salary_range && this.salaryScaleObj.exist) {
+					if (
+						this.salaryScaleObj.from <= parseInt(filterQuery.control.value, 10) &&
+						this.salaryScaleObj.to >= parseInt(filterQuery.control.value, 10)
+					) {
+						this.calculateBenefits(filterQuery);
+						this.isGenerateNewOfferDisabled = false;
+						this.salaryScaleObj.isSalaryOfferValid = true;
+					} else {
+						this.isGenerateNewOfferDisabled = true;
+						if (parseInt(filterQuery.control.value, 10) === 0 || filterQuery.control.value === '') {
+							this.salaryScaleObj.isSalaryOfferValid = true;
+						} else {
+							this.salaryScaleObj.isSalaryOfferValid = false;
+						}
+					}
+				} else {
+					if (parseInt(filterQuery.control.value, 10) === 0 || filterQuery.control.value === '') {
+						this.isGenerateNewOfferDisabled = true;
+						this.salaryScaleObj.isSalaryOfferValid = true;
+					} else {
+						this.calculateBenefits(filterQuery);
+						this.isGenerateNewOfferDisabled = false;
+					}
+				}
 			});
 		}
-		if (filterText.control.valid) {
-			this.salaryChanged.next(filterText);
-		}
+		this.salaryChanged.next(filterText);
 	}
 
 	toggleYearlyBenefits(): void {
@@ -598,13 +626,47 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
 				if (data.range_from && data.range_to) {
+					this.salaryScaleObj = {
+						exist: true,
+						from: data.range_from,
+						to: data.range_to,
+						isSalaryOfferValid: false,
+					};
+					if (this.formGroup.value.salaryToBeOffer) {
+						if (
+							!(
+								this.websiteSettings.enable_salary_range &&
+								this.salaryScaleObj.exist &&
+								this.salaryScaleObj.from <= this.formGroup.value.salaryToBeOffer &&
+								this.salaryScaleObj.to >= this.formGroup.value.salaryToBeOffer
+							)
+						) {
+							this.isGenerateNewOfferDisabled = true;
+							this.salaryScaleObj.isSalaryOfferValid = false;
+						}
+					} else {
+						this.salaryScaleObj.isSalaryOfferValid = true;
+					}
+
 					this.salaryScale = `${data.range_from} - ${data.range_to}`;
 				} else {
 					this.salaryScale = '-';
+					this.salaryScaleObj.exist = false;
+					if (this.formGroup.value.salaryToBeOffer === 0 || this.formGroup.value.salaryToBeOffer === '') {
+						this.isGenerateNewOfferDisabled = true;
+					} else {
+						this.isGenerateNewOfferDisabled = false;
+					}
 				}
 			},
 			() => {
 				this.salaryScale = '-';
+				this.salaryScaleObj.exist = false;
+				if (this.formGroup.value.salaryToBeOffer === 0 || this.formGroup.value.salaryToBeOffer === '') {
+					this.isGenerateNewOfferDisabled = true;
+				} else {
+					this.isGenerateNewOfferDisabled = false;
+				}
 			},
 		);
 	}

@@ -2385,6 +2385,7 @@
         "both":"كلاهما"
     },
     "talent_acquisition": {
+        "the_salary_is_out_of_the_salary_scale" :"الراتب خارج نطاق مقياس سلم الرواتب",
         "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
         "evaluation_results" : "نتائج التقييم",
         "view_evaluation_forms" : "عرض نماذج التقييم",
@@ -5199,7 +5200,7 @@
     },
     "technical_settings": {
         "offer_letters_settings" : "إعدادات خطابات العرض",
-        "enable_salary_range_in_offer_latters" : "تفعيل نطاق الراتب",
+        "enable_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",

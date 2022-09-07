@@ -27,7 +27,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Output() offerApproved = new EventEmitter<boolean>();
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
-	isGenerateNewOfferDisabled = false;
+	isGenerateNewOfferDisabled = true;
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
 	stageToView!: Stage;
