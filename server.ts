@@ -1,6 +1,6 @@
 console.log('at the beginning of server.ts');
 
-import 'zone.js/dist/zone-node';
+import 'zone.js/node';
 
 import { ngExpressEngine } from '@nguniversal/express-engine';
 import * as express from 'express';

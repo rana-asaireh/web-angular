@@ -2,5 +2,5 @@ declare module '*.json' {
 	const value: any;
 	export default value;
 }
-declare var grecaptcha: any;
-declare var FB: any;
+declare let grecaptcha: any;
+declare let FB: any;

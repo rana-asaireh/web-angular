@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { SignaturePad } from 'angular2-signaturepad';
+import { SignaturePadComponent as signaturePad } from '@almothafar/angular-signature-pad';
 import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
@@ -9,12 +9,13 @@ import { FormControl, FormGroup } from '@angular/forms';
 })
 export class SignaturePadComponent implements AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@ViewChild(SignaturePad) signaturePad: SignaturePad | undefined;
+	@ViewChild('signature') public signaturePad: signaturePad | undefined;
 	@Output() drawStarted = new EventEmitter<any>();
 	@Output() drawCompleted = new EventEmitter<any>();
 	signaturePadOptions = {
 		canvasWidth: 420,
 		canvasHeight: 220,
+		backgroundColor: 'white',
 	};
 
 	constructor() {}

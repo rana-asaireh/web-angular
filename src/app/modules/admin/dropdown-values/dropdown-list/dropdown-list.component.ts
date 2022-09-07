@@ -76,14 +76,13 @@ export class DropdownListComponent implements OnInit {
 	}
 
 	openCreatePopup(item?: DropdownItem): void {
-		let nameFields: any;
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: item ? item?.translations?.[language.abbreviation]?.name : '',
 			};
 		});
-		nameFields = {
+		const nameFields = {
 			inputName: 'translations',
 			inputValue: '',
 			fields: translationFields,

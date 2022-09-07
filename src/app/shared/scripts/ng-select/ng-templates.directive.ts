@@ -1,6 +1,6 @@
 import { Directive, ElementRef, Input, OnChanges, TemplateRef } from '@angular/core';
 import { escapeHTML } from './value-utils';
-
+/* eslint @angular-eslint/directive-selector: 0 */
 @Directive({ selector: '[ngItemLabel]' })
 export class NgItemLabelDirective implements OnChanges {
 	@Input() ngItemLabel: any;
@@ -25,7 +25,7 @@ export class NgOptgroupTemplateDirective {
 	constructor(public template: TemplateRef<any>) {}
 }
 
-// eslint-disable-next-line @angular-eslint/directive-selector
+// eslint-disable-next-line@angular-eslint/directive-selector
 @Directive({ selector: '[ng-label-tmp]' })
 export class NgLabelTemplateDirective {
 	constructor(public template: TemplateRef<any>) {}

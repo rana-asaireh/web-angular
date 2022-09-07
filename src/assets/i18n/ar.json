@@ -2894,7 +2894,11 @@
                 "started": "تم البدء"
             }
         },
-		"suggest_interview_date":"اقتراح موعد المقابلة"
+		"suggest_interview_date":"اقتراح موعد المقابلة",
+        "internal":"داخلي",
+        "external":"خارجي",
+        "referred_by":" رشح من قبل {{name}}",
+        "registration_form":"نموذج التسجيل"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",

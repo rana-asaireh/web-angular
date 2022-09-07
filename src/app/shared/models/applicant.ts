@@ -101,6 +101,7 @@ export interface JobSeeker {
 	home_address?: string;
 	custom_fields?: any;
 	country_of_issue: Item;
+	uploaded_by: UploadedBy;
 }
 
 export interface DocumentDetailRequested {
@@ -202,6 +203,9 @@ export interface UploadedBy {
 	user: string;
 	at: Date;
 	name: string;
+	from: string;
+	source: string;
+	is_internal: boolean;
 }
 
 export interface Applicants {
