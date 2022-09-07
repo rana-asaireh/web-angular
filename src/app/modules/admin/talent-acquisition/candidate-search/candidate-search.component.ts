@@ -125,7 +125,7 @@ export class CandidateSearchComponent implements OnInit {
 				...this.filterFormGroupValue,
 			};
 		}
-		this.loadCandidateSubject.next();
+		this.loadCandidateSubject.next({});
 		this.loadCandidates();
 	}
 
