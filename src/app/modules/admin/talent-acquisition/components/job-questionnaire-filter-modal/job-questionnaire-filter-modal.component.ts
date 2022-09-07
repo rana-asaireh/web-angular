@@ -71,6 +71,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 
 	submitQuestionnaireFilter(): void {
 		const filters: JobQuestionsFilter[] = [];
+		// eslint-disable-next-line prefer-const
 		for (let [key, value] of Object.entries(this.formGroup.value)) {
 			if (value && !Array.isArray(value)) {
 				value = [value];
