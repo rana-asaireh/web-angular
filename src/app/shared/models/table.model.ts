@@ -10,4 +10,5 @@ export interface TableCell {
 	HIDDEN?: boolean;
 	isLink?: boolean;
 }
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface TableRow extends Array<TableCell> {}

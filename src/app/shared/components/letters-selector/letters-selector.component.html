@@ -3,7 +3,7 @@
 		class="letter align-items-center d-flex flex-shrink-0 justify-content-center rounded-circle text-white m-1 cursor-pointer"
 		*ngFor="let letter of letters"
 		[ngClass]="{
-			'bg-white text-black': letter != selectedLetter,
+			'bg-white text-black': letter !== selectedLetter,
 			'bg-primary text-white': letter === selectedLetter
 		}"
 		(click)="selectLetter(letter)"

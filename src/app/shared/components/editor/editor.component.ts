@@ -1,17 +1,17 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 // @ts-ignore
-import * as ClassicEditor from '../../scripts/ckeditor.js';
+import * as ClassicEditor from '../../scripts/ckeditor';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
-import { FilesService } from '@shared/services/files.service.js';
-import { apiPaths } from '@shared/api-paths.js';
+import { FilesService } from '@shared/services/files.service';
+import { apiPaths } from '@shared/api-paths';
 import { A4_SIZE, PX_TO_CM } from '@shared/constants/general';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
 }
-declare var CKEDITOR: CKEditor4.Editor;
+declare let CKEDITOR: CKEditor4.Editor;
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
