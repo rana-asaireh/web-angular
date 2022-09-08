@@ -11,8 +11,13 @@ import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-
+import { getPaginationInitials, OFFER_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { FormGroup } from '@angular/forms';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { yearMonthDay } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -41,7 +46,37 @@ export class SharedOfferActionsListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	isSuperAdmin = false;
 	isApproveReasonRequired = false;
-
+	formGroup = new FormGroup({});
+	OfferStatus = OFFER_STATUS;
+	param = { page: 1, status: 2 };
+	date_from: DynamicInput = {
+		key: 'date_from',
+		type: INPUT_BUILDER_TYPES.DATE,
+		label: 'date from',
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	date_to: DynamicInput = {
+		key: 'date_to',
+		type: INPUT_BUILDER_TYPES.DATE,
+		label: 'date to',
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	job_title: DynamicInput | undefined;
+	status: DynamicInput = {
+		key: 'status',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'Status',
+		options: Object.entries(this.OfferStatus).map(([key, val]) => {
+			return {
+				_id: val + '',
+				option: key,
+			};
+		}),
+	};
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -49,13 +84,18 @@ export class SharedOfferActionsListComponent implements OnInit {
 		public translateService: TranslateService,
 		private userService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private jobListService: JobPostListService,
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.getSharedOffersList();
+		this.getSharedOffersList(this.param);
+		this.jobTitleList();
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
+		this.status.answer = [this.OfferStatus.PENDING + ''];
 	}
 
 	checkIfReasonRequired(): void {
@@ -71,10 +111,12 @@ export class SharedOfferActionsListComponent implements OnInit {
 		});
 	}
 
-	getSharedOffersList(page: number = 1): void {
-		this.applicationDetailService.sharedOffersList({ page }).subscribe((data: SharedOffersModels) => {
+	getSharedOffersList(param: object): void {
+		console.log(this.activatedRoute.snapshot.queryParams);
+		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
 			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
+			console.log(this.sharedOffersList);
 		});
 	}
 
@@ -91,7 +133,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 			delete approveData.reason;
 		}
 		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(() => {
-			this.getSharedOffersList();
+			this.getSharedOffersList(this.param);
 			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
@@ -142,7 +184,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 				offerId,
 			})
 			.subscribe(() => {
-				this.getSharedOffersList();
+				this.getSharedOffersList(this.param);
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
 					{
@@ -151,7 +193,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 					},
 				);
 
-				this.getSharedOffersList();
+				this.getSharedOffersList(this.param);
 			});
 	}
 
@@ -169,6 +211,40 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getSharedOffersList(this.pagination.page);
+		this.param = { ...this.param, page: this.pagination.page };
+		this.getSharedOffersList(this.param);
+	}
+
+	changeQuery(event: any): void {
+		console.log(event);
+		// if(event.event.id === undefined){
+		// 	event.
+		// }
+
+		this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event.event.date) };
+		this.getSharedOffersList(this.param);
+	}
+	jobTitleList(event?: any): void {
+		this.jobListService.getJobTitles({ term: event?.data?.term || '' }).subscribe((data: any) => {
+			if (data.docs.length) {
+				this.job_title = {
+					key: 'job_title',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					label: 'Job Title',
+					options: data.docs.map((option: { title: string }) => {
+						return {
+							_id: option.title,
+							option: option.title,
+						};
+					}),
+				};
+			}
+		});
+	}
+	viewProfile(userId: string): void {
+		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
+	}
+	viewJobDetails(jobId: string): void {
+		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
 }
