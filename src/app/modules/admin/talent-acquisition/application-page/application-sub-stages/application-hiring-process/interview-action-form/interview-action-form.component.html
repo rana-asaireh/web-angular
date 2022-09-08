@@ -86,15 +86,25 @@
 				{{ 'talent_acquisition.number_of_selected_interviewees' | translate }} {{ selectedInterviewees }}
 			</p>
 		</div>
-		<hyr-form-input
-			[input]="interviewersDropdown"
-			[form]="interviewForm"
-			class="mb-3 w-100 px-0"
-			[ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }"
-			(dropdownCleared)="interviewersDropdownCleared()"
-			(dropDownSearch)="interviewersDropdownSearched($event)"
-			(dropdownChanged)="interviewersDropdownChanged()"
-		></hyr-form-input>
+		<div class="row" [ngClass]="{ 'col-12': activeInterview, 'col-md-6': !activeInterview }">
+			<hyr-form-input
+				[input]="interviewersDropdown"
+				[form]="interviewForm"
+				class="mb-3 w-100 px-0"
+				[ngClass]="{ 'col-12': !activeInterview, 'col-sm-6': activeInterview }"
+				(dropdownCleared)="interviewersDropdownCleared()"
+				(dropDownSearch)="interviewersDropdownSearched($event)"
+				(dropdownChanged)="interviewersDropdownChanged()"
+			></hyr-form-input>
+			<div *ngIf="activeInterview" class="d-flex justify-content-end align-items-center col-sm-6">
+				<hyr-button
+					label="talent_acquisition.interviews_history"
+					(clicked)="openInterviewHistoryModal()"
+					classes="btn-sm text-capitalize btn-primary mt-2"
+				></hyr-button>
+			</div>
+		</div>
+
 		<div class="d-flex flex-wrap px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
 			<p class="w-50 font-weight-bold">
 				{{ 'talent_acquisition.interviewer' | translate }}
