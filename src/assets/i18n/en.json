@@ -3054,8 +3054,14 @@
         "internal":"Internal",
         "external":"External",
         "referred_by":"Referred by {{name}}",
-        "registration_form":"Registration Form"
-    },
+        "registration_form":"Registration Form",
+        "date_from":"Date From",
+        "date_to": "Date to",
+        "accepted":"Accepted",
+        "view_cv": "View CV",
+        "view_profile":"View Profile"
+
+     },
     "candidate_search": {
         "show_job_details": "Show job details",
         "all_candidates": "All candidates",

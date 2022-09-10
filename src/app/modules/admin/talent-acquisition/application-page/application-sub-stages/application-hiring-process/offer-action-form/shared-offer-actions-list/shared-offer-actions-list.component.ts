@@ -52,30 +52,38 @@ export class SharedOfferActionsListComponent implements OnInit {
 	date_from: DynamicInput = {
 		key: 'date_from',
 		type: INPUT_BUILDER_TYPES.DATE,
-		label: 'date from',
+		label: 'date',
+		placeholder: 'date_from',
 		config: {
-			hideTopLabel: true,
+			translationsPrefix: 'talent_acquisition',
 		},
 	};
 	date_to: DynamicInput = {
 		key: 'date_to',
 		type: INPUT_BUILDER_TYPES.DATE,
-		label: 'date to',
+		label: 'date_to',
+		placeholder: 'date_to',
 		config: {
 			hideTopLabel: true,
+			translationsPrefix: 'talent_acquisition',
 		},
 	};
 	job_title: DynamicInput | undefined;
 	status: DynamicInput = {
 		key: 'status',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		label: 'Status',
-		options: Object.entries(this.OfferStatus).map(([key, val]) => {
-			return {
-				_id: val + '',
-				option: key,
-			};
-		}),
+		label: 'status',
+		options: Object.entries(this.OfferStatus)
+			.filter((_, value) => value !== this.OfferStatus.WAITING)
+			.map(([key, val]) => {
+				return {
+					_id: val + '',
+					option: key.toLowerCase(),
+				};
+			}),
+		config: {
+			translationsPrefix: 'talent_acquisition',
+		},
 	};
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -221,7 +229,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		// 	event.
 		// }
 
-		this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event.event.date) };
+		this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) || '' };
 		this.getSharedOffersList(this.param);
 	}
 	jobTitleList(event?: any): void {
@@ -230,7 +238,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 				this.job_title = {
 					key: 'job_title',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					label: 'Job Title',
+					label: 'talent_acquisition.job_title',
 					options: data.docs.map((option: { title: string }) => {
 						return {
 							_id: option.title,
@@ -246,5 +254,8 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 	viewJobDetails(jobId: string): void {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
+	}
+	downloadCv(fileName: string): void {
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
 	}
 }
