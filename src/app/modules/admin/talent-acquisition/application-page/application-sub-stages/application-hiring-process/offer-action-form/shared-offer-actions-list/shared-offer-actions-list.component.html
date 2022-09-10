@@ -85,7 +85,9 @@
 						</div>
 						<div class="d-flex flex-md-column py-2 py-md-0">
 							<span class="text-headings">{{ 'talent_acquisition.time' | translate }} </span>
-							<span class="ml-2 ml-md-0">Time data</span>
+							<span class="ml-2 ml-md-0">{{
+								findMoveToOfferStageTime(sharedOffer) | localizedDate: 'h:mm:ss a z'
+							}}</span>
 						</div>
 					</div>
 					<div class="border-left pl-4 col-12 col-md-2">

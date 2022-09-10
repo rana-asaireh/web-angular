@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SharedOffersModels } from '@shared/models/shared-offers.model';
+import { SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
@@ -16,7 +16,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -94,7 +94,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobListService: JobPostListService,
 		private router: Router,
-		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -120,11 +119,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	getSharedOffersList(param: object): void {
-		console.log(this.activatedRoute.snapshot.queryParams);
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
 			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
-			console.log(this.sharedOffersList);
 		});
 	}
 
@@ -224,11 +221,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	changeQuery(event: any): void {
-		console.log(event);
-		// if(event.event.id === undefined){
-		// 	event.
-		// }
-
 		this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) || '' };
 		this.getSharedOffersList(this.param);
 	}
@@ -257,5 +249,11 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 	downloadCv(fileName: string): void {
 		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+	}
+	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
+		const offerStage = sharedOffer.job_application.stages?.find(stage => {
+			return stage.stage === sharedOffer.stage;
+		});
+		return offerStage?.at;
 	}
 }

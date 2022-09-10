@@ -31,6 +31,7 @@ export interface SharedOffersModel {
 	job_application: Applicant;
 	org_structure: string;
 	recruiter: any[];
+	stage: string;
 }
 
 export interface SharedOffersModels extends PaginatedResponse {
