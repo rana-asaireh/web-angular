@@ -49,6 +49,12 @@
 								onOrgStructureLevelUnitRemoved(selectedOrgStructure.levels[i], i)
 						"
 					></hyr-form-input>
+					<div class="d-flex mt-1 visibility-input-container" *ngIf="enableVisibiltyBoxOrgStructureUnits">
+						<hyr-form-input
+							[input]="orgStructureVisibilityLevels[i]"
+							[form]="visibilityOrgStructureLevels"
+						></hyr-form-input>
+					</div>
 				</div>
 			</ng-container>
 			<div class="d-flex flex-wrap align-items-center w-100" *ngIf="isFullDetails">

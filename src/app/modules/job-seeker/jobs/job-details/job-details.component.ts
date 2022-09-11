@@ -54,6 +54,7 @@ export class JobDetailsComponent implements OnInit {
 	canApply = false;
 	canShare = false;
 	isAllShareOptionsOff = false;
+	orgStructureUnitsName = '';
 	encodeURIComponent = encodeURIComponent;
 
 	ngOnInit(): void {
@@ -329,5 +330,15 @@ export class JobDetailsComponent implements OnInit {
 				this.isAllShareOptionsOff = true;
 			}
 		}
+	}
+	getOrgStructureUnitsName(): string {
+		let orgStructureUnits = '';
+		this.jobDetails.basic_details?.org_structure_units?.forEach(unit => {
+			if (this.jobDetails.hidden_fields?.org_structure_units?.includes(unit._id)) {
+				orgStructureUnits += unit?.name + ' , ';
+			}
+		});
+		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
+		return orgStructureUnits;
 	}
 }
