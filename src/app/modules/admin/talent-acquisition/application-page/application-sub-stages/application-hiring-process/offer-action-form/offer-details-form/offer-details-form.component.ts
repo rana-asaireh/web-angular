@@ -143,11 +143,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelInputs: any = [];
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
-	salaryScaleObject: { label: string; from: number; to: number; showSalaryOutofRangeWarning: boolean } = {
+	salaryScale: { label: string; from: number; to: number; showSalaryOutOfRangeWarning: boolean } = {
 		label: '-',
 		from: 0,
 		to: 0,
-		showSalaryOutofRangeWarning: false,
+		showSalaryOutOfRangeWarning: false,
 	};
 
 	offerLettersList!: OfferLetter[];
@@ -299,21 +299,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryToBeOfferUpdated(filterText: any): void {
 		if (this.salaryChanged.observers.length === 0) {
 			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
-				if (this.isSalaryRangeEnabledAndExists()) {
-					const isSalaryOutOfRange = this.isSalaryOutOfRange(filterQuery.control.value);
-					this.salaryScaleObject.showSalaryOutofRangeWarning = isSalaryOutOfRange;
-					if (!isSalaryOutOfRange) {
-						this.calculateBenefits(filterQuery);
-					} else {
-						this.salaryScaleObject.showSalaryOutofRangeWarning = filterQuery.control.valid;
-					}
+				const filterControl = filterQuery.control;
+				const filterControlValidation = filterControl.valid;
+				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
+					const isSalaryOutOfRange = this.isOutOfRange(
+						filterControl.value,
+						this.salaryScale.from,
+						this.salaryScale.to,
+					);
+					this.salaryScale.showSalaryOutOfRangeWarning = isSalaryOutOfRange;
+					isSalaryOutOfRange
+						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
+						: this.calculateBenefits(filterQuery);
 					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
 					}
-					this.isGenerateNewOfferDisabled = !filterQuery.control.valid;
-					this.salaryScaleObject.showSalaryOutofRangeWarning = false;
+					this.isGenerateNewOfferDisabled = !filterControlValidation;
+					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
 		}
@@ -597,7 +601,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	salaryScaleLevelChanged(): void {
-		this.salaryScaleObject.label = '-';
+		this.resetSalaryScale();
 		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
 			.map((selectedUnit: any) => selectedUnit.name)
 			.filter(unit => unit) as string[];
@@ -621,20 +625,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
 				if (data.range_from && data.range_to) {
-					this.salaryScaleObject = {
+					this.salaryScale = {
 						label: `${data.range_from} - ${data.range_to}`,
 						from: data.range_from,
 						to: data.range_to,
-						showSalaryOutofRangeWarning: false,
+						showSalaryOutOfRangeWarning: false,
 					};
 					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
 				} else {
-					this.salaryScaleObject.label = '-';
+					this.resetSalaryScale();
 					this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
 				}
 			},
 			() => {
-				this.salaryScaleObject.label = '-';
+				this.resetSalaryScale();
 				this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
 			},
 		);
@@ -900,12 +904,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getRoutingDocs(event.data.term);
 	}
 
-	isSalaryOutOfRange(salary: string): boolean {
+	isOutOfRange(salary: string, from: number, to: number): boolean {
 		const salaryInteger = parseInt(salary, 10);
-		return !(this.salaryScaleObject.from <= salaryInteger && this.salaryScaleObject.to >= salaryInteger);
+		return !(from <= salaryInteger && to >= salaryInteger);
 	}
 
-	isSalaryRangeEnabledAndExists(): boolean {
-		return this.websiteSettings.enable_salary_range && this.salaryScaleObject.label !== '-';
+	resetSalaryScale(): void {
+		this.salaryScale = {
+			label: '-',
+			from: 0,
+			to: 0,
+			showSalaryOutOfRangeWarning: false,
+		};
 	}
 }
