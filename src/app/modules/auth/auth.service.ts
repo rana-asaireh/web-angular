@@ -9,7 +9,7 @@ import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
-
+import { throwError } from 'rxjs';
 @Injectable({
 	providedIn: 'root',
 })
@@ -26,6 +26,7 @@ export class AuthService {
 	 * Submit login request to get user data
 	 * @return Observable
 	 */
+
 	login(loginData: any): Observable<any> {
 		return this.http
 			.post(
@@ -114,7 +115,7 @@ export class AuthService {
 	 *  Submit a create jobseeker request
 	 * @return Observable
 	 */
-	signupJobseeker(params: {}): Observable<any> {
+	signupJobseeker(params: any): Observable<any> {
 		return this.http.post(apiPaths.auth.signupJobseeker, params);
 	}
 
@@ -372,7 +373,7 @@ export class AuthService {
 					}),
 				);
 		} else {
-			return Observable.throw(new Error('userId and token is not valid'));
+			return throwError(new Error('userId and token is not valid'));
 		}
 	}
 }

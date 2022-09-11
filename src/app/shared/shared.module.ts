@@ -85,7 +85,7 @@ import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fie
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
-import { SignaturePadModule } from 'angular2-signaturepad';
+import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
@@ -206,7 +206,7 @@ const components = [
 		CKEditorModule,
 		NgbNavModule,
 		NgbCollapseModule,
-		SignaturePadModule,
+		AngularSignaturePadModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

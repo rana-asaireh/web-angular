@@ -4,7 +4,7 @@ import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HIDDEN_FIELDS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
@@ -209,8 +209,7 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	openAnalyticsDetailsModal($event: any, api: string): void {
-		let analyticsDetailsModalReference: NgbModalRef | null;
-		analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
+		const analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
 			size: 'lg',
 			centered: true,
 		});

@@ -1,5 +1,5 @@
 <hyr-form-input
-	*ngIf="inputData && inputData.type != inputBuilderTypes.DROPDOWN_VALUES"
+	*ngIf="inputData && inputData.type !== inputBuilderTypes.DROPDOWN_VALUES"
 	[input]="inputSchema"
 	[form]="formGroup"
 	(dateUpdated)="dateUpdated($event, inputData)"
