@@ -62,6 +62,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isGenerateNewOfferDisabled = true;
+	@Input() isGeneratingNewOfferLabel = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	editorConfig = {
 		readOnly: false,
@@ -682,6 +683,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
+			this.isGenerateNewOfferDisabled = true;
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,
 				document: this.currentOfferLetter?.document,
