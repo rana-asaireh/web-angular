@@ -275,21 +275,6 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
-	newDynamicRegistrationForm: DynamicInput = {
-		key: 'dynamic_registration_form',
-		label: 'technical_settings.show_dynamic_registration_form',
-		validations: {
-			exists: true,
-		},
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: true,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
 	addJob: DynamicInput = {
 		key: 'add_job',
 		label: 'technical_settings.add_job',
@@ -604,7 +589,6 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
-			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
@@ -781,7 +765,6 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
-				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
