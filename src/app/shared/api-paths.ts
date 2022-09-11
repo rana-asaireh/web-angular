@@ -720,4 +720,8 @@ export const apiPaths = {
 	integrations: {
 		bayanati: `${environment.apiPath}/integrations/bayanati`,
 	},
+	notifications: {
+		getAll: `${environment.apiPath}/notifications`,
+		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
+	},
 };

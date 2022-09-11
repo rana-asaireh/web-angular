@@ -1218,6 +1218,12 @@
             "sms_enabled": "SMS Enabled",
             "sms_template_updated_successfully": "SMS Template updated successfully!"
         },
+        "notification_templates": {
+            "notification_templates": "Notification Templates",
+            "notification_template_updated_successfully": "Notification template updated successfully",
+            "template_editor_hint": "Template Variables that can be used in the Notification: Example: ${variable}",
+            "notification_title": "Title"
+        },
         "internal_benchmarking": {
             "internal_benchmarking": "Internal Benchmarking",
             "basic": "Basic ({{currency}})",

@@ -32,6 +32,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		email_variables: [],
 		email_enabled: true,
 	};
+	@Input() isNotification = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<EmailTemplate>();
 	editorContent = '';
@@ -40,7 +41,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
-		placeholder: 'settings.email_templates.subject',
 		validation: {
 			required: true,
 		},
@@ -78,13 +78,41 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	initForm(): void {
 		if (this.formGroup) {
-			if (!this.formGroup.controls.subject) {
-				this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+			this.formGroup.removeControl('subject');
+			this.formGroup.removeControl('email_enabled');
+			this.formGroup.removeControl('notification_title');
+			this.formGroup.removeControl('notification_enabled');
+			if (this.isNotification) {
+				this.initNotificationForm();
+			} else {
+				this.initEmailForm();
 			}
+		}
+	}
 
-			if (!this.formGroup.controls.email_enabled) {
-				this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.emailEnabled));
-			}
+	initEmailForm(): void {
+		if (!this.formGroup.controls.subject) {
+			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+		}
+
+		if (!this.formGroup.controls.email_enabled) {
+			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.emailEnabled));
+		}
+	}
+
+	initNotificationForm(): void {
+		if (!this.formGroup.controls.notification_title) {
+			this.subject.key = 'notification_title';
+			this.subject.label = 'settings.notification_templates.notification_title';
+			this.formGroup.addControl('notification_title', this.inputsGenerator.generateFormControl(this.subject));
+		}
+
+		if (!this.formGroup.controls.notification_enabled) {
+			this.emailEnabled.key = 'notification_enabled';
+			this.formGroup.addControl(
+				'notification_enabled',
+				this.inputsGenerator.generateFormControl(this.emailEnabled),
+			);
 		}
 	}
 
@@ -95,7 +123,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	fillFormData(): void {
 		this.formGroup.controls.subject?.patchValue(this.emailData.subject);
 		this.formGroup.controls.email_enabled?.patchValue(!!this.emailData.email_enabled);
-		this.editorContent = this.emailData.content;
+		this.formGroup.controls.notification_title?.patchValue(this.emailData.notification_title);
+		this.formGroup.controls.notification_enabled?.patchValue(!!this.emailData.notification_enabled);
+		if (this.isNotification) {
+			this.editorContent = this.emailData.notification_content || '';
+		} else {
+			this.editorContent = this.emailData.content;
+		}
 		this.emailTemplateVariables = this.emailData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
@@ -136,6 +170,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 						subject: res.subject,
 						content: res.content,
 						email_enabled: res.email_enabled,
+						notification_enabled: res.notification_enabled,
+						notification_title: res.notification_title,
+						notification_content: res.notification_content,
 					});
 				});
 			})
@@ -152,9 +189,12 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			name: this.emailData.name,
 			variables: [...this.emailData.email_variables],
 			lang: this.emailData.lang,
-			subject: this.formGroup.value.subject,
+			subject: this.formGroup.value?.subject,
 			content: this.editorContent,
-			email_enabled: this.formGroup.controls.email_enabled.value,
+			email_enabled: this.formGroup.controls.email_enabled?.value,
+			notification_enabled: this.formGroup.controls.notification_enabled?.value,
+			notification_title: this.formGroup.controls.notification_title?.value,
+			notification_content: this.editorContent,
 		});
 	}
 }

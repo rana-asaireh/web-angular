@@ -19,6 +19,7 @@
 		(clicked)="modal.dismiss(false)"
 		[label]="'others.cancel' | translate"
 		ngbAutofocus
+		*ngIf="showCancelButton"
 	>
 	</hyr-button>
 	<hyr-button

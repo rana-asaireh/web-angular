@@ -11,10 +11,11 @@
 		</div>
 		<div class="d-flex align-items-center justify-content-center">
 			<span
+				*ngIf="canSeeNotifications"
 				class="icon material-icons clickable p-2 rounded-circle bg-body fs-32 position-relative"
 				(click)="showNotificationPanelClicked.emit()"
 			>
-				<div class="rounded-circle position-absolute bg-success p-1"></div>
+				<div *ngIf="hasUnseenNotifications" class="rounded-circle position-absolute bg-success p-1"></div>
 				notifications
 			</span>
 			<div class="seperator"></div>

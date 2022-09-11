@@ -52,6 +52,22 @@
 						</hyr-sms-template-editor-form>
 					</ng-template>
 				</li>
+				<li ngbNavItem>
+					<a ngbNavLink>
+						{{ 'settings.notification_templates.notification_templates' | translate }}
+					</a>
+					<ng-template ngbNavContent>
+						<hyr-email-templates-editor-form
+							[formGroup]="formGroup"
+							[emailData]="selectedEmailData"
+							[isLoading]="isLoading"
+							[canResetEmail]="false"
+							(formSubmitted)="submitNotificationTemplate($event)"
+							[isNotification]="true"
+						>
+						</hyr-email-templates-editor-form>
+					</ng-template>
+				</li>
 			</ul>
 			<div [ngbNavOutlet]="nav"></div>
 		</div>

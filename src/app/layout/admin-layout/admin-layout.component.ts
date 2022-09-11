@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { USER_TYPES } from '@shared/constants/users';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-admin-layout',
@@ -7,7 +9,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AdminLayoutComponent implements OnInit {
 	isNotificationPanelShown = false;
-	constructor() {}
+	canSeeNotifications = false;
+	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.canSeeNotifications =
+			this.currentUserService.isCurrentUserLoggedIn() &&
+			this.currentUserService.getUserData().user.type !== USER_TYPES.JOB_SEEKER;
+	}
 }

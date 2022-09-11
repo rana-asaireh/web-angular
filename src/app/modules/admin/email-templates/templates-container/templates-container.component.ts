@@ -112,6 +112,36 @@ export class TemplatesContainerComponent implements OnInit {
 		);
 	}
 
+	submitNotificationTemplate(emailTemplateData: EmailTemplate): void {
+		this.isLoading = true;
+		const request = {
+			...this.selectedEmailData,
+			notification_enabled: emailTemplateData.notification_enabled,
+			notification_title: emailTemplateData.notification_title,
+			notification_content: emailTemplateData.notification_content,
+		};
+		this.emailTemplatesService.update(request).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						'settings.notification_templates.notification_template_updated_successfully',
+					),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				);
+				this.isLoading = false;
+				this.getEmailTemplatesList();
+				this.getEmailTemplateDetails(emailTemplateData._id);
+			},
+			error => {
+				this.isLoading = false;
+				this.toastService.show(this.translateService.instant(error?.error?.message), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
+
 	resetAllTemplates(): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.header = this.translateService.instant(
