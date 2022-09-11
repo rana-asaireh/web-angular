@@ -79,7 +79,7 @@
 						></hyr-form-input>
 						<label
 							class="text-warning fs-13 my-2"
-							*ngIf="salaryScaleObj.exist && !salaryScaleObj.isSalaryOfferValid"
+							*ngIf="salaryScaleObj.exist && salaryScaleObj.showSalaryOutofRangeWarning"
 						>
 							{{ 'talent_acquisition.the_salary_is_out_of_the_salary_scale' | translate }}
 						</label>
