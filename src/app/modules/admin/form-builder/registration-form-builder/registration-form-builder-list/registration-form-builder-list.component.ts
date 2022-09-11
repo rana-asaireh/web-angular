@@ -63,7 +63,6 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 				this.selectedForms = registrationFormsList.filter((form: RegistrationForm) => {
 					return form.selected;
 				});
-				console.log(this.selectedForms);
 			});
 	}
 
