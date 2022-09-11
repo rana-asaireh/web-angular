@@ -143,13 +143,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelInputs: any = [];
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
-	salaryScale = '';
-	salaryScaleObj: { exist: boolean; from: number; to: number; showSalaryOutofRangeWarning: boolean } = {
-		exist: false,
+	salaryScaleObject: { label: string; from: number; to: number; showSalaryOutofRangeWarning: boolean } = {
+		label: '-',
 		from: 0,
 		to: 0,
 		showSalaryOutofRangeWarning: false,
 	};
+
 	offerLettersList!: OfferLetter[];
 	routingDocsList!: RoutingDoc[];
 	salaryChanged: Subject<any> = new Subject<any>();
@@ -301,11 +301,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				if (this.isSalaryRangeEnabledAndExists()) {
 					const isSalaryOutOfRange = this.isSalaryOutOfRange(filterQuery.control.value);
-					this.salaryScaleObj.showSalaryOutofRangeWarning = isSalaryOutOfRange;
+					this.salaryScaleObject.showSalaryOutofRangeWarning = isSalaryOutOfRange;
 					if (!isSalaryOutOfRange) {
 						this.calculateBenefits(filterQuery);
 					} else {
-						this.salaryScaleObj.showSalaryOutofRangeWarning = filterQuery.control.valid;
+						this.salaryScaleObject.showSalaryOutofRangeWarning = filterQuery.control.valid;
 					}
 					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
@@ -313,7 +313,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						this.calculateBenefits(filterQuery);
 					}
 					this.isGenerateNewOfferDisabled = !filterQuery.control.valid;
-					this.salaryScaleObj.showSalaryOutofRangeWarning = false;
+					this.salaryScaleObject.showSalaryOutofRangeWarning = false;
 				}
 			});
 		}
@@ -597,6 +597,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	salaryScaleLevelChanged(): void {
+		this.salaryScaleObject.label = '-';
 		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
 			.map((selectedUnit: any) => selectedUnit.name)
 			.filter(unit => unit) as string[];
@@ -620,23 +621,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
 				if (data.range_from && data.range_to) {
-					this.salaryScaleObj = {
-						exist: true,
+					this.salaryScaleObject = {
+						label: `${data.range_from} - ${data.range_to}`,
 						from: data.range_from,
 						to: data.range_to,
 						showSalaryOutofRangeWarning: false,
 					};
 					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
-					this.salaryScale = `${data.range_from} - ${data.range_to}`;
 				} else {
-					this.salaryScale = '-';
-					this.salaryScaleObj.exist = false;
+					this.salaryScaleObject.label = '-';
 					this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
 				}
 			},
 			() => {
-				this.salaryScale = '-';
-				this.salaryScaleObj.exist = false;
+				this.salaryScaleObject.label = '-';
 				this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
 			},
 		);
@@ -904,10 +902,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	isSalaryOutOfRange(salary: string): boolean {
 		const salaryInteger = parseInt(salary, 10);
-		return !(this.salaryScaleObj.from <= salaryInteger && this.salaryScaleObj.to >= salaryInteger);
+		return !(this.salaryScaleObject.from <= salaryInteger && this.salaryScaleObject.to >= salaryInteger);
 	}
 
 	isSalaryRangeEnabledAndExists(): boolean {
-		return this.websiteSettings.enable_salary_range && this.salaryScaleObj.exist;
+		return this.websiteSettings.enable_salary_range && this.salaryScaleObject.label !== '-';
 	}
 }

@@ -504,7 +504,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	enableSalaryRangeInOffers: DynamicInput = {
 		key: 'enable_salary_range',
-		label: 'technical_settings.enable_salary_range_in_offer_latters',
+		label: 'technical_settings.prevent_salary_range_in_offer_latters',
 		validations: {
 			exists: true,
 		},
