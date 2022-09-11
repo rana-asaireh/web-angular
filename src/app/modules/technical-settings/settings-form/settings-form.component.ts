@@ -502,7 +502,7 @@ export class SettingsFormComponent implements OnInit {
 			pattern: URL_REGEX,
 		},
 	};
-	enableSalaryRangeInOffers: DynamicInput = {
+	preventSalaryRangeInOffers: DynamicInput = {
 		key: 'enable_salary_range',
 		label: 'technical_settings.prevent_salary_range_in_offer_latters',
 		validations: {
