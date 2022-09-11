@@ -7,11 +7,12 @@ import { ExternalShare } from '@shared/models/job-post.model';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',

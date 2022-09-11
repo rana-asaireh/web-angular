@@ -6,7 +6,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { PROFILE_FIELD_TYPES } from '@shared/constants';
+import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-professional-information',

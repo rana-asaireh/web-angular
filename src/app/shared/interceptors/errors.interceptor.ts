@@ -3,9 +3,9 @@ import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
+import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -15,7 +15,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 			this.translateService = this.injector.get(TranslateService);
 		});
 	}
-
+	hasTranslation(key: string): boolean {
+		const translation = this.translateService?.instant(key);
+		return translation !== key && translation !== '';
+	}
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		let suppressErrors = false;
 		// do not send suppressErrors param to backend, we need to use it here only
@@ -25,12 +28,29 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = error?.error?.message || '';
+					if (errorMessage) {
+						errorMessage =
+							this.translateService?.instant(
+								this.hasTranslation('validation.' + error?.error?.message)
+									? 'validation.' + error?.error?.message
+									: error?.error?.message,
+							) || '';
+					}
+
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
 							if (index <= 2) {
 								errorMessage +=
-									'<br>' + (index + 1) + '. ' + this.translateService?.instant(er?.msg || '');
+									'<br>' +
+									(index + 1) +
+									'. ' +
+									this.translateService?.instant(
+										this.hasTranslation('validation.' + er?.msg)
+											? 'validation.' + er?.msg
+											: er?.msg,
+										{ value: er?.value },
+									);
 							}
 							return;
 						});

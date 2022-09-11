@@ -3,18 +3,20 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import {
+	Category,
+	Criterion,
 	EvaluationFormGetModel,
 	EvaluationMarkingCriterion,
 	RecommendationOption,
 } from '@shared/models/evaluation-forms.model';
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -289,13 +291,18 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;
+		categories.forEach((category: Category, index: number) => {
+			category._id = index + '';
+			category.criteria.forEach((criterea: Criterion, criIndex: number) => {
+				criterea._id = index + '_' + criIndex;
+			});
+		});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
-
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;

@@ -3,14 +3,6 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import {
-	DROPDOWN_VALUES_SECTIONS_ROUTES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	getPaginationInitials,
-	TOAST_DEFAULT_DELAY,
-	LIMIT_1000,
-	LIMIT_10,
-} from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
 import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
@@ -20,6 +12,13 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	LIMIT_10,
+	LIMIT_1000,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-list',

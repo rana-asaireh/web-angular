@@ -5,8 +5,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
-import { HIDDEN_FIELDS } from '@shared/constants';
+import { HIDDEN_FIELDS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',

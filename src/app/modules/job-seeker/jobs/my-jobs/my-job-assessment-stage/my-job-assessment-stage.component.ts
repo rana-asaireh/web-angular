@@ -4,13 +4,14 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS, TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
+import { TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-my-job-assessment-stage',

@@ -5,8 +5,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Profile } from '@shared/models/profile.model';
 import { FormArray } from '@angular/forms';
 import { ProfileService } from '../../../services/profile.service';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-edit-custom-profile-section-modal',

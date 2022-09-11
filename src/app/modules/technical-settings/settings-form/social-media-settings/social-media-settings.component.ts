@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-social-media-settings',

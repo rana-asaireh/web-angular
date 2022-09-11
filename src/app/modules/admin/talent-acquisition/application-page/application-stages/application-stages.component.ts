@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 
@@ -10,6 +10,7 @@ import { Stage } from '@shared/models/stages.model';
 export class ApplicationStagesComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() stages: Stage[] = [];
+	@Output() stageToViewChange = new EventEmitter();
 
 	constructor() {}
 

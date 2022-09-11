@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
@@ -11,6 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -115,6 +115,7 @@ export class SalaryRangeComponent implements OnInit {
 		const modalReference = this.modalService.open(SubmitSalaryRangeComponent, {
 			size: 'lg',
 		});
+		modalReference.componentInstance.title = 'settings.offer_settings.add_salary_range';
 		modalReference.result.then(
 			() => {
 				modalReference.close();
@@ -128,6 +129,7 @@ export class SalaryRangeComponent implements OnInit {
 
 	onEdit({ row }: { row: TableRow; index: number }): void {
 		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl' });
+		modal.componentInstance.title = 'settings.offer_settings.edit_salary_range';
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
 		modal.result.then(

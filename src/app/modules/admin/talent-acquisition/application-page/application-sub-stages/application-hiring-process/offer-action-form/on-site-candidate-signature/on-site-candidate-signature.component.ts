@@ -3,11 +3,12 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobOffer } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-on-site-candidate-signature',

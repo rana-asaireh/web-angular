@@ -9,13 +9,6 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import {
-	DOC_EXTENSIONS,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	IMAGE_EXTENSIONS,
-	PDF_EXTENSIONS,
-	VISA_STATUSES_KEYS,
-} from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
@@ -24,6 +17,13 @@ import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	IMAGE_EXTENSIONS,
+	PDF_EXTENSIONS,
+	VISA_STATUSES_KEYS,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',

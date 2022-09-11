@@ -4,9 +4,9 @@ import { EducationInformation, Language, Profile, WorkExperience } from '@shared
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { LANGUAGE } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -24,10 +24,9 @@ export class ProfileBaseComponent implements OnInit {
 	modalOptions = {
 		ariaLabelledBy: 'modal-basic-title',
 		centered: true,
-		scrollable: true,
 		size: 'xl',
 		animation: true,
-		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+		windowClass: 'w-100 text-capitalize',
 	};
 	sectionData = {};
 	modalContent: any;

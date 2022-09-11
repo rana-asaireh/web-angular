@@ -2,7 +2,6 @@ import { Component, OnInit, NgZone } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { INPUT_BUILDER_TYPES, LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { environment } from 'src/environments/environment';
@@ -13,6 +12,12 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	actions,
+	MultiFactorAuthenticationModalComponent,
+} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -36,6 +41,7 @@ export class LoginComponent implements OnInit {
 		private modalService: NgbModal,
 		private ngZone: NgZone,
 		private localStorageService: LocalStorageService,
+		private currentUser: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -121,9 +127,11 @@ export class LoginComponent implements OnInit {
 		this.isLoading = true;
 		this.errorMsg = '';
 		this.authService.login(loginData).subscribe(
-			() => {
+			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
-				this.onLoginPassed();
+				if (!this.checkMFA(data)) {
+					this.setUserData(data.userData, data.rememberMe);
+				}
 			},
 			error => {
 				this.isLoading = false;
@@ -150,7 +158,7 @@ export class LoginComponent implements OnInit {
 		}
 		if (routeToRedirect) {
 			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigate([routeToRedirect]);
+			this.router.navigateByUrl(routeToRedirect);
 		}
 	};
 
@@ -248,5 +256,35 @@ export class LoginComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	checkMFA(data: { userData: any; rememberMe: boolean }): boolean {
+		if (data.userData.qr_code || data.userData.user.multi_factor_authentication_enabled) {
+			this.openMfaModal(data);
+			return true;
+		}
+		return false;
+	}
+	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
+		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
+		model.componentInstance.qrCode = data?.userData?.qr_code;
+		model.componentInstance.user = data?.userData?.user;
+		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
+		this.isLoading = false;
+		model.result.then(result => {
+			if (result) {
+				this.setUserData(data.userData, data.rememberMe);
+				if (!data.userData.user.multi_factor_authentication_enabled) {
+					this.currentUser.setMultiFactorAuthentication(true);
+				}
+			}
+
+			return false;
+		});
+		return false;
+	}
+	setUserData(data: any, rememberMe: boolean): void {
+		this.currentUser.setUserData(data, rememberMe);
+		this.onLoginPassed();
 	}
 }

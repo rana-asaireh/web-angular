@@ -20,7 +20,6 @@ import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -34,6 +33,8 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -53,6 +54,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 	) {}
+	@Input() editableMode = true;
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -61,6 +63,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isGenerateNewOfferDisabled = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
+	editorConfig = {
+		readOnly: false,
+		allowedContent: true,
+		removeButtons: 'Subscript,Superscript',
+		autoGrow_minHeight: 250,
+		autoGrow_maxHeight: 800,
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
+	};
 	offerEditorContent = '';
 	routingDocEditorContent = '';
 	selectedOfferId = '';
@@ -73,6 +83,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			isReadOnly: false,
 		},
 	});
 	routingDocInput = new Dropdown({
@@ -81,6 +92,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			isReadOnly: false,
 		},
 	});
 	salaryToBeOffer = new TextBox({
@@ -94,11 +106,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			hideTopLabel: true,
+			isReadOnly: false,
 		},
 	});
 	benefitsInput: InputBase<string> = new TextArea({
 		key: 'benefitsInput',
 		label: '',
+		config: {
+			isReadOnly: false,
+		},
 	});
 	showYearlyBenefits = new Checkbox({
 		key: 'showYearlyBenefits',
@@ -108,6 +124,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			labelClasses: 'font-weight-bold mx-0',
 			hideTopLabel: true,
 			isSwitch: true,
+			isReadOnly: false,
 		},
 	});
 	generateInCandidateCurrency = new Checkbox({
@@ -119,6 +136,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			inputClasses: 'mt-3',
 			hideTopLabel: true,
 			isSwitch: true,
+			isReadOnly: false,
 		},
 	});
 	salaryScaleLevelInputs: any = [];
@@ -157,6 +175,31 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
 		}
+		if (this.editableMode === false) {
+			this.setupOfferFormForView();
+		}
+	}
+
+	setupOfferFormForView(): void {
+		if (this.generateInCandidateCurrency.config) {
+			this.generateInCandidateCurrency.config.isReadOnly = true;
+		}
+		if (this.showYearlyBenefits.config) {
+			this.showYearlyBenefits.config.isReadOnly = true;
+		}
+		if (this.benefitsInput.config) {
+			this.benefitsInput.config.isReadOnly = true;
+		}
+		if (this.salaryToBeOffer.config) {
+			this.salaryToBeOffer.config.isReadOnly = true;
+		}
+		if (this.routingDocInput.config) {
+			this.routingDocInput.config.isReadOnly = true;
+		}
+		if (this.offerLettersInput.config) {
+			this.offerLettersInput.config.isReadOnly = true;
+		}
+		this.editorConfig.readOnly = true;
 	}
 
 	ngOnChanges(): void {
@@ -480,6 +523,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					}),
 					config: {
 						hideTopLabel: true,
+						isReadOnly: !this.editableMode,
 					},
 				}),
 			);

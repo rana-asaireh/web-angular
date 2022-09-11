@@ -4,11 +4,11 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobDetailsItem } from '@shared/models/internal-database.model';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-employee-job-details-form-modal',

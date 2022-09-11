@@ -7,7 +7,7 @@ import {
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { COMPOSITE } from '@shared/constants';
+import { COMPOSITE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-profile',

@@ -4,23 +4,11 @@ import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { MapComponent } from '@shared/components/map/map.component';
-import {
-	DAYS_OF_WEEK,
-	EVALUATION_APPROVAL_STATUS,
-	INPUT_BUILDER_TYPES,
-	INTERVIEW_CHANNEL,
-	NUMBER_ROUND_2_DIGITS,
-	TIME_ZONES,
-} from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
-import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
-import { isObjectId } from '@shared/utilities/object';
-import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -29,6 +17,10 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { DAYS_OF_WEEK, EVALUATION_APPROVAL_STATUS, NUMBER_ROUND_2_DIGITS, TIME_ZONES } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -53,12 +45,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
-	interviewLocation: LocationGetModel | undefined;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	currentApprover?: InterviewApprover;
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
 	canApprove = false;
 	allSubmitted = false;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -66,25 +58,17 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
-		private locationsService: LocationsService,
 		private router: Router,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private interviewService: InterviewService,
+		public locationsService: LocationsService,
 	) {}
 
 	ngOnInit(): void {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
-		if (
-			this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-			this.interview.details.address &&
-			isObjectId(this.interview.details.address)
-		) {
-			// if this is an id, then load location else it's old data
-			this.loadLocation(this.interview.details.address);
-		}
 		this.loadWebsiteSettings();
 	}
 
@@ -93,6 +77,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			if (websiteSettings.interview_evaluation_approval_enabled) {
 				this.checkApproval();
 			}
+			this.websiteSettings = websiteSettings;
+			this.scoreFullMark = this.websiteSettings.evaluation_form_score;
 		});
 	}
 
@@ -231,6 +217,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
 		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
+		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +
@@ -247,7 +234,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		}
 		if (score) {
 			modal.componentInstance.disableForm = !!this.currentEvaluation?.submitted;
-			modal.componentInstance.totalScore = score / 20.0; // convert the score to out of 5
+			modal.componentInstance.totalScore = (score / 100.0) * this.scoreFullMark; // convert the score to out of 5
 		}
 		modal.result
 			.then(
@@ -331,32 +318,15 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	checkApproval(): void {
 		const loggedInUser = this.currentUserService.getUserData().user;
-		this.currentApprover = this.interview.approvers.find(approver => approver.approver._id === loggedInUser._id);
-		this.canApprove = !this.interview.approvers.some(
+		this.currentApprover = this.interview.approvers?.find(approver => approver.approver._id === loggedInUser._id);
+		this.canApprove = !this.interview.approvers?.some(
 			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 		);
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
 				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
-				this.interview?.approvers?.length;
+				this.interview?.interviewers?.length;
 		}
-	}
-
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 
 	redirectToJobDetails(): void {
@@ -367,5 +337,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
 			this.evaluationFormSubmitted.emit();
 		});
+	}
+
+	calculateScore(): number | undefined {
+		if (this.currentEvaluation && this.currentEvaluation.score) {
+			return (this.currentEvaluation.score / 100.0) * this.scoreFullMark;
+		}
+		return undefined;
 	}
 }

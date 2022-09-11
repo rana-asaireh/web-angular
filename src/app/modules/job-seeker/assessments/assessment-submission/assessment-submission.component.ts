@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AssessmentSubmission, AssessmentSubmissionAnswer } from '@shared/models/assessment.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-assessment-submission',

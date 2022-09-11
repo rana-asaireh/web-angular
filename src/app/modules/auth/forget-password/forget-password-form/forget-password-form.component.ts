@@ -5,7 +5,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { EventEmitter } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-forget-password-form',

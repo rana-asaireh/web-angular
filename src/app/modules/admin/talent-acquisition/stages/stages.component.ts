@@ -2,15 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants';
-import {
-	BULK_ACTIONS,
-	getPaginationInitials,
-	LANGUAGE,
-	MEETING_LINK_SOURCE,
-	MEETING_LINK_TYPES,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
@@ -19,7 +10,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PermissionsService } from '../services/permissions.service';
 import { Admin } from '@shared/models/admin.model';
-import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
@@ -36,6 +26,14 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TalentAcquisitionFiltersServiceService } from '../talent-acquisition-filters/talent-acquisition-filters-service.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
+import {
+	BULK_FEEDBACK_SELECTION_CRITERIA,
+	getPaginationInitials,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-stages',
@@ -92,6 +90,7 @@ export class StagesComponent implements OnInit {
 		stage?: string;
 		questionnaire_filters?: string;
 		limit?: number;
+		page_load?: boolean;
 	} = {};
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
@@ -108,6 +107,7 @@ export class StagesComponent implements OnInit {
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
+	stageUpdated = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -215,6 +215,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	stageSelected(stage: Stage): void {
+		this.stageUpdated = true;
 		const oldStage = this.activeStage;
 		this.urlParams = this.processFilterService.processFilters([], true);
 		this.selectedApplicantsIds = [];
@@ -244,7 +245,6 @@ export class StagesComponent implements OnInit {
 				'selected-page': isNewStage ? 1 : this.pagination.page,
 				...params,
 			},
-			queryParamsHandling: 'merge',
 		});
 	}
 
@@ -274,16 +274,19 @@ export class StagesComponent implements OnInit {
 			};
 		}
 
-		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
-			this.searchData = JSON.parse(JSON.stringify(data));
-			const response = this.processFilterService.parseResponse({ data, page });
-			this.filters = response.filters;
-			this.applicantsList = response.responseData;
-			if (this.selectedAll) {
-				this.setAllSelected(true);
-			}
-			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
-		});
+		this.talentAcquisitionService
+			.getApplicantsList({ ...this.searchQuery, page_load: this.stageUpdated })
+			.subscribe((data: any) => {
+				this.stageUpdated = false;
+				this.searchData = JSON.parse(JSON.stringify(data));
+				const response = this.processFilterService.parseResponse({ data, page });
+				this.filters = response.filters;
+				this.applicantsList = response.responseData;
+				if (this.selectedAll) {
+					this.setAllSelected(true);
+				}
+				this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
+			});
 		if (this.interviewStage) {
 			this.loadApplicationActiveInterview();
 		}
@@ -732,9 +735,8 @@ export class StagesComponent implements OnInit {
 			},
 			...this.talentAcquisitionFiltersServiceService.getInternalDatabaseFilterValues(formGroupValue),
 		];
-		const params = this.processFilterService.processFilters(this.filterSchema);
-		this.urlParams = this.processFilterService.processFilters([], true);
-		this.updateURL(true, params);
+		this.urlParams = this.processFilterService.processFilters(this.filterSchema);
+		this.updateURL(true, this.urlParams);
 	}
 
 	reset(): void {

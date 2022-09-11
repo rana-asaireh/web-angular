@@ -3,11 +3,11 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ConfirmRankModalComponent } from './confirm-rank-modal/confirm-rank-modal.component';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-add-rank-modal',

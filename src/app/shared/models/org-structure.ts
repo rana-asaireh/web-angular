@@ -20,6 +20,7 @@ export interface OrgStructure {
 	final_approvers: FinalApprovers[];
 	created_by?: string;
 	createdAt?: string;
+	logo?: string;
 }
 export interface OrgStructureDocs {
 	docs: OrgStructure[];

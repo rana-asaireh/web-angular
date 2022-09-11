@@ -1,18 +1,16 @@
 import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INTERVIEW_CHANNEL } from '@shared/constants';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Interviewer } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel } from '@shared/models/locations.model';
-import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { listToHtmlTable } from '@shared/utilities/interview-utils';
+import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-interview-slot-details',
@@ -38,7 +36,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		public activeModal: NgbActiveModal,
 		public translateService: TranslateService,
 		private modalService: NgbModal,
-		private locationsService: LocationsService,
+		public locationsService: LocationsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -55,7 +53,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			?.map(
 				interviewer =>
 					this.fullNamePipe.transform(interviewer.interviewer) +
-					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form.name + ')'),
+					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form?.name + ')'),
 			)
 			?.join(',');
 		this.activeInterview.start_from = UTCToTimezone(
@@ -71,10 +69,13 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
 		if (
 			this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-			this.activeInterview.details.address &&
-			isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
+			this.activeInterview.details.address
 		) {
-			this.loadLocation(this.activeInterview.details.address);
+			if (typeof this.activeInterview.details.address === 'string') {
+				this.loadLocation(this.activeInterview.details.address);
+			} else {
+				this.interviewLocation = this.activeInterview.details.address;
+			}
 		}
 	}
 
@@ -135,19 +136,8 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	}
 
 	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
+		this.locationsService.getLocationById(id, true).subscribe(data => {
 			this.interviewLocation = data;
 		});
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 }

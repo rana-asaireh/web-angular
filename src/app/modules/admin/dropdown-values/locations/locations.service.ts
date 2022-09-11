@@ -5,12 +5,18 @@ import { apiPaths } from '@shared/api-paths';
 import { LocationModel, LocationList, LocationGetModel } from '@shared/models/locations.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { map } from 'rxjs/operators';
+import { MapComponent } from '@shared/components/map/map.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class LocationsService {
-	constructor(private http: HttpClient, private processFilterService: ProcessFiltersService) {}
+	constructor(
+		private http: HttpClient,
+		private processFilterService: ProcessFiltersService,
+		private modalService: NgbModal,
+	) {}
 
 	getLocationsList(options: any): Observable<LocationList> {
 		return this.http
@@ -44,7 +50,19 @@ export class LocationsService {
 		);
 	}
 
-	getLocationById(id: string): Observable<LocationGetModel> {
-		return this.http.get<LocationGetModel>(apiPaths.admin.dropdownValues.locations.get.replace('{id}', id));
+	getLocationById(id: string, withDeleted = false): Observable<LocationGetModel> {
+		return this.http.get<LocationGetModel>(
+			apiPaths.admin.dropdownValues.locations.get.replace('{id}', id) + '?withDeleted=' + withDeleted,
+		);
+	}
+	openLocationOnMap(location: LocationGetModel): void {
+		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
+		modalReference.componentInstance.placeToSearchFor = location.address;
+		modalReference.componentInstance.width = '100%';
+		modalReference.componentInstance.height = '500';
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

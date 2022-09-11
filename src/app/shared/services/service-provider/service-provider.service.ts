@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { SERVICE_PROVIDER_GROUPS } from '@shared/constants';
 import { ActiveService, ServiceProvider, SmsSettings } from '@shared/models/service-provider.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { SERVICE_PROVIDER_GROUPS } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',

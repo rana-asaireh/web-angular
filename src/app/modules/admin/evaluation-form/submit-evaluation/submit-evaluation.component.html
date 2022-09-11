@@ -6,6 +6,7 @@
 		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'update'">{{
 			'settings.evaluation_form.update' | translate
 		}}</span>
+		<hyr-back></hyr-back>
 	</header>
 	<hyr-submit-evaluation-form
 		(formSubmitted)="submitEvaluationForm($event)"

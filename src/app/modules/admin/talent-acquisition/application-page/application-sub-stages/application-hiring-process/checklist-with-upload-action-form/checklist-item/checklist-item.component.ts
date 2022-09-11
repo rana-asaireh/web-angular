@@ -1,15 +1,3 @@
-import {
-	CHECKLIST_STATUS,
-	CHECKLIST_STATUS_CODE,
-	IN_CHARGE,
-	INPUT_BUILDER_TYPES,
-	DROPDOWN_VALUES,
-	VISA_MANAGEMENT,
-	DYNAMIC_DOCUMENT,
-	BAYANATI_GRADE,
-	LANGUAGE,
-	DROPDOWN_VALUES_SECTION_TYPES,
-} from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
@@ -30,7 +18,6 @@ import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -49,7 +36,18 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { IntegrationsService } from '@shared/services/integrations/integrations.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { USER_TYPES } from '@shared/constants/users';
+import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	BAYANATI_GRADE,
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DYNAMIC_DOCUMENT,
+	INPUT_BUILDER_TYPES,
+	VISA_MANAGEMENT,
+} from '@shared/constants/inputs';
+import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -58,6 +56,7 @@ import { USER_TYPES } from '@shared/constants/users';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChecklistItemComponent implements OnInit, OnChanges {
+	@Input() editableMode = true;
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
@@ -123,24 +122,33 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserObject = this.currentUserService.getUserData().user;
-		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		this.isOfficerAndCanApprove =
-			(this.item.document || this.item.two_way_upload || this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
-			this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
-		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
-		this.prepareForm();
-		this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
-		this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
-		if (!this.isVisaDropdown && !this.isBayanatiGrade) {
-			this.checklistItemInputDefinition = this.item.input_definition;
-			this.checkIfChecklistRequired();
-		} else if (this.isVisaDropdown) {
-			this.prepareVisaConditions();
-		} else if (this.isBayanatiGrade) {
-			this.loadBayanatiGradOptions();
-		}
-		this.loadWaitingMessage();
+		setTimeout(() => {
+			this.currentUserObject = this.currentUserService.getUserData().user;
+			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+			this.isOfficerAndCanApprove =
+				(this.item.document ||
+					this.item.two_way_upload ||
+					this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
+				this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
+			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+			this.prepareForm();
+			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
+			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
+				this.checklistItemInputDefinition = {
+					...this.item.input_definition,
+					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
+						?.input_definition?.answer,
+				};
+				this.ref.detectChanges();
+				this.checkIfChecklistRequired();
+			} else if (this.isVisaDropdown) {
+				this.prepareVisaConditions();
+			} else if (this.isBayanatiGrade) {
+				this.loadBayanatiGradOptions();
+			}
+			this.loadWaitingMessage();
+		}, 1000);
 	}
 
 	loadWaitingMessage(): void {
@@ -516,6 +524,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	canApproveReject(): boolean {
+		if (!this.editableMode) {
+			return false;
+		}
 		const officerApproversTurn = this.item?.officer_approvers?.some(
 			officer => officer._id === this.currentUserObject?._id,
 		);

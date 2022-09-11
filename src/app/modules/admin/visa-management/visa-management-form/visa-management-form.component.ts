@@ -10,7 +10,6 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { VisaManagementItem } from '@shared/models/visa-management.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -18,6 +17,8 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { ListService } from '../../dropdown-values/list/list.service';
 import { JobTemplateService } from '../../job-templates/services/job-template.service';
 import { VisaManagementService } from '../service/visa-management.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-visa-management-form',

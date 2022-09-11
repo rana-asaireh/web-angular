@@ -2,11 +2,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobTemplateService } from './../services/job-template.service';
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-templates-submit',

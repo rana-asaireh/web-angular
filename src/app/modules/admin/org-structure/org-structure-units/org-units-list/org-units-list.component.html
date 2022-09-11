@@ -8,6 +8,7 @@
 			[steps]="orgStructure?.levels"
 		></hyr-arrow-stepper>
 		<div class="d-flex align-items-center">
+			<hyr-logo *ngIf="this.orgStructure" [logoUrl]="this.orgStructure?.logo"></hyr-logo>
 			<div class="mx-1">
 				<hyr-button
 					[routerLink]="'/admin/org-structure/update/' + orgStructureId"
@@ -20,7 +21,7 @@
 		</div>
 	</div>
 	<header class="page-head text-capitalize">
-		{{ 'settings.org_structure.organization' | translate }}
+		{{ 'settings.org_structure.organization' | translate: orgStructure }}
 		<div class="d-flex flex-wrap mt-2 mt-md-0">
 			<hyr-button
 				type="button"

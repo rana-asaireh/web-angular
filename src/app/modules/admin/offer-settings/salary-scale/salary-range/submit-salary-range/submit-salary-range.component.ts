@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-salary-range',
@@ -18,6 +18,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
 	salaryRange: SalaryRange | null = null;
+	title!: string;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,

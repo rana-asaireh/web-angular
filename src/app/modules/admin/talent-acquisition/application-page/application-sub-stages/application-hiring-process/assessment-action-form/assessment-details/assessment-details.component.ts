@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { SUBMISSION_STATUS, TIME_ZONES } from '@shared/constants';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
+import { TIME_ZONES } from '@shared/constants/general';
+import { SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-assessment-details',

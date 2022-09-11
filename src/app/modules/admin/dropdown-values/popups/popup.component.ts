@@ -6,10 +6,11 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { IMAGE_EXTENSIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-create-popup',

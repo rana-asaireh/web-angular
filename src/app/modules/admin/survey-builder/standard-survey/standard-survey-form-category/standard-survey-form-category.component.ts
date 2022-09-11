@@ -3,9 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES } from '@shared/constants';
 import { ThemeVariables } from '@shared/models/survey-theme.model';
 import { Category, Criterion, SurveyMarkingCriterion } from '@shared/models/survey.model';
+import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-survey-form-category',

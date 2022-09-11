@@ -7,9 +7,9 @@ import { OfferLetterVariables } from '@shared/models/offer-letter';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { OfferLetterService } from '../../../offer-letter/service/offer-letter.service';
 import { RoutingDoc } from '@shared/models/routing-doc';
-import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',

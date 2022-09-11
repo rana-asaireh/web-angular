@@ -16,12 +16,12 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { REQUISITION_TYPES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { REQUISITION_TYPES } from '@shared/constants/jobs';
 
 @Injectable({
 	providedIn: 'root',
@@ -137,6 +137,7 @@ export class JobPostSubmitService {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
 					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
 				},
 			};
 		}
@@ -185,10 +186,11 @@ export class JobPostSubmitService {
 					? formData.expectedMonthlySalaryTo
 					: undefined,
 				salary_currency: formData.salaryCurrency,
-				internal_hiring: !!formData.internalHiring,
+				internal_hiring: formData.internalHiring,
+				targeted_org_structures: formData.targetedOrgStructures,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
-				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
+				joining_date: formData.immediately ? yearMonthDay(new Date()) : yearMonthDay(formData.joiningDate),
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
@@ -203,6 +205,7 @@ export class JobPostSubmitService {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
 				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
 			},
 			preferable: {
 				skills: formData.skills,
@@ -314,9 +317,12 @@ export class JobPostSubmitService {
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
+					targetedOrgStructures: jobPost.extra_details.targeted_org_structures,
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
-					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
+					joiningDate: jobPost.extra_details.immediately
+						? generateDateObject(new Date())
+						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
 					age_group: jobPost.extra_details.age_group?._id,

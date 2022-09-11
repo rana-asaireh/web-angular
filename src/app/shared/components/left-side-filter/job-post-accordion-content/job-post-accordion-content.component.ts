@@ -11,9 +11,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from 'src/app/modules/admin/talent-acquisition/talent-acquisition-filters/talent-acquisition-filters-service.service';
-import { DEBOUNCE_TIME } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',

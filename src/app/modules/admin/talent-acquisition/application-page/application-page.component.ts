@@ -1,5 +1,5 @@
 import { Profile } from '@shared/models/profile.model';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -9,10 +9,11 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -20,6 +21,8 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 	styleUrls: ['./application-page.component.scss'],
 })
 export class ApplicationPageComponent implements OnInit {
+	@Output() stageToViewChange = new EventEmitter();
+	stageToView: Stage | undefined;
 	applicationId = '';
 	application!: Applicant;
 	jobPost!: JobPost;
@@ -78,9 +81,15 @@ export class ApplicationPageComponent implements OnInit {
 		});
 	}
 
+	setStageToView($event: Stage): void {
+		this.stageToView = $event;
+	}
+
 	loadApplication(): void {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
+			// stageToview = current stage after move application to next/previous stage
+			this.stageToView = data.current_stage.stage;
 			this.loadProfile(data.jobseeker._id);
 			this.loadJobPost(data.job_post._id);
 		});
@@ -90,7 +99,28 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
-				this.stages = data.stages_clone;
+				const cuurentStageClone = data.stages_clone.find(
+					(stage: Stage) => stage._id === this.application.current_stage.stage._id,
+				);
+				let currentStageOrder = 0;
+				if (cuurentStageClone) {
+					currentStageOrder = cuurentStageClone.order;
+				}
+				if (currentStageOrder !== STAGE_ORDER.JUNK) {
+					this.stages = data.stages_clone.map((stage: Stage) => {
+						if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {
+							if (
+								currentStageOrder >= stage.order &&
+								this.application.stages?.find(appStage => appStage.stage._id === stage._id)
+							) {
+								stage.clickable = true;
+							}
+						} else if (currentStageOrder >= stage.order) {
+							stage.clickable = true;
+						}
+						return stage;
+					});
+				}
 			}
 			this.getHiringMgrString();
 			this.getRecruiterString();

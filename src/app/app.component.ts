@@ -3,7 +3,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { environment } from 'src/environments/environment';
 import { ActivatedRoute } from '@angular/router';
-import { LANGUAGE } from '@shared/constants';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-root',

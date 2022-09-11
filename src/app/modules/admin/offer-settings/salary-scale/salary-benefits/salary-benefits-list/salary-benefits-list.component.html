@@ -34,18 +34,18 @@
 								>
 							</div> -->
 							<div class="row border-bottom py-2 mb-2">
-								<label class="col-md-6 font-weight-bold text-headings">{{
-									'settings.offer_settings.project_location' | translate
-								}}</label>
-								<span class="col-md-6 text-body px-3"
-									>: {{ benefit.city?.job_post
+								<label class="col-md-6 font-weight-bold text-headings"
+									>{{ 'settings.offer_settings.project_location' | translate }}:</label
+								>
+								<span class="col-md-6 text-body px-3">
+									{{ benefit.city?.job_post || 'All'
 									}}<span *ngIf="benefit.city && benefit.country">,</span>
 									{{ benefit.country?.job_post }}</span
 								>
 							</div>
 							<div class="row border-bottom py-2 mb-2">
 								<label class="col-md-6 font-weight-bold text-headings">
-									{{ 'settings.offer_settings.candidate_nationality' | translate }}
+									{{ 'settings.offer_settings.candidate_nationality' | translate }}:
 								</label>
 								<span class="col-md-6 text-body px-3"> {{ getBenefitNationalities(benefit) }}</span>
 							</div>

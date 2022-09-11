@@ -6,13 +6,6 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import {
-	DROPDOWN_VALUES_SECTION_TYPES,
-	INPUT_BUILDER_TYPES,
-	LANGUAGE,
-	SERVICE_PROVIDER_GROUPS,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -34,6 +27,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
+import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -349,6 +345,9 @@ export class SettingsFormComponent implements OnInit {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
 	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
@@ -464,6 +463,46 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	evaluationFormScore: DynamicInput = {
+		key: 'evaluation_form_score',
+		label: 'technical_settings.evaluation_form_score',
+		placeholder: 'technical_settings.evaluation_form_score',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [
+			{
+				_id: '5',
+				option: '5',
+			},
+			{
+				_id: '100',
+				option: '100',
+			},
+		],
+		validations: {
+			exists: true,
+		},
+	};
+
+	companyName: DynamicInput = {
+		key: 'company_name',
+		label: 'technical_settings.company_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+	};
+	companyWebsite: DynamicInput = {
+		key: 'company_website',
+		label: 'technical_settings.company_website',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			pattern: URL_REGEX,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -599,6 +638,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
+			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
+			formValue.company_name = websiteSettings.company_name;
+			formValue.company_website = websiteSettings.company_website;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -775,8 +817,13 @@ export class SettingsFormComponent implements OnInit {
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
+				evaluation_form_score: this.formGroup.value.evaluation_form_score,
+				company_name: this.formGroup.value.company_name,
+				company_website: this.formGroup.value.company_website,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
+				// in order to update observable
+				this.websiteSettingsService.getWebsiteSettings().subscribe();
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

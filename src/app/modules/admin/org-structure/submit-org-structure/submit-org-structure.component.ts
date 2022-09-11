@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -20,6 +20,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		levels: [],
 		final_approvers: [],
 		_id: '',
+		logo: '',
 	};
 	constructor(
 		private orgStructureService: OrgStructureService,

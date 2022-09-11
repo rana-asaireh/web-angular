@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
@@ -10,7 +9,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationResultsService } from './evaluation-results.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
@@ -34,6 +35,7 @@ export class EvaluationResultsComponent implements OnInit {
 		public evaluationResultsService: EvaluationResultsService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		public translateService: TranslateService,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,8 +43,15 @@ export class EvaluationResultsComponent implements OnInit {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+		this.loadWebsiteSetting();
 		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();
+	}
+
+	loadWebsiteSetting(): void {
+		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.scoreFullMark = data.evaluation_form_score;
+		});
 	}
 
 	prepareAllEvaluationResultsArray(): void {
@@ -52,8 +61,7 @@ export class EvaluationResultsComponent implements OnInit {
 		});
 		if (this.evaluationResults.length) {
 			this.averageScore = this.averageScore / this.evaluationResults.length;
-			// convert averageScore to out of 5
-			this.averageScore = this.averageScore / 20.0;
+			this.averageScore = (this.averageScore / 100.0) * this.scoreFullMark;
 		}
 		this.interviewers.forEach(interviewer => {
 			if (
@@ -77,5 +85,12 @@ export class EvaluationResultsComponent implements OnInit {
 		this.evaluationFormLayoutService.getActiveLayout().subscribe(layout => {
 			this.evaluationFormLayoutContent = layout ? layout.content : '';
 		});
+	}
+
+	calculateScore(score: number): number | undefined {
+		if (score) {
+			return (score / 100.0) * this.scoreFullMark;
+		}
+		return undefined;
 	}
 }

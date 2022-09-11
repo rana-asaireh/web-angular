@@ -78,6 +78,7 @@
 								[input]="orgStructure"
 								[form]="formGroup"
 								class="col-12 col-md-4"
+								(dropDownSearch)="getOrgStructuresList($event)"
 								(dropdownChanged)="onOrgStructureChange($event)"
 							></hyr-form-input>
 						</div>
