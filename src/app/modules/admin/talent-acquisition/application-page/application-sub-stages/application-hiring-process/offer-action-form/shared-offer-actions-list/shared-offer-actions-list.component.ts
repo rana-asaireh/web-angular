@@ -217,7 +217,16 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	changeQuery(event: any): void {
-		this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) || '' };
+		/* This if statement is used to make sure that status is deleted from
+			the query parameters since it has a validation on the backend side to have values
+			from 0 to 4 and clearing the value without removing it from the parameters
+			will send undefined to the backend side which will cause validation error
+		*/
+		if (!event?.event?.id && !event.event.date) {
+			delete this.param[event.input.key];
+		} else {
+			this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
+		}
 		this.getSharedOffersList(this.param);
 	}
 
