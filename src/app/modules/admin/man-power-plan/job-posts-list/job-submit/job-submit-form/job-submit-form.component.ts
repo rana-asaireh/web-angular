@@ -1396,10 +1396,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
-				const jobJoiningDate: Date = fromNgbDateToDate(this.formInitialValue.joiningDate);
-
-				if (jobJoiningDate < new Date()) {
-					this.formInitialValue.joiningDate = generateDateObject(new Date(), true);
+				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
+				if (this.jobJoiningDateSchema && this.jobJoiningDateSchema.validation) {
+					this.jobJoiningDateSchema.validation.min = {
+						day: startDate.getDate(),
+						month: startDate.getMonth() + 1,
+						year: startDate.getFullYear(),
+					};
 				}
 			}
 
@@ -2582,7 +2585,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.controls.joiningDate.disable();
 			} else {
 				field.children = [
-					{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+					{
+						classes: 'col-md-7',
+						key: 'joiningDate',
+						placeHolder: 'joining_date',
+						validation: { min: this.form.get('jobStartDate')?.value },
+					},
 					{ classes: 'col-md-5 p-0', key: 'immediately' },
 				];
 				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
@@ -2646,17 +2654,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const minDate = fromNgbDateToDate(event.date);
 			minDate.setDate(minDate.getDate() + 1);
 			if (this.jobJoiningDateSchema && this.jobJoiningDateSchema.validation) {
-				minDate > new Date()
-					? (this.jobJoiningDateSchema.validation.min = {
-							day: minDate.getDate(),
-							month: minDate.getMonth() + 1,
-							year: minDate.getFullYear(),
-					  })
-					: (this.jobJoiningDateSchema.validation.min = {
-							day: new Date().getDate(),
-							month: new Date().getMonth() + 1,
-							year: new Date().getFullYear(),
-					  });
+				this.jobJoiningDateSchema.validation.min = {
+					day: minDate.getDate() - 1,
+					month: minDate.getMonth() + 1,
+					year: minDate.getFullYear(),
+				};
 			}
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
