@@ -234,7 +234,7 @@ export class ApplicationDetailService {
 	 * get list of shared offers
 	 * @return Observable
 	 */
-	sharedOffersList(params: any): Observable<any> {
+	sharedOffersList(params: any = {}): Observable<any> {
 		return this.http
 			.get<any>(`${apiPaths.admin.talentAcquisition.sharedOffersList}?sort=createdAt:-1`, { params })
 			.pipe(

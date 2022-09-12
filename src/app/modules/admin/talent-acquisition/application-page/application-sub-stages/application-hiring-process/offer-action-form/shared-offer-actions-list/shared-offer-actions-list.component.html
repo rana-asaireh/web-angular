@@ -10,13 +10,13 @@
 					class="col-12 col-lg-auto p-lg-0"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
-					[inputData]="date_to"
+					[inputData]="dateTo"
 					[formGroup]="formGroup"
 					class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0"
 					(dateChanged)="changeQuery($event)"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
-					[inputData]="job_title"
+					[inputData]="jobTitle"
 					[formGroup]="formGroup"
 					class="mr-2 col-12 col-lg-auto p-lg-0"
 					(dropDownChanged)="changeQuery($event)"
@@ -41,18 +41,16 @@
 		</div>
 		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs">
 			<span class="px-1 fs-14">#{{ sharedOffers.job_post_number }}</span>
-			<div class="px-1 pb-3 job-title-bottom-border">
-				<span class="text-primary text-headings fs-20"> {{ sharedOffers._id }}</span>
-				<span class="ml-1 text-headings fs-20">({{ sharedOffers.count }})</span>
+			<div class="px-1 pb-3 job-title-bottom-border fs-20">
+				<span class="text-primary text-headings"> {{ sharedOffers._id }}</span>
+				<span class="ml-1 text-headings">({{ sharedOffers.count }})</span>
 			</div>
 			<div
 				class="w-100 p-1"
 				[ngClass]="{ 'pt-3': number === 0 }"
 				*ngFor="let sharedOffer of sharedOffers.data; let number = index"
 			>
-				<div
-					class="d-md-flex flex-md-row justify-content-md-between primary-radius pt-3 px-3 pb-3 pb-md-0 bg-white"
-				>
+				<div class="d-md-flex flex-md-row justify-content-md-between primary-radius p-3 pb-md-0 bg-white">
 					<div
 						class="d-flex flex-column align-items-start flex-wrap mb-3 border-bottom-1 col-12 col-md-5 pl-0"
 					>

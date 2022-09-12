@@ -1,13 +1,15 @@
+@import '../../../../../../../../styles/variables.scss';
+
 .grey-border {
 	border-bottom: 0px;
-	border-left: 1px solid #f1f1f1;
-	border-right: 1px solid #f1f1f1;
+	border-left: 1px solid $border-color;
+	border-right: 1px solid $border-color;
 }
 
 @media (max-width: 786px) {
 	.grey-border {
-		border-bottom: 1px solid #f1f1f1;
-		border-top: 1px solid #f1f1f1;
+		border-bottom: 1px solid $border-color;
+		border-top: 1px solid $border-color;
 		border-left: 0px;
 		border-right: 0px;
 	}

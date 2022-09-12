@@ -57,7 +57,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 			translationsPrefix: 'talent_acquisition',
 		},
 	};
-	date_to: DynamicInput = {
+	dateTo: DynamicInput = {
 		key: 'date_to',
 		type: INPUT_BUILDER_TYPES.DATE,
 		label: 'date_to',
@@ -66,14 +66,14 @@ export class SharedOfferActionsListComponent implements OnInit {
 			translationsPrefix: 'talent_acquisition',
 		},
 	};
-	job_title: DynamicInput | undefined;
+	jobTitle: DynamicInput | undefined;
 	status: DynamicInput = {
 		key: 'status',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'status',
 		options: Object.entries(this.OfferStatus).map(([key, val]) => {
 			return {
-				_id: val + '',
+				_id: `${val}`,
 				option: key.toLowerCase(),
 			};
 		}),
@@ -222,22 +222,23 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
-		console.log(event);
-		this.jobListService.getJobTitles({ term: event?.data?.term || '' }).subscribe((data: any) => {
-			if (data.docs.length) {
-				this.job_title = {
-					key: 'job_title',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					label: 'talent_acquisition.job_title',
-					options: data.docs.map((option: { title: string }) => {
-						return {
-							_id: option.title,
-							option: option.title,
-						};
-					}),
-				};
-			}
-		});
+		this.jobListService
+			.getJobTitles({ term: event?.data?.term || '' })
+			.subscribe((data: { docs: { title: string }[] }) => {
+				if (data.docs.length) {
+					this.jobTitle = {
+						key: 'job_title',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						label: 'talent_acquisition.job_title',
+						options: data.docs.map((option: { title: string }) => {
+							return {
+								_id: option.title,
+								option: option.title,
+							};
+						}),
+					};
+				}
+			});
 	}
 
 	viewProfile(userId: string): void {

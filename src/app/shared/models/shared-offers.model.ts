@@ -30,7 +30,7 @@ export interface SharedOffersModel {
 	job_seeker: JobSeeker;
 	job_application: Applicant;
 	org_structure: string;
-	recruiter: any[];
+	recruiter: string[];
 	stage: string;
 }
 
