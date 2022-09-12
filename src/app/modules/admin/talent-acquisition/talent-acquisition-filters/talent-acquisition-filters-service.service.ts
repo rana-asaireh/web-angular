@@ -75,7 +75,7 @@ export class TalentAcquisitionFiltersServiceService {
 				websiteSettings,
 				registrationForms,
 				agencies,
-			]) => {
+			]: any[]) => {
 				this.hasMultipleRegestrationForms = (registrationForms as any[])?.length > 1 ? true : false;
 				const filterSections: FilterAccordionSection[] = [
 					{

@@ -57,7 +57,7 @@ export const SELECTION_MODEL_FACTORY = new InjectionToken<SelectionModelFactory>
 export type AddTagFn = (term: string) => any | Promise<any>;
 export type CompareWithFn = (a: any, b: any) => boolean;
 export type GroupValueFn = (key: string | any, children: any[]) => string | any;
-
+/* eslint-disable @angular-eslint/no-output-native , @angular-eslint/no-output-rename,@typescript-eslint/consistent-type-assertions  */
 @Component({
 	selector: 'ng-select',
 	templateUrl: './ng-select.component.html',
