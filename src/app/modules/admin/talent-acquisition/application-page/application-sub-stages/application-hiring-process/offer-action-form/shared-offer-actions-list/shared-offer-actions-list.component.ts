@@ -52,8 +52,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	date_from: DynamicInput = {
 		key: 'date_from',
 		type: INPUT_BUILDER_TYPES.DATE,
-		label: 'date',
-		placeholder: 'date_from',
+		label: 'date_from',
 		config: {
 			translationsPrefix: 'talent_acquisition',
 		},
@@ -64,7 +63,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		label: 'date_to',
 		placeholder: 'date_to',
 		config: {
-			hideTopLabel: true,
 			translationsPrefix: 'talent_acquisition',
 		},
 	};
@@ -73,14 +71,12 @@ export class SharedOfferActionsListComponent implements OnInit {
 		key: 'status',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'status',
-		options: Object.entries(this.OfferStatus)
-			.filter((_, value) => value !== this.OfferStatus.WAITING)
-			.map(([key, val]) => {
-				return {
-					_id: val + '',
-					option: key.toLowerCase(),
-				};
-			}),
+		options: Object.entries(this.OfferStatus).map(([key, val]) => {
+			return {
+				_id: val + '',
+				option: key.toLowerCase(),
+			};
+		}),
 		config: {
 			translationsPrefix: 'talent_acquisition',
 		},
@@ -255,5 +251,11 @@ export class SharedOfferActionsListComponent implements OnInit {
 			return stage.stage === sharedOffer.stage;
 		});
 		return offerStage?.at;
+	}
+	reset() {
+		this.formGroup.reset();
+		this.formGroup.patchValue({ status: 'Pending' });
+		this.param = { page: 1, status: 2 };
+		this.getSharedOffersList(this.param);
 	}
 }

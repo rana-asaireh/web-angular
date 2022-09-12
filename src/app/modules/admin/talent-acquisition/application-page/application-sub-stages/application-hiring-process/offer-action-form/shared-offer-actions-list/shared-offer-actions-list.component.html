@@ -12,7 +12,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="date_to"
 					[formGroup]="formGroup"
-					class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0 align-self-end"
+					class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0"
 					(dateChanged)="changeQuery($event)"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
@@ -28,11 +28,20 @@
 					(dropDownChanged)="changeQuery($event)"
 					class="col-12 col-lg-auto p-lg-0"
 				></hyr-dynamic-input-painter>
+				<hyr-button
+					type="button"
+					class="mb-1 mt-2 mt-lg-0 align-self-end col-12 col-lg-auto"
+					classes="btn-primary material-icons w-100 w-sm-auto col-12 col-lg-auto"
+					icon="restart_alt"
+					(clicked)="reset()"
+					[ngbTooltip]="'others.reset' | translate"
+				>
+				</hyr-button>
 			</div>
 		</div>
 		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs">
 			<span class="px-1 fs-14">#{{ sharedOffers.job_post_number }}</span>
-			<div class="px-1 pb-3 grey-border">
+			<div class="px-1 pb-3">
 				<span class="text-primary text-headings fs-20"> {{ sharedOffers._id }}</span>
 				<span class="ml-1 text-headings fs-20">({{ sharedOffers.count }})</span>
 			</div>
@@ -69,7 +78,7 @@
 							></hyr-button>
 						</div>
 					</div>
-					<div class="border-left border-bottom pl-4 col-12 col-md-3">
+					<div class="grey-border pl-4 col-12 col-md-3">
 						<div class="d-flex flex-md-column pt-2 pt-md-0">
 							<span class="text-headings">{{ 'talent_acquisition.org_structure' | translate }}</span>
 							<span class="ml-2 ml-md-0">{{ sharedOffer.org_structure }}</span>
@@ -83,17 +92,23 @@
 								>{{ sharedOffer.recruiter.join(',') }}</span
 							>
 						</div>
-						<div class="d-flex flex-md-column py-2 py-md-0">
-							<span class="text-headings">{{ 'talent_acquisition.time' | translate }} </span>
+						<div class="d-flex flex-md-column py-2">
+							<span class="text-headings"
+								>{{ 'talent_acquisition.moved_to_offer_date' | translate }}
+							</span>
 							<span class="ml-2 ml-md-0">{{
-								findMoveToOfferStageTime(sharedOffer) | localizedDate: 'h:mm:ss a z'
+								findMoveToOfferStageTime(sharedOffer) | localizedDate: 'd MMM, y h:mm:ss a z'
 							}}</span>
 						</div>
 					</div>
-					<div class="border-left pl-4 col-12 col-md-2">
+					<div class="pl-4 col-12 col-md-2">
 						<div class="d-flex flex-md-column py-2 pt-md-0">
-							<span class="text-headings">{{ 'talent_acquisition.date' | translate }}</span>
-							<span class="ml-2 ml-md-0">{{ sharedOffer.createdAt | localizedDate: 'd MMMM,y' }}</span>
+							<span class="text-headings">{{
+								'talent_acquisition.generated_offer_date' | translate
+							}}</span>
+							<span class="ml-2 ml-md-0">{{
+								sharedOffer.createdAt | localizedDate: 'd MMM, y  h:mm:ss a z'
+							}}</span>
 						</div>
 						<label
 							*ngIf="sharedOffer.offer_letter || sharedOffer.routing_doc"
@@ -133,49 +148,51 @@
 							'talent_acquisition.approved' | translate
 						}}</span>
 					</div>
-					<div
-						class="d-flex align-items-center text-warning align-self-start pl-4 ml-3 pt-2 pt-md-0 col-12 col-md-2"
-						*ngIf="
-							(sharedOffer.approved_by_jobseeker.approved === 2 ||
-								sharedOffer.approved_by_approvers === 2) &&
-							!(
+					<div class="col-12 col-md-2">
+						<div
+							class="d-flex align-items-center text-warning justify-content-center pt-2 pt-md-0"
+							*ngIf="
+								(sharedOffer.approved_by_jobseeker.approved === 2 ||
+									sharedOffer.approved_by_approvers === 2) &&
+								!(
+									(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
+									(isSuperAdmin &&
+										sharedOffer.approved_by_approvers !== 1 &&
+										sharedOffer.approved_by_approvers !== 0)
+								)
+							"
+						>
+							<span class="material-icons fs-18"> hourglass_top </span>
+							<span class="font-weight-bold">
+								{{ 'talent_acquisition.pending' | translate }}
+							</span>
+						</div>
+						<div
+							class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"
+							*ngIf="
 								(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
 								(isSuperAdmin &&
 									sharedOffer.approved_by_approvers !== 1 &&
 									sharedOffer.approved_by_approvers !== 0)
-							)
-						"
-					>
-						<span class="material-icons fs-18"> hourglass_top </span>
-						<span class="font-weight-bold">
-							{{ 'talent_acquisition.pending' | translate }}
-						</span>
-					</div>
-					<div
-						class="d-flex flex-column flex-md-row justify-content-md-end col-12 col-md-2 pt-2 pt-md-0"
-						*ngIf="
-							(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
-							(isSuperAdmin &&
-								sharedOffer.approved_by_approvers !== 1 &&
-								sharedOffer.approved_by_approvers !== 0)
-						"
-					>
-						<hyr-button
-							type="button"
-							classes="btn-outline-success btn-sm mx-2 w-100 "
-							label="talent_acquisition.approve"
-							style="height: fit-content"
-							(clicked)="openAcceptOfferModal(sharedOffer._id)"
+							"
 						>
-						</hyr-button>
-						<hyr-button
-							type="button"
-							classes="btn-outline-danger btn-sm mx-2 w-100"
-							label="talent_acquisition.reject"
-							style="height: fit-content"
-							(clicked)="openRejectModal(sharedOffer._id)"
-						>
-						</hyr-button>
+							<hyr-button
+								type="button"
+								classes="btn-outline-success btn-sm mx-2 w-100 "
+								label="talent_acquisition.approve"
+								style="height: fit-content"
+								(clicked)="openAcceptOfferModal(sharedOffer._id)"
+							>
+							</hyr-button>
+							<hyr-button
+								type="button"
+								classes="btn-outline-danger btn-sm mx-2 w-100"
+								label="talent_acquisition.reject"
+								style="height: fit-content"
+								(clicked)="openRejectModal(sharedOffer._id)"
+							>
+							</hyr-button>
+						</div>
 					</div>
 				</div>
 			</div>

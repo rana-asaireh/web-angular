@@ -1,3 +1,14 @@
 .grey-border {
-	border-bottom: 1px solid lightgray;
+	border-bottom: 0px;
+	border-left: 1px solid #f1f1f1;
+	border-right: 1px solid #f1f1f1;
+}
+
+@media (max-width: 786px) {
+	.grey-border {
+		border-bottom: 1px solid #f1f1f1;
+		border-top: 1px solid #f1f1f1;
+		border-left: 0px;
+		border-right: 0px;
+	}
 }

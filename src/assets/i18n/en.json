@@ -3059,7 +3059,10 @@
         "date_to": "Date to",
         "accepted":"Accepted",
         "view_cv": "View CV",
-        "view_profile":"View Profile"
+        "view_profile":"View Profile",
+        "moved_to_offer_date":"Moved to offer date",
+        "generated_offer_date":"Generated offer date",
+        "waiting":"Waiting for candidate"
 
      },
     "candidate_search": {
