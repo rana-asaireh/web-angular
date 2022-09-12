@@ -1872,7 +1872,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
 			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 		)?.value;
-		console.log(selectedUnitId);
 		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
 		});

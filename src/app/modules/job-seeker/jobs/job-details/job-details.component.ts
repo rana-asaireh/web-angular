@@ -338,6 +338,7 @@ export class JobDetailsComponent implements OnInit {
 				orgStructureUnits += unit?.name + ' , ';
 			}
 		});
+		// to remove last comma with it's space
 		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
 		return orgStructureUnits;
 	}
