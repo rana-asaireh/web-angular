@@ -305,6 +305,23 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	hideSalaryScale: DynamicInput = {
+		key: 'hide_salary_scale',
+		label: 'technical_settings.hide_salary_scale',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	multiFactorAuthentication: DynamicInput = {
 		key: 'multi_factor_authentication',
 		label: 'technical_settings.mfa_enable',
@@ -628,6 +645,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
@@ -820,6 +838,7 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_score: this.formGroup.value.evaluation_form_score,
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
+				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

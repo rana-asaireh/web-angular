@@ -4555,7 +4555,8 @@
         "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "company_name":"Company Name",
-        "company_website":"Company Website"
+        "company_website":"Company Website",
+        "hide_salary_scale": "Hide salary scale for hiring manager"
 
     },
     "internal_database": {
