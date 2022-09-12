@@ -220,7 +220,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) || '' };
 		this.getSharedOffersList(this.param);
 	}
-	jobTitleList(event?: any): void {
+
+	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
+		console.log(event);
 		this.jobListService.getJobTitles({ term: event?.data?.term || '' }).subscribe((data: any) => {
 			if (data.docs.length) {
 				this.job_title = {
@@ -237,21 +239,26 @@ export class SharedOfferActionsListComponent implements OnInit {
 			}
 		});
 	}
+
 	viewProfile(userId: string): void {
 		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
 	}
+
 	viewJobDetails(jobId: string): void {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
+
 	downloadCv(fileName: string): void {
 		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
 	}
+
 	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
 		const offerStage = sharedOffer.job_application.stages?.find(stage => {
 			return stage.stage === sharedOffer.stage;
 		});
 		return offerStage?.at;
 	}
+
 	reset() {
 		this.formGroup.reset();
 		this.formGroup.patchValue({ status: 'Pending' });

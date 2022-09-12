@@ -41,7 +41,7 @@
 		</div>
 		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs">
 			<span class="px-1 fs-14">#{{ sharedOffers.job_post_number }}</span>
-			<div class="px-1 pb-3">
+			<div class="px-1 pb-3 job-title-bottom-border">
 				<span class="text-primary text-headings fs-20"> {{ sharedOffers._id }}</span>
 				<span class="ml-1 text-headings fs-20">({{ sharedOffers.count }})</span>
 			</div>
@@ -97,7 +97,7 @@
 								>{{ 'talent_acquisition.moved_to_offer_date' | translate }}
 							</span>
 							<span class="ml-2 ml-md-0">{{
-								findMoveToOfferStageTime(sharedOffer) | localizedDate: 'd MMM, y h:mm:ss a z'
+								findMoveToOfferStageTime(sharedOffer) | localizedDate: 'd MMM, y h:mm:ss a'
 							}}</span>
 						</div>
 					</div>
@@ -107,7 +107,7 @@
 								'talent_acquisition.generated_offer_date' | translate
 							}}</span>
 							<span class="ml-2 ml-md-0">{{
-								sharedOffer.createdAt | localizedDate: 'd MMM, y  h:mm:ss a z'
+								sharedOffer.createdAt | localizedDate: 'd MMM, y  h:mm:ss a '
 							}}</span>
 						</div>
 						<label
@@ -126,29 +126,33 @@
 							}}</label
 						>
 					</div>
-					<div
-						class="d-flex align-items-center align-self-start pl-1"
-						*ngIf="
-							sharedOffer.approved_by_jobseeker.approved === 0 || sharedOffer.approved_by_approvers === 0
-						"
-					>
-						<span class="material-icons text-danger fs-18"> cancel </span>
-						<span class="font-weight-bold text-danger">
-							{{ 'talent_acquisition.rejected' | translate }}
-						</span>
-					</div>
-					<div
-						class="d-flex align-items-center align-self-start pl-1"
-						*ngIf="
-							sharedOffer.approved_by_jobseeker.approved === 1 && sharedOffer.approved_by_approvers === 1
-						"
-					>
-						<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
-						<span class="text-success font-weight-bold">{{
-							'talent_acquisition.approved' | translate
-						}}</span>
-					</div>
+
 					<div class="col-12 col-md-2">
+						<div
+							class="d-flex align-items-center align-self-start pl-1 justify-content-center"
+							*ngIf="
+								sharedOffer.approved_by_jobseeker.approved === 0 ||
+								sharedOffer.approved_by_approvers === 0
+							"
+						>
+							<span class="material-icons text-danger fs-18"> cancel </span>
+							<span class="font-weight-bold text-danger">
+								{{ 'talent_acquisition.rejected' | translate }}
+							</span>
+						</div>
+						<div
+							class="d-flex align-items-center align-self-start pl-1 justify-content-center"
+							*ngIf="
+								sharedOffer.approved_by_jobseeker.approved === 1 &&
+								sharedOffer.approved_by_approvers === 1
+							"
+						>
+							<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
+							<span class="text-success font-weight-bold">{{
+								'talent_acquisition.approved' | translate
+							}}</span>
+						</div>
+
 						<div
 							class="d-flex align-items-center text-warning justify-content-center pt-2 pt-md-0"
 							*ngIf="
@@ -180,7 +184,7 @@
 								type="button"
 								classes="btn-outline-success btn-sm mx-2 w-100 "
 								label="talent_acquisition.approve"
-								style="height: fit-content"
+								class="fit-height-content"
 								(clicked)="openAcceptOfferModal(sharedOffer._id)"
 							>
 							</hyr-button>
@@ -188,7 +192,7 @@
 								type="button"
 								classes="btn-outline-danger btn-sm mx-2 w-100"
 								label="talent_acquisition.reject"
-								style="height: fit-content"
+								class="fit-height-content"
 								(clicked)="openRejectModal(sharedOffer._id)"
 							>
 							</hyr-button>
