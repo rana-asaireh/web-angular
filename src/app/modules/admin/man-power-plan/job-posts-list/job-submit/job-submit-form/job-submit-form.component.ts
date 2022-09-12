@@ -1397,13 +1397,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.joiningDate) {
 				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
-				if (this.jobJoiningDateSchema && this.jobJoiningDateSchema.validation) {
-					this.jobJoiningDateSchema.validation.min = {
-						day: startDate.getDate(),
-						month: startDate.getMonth() + 1,
-						year: startDate.getFullYear(),
-					};
-				}
+				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
 			}
 
 			this.form.patchValue({
@@ -2652,26 +2646,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dateUpdated(event: any, field: JobPostField): void {
 		if (field.key === 'jobStartDate') {
 			const minDate = fromNgbDateToDate(event.date);
+			this.changeValidationMinOnSchema(this.jobJoiningDateSchema, minDate);
 			minDate.setDate(minDate.getDate() + 1);
-			if (this.jobJoiningDateSchema && this.jobJoiningDateSchema.validation) {
-				this.jobJoiningDateSchema.validation.min = {
-					day: minDate.getDate() - 1,
-					month: minDate.getMonth() + 1,
-					year: minDate.getFullYear(),
-				};
-			}
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
-					? (this.jobExpiryDateSchema.validation.min = {
-							day: minDate.getDate(),
-							month: minDate.getMonth() + 1,
-							year: minDate.getFullYear(),
-					  })
-					: (this.jobExpiryDateSchema.validation.min = {
-							day: new Date().getDate(),
-							month: new Date().getMonth() + 1,
-							year: new Date().getFullYear(),
-					  });
+					? this.changeValidationMinOnSchema(this.jobExpiryDateSchema, minDate)
+					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date());
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
@@ -2795,5 +2775,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					};
 				});
 			});
+	}
+	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date) {
+		if (schema && schema.validation) {
+			schema.validation.min = {
+				day: date.getDate(),
+				month: date.getMonth() + 1,
+				year: date.getFullYear(),
+			};
+		}
 	}
 }
