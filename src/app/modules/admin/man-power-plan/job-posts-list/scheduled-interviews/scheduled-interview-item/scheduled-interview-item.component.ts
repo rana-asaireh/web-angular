@@ -68,7 +68,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		const interviewTimeZoneOffset = spacetime.now().offset() / 60;
+		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 		this.checkPermissions();
