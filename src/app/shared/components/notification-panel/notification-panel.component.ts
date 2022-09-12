@@ -27,11 +27,11 @@ export class NotificationPanelComponent implements OnInit {
 	}
 
 	showNotification(notification: Notification): void {
+		const modalInstance = this.modalService.open(ModalComponent, { size: 'lg' });
+		modalInstance.componentInstance.header = notification.notification_title;
+		modalInstance.componentInstance.body = notification.notification_content;
+		modalInstance.componentInstance.showCancelButton = false;
 		if (!notification.seen) {
-			const modalInstance = this.modalService.open(ModalComponent, { size: 'lg' });
-			modalInstance.componentInstance.header = notification.notification_title;
-			modalInstance.componentInstance.body = notification.notification_content;
-			modalInstance.componentInstance.showCancelButton = false;
 			this.notificationsService.markAsSeen(notification._id).subscribe(() => {
 				notification.seen = true;
 				this.notificationsService.notificationsObservable.next(this.notifications);

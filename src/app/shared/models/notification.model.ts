@@ -5,7 +5,3 @@ export interface Notification {
 	seen: boolean;
 	createdAt: Date;
 }
-
-export interface NotificationDocs {
-	docs: Notification[];
-}

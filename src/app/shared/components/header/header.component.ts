@@ -16,7 +16,7 @@ export class HeaderComponent implements OnInit {
 	isNavbarCollapsed = true;
 	isAuthenticated = false;
 	canSeeNotifications = false;
-	hasUnseenNotifications = false;
+	unseenNotificationsCount = 0;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -33,7 +33,9 @@ export class HeaderComponent implements OnInit {
 		this.canSeeNotifications =
 			this.isAuthenticated && this.currentUserService.getUserData().user.type !== USER_TYPES.JOB_SEEKER;
 		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
-			this.hasUnseenNotifications = notifications.some(notification => !notification.seen);
+			this.unseenNotificationsCount = notifications.filter(
+				(notification: Notification) => !notification.seen,
+			).length;
 		});
 	}
 

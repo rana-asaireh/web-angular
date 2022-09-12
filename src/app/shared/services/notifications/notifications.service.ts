@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { NotificationDocs, Notification } from '@shared/models/notification.model';
+import { Notification } from '@shared/models/notification.model';
 import { Observable, Subject } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
@@ -36,13 +36,13 @@ export class NotificationsService {
 	}
 
 	loadNotifications(): void {
-		this.findAll().subscribe((notifications: NotificationDocs) => {
-			this.notificationsObservable.next(notifications.docs || []);
+		this.findAll().subscribe((notifications: Notification[]) => {
+			this.notificationsObservable.next(notifications || []);
 		});
 	}
 
-	findAll(): Observable<NotificationDocs> {
-		return this.http.get<NotificationDocs>(apiPaths.notifications.getAll);
+	findAll(): Observable<Notification[]> {
+		return this.http.get<Notification[]>(apiPaths.notifications.getAll);
 	}
 
 	markAsSeen(id: string): Observable<void> {
