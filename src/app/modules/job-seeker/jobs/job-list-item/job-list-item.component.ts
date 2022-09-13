@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
@@ -10,9 +11,10 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	styleUrls: ['./job-list-item.component.scss'],
 })
 export class JobListItemComponent implements OnInit {
-	@Input() jobPost: any;
+	@Input() jobPost!: JobPostGETModel;
 	@Input() isPublic = false;
 	isAllShareOptionsOff = false;
+	isVisbilityWebsiteSettingEnabled = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -37,6 +39,20 @@ export class JobListItemComponent implements OnInit {
 				// eslint-disable-line  @typescript-eslint/naming-convention
 				this.isAllShareOptionsOff = true;
 			}
+			this.isVisbilityWebsiteSettingEnabled = data.show_org_structure_unit;
 		});
+	}
+	getOrgStructureUnitsName(): string {
+		let orgStructureUnits = '';
+		this.jobPost.basic_details?.org_structure_units?.forEach(unit => {
+			if (this.jobPost.hidden_fields?.org_structure_units?.includes(unit._id)) {
+				orgStructureUnits += unit?.name + ' , ';
+			}
+		});
+		// to remove last comma with it's space
+		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
+
+		console.log(orgStructureUnits);
+		return orgStructureUnits;
 	}
 }
