@@ -3,9 +3,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { JobQuestionsFilter, JobQuestionsFilterResult, JobQuestionsGroup } from '@shared/models/job-questions.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsService } from '../../../job-questions-builder/service/job-questions.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-questionnaire-filter-modal',
@@ -71,6 +71,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 
 	submitQuestionnaireFilter(): void {
 		const filters: JobQuestionsFilter[] = [];
+		// eslint-disable-next-line prefer-const
 		for (let [key, value] of Object.entries(this.formGroup.value)) {
 			if (value && !Array.isArray(value)) {
 				value = [value];

@@ -1,6 +1,5 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { getPaginationInitials, LANGUAGE, LIMIT_10 } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -10,6 +9,9 @@ import { CandidateSearchService } from './services/candidate-search.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute } from '@angular/router';
+import { getPaginationInitials } from '@shared/constants/general';
+import { LIMIT_10 } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -123,7 +125,7 @@ export class CandidateSearchComponent implements OnInit {
 				...this.filterFormGroupValue,
 			};
 		}
-		this.loadCandidateSubject.next();
+		this.loadCandidateSubject.next({});
 		this.loadCandidates();
 	}
 

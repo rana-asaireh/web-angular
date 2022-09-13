@@ -28,6 +28,6 @@
 		<label for="OrgStructureUnit" class="form-label text-headings"
 			>{{ 'man_power_plan.org_structure_unit' | translate }} {{ +(i + 1) }}</label
 		>
-		<input disabled type="text" class="form-control" id="OrgStructureUnit" [value]="jobPost.basic_details.title" />
+		<input disabled type="text" class="form-control" id="OrgStructureUnit" [value]="getFieldTranslation(unit)" />
 	</div>
 </div>

@@ -2,10 +2,8 @@ import { Component, OnInit, Output, EventEmitter, Input, SimpleChanges, OnChange
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { IN_CHARGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Survey, Surveys } from '@shared/models/survey.model';
 import { Observable } from 'rxjs';
 import { SurveyService } from 'src/app/modules/admin/survey-builder/service/survey.service';
@@ -13,6 +11,9 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Applicant } from '@shared/models/applicant';
 import { Stage, ActionCategory, CheckListItem } from '@shared/models/stages.model';
 import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { IN_CHARGE } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-add-survey-modal',
@@ -195,9 +196,9 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 
 	onSubmit(): void {
 		this.formArrays.markAllAsTouched();
-		const SurveyData = { application_id: this.application._id, data: {} };
+		const surveyData = { application_id: this.application._id, data: {} };
 		this.formArrays.value.forEach((formData: any) => {
-			SurveyData.data[formData.userRoles] = formData.survey;
+			surveyData.data[formData.userRoles] = formData.survey;
 		});
 		if (!this.formArrays.value.length) {
 			this.toastService.show(this.translateService.instant('settings.survey.submit_survey_error'), {
@@ -207,7 +208,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			return;
 		}
 		if (this.formArrays.valid) {
-			this.surveyService.sendSurvey(SurveyData).subscribe(data => {
+			this.surveyService.sendSurvey(surveyData).subscribe(data => {
 				this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

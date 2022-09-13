@@ -2,7 +2,6 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Assessment, AssessmentList, AssessmentSubmission } from '@shared/models/assessment.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
@@ -13,6 +12,7 @@ import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { combineLatest } from 'rxjs';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-assessment-action-form',

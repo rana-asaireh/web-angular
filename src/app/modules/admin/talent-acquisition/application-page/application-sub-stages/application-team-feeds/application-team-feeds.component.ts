@@ -3,10 +3,10 @@ import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TeamFeed } from '@shared/models/team-feeds.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-team-feeds',

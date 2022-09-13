@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { VisaManagementList } from '@shared/models/visa-management.model';
@@ -8,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { downloadFile } from '@shared/utilities/download-file';
 import { VisaManagementService } from '../service/visa-management.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-visa-management-list',

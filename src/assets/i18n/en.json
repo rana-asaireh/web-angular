@@ -159,7 +159,8 @@
             "certificate": "Certificate",
             "job_title": "Job Title",
             "study_major": "Study Major",
-            "driving_license": "Driving Licence"
+            "driving_license": "Driving Licence",
+            "age": "Age"
         },
         "exportable_fields": {
             "extra": "Extra Field",
@@ -1014,7 +1015,7 @@
             "unit.you_can_select_multiple": "you can select multiple",
             "unit.created_successfully": "Created Successfully",
             "add_new_unit": "add new organization",
-            "organization": "organization",
+            "organization": "{{name}} organization",
             "approvers": "approvers:",
             "hiring_managers": "hiring managers:",
             "preview": "preview",
@@ -1468,7 +1469,9 @@
             "same_field_already_added": "Composite Contains Same Field Already Added",
             "flat_field": "Flat Field",
             "dynamic_document": "Dynamic Document",
-            "accept_custom_values":"Accept custom values"
+            "accept_custom_values":"Accept custom values",
+            "minimum_age":"Minimum Age",
+            "is_birth_date":"Is Birth Date"
         },
         "dictionary": {
             "Agency": "Agency",
@@ -1763,7 +1766,9 @@
         "Still Studying?": "Still Studying?",
         "Certificate": "Certificate",
         "Institute Name": "Institute Name",
-        "Document": "Document"
+        "Document": "Document",
+        "Preferred Currency": "Preferred Currency",
+        "minimum_age_is":"Minimum age is"
     },
     "job_seeker": {
         "major": "Major",
@@ -2158,6 +2163,9 @@
         "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
     },
     "validation": {
+        "validation_error": "Validation Error",
+        "This_title_is_already_used" : "This title : {{value}} is already used",
+        "this_job_code_is_already_used" : "This job code: {{value}} is already used",
         "is_required": "Required Field",
         "should_less_than": "should be less than",
         "should_more_than": "should be more than",
@@ -2182,7 +2190,8 @@
         "total_max_size": "The total size of files exceeded the maximum total size",
         "extensions": "The file extention isn't allowed",
         "upload_type": "Wrong upload type",
-        "custom_validator": "An error occurred while uploading file"
+        "custom_validator": "An error occurred while uploading file",
+        "blocked_due_to_maximum_failed_login_attempts":"Account has been locked for 30 minutes, try again later"
     },
     "jobs": {},
     "candidates": {},
@@ -2508,6 +2517,12 @@
         "both":"Both"
     },
     "talent_acquisition": {
+        "evaluation_results" : "Evaluation Results",
+        "view_evaluation_forms" : "View Evaluation Forms",
+        "view_interview_details" : "View Interview Details",
+        "interviews_history_list" :"Interviews History List",
+        "interviews_history": "Interviews history",
+        "approve_job_confirmation_msg": "Are you sure you want to approve this job. this action cannot be reverted",
         "accept_reject_the_interview_on_behalf_of_the_candidate" : "Accept/Reject the interview on behalf of the candidate",
         "view_candidate_details": "View Candidate details",
         "offer_approval":"Offer Approval",
@@ -2561,7 +2576,6 @@
         "demographically_information": "Demographically Information",
         "personal_information": "Personal Information",
         "other_information": "Other Information",
-        "uploaded_by": "Uploaded by",
         "created_by": "Created by",
         "junk": "Junk",
         "select": "Select",
@@ -3036,7 +3050,11 @@
         "reject_evaluation_result_msg": "Are you sure you want to reject this evaluation?",
         "evaluation_accepted_successfully": "Evluation Accepted successfully!",
         "evaluation_rejected_successfully": "Evaluation rejected successfully!",
-        "suggest_interview_date":"Suggest Interview Date"
+        "suggest_interview_date":"Suggest Interview Date",
+        "internal":"Internal",
+        "external":"External",
+        "referred_by":"Referred by {{name}}",
+        "registration_form":"Registration Form"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -4535,7 +4553,9 @@
         "evaluation_form_settings":"Evaluation Form Settings",
         "evaluation_form_score":"Evaluation Form Score",
         "suggest_interview_date":"Suggest Interview Date",
-        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
+        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
+        "company_name":"Company Name",
+        "company_website":"Company Website"
 
     },
     "internal_database": {

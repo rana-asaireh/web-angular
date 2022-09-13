@@ -4,7 +4,6 @@ import { InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup } from '@angular/forms';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -14,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',

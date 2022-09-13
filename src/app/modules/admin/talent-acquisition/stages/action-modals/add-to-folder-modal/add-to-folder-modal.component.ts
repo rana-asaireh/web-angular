@@ -4,8 +4,8 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Folder, FoldersList } from '@shared/models/folder.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-add-to-folder-modal',

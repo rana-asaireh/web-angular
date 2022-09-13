@@ -5,12 +5,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { OrgStructure } from '@shared/models/org-structure';
-import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',

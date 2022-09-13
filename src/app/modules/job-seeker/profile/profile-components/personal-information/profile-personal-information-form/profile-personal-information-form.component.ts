@@ -7,7 +7,6 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { Language, Profile } from '@shared/models/profile.model';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
@@ -16,6 +15,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { List } from '@shared/models/dropdown-values.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { HIDDEN_FIELDS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',

@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-evaluation',
@@ -15,7 +14,6 @@ export class StandardEvaluationComponent implements OnInit {
 	categories: any;
 
 	constructor(
-		private location: Location,
 		private evaluationFormService: EvaluationFormService,
 		private route: ActivatedRoute,
 		private toastService: ToastService,
@@ -36,9 +34,5 @@ export class StandardEvaluationComponent implements OnInit {
 				});
 			},
 		);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 }

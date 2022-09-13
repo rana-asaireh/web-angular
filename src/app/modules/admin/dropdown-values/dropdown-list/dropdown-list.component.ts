@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ALL_OPTIONS_ID, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -9,6 +8,7 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { DropdownListService } from './dropdown-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { ALL_OPTIONS_ID, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -76,14 +76,13 @@ export class DropdownListComponent implements OnInit {
 	}
 
 	openCreatePopup(item?: DropdownItem): void {
-		let nameFields: any;
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: item ? item?.translations?.[language.abbreviation]?.name : '',
 			};
 		});
-		nameFields = {
+		const nameFields = {
 			inputName: 'translations',
 			inputValue: '',
 			fields: translationFields,

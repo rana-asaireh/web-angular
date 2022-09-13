@@ -5,14 +5,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import {
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	INPUT_BUILDER_TYPES,
-	HIDDEN_FIELDS,
-	DEBOUNCE_TIME,
-	GRADES,
-} from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -28,6 +20,8 @@ import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operato
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, GRADES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DEBOUNCE_TIME, HIDDEN_FIELDS } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -81,7 +75,7 @@ export class TalentAcquisitionFiltersServiceService {
 				websiteSettings,
 				registrationForms,
 				agencies,
-			]) => {
+			]: any[]) => {
 				this.hasMultipleRegestrationForms = (registrationForms as any[])?.length > 1 ? true : false;
 				const filterSections: FilterAccordionSection[] = [
 					{

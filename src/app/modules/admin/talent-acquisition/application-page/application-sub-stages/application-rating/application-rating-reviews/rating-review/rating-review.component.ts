@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-rating-review',

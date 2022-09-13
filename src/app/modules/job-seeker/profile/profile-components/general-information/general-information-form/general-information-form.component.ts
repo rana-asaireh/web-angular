@@ -8,16 +8,16 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FillFieldsService } from '../../services/fill-fields.service';
+import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 import {
 	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	IMAGE_EXTENSIONS,
 	PDF_EXTENSIONS,
 	VIDEO_EXTENSIONS,
-} from '@shared/constants';
-import { FillFieldsService } from '../../services/fill-fields.service';
-import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
-import { apiPaths } from '@shared/api-paths';
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-general-information-form',

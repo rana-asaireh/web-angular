@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants';
 import { Admin } from '@shared/models/admin.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
@@ -7,6 +6,7 @@ import { Router } from '@angular/router';
 import { CurrentStage } from '@shared/models/process-logs.model';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
+import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,6 +24,7 @@ export class PermissionsService {
 			ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER,
 			ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT,
 			ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY,
+			ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT,
 		];
 	}
 
@@ -121,9 +122,7 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				(additionalData as CurrentStage).stage.order !== STAGE_ORDER.UNSUCCESSFUL &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.isRecruiter() ||
-					this.currentUserService.hasPermission(action))
+				(this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action))
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (

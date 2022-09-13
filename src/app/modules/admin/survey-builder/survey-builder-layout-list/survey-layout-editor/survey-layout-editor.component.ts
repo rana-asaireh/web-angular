@@ -11,8 +11,8 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { SurveyLayout } from '@shared/models/survey-layout.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-survey-layout-editor',

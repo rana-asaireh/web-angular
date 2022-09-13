@@ -1,11 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from '@shared/models/pagination.model';
-import {
-	getPaginationInitials,
-	INPUT_BUILDER_INPUTS_ICONS,
-	INPUT_BUILDER_TYPES,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -21,6 +15,8 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Location } from '@angular/common';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',

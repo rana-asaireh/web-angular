@@ -16,12 +16,12 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { REQUISITION_TYPES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { REQUISITION_TYPES } from '@shared/constants/jobs';
 
 @Injectable({
 	providedIn: 'root',
@@ -190,7 +190,7 @@ export class JobPostSubmitService {
 				targeted_org_structures: formData.targetedOrgStructures,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
-				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
+				joining_date: formData.immediately ? yearMonthDay(new Date()) : yearMonthDay(formData.joiningDate),
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)

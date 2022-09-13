@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -6,17 +6,6 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import {
-	INPUT_BUILDER_TYPES,
-	INTERVIEW_CHANNEL,
-	INTERVIEW_DURATIONS_CUSTOM,
-	MEETING_LINK_SOURCE,
-	INTERVIEW_TIME_TYPE,
-	MEETING_LINK_TYPES,
-	TIME_ZONES,
-	URL_REGEX,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { Admin, AdminsList } from '@shared/models/admin.model';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -28,26 +17,33 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate, UTCToTimezone } from '@shared/utilities/dates';
+import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-import { LocationGetModel, LocationList } from '@shared/models/locations.model';
-import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
+import { LocationList } from '@shared/models/locations.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { listToHtmlTable } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { TIME_ZONES, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	INTERVIEW_CHANNEL,
+	INTERVIEW_DURATIONS_CUSTOM,
+	INTERVIEW_TIME_TYPE,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+} from '@shared/constants/stages';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -61,6 +57,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() stageToView: Stage | undefined;
 	@Input() activeInterview: InterviewGETModel | undefined;
+	@Input() interviewsHistory: InterviewGETModel[] | undefined;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
@@ -70,7 +67,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
-	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -109,13 +105,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	fromNgbDateToDate = fromNgbDateToDate;
 	expandedDates: string[] = [];
 	selectedInterview: InterviewGETModel | null = null;
-	dateTimeDetailsForInterviewModalReference: any;
+	interviewsModalReference: any;
 	minDate!: { year: number; month: number; day: number };
 	formPrepared = false;
 	meetingLinkType!: Radio;
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
-	interviewLocation: LocationGetModel | undefined;
 	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
 	localizedDatePipe: LocalizedDatePipe;
@@ -258,13 +253,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
-			if (
-				this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-				this.activeInterview.details.address &&
-				isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
-			) {
-				this.loadLocation(this.activeInterview.details.address);
-			}
 		}
 		if (this.application && (simpleChanges.application || (this.stageToView && simpleChanges.stageToView))) {
 			// fixes the case where 2 interview stages are after each other
@@ -617,22 +605,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
 	}
 
-	getInterviewTimeString(interview?: InterviewGETModel): string {
-		if (!interview || !interview?.slots?.length) {
-			return '';
-		}
-		const rows: string[][] = [];
-		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
-		interview.slots
-			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-			.forEach(slot => {
-				rows.push([
-					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),
-				]);
-			});
-		return listToHtmlTable([headers, ...rows]);
-	}
-
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
 		return this.evaluationFormsService.getAll(params);
 	}
@@ -836,32 +808,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.selectedDatesAsAnArray.length;
 	}
 
-	getInterviewersList(interview: InterviewGETModel): string {
-		return interview.interviewers
-			.map(
-				interviewer =>
-					`${this.fullNamePipe.transform(interviewer.interviewer)} (${interviewer.evaluation_form.name})`,
-			)
-			.join(',');
-	}
-
 	selectedDatesTrackByFunction(_: number, item: SelectedDate): string {
 		return item.dateString;
-	}
-
-	openTimeDetailsForInterview(interview: InterviewGETModel): void {
-		this.selectedInterview = interview;
-		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
-			size: 'sm',
-		});
-		this.dateTimeDetailsForInterviewModalReference.result.then(
-			() => {},
-			() => {},
-		);
-	}
-
-	closeInterviewDateTimePopup(): void {
-		this.dateTimeDetailsForInterviewModalReference.close();
 	}
 
 	interviewersDropdownCleared(): void {
@@ -938,23 +886,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
-	}
-
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
 		if (
@@ -1019,6 +950,25 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 		this.interviewForm.controls?.interviewId?.patchValue(
 			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.link,
+		);
+	}
+
+	openInterviewHistoryModal(): void {
+		const modal = this.modalService.open(InterviewListHistoryModalComponent, {
+			size: 'xl',
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modal.componentInstance.interviewsHistory = this.interviewsHistory;
+		modal.componentInstance.evaluationResults = this.evaluationResults;
+		modal.componentInstance.jobPost = this.jobPost;
+		modal.componentInstance.interviewers = this.interviewersForActiveInterview;
+		modal.componentInstance.application = this.application;
+
+		modal.result.then(
+			() => {},
+			() => {},
 		);
 	}
 }

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { HIDDEN_FIELDS } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { HIDDEN_FIELDS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-checklist-item-criteria-section',

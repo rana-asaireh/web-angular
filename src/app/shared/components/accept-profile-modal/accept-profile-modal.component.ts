@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Timezone } from '@shared/models/timezones.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -9,6 +8,7 @@ import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -76,6 +76,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.timeZone = {
 			key: 'timezone',
 			label: 'talent_acquisition.time_zone',
+			answer: [this.websiteSettings.default_values?.interview_time_zone?.name ?? ''],
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.timezones.map((timezone, index) => {
 				return {

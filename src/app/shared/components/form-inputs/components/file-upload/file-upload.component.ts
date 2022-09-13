@@ -16,19 +16,18 @@ import { FilePickerComponent, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { ALL_EXTENSIONS, FILE_MAX_SIZE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Observable, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
 	styleUrls: ['./file-upload.component.scss'],
 })
 export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
-	showDeleteIcon = false;
-	adapter = new FileUploadAdapter(this.httpClient);
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -38,6 +37,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	maxFileSize = FILE_MAX_SIZE;
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
+	showDeleteIcon = false;
+	adapter = new FileUploadAdapter(this.httpClient);
 
 	constructor(
 		public httpClient: HttpClient,
@@ -58,6 +59,10 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		};
 	}
 
+	get fileName(): string {
+		return this.form.get(this.input.key)?.value;
+	}
+
 	ngOnInit(): void {
 		this.adapter.persist = this.input?.config?.persist || false;
 	}
@@ -65,15 +70,17 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
 		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
+			console.log(this.input.value);
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
-					this.uploader.files = [
+					const files = [
 						{
 							fileName: this.input.value || '',
 							file,
 							skipUpload: true,
 						},
 					] as FilePreviewModel[];
+					this.uploader.setFiles(files);
 				}
 			});
 		}
@@ -115,7 +122,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	removeFiles(): void {
 		if (this.uploader) {
-			this.uploader.files = [];
+			this.uploader.setFiles([]);
 			this.form?.controls[this.input.key]?.setValue('');
 		}
 		this.form?.controls[this.input.key]?.markAsTouched();
@@ -133,9 +140,5 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		this.uploadService.loadFile(this.fileName).subscribe((data: any) => {
 			downloadFileUsingBlob(this.fileName, data);
 		});
-	}
-
-	get fileName(): string {
-		return this.form.get(this.input.key)?.value;
 	}
 }

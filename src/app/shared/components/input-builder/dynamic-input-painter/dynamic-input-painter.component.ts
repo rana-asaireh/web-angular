@@ -1,12 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import {
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	EXTENDED_INPUT_BUILDER_TYPES,
-	INPUT_BUILDER_TYPES,
-	EXTENSIONS_MAP,
-} from '@shared/constants';
 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -21,6 +14,13 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { generateDateObject } from '@shared/utilities/dates';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	EXTENSIONS_MAP,
+	INPUT_BUILDER_TYPES,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -77,9 +77,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		if (this.inputData) {
-			if (typeof this.inputData.answer === 'undefined') {
-				this.inputData.answer = this.inputData.value;
-			}
 			if (this.translationsPrefix) {
 				this.inputData.config = {
 					...this.inputData.config,

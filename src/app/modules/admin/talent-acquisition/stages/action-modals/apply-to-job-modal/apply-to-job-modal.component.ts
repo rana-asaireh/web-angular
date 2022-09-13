@@ -14,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class ApplyToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
+	@Input() isLoading = false;
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});

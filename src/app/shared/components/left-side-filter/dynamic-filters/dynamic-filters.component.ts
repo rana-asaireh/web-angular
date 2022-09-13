@@ -5,7 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dynamic-filters',
@@ -167,6 +167,10 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 		this.dynamicFilterService.getFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
 			this.formFieldKeys = data.map((field: DynamicInput) => {
 				return field.key;
+			});
+			data.forEach((input: DynamicInput) => {
+				input.label = `fields_list.${input.label}`;
+				input.placeholder = `fields_list.${input.placeholder}`;
 			});
 			Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string]) => {
 				const matchedField = data.find((field: DynamicInput) => {

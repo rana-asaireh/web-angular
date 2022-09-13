@@ -12,12 +12,6 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import {
-	INPUT_BUILDER_TYPES,
-	JOB_POST_ITEM_ACTIONS,
-	REDIRECT_AFTER_TIME,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
 import { HiringManager, JobPost, UnitApprover, JobPostGETModel } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -28,6 +22,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -106,26 +103,34 @@ export class JobSubmitComponent implements OnInit {
 					if (this.isCopy) {
 						response = this.setupUnitsApproversAndHiringManagers(response);
 					}
-					this.websiteSettingsService.websiteSettingsObservable$.subscribe(
-						(websiteSettings: WebsiteSettings) => {
-							this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-								response,
-								websiteSettings,
-								this.activatedRoute?.snapshot?.queryParams,
-							);
-							this.jobHiringManagers = response.basic_details.hiring_managers;
-							this.jobApprovers = response.basic_details.approvers;
-							this.numberOfApplications = response.applicants_count;
-							if (response?.job_extra_fields?.length) {
-								this.fillExtraFieldsValuesFromResponse(
-									jobExtraFieldsGroup?.job_extra_fields,
-									response?.job_extra_fields,
-								);
-							} else {
-								this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+					this.orgStructureService
+						.getItem(response.basic_details.org_structure._id)
+						.subscribe((orgStructure: OrgStructure) => {
+							const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
+							if (!orgExists) {
+								this.orgStructureList = [orgStructure, ...this.orgStructureList];
 							}
-						},
-					);
+							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
+								(websiteSettings: WebsiteSettings) => {
+									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+										response,
+										websiteSettings,
+										this.activatedRoute?.snapshot?.queryParams,
+									);
+									this.jobHiringManagers = response.basic_details.hiring_managers;
+									this.jobApprovers = response.basic_details.approvers;
+									this.numberOfApplications = response.applicants_count;
+									if (response?.job_extra_fields?.length) {
+										this.fillExtraFieldsValuesFromResponse(
+											jobExtraFieldsGroup?.job_extra_fields,
+											response?.job_extra_fields,
+										);
+									} else {
+										this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+									}
+								},
+							);
+						});
 				});
 			}
 		});
@@ -445,5 +450,9 @@ export class JobSubmitComponent implements OnInit {
 			}
 			this.jobExtraFields.push(field);
 		});
+	}
+
+	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
+		this.orgStructureList = orgStructureList;
 	}
 }

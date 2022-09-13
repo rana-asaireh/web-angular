@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PROFILE_SHARE_STATUS, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -16,6 +15,8 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -97,7 +98,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		if (this.application) {
 			// get the items that are in the current stage
 			this.shared = this.application.shared.filter(sharedItem => {
-				return sharedItem.stage === this.application?.current_stage.stage;
+				return sharedItem.stage === this.application?.current_stage.stage._id;
 			});
 			if (this.shared.length === 2) {
 				// if shared has 2 items show the second one => the second one has the hiring manager's action
