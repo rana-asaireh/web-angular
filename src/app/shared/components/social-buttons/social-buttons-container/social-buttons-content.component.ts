@@ -30,6 +30,7 @@ export class SocialButtonsContentComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		config: { hideTopLabel: true },
 	};
 	socialMediaSettings: SocialMediaSettings = {
 		show_facebook_icon: false,
