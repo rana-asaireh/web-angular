@@ -67,6 +67,9 @@ export class DynamicFilterService {
 	}
 
 	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
+		if (!data.elasticData.aggregations) {
+			return [];
+		}
 		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {
 			return {
 				_id: bucket.key,

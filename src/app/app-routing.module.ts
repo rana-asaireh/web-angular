@@ -15,6 +15,7 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
+import { CandidateSearchV2Component } from './modules/v2/search/components/candidate-search-v2/candidate-search-v2.component';
 
 const routes: Routes = [
 	{
@@ -197,6 +198,10 @@ const routes: Routes = [
 				loadChildren: () => import('./modules/public-pages/public-pages.module').then(m => m.PublicPagesModule),
 			},
 		],
+	},
+	{
+		path: 'candidate-search-v2',
+		component: CandidateSearchV2Component,
 	},
 	{
 		path: 'system-admin',

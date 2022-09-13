@@ -4,6 +4,7 @@
 
 export const environment = {
 	production: false,
+	//http://localhost:8001/
 	apiPath: 'http://localhost:8001/api',
 	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	ipInfoKey: 'c58f7056415042',

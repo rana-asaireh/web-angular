@@ -18,7 +18,17 @@ export class InputBuilderService {
 			key: inputData?.key
 				? inputData?.key
 				: formValues.inputLabel
-				? snakeCase(formValues.inputLabel)?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
+				? snakeCase(
+						formValues.inputLabel +
+							' ' +
+							formValues.inputTypes +
+							(formValues.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && formValues.isFloat
+								? ' float'
+								: '' +
+								  (formValues.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST && formValues.multiple
+										? ' multiple'
+										: '')),
+				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,

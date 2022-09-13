@@ -1,0 +1,23 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CandidateSearchV2Component } from './components/candidate-search-v2/candidate-search-v2.component';
+import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
+import { SharedModule } from '@shared/shared.module';
+import { CandidatesListV2Component } from './components/candidates-list-v2/candidates-list-v2.component';
+import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { SearchSchemaBuilderComponent } from './components/search-schema-builder/search-schema-builder.component';
+import { DynamicFiltersV2Component } from './components/dynamic-filters-v2/dynamic-filters-v2.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { SearchInputComponent } from './components/search-input/search-input.component';
+
+@NgModule({
+	declarations: [
+		CandidateSearchV2Component,
+		CandidatesListV2Component,
+		SearchSchemaBuilderComponent,
+		DynamicFiltersV2Component,
+		SearchInputComponent,
+	],
+	imports: [CommonModule, TalentAcquisitionModule, SharedModule, NgbModule, TranslateModule, NgbTooltipModule],
+})
+export class SearchModule {}

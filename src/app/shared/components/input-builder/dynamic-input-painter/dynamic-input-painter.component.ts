@@ -199,6 +199,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				if (this.inputData?.answer) {
 					this.inputData?.answer.forEach(optionAnswer => {
@@ -208,6 +209,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						}
 					});
 				}
+				console.log('this.inputSchema', this.inputSchema);
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				let answer =
@@ -390,8 +392,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.inputSchema.key,
 					this.inputsGenerator.generateFormControl(this.inputSchema),
 				);
+
 				break;
 			case 'array':
+				console.log('this.formGroup', this.formGroup);
 				this.formGroup.addControl(
 					this.inputSchema.key,
 					this.inputsGenerator.generateFormArray(this.inputSchema),

@@ -1,0 +1,47 @@
+<div class="bg-white left-side-filter border">
+	<ngb-accordion id="main-tab" #acc="ngbAccordion">
+		<ngb-panel [id]="filter.title" *ngFor="let filter of searchSchema; index as i">
+			<ng-template ngbPanelHeader let-opened="opened">
+				<button
+					class="text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 card-header border-top-0 border-left-0 border-right-0 border-bottom-1"
+					ngbPanelToggle
+				>
+					{{ filter.label }}
+					<span class="material-icons" *ngIf="!opened"> add </span>
+					<span class="material-icons" *ngIf="opened"> remove </span>
+				</button>
+			</ng-template>
+			<ng-template ngbPanelContent>
+				<form formGroup="formGroup">
+					<ngb-accordion #acc="ngbAccordion">
+						<ngb-panel [id]="section.label" *ngFor="let section of filter.filter_inputs; index as i">
+							<ng-template ngbPanelHeader let-opened="opened">
+								<button
+									class="text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"
+									ngbPanelToggle
+								>
+									{{ section.label }}
+									<span class="material-icons" *ngIf="!opened"> add </span>
+									<span class="material-icons" *ngIf="opened"> remove </span>
+								</button>
+							</ng-template>
+							<ng-template ngbPanelContent>
+								<hyr-dynamic-filters-v2
+									[searchData]="section"
+									[formGroup]="formGroup"
+									(dynamicFilterChanged)="dynamicFilterChanged.emit()"
+								></hyr-dynamic-filters-v2>
+								<hyr-button
+									[id]="section.key"
+									(clicked)="filterViewMoreClickedHandle($event, section)"
+									[label]="showMoreButtonLabel"
+									[disabled]="showMoreOptionsFlag"
+								></hyr-button>
+							</ng-template>
+						</ngb-panel>
+					</ngb-accordion>
+				</form>
+			</ng-template>
+		</ngb-panel>
+	</ngb-accordion>
+</div>
