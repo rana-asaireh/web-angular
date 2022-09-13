@@ -52,7 +52,6 @@ export class JobListItemComponent implements OnInit {
 		// to remove last comma with it's space
 		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
 
-		console.log(orgStructureUnits);
 		return orgStructureUnits;
 	}
 }
