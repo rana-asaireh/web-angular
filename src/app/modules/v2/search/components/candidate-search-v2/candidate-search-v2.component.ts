@@ -60,7 +60,7 @@ export class CandidateSearchV2Component implements OnInit {
 	// 	this.loadCandidates(false);
 	// }
 
-	loadCandidates(listCandidates: boolean = true): any {
+	loadCandidates(listCandidates: boolean): any {
 		//console.log(this.route.snapshot.queryParams);
 
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
@@ -77,7 +77,6 @@ export class CandidateSearchV2Component implements OnInit {
 			limit: this.numberOfCardsToShow,
 			...this.customParams,
 		};
-
 		//console.log('this.route.snapshot.queryParams', this.route.snapshot.queryParams);
 		return this.candidateSearchService
 			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })

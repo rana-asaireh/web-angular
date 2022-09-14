@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -21,37 +22,35 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 	showMoreOptionsFlag = false;
 	showMoreButtonLabel = 'Show more';
 
-	constructor(private dynamicFiltersService: DynamicFiltersV2Service) {}
+	constructor(private dynamicFiltersService: DynamicFiltersV2Service, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {}
 
-	ngOnChanges(changes: SimpleChanges): void {
-		this.dynamicFiltersService.setCachedAggregations(changes.all_aggregations.previousValue);
+	ngOnChanges(): void {
+		//this.dynamicFiltersService.setCachedAggregations(changes.allAggregations.previousValue);
 		if (this.searchData) {
 			this.formatFilter();
 		}
 
-		console.log(this.formGroup);
+		//console.log(this.searchSchema);
 	}
+
+	// reset() {
+	// 	this.formGroup.reset()
+	// }
 
 	formatFilter() {
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach(filterInput => {
 				const aggregation = this.searchData?.aggregations[filterInput.key];
-
+				this.appendSelectedFiltersValues(filterInput);
+				//this.handleCheckedFilterWithZeroCount(filterInput, '60d9a0906e5c5f0025f39e3e')
 				if (
 					this.dynamicFiltersService.latestActiveFilter &&
 					filterInput.key === this.dynamicFiltersService.latestActiveFilter
 				) {
-					this.dynamicFiltersService.allAggregations[filterInput.key].buckets.forEach(
+					this.dynamicFiltersService.allAggregations?.[filterInput.key].buckets.forEach(
 						(bucket: AggregationBucket) => {
-							// if (!this.showMoreOptionsFlag && this.dynamicFiltersService.allAggregations[filterInput.key].buckets.length >= 6) {
-							// 	filterInput.options = [];
-							// 	aggregation.buckets.forEach((bucket: AggregationBucket) => {
-							// 		filterInput.options.push(this.formatFilterOption(bucket));
-							// 	});
-							// 	return;
-							// }
 							if (filterInput.options.length <= 5) {
 								filterInput.options.push(this.formatFilterOption(bucket));
 							}
@@ -66,13 +65,6 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 						if (aggregation.buckets) {
 							this.controlShowMoreButtonDisplaying(aggregation.buckets.length);
 							aggregation.buckets.forEach((bucket: AggregationBucket) => {
-								// if (!this.showMoreOptionsFlag && aggregation.buckets.length >= 6) {
-								// 	filterInput.options = [];
-								// 	aggregation.buckets.forEach((bucket: AggregationBucket) => {
-								// 		filterInput.options.push(this.formatFilterOption(bucket));
-								// 	});
-								// 	return;
-								// }
 								if (filterInput.options.length <= 5) {
 									filterInput.options.push(this.formatFilterOption(bucket));
 								}
@@ -81,17 +73,6 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 							if (!aggregation.buckets && aggregation.value) {
 								this.controlShowMoreButtonDisplaying(aggregation.value.buckets.length);
 								aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
-									// if (
-									// 	!this.showMoreOptionsFlag &&
-									// 	aggregation.value &&
-									// 	aggregation.value?.buckets.length >= 6
-									// ) {
-									// 	filterInput.options = [];
-									// 	aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
-									// 		filterInput.options.push(this.formatFilterOption(bucket));
-									// 	});
-									// 	return;
-									// }
 									if (filterInput.options.length <= 5) {
 										filterInput.options.push(this.formatFilterOption(bucket));
 									}
@@ -100,7 +81,6 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 						}
 					}
 				}
-				//console.log(filterInput.options);
 			});
 		});
 	}
@@ -126,6 +106,29 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 	controlShowMoreButtonDisplaying(length: number) {
 		if (length <= 6) {
 			this.showMoreOptionsFlag = false;
+		}
+	}
+
+	appendSelectedFiltersValues(filter: DynamicInput) {
+		const routeParam = this.route.snapshot.queryParams[filter.key];
+		if (routeParam) {
+			routeParam instanceof Array ? (filter.answer = routeParam) : filter.answer?.push(routeParam);
+			// this.formGroup.addControl(filter.key, new FormControl(routeParam));
+		}
+	}
+
+	checkIfFilterIsSelected(filter: DynamicInput) {
+		return this.route.snapshot.queryParams[filter.key] ? true : false;
+	}
+
+	handleCheckedFilterWithZeroCount(filter: DynamicInput, value: string) {
+		const firstCheck = this.searchData.aggregations[filter.key]?.buckets?.find((bucket: any) => {
+			return value === bucket.key ? bucket : undefined;
+		});
+		if (!firstCheck) {
+			this.searchData.aggregations[filter.key]?.buckets?.find((bucket: any) => {
+				return value === bucket.key ? bucket : undefined;
+			});
 		}
 	}
 }

@@ -209,7 +209,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						}
 					});
 				}
-				console.log('this.inputSchema', this.inputSchema);
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				let answer =
@@ -395,7 +394,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				break;
 			case 'array':
-				console.log('this.formGroup', this.formGroup);
 				this.formGroup.addControl(
 					this.inputSchema.key,
 					this.inputsGenerator.generateFormArray(this.inputSchema),

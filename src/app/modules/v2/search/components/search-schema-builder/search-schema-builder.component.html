@@ -12,7 +12,7 @@
 				</button>
 			</ng-template>
 			<ng-template ngbPanelContent>
-				<form formGroup="formGroup">
+				<form [formGroup]="formGroup">
 					<ngb-accordion #acc="ngbAccordion">
 						<ngb-panel [id]="section.label" *ngFor="let section of filter.filter_inputs; index as i">
 							<ng-template ngbPanelHeader let-opened="opened">

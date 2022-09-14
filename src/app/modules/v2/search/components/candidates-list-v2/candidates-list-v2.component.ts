@@ -17,6 +17,8 @@ import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 //import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { DynamicFiltersV2Service } from '../../services/dynamic-filters-v2.service';
+//import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -40,6 +42,9 @@ export class CandidatesListV2Component implements OnInit, AfterViewInit {
 	@Output() queryParamsChanged = new EventEmitter();
 	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() dynamicFilterChanged = new EventEmitter();
+
+	// @ViewChild('searchSchemaBuilder')
+	// public searchSchemaBuilder!: SearchSchemaBuilderComponent;
 
 	numberOfApplications: DynamicInput = {
 		key: 'sort_applicants_by',
@@ -70,6 +75,7 @@ export class CandidatesListV2Component implements OnInit, AfterViewInit {
 		//private toastService: ToastService,
 		//private processFilterService: ProcessFiltersService,
 		private router: Router,
+		private dynamicFiltersService: DynamicFiltersV2Service,
 		private route: ActivatedRoute, //private tagsService: TagsService,
 	) {}
 
@@ -86,11 +92,13 @@ export class CandidatesListV2Component implements OnInit, AfterViewInit {
 	}
 
 	reset() {
+		this.dynamicFiltersService.setLatestActiveFilter('');
+		//this.searchSchemaBuilder.reset()
+
 		const resetUrlParams = {};
 		Object.keys(this.route.snapshot.queryParams).map(param => {
 			resetUrlParams[param] = null;
 		});
-
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams: resetUrlParams,

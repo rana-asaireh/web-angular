@@ -20,7 +20,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				multiple: true,
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
-				answer: ['631700f2ac9e5fa4704feef4', '62fa27f3adb2e22786170f24'],
+				answer: [],
 			},
 		] as DynamicInput[],
 	},
@@ -31,18 +31,19 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES, hideTopLabel: true },
-				key: DROPDOWN_VALUES.COUNTRIES,
+				key: 'country',
 				label: 'Country',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
-				answer: ['60d9a08f6e5c5f0025f39c12'],
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
-				key: DROPDOWN_VALUES.CITIES,
+				key: 'city',
 				label: 'City',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 		],
 	},
@@ -65,6 +66,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Sector',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -72,6 +74,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Functional Area',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 100 },
@@ -86,6 +89,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Experience Level',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -93,6 +97,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Current Job Type',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 50000 },
@@ -114,6 +119,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Notice Period',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 		],
 	},
@@ -128,6 +134,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Highest Education',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -135,6 +142,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Field Of Study',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -142,6 +150,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Languages',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.SINGLE_CHOICES },
@@ -210,6 +219,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Nationality',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -217,6 +227,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Visa Status',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -224,6 +235,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Gender',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 100 },
@@ -237,6 +249,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Marital Status',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 		],
 	},
@@ -302,34 +315,35 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [
 					{
 						_id: 1,
-						option: true,
+						option: 'active_complete',
 						key: 'active_complete',
 						label: 'Active - Complete',
 						count: 0,
 					},
 					{
 						_id: 2,
-						option: true,
+						option: 'active_incomplete',
 						key: 'active_incomplete',
 						label: 'Active - InComplete',
 						count: 0,
 					},
 					{
 						_id: 3,
-						option: true,
+						option: 'inactive',
 						key: 'inactive',
 						label: 'Inactive',
 						subLabel: 0,
 					},
 					{
 						_id: 4,
-						option: true,
+						option: 'from_internal_database',
 						key: 'from_internal_database',
 						label: 'Internal Database',
 						subLabel: 0,
 					},
 				], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 		],
 	},
@@ -461,6 +475,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Agencies',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: CONTROLLER_TYPES.CHECKBOX,
+				answer: [],
 			},
 		],
 	},

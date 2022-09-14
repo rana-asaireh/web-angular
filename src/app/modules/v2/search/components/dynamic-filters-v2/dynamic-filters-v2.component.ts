@@ -28,6 +28,7 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 	};
 
 	params: any = {};
+	queryParamsValues: string[] = [];
 	formFieldKeys: string[] = [];
 	currentClickedInput = '';
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
@@ -72,7 +73,9 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		console.log('this.formGroup', this.formGroup);
+		// setTimeout(() => {
+		// 	console.log('this.formGroup', this.formGroup);
+		// }, 3000)
 
 		// if (this.reInitFilterCategoryList || !this.dynamicFilterFields.length) {
 		// 	this.getFilterFields();
@@ -85,7 +88,12 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 		// 		this.resetIsStaticFilterChanged.emit();
 		// 	});
 		// }
+		//this.getFilterFields();
 		this.updateStaticFilterFieldsData(this.searchData);
+		//console.log(this.formGroup.controls);
+		this.formGroup.valueChanges.subscribe(value => {
+			console.log('fetch data with new value', value);
+		});
 	}
 
 	dateUpdated($event: any): void {
@@ -100,9 +108,23 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 
 	checkboxUpdated($event: any): void {
 		this.currentClickedInput = $event.event.input.key;
+		const arr = $event.event.control.value;
+		const clickedItemIndex = this.queryParamsValues.indexOf($event.event.targetValue);
+		// we can remove the clicked item form array if checkbox is clicked and exist in arr
+		$event.input.answer = [];
+		$event.input.value = [];
+		if (clickedItemIndex > -1) {
+			$event.event.input.value = false;
+			this.queryParamsValues.splice(clickedItemIndex, 1);
+		} else {
+			$event.event.input.value = true;
+			this.queryParamsValues.push(arr[arr.length - 1]);
+		}
+		$event.input.answer = this.queryParamsValues;
+		$event.input.value = this.queryParamsValues;
 		this.updateRoute({
-			key: $event.event.input.key === 'countries' ? 'country' : $event.event.input.key,
-			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
+			key: $event.event.input.key,
+			value: this.queryParamsValues,
 		});
 	}
 
@@ -136,7 +158,6 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 
 	updateRoute(query: { key: string; value?: any; type?: string }): void {
 		this.dynamicFilterService.setLatestActiveFilter(query.key);
-		//this.dynamicFilterService.setFilterSelectedItems({key: query.key, value: query.value, type: 'checkbox'})
 		this.dynamicFilterChanged.emit();
 		const queryParamsValue = query.value;
 		this.router.navigate([], {
@@ -151,13 +172,14 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 
 	updateStaticFilterFieldsData(field: DynamicInput): void {
 		if (field instanceof Array) {
-			field.forEach(el => {
-				el.type = el.config?.show_filter_as ? el.config?.show_filter_as : el.key;
-				el.options = this.dynamicFilterService.getElasticFieldOptions({
+			field.forEach(input => {
+				input.type = input.config?.show_filter_as ? input.config?.show_filter_as : input.key;
+				input.options = this.dynamicFilterService.getElasticFieldOptions({
 					elasticData: this.searchData,
 				});
-				el.keyReference = Math.random();
-				this.staticFilterFields.push(el);
+				field.answer = field.answer;
+				input.keyReference = Math.random();
+				this.staticFilterFields.push(input);
 			});
 		}
 
@@ -168,8 +190,6 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 		field.answer = field.answer;
 		field.keyReference = Math.random();
 		this.staticFilterFields.push(field);
-
-		console.log('staticFilterFields', this.staticFilterFields);
 	}
 
 	updateDynamicFilterFieldsData(): void {
@@ -232,5 +252,6 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 				this.dynamicFilterFields = data;
 			}
 		});
+		//console.log(this.dynamicFilterFields);
 	}
 }

@@ -9,6 +9,7 @@ import { SearchSchemaBuilderComponent } from './components/search-schema-builder
 import { DynamicFiltersV2Component } from './components/dynamic-filters-v2/dynamic-filters-v2.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { SearchInputComponent } from './components/search-input/search-input.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [
@@ -18,6 +19,15 @@ import { SearchInputComponent } from './components/search-input/search-input.com
 		DynamicFiltersV2Component,
 		SearchInputComponent,
 	],
-	imports: [CommonModule, TalentAcquisitionModule, SharedModule, NgbModule, TranslateModule, NgbTooltipModule],
+	imports: [
+		CommonModule,
+		FormsModule,
+		ReactiveFormsModule,
+		TalentAcquisitionModule,
+		SharedModule,
+		NgbModule,
+		TranslateModule,
+		NgbTooltipModule,
+	],
 })
 export class SearchModule {}

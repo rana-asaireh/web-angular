@@ -36,8 +36,8 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
-		console.log('this.input', this.input);
-		console.log('this.form', this.form);
+		// console.log('this.input', this.input);
+		// console.log('this.form', this.form);
 
 		// preselect checkboxes for related checkboxes
 		if (this.input.config?.checkedValues) {
