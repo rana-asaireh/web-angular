@@ -171,7 +171,7 @@
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="lastAction && getFieldStatus() === CHECKLIST_STATUS.PENDING"
+		*ngIf="lastAction && getFieldStatus() === CHECKLIST_STATUS.PENDING && item.can_confirm?.length"
 	>
 		{{ 'talent_acquisition.waiting_confirmation' | translate }}
 	</label>
@@ -197,8 +197,10 @@
 			>{{ 'talent_acquisition.rejected' | translate }}
 			<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
 		>
-		<label class="font-weight-bold text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
-			'talent_acquisition.approved' | translate
-		}}</label>
+		<label class="text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+			>{{ 'talent_acquisition.approved_by' | translate }}
+			{{ lastAction?.response?.by?.name }}
+			({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
+		</label>
 	</div>
 </ng-container>

@@ -43,9 +43,14 @@ export class PermissionsService {
 			const inChargeAgency = !!matchedCurrentStageCopy?.categories.some((category: ActionCategory) => {
 				if (category.check_list) {
 					return category.check_list.some((checkListItem: CheckListItem) => {
-						return checkListItem.incharge.some((inCharge: string) => {
-							return inCharge === USER_TYPES.AGENCY;
-						});
+						return (
+							checkListItem.incharge.some((inCharge: string) => {
+								return inCharge === USER_TYPES.AGENCY;
+							}) ||
+							checkListItem.can_confirm?.some((canConfirm: string) => {
+								return canConfirm === USER_TYPES.AGENCY;
+							})
+						);
 					});
 				}
 				return;
