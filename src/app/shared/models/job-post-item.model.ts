@@ -67,6 +67,7 @@ export interface StatusHistory {
 	status: Status;
 	by: Admin;
 	at: Date;
+	reason?: string;
 }
 
 export interface JobAction {
