@@ -1,4 +1,4 @@
-<div class="h-100 d-flex flex-column" *ngIf="isDynamicRegistrationForm">
+<div class="h-100 d-flex flex-column">
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
 			{{ 'settings.form_builder.reg_form_builder_list' | translate }}
@@ -60,7 +60,7 @@
 							type="button"
 							font="fs-15"
 							classes="btn-sm primary-border p-1 text-primary mx-1"
-							*ngIf="canEdit && !item?.deleted && item.dynamic_registration_form"
+							*ngIf="canEdit && !item?.deleted"
 							[routerLink]="'update/' + item._id"
 						></hyr-button>
 						<hyr-button
@@ -69,10 +69,7 @@
 							font="fs-15"
 							classes="btn-sm primary-border p-1 text-danger mx-1"
 							(clicked)="deleteOrRestoreRegistrationForm(item)"
-							*ngIf="
-								((canDelete && !item.selected) || (canDelete && item?.deleted)) &&
-								item.dynamic_registration_form
-							"
+							*ngIf="(canDelete && !item.selected) || (canDelete && item?.deleted)"
 						></hyr-button>
 					</div>
 				</div>
