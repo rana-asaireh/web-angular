@@ -10,12 +10,13 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { EmailTemplatesService } from '../../service/email-templates.service';
+import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALERT_TYPE } from '@shared/constants/alert';
 
 @Component({
-	selector: 'hyr-email-templates-editor-form',
+	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
 	styleUrls: ['./editor-form.component.scss'],
 })
@@ -23,8 +24,8 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
-	@Input() canResetEmail = false;
-	@Input() emailData: EmailTemplate = {
+	@Input() canResetTemplate = false;
+	@Input() templateData: EmailTemplate = {
 		_id: '',
 		content: '',
 		name: '',
@@ -32,7 +33,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		email_variables: [],
 		email_enabled: true,
 	};
-	@Input() isNotification = false;
+	@Input() alertType = ALERT_TYPE.EMAIL;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<EmailTemplate>();
 	editorContent = '';
@@ -53,20 +54,21 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			isSwitch: true,
 		},
 	});
+	ALERT_TYPE = ALERT_TYPE;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
-		private emailTemplatesService: EmailTemplatesService,
+		private alertTemplatesService: AlertTemplatesService,
 		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
 		this.initForm();
-		if (this.emailData) {
+		if (this.templateData) {
 			this.fillFormData();
 		}
 	}
@@ -82,11 +84,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.formGroup.removeControl('email_enabled');
 			this.formGroup.removeControl('notification_title');
 			this.formGroup.removeControl('notification_enabled');
-			if (this.isNotification) {
-				this.initNotificationForm();
-			} else {
-				this.initEmailForm();
-			}
+			this.alertType === ALERT_TYPE.NOTIFICATION ? this.initNotificationForm() : this.initEmailForm();
 		}
 	}
 
@@ -121,26 +119,25 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.subject?.patchValue(this.emailData.subject);
-		this.formGroup.controls.email_enabled?.patchValue(!!this.emailData.email_enabled);
-		this.formGroup.controls.notification_title?.patchValue(this.emailData.notification_title);
-		this.formGroup.controls.notification_enabled?.patchValue(!!this.emailData.notification_enabled);
-		if (this.isNotification) {
-			this.editorContent = this.emailData.notification_content || '';
-		} else {
-			this.editorContent = this.emailData.content;
-		}
-		this.emailTemplateVariables = this.emailData.email_variables.map((variable: string) => {
+		this.formGroup.controls.subject?.patchValue(this.templateData.subject);
+		this.formGroup.controls.email_enabled?.patchValue(!!this.templateData.email_enabled);
+		this.formGroup.controls.notification_title?.patchValue(this.templateData.notification_title);
+		this.formGroup.controls.notification_enabled?.patchValue(!!this.templateData.notification_enabled);
+		this.editorContent =
+			(this.alertType === ALERT_TYPE.NOTIFICATION
+				? this.templateData.notification_content
+				: (this.editorContent = this.templateData.content)) || '';
+		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
 	}
 
 	preview(): void {
 		this.previewEmailClicked.emit({
-			_id: this.emailData._id,
-			name: this.emailData.name,
-			email_variables: [...this.emailData.email_variables],
-			lang: this.emailData.lang,
+			_id: this.templateData._id,
+			name: this.templateData.name,
+			email_variables: [...this.templateData.email_variables],
+			lang: this.templateData.lang,
 			subject: this.formGroup.value.subject,
 			content: this.editorContent,
 		});
@@ -156,12 +153,12 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		);
 		modalReference.result
 			.then(() => {
-				this.emailTemplatesService.resetEmailTemplate(this.emailData._id).subscribe((res: EmailTemplate) => {
+				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: EmailTemplate) => {
 					this.toastService.show('settings.email_templates.email_reset_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.emailData.content = '';
+					this.templateData.content = '';
 					this.formSubmitted.emit({
 						_id: res._id,
 						name: res.name,
@@ -185,10 +182,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	onSubmit(): void {
 		this.formSubmitted.emit({
-			_id: this.emailData._id,
-			name: this.emailData.name,
-			variables: [...this.emailData.email_variables],
-			lang: this.emailData.lang,
+			_id: this.templateData._id,
+			name: this.templateData.name,
+			variables: [...this.templateData.email_variables],
+			lang: this.templateData.lang,
 			subject: this.formGroup.value?.subject,
 			content: this.editorContent,
 			email_enabled: this.formGroup.controls.email_enabled?.value,

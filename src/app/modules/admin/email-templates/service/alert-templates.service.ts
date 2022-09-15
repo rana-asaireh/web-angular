@@ -8,7 +8,7 @@ import { EmailTemplate } from '@shared/models/templates';
 @Injectable({
 	providedIn: 'root',
 })
-export class EmailTemplatesService {
+export class AlertTemplatesService {
 	constructor(private http: HttpClient) {}
 
 	/**
@@ -60,25 +60,16 @@ export class EmailTemplatesService {
 	}
 
 	resetEmailTemplate(email: string): Observable<EmailTemplate> {
-		return this.http
-			.put<EmailTemplate>(apiPaths.admin.emailTemplates.resetEmailTemplate.replace('{id}', email), {})
-			.pipe(
-				map((data: EmailTemplate) => {
-					return data;
-				}),
-			);
+		return this.http.put<EmailTemplate>(
+			apiPaths.admin.emailTemplates.resetEmailTemplate.replace('{id}', email),
+			{},
+		);
 	}
 
-	update(emailTemplateData: EmailTemplate): Observable<any> {
-		return this.http
-			.put(
-				apiPaths.admin.emailTemplates.update.replace('{id}', emailTemplateData._id as string),
-				emailTemplateData,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	update(emailTemplateData: EmailTemplate): Observable<EmailTemplate> {
+		return this.http.put<EmailTemplate>(
+			apiPaths.admin.emailTemplates.update.replace('{id}', emailTemplateData._id as string),
+			emailTemplateData,
+		);
 	}
 }

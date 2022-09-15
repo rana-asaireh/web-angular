@@ -27,15 +27,15 @@
 						{{ 'settings.email_templates.email_templates' | translate }}
 					</a>
 					<ng-template ngbNavContent>
-						<hyr-email-templates-editor-form
+						<hyr-alerts-center-editor-form
 							[formGroup]="formGroup"
-							[emailData]="selectedEmailData"
+							[templateData]="selectedEmailData"
 							[isLoading]="isLoading"
-							[canResetEmail]="canResetAllEmailsTemplate"
+							[canResetTemplate]="canResetAllEmailsTemplate"
 							(previewEmailClicked)="preview($event)"
-							(formSubmitted)="submitEmailTemplate($event)"
+							(formSubmitted)="submitAlertTemplate($event)"
 						>
-						</hyr-email-templates-editor-form>
+						</hyr-alerts-center-editor-form>
 					</ng-template>
 				</li>
 				<li ngbNavItem *ngIf="smsEnabled">
@@ -57,15 +57,15 @@
 						{{ 'settings.notification_templates.notification_templates' | translate }}
 					</a>
 					<ng-template ngbNavContent>
-						<hyr-email-templates-editor-form
+						<hyr-alerts-center-editor-form
 							[formGroup]="formGroup"
-							[emailData]="selectedEmailData"
+							[templateData]="selectedEmailData"
 							[isLoading]="isLoading"
-							[canResetEmail]="false"
-							(formSubmitted)="submitNotificationTemplate($event)"
-							[isNotification]="true"
+							[canResetTemplate]="false"
+							(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
+							[alertType]="ALERT_TYPE.NOTIFICATION"
 						>
-						</hyr-email-templates-editor-form>
+						</hyr-alerts-center-editor-form>
 					</ng-template>
 				</li>
 			</ul>

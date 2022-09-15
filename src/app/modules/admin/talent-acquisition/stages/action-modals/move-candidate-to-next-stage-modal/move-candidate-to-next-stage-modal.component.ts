@@ -9,7 +9,7 @@ import { Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
+import { AlertTemplatesService } from 'src/app/modules/admin/email-templates/service/alert-templates.service';
 import { EmailTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
@@ -55,7 +55,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
-		private emailTemplatesService: EmailTemplatesService,
+		private alertTemplatesService: AlertTemplatesService,
 		private downloadProfileService: DownloadProfileService,
 	) {}
 
@@ -72,7 +72,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.emailTemplatesService.getItemByName(this.getStageName()).subscribe((data: EmailTemplate[]) => {
+		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: EmailTemplate[]) => {
 			this.emailTemplate = data[0];
 		});
 	}
