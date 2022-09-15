@@ -57,7 +57,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() stageToView: Stage | undefined;
 	@Input() activeInterview: InterviewGETModel | undefined;
-	@Input() interviewsHistory!: InterviewGETModel[];
+	@Input() interviewsHistory: InterviewGETModel[] = [];
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
