@@ -309,9 +309,6 @@ export class SettingsFormComponent implements OnInit {
 	hideSalaryScale: DynamicInput = {
 		key: 'hide_salary_scale',
 		label: 'technical_settings.hide_salary_scale',
-		validations: {
-			exists: true,
-		},
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
