@@ -3,7 +3,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplate } from '@shared/models/templates';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -25,7 +25,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
-	@Input() templateData: EmailTemplate = {
+	@Input() templateData: AlertTemplate = {
 		_id: '',
 		content: '',
 		name: '',
@@ -35,7 +35,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	};
 	@Input() alertType = ALERT_TYPE.EMAIL;
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Output() previewEmailClicked = new EventEmitter<EmailTemplate>();
+	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	editorContent = '';
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
@@ -46,8 +46,8 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	emailEnabled: InputBase<boolean> = new Checkbox({
-		key: 'email_enabled',
+	alertEnabled: InputBase<boolean> = new Checkbox({
+		key: 'alert_enabled',
 		label: '',
 		config: {
 			hideTopLabel: true,
@@ -81,20 +81,20 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	initForm(): void {
 		if (this.formGroup) {
 			this.formGroup.removeControl('subject');
-			this.formGroup.removeControl('email_enabled');
+			this.formGroup.removeControl('alert_enabled');
 			this.formGroup.removeControl('notification_title');
-			this.formGroup.removeControl('notification_enabled');
 			this.alertType === ALERT_TYPE.NOTIFICATION ? this.initNotificationForm() : this.initEmailForm();
+		}
+
+		if (!this.formGroup.controls.email_enabled) {
+			this.alertEnabled.key = 'email_enabled';
+			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.alertEnabled));
 		}
 	}
 
 	initEmailForm(): void {
 		if (!this.formGroup.controls.subject) {
 			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
-		}
-
-		if (!this.formGroup.controls.email_enabled) {
-			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.emailEnabled));
 		}
 	}
 
@@ -106,10 +106,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		}
 
 		if (!this.formGroup.controls.notification_enabled) {
-			this.emailEnabled.key = 'notification_enabled';
+			this.alertEnabled.key = 'notification_enabled';
 			this.formGroup.addControl(
 				'notification_enabled',
-				this.inputsGenerator.generateFormControl(this.emailEnabled),
+				this.inputsGenerator.generateFormControl(this.alertEnabled),
 			);
 		}
 	}
@@ -153,7 +153,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		);
 		modalReference.result
 			.then(() => {
-				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: EmailTemplate) => {
+				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: AlertTemplate) => {
 					this.toastService.show('settings.email_templates.email_reset_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,

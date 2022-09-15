@@ -3,7 +3,7 @@
 		<div class="mb-4">
 			<div class="d-flex p-15 justify-content-between mb-4">
 				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
-				<hyr-form-input [input]="emailEnabled" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 			</div>
 			<p class="fs-14">
 				{{
@@ -47,7 +47,7 @@
 					type="button"
 					(clicked)="preview()"
 					classes="btn-primary mx-3 mt-3 px-3"
-					*ngIf="alertType !== ALERT_TYPE.NOTIFICATION"
+					*ngIf="alertType === ALERT_TYPE.EMAIL"
 					[disabled]="!formGroup.valid || !editorContent"
 				>
 				</hyr-button>

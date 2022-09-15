@@ -69,9 +69,9 @@ const routes: Routes = [
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
 			},
 			{
-				path: 'email-templates',
+				path: 'alert-templates',
 				loadChildren: () =>
-					import('./modules/admin/email-templates/email-templates.module').then(m => m.EmailTemplatesModule),
+					import('./modules/admin/alert-templates/alert-templates.module').then(m => m.AlertTemplatesModule),
 			},
 			{
 				path: 'job-templates',

@@ -9,8 +9,8 @@ import { Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { AlertTemplatesService } from 'src/app/modules/admin/email-templates/service/alert-templates.service';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
+import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -30,14 +30,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
-	emailTemplate: EmailTemplate = {
-		_id: '',
-		content: '',
-		name: '',
-		subject: '',
-		email_variables: [],
-		email_enabled: false,
-	};
+	alertTemplate?: AlertTemplate;
 
 	notifyCandidate: DynamicInput = {
 		key: 'notify_candidate',
@@ -72,8 +65,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: EmailTemplate[]) => {
-			this.emailTemplate = data[0];
+		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: AlertTemplate[]) => {
+			this.alertTemplate = data[0];
 		});
 	}
 

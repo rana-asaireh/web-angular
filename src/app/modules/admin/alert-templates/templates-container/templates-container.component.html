@@ -14,9 +14,9 @@
 	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
 		<div class="col-12 col-md-4 col-lg-3 border-right">
 			<hyr-email-templates-side-menu
-				[emailTemplateItemDetails]="selectedEmailData"
-				[emailTemplatesList]="emailTemplatesList"
-				(showEmailClicked)="showEmailTemplate($event)"
+				[alertTemplateDetails]="selectedAlertTemplate"
+				[alertTemplateList]="alertTemplatesList"
+				(showEmailClicked)="showAlertTemplate($event)"
 			>
 			</hyr-email-templates-side-menu>
 		</div>
@@ -29,7 +29,7 @@
 					<ng-template ngbNavContent>
 						<hyr-alerts-center-editor-form
 							[formGroup]="formGroup"
-							[templateData]="selectedEmailData"
+							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							[canResetTemplate]="canResetAllEmailsTemplate"
 							(previewEmailClicked)="preview($event)"
@@ -45,7 +45,7 @@
 					<ng-template ngbNavContent>
 						<hyr-sms-template-editor-form
 							[formGroup]="smsFormGroup"
-							[smsData]="selectedEmailData"
+							[smsData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							(formSubmitted)="submitSmsTemplate($event)"
 						>
@@ -59,7 +59,7 @@
 					<ng-template ngbNavContent>
 						<hyr-alerts-center-editor-form
 							[formGroup]="formGroup"
-							[templateData]="selectedEmailData"
+							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							[canResetTemplate]="false"
 							(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
@@ -74,7 +74,10 @@
 	</div>
 
 	<div *ngIf="mode === 'preview'">
-		<hyr-email-template-preview [emailTemplateItemDetails]="selectedEmailData" (exitPreviewClicked)="exitPreview()">
+		<hyr-email-template-preview
+			[emailTemplateItemDetails]="selectedAlertTemplate"
+			(exitPreviewClicked)="exitPreview()"
+		>
 		</hyr-email-template-preview>
 	</div>
 </div>

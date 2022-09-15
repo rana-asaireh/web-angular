@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { AlertTemplatesService } from '../service/alert-templates.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { EmailTemplate, SmsTemplate } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,9 +22,9 @@ export class TemplatesContainerComponent implements OnInit {
 	mode = 'edit';
 	formGroup: FormGroup = new FormGroup({});
 	smsFormGroup: FormGroup = new FormGroup({});
-	emailTemplatesList: EmailTemplate[] = [];
+	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;
-	selectedEmailData: EmailTemplate = {
+	selectedAlertTemplate: AlertTemplate = {
 		_id: '',
 		content: '',
 		name: '',
@@ -57,13 +57,8 @@ export class TemplatesContainerComponent implements OnInit {
 	}
 
 	getAlertTemplatesList(): void {
-		this.alertTemplatesService.getAll().subscribe((data: EmailTemplate[]) => {
-			// set first item as default selected email template
-			if (!this.selectedEmailData._id && data[0]) {
-				this.selectedEmailData = data[0][0];
-			}
-
-			this.emailTemplatesList = data;
+		this.alertTemplatesService.getAll().subscribe((data: AlertTemplateGroup) => {
+			this.alertTemplatesList = data;
 		});
 	}
 
@@ -74,32 +69,32 @@ export class TemplatesContainerComponent implements OnInit {
 	}
 
 	getAlertTemplateDetails(id: string): void {
-		this.alertTemplatesService.getItem(id).subscribe((data: EmailTemplate) => {
-			this.selectedEmailData = data;
+		this.alertTemplatesService.getItem(id).subscribe((data: AlertTemplate) => {
+			this.selectedAlertTemplate = data;
 		});
 	}
 
-	preview(emailTemplateData: EmailTemplate): void {
+	preview(emailTemplateData: AlertTemplate): void {
 		this.mode = 'preview';
-		this.selectedEmailData = emailTemplateData;
+		this.selectedAlertTemplate = emailTemplateData;
 	}
 
 	exitPreview(): void {
 		this.mode = 'edit';
 	}
 
-	showEmailTemplate(emailTemplateData: EmailTemplate): void {
-		this.selectedEmailData = emailTemplateData;
+	showAlertTemplate(alertTemplate: AlertTemplate): void {
+		this.selectedAlertTemplate = alertTemplate;
 	}
 
-	submitAlertTemplate(alertTemplateData: EmailTemplate, alertType = ALERT_TYPE.EMAIL): void {
+	submitAlertTemplate(alertTemplateData: AlertTemplate, alertType = ALERT_TYPE.EMAIL): void {
 		this.isLoading = true;
-		let request: EmailTemplate | null = null;
+		let request: AlertTemplate | null = null;
 		if (alertType === ALERT_TYPE.EMAIL) {
 			request = { ...alertTemplateData };
 		} else {
 			request = {
-				...this.selectedEmailData,
+				...this.selectedAlertTemplate,
 				notification_enabled: alertTemplateData.notification_enabled,
 				notification_title: alertTemplateData.notification_title,
 				notification_content: alertTemplateData.notification_content,
@@ -139,19 +134,19 @@ export class TemplatesContainerComponent implements OnInit {
 		);
 		modalReference.result
 			.then(() => {
-				this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: EmailTemplate[]) => {
+				this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: AlertTemplate[]) => {
 					this.toastService.show('settings.email_templates.emails_reset_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.getAlertTemplatesList();
-					this.showEmailTemplate(res[0]);
+					this.showAlertTemplate(res[0]);
 				});
 			})
 			.catch(() => {});
 	}
 
-	submitSmsTemplate(smsTemplateData: SmsTemplate): void {
+	submitSmsTemplate(smsTemplateData: AlertTemplate): void {
 		this.isLoading = true;
 		this.smsTemplatesService.update(smsTemplateData).subscribe(
 			() => {
