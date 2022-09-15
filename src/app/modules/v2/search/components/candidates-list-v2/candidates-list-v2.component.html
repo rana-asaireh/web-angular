@@ -4,7 +4,7 @@
 		<span class="font-weight-bold text-headings mb-2">
 			{{ title | translate }}
 		</span>
-		<hyr-search-input (resetSearch)="reset()"></hyr-search-input>
+		<hyr-search-input-wrapper (resetSearch)="reset($event)"></hyr-search-input-wrapper>
 		<!-- <hyr-search-bar
 			[hideFilter]="true"
 			searchLabel="candidate_search.search_by"

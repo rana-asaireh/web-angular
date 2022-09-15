@@ -10,6 +10,7 @@ import { DynamicFiltersV2Component } from './components/dynamic-filters-v2/dynam
 import { TranslateModule } from '@ngx-translate/core';
 import { SearchInputComponent } from './components/search-input/search-input.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SearchInputWrapperComponent } from './components/search-input-wrapper/search-input-wrapper.component';
 
 @NgModule({
 	declarations: [
@@ -18,6 +19,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 		SearchSchemaBuilderComponent,
 		DynamicFiltersV2Component,
 		SearchInputComponent,
+		SearchInputWrapperComponent,
 	],
 	imports: [
 		CommonModule,

@@ -37,6 +37,7 @@ export class CandidateSearchV2Component implements OnInit {
 	updatedUrl = '';
 	numberOfCardsToShow = LIMIT_10;
 	candidateSearchSchema = candidateSearchSchema;
+	resetFlag = false;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -53,16 +54,13 @@ export class CandidateSearchV2Component implements OnInit {
 			this.route.snapshot.queryParams = p;
 			Object.keys(p).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
-		//this.loadCandidates(false);
 	}
 
-	// initializeCandidateSearch(): void {
-	// 	this.loadCandidates(false);
-	// }
+	resetEventHandle(value: boolean) {
+		this.resetFlag = value;
+	}
 
 	loadCandidates(listCandidates: boolean): any {
-		//console.log(this.route.snapshot.queryParams);
-
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
 		this.searchQuery.page = this.pagination?.page;
 		Object.keys(this.searchQuery).forEach((prop: string) => {
@@ -77,7 +75,6 @@ export class CandidateSearchV2Component implements OnInit {
 			limit: this.numberOfCardsToShow,
 			...this.customParams,
 		};
-		//console.log('this.route.snapshot.queryParams', this.route.snapshot.queryParams);
 		return this.candidateSearchService
 			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })
 			.subscribe((data: ElasticResponse) => {
@@ -94,8 +91,9 @@ export class CandidateSearchV2Component implements OnInit {
 				if (this.router.url.includes('?')) {
 					listCandidates = true;
 				}
-				if (listCandidates) {
+				if (listCandidates || this.resetFlag) {
 					this.candidates = response.responseData;
+					this.resetFlag = false;
 				}
 				this.filters = response.filters;
 				//scrollTo();

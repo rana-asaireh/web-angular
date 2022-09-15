@@ -1,20 +1,20 @@
-<div *ngIf="searchData" class="card-body">
-	<div class="py-3" *ngFor="let staticField of staticFilterFields">
-		<hyr-dynamic-input-painter
-			*ngIf="staticField.type !== extendedInputBuilderTypes.SLIDER"
-			[formGroup]="formGroup"
-			[inputData]="staticField"
-			(dateChanged)="dateUpdated($event)"
-			(textBoxChanged)="textBoxUpdated($event)"
-			(dropDownChanged)="dropDownUpdated($event)"
-			(dropDownCleared)="dropDownUpdated($event)"
-			(checkboxUpdated)="checkboxUpdated($event)"
-			(phoneChanged)="phoneUpdated($event)"
-			(sliderRangeChanged)="sliderRangeUpdated($event, staticField)"
-			[keyReference]="staticField.keyReference"
-		></hyr-dynamic-input-painter>
+<div class="card-body">
+	<!-- <div class="py-3" *ngFor="let staticField of staticFilterFields"> -->
+	<hyr-dynamic-input-painter
+		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER && searchData.options?.length"
+		[formGroup]="formGroup"
+		[inputData]="searchData"
+		(dateChanged)="dateUpdated($event)"
+		(textBoxChanged)="textBoxUpdated($event)"
+		(dropDownChanged)="dropDownUpdated($event)"
+		(dropDownCleared)="dropDownUpdated($event)"
+		(checkboxUpdated)="checkboxUpdated($event)"
+		(phoneChanged)="phoneUpdated($event)"
+		(sliderRangeChanged)="sliderRangeUpdated($event, searchData)"
+		[keyReference]="searchData.keyReference"
+	></hyr-dynamic-input-painter>
 
-		<div *ngIf="staticField.type === extendedInputBuilderTypes.SLIDER">
+	<!-- <div *ngIf="staticField.type === extendedInputBuilderTypes.SLIDER">
 			<label>{{ 'fields_list.' + staticField.label | translate }}</label>
 			<hyr-slider-range
 				[from]="staticField.config?.min ? staticField.config?.min : sliderInitialValues.MIN"
@@ -22,8 +22,8 @@
 				class="w-100"
 				(changed)="sliderRangeUpdated($event, staticField)"
 			></hyr-slider-range>
-		</div>
-	</div>
+		</div> -->
+	<!-- </div> -->
 </div>
 
 <!-- <div class="card-body">

@@ -5,6 +5,7 @@ import {
 	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+//import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const candidateSearchSchema: FiltersSchema[] = [
@@ -19,7 +20,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Registration Form',
 				multiple: true,
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -34,7 +35,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'country',
 				label: 'Country',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -42,7 +43,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'city',
 				label: 'City',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
@@ -65,7 +66,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: DROPDOWN_VALUES.SECTORS,
 				label: 'Sector',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -73,7 +74,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'functional_areas',
 				label: 'Functional Area',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -88,7 +89,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'experience_levels',
 				label: 'Experience Level',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -96,7 +97,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'current_job_type',
 				label: 'Current Job Type',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -118,7 +119,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'notice_period',
 				label: 'Notice Period',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
@@ -133,7 +134,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'education',
 				label: 'Highest Education',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -141,7 +142,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'fields_of_study',
 				label: 'Field Of Study',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -149,7 +150,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'languages',
 				label: 'Languages',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -186,7 +187,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						label: '100',
 					},
 				], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.RADIO,
+				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 			},
 			[
 				{
@@ -218,7 +219,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'nationalities',
 				label: 'Nationality',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -226,7 +227,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'visa_statuses',
 				label: 'Visa Status',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -234,7 +235,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'gender',
 				label: 'Gender',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
@@ -248,7 +249,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'marital_statuses',
 				label: 'Marital Status',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
@@ -342,7 +343,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						subLabel: 0,
 					},
 				], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
@@ -474,7 +475,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'agency',
 				label: 'Agencies',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.CHECKBOX,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],

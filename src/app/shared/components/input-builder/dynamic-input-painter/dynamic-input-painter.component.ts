@@ -438,13 +438,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.isCommentBoxShown = false;
 			}
 		}
-
 		// save the selection state
-		if ($event.input.controlType === 'checkbox' && Array.isArray($event.control.value)) {
-			inputData.value = [...$event.control.value];
-			inputData.answer = [...$event.control.value];
-		}
-
+		// if ($event.input.controlType === 'checkbox' && Array.isArray($event.control.value)) {
+		// 	inputData.value = [...$event.control.value];
+		// 	inputData.answer = [...$event.control.value];
+		// }
 		this.checkboxUpdated.emit({ event: $event, input: inputData });
 	}
 

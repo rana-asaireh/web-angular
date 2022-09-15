@@ -1,0 +1,8 @@
+<div>
+	<hyr-search-input
+		(searchSubmitted)="searchSubmit($event)"
+		(resetSearch)="resetSearch.emit(formGroup)"
+		[formGroup]="formGroup"
+		[inputSchema]="inputSchema"
+	></hyr-search-input>
+</div>

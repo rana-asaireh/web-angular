@@ -32,10 +32,12 @@
 									(dynamicFilterChanged)="dynamicFilterChanged.emit()"
 								></hyr-dynamic-filters-v2>
 								<hyr-button
+									*ngIf="section.options.length > 6"
+									type="button"
+									classes="btn-link text-headings p-0 mx-n1"
 									[id]="section.key"
 									(clicked)="filterViewMoreClickedHandle($event, section)"
 									[label]="showMoreButtonLabel"
-									[disabled]="showMoreOptionsFlag"
 								></hyr-button>
 							</ng-template>
 						</ngb-panel>

@@ -104,31 +104,31 @@ export class DynamicFiltersV2Service {
 		this.latestActiveFilter = filterKey;
 	}
 
-	setFilterSelectedItems(option: { key: string; value: string; type: string }) {
-		if (this.filterSelectedItems.length === 0) {
-			this.filterSelectedItems.push(option);
-			return;
-		}
+	// setFilterSelectedItems(option: { key: string; value: string; type: string }) {
+	// 	if (this.filterSelectedItems.length === 0) {
+	// 		this.filterSelectedItems.push(option);
+	// 		return;
+	// 	}
 
-		const existOption = this.filterSelectedItems.find(obj => {
-			return obj.value === option.value;
-		});
-		existOption
-			? this.filterSelectedItems.splice(this.filterSelectedItems.indexOf(existOption), 1)
-			: this.filterSelectedItems.push(option);
-	}
+	// 	const existOption = this.filterSelectedItems.find(obj => {
+	// 		return obj.value === option.value;
+	// 	});
+	// 	existOption
+	// 		? this.filterSelectedItems.splice(this.filterSelectedItems.indexOf(existOption), 1)
+	// 		: this.filterSelectedItems.push(option);
+	// }
 
-	getSelectedItems() {
-		return this.filterSelectedItems;
-	}
+	// getSelectedItems() {
+	// 	return this.filterSelectedItems;
+	// }
 
-	findOptionKey(key: string) {
-		if (this.filterSelectedItems.length > 0) {
-			return this.filterSelectedItems.find(obj => {
-				return obj.key === key;
-			});
-		} else {
-			return false;
-		}
-	}
+	// findOptionKey(key: string) {
+	// 	if (this.filterSelectedItems.length > 0) {
+	// 		return this.filterSelectedItems.find(obj => {
+	// 			return obj.key === key;
+	// 		});
+	// 	} else {
+	// 		return false;
+	// 	}
+	// }
 }

@@ -39,9 +39,10 @@ export class CandidatesListV2Component implements OnInit, AfterViewInit {
 	@Output() searchSubmitted = new EventEmitter();
 	// @Output() filterSubmitted = new EventEmitter();
 	// @Output() searchReset = new EventEmitter();
-	@Output() queryParamsChanged = new EventEmitter();
+	//@Output() queryParamsChanged = new EventEmitter();
 	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() dynamicFilterChanged = new EventEmitter();
+	@Output() resetSearch = new EventEmitter();
 
 	// @ViewChild('searchSchemaBuilder')
 	// public searchSchemaBuilder!: SearchSchemaBuilderComponent;
@@ -87,14 +88,13 @@ export class CandidatesListV2Component implements OnInit, AfterViewInit {
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
-	queryParamsUpdated(): void {
-		this.queryParamsChanged.emit();
-	}
+	// queryParamsUpdated(): void {
+	// 	this.queryParamsChanged.emit();
+	// }
 
-	reset() {
+	reset(event: FormGroup) {
+		event.reset();
 		this.dynamicFiltersService.setLatestActiveFilter('');
-		//this.searchSchemaBuilder.reset()
-
 		const resetUrlParams = {};
 		Object.keys(this.route.snapshot.queryParams).map(param => {
 			resetUrlParams[param] = null;
@@ -106,6 +106,7 @@ export class CandidatesListV2Component implements OnInit, AfterViewInit {
 			skipLocationChange: false,
 			replaceUrl: true,
 		});
+		this.resetSearch.emit(true);
 	}
 
 	numberOfCardsUpdated(selectedNumber: number): void {
