@@ -11,6 +11,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -48,6 +49,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		public translateService: TranslateService,
 		private modalService: NgbModal,
 		private websiteSettingsService: WebsiteSettingsService,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -140,7 +142,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 				!show_twitter_icon &&
 				!show_whatsapp_icon &&
 				!show_linkedIn_icon && // eslint-disable-line  @typescript-eslint/naming-convention
-				!show_email_icon
+				(!show_email_icon || !this.currentUserService.isCurrentUserLoggedIn())
 			) {
 				this.isAllShareOptionsOff = true;
 			}
