@@ -108,21 +108,21 @@
 								sharedOffer.createdAt | localizedDate: 'd MMM, y  h:mm:ss a '
 							}}</span>
 						</div>
-						<label
+						<hyr-button
 							*ngIf="sharedOffer.offer_letter || sharedOffer.routing_doc"
 							(click)="
 								previewOffer(
 									sharedOffer.routing_doc_file ? sharedOffer.routing_doc_file : sharedOffer.offer_file
 								)
 							"
-							class="text-primary cursor-pointer"
-						>
-							{{
+							classes="btn-outline-primary btn-sm"
+							icon="file_download"
+							[label]="
 								sharedOffer.routing_doc_file
 									? sharedOffer.routing_doc.name
 									: sharedOffer.offer_letter.name
-							}}</label
-						>
+							"
+						></hyr-button>
 					</div>
 
 					<div class="col-12 col-md-2">
