@@ -54,7 +54,9 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
-		this.checkSharingOptions();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+		});
 	}
 
 	getJobPostingProviders(): void {
@@ -126,26 +128,5 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
-	}
-	checkSharingOptions(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.socialMediaSettings = data.social_media;
-			const {
-				show_facebook_icon,
-				show_twitter_icon,
-				show_whatsapp_icon,
-				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
-				show_email_icon,
-			} = data.social_media;
-			if (
-				!show_facebook_icon &&
-				!show_twitter_icon &&
-				!show_whatsapp_icon &&
-				!show_linkedIn_icon && // eslint-disable-line  @typescript-eslint/naming-convention
-				(!show_email_icon || !this.currentUserService.isCurrentUserLoggedIn())
-			) {
-				this.isAllShareOptionsOff = true;
-			}
-		});
 	}
 }
