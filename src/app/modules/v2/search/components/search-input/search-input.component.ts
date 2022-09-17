@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
@@ -13,7 +14,7 @@ export class SearchInputComponent implements OnInit {
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmitted = new EventEmitter();
 
-	constructor() {
+	constructor(private route: ActivatedRoute) {
 		this.inputSchema = {
 			value: '',
 			controlType: '',
@@ -27,5 +28,11 @@ export class SearchInputComponent implements OnInit {
 		};
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// for get form url to search input field >> TODO: in Progress
+		this.route.snapshot.queryParams?.term
+			? (this.inputSchema.value = this.route.snapshot.queryParams?.term)
+			: (this.inputSchema.value = undefined);
+		console.log(this.inputSchema);
+	}
 }

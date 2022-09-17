@@ -1,9 +1,4 @@
-import {
-	CONTROLLER_TYPES,
-	DROPDOWN_VALUES,
-	EXTENDED_INPUT_BUILDER_TYPES,
-	INPUT_BUILDER_TYPES,
-} from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 //import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -31,7 +26,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Location',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES, hideTopLabel: true },
+				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
 				key: 'country',
 				label: 'Country',
 				options: [], // aggregations[countries].map() maybe come from api or static
@@ -59,7 +54,8 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Company Name',
 				placeholder: 'Enter Company Name',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.TEXTBOX,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -81,8 +77,8 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 100 },
 				key: 'years_of_experience',
 				label: 'Years Of Experience',
-				options: [], // aggregations[countries].map() maybe come from api or static
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -106,6 +102,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Currently Monthly Salary',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 50000 },
@@ -113,6 +110,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Expected Monthly Salary',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -188,25 +186,28 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					},
 				], // aggregations[countries].map() maybe come from api or static
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				answer: [],
 			},
-			[
-				{
-					config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-					key: 'education_grade_from',
-					label: 'From',
-					validations: { isFloat: true },
-					options: [],
-					type: CONTROLLER_TYPES.COUNTER,
-				},
-				{
-					config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-					key: 'education_grade_to',
-					label: 'To',
-					validations: { isFloat: true },
-					options: [],
-					type: CONTROLLER_TYPES.COUNTER,
-				},
-			],
+			// [
+			// 	{
+			// 		config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+			// 		key: 'education_grade_from',
+			// 		label: 'From',
+			// 		validations: { isFloat: true },
+			// 		options: [],
+			// 		type: CONTROLLER_TYPES.COUNTER,
+			// 		answer: []
+			// 	},
+			// 	{
+			// 		config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+			// 		key: 'education_grade_to',
+			// 		label: 'To',
+			// 		validations: { isFloat: true },
+			// 		options: [],
+			// 		type: CONTROLLER_TYPES.COUNTER,
+			// 		answer: []
+			// 	},
+			// ],
 		],
 	},
 	{
@@ -243,6 +244,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'age',
 				label: 'Age',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
@@ -264,28 +266,32 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'name',
 				label: 'Name',
 				options: [],
-				type: CONTROLLER_TYPES.TEXTBOX,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.PHONE },
 				key: 'mobile_number',
 				label: 'Mobile Number',
 				options: [],
-				type: CONTROLLER_TYPES.PHONE_INPUT,
+				type: INPUT_BUILDER_TYPES.PHONE,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
 				key: 'email',
 				label: 'Email',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.EMAIL,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
 				key: 'reference_id_number',
 				label: 'Reference Id Number',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.TEXTBOX,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 		],
 	},
@@ -300,7 +306,8 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Last Active',
 				placeholder: 'Enter last active in days',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.COUNTER,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 		],
 	},
@@ -358,35 +365,40 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'current_project',
 				label: 'Current Project',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.TEXTBOX,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
 				key: 'latest_position',
 				label: 'Latest Position',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.TEXTBOX,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
 				key: 'grade',
 				label: 'Grade',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.TEXTBOX,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.DROPDOWN_LIST },
 				key: 'latest_key_talent',
 				label: 'Latest Key Talent',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.DROPDOWN,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.DROPDOWN_LIST },
 				key: 'latest_evaluation_rating',
 				label: 'Latest Evaluation Rating',
 				options: [], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.DROPDOWN,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 50000 },
@@ -394,6 +406,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Base Salary',
 				options: [], // aggregations[countries].map() maybe come from api or static
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
 			},
 			{
 				config: { show_filter_as: INPUT_BUILDER_TYPES.SINGLE_CHOICES },
@@ -415,7 +428,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						count: 0,
 					},
 				], // aggregations[countries].map() maybe come from api or static
-				type: CONTROLLER_TYPES.RADIO,
+				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 			},
 			{
 				title: 'demob_date',
@@ -426,19 +439,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						config: { show_filter_as: INPUT_BUILDER_TYPES.DATE },
 						key: 'from',
 						label: 'From',
-
 						options: [], // aggregations[countries].map() maybe come from api or static
-
-						type: CONTROLLER_TYPES.DATEPICKER,
+						type: INPUT_BUILDER_TYPES.DATE,
+						answer: [],
 					},
 					{
 						config: { show_filter_as: INPUT_BUILDER_TYPES.DATE },
 						key: 'to',
 						label: 'To',
-
 						options: [], // aggregations[countries].map() maybe come from api or static
-
-						type: CONTROLLER_TYPES.DATEPICKER,
+						type: INPUT_BUILDER_TYPES.DATE,
+						answer: [],
 					},
 				],
 			},
@@ -448,18 +459,20 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'Performance Measurement',
 				filter_inputs: [
 					{
-						config: { show_filter_as: INPUT_BUILDER_TYPES.FREE_TEXT },
+						config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
 						key: 'from',
 						label: 'From',
 						options: [],
-						type: CONTROLLER_TYPES.COUNTER,
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						answer: [],
 					},
 					{
-						config: { show_filter_as: INPUT_BUILDER_TYPES.FREE_TEXT },
+						config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
 						key: 'to',
 						label: 'To',
 						options: [],
-						type: CONTROLLER_TYPES.COUNTER,
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						answer: [],
 					},
 				],
 			},

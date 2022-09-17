@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-//import { ActivatedRoute } from '@angular/router';
+import { SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -12,31 +12,31 @@ import { DynamicFiltersV2Service } from '../../services/dynamic-filters-v2.servi
 	templateUrl: './search-schema-builder.component.html',
 	styleUrls: ['./search-schema-builder.component.scss'],
 })
-export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
+export class SearchSchemaBuilderComponent implements OnChanges {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
-	@Input() allAggregations: any;
-	// @Input() reInitFilterCategoryList = false;
-	@Output() dynamicFilterChanged = new EventEmitter();
 
 	formGroup: FormGroup = new FormGroup({});
 	showMoreOptionsFlag = false;
 	showMoreButtonLabel = 'Show more';
 	showMoreClickedFilter = '';
+	expandedPanelsIds: string[] = [];
 
 	constructor(private dynamicFiltersService: DynamicFiltersV2Service, private route: ActivatedRoute) {}
 
-	ngOnInit(): void {}
-
 	ngOnChanges(): void {
+		this.expandedPanelsIds = [];
 		if (this.searchData) {
+			//	setTimeout(() => {
 			this.formatFilter();
+			//	}, 100)
 		}
 	}
 
 	formatFilter() {
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				this.expandedPanelsIds.push(filterInput.key);
 				const aggregation = this.searchData?.aggregations[filterInput.key];
 				this.appendSelectedFiltersValues(filterInput);
 				if (
@@ -103,9 +103,16 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 	// }
 
 	appendSelectedFiltersValues(filter: DynamicInput) {
-		const routeParam = this.route.snapshot.queryParams[filter.key];
-		if (routeParam) {
-			routeParam instanceof Array ? (filter.answer = routeParam) : filter.answer?.push(routeParam);
+		const routeParam = this.route.snapshot.queryParams;
+		if (filter.type === 'slider') {
+			filter.config = {
+				...filter.config,
+				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
+				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
+			};
+		}
+		if (routeParam[filter.key]) {
+			routeParam instanceof Array ? (filter.answer = routeParam) : filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
 		}
