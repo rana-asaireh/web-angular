@@ -217,7 +217,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.countrySchema = undefined;
 				if (this.isCityOrUniversity) {
-					if (answer && Array.isArray(answer)) {
+					if (answer) {
 						const answerArr = answer.split(',');
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];

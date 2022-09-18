@@ -146,6 +146,7 @@
 		class="font-weight-bold text-warning mb-0 align-self-end"
 		*ngIf="
 			((item.document && !isFileUploaded()) ||
+				(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
 				(item.document &&
 					item.two_way_upload &&
 					(!itemValue?.actions?.length || (itemValue?.actions || []).length < 2)) ||
@@ -164,14 +165,23 @@
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="lastAction?.created_by?.name && (!isVisaDropdown || needsVisa)"
+		*ngIf="
+			lastAction?.created_by?.name &&
+			(!isVisaDropdown || needsVisa) &&
+			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
+		"
 	>
 		{{ 'talent_acquisition.handled_by' | translate: { handledBy: lastAction?.created_by?.name } }}
 	</label>
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="lastAction && getFieldStatus() === CHECKLIST_STATUS.PENDING && item.can_confirm?.length"
+		*ngIf="
+			lastAction &&
+			getFieldStatus() === CHECKLIST_STATUS.PENDING &&
+			item.can_confirm?.length &&
+			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
+		"
 	>
 		{{ 'talent_acquisition.waiting_confirmation' | translate }}
 	</label>

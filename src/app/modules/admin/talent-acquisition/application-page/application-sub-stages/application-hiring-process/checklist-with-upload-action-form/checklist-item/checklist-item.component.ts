@@ -130,6 +130,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
 					...this.item.input_definition,
@@ -143,7 +144,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			} else if (this.isBayanatiGrade) {
 				this.loadBayanatiGradOptions();
 			}
-			this.loadWaitingMessage();
 		}, 1000);
 	}
 
