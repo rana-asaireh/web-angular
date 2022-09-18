@@ -71,12 +71,16 @@ export class SharedOfferActionsListComponent implements OnInit {
 		key: 'status',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'status',
-		options: Object.entries(this.OfferStatus).map(([key, val]) => {
-			return {
-				_id: `${val}`,
-				option: key.toLowerCase(),
-			};
-		}),
+		options: Object.entries(this.OfferStatus)
+			.filter((_, val) => {
+				return val !== this.OfferStatus.WAITING;
+			})
+			.map(([key, val]) => {
+				return {
+					_id: `${val}`,
+					option: key.toLowerCase(),
+				};
+			}),
 		config: {
 			translationsPrefix: 'talent_acquisition',
 		},
