@@ -57,6 +57,9 @@ export class AccessGuard implements CanActivate {
 			// if no recruiters assigned, allow all recruiters to access
 			return true;
 		}
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS)) {
+			return true;
+		}
 		const rec = recruiters.find(recruiter => {
 			return (recruiter._id ? recruiter._id : recruiter) === this.currentUserService.getUserData().user._id;
 		});

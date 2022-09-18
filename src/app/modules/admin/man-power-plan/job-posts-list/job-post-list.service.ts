@@ -453,6 +453,7 @@ export class JobPostListService {
 				jobPost.basic_details.recruiters.some(recruiter => {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
 				}) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS) ||
 				(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 					!jobPost.basic_details.recruiters.length) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH))
