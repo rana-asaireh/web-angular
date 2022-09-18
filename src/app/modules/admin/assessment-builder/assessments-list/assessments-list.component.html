@@ -24,6 +24,7 @@
 			[label]="assessment.name"
 			[id]="assessment._id"
 			[deleted]="!!assessment.deleted"
+			[canRestore]="canDelete"
 			[canDelete]="canDelete"
 			[canEdit]="canEdit && !assessment.deleted"
 			(edit)="updateAssessment(assessment)"

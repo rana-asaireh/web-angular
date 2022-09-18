@@ -132,7 +132,11 @@
         "reset_multi_factor_code": "إعادة ضبط رمز المصادقة المتعددة"
     },
     "settings": {
-        "sorting_criteria": {
+            "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
+            "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
+            "delete_value_success": "تم حذف {{value}} بنجاح",
+            "restore_value_success": "تمت استعادة {{value}} بنجاح",
+            "sorting_criteria": {
             "sorting_criteria": "معيار الترتيب",
             "select_criteria": "اختر معيار",
             "similar_job_titles": "عناوين الوظائف المتشابهة",

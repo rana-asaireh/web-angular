@@ -46,7 +46,7 @@ export class DynamicDocumentService {
 
 	deleteDocument(id: string, restore: boolean): Observable<DynamicDocument> {
 		return this.http.delete(
-			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?restore=' + restore,
+			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?_restore=' + restore,
 		) as Observable<DynamicDocument>;
 	}
 

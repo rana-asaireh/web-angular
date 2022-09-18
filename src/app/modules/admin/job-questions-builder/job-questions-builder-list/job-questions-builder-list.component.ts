@@ -9,7 +9,8 @@ import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -34,6 +35,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private jobQuestionsService: JobQuestionsService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -99,10 +101,21 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.jobQuestionsService.delete(form._id, form.deleted).subscribe(
-						() => {},
+						() => {
+							this.toastService.show(
+								this.translateService.instant(
+									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: form.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
+						},
 						() => {},
 						() => {
-							this.getJobQuestionGroupsList();
+							this.getJobQuestionGroupsList(
+								1,
+								form.deleted ? FilterStatusOptions.DELETED : FilterStatusOptions.ACTIVE,
+							);
 						},
 					);
 				}

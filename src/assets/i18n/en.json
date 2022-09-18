@@ -134,6 +134,10 @@
         "reset_multi_factor_code": "Reset Multi-Factor code?"
     },
     "settings": {
+        "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
+        "restore_value_success": "{{value}} was restored successfully",
+        "delete_value_modal_text": "are you sure you want to delete {{value}}?",
+        "delete_value_success": "{{value}} was deleted successfully",
         "sorting_criteria": {
             "sorting_criteria": "Sorting Criteria",
             "similar_job_titles": "Similar Job Title",
@@ -1058,8 +1062,8 @@
             "loading_failed_message": "failed to load content",
             "delete_form_modal_text": "Are you sure you want to delete {{form}}?",
             "restore_form_modal_text": "Are you sure you want to restore {{form}}?",
-            "delete_form_success": "{{form}} was deleted successfully",
             "restore_form_success": "{{form}} was restored successfully",
+            "delete_form_success": "{{form}} was deleted successfully",
             "update_salary_scale": "Update Salary Scale",
             "salary_range_usd": "Salary Range USD",
             "salary_scale.to": "To",
