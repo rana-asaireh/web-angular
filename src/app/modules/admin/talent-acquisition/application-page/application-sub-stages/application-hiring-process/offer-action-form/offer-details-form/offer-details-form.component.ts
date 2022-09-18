@@ -173,7 +173,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
-		label: 'Generate In Job Currency',
+		label: 'settings.offer_settings.generate_in_job_currency',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-0 ',
