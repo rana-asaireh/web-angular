@@ -1,5 +1,5 @@
 <div class="d-md-flex flex-wrap justify-content-md-between">
-	<div class="d-md-flex mx-n1 my-md-0 my-xl-0">
+	<div class="d-md-flex mx-n1 mt-1">
 		<hyr-button
 			*ngIf="canViewSuggestedCandidates()"
 			icon="perm_identity"
@@ -23,7 +23,7 @@
 			(clicked)="showModal(uploadCvModal, 'xl')"
 		></hyr-button>
 	</div>
-	<div class="d-flex my-md-1 my-xl-0">
+	<div class="d-flex mt-1">
 		<hyr-button
 			*ngIf="interviewStage"
 			classes="btn-primary fs-12 mx-1"
