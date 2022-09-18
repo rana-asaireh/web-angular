@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { Evaluation, InterviewApprover, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Evaluation, InterviewApprover, InterviewGETModel } from '@shared/models/interview.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
@@ -26,11 +26,8 @@ export class EvaluationApproversComponent implements OnChanges {
 				!this.activeInterview?.approvers.some(
 					(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 				) &&
-				this.activeInterview?.evaluation?.filter(
-					(evaluation: Evaluation) =>
-						evaluation.submitted &&
-						this.isInterviewerSubmittedEvalution(this.activeInterview?.interviewers, evaluation),
-				)?.length >= this.activeInterview?.interviewers?.length
+				this.activeInterview?.evaluation?.filter((evaluation: Evaluation) => evaluation.submitted)?.length >=
+					this.activeInterview?.interviewers?.length
 			);
 		}
 	}
@@ -41,9 +38,5 @@ export class EvaluationApproversComponent implements OnChanges {
 			.subscribe(() => {
 				this.refreshApplicant.emit();
 			});
-	}
-	isInterviewerSubmittedEvalution(interviewers: Interviewer[] | undefined, evaluation: Evaluation): boolean {
-		const evaluerId = evaluation.by._id;
-		return !!interviewers?.find(interviewer => interviewer.interviewer._id === evaluerId);
 	}
 }
