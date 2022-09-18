@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-job-list-item',
@@ -20,6 +21,7 @@ export class JobListItemComponent implements OnInit {
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,6 +47,7 @@ export class JobListItemComponent implements OnInit {
 	getOrgStructureUnitsName(): string {
 		let orgStructureUnits = '';
 		this.jobPost.basic_details?.org_structure_units?.forEach(unit => {
+			unit.name = this.translateField(unit, 'name');
 			if (this.jobPost.hidden_fields?.org_structure_units?.includes(unit._id)) {
 				orgStructureUnits += unit?.name + ' , ';
 			}
@@ -53,5 +56,9 @@ export class JobListItemComponent implements OnInit {
 		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
 
 		return orgStructureUnits;
+	}
+	translateField(item: any, key: string): string {
+		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return item.translations?.[language]?.[key] || item.name;
 	}
 }
