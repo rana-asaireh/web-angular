@@ -1447,7 +1447,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadCountryCities(1, true);
 		}
 
-		if (this.hideSalaryScale && this.currentUserService?.isHiringManager()) {
+		if (
+			this.hideSalaryScale &&
+			this.currentUserService?.isHiringManager() &&
+			!this.currentUserService?.isRecruiter() &&
+			!this.currentUserService?.isSuperAdmin()
+		) {
 			const monthlySalaryRange = this.extraDetailsFields.find(extraDetailsField => {
 				return extraDetailsField.groupLabel === 'monthly_salary_range';
 			});
