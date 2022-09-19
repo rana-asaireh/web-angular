@@ -9,6 +9,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { listToHtmlTable } from '@shared/utilities/interview-utils';
 import { isObjectId } from '@shared/utilities/object';
+import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
 
@@ -27,6 +28,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
+	timeZoneOffset?: string;
 
 	constructor(
 		public modalService: NgbModal,
@@ -39,6 +41,9 @@ export class InterviewDetailsComponent implements OnChanges {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.interview && this.interview) {
+			const interviewTimeZoneOffset = spacetime.now().offset() / 60;
+			this.timeZoneOffset =
+				interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 			if (
 				this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
 				this.interview.details.address &&
