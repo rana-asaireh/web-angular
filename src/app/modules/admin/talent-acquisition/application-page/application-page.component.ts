@@ -53,6 +53,7 @@ export class ApplicationPageComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 	];
 	query = this.route.snapshot.queryParams;
+	lang!: string;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -73,6 +74,7 @@ export class ApplicationPageComponent implements OnInit {
 				this.loadApplication();
 			}
 		});
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadProfile(id: string): void {
