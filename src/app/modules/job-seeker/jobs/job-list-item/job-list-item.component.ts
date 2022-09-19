@@ -46,8 +46,9 @@ export class JobListItemComponent implements OnInit {
 	}
 	getOrgStructureUnitsName(): string {
 		let orgStructureUnits = '';
+		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.jobPost.basic_details?.org_structure_units?.forEach(unit => {
-			unit.name = this.translateField(unit, 'name');
+			unit.name = this.translateField(unit, 'name', language);
 			if (this.jobPost.hidden_fields?.org_structure_units?.includes(unit._id)) {
 				orgStructureUnits += unit?.name + ' , ';
 			}
@@ -57,8 +58,7 @@ export class JobListItemComponent implements OnInit {
 
 		return orgStructureUnits;
 	}
-	translateField(item: any, key: string): string {
-		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+	translateField(item: any, key: string, language: string): string {
 		return item.translations?.[language]?.[key] || item.name;
 	}
 }

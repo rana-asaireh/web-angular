@@ -123,8 +123,9 @@ export class JobDetailsComponent implements OnInit {
 						translateDropDownField(benefit);
 					});
 				}
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
-					orgStructureUnit.name = this.translateField(orgStructureUnit, 'name');
+					orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', currentLanguage);
 				});
 
 				this.jobSeekerJobsService.resetMainInfoArray();
@@ -345,8 +346,7 @@ export class JobDetailsComponent implements OnInit {
 		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
 		return orgStructureUnits;
 	}
-	translateField(item: any, key: string): string {
-		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+	translateField(item: any, key: string, language: string): string {
 		return item.translations?.[language]?.[key] || item.name;
 	}
 }
