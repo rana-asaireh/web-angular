@@ -22,13 +22,23 @@
 					</label>
 				</div>
 				<hyr-interview-details [interview]="interview"></hyr-interview-details>
-				<div class="d-inline-block">
-					<hyr-button
-						type="button"
-						classes="btn-sm btn-outline-primary primary-radius mt-2 px-3"
-						label="talent_acquisition.view_evaluation_forms"
-						(clicked)="viewEvaluationForms(interview)"
-					></hyr-button>
+				<div class="row">
+					<div class="d-inline-block">
+						<hyr-button
+							type="button"
+							classes="btn-sm btn-outline-primary primary-radius mt-2 px-3"
+							label="talent_acquisition.view_evaluation_forms"
+							(clicked)="viewEvaluationForms(interview)"
+						></hyr-button>
+					</div>
+					<div *ngIf="interview?.approvers?.length" class="d-inline-block">
+						<hyr-button
+							type="button"
+							classes="btn-sm btn-outline-primary primary-radius mt-2 px-3 ml-2"
+							label="talent_acquisition.view_approvers"
+							(clicked)="viewApprovers(interview)"
+						></hyr-button>
+					</div>
 				</div>
 			</div>
 		</div>
