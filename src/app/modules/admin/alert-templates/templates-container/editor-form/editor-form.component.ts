@@ -21,7 +21,6 @@ import { ALERT_TYPE } from '@shared/constants/alert';
 	styleUrls: ['./editor-form.component.scss'],
 })
 export class EditorFormComponent implements OnInit, OnChanges {
-	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
 	@Input() canResetTemplate = false;
@@ -36,6 +35,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() alertType = ALERT_TYPE.EMAIL;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
+	formGroup: FormGroup = new FormGroup({});
 	editorContent = '';
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];

@@ -20,18 +20,10 @@ import { ALERT_TYPE } from '@shared/constants/alert';
 })
 export class TemplatesContainerComponent implements OnInit {
 	mode = 'edit';
-	formGroup: FormGroup = new FormGroup({});
 	smsFormGroup: FormGroup = new FormGroup({});
 	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;
-	selectedAlertTemplate: AlertTemplate = {
-		_id: '',
-		content: '',
-		name: '',
-		subject: '',
-		email_variables: [],
-		email_enabled: true,
-	};
+	selectedAlertTemplate?: AlertTemplate;
 	smsEnabled = false;
 	canResetAllEmailsTemplate = false;
 	ALERT_TYPE = ALERT_TYPE;
@@ -88,6 +80,9 @@ export class TemplatesContainerComponent implements OnInit {
 	}
 
 	submitAlertTemplate(alertTemplateData: AlertTemplate, alertType = ALERT_TYPE.EMAIL): void {
+		if (!this.selectedAlertTemplate) {
+			return;
+		}
 		this.isLoading = true;
 		let request: AlertTemplate | null = null;
 		if (alertType === ALERT_TYPE.EMAIL) {

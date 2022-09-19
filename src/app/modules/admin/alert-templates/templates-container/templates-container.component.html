@@ -20,7 +20,7 @@
 			>
 			</hyr-email-templates-side-menu>
 		</div>
-		<div class="col-12 col-md-8 px-0 pt-3 mr-5">
+		<div class="col-12 col-md-8 px-0 pt-3 mr-5" *ngIf="selectedAlertTemplate">
 			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom">
 				<li ngbNavItem>
 					<a ngbNavLink>
@@ -28,7 +28,6 @@
 					</a>
 					<ng-template ngbNavContent>
 						<hyr-alerts-center-editor-form
-							[formGroup]="formGroup"
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							[canResetTemplate]="canResetAllEmailsTemplate"
@@ -58,7 +57,6 @@
 					</a>
 					<ng-template ngbNavContent>
 						<hyr-alerts-center-editor-form
-							[formGroup]="formGroup"
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							[canResetTemplate]="false"
@@ -75,6 +73,7 @@
 
 	<div *ngIf="mode === 'preview'">
 		<hyr-email-template-preview
+			*ngIf="selectedAlertTemplate"
 			[emailTemplateItemDetails]="selectedAlertTemplate"
 			(exitPreviewClicked)="exitPreview()"
 		>
