@@ -323,7 +323,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 		);
 		if (this.interview?.evaluation?.length) {
-			console.log(this.interview);
 			this.allSubmitted =
 				this.interview.evaluation.filter(
 					evaluation =>
