@@ -6,10 +6,14 @@ import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
 
 const routes: Routes = [
-	{ path: '', component: SettingsFormComponent },
+	{ path: 'website-settings', component: SettingsFormComponent },
 	{ path: 'landing', component: LandingSettingsComponent },
 	{ path: 'sms-settings', component: SmsSettingsComponent },
 	{ path: 'login-providers', component: LoginProvidersComponent },
+	{
+		path: 'form-builder',
+		loadChildren: () => import('./form-builder/form-builder.module').then(m => m.FormBuilderModule),
+	},
 ];
 
 @NgModule({

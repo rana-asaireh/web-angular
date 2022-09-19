@@ -152,6 +152,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 								? 'email'
 								: formField.type,
 							dropdown_values_key: formField.dropdown_values_key,
+							config: formField.config,
 							validations: formField.validations,
 						});
 					}
@@ -174,6 +175,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 										? 'email'
 										: compositeField.type,
 									dropdown_values_key: compositeField.dropdown_values_key,
+									config: compositeField.config,
 									validations: compositeField.validations,
 								});
 							}
@@ -193,7 +195,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		if (subFieldIndex > -1) {
 			inputConfigModalReference.componentInstance.hideMainFields = true;
 		}
-
 		inputConfigModalReference.componentInstance.formFields = fieldsList;
 		inputConfigModalReference.componentInstance.renderCountryWithCity = true;
 		inputConfigModalReference.componentInstance.showDependency = true;

@@ -12,9 +12,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Router } from '@angular/router';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { FormGroup } from '@angular/forms';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',
@@ -47,9 +47,9 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_DELETE);
+		this.canCreate = this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
+		this.canUpdate = this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
+		this.canDelete = this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
 	}
 
 	getJobSeekerFieldsList(
@@ -77,7 +77,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	editFieldClicked(field: DynamicInput): void {
 		// if composite
 		if (field.children?.length) {
-			this.router.navigate([`admin/form-builder/fields-builder/update/${field._id}`]);
+			this.router.navigate([`system-admin/form-builder/fields-builder/update/${field._id}`]);
 		} else {
 			this.showInputConfigModal(field);
 		}
@@ -101,11 +101,11 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
-		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES).map(
-			(inputType: string) => {
+		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
+			.map((inputType: string) => {
 				return inputType;
-			},
-		);
+			})
+			.filter(value => value !== INPUT_BUILDER_TYPES.TIME_PICKER);
 		inputConfigModalReference.result.then(
 			(result: { value: FormGroup; action: string }) => {
 				switch (result.action) {

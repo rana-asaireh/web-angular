@@ -64,7 +64,7 @@ import { EducationFormComponent } from './complete-registration-form/profile-for
 import { RegistrationFormsListComponent } from './registration-form/components/registration-forms-list/registration-forms-list.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
-import { FormBuilderModule } from '../admin/form-builder/form-builder.module';
+import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
 import { InternalDatabasePersonalInformationFormComponent } from './profile/profile-components/personal-information/profile-personal-information-form/internal-database-personal-information-form/internal-database-personal-information-form.component';
 import { InternalDatabaseWorkExperienceFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/internal-database-work-experience-form/internal-database-work-experience-form.component';
 import { RegistrationFormSectionFormComponent } from './registration-form/components/registration-form-section-form/registration-form-section-form.component';
