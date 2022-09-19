@@ -12,9 +12,7 @@ export class LeftNavChildComponent implements OnInit {
 	@Output() clicked = new EventEmitter();
 	constructor(private router: Router) {}
 
-	ngOnInit(): void {
-		console.log(this.section?.children);
-	}
+	ngOnInit(): void {}
 
 	isWithChildren(child: LeftNavChild): boolean {
 		return !!(child.children && child.children.length);
