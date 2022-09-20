@@ -21,13 +21,11 @@ export class NotificationsService {
 
 	initializeSocket(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn() && (!this.socket || !this.socket.active)) {
-			this.socket = io(environment.apiPath.replace('/api', '/socket'), {
-				extraHeaders: {
-					Authorization: `Bearer ${this.currentUserService.getUserData().token}`,
-				},
+			this.socket = io(environment.apiPath.replace('/api', ''), {
 				auth: {
-					token: this.currentUserService.getUserData().token,
+					token: `Bearer ${this.currentUserService.getUserData().token}`,
 				},
+				transports: ['websocket'],
 			});
 			this.socket.on('notification', () => {
 				this.loadNotifications();

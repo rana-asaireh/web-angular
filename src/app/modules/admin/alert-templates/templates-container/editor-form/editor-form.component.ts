@@ -81,20 +81,21 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	initForm(): void {
 		if (this.formGroup) {
 			this.formGroup.removeControl('subject');
-			this.formGroup.removeControl('alert_enabled');
+			this.formGroup.removeControl('email_enabled');
+			this.formGroup.removeControl('notification_enabled');
 			this.formGroup.removeControl('notification_title');
 			this.alertType === ALERT_TYPE.NOTIFICATION ? this.initNotificationForm() : this.initEmailForm();
-		}
-
-		if (!this.formGroup.controls.email_enabled) {
-			this.alertEnabled.key = 'email_enabled';
-			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.alertEnabled));
 		}
 	}
 
 	initEmailForm(): void {
 		if (!this.formGroup.controls.subject) {
 			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+		}
+
+		if (!this.formGroup.controls.email_enabled) {
+			this.alertEnabled.key = 'email_enabled';
+			this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.alertEnabled));
 		}
 	}
 
