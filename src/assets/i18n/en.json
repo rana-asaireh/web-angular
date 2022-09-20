@@ -2163,6 +2163,7 @@
         "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
     },
     "validation": {
+        "should_be_a_valid_email" : "Should be a valid email",
         "validation_error": "Validation Error",
         "This_title_is_already_used" : "This title : {{value}} is already used",
         "this_job_code_is_already_used" : "This job code: {{value}} is already used",
@@ -2517,6 +2518,7 @@
         "both":"Both"
     },
     "talent_acquisition": {
+        "view_approvers" : "View Approvers",
         "evaluation_results" : "Evaluation Results",
         "view_evaluation_forms" : "View Evaluation Forms",
         "view_interview_details" : "View Interview Details",

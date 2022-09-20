@@ -4,6 +4,7 @@ import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { EvaluationApproversModalComponent } from '../evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { EvaluationResultsModalComponent } from '../evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 
 @Component({
@@ -32,6 +33,21 @@ export class InterviewListHistoryModalComponent {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.application = this.application;
+		modal.result.then(
+			() => {},
+			() => {},
+		);
+	}
+	viewApprovers(interview: InterviewGETModel): void {
+		const modal = this.modalService.open(EvaluationApproversModalComponent, {
+			centered: true,
+			size: 'xl',
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+
+		modal.componentInstance.editableMode = false;
+		modal.componentInstance.interview = interview;
 		modal.result.then(
 			() => {},
 			() => {},

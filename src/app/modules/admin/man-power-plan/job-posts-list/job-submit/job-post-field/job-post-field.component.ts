@@ -22,6 +22,7 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 	@Output() checkboxUpdated = new EventEmitter();
 	@Output() dateUpdated = new EventEmitter();
 	@Output() jobExpiryDateSchemaCreated = new EventEmitter();
+	@Output() jobJoiningDateSchemaCreated = new EventEmitter();
 	@Output() jobRequestEndDateSchemaCreated = new EventEmitter();
 	inputSchema: InputBase = {
 		value: '',
@@ -50,6 +51,9 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 					if (fieldKey.key) {
 						this.inputSchemas.push(this.jobPostFieldService.generateInputFieldSchema(fieldKey));
 						// keep form value
+						if (this.inputSchemas?.[0].key === 'joiningDate') {
+							this.jobJoiningDateSchemaCreated.emit(this.inputSchemas[0]);
+						}
 						this.inputSchemas[index].value = this.formGroup.value[fieldKey.key];
 						this.formGroup.addControl(
 							fieldKey.key,
