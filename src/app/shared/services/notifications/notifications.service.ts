@@ -21,7 +21,7 @@ export class NotificationsService {
 
 	initializeSocket(): void {
 		if (this.currentUserService.isCurrentUserLoggedIn() && (!this.socket || !this.socket.active)) {
-			this.socket = io(environment.apiPath.replace('/api', ''), {
+			this.socket = io(environment.apiPath.replace('/api', '/socket'), {
 				extraHeaders: {
 					Authorization: `Bearer ${this.currentUserService.getUserData().token}`,
 				},
