@@ -1156,7 +1156,8 @@
             "generate_in_candidate_currency": "إنشاء بعملة المرشح",
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
-            "edit_salary_range": "تعديل نطاق الرواتب"
+            "edit_salary_range": "تعديل نطاق الرواتب",
+            "generate_in_job_currency":"إنشاء بعملة الوظيفة"
         },
         "email_templates": {
             "email_templates": "قوالب البريد الإلكتروني",
@@ -2089,6 +2090,7 @@
     },
 
     "validation": {
+        "should_be_a_valid_email" : "يجب أن يكون بريدًا إلكترونيًا صالحًا",
         "validation_error": "خطأ التحقق من الصحة",
         "This_title_is_already_used" : "عنوان النموذج : {{value}} مستخدم بالفعل",
         "this_job_code_is_already_used" : "الكود الوظيفي : {{value}} مستخدم بالفعل",
@@ -2385,6 +2387,8 @@
         "both":"كلاهما"
     },
     "talent_acquisition": {
+        "view_approvers" : "عرض المعتمدين",
+        "approvers": "المعتمدون",
         "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
         "evaluation_results" : "نتائج التقييم",
         "view_evaluation_forms" : "عرض نماذج التقييم",

@@ -1180,7 +1180,8 @@
             "you_cant_use_your_own_variable": "You can't use the same benefit variable",
             "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
             "invalid_variables": "Formula contains invalid variable",
-            "edit_salary_range": "Edit Salary Range"
+            "edit_salary_range": "Edit Salary Range",
+            "generate_in_job_currency":"Generate in job currency"
         },
         "email_templates": {
             "email_reset_success": "Email template  reset successfully",
@@ -2163,6 +2164,7 @@
         "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
     },
     "validation": {
+        "should_be_a_valid_email" : "Should be a valid email",
         "validation_error": "Validation Error",
         "This_title_is_already_used" : "This title : {{value}} is already used",
         "this_job_code_is_already_used" : "This job code: {{value}} is already used",
@@ -2517,6 +2519,7 @@
         "both":"Both"
     },
     "talent_acquisition": {
+        "view_approvers" : "View Approvers",
         "evaluation_results" : "Evaluation Results",
         "view_evaluation_forms" : "View Evaluation Forms",
         "view_interview_details" : "View Interview Details",

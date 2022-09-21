@@ -72,7 +72,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulStage: Stage | undefined;
 	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
-	interviewsHistory: InterviewGETModel[] | undefined;
+	interviewsHistory: InterviewGETModel[] = [];
 	addSurveyClicked = 0;
 	unsuccessfulModalConfigInput = {
 		labels: {

@@ -1,6 +1,6 @@
 <div
 	class="bg-white p-4 primary-border primary-radius mb-3 w-100"
-	*ngFor="let evaluationResult of allEvaluationResults"
+	*ngFor="let evaluationResult of allEvaluationResults; index as index"
 >
 	<div class="d-flex justify-content-between">
 		<div class="row w-75">
@@ -39,20 +39,29 @@
 			>
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
-			<hyr-button
-				*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
-				label="talent_acquisition.view_evaluation_form"
-				classes="btn-sm btn-outline-primary fs-13"
-				(clicked)="
-					evaluationResultsService.viewEvaluationForm(
-						evaluationResult,
-						true,
-						true,
-						evaluationFormLayoutContent,
-						application
-					)
-				"
-			></hyr-button>
+			<div class="d-flex">
+				<hyr-button
+					*ngIf="!index && interviewsHistory.length > 1"
+					label="talent_acquisition.interviews_history"
+					(clicked)="openInterviewHistoryModal()"
+					classes="btn-sm btn-outline-primary mr-2"
+				></hyr-button>
+
+				<hyr-button
+					*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
+					label="talent_acquisition.view_evaluation_form"
+					classes="btn-sm btn-outline-primary fs-13"
+					(clicked)="
+						evaluationResultsService.viewEvaluationForm(
+							evaluationResult,
+							true,
+							true,
+							evaluationFormLayoutContent,
+							application
+						)
+					"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 	<div class="d-flex flex-column fs-13">

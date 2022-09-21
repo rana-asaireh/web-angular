@@ -100,9 +100,6 @@ export class JobSubmitComponent implements OnInit {
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
-					if (this.isCopy) {
-						response = this.setupUnitsApproversAndHiringManagers(response);
-					}
 					this.orgStructureService
 						.getItem(response.basic_details.org_structure._id)
 						.subscribe((orgStructure: OrgStructure) => {
@@ -134,38 +131,6 @@ export class JobSubmitComponent implements OnInit {
 				});
 			}
 		});
-	}
-
-	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
-	setupUnitsApproversAndHiringManagers(response: JobPostGETModel): JobPostGETModel {
-		return {
-			...response,
-			basic_details: {
-				...response.basic_details,
-				approvers: response.basic_details?.approvers?.map((approver, index) => {
-					return {
-						...approver,
-						admins: response.basic_details?.org_structure_units[index]?.approvers?.map(unitApprover => {
-							return {
-								_id: unitApprover,
-							};
-						}),
-					};
-				}) as Approver[],
-				hiring_managers: response.basic_details?.hiring_managers?.map((hiringManager, index) => {
-					return {
-						...hiringManager,
-						admins: response.basic_details?.org_structure_units[index]?.hiring_managers?.map(
-							unitHiringManager => {
-								return {
-									_id: unitHiringManager,
-								};
-							},
-						),
-					};
-				}),
-			},
-		};
 	}
 
 	submitJobForm(): void {
