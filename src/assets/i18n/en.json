@@ -1180,7 +1180,8 @@
             "you_cant_use_your_own_variable": "You can't use the same benefit variable",
             "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
             "invalid_variables": "Formula contains invalid variable",
-            "edit_salary_range": "Edit Salary Range"
+            "edit_salary_range": "Edit Salary Range",
+            "generate_in_job_currency":"Generate in job currency"
         },
         "email_templates": {
             "email_reset_success": "Email template  reset successfully",
