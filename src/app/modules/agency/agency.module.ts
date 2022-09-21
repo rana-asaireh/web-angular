@@ -45,6 +45,6 @@ import { AgencyDocumentModalComponent } from './agency-shared-documents/agency-d
 		AgencyDocumentModalComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
-	exports: [UploadCvSubmitComponent],
+	exports: [UploadCvSubmitComponent, AgencyItemComponent],
 })
 export class AgencyModule {}

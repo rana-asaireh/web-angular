@@ -15,9 +15,35 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
+// import { CandidateSearchV2Component } from './modules/v2/search/components/candidate-search-v2/candidate-search-v2.component';
+// import { AgenciesListV2Component } from './modules/v2/agencies-module/components/agencies-list-v2/agencies-list-v2.component';
+//import { InterviewsV2Component } from './modules/v2/jobs/interviews/components/interviews-v2/interviews-v2.component';
+//import { JobsRequestionsV2Component } from './modules/v2/jobs/jobs-requestions/components/jobs-requestions-v2/jobs-requestions-v2.component';
+//import { JobsBudgetVacanciesComponent } from './modules/v2/jobs/jobs-budget-vacancies/components/jobs-budget-vacancies/jobs-budget-vacancies.component';
+//import { PublishedJobsComponent } from './modules/v2/jobs/published-jobs/components/published-jobs/published-jobs.component';
 import { CandidateSearchV2Component } from './modules/v2/search/components/candidate-search-v2/candidate-search-v2.component';
+import { JobsRoutingsListComponent } from './modules/v2/jobs/jobs-routings-list/jobs-routings-list.component';
+import { AgenciesListV2Component } from './modules/v2/agencies-module/components/agencies-list-v2/agencies-list-v2.component';
 
 const routes: Routes = [
+	{
+		path: 'v2',
+		component: AdminLayoutComponent,
+		children: [
+			{
+				path: 'jobs',
+				component: JobsRoutingsListComponent,
+			},
+			{
+				path: 'agencies',
+				component: AgenciesListV2Component,
+			},
+			{
+				path: 'candidate-search',
+				component: CandidateSearchV2Component,
+			},
+		],
+	},
 	{
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
@@ -198,10 +224,6 @@ const routes: Routes = [
 				loadChildren: () => import('./modules/public-pages/public-pages.module').then(m => m.PublicPagesModule),
 			},
 		],
-	},
-	{
-		path: 'candidate-search-v2',
-		component: CandidateSearchV2Component,
 	},
 	{
 		path: 'system-admin',

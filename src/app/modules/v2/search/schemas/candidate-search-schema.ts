@@ -1,158 +1,197 @@
 import { DROPDOWN_VALUES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-//import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const candidateSearchSchema: FiltersSchema[] = [
 	{
-		title: 'registration_form',
 		key: 'registration_form',
 		label: 'Registration Form',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'registration_form',
-				label: 'Registration Form',
+				label: 'registration_form',
 				multiple: true,
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		] as DynamicInput[],
 	},
 	{
-		title: 'location',
 		key: 'location',
 		label: 'Location',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'country',
 				label: 'Country',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'city',
 				label: 'City',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
 	},
 	{
-		title: 'professional_information',
 		key: 'professional_information',
 		label: 'Professional Information',
 		filter_inputs: [
 			{
-				config: { show_filter_as: 'text_input' },
+				config: { hideTopLabel: true },
 				key: 'company_name',
-				label: 'Company Name',
-				placeholder: 'Enter Company Name',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'company_name',
+				placeholder: 'fields_list.enter_company_name',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: DROPDOWN_VALUES.SECTORS,
-				label: 'Sector',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'sector',
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'functional_areas',
-				label: 'Functional Area',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'functional_area',
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 100 },
+				config: { min: 0, max: 100, hideTopLabel: true },
 				key: 'years_of_experience',
-				label: 'Years Of Experience',
+				label: 'year_of_experience',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'experience_levels',
 				label: 'Experience Level',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'current_job_type',
-				label: 'Current Job Type',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'current_job_type',
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 50000 },
+				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'currently_monthly_salary',
-				label: 'Currently Monthly Salary',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'currently_monthly_salary',
+				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 50000 },
+				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'expected_monthly_salary',
-				label: 'Expected Monthly Salary',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'expected_monthly_salary',
+				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'notice_period',
-				label: 'Notice Period',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'notice_period',
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
 	},
 	{
-		title: 'educational_information',
 		key: 'educational_information',
 		label: 'Educational Information',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'education',
 				label: 'Highest Education',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'languages',
 				label: 'Languages',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.SINGLE_CHOICES },
+				config: { hideTopLabel: true },
 				key: 'grading_system',
 				label: 'Grading System',
 				options: [
@@ -184,93 +223,115 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						option: '100',
 						label: '100',
 					},
-				], // aggregations[countries].map() maybe come from api or static
+				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-			// [
-			// 	{
-			// 		config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-			// 		key: 'education_grade_from',
-			// 		label: 'From',
-			// 		validations: { isFloat: true },
-			// 		options: [],
-			// 		type: CONTROLLER_TYPES.COUNTER,
-			// 		answer: []
-			// 	},
-			// 	{
-			// 		config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-			// 		key: 'education_grade_to',
-			// 		label: 'To',
-			// 		validations: { isFloat: true },
-			// 		options: [],
-			// 		type: CONTROLLER_TYPES.COUNTER,
-			// 		answer: []
-			// 	},
-			// ],
+		],
+	},
+
+	{
+		key: 'grade',
+		label: 'Grade',
+		filter_inputs: [
+			{
+				config: { hideTopLabel: true },
+				key: 'education_grade_from',
+				label: 'education_grade_from',
+				placeholder: 'fields_list.education_grade_from',
+				validations: { isFloat: true },
+				options: [],
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'education_grade_to',
+				label: 'education_grade_to',
+				placeholder: 'fields_list.education_grade_to',
+				validations: { isFloat: true },
+				options: [],
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
+			},
 		],
 	},
 	{
-		title: 'demographically_information',
 		key: 'demographically_information',
 		label: 'Demographically Information',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'nationalities',
 				label: 'Nationality',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'visa_statuses',
 				label: 'Visa Status',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'gender',
 				label: 'Gender',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 100 },
+				config: { min: 0, max: 100, hideTopLabel: true },
 				key: 'age',
 				label: 'Age',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'marital_statuses',
 				label: 'Marital Status',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
 	},
 	{
-		title: 'personal_information',
 		key: 'personal_information',
 		label: 'Personal Information',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+				config: { hideTopLabel: true },
 				key: 'name',
-				label: 'Name',
+				label: 'name',
+				placeholder: 'fields_list.name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.PHONE },
+				config: { hideTopLabel: true },
 				key: 'mobile_number',
 				label: 'Mobile Number',
 				options: [],
@@ -278,216 +339,226 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+				config: { hideTopLabel: true },
 				key: 'email',
 				label: 'Email',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				placeholder: 'fields_list.Email',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+				config: { hideTopLabel: true },
 				key: 'reference_id_number',
-				label: 'Reference Id Number',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'reference_id_number',
+				placeholder: 'fields_list.reference_id_number',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 		],
 	},
 	{
-		title: 'other_information',
 		key: 'other_information',
 		label: 'Other Information',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.FREE_TEXT },
+				config: { hideTopLabel: true },
 				key: 'last_active',
-				label: 'Last Active',
-				placeholder: 'Enter last active in days',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'last_active',
+				placeholder: 'fields_list.enter_last_active_in_days',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 		],
 	},
 	{
-		title: 'status',
 		key: 'status',
 		label: 'Status',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'status',
-				label: 'Status',
+				label: 'status',
 				options: [
 					{
 						_id: 1,
 						option: 'active_complete',
 						key: 'active_complete',
-						label: 'Active - Complete',
+						label: 'active_complete',
 						count: 0,
 					},
 					{
 						_id: 2,
 						option: 'active_incomplete',
 						key: 'active_incomplete',
-						label: 'Active - InComplete',
+						label: 'active_incomplete',
 						count: 0,
 					},
 					{
 						_id: 3,
 						option: 'inactive',
 						key: 'inactive',
-						label: 'Inactive',
+						label: 'inactive',
 						subLabel: 0,
 					},
 					{
 						_id: 4,
 						option: 'from_internal_database',
 						key: 'from_internal_database',
-						label: 'Internal Database',
+						label: 'internal_database',
 						subLabel: 0,
 					},
-				], // aggregations[countries].map() maybe come from api or static
+				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		],
 	},
 	{
-		title: 'internal_database',
 		key: 'internal_database',
 		label: 'Internal Database',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+				config: { hideTopLabel: true },
 				key: 'current_project',
-				label: 'Current Project',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'current_project',
+				placeholder: 'fields_list.current_project',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+				config: { hideTopLabel: true },
 				key: 'latest_position',
-				label: 'Latest Position',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'latest_position',
+				placeholder: 'fields_list.latest_position',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+				config: { hideTopLabel: true },
 				key: 'grade',
 				label: 'Grade',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				placeholder: 'fields_list.Grade',
+				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.DROPDOWN_LIST },
+				config: { hideTopLabel: true },
 				key: 'latest_key_talent',
-				label: 'Latest Key Talent',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'latest_key_talent',
+				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.DROPDOWN_LIST },
+				config: { hideTopLabel: true },
 				key: 'latest_evaluation_rating',
-				label: 'Latest Evaluation Rating',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'latest_evaluation_rating',
+				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: EXTENDED_INPUT_BUILDER_TYPES.SLIDER, min: 0, max: 50000 },
+				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'base_salary',
-				label: 'Base Salary',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'base_salary',
+				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.SINGLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'recommendation',
-				label: 'Recommendation',
+				label: 'recommendation',
 				options: [
 					{
 						_id: 1,
-						label: 'Yes',
+						label: 'yes',
 						key: 'yes',
 						option: 'yes',
 						count: 0,
 					},
 					{
 						_id: 2,
-						label: 'No',
+						label: 'no',
 						key: 'no',
 						option: 'no',
 						count: 0,
 					},
-				], // aggregations[countries].map() maybe come from api or static
+				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 			},
+			// this section do not return with api aggregations
+			// {
+			// 	key: 'performance_measurement',
+			// 	label: 'Performance Measurement',
+			// 	filter_inputs: [
+			// 		{
+			// 			config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+			// 			key: 'from',
+			// 			label: 'From',
+			// 			options: [],
+			// 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			// 			answer: [],
+			// 		},
+			// 		{
+			// 			config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
+			// 			key: 'to',
+			// 			label: 'To',
+			// 			options: [],
+			// 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			// 			answer: [],
+			// 		},
+			// 	],
+			// },
+		],
+	},
+	{
+		key: 'date_of_birth',
+		label: 'Demob Date',
+		filter_inputs: [
 			{
-				title: 'demob_date',
-				key: 'demob_date',
-				label: 'Demob Date',
-				filter_inputs: [
-					{
-						config: { show_filter_as: INPUT_BUILDER_TYPES.DATE },
-						key: 'from',
-						label: 'From',
-						options: [], // aggregations[countries].map() maybe come from api or static
-						type: INPUT_BUILDER_TYPES.DATE,
-						answer: [],
-					},
-					{
-						config: { show_filter_as: INPUT_BUILDER_TYPES.DATE },
-						key: 'to',
-						label: 'To',
-						options: [], // aggregations[countries].map() maybe come from api or static
-						type: INPUT_BUILDER_TYPES.DATE,
-						answer: [],
-					},
-				],
+				config: { hideTopLabel: true },
+				key: 'date_of_birth_from',
+				label: 'date_of_birth_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
 			},
 			{
-				title: 'performance_measurement',
-				key: 'performance_measurement',
-				label: 'Performance Measurement',
-				filter_inputs: [
-					{
-						config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-						key: 'from',
-						label: 'From',
-						options: [],
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						answer: [],
-					},
-					{
-						config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-						key: 'to',
-						label: 'To',
-						options: [],
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						answer: [],
-					},
-				],
+				config: { hideTopLabel: true },
+				key: 'date_of_birth_to',
+				label: 'date_of_birth_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
 			},
 		],
 	},
 	{
-		title: 'agencies',
 		key: 'agencies',
 		label: 'Agencies',
 		filter_inputs: [
 			{
-				config: { show_filter_as: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES },
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'agency',
-				label: 'Agencies',
-				options: [], // aggregations[countries].map() maybe come from api or static
+				label: 'agencies',
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},

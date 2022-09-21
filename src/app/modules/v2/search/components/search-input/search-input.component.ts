@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -8,7 +8,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 	templateUrl: './search-input.component.html',
 	styleUrls: ['./search-input.component.scss'],
 })
-export class SearchInputComponent implements OnInit {
+export class SearchInputComponent implements OnChanges {
 	@Input() inputSchema: InputBase;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() resetSearch = new EventEmitter();
@@ -28,11 +28,9 @@ export class SearchInputComponent implements OnInit {
 		};
 	}
 
-	ngOnInit(): void {
-		// for get form url to search input field >> TODO: in Progress
+	ngOnChanges(): void {
 		this.route.snapshot.queryParams?.term
-			? (this.inputSchema.value = this.route.snapshot.queryParams?.term)
-			: (this.inputSchema.value = undefined);
-		console.log(this.inputSchema);
+			? this.formGroup.get('term')?.patchValue(this.route.snapshot.queryParams?.term)
+			: (this.inputSchema.value = '');
 	}
 }

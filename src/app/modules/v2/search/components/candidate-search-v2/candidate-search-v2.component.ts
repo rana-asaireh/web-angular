@@ -1,7 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
-import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -22,13 +21,13 @@ export class CandidateSearchV2Component implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };
 	candidates!: JobSeekers | undefined;
-	filters: Filters | null = null;
 	customParams = {};
 	selectedCheckboxes: any = {};
 	searchData!: ElasticResponse;
 	numberOfCardsToShow = LIMIT_10;
 	candidateSearchSchema = candidateSearchSchema;
 	resetFlag = false;
+	withDynamicFilter = true;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -52,6 +51,9 @@ export class CandidateSearchV2Component implements OnInit {
 
 	loadCandidates(listCandidates: boolean): any {
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
+		if (this.route?.snapshot?.queryParams?.term) {
+			this.pagination.page = 1;
+		}
 		this.searchQuery.page = this.pagination?.page;
 		Object.keys(this.searchQuery).forEach((prop: string) => {
 			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
@@ -84,7 +86,27 @@ export class CandidateSearchV2Component implements OnInit {
 					this.candidates = response.responseData;
 					this.resetFlag = false;
 				}
-				this.filters = response.filters;
 			});
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadCandidates(true);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	setCardsLimits(limit: number): void {
+		if (limit > LIMIT_10) {
+			this.pagination.page = 1;
+		}
+		this.numberOfCardsToShow = limit;
+		this.loadCandidates(true);
 	}
 }

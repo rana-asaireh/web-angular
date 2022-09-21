@@ -1,7 +1,6 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -15,68 +14,74 @@ import { DynamicFiltersV2Service } from '../../services/dynamic-filters-v2.servi
 export class SearchSchemaBuilderComponent implements OnChanges {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
+	@Input() withDynamicFilter = false;
 
 	formGroup: FormGroup = new FormGroup({});
 	showMoreOptionsFlag = false;
-	showMoreButtonLabel = 'Show more';
-	showMoreClickedFilter = '';
+	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
 
 	constructor(private dynamicFiltersService: DynamicFiltersV2Service, private route: ActivatedRoute) {}
 
 	ngOnChanges(): void {
 		this.expandedPanelsIds = [];
+
 		if (this.searchData) {
-			//	setTimeout(() => {
 			this.formatFilter();
-			//	}, 100)
 		}
 	}
 
 	formatFilter() {
+		if (!this.thereIsDynamicFilters && this.withDynamicFilter) {
+			this.getDynamicFilterFields();
+		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);
+				if (!this.searchData.aggregations) {
+					this.dynamicFiltersService.appendSelectedFiltersValues(filterInput, this.route);
+					filterInput.keyReference = Math.random();
+					return;
+				}
 				const aggregation = this.searchData?.aggregations[filterInput.key];
-				this.appendSelectedFiltersValues(filterInput);
+				this.dynamicFiltersService.appendSelectedFiltersValues(filterInput, this.route);
 				if (
 					this.dynamicFiltersService.latestActiveFilter &&
 					filterInput.key === this.dynamicFiltersService.latestActiveFilter
 				) {
-					this.dynamicFiltersService.allAggregations?.[filterInput.key].buckets.forEach(
-						(bucket: AggregationBucket) => {
-							//if (filterInput.options.length <= 10) {
-							filterInput?.options?.push(this.formatFilterOption(bucket));
-							//}
-						},
-					);
+					const innerAggregation = this.dynamicFiltersService.allAggregations?.[filterInput.key];
+					if (innerAggregation) {
+						this.handleFilterOptionsTypes(innerAggregation, filterInput);
+					}
 				} else {
 					if (aggregation) {
-						if (!aggregation.value && aggregation.buckets.length === 0) {
-							filterInput.options = [];
-							return;
-						}
-						filterInput.options = [];
-						if (aggregation.buckets) {
-							aggregation.buckets.forEach((bucket: AggregationBucket) => {
-								//if (filterInput.options.length <= 10) {
-								filterInput?.options?.push(this.formatFilterOption(bucket));
-
-								//}
-							});
-						} else {
-							if (!aggregation.buckets && aggregation.value) {
-								aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
-									//if (filterInput.options.length <= 10) {
-									filterInput?.options?.push(this.formatFilterOption(bucket));
-									//}
-								});
-							}
-						}
+						this.handleFilterOptionsTypes(aggregation, filterInput);
 					}
 				}
+				this.dynamicFiltersService.handleCachedOptions(filterInput);
+				filterInput.keyReference = Math.random();
 			});
 		});
+	}
+
+	handleFilterOptionsTypes(aggregation: any, filterInput: DynamicInput) {
+		if (!aggregation.value && aggregation.buckets.length === 0) {
+			filterInput.options = [];
+		}
+		filterInput.options = [];
+		if (aggregation.buckets) {
+			aggregation.buckets.forEach((bucket: AggregationBucket) => {
+				filterInput?.options?.push(this.formatFilterOption(bucket));
+			});
+		} else {
+			if (!aggregation.buckets && aggregation.value instanceof Object) {
+				aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
+					filterInput?.options?.push(this.formatFilterOption(bucket));
+				});
+			} else if (aggregation.value && (filterInput.type === 'date' || filterInput.type === 'slider')) {
+				filterInput.value = aggregation.value || null;
+			}
+		}
 	}
 
 	formatFilterOption(bucket: AggregationBucket) {
@@ -89,32 +94,43 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		};
 	}
 
-	filterViewMoreClickedHandle($event: any, section: DynamicInput) {
-		$event.preventDefault();
-		this.showMoreButtonLabel = 'Show less';
-		this.showMoreOptionsFlag = true;
-		this.showMoreClickedFilter = document.getElementById(section.key)?.id || '';
+	showMoreHandler(section: DynamicInput, filter: FiltersSchema) {
+		this.showMoreOptionsFlag = !this.showMoreOptionsFlag;
+		this.searchSchema.map(schemaFilter => {
+			if (schemaFilter.key === filter.key) {
+				schemaFilter.filter_inputs.map(filterSection => {
+					if (filterSection.key === section.key) {
+						if (this.showMoreOptionsFlag) {
+							filterSection.options = filterSection.config.cachedOptions;
+						} else {
+							filterSection.options = filterSection.options.slice(0, 7);
+						}
+						filterSection.keyReference = Math.random();
+					}
+				});
+			}
+		});
 	}
 
-	// controlShowMoreButtonDisplaying(length: number, filter: DynamicInput) {
-	// 	if (filter?.options && filter.options.length > length && !this.showMoreOptionsFlag) {
-	// 		filter.options = filter?.options?.slice(0, 6)
-	// 	}
-	// }
-
-	appendSelectedFiltersValues(filter: DynamicInput) {
-		const routeParam = this.route.snapshot.queryParams;
-		if (filter.type === 'slider') {
-			filter.config = {
-				...filter.config,
-				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
-				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
-			};
-		}
-		if (routeParam[filter.key]) {
-			routeParam instanceof Array ? (filter.answer = routeParam) : filter.answer?.push(routeParam[filter.key]);
-		} else {
-			filter.answer = [];
-		}
+	getDynamicFilterFields() {
+		this.dynamicFiltersService.getFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
+			data.map(dynamicFilter => {
+				dynamicFilter.config = {
+					...dynamicFilter.config,
+					hideTopLabel: true,
+					custom_hint: '',
+					custom_hint_variable: '',
+				};
+				this.dynamicFiltersService.appendSelectedFiltersValues(dynamicFilter, this.route);
+				const dyFilter: FiltersSchema = {
+					key: dynamicFilter.key,
+					label: dynamicFilter.label,
+					filter_inputs: [dynamicFilter],
+				};
+				this.expandedPanelsIds.push(dyFilter.key);
+				this.searchSchema.push(dyFilter);
+			});
+			this.thereIsDynamicFilters = data.length > 0 ? true : false;
+		});
 	}
 }

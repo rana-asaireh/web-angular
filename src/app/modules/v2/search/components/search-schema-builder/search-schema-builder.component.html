@@ -1,29 +1,28 @@
 <div class="bg-white left-side-filter border">
 	<form [formGroup]="formGroup">
 		<div *ngFor="let filter of searchSchema">
-			<ngb-accordion #acc="ngbAccordion" id="main-tab" [activeIds]="expandedPanelsIds">
+			<ngb-accordion #acc="ngbAccordion" [activeIds]="expandedPanelsIds">
 				<ngb-panel [id]="section.key" *ngFor="let section of filter.filter_inputs; index as i">
-					{{ section.key }}
 					<ng-template ngbPanelHeader let-opened="opened">
 						<button
-							class="text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"
+							class="bg-white text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"
 							ngbPanelToggle
 						>
-							{{ section.label }}
+							{{ 'fields_list.' + section.label | translate }}
 							<span class="material-icons" *ngIf="!opened"> add </span>
 							<span class="material-icons" *ngIf="opened"> remove </span>
 						</button>
 					</ng-template>
 					<ng-template ngbPanelContent>
 						<hyr-dynamic-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-dynamic-filters-v2>
-						<!--                        <hyr-button-->
-						<!--                            *ngIf="section?.options.length > 6"-->
-						<!--                            type="button"-->
-						<!--                            classes="btn-link text-headings p-0 mx-n1"-->
-						<!--                            [id]="section.key"-->
-						<!--                            (clicked)="filterViewMoreClickedHandle($event, section)"-->
-						<!--                            [label]="showMoreButtonLabel"-->
-						<!--                        ></hyr-button>-->
+						<hyr-button
+							*ngIf="section?.options?.length > 6 && section.type === 'multiple_choices'"
+							type="button"
+							classes="btn-sm btn-outline-primary text-headings p-2 m-3"
+							[id]="section.key"
+							(clicked)="showMoreHandler(section, filter)"
+							[label]="showMoreOptionsFlag ? 'Show less' : 'Show more'"
+						></hyr-button>
 					</ng-template>
 				</ngb-panel>
 			</ngb-accordion>

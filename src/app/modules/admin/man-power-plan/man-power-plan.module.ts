@@ -40,6 +40,45 @@ import { AdvancedSharedApplicantsComponent } from './job-posts-list/shared-appli
 import { JobRequisitionFormComponent } from './job-posts-list/job-actions/job-requisition-form/job-requisition-form.component';
 import { AddRecruiterModalComponent } from './job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { AcceptProfileModalComponent } from '../../../shared/components/accept-profile-modal/accept-profile-modal.component';
+
+const exportsComponents = [
+	JobPostsListComponent,
+	JobPostFieldComponent,
+	JobPostItemComponent,
+	InfoSectionComponent,
+	JobPostDetailsComponent,
+	JobPostApproversComponent,
+	JobPostStatusComponent,
+	JobPostItemWrapperComponent,
+	JobPostSelectionComponent,
+	PublishedPostWrapperComponent,
+	PublishedPostItemComponent,
+	JobPostDetailsPageComponent,
+	ReasonForRejectionComponent,
+	ScheduledInterviewsComponent,
+	ScheduledInterviewItemComponent,
+	SharedApplicationsListComponent,
+	SharedApplicationItemComponent,
+	JobPostNominationFormComponent,
+	NominatedCandidateItemComponent,
+	JobSubmitComponent,
+	VacancySubmitFormComponent,
+	NominatedCandidateItemWrapperComponent,
+	HiringManagerEvaluationResultsComponent,
+	SharedApplicationItemStatusComponent,
+	CopyJobPostModalComponent,
+	JobPostImportComponent,
+	JobPostImportModalComponent,
+	JobStageListComponent,
+	ShareWithJobProvidersModalComponent,
+	ShareJobWithProviderResponseModalComponent,
+	CloseJobPostModalComponent,
+	AdvancedSharedApplicantsComponent,
+	JobRequisitionFormComponent,
+	AddRecruiterModalComponent,
+	AcceptProfileModalComponent,
+];
+
 @NgModule({
 	declarations: [
 		JobPostsListComponent,
@@ -86,5 +125,6 @@ import { AcceptProfileModalComponent } from '../../../shared/components/accept-p
 		ReactiveFormsModule,
 		TalentAcquisitionModule,
 	],
+	exports: exportsComponents,
 })
 export class ManPowerPlanModule {}

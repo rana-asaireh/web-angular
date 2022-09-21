@@ -1,20 +1,20 @@
 <form [formGroup]="formGroup" class="d-sm-flex flex-xl-row fs-16">
-	<hyr-form-input [input]="inputSchema" [form]="formGroup" class="flex-fill mr-1"> </hyr-form-input>
+	<hyr-form-input [input]="inputSchema" [form]="formGroup" class="flex-fill mr-sm-4 mr-l-4"> </hyr-form-input>
 
-	<div class="search-button d-flex w-100 w-sm-auto mt-1 mt-sm-0 pt-4">
+	<div class="row w-100 w-sm-auto pt-3 gx-2">
 		<hyr-button
 			type="submit"
 			(clicked)="searchSubmitted.emit(formGroup)"
-			class="search-button d-flex"
-			classes="btn-primary material-icons w-100 w-sm-auto"
+			class="btn"
+			classes="search-button btn-primary material-icons w-100"
 			icon="search"
 		>
 		</hyr-button>
 		<hyr-button
 			type="button"
 			(clicked)="resetSearch.emit()"
-			class="search-button d-flex pl-1"
-			classes="btn-primary material-icons w-100 w-sm-auto"
+			class="btn pl-1"
+			classes="search-button btn-primary material-icons w-100"
 			icon="restart_alt"
 		>
 		</hyr-button>

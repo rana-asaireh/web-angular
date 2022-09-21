@@ -1,0 +1,109 @@
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
+
+export const jobsPublishedSchema: FiltersSchema[] = [
+	{
+		key: 'professional_information',
+		label: 'Professional Information',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'sector',
+				label: 'sector',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'functional_area',
+				label: 'functional_area',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'job_type',
+				label: 'job_type',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'by_user',
+				label: 'by_users',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'org_structure',
+				label: 'org_structure',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+		],
+	},
+	{
+		key: 'published_date',
+		label: 'Date Published',
+		filter_inputs: [
+			{
+				config: { hideTopLabel: true },
+				key: 'published_date_from',
+				label: 'published_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'published_date_to',
+				label: 'published_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+		],
+	},
+	{
+		key: 'status',
+		label: 'Status',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'status',
+				label: 'status',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+		],
+	},
+];

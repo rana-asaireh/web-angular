@@ -14,10 +14,11 @@
 	></hyr-dynamic-input-painter>
 
 	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">
-		<label>{{ 'fields_list.' + searchData.label | translate }}</label>
 		<hyr-slider-range
-			[fromValue]="searchData.config?.min ? searchData.config?.min : sliderInitialValues.MIN"
-			[toValue]="searchData.config?.max ? searchData.config?.max : sliderInitialValues.MAX"
+			[fromValue]="searchData.config?.min"
+			[from]="searchData.config?.min"
+			[toValue]="searchData.config?.max"
+			[to]="searchData.config?.max"
 			class="w-100"
 			(changed)="sliderRangeUpdated($event, searchData)"
 		></hyr-slider-range>

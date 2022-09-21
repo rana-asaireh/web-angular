@@ -18,10 +18,12 @@ import { DynamicFiltersV2Service } from '../../services/dynamic-filters-v2.servi
 export class CandidatesListV2Component implements OnInit {
 	@Input() candidates!: JobSeekers | undefined;
 	@Input() title = '';
+	@Input() withDynamicFilter = true;
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() cardLimitUpdated = new EventEmitter();
+	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 
 	numberOfApplications: DynamicInput = {

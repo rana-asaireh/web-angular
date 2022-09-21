@@ -4,8 +4,9 @@ import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Aggregations } from '@shared/models/elastic.model';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
+import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,11 +18,12 @@ export class DynamicFiltersV2Service {
 
 	constructor(private http: HttpClient) {}
 
-	getFilterFields(): Observable<any> {
+	getFilterFields(searchData: ElasticResponse): Observable<any> {
 		return this.http.get(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: any) => {
 				// duplicate date field if its date range
 				searchableFields.forEach((field: DynamicInput, index: number) => {
+					field.answer = [];
 					if (
 						field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
 						!field.key.endsWith('-to') &&
@@ -43,7 +45,7 @@ export class DynamicFiltersV2Service {
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
 						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					) {
-						field.options = this.getElasticFieldOptions({ elasticData: field });
+						field.options = this.getElasticFieldOptions({ elasticData: searchData, field });
 					}
 
 					if (
@@ -70,17 +72,20 @@ export class DynamicFiltersV2Service {
 		);
 	}
 
-	getElasticFieldOptions(data: { elasticData: DynamicInput }): any {
-		if (!data.elasticData) {
+	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
+		if (!data.elasticData.aggregations) {
 			return [];
 		}
-		return data.elasticData?.options?.map((bucket: any) => {
+		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {
 			return {
-				_id: bucket._id,
+				_id: bucket.key,
 				key: bucket.key,
-				option: bucket.option,
-				label: bucket.label,
-				count: bucket.count,
+				option:
+					data.field.config?.show_filter_as === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+						? bucket.key
+						: bucket.value?.buckets[0]?.key,
+				label: bucket.value?.buckets[0]?.key,
+				count: bucket.doc_count,
 			};
 		});
 	}
@@ -104,31 +109,33 @@ export class DynamicFiltersV2Service {
 		this.latestActiveFilter = filterKey;
 	}
 
-	// setFilterSelectedItems(option: { key: string; value: string; type: string }) {
-	// 	if (this.filterSelectedItems.length === 0) {
-	// 		this.filterSelectedItems.push(option);
-	// 		return;
-	// 	}
+	appendSelectedFiltersValues(filter: DynamicInput, route: ActivatedRoute) {
+		const routeParam = route.snapshot.queryParams;
+		if (filter.type === 'slider') {
+			filter.config = {
+				...filter.config,
+				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
+				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
+			};
+		}
+		if (routeParam[filter.key]) {
+			routeParam[filter.key] instanceof Array
+				? (filter.answer = routeParam[filter.key])
+				: filter.answer?.push(routeParam[filter.key]);
+		} else {
+			filter.answer = [];
+		}
+	}
 
-	// 	const existOption = this.filterSelectedItems.find(obj => {
-	// 		return obj.value === option.value;
-	// 	});
-	// 	existOption
-	// 		? this.filterSelectedItems.splice(this.filterSelectedItems.indexOf(existOption), 1)
-	// 		: this.filterSelectedItems.push(option);
-	// }
-
-	// getSelectedItems() {
-	// 	return this.filterSelectedItems;
-	// }
-
-	// findOptionKey(key: string) {
-	// 	if (this.filterSelectedItems.length > 0) {
-	// 		return this.filterSelectedItems.find(obj => {
-	// 			return obj.key === key;
-	// 		});
-	// 	} else {
-	// 		return false;
-	// 	}
-	// }
+	handleCachedOptions(filterInput: DynamicInput) {
+		if (filterInput.config?.cachedOptions) {
+			filterInput.config.cachedOptions = filterInput.options;
+		}
+		if (filterInput.options) {
+			filterInput.options =
+				filterInput.options.length > 7
+					? filterInput.options?.slice(0, 7)
+					: filterInput.options?.slice(0, filterInput.options?.length);
+		}
+	}
 }

@@ -1,0 +1,6 @@
+<ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="activeId">
+	<li *ngFor="let route of routings; index: i" ngbNavItem [domId]="route.route">
+		<a ngbNavLink [routerLink]="route.route">{{ route.label | translate }}</a>
+	</li>
+</ul>
+<router-outlet></router-outlet>
