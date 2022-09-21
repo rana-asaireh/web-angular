@@ -25,3 +25,5 @@ RUN apt-get update -qq  &&\
 
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 COPY --from=build-stage /app/parsed-dictionary.json /usr/share/nginx/html
+COPY --from=build-stage /app/src/assets/dist/en.json /usr/share/nginx/html/assets/dist
+COPY --from=build-stage /app/src/assets/dist/ar.json /usr/share/nginx/html/assets/dist
