@@ -1,0 +1,37 @@
+{
+    "assessment_builder": {
+        "assessment_builder": "منشئ التقييمات",
+        "delete_assessment_confirmation_title": "حذف التقييم",
+        "delete_assessment_confirmation_body": "هل أنت متأكد أنك تريد حذف التقيم؟",
+        "delete_question_confirmation_title": "حذف سؤال",
+        "delete_question_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
+        "assessment_deleted_successfully": "تم حذف التقييم بنجاح!",
+        "assessments": "التقييمات",
+        "not_started": "لم يبدأ بعد!",
+        "assessment_details": "تفاصيل التقييمات",
+        "no_assessments_found": "لم يتم العثور على تقييمات",
+        "assessment": {
+            "name": "الإسم",
+            "time": "الوقت (Min)",
+            "score": "النتيجة/القيمة العظمى",
+            "pass_score": "علامة النجاح",
+            "description": "الوصف",
+            "update": "تحديث التقييم",
+            "add_new": "أضف تقييماً جديداً",
+            "default_checkbox_label": "الإجابة الصحيحة",
+            "number_of_questions": "عدد الاسئلة",
+            "pass_score_must_be_less_score": "علامة النجاح يجب ان تكون أقل من القيمة العظمى للتقييم",
+            "score_not_match_questions_score": "مجموع علامات الأسئلة يجب أن يساوي العلامة العظمى للتقييم",
+            "time_not_match_questions_time": "مجموع وقت الأسئلة يجب ان يساوي الوقت المحدد لتقييم",
+            "added_successfully": "تم إضافة تقييم جديد بنجاح!",
+            "updated_successfully": "تم تحديث التقييم بنجاح!",
+            "some_questions_have_no_answers": "لم يتم الإجابة على بعض الاسئلة!",
+            "some_questions_have_no_correct_answers": "بعض الأسئلة إجاباتها خاطئة!",
+            "question": {
+                "title": "عنوان السؤال",
+                "time": "الوقت المحدد للسؤال (Min)",
+                "weight": "وزن السؤال"
+            }
+        }
+    }
+}
