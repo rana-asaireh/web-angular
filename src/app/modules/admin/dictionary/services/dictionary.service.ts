@@ -65,8 +65,8 @@ export class DictionaryService {
 
 	syncTranslations(): Observable<any> {
 		const translations = {
-			en: this.prepareTranslationsForSync(en.default),
-			ar: this.prepareTranslationsForSync(ar.default),
+			en: this.prepareTranslationsForSync(en),
+			ar: this.prepareTranslationsForSync(ar),
 		};
 		return this.http.put(apiPaths.admin.dictionary.sync, translations).pipe(
 			map((data: any) => {
