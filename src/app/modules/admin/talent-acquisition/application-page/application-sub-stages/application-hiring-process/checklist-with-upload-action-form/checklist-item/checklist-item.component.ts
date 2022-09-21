@@ -137,6 +137,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
 					...this.item.input_definition,
+					dropdown_values_type:
+						this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
+							? DROPDOWN_VALUES_SECTION_TYPES.JOB_POST
+							: this.item.input_definition?.dropdown_values_type,
 					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
 						?.input_definition?.answer,
 				};
