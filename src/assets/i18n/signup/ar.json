@@ -1,0 +1,21 @@
+{    
+    "signup": {
+    "first_name": "الاسم الاول",
+    "first_name_placeholder": "أدخل الاسم الأول",
+    "last_name": "اسم العائلة",
+    "last_name_placeholder": "إدخال اسم العائلة",
+    "email": "عنوان البريد الإلكتروني",
+    "email_placeholder": "أدخل البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "password_placeholder": "أدخل كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "confirm_password_placeholder": "أدخل تأكيد كلمة المرور",
+    "heading_label": "انضم كباحث عن عمل",
+    "signup": "اشتراك",
+    "already_have_account": "لديك حساب بالفعل؟",
+    "cancel": "إلغاء",
+    "created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيد",
+    "national_id": "الرقم الوطني",
+    "national_id_placeholder": "أدخل الرقم الوطني"
+}
+}

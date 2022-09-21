@@ -281,6 +281,9 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				...(INPUT_BUILDER_TYPES.DROPDOWN_VALUES && { dropdown_values_key: affectedField?.dropdown_values_key }),
 				answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
 				keyReference: Math.random(),
+				config: {
+					...affectedField?.config,
+				},
 			};
 		});
 	}

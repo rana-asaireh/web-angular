@@ -527,7 +527,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isJoiningDateVisible',
 			children: [
-				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+				{
+					classes: 'col-md-7',
+					key: 'joiningDate',
+					placeHolder: 'joining_date',
+					validation: {
+						min: generateDateObject(new Date()),
+					},
+				},
 				{ classes: 'col-md-5', key: 'immediately' },
 			],
 			disabled: false,
@@ -851,6 +858,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplatesList: any;
 	jobQuestionsInfo!: { jobQuestionsList: JobQuestions; term: string };
 	jobExpiryDateSchema: InputBase | undefined;
+	jobJoiningDateSchema: InputBase | undefined;
 	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
@@ -1382,9 +1390,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
+
 				if (jobExpiryDate < new Date()) {
 					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
 				}
+			}
+			if (this.formInitialValue?.joiningDate) {
+				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
+				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
 			}
 
 			this.form.patchValue({
@@ -2566,7 +2579,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.controls.joiningDate.disable();
 			} else {
 				field.children = [
-					{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+					{
+						classes: 'col-md-7',
+						key: 'joiningDate',
+						placeHolder: 'joining_date',
+						validation: { min: this.form.get('jobStartDate')?.value },
+					},
 					{ classes: 'col-md-5 p-0', key: 'immediately' },
 				];
 				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
@@ -2628,19 +2646,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dateUpdated(event: any, field: JobPostField): void {
 		if (field.key === 'jobStartDate') {
 			const minDate = fromNgbDateToDate(event.date);
+			this.changeValidationMinOnSchema(this.jobJoiningDateSchema, minDate);
 			minDate.setDate(minDate.getDate() + 1);
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
-					? (this.jobExpiryDateSchema.validation.min = {
-							day: minDate.getDate(),
-							month: minDate.getMonth() + 1,
-							year: minDate.getFullYear(),
-					  })
-					: (this.jobExpiryDateSchema.validation.min = {
-							day: new Date().getDate(),
-							month: new Date().getMonth() + 1,
-							year: new Date().getFullYear(),
-					  });
+					? this.changeValidationMinOnSchema(this.jobExpiryDateSchema, minDate)
+					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date());
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
@@ -2668,6 +2679,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobRequestEndDateSchema = event;
 	}
 
+	jobJoiningDateSchemaCreated(event: any): void {
+		this.jobJoiningDateSchema = event;
+	}
 	get jobDescription(): AbstractControl {
 		return this.form.controls.jobDescription;
 	}
@@ -2761,5 +2775,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					};
 				});
 			});
+	}
+	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date) {
+		if (schema && schema.validation) {
+			schema.validation.min = {
+				day: date.getDate(),
+				month: date.getMonth() + 1,
+				year: date.getFullYear(),
+			};
+		}
 	}
 }

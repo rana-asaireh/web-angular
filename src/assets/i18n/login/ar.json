@@ -1,0 +1,30 @@
+{
+    "login": {
+        "email": "بريد إلكتروني",
+        "password": "كلمة المرور",
+        "enter_your_email": "أدخل بريدك الإلكتروني",
+        "enter_your_password": "أدخل كلمة المرور",
+        "remember_me": "تذكرنى",
+        "forget_password": "نسيت كلمة المرور؟",
+        "sign_in": "تسجيل الدخول",
+        "cancel": "إلغاء",
+        "dont_have_account": "ليس لديك حساب؟",
+        "sign_up": "اشتراك",
+        "confirmation_success": "تم تأكيد حسابك بنجاح",
+        "login": "تسجيل الدخول",
+        "recaptcha_branding": "هذا الموقع محمي بنظام reCAPTCHA",
+        "privacy_policy": "سياسة الخصوصية",
+        "and": "و",
+        "terms_of_service": "شروط الخدمة",
+        "apply": "تقديم",
+        "continue_with_facebook": "الإستمرار عن طريق فيسبوك",
+        "continue_with_linkedin": "الإستمرار عن طريق لنكدان",
+        "continue_with_sso": "الإستمرار عن طريق الSSO",
+        "no_email_found_please_enter_your_email": "لم يتم العثور على ايميل، يرجى ادخال ايميل",
+        "mfa_header":"مصادقة متعددة العوامل",
+        "scan_qr_Code":"QR امسح رمز",
+        "enter_code":"QR  أدخل رمز",
+        "mfa_label":"رمز المصادقة",
+        "reset_multi_factor_code": "إعادة ضبط رمز المصادقة المتعددة"
+    }
+}

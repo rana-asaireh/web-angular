@@ -189,6 +189,12 @@
 			{{ 'validation.phone_should_be_valid_syntax' | translate }}
 		</div>
 		<div
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
+			class="my-1"
+		>
+			{{ 'validation.should_be_a_valid_email' | translate }}
+		</div>
+		<div
 			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"
 			class="my-1"
 		>

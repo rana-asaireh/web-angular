@@ -572,11 +572,10 @@ export class LeftNavService {
 						title: 'settings.form_builder.reg_form_builder',
 						link: '/admin/form-builder',
 						hasPermission:
-							websiteSettings.dynamic_registration_form &&
-							(this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST) ||
-								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
-								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
-								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE)),
+							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
 						children: [
 							{
 								title: 'settings.form_builder.fields_builder',
