@@ -50,6 +50,6 @@ const translations = {
 	ar: prepareTranslationsForSync(JSON.parse(ar)),
 };
 fs.writeFileSync('./parsed-dictionary.json', JSON.stringify(translations));
-fs.writeFileSync('./en.json', JSON.stringify(translations.en));
-fs.writeFileSync('./ar.json', JSON.stringify(translations.ar));
+fs.writeFileSync('src/assets/dist/en.json', JSON.stringify(translations.en));
+fs.writeFileSync('src/assets/dist/ar.json', JSON.stringify(translations.ar));
 console.log('parsing dictionary success, file content written to parsed-dictionary.json , en.json and ar.json');
