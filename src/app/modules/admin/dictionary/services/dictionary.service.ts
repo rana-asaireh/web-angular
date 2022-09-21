@@ -4,8 +4,8 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { CategoryDictionaryItemsGetModel, Dictionary, DictionaryLanguage } from '@shared/models/dictionary.model';
-import * as en from 'src/assets/dist/en.json';
-import * as ar from 'src/assets/dist/ar.json';
+import * as en from '../../../../../../en.json';
+import * as ar from '../../../../../../ar.json';
 
 @Injectable({
 	providedIn: 'root',
