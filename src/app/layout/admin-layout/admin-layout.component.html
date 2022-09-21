@@ -1,15 +1,7 @@
 <div class="bg-gray">
 	<div class="position-sticky w-100 z-index-10">
-		<hyr-header
-			[showBurgerMenu]="true"
-			(showNotificationPanelClicked)="isNotificationPanelShown = true"
-		></hyr-header>
+		<hyr-header [showBurgerMenu]="true"></hyr-header>
 	</div>
-	<hyr-notification-panel
-		*ngIf="canSeeNotifications"
-		[isNotificationPanelShown]="isNotificationPanelShown"
-		(showNotificationPanelClicked)="isNotificationPanelShown = false"
-	></hyr-notification-panel>
 	<div class="d-flex w-100 flex-grow content-container">
 		<hyr-left-nav class="z-index-2"></hyr-left-nav>
 		<div class="w-100 p-3 pb-5 z-index-1">

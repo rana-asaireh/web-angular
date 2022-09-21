@@ -13,7 +13,7 @@
 			<div
 				*ngIf="canSeeNotifications"
 				class="position-relative clickable"
-				(click)="showNotificationPanelClicked.emit()"
+				(click)="isNotificationPanelShown = !isNotificationPanelShown"
 			>
 				<span
 					*ngIf="unseenNotificationsCount"
@@ -35,3 +35,8 @@
 		*ngIf="isAuthenticated"
 	></div>
 </nav>
+<hyr-notification-panel
+	*ngIf="canSeeNotifications"
+	[isNotificationPanelShown]="isNotificationPanelShown"
+	(showNotificationPanelClicked)="isNotificationPanelShown = false"
+></hyr-notification-panel>
