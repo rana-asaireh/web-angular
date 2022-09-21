@@ -11,7 +11,7 @@
 		</div>
 		<div class="d-flex align-items-center justify-content-center">
 			<div
-				*ngIf="canSeeNotifications"
+				*ngIf="isAuthenticated"
 				class="position-relative clickable"
 				(click)="isNotificationPanelShown = !isNotificationPanelShown"
 			>
@@ -36,7 +36,7 @@
 	></div>
 </nav>
 <hyr-notification-panel
-	*ngIf="canSeeNotifications"
+	*ngIf="isAuthenticated"
 	[isNotificationPanelShown]="isNotificationPanelShown"
 	(showNotificationPanelClicked)="isNotificationPanelShown = false"
 ></hyr-notification-panel>

@@ -1,7 +1,6 @@
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants/users';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { Notification } from '@shared/models/notification.model';
 
@@ -14,7 +13,6 @@ export class HeaderComponent implements OnInit {
 	@Input() showBurgerMenu = false;
 	isNavbarCollapsed = true;
 	isAuthenticated = false;
-	canSeeNotifications = false;
 	isNotificationPanelShown = false;
 	unseenNotificationsCount = 0;
 
@@ -30,8 +28,6 @@ export class HeaderComponent implements OnInit {
 	}
 
 	loadNotificationsPermissions(): void {
-		this.canSeeNotifications =
-			this.isAuthenticated && this.currentUserService.getUserData().user.type !== USER_TYPES.JOB_SEEKER;
 		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
 			this.unseenNotificationsCount = notifications.filter(
 				(notification: Notification) => !notification.seen,
