@@ -1,0 +1,10 @@
+{
+    "forget_password": {
+        "forget_password": "Forget Password",
+        "your_email": "Your Email",
+        "email_sent_to_you": "An Email has been sent to you to reset your password.",
+        "enter_email_to_send_reset_link": "Enter your email address and we will send you a password reset link.",
+        "email_sent_msg": "Check your email for a link to reset your password.",
+        "go_to_login": "Go To Log In"
+    }
+}
