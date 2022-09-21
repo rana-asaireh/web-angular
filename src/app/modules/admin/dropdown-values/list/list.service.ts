@@ -28,7 +28,7 @@ export class ListService {
 			params.limit = LIMIT_10;
 		}
 		if (!params.sort) {
-			params.sort = '_id: asc';
+			params.sort = '_score:desc';
 		}
 		Object.keys(params).forEach(key => {
 			if (params[key] === undefined) {
