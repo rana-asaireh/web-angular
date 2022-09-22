@@ -1,12 +1,32 @@
 console.log('parsing dictionary start');
 const fs = require('fs');
+const dir = fs.readdirSync(`${__dirname}/assets/i18n`);
+let en = '{';
+let ar = '{';
+dir.forEach(file => {
+	if (fs.lstatSync(`${__dirname}/assets/i18n/${file}`).isDirectory()) {
+		let filenameEn = fs.readFileSync(`${__dirname}/assets/i18n/${file}/en.json`, {
+			encoding: 'utf8',
+		});
 
-const en = fs.readFileSync(`${__dirname}/assets/i18n/en.json`, {
-	encoding: 'utf8',
+		filenameEn = filenameEn.slice(1, -1);
+		filenameEn += ',';
+		en += filenameEn;
+
+		let filenameAr = fs.readFileSync(`${__dirname}/assets/i18n/${file}/ar.json`, {
+			encoding: 'utf8',
+		});
+
+		filenameAr = filenameAr.slice(1, -1);
+		filenameAr += ',';
+		ar += filenameAr;
+	}
 });
-const ar = fs.readFileSync(`${__dirname}/assets/i18n/ar.json`, {
-	encoding: 'utf8',
-});
+
+en = en.slice(undefined, -1);
+en += '}';
+ar = ar.slice(undefined, -1);
+ar += '}';
 
 function prepareTranslationsForSync(translationsObj) {
 	const result = {};
@@ -30,4 +50,6 @@ const translations = {
 	ar: prepareTranslationsForSync(JSON.parse(ar)),
 };
 fs.writeFileSync('./parsed-dictionary.json', JSON.stringify(translations));
-console.log('parsing dictionary success, file content written to parsed-dictionary.json');
+fs.writeFileSync('src/assets/dist/en.json', JSON.stringify(translations.en));
+fs.writeFileSync('src/assets/dist/ar.json', JSON.stringify(translations.ar));
+console.log('parsing dictionary success, file content written to parsed-dictionary.json , en.json and ar.json');
