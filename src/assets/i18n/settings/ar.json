@@ -1023,7 +1023,8 @@
         "generate_in_candidate_currency": "إنشاء بعملة المرشح",
         "select_benefit": "اختر المزايا/ الخصومات",
         "content_is_required": "المحتوى مطلوب",
-        "edit_salary_range": "تعديل نطاق الرواتب"
+        "edit_salary_range": "تعديل نطاق الرواتب",
+        "generate_in_job_currency":"إنشاء بعملة الوظيفة"
     },
     "email_templates": {
         "email_templates": "قوالب البريد الإلكتروني",
