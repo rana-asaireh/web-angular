@@ -29,6 +29,9 @@ export class FieldParserPipe implements PipeTransform {
 				}
 				return Boolean(value) + '';
 			case PROFILE_FIELD_TYPES.DROPDOWN:
+				if (args[1] === 'job_seeker.' + PROFILE_FIELD_TYPES.LANGUAGES) {
+					return this.parseLanguages(value);
+				}
 				return value?.job_seeker || value?.job_post || value?.name || '';
 			default:
 				return value;
