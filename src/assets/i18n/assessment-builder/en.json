@@ -1,0 +1,37 @@
+{
+    "assessment_builder": {
+        "assessment_builder": "Assessment Builder",
+        "delete_assessment_confirmation_title": "Delete Assessment",
+        "delete_assessment_confirmation_body": "Are you sure you want to delete this assessment?",
+        "delete_question_confirmation_title": "Delete Question",
+        "delete_question_confirmation_body": "Are you sure you want to delete this question?",
+        "assessment_deleted_successfully": "Assessment Deleted Successfully",
+        "assessments": "Assessments",
+        "not_started": "Not Started",
+        "assessment_details": "Assessment Details",
+        "no_assessments_found": "No Assessments found",
+        "assessment": {
+            "name": "Name",
+            "time": "Time (Min)",
+            "score": "Score",
+            "pass_score": "Pass Score",
+            "description": "Description",
+            "update": "Update Assessment",
+            "add_new": "Add New Assessment",
+            "default_checkbox_label": "Correct Answer",
+            "number_of_questions": "Number Of Questions",
+            "pass_score_must_be_less_score": "Pass score must be less than or equals the assessment score",
+            "score_not_match_questions_score": "Sum of the questions score must be equals the assessment score",
+            "time_not_match_questions_time": "Sum of the questions time must be equals the assessment time",
+            "added_successfully": "New Assessment Added Successfully",
+            "updated_successfully": "Assessment Updated Successfully",
+            "some_questions_have_no_answers": "Some questions have no answers",
+            "some_questions_have_no_correct_answers": "Some questions have no correct answers",
+            "question": {
+                "title": "Title",
+                "time": "Time (Min)",
+                "weight": "Weight"
+            }
+        }
+    }
+}
