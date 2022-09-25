@@ -1,12 +1,10 @@
-<div class="p-5">
-	<hyr-candidates-list-v2
-		title="candidate_search.all_candidates"
-		[candidates]="candidates"
-		[searchData]="searchData"
-		[withDynamicFilter]="withDynamicFilter"
-		[candidateSearchSchema]="candidateSearchSchema"
-		(resetSearch)="resetEventHandle($event)"
-		(cardLimitUpdated)="setCardsLimits($event)"
-		(pageChanged)="changePage($event)"
-	></hyr-candidates-list-v2>
-</div>
+<hyr-candidates-list-v2
+	title="candidate_search.all_candidates"
+	[candidates]="candidates"
+	[searchData]="searchData"
+	[withDynamicFilter]="withDynamicFilter"
+	[candidateSearchSchema]="candidateSearchSchema"
+	(resetSearch)="resetEventHandle($event)"
+	(cardLimitUpdated)="setCardsLimits($event)"
+	(pageChanged)="changePage($event)"
+></hyr-candidates-list-v2>

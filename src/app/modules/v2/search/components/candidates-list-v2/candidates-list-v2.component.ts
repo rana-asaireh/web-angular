@@ -1,21 +1,22 @@
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { DynamicFiltersV2Service } from '../../services/dynamic-filters-v2.service';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { SharedV2Service } from '@v2/search/services/shared-v2.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
 	templateUrl: './candidates-list-v2.component.html',
 	styleUrls: ['./candidates-list-v2.component.scss'],
 })
-export class CandidatesListV2Component implements OnInit {
+export class CandidatesListV2Component implements OnInit, OnChanges {
 	@Input() candidates!: JobSeekers | undefined;
 	@Input() title = '';
 	@Input() withDynamicFilter = true;
@@ -26,6 +27,21 @@ export class CandidatesListV2Component implements OnInit {
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 
+	inputSchema: InputBase = {
+		value: '',
+		controlType: CONTROLLER_TYPES.TEXTBOX,
+		key: 'term',
+		label: '',
+		placeholder: 'fields_list.search',
+		validation: {},
+		type: '',
+		options: [],
+		config: {},
+	};
+	searchInputFormGroup = new FormGroup({
+		term: new FormControl(''),
+	});
+	searchInputValue = '';
 	numberOfApplications: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
@@ -46,11 +62,12 @@ export class CandidatesListV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
 	numberOfSelectedCards = LIMIT_10;
+	resetCandidateSearch = false;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
-		private dynamicFiltersService: DynamicFiltersV2Service,
-		private route: ActivatedRoute,
+		private sharedV2Service: SharedV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -61,20 +78,17 @@ export class CandidatesListV2Component implements OnInit {
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
-	reset(event: FormGroup) {
-		event.reset();
-		this.dynamicFiltersService.setLatestActiveFilter('');
-		const resetUrlParams = {};
-		Object.keys(this.route.snapshot.queryParams).map(param => {
-			resetUrlParams[param] = null;
-		});
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: resetUrlParams,
-			queryParamsHandling: 'merge',
-			skipLocationChange: false,
-			replaceUrl: true,
-		});
+	ngOnChanges(): void {
+		this.searchInputValue = this.sharedV2Service.setSearchInputValue();
+	}
+
+	searchSubmit(event: FormGroup): void {
+		this.sharedV2Service.searchSubmit(event);
+	}
+
+	reset(event: FormGroup): void {
+		this.sharedV2Service.reset(event);
+		this.resetCandidateSearch = true;
 		this.resetSearch.emit(true);
 	}
 

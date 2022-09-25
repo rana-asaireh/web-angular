@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-//import { JobPostsListComponent } from './job-posts-list/job-posts-list.component';
 import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
 import { JobDetailsComponent } from '../../job-seeker/jobs/job-details/job-details.component';
@@ -24,7 +23,7 @@ const routes: Routes = [
 		children: [
 			{ path: '', component: JobsBudgetVacanciesComponent },
 			{ path: 'budget-vacancies', component: JobsBudgetVacanciesComponent },
-			{ path: 'jobs-requestions', component: JobsRequestionsV2Component },
+			{ path: 'jobs-requisitions', component: JobsRequestionsV2Component },
 			{ path: 'published-jobs', component: PublishedJobsComponent },
 			{ path: 'interviews', component: InterviewsV2Component },
 			{ path: 'shared-profiles', component: SharedApplicationsListComponent },

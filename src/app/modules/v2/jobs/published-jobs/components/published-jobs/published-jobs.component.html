@@ -1,10 +1,11 @@
 <div class="row mx-n1">
 	<div class="col-md-12 col-lg-3 px-1">
-		<hyr-search-input-wrapper (resetSearch)="reset($event)"></hyr-search-input-wrapper>
 		<hyr-search-schema-builder
 			[searchData]="searchData"
 			[withDynamicFilter]="withDynamicFilter"
 			[searchSchema]="jobsPublishedSchema"
+			[isSearchInputVisible]="true"
+			(resetSearch)="reset($event)"
 		></hyr-search-schema-builder>
 	</div>
 	<div class="col-md-12 col-lg-9 px-1">
@@ -29,9 +30,9 @@
 			<hyr-pagination
 				*ngIf="jobPostsList && jobPostsList.totalPages > 1"
 				(valueChange)="changePage($event)"
-				[page]="pagination.page"
-				[collectionSize]="pagination.collectionSize"
-				[pageSize]="pagination.pageSize"
+				[page]="sharedV2Service.pagination.page"
+				[collectionSize]="sharedV2Service.pagination.collectionSize"
+				[pageSize]="sharedV2Service.pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 				[maxSize]="5"
 			>

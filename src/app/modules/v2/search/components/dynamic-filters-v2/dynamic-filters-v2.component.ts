@@ -1,17 +1,17 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { EXTENDED_INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
-import { DynamicFiltersV2Service } from '../../services/dynamic-filters-v2.service';
+import { DynamicFiltersV2Service } from '@v2/search/services/dynamic-filters-v2.service';
 
 @Component({
 	selector: 'hyr-dynamic-filters-v2',
 	templateUrl: './dynamic-filters-v2.component.html',
 	styleUrls: ['./dynamic-filters-v2.component.scss'],
 })
-export class DynamicFiltersV2Component implements OnInit, OnChanges {
+export class DynamicFiltersV2Component {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
 	queryKeyTypes = {
@@ -26,10 +26,6 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 	) {}
-
-	ngOnInit(): void {}
-
-	ngOnChanges(): void {}
 
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
@@ -90,6 +86,6 @@ export class DynamicFiltersV2Component implements OnInit, OnChanges {
 	}
 
 	setLatestActiveFilter(filterKey: string) {
-		this.dynamicFilterService.setLatestActiveFilter(filterKey);
+		this.dynamicFilterService.latestActiveFilter = filterKey;
 	}
 }

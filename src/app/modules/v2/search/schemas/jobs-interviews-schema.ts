@@ -37,14 +37,14 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				options: [
 					{
 						_id: 1,
-						label: 'completed',
+						label: 'fields_list.completed',
 						key: 'completed',
 						option: 'completed',
 						count: null,
 					},
 					{
 						_id: 2,
-						label: 'schedualed',
+						label: 'fields_list.schedualed',
 						key: 'schedualed',
 						option: 'schedualed',
 						count: null,

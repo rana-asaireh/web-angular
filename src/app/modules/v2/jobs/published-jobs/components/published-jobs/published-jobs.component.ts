@@ -1,41 +1,36 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Pagination } from 'src/app/shared/models/pagination.model';
+import { Component, OnInit } from '@angular/core';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
-import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ActivatedRoute, Router } from '@angular/router';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute } from '@angular/router';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { jobsPublishedSchema } from '../../../schemas/jobs-published-schema';
-import { DynamicFiltersV2Service } from 'src/app/modules/v2/search/services/dynamic-filters-v2.service';
+import { DynamicFiltersV2Service } from '@v2/search/services/dynamic-filters-v2.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
+import { SharedV2Service } from '@v2/search/services/shared-v2.service';
 @Component({
 	selector: 'hyr-published-jobs',
 	templateUrl: './published-jobs.component.html',
 	styleUrls: ['./published-jobs.component.scss'],
 })
 export class PublishedJobsComponent implements OnInit {
-	@Input() events: Observable<void> | undefined;
-	@Input() userOrgStructures: OrgStructure[] = [];
-	//@Input() websiteSettings!: WebsiteSettings;
 	websiteSettings!: WebsiteSettings;
 	jobPostsList: any = {};
 	filterSections: any[] = [];
-	pagination: Pagination = getPaginationInitials();
 	postCount = 0;
 	statuses: any[] = [];
 	params = [];
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	jobsPublishedSchema = jobsPublishedSchema;
+	isPageResetToOne = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -46,8 +41,8 @@ export class PublishedJobsComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private activatedRoute: ActivatedRoute,
 		private dynamicFilterService: DynamicFiltersV2Service,
-		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
+		public sharedV2Service: SharedV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -61,12 +56,9 @@ export class PublishedJobsComponent implements OnInit {
 	}
 
 	loadPublishedPosts(params = []): void {
-		if (this.activatedRoute?.snapshot?.queryParams?.term) {
-			this.pagination.page = 1;
-		}
 		this.jobSeekerJobsService
 			.getPublicJobsList({
-				page: this.pagination.page,
+				page: this.sharedV2Service.pagination.page,
 				...params,
 				...this.activatedRoute?.snapshot?.queryParams,
 				activity_status: 'published',
@@ -74,44 +66,28 @@ export class PublishedJobsComponent implements OnInit {
 			})
 			.subscribe((data: any) => {
 				const response = this.processFilterService.parseResponse(
-					{ data, page: this.pagination.page },
+					{ data, page: this.sharedV2Service.pagination.page },
 					this.filterSections,
 				);
 				this.searchData = JSON.parse(JSON.stringify(data));
-				this.dynamicFilterService.setCachedAggregations(data?.all_aggregations);
+				this.dynamicFilterService.allAggregations = data?.all_aggregations;
 				this.jobPostsList = response.responseData;
 				this.postCount = data?.hits?.total?.value;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				this.sharedV2Service.setPagination(
+					this.sharedV2Service.pagination?.page,
+					data?.hits?.total?.value,
+					this.sharedV2Service.pagination.pageSize,
+				);
 			});
 	}
 
-	reset(event: FormGroup) {
-		event.reset();
-		this.dynamicFilterService.setLatestActiveFilter('');
-		const resetUrlParams = {};
-		Object.keys(this.activatedRoute.snapshot.queryParams).map(param => {
-			resetUrlParams[param] = null;
-		});
-		this.router.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams: resetUrlParams,
-			queryParamsHandling: 'merge',
-			skipLocationChange: false,
-			replaceUrl: true,
-		});
+	reset(event: FormGroup): void {
+		this.sharedV2Service.reset(event);
 	}
 
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+	changePage(event: number): void {
+		this.sharedV2Service.changePage(event);
 		this.loadPublishedPosts(this.params);
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

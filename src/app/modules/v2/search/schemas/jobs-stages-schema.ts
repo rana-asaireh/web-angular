@@ -2,7 +2,7 @@ import { DROPDOWN_VALUES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } fr
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
-export const sharedApplicantsSchema: FiltersSchema[] = [
+export const jobsStagesSchema: FiltersSchema[] = [
 	{
 		key: 'registration_form',
 		label: 'Registration Form',
@@ -63,6 +63,13 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.enter_company_name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				answer: [],
+			},
+			{
+				config: { min: 0, max: 100, hideTopLabel: true },
+				key: 'matching_score',
+				label: 'matching_score',
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 			{
@@ -193,7 +200,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 			{
 				config: { hideTopLabel: true },
 				key: 'grading_system',
-				label: 'Grading System',
+				label: 'grading_system',
 				options: [
 					{
 						_id: 1,
@@ -390,28 +397,28 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 						_id: 1,
 						option: 'active_complete',
 						key: 'active_complete',
-						label: 'active_complete',
+						label: 'fields_list.active_complete',
 						count: 0,
 					},
 					{
 						_id: 2,
 						option: 'active_incomplete',
 						key: 'active_incomplete',
-						label: 'active_incomplete',
+						label: 'fields_list.active_incomplete',
 						count: 0,
 					},
 					{
 						_id: 3,
 						option: 'inactive',
 						key: 'inactive',
-						label: 'inactive',
+						label: 'fields_list.inactive',
 						subLabel: 0,
 					},
 					{
 						_id: 4,
 						option: 'from_internal_database',
 						key: 'from_internal_database',
-						label: 'internal_database',
+						label: 'fields_list.internal_database',
 						subLabel: 0,
 					},
 				],
@@ -455,6 +462,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
+				placeholder: 'fields_list.latest_key_talent',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
@@ -463,6 +471,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'latest_evaluation_rating',
 				label: 'latest_evaluation_rating',
+				placeholder: 'fields_list.latest_evaluation_rating',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
@@ -486,14 +495,14 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				options: [
 					{
 						_id: 1,
-						label: 'yes',
+						label: 'fields_list.yes',
 						key: 'yes',
 						option: 'yes',
 						count: 0,
 					},
 					{
 						_id: 2,
-						label: 'no',
+						label: 'fields_list.no',
 						key: 'no',
 						option: 'no',
 						count: 0,
@@ -501,29 +510,6 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 			},
-			// this section do not return with api aggregations
-			// {
-			// 	key: 'performance_measurement',
-			// 	label: 'Performance Measurement',
-			// 	filter_inputs: [
-			// 		{
-			// 			config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-			// 			key: 'from',
-			// 			label: 'From',
-			// 			options: [],
-			// 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			// 			answer: [],
-			// 		},
-			// 		{
-			// 			config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-			// 			key: 'to',
-			// 			label: 'To',
-			// 			options: [],
-			// 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			// 			answer: [],
-			// 		},
-			// 	],
-			// },
 		],
 	},
 	{
@@ -534,6 +520,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'date_of_birth_from',
 				label: 'date_of_birth_from',
+				placeholder: 'fields_list.date_of_birth_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
@@ -541,6 +528,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				config: { hideTopLabel: true },
 				key: 'date_of_birth_to',
 				label: 'date_of_birth_to',
+				placeholder: 'fields_list.date_of_birth_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},

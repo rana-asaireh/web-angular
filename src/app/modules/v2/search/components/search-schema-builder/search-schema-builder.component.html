@@ -1,7 +1,17 @@
-<div class="bg-white left-side-filter border">
+<div class="bg-white border">
+	<div *ngIf="isSearchInputVisible" class="p-2">
+		<hyr-search-input
+			(searchSubmitted)="searchSubmit($event)"
+			(resetSearch)="reset($event)"
+			[formGroup]="searchInputFormGroup"
+			[inputSchema]="inputSchema"
+			[inputValue]="searchInputValue"
+		></hyr-search-input>
+	</div>
+
 	<form [formGroup]="formGroup">
 		<div *ngFor="let filter of searchSchema">
-			<ngb-accordion #acc="ngbAccordion" [activeIds]="expandedPanelsIds">
+			<ngb-accordion [activeIds]="expandedPanelsIds">
 				<ngb-panel [id]="section.key" *ngFor="let section of filter.filter_inputs; index as i">
 					<ng-template ngbPanelHeader let-opened="opened">
 						<button
@@ -16,12 +26,12 @@
 					<ng-template ngbPanelContent>
 						<hyr-dynamic-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-dynamic-filters-v2>
 						<hyr-button
-							*ngIf="section?.options?.length > 6 && section.type === 'multiple_choices'"
+							*ngIf="section?.options?.length > 6 && section.type === INPUTS_TYPE_MULTIPLE_CHOICES"
 							type="button"
 							classes="btn-sm btn-outline-primary text-headings p-2 m-3"
 							[id]="section.key"
 							(clicked)="showMoreHandler(section, filter)"
-							[label]="showMoreOptionsFlag ? 'Show less' : 'Show more'"
+							[label]="showMoreOptionsFlag ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'"
 						></hyr-button>
 					</ng-template>
 				</ngb-panel>

@@ -20,7 +20,6 @@ import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
 import { CustomMissingTranslationHandler } from '@shared/services/translations/missing-translation-handler.service';
 import { DefaultParamsInterceptor } from '@shared/interceptors/default-params.interceptor';
-import { V2Module } from './modules/v2/v2.module';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -42,7 +41,6 @@ const interceptors = [
 		AppRoutingModule,
 		LayoutModule,
 		SharedModule,
-		V2Module,
 		LoadingBarHttpClientModule,
 		LoadingBarRouterModule,
 		TranslateModule.forRoot({

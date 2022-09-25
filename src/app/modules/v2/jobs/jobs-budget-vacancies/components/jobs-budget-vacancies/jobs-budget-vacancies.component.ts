@@ -1,44 +1,38 @@
-import { Component, Input, OnInit, Output, EventEmitter, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
-import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, Subscription } from 'rxjs';
-import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOB_STATUS } from '@shared/constants/jobs';
-import { getPaginationInitials } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { DynamicFiltersV2Service } from '../../../../search/services/dynamic-filters-v2.service';
+import { DynamicFiltersV2Service } from '@v2/search/services/dynamic-filters-v2.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { jobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
+import { SharedV2Service } from 'src/app/modules/v2/search/services/shared-v2.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { jobsBudgetVacanciesSchema } from '../../../schemas/jobs-budget-vacancies-schema';
-
 @Component({
 	selector: 'hyr-jobs-budget-vacancies',
 	templateUrl: './jobs-budget-vacancies.component.html',
 	styleUrls: ['./jobs-budget-vacancies.component.scss'],
 })
-export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
-	@Input() events: Observable<void> | undefined;
-	@Input() statusList!: Status[];
-	@Input() userOrgStructures: OrgStructure[] = [];
-	//@Input() websiteSettings!: WebsiteSettings;
+export class JobsBudgetVacanciesComponent implements OnInit {
+	statusList!: Status[];
+	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
-	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
-	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
-
-	private reloadSubscription: Subscription | undefined;
 	jobPostList: any = {};
-	pagination: Pagination = getPaginationInitials();
 	form: FormGroup = new FormGroup({});
 	filtersForm: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
@@ -58,6 +52,7 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 	withDynamicFilter = false;
 	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
 	type = 'budgeted_vacancies';
+	isPageResetToOne = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -69,41 +64,47 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 		private processFilterService: ProcessFiltersService,
 		private activatedRoute: ActivatedRoute,
 		private dynamicFilterService: DynamicFiltersV2Service,
+		private modalService: NgbModal,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+		public sharedV2Service: SharedV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
+		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
-		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
-			this.initUserOrgStructuresDropdown();
-		});
+		this.getJobsStatuses();
+		this.loadOrganizationStructures();
 		this.activatedRoute.queryParams.subscribe(p => {
 			this.activatedRoute.snapshot.queryParams = p;
 			this.loadPosts();
 		});
-		if (this.events !== undefined) {
-			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
-		}
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 
+		this.getWebsiteSettings();
 		this.initRoles();
 	}
 
-	reset(event: FormGroup) {
-		event.reset();
-		this.dynamicFilterService.setLatestActiveFilter('');
-		const resetUrlParams = {};
-		Object.keys(this.activatedRoute.snapshot.queryParams).map(param => {
-			resetUrlParams[param] = null;
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
 		});
-		this.router.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams: resetUrlParams,
-			queryParamsHandling: 'merge',
-			skipLocationChange: false,
-			replaceUrl: true,
+	}
+
+	getJobsStatuses(): void {
+		this.jobPostListService.getStatuses().subscribe((data: any) => {
+			this.statusList = data;
 		});
+	}
+
+	loadOrganizationStructures(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
+			this.userOrgStructures = data;
+			this.initUserOrgStructuresDropdown();
+		});
+	}
+
+	reset(event: FormGroup): void {
+		this.sharedV2Service.reset(event);
 	}
 
 	initRoles(): void {
@@ -137,7 +138,6 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 		});
 		this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
 		this.ref.detectChanges();
-		//this.resetSections();
 	}
 
 	loadPosts(): void {
@@ -152,22 +152,24 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 				...params,
 			};
 		}
-
-		if (params?.term) {
-			this.pagination.page = 1;
-		}
-
 		this.jobSeekerJobsService
-			.getPublicJobsList({ ...this.params, page: this.pagination.page, sort: 'created_at:-1' })
+			.getPublicJobsList({ ...this.params, page: this.sharedV2Service.pagination.page, sort: 'created_at:-1' })
 			.subscribe((data: any) => {
-				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
+				const response = this.processFilterService.parseResponse({
+					data,
+					page: this.sharedV2Service.pagination.page,
+				});
 				this.searchData = JSON.parse(JSON.stringify(data));
-				this.dynamicFilterService.setCachedAggregations(data?.all_aggregations);
+				this.dynamicFilterService.allAggregations = data?.all_aggregations;
 				this.jobPostList = response.responseData;
 				if (this.selectAllJobs) {
 					this.setAllSelected();
 				}
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				this.sharedV2Service.setPagination(
+					this.sharedV2Service.pagination?.page,
+					data?.hits?.total?.value,
+					this.sharedV2Service.pagination.pageSize,
+				);
 			});
 	}
 
@@ -178,16 +180,8 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+	changePage(event: number): void {
+		this.sharedV2Service.changePage(event);
 		this.loadPosts();
 	}
 
@@ -202,37 +196,50 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
 			this.loadPosts();
-			//this.resetSections();
 			return;
 		}
 		this.selectedOrgStructId = event.id;
 		this.loadPosts();
-		//this.resetSections();
 	}
 
 	resetFormData(): void {
 		this.processFilterService.resetURLExceptActiveTab();
 		this.params = [];
 		this.filtersForm.reset();
-		this.pagination.page = 1;
+		this.sharedV2Service.pagination.page = 1;
 		this.selectAllJobs = false;
-	}
-
-	jobRequisitionTypeChange(event: any): void {
-		this.params = [];
-		this.received = false;
-		if (event.id === 'sent') {
-			this.loadPosts();
-		}
-		if (event.id === 'received') {
-			this.received = true;
-			// get received jobs
-			this.loadPosts();
-		}
 	}
 
 	addBudgetedVacancies(): void {
 		this.router.navigate(['admin/man-power-plan/add-vacancy']);
+	}
+
+	openJobPostSubmit(id: string, requestJob?: boolean): void {
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
+			queryParams: { requestJob: String(!!requestJob) },
+		});
+	}
+
+	deleteJobPostItem(jobPostId: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.delete_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.delete_job_post_confirmation_body',
+		);
+		modalReference.result.then(
+			() => {
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
+					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.loadPosts();
+				});
+			},
+			() => {},
+		);
 	}
 
 	jobPostUpdated(): void {
@@ -252,12 +259,6 @@ export class JobsBudgetVacanciesComponent implements OnInit, OnDestroy {
 		}
 		// to force onchange in selection component, we need to change ref
 		this.selectedJobs = [...this.selectedJobs];
-	}
-
-	ngOnDestroy(): void {
-		if (this.events !== undefined && this.reloadSubscription !== undefined) {
-			this.reloadSubscription.unsubscribe();
-		}
 	}
 
 	onSelectAllPages(): void {

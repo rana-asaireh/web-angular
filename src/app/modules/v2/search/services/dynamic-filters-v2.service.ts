@@ -12,8 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 	providedIn: 'root',
 })
 export class DynamicFiltersV2Service {
-	allAggregations: Aggregations[] = [];
-	filterSelectedItems: any[] = [];
+	allAggregations: Aggregations[] | undefined = [];
 	latestActiveFilter = '';
 
 	constructor(private http: HttpClient) {}
@@ -90,26 +89,7 @@ export class DynamicFiltersV2Service {
 		});
 	}
 
-	isThereSharedElements(arr1: string[], arr2: string[]): boolean {
-		if (arr1 && arr2) {
-			return arr1.some(item => arr2.includes(item));
-		}
-		return false;
-	}
-
-	setCachedAggregations(allAggregations: any) {
-		this.allAggregations = allAggregations;
-	}
-
-	getCachedAggregations() {
-		return this.allAggregations;
-	}
-
-	setLatestActiveFilter(filterKey: string) {
-		this.latestActiveFilter = filterKey;
-	}
-
-	appendSelectedFiltersValues(filter: DynamicInput, route: ActivatedRoute) {
+	appendSelectedFiltersValues(filter: DynamicInput, route: ActivatedRoute): void {
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === 'slider') {
 			filter.config = {
@@ -127,7 +107,7 @@ export class DynamicFiltersV2Service {
 		}
 	}
 
-	handleCachedOptions(filterInput: DynamicInput) {
+	handleCachedOptions(filterInput: DynamicInput): void {
 		if (filterInput.config?.cachedOptions) {
 			filterInput.config.cachedOptions = filterInput.options;
 		}

@@ -8,7 +8,6 @@ import { DynamicFiltersV2Component } from './components/dynamic-filters-v2/dynam
 import { TranslateModule } from '@ngx-translate/core';
 import { SearchInputComponent } from './components/search-input/search-input.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SearchInputWrapperComponent } from './components/search-input-wrapper/search-input-wrapper.component';
 import { CandidateSearchV2Component } from './components/candidate-search-v2/candidate-search-v2.component';
 import { CandidatesListV2Component } from './components/candidates-list-v2/candidates-list-v2.component';
 
@@ -19,7 +18,6 @@ import { CandidatesListV2Component } from './components/candidates-list-v2/candi
 		SearchSchemaBuilderComponent,
 		DynamicFiltersV2Component,
 		SearchInputComponent,
-		SearchInputWrapperComponent,
 	],
 	imports: [
 		CommonModule,
@@ -31,11 +29,6 @@ import { CandidatesListV2Component } from './components/candidates-list-v2/candi
 		TranslateModule,
 		NgbTooltipModule,
 	],
-	exports: [
-		SearchSchemaBuilderComponent,
-		DynamicFiltersV2Component,
-		SearchInputComponent,
-		SearchInputWrapperComponent,
-	],
+	exports: [DynamicFiltersV2Component, SearchInputComponent, SearchSchemaBuilderComponent],
 })
-export class SearchModule {}
+export class SearchV2Module {}
