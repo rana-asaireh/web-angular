@@ -17,8 +17,8 @@
 			>
 				<span
 					*ngIf="unseenNotificationsCount"
-					class="rounded-circle position-absolute bg-success notification-count text-center text-white fs-12"
-					>{{ unseenNotificationsCount }}</span
+					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
+					>{{ unseenNotificationsCount >= 100 ? '99+' : unseenNotificationsCount }}</span
 				>
 				<span class="icon material-icons p-2 rounded-circle bg-body fs-32"> notifications </span>
 			</div>
