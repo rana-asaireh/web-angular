@@ -181,24 +181,24 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.itemValue?.currentValue) {
-			setTimeout(() => {
-				this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-				if (this.item?.input_definition) {
-					// update item answer
-					this.item.input_definition.answer = this.lastAction?.input_definition.answer;
-					this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			if (this.item?.input_definition) {
+				// update item answer
+				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+				setTimeout(() => {
 					if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 						// reload visa after answer change
-						this.getSelectedVisa(this.item.input_definition?.answer[0]);
+						this.getSelectedVisa(this.item.input_definition?.answer?.[0] || '');
 						this.formGroup?.get(this.item.input_definition?.label)?.reset();
 						if (!this.isCandidate) {
 							// reload visa dropdown options
 							this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
 						}
 					}
-				}
-				this.loadWaitingMessage();
-			}, 1000);
+				}, 1000);
+			}
+			this.loadWaitingMessage();
 		}
 	}
 
