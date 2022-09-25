@@ -22,7 +22,7 @@ export class SignupFormComponent implements OnInit {
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
 	weakPassword = true;
-	nationalIdLength = 6;
+	nationalIdLength = '6,';
 
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
@@ -77,7 +77,7 @@ export class SignupFormComponent implements OnInit {
 		]);
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
-			this.nationalIdLength = websiteSettings.national_id_length ?? 6;
+			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
 			if (this.showNationalIdInput) {
 				this.nationalId = new TextBox({
 					key: 'national_id',

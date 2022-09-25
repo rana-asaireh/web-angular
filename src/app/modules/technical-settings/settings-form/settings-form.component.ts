@@ -646,7 +646,6 @@ export class SettingsFormComponent implements OnInit {
 			}
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
-			console.log(formValue.national_id_length);
 		});
 	}
 
@@ -743,7 +742,6 @@ export class SettingsFormComponent implements OnInit {
 
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
-		console.log(!!this.formGroup.value.national_id_length);
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
