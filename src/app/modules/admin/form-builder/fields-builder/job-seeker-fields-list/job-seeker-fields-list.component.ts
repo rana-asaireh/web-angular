@@ -101,11 +101,11 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
-		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES).map(
-			(inputType: string) => {
+		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
+			.map((inputType: string) => {
 				return inputType;
-			},
-		);
+			})
+			.filter(value => value !== INPUT_BUILDER_TYPES.TIME_PICKER);
 		inputConfigModalReference.result.then(
 			(result: { value: FormGroup; action: string }) => {
 				switch (result.action) {

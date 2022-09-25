@@ -68,3 +68,9 @@ export const REQUISITION_TYPES = {
 	REPLACEMENT: 'replacement',
 	ADDITIONAL: 'additional',
 };
+
+export const JOB_CURRENCY = {
+	JOB_SEEKER_CURRENCY: 'JOB_SEEKER',
+	JOB_POST_CURRENCY: 'JOB_POST',
+	SYSTEM_CURRENCY: 'SYSTEM',
+};

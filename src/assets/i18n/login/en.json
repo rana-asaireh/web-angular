@@ -1,0 +1,30 @@
+{
+"login": {
+    "email": "Email",
+    "password": "Password",
+    "enter_your_email": "Enter Your Email",
+    "enter_your_password": "Enter Your Password",
+    "remember_me": "Remember Me",
+    "forget_password": "Forget Password?",
+    "sign_in": "Sign In",
+    "cancel": "Cancel",
+    "dont_have_account": "Don't have an account?",
+    "sign_up": "Sign Up",
+    "confirmation_success": "your account has been confirmed successfully",
+    "login": "Log In",
+    "recaptcha_branding": "This site is protected by reCAPTCHA and the Google",
+    "privacy_policy": "Privacy Policy",
+    "and": "and",
+    "terms_of_service": "Terms of Service",
+    "apply": "apply",
+    "continue_with_facebook": "Continue with Facebook",
+    "continue_with_linkedin": "Continue with Linkedin",
+    "continue_with_sso": "Continue with SSO",
+    "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email",
+    "mfa_header": "Multi-factor Authentication",
+    "scan_qr_Code": "Scan Qr code and enter the code using google authenticators app",
+    "enter_code": "Enter Authentication code from google authenticator",
+    "mfa_label": "Authentication code",
+    "reset_multi_factor_code": "Reset Multi-Factor code?"
+}
+}

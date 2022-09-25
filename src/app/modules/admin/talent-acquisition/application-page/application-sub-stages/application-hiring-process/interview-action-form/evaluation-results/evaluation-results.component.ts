@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
-import { Interviewer } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
@@ -12,6 +12,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
@@ -19,6 +20,7 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 })
 export class EvaluationResultsComponent implements OnInit {
 	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() interviewsHistory: InterviewGETModel[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
@@ -92,5 +94,23 @@ export class EvaluationResultsComponent implements OnInit {
 			return (score / 100.0) * this.scoreFullMark;
 		}
 		return undefined;
+	}
+
+	openInterviewHistoryModal(): void {
+		const modal = this.modalService.open(InterviewListHistoryModalComponent, {
+			size: 'xl',
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modal.componentInstance.interviewsHistory = this.interviewsHistory;
+		modal.componentInstance.evaluationResults = this.evaluationResults;
+		modal.componentInstance.jobPost = this.jobPost;
+		modal.componentInstance.interviewers = this.interviewers;
+		modal.componentInstance.application = this.application;
+		modal.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

@@ -14,9 +14,7 @@
 		label="talent_acquisition.open_interview_date_time"
 	></hyr-button>
 	<div class="col-sm-6 mb-2" *ngIf="interview.slots.length === 1">
-		{{
-			interview.slots[0].time | localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[interview.slots[0].timezone]
-		}}
+		{{ interview.slots[0].time | localizedDate: 'd MMM, y  h:mm a':'GMT' + timeZoneOffset }}
 	</div>
 </div>
 <div class="row">

@@ -126,7 +126,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 										return firstApprover.order - secondApprover.order;
 									},
 								);
-								if (this.activeOffer.approved_by_approvers === 1) {
+								if (
+									this.activeOffer.approved_by_approvers === 1 ||
+									!this.activeOffer.approvers.length
+								) {
 									this.isOfferApprovedByApprovers = true;
 								}
 								if (this.activeOffer.approved_by_jobseeker.approved === 1) {

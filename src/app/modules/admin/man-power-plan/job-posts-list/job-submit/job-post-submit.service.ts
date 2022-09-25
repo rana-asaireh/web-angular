@@ -190,7 +190,9 @@ export class JobPostSubmitService {
 				targeted_org_structures: formData.targetedOrgStructures,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
-				joining_date: formData.immediately ? yearMonthDay(new Date()) : yearMonthDay(formData.joiningDate),
+				joining_date: formData.immediately
+					? yearMonthDay(formData.jobStartDate)
+					: yearMonthDay(formData.joiningDate),
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
@@ -321,7 +323,7 @@ export class JobPostSubmitService {
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
-						? generateDateObject(new Date())
+						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
