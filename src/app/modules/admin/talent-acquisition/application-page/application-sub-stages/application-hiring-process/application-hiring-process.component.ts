@@ -297,6 +297,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.evaluationResults = data;
 					});
 				} else {
+					this.interviewsHistory = [];
+					this.activeInterview = undefined;
 					this.evaluationResults = [];
 				}
 				this.interviewActionFromEditMode = !responseData.docs.length;
