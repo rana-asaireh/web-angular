@@ -83,7 +83,7 @@ export class UsersListComponent implements OnInit {
 		this.loadUsers();
 		this.initFilters();
 		this.initRoles();
-		this.currentLang = this.translateService?.currentLang?.toUpperCase();
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	loadUsers(): void {
