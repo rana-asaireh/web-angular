@@ -6,7 +6,7 @@
 		"start": "ng serve --host 0.0.0.0",
 		"build": "ng build --configuration production && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
 		"build-validation": "ng build --aot=false --source-map=false --build-optimizer=false --optimization=false",
-		"buildProd": "ng build --configuration=production --configuration production --aot=true --output-path=dist && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
+		"buildProd": "node src/prepare-sync-dictionary.script.js && ng build --configuration=production --configuration production --aot=true --output-path=dist  && rtlcss -d dist/hyrdd",
 		"test": "ng test",
 		"lint": "ng lint",
 		"lint:files": "ng lint hyrdd --files",
