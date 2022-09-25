@@ -1695,6 +1695,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelsObj[level._id].hiringManager = '';
 				this.orgStructureLevelsObj[level._id].approver = '';
 			});
+			this.orgStructureLevelSchemas = [];
+			this.orgStructureLevelHiringManagersSchemas = [];
+			this.orgStructureLevelApproverSchemas = [];
 			if (this.selectedOrgStructure) {
 				const params = [{ name: 'status', value: 'active' }];
 				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
