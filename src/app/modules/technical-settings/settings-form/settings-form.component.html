@@ -122,6 +122,11 @@
 			<h6 class="fs-16">{{ 'technical_settings.sign_up' | translate }}:</h6>
 			<div>
 				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
+				<hyr-dynamic-input-painter
+					*ngIf="formGroup.value.show_national_id"
+					[inputData]="NationalIdLength"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>

@@ -487,6 +487,17 @@ export class SettingsFormComponent implements OnInit {
 			pattern: URL_REGEX,
 		},
 	};
+	NationalIdLength: DynamicInput = {
+		key: 'national_id_length',
+		label: 'technical_settings.national_id_length',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			isFloat: true,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -625,6 +636,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
+			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
+			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -633,6 +646,7 @@ export class SettingsFormComponent implements OnInit {
 			}
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
+			console.log(formValue.national_id_length);
 		});
 	}
 
@@ -729,6 +743,7 @@ export class SettingsFormComponent implements OnInit {
 
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
+		console.log(!!this.formGroup.value.national_id_length);
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
@@ -803,6 +818,9 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_score: this.formGroup.value.evaluation_form_score,
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
+				...(!!this.formGroup.value.national_id_length && {
+					national_id_length: this.formGroup.value.national_id_length,
+				}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

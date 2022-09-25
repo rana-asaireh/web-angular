@@ -63,6 +63,7 @@ export interface WebsiteSettings {
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
 	evaluation_form_score: number;
+	national_id_length: number;
 }
 
 export interface WebsiteSettingsDefaultValues {

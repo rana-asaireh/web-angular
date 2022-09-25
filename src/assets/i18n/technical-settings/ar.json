@@ -88,6 +88,7 @@
         "evaluation_form_settings":"اعدادات نموذج التقييم",
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
-        "company_website":"موقع الشركة الالكتروني"
+        "company_website":"موقع الشركة الالكتروني",
+        "national_id_length":"طول الرقم الوطني"
     }
 }
