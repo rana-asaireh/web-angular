@@ -539,6 +539,13 @@
         "internal":"Internal",
         "external":"External",
         "referred_by":"Referred by {{name}}",
-        "registration_form":"Registration Form"
+        "registration_form":"Registration Form",
+        "date_from":"Date From",
+        "date_to": "Date to",
+        "accepted":"Accepted",
+        "view_cv": "View CV",
+        "view_profile":"View Profile",
+        "moved_to_offer_date":"Moved To Offer Stage Date",
+        "generated_offer_date":"Generated Offer Date"
     }
 }
