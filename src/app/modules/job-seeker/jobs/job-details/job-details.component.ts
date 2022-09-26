@@ -59,7 +59,7 @@ export class JobDetailsComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettingsData = settings;
-			this.checkSharingOptions();
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
 
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -272,6 +272,8 @@ export class JobDetailsComponent implements OnInit {
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
+		modal.componentInstance.jobPostId = this.jobDetails._id;
+
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -318,20 +320,5 @@ export class JobDetailsComponent implements OnInit {
 			return value?.job_seeker || value?.job_post;
 		}
 		return value;
-	}
-
-	checkSharingOptions(): void {
-		if (this.websiteSettingsData?.social_media) {
-			const {
-				show_facebook_icon,
-				show_twitter_icon,
-				show_whatsapp_icon,
-				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
-			} = this.websiteSettingsData.social_media;
-			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
-				// eslint-disable-line  @typescript-eslint/naming-convention
-				this.isAllShareOptionsOff = true;
-			}
-		}
 	}
 }

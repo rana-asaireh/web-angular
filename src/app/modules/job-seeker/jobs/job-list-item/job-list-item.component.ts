@@ -13,7 +13,7 @@ export class JobListItemComponent implements OnInit {
 	@Input() jobPost: any;
 	@Input() isPublic = false;
 	isAllShareOptionsOff = false;
-
+	isLoggedIn = false;
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
@@ -21,22 +21,15 @@ export class JobListItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.checkSharingOptions();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+		});
 	}
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
+		modal.componentInstance.jobPostId = this.jobPost._id;
 		modal.result.then(() => {}).catch(() => {});
-	}
-
-	checkSharingOptions(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media; // eslint-disable-line  @typescript-eslint/naming-convention
-			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
-				// eslint-disable-line  @typescript-eslint/naming-convention
-				this.isAllShareOptionsOff = true;
-			}
-		});
 	}
 }
