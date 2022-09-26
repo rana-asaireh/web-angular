@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "offer_letters_settings" : "إعدادات خطابات العرض",
+        "prevent_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
         "view_approvers" : "عرض المعتمدين",
         "approvers": "المعتمدون",
         "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",

@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "offer_letters_settings" : "إعدادات خطابات العرض",
+        "prevent_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",

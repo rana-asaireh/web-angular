@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "the_salary_is_out_of_the_salary_scale" :"The salary is out of the salary scale range",
         "view_approvers" : "View Approvers",
         "evaluation_results" : "Evaluation Results",
         "view_evaluation_forms" : "View Evaluation Forms",
