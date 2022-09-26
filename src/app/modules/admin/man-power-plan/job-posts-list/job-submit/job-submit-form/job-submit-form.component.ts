@@ -97,6 +97,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobRecruiters: Admin[] = [];
 	today = new Date();
 	filterByOrg = false;
+	hideSalaryScale = false;
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -247,6 +248,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		}),
 	};
+
 	extraDetailsFields: JobPostField[] = [
 		{
 			key: 'jobType',
@@ -1065,6 +1067,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.hideSalaryScale = websiteSettings.hide_salary_scale;
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 		});
@@ -1455,6 +1458,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
 			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
 			this.loadCountryCities(1, true);
+		}
+
+		if (
+			this.hideSalaryScale &&
+			this.currentUserService?.isHiringManager() &&
+			!this.currentUserService?.isRecruiter() &&
+			!this.currentUserService?.isSuperAdmin()
+		) {
+			const monthlySalaryRange = this.extraDetailsFields.find(extraDetailsField => {
+				return extraDetailsField.groupLabel === 'monthly_salary_range';
+			});
+
+			if (monthlySalaryRange) {
+				monthlySalaryRange.children = [];
+				monthlySalaryRange.visibilityField = 'false';
+			}
 		}
 	}
 
@@ -2776,7 +2795,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			});
 	}
-	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date) {
+	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date): void {
 		if (schema && schema.validation) {
 			schema.validation.min = {
 				day: date.getDate(),

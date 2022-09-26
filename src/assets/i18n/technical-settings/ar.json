@@ -88,6 +88,7 @@
         "evaluation_form_settings":"اعدادات نموذج التقييم",
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
-        "company_website":"موقع الشركة الالكتروني"
+        "company_website":"موقع الشركة الالكتروني",
+        "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف"
     }
 }
