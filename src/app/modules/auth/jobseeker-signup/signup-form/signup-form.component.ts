@@ -85,12 +85,10 @@ export class SignupFormComponent implements OnInit {
 					placeholder: 'signup.national_id_placeholder',
 					type: 'text',
 					config: {
-						custom_error_msg: websiteSettings?.national_id_length?.toString()
+						custom_error_msg: websiteSettings?.national_id_length
 							? 'validation.should_be_num_characters'
 							: 'validation.should_be_greater_than_num_characters',
-						custom_error_variable: websiteSettings?.national_id_length?.toString()
-							? this.nationalIdLength
-							: this.nationalIdLength.charAt(0),
+						custom_error_variable: parseInt(this.nationalIdLength, 10),
 					},
 					validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
 				});
