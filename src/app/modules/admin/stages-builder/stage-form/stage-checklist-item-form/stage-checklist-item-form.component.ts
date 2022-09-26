@@ -717,7 +717,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError =
 			this.showCanApprove &&
-			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER)) &&
+			(inCharge.length > 1 ||
+				(inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER && inCharge[0] !== IN_CHARGE.OFFICER)) &&
 			isApprover.length === 0;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
