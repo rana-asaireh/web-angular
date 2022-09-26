@@ -28,6 +28,9 @@ export class AuthInterceptor implements HttpInterceptor {
 	intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		if (this.urlsToSkipAddingAuthorizationHeader.findIndex(url => req.url.includes(url)) < 0) {
 			const token = this.token || this.currentUserService?.getUserData()?.token || '';
+			if (this.token) {
+				this.token = '';
+			}
 			const requestWithAuthHeader = this.addAuthorizationHeader(req, token);
 			return next.handle(requestWithAuthHeader).pipe(
 				catchError(err => {
