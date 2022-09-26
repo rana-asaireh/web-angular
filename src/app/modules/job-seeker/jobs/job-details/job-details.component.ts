@@ -5,7 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
@@ -126,6 +126,10 @@ export class JobDetailsComponent implements OnInit {
 						translateDropDownField(skill);
 					});
 				}
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+				this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
+					orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', currentLanguage);
+				});
 
 				this.jobSeekerJobsService.resetMainInfoArray();
 
@@ -320,5 +324,34 @@ export class JobDetailsComponent implements OnInit {
 			return value?.job_seeker || value?.job_post;
 		}
 		return value;
+	}
+
+	checkSharingOptions(): void {
+		if (this.websiteSettingsData?.social_media) {
+			const {
+				show_facebook_icon,
+				show_twitter_icon,
+				show_whatsapp_icon,
+				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
+			} = this.websiteSettingsData.social_media;
+			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
+				// eslint-disable-line  @typescript-eslint/naming-convention
+				this.isAllShareOptionsOff = true;
+			}
+		}
+	}
+	getOrgStructureUnitsName(): string {
+		let orgStructureUnits = '';
+		this.jobDetails.basic_details?.org_structure_units?.forEach(unit => {
+			if (this.jobDetails.hidden_fields?.org_structure_units?.includes(unit._id)) {
+				orgStructureUnits += unit?.name + ' , ';
+			}
+		});
+		// to remove last comma with it's space
+		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
+		return orgStructureUnits;
+	}
+	translateField(item: any, key: string, language: string): string {
+		return item.translations?.[language]?.[key] || item.name;
 	}
 }

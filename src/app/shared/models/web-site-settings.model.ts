@@ -65,6 +65,7 @@ export interface WebsiteSettings {
 	evaluation_form_score: number;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
+	show_org_structure_unit: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

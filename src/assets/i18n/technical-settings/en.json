@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
         "offer_letters_settings" : "Offer Letters Settings",
         "prevent_salary_range_in_offer_latters" : "Prevent out of range salaries",
         "allow_move_to_previous_stage": "Allow move to previous stage",
