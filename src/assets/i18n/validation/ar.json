@@ -29,6 +29,8 @@
         "extensions": "نوع الملف المختار غير مسموح",
         "upload_type": "نوع التحميل خاطئ",
         "custom_validator": "حدث خطأ أثناء رفع الملف",
-        "blocked_due_to_maximum_failed_login_attempts":"تم قفل الحساب لمدة 30 دقيقة ، حاول مرة أخرى لاحقًا"
+        "blocked_due_to_maximum_failed_login_attempts":"تم قفل الحساب لمدة 30 دقيقة ، حاول مرة أخرى لاحقًا",
+        "should_be_num_characters":"يجب ان يكون {{value}} احرف",
+        "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف"
     }
 }
