@@ -303,6 +303,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				required: true,
 				min: generateDateObject(new Date()),
 			},
+			configs: { defaultEmpty: true },
 		},
 		{
 			key: 'countryOfTheJob',
