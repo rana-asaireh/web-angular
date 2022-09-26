@@ -24,6 +24,7 @@
 							(dropdownRemove)="updateSelectedUsers()"
 							[controlName]="'approvers'"
 							[input]="approvers"
+							(dropdownOpened)="loadUsers()"
 							(dropDownSearch)="loadUsers($event)"
 							[form]="levelGroup(index)"
 						></hyr-form-input>
