@@ -1,5 +1,13 @@
 <!-- this is to make sure no errors arise if the status text is not in the format we need -->
-<div *ngIf="statusTextArr.length === 2" class="mb-2 text-md-right">
+<div *ngIf="statusTextArr.length === 2" class="mb-2">
 	{{ statusTextArr[0] }}
 	<span [class]="statusClass">{{ statusTextArr[1] }}</span>
+	<span
+		class="ml-2 cursor-pointer fs-13 text-primary font-weight-bold"
+		placement="bottom"
+		[ngbTooltip]="reason"
+		*ngIf="reason"
+	>
+		{{ 'talent_acquisition.reason?' | translate }}
+	</span>
 </div>
