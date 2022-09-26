@@ -51,7 +51,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	document = document;
 	lastStage = '';
 	canSeeApplications = false;
-
+	lang!: string;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
@@ -68,7 +68,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.id = this.jobPost._id;
 		this.calculateNumberOfDayOpen();
-
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.init();
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
