@@ -33,7 +33,7 @@ export interface FilterOptions {
 }
 
 export interface CalculatedBenefitsResponse {
-	is_converted: boolean;
+	is_converted: string;
 	all_benefits: CalculatedBenefits[];
 }
 

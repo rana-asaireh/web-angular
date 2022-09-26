@@ -10,6 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { getPaginationInitials } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-advanced-shared-applications-list',
@@ -26,7 +27,11 @@ export class AdvancedSharedApplicantsComponent implements OnInit {
 	leftSideFilterFormValue: any = {};
 	filterSchema: FilterValueSchema[] = [];
 	urlParams: any = {};
-	actions = ['show_profile', 'show_job_details'];
+	actions = [
+		APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
+		APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
+		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+	];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,

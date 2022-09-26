@@ -92,6 +92,7 @@ import { AcceptRejectInterviewModalComponent } from './stages/action-modals/acce
 import { InterviewListHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
 import { InterviewDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 import { EvaluationResultsModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
+import { EvaluationApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -183,6 +184,7 @@ const declarations = [
 		InterviewListHistoryModalComponent,
 		InterviewDetailsComponent,
 		EvaluationResultsModalComponent,
+		EvaluationApproversModalComponent,
 	],
 	imports: [
 		CommonModule,

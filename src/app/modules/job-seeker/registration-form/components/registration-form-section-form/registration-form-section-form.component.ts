@@ -156,7 +156,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		// delay apply dependencies till the form controls stabilized
 		setTimeout(() => {
 			// formSections in reg just for the step in profile contains all sections
-			this.applyDependencies(this.formSections);
+			this.applyDependencies(this.formSections, true);
 		});
 	}
 
@@ -271,7 +271,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		}
 	}
 
-	applyDependencies(formSections: RegistrationFormSection[]): void {
+	applyDependencies(formSections: RegistrationFormSection[], isOnFirstLoad: boolean): void {
 		formSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
 			section.fields.forEach((field: DynamicInput, fieldIndex: number) => {
 				// add empty default composite item if no item already added in composite
@@ -282,19 +282,22 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				}
 
 				if (field.type !== COMPOSITE && field.dependency?.length) {
-					this.fieldUpdated({
-						dependency: field.dependency,
-						checkboxTargetValue:
-							field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
-								? field.value.length
-									? field.value[0]
-									: null
-								: undefined,
-						inputType: field.type,
-						value: field.value, // value of current input,
-						options: field.options,
-						mainCompositeFieldIndex: -1,
-					});
+					this.fieldUpdated(
+						{
+							dependency: field.dependency,
+							checkboxTargetValue:
+								field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+									? field.value.length
+										? field.value[0]
+										: null
+									: undefined,
+							inputType: field.type,
+							value: field.value, // value of current input,
+							options: field.options,
+							mainCompositeFieldIndex: -1,
+						},
+						isOnFirstLoad,
+					);
 				}
 				if (field.type === COMPOSITE) {
 					// if no values init one empty item value
@@ -304,25 +307,28 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					field?.value?.forEach((_: any, mainCompositeFieldIndex: number) => {
 						field.children?.forEach((compositeField: DynamicInput) => {
 							if (compositeField.dependency?.length) {
-								this.fieldUpdated({
-									dependency: compositeField.dependency,
-									checkboxTargetValue:
-										field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
-											? compositeField.value.length
-												? compositeField.value[0]
-												: null
-											: undefined,
-									inputType: compositeField.type,
-									value: this.subFieldGroup(
-										sectionIndex,
-										fieldIndex,
+								this.fieldUpdated(
+									{
+										dependency: compositeField.dependency,
+										checkboxTargetValue:
+											field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+												? compositeField.value.length
+													? compositeField.value[0]
+													: null
+												: undefined,
+										inputType: compositeField.type,
+										value: this.subFieldGroup(
+											sectionIndex,
+											fieldIndex,
+											mainCompositeFieldIndex,
+											field.key,
+											compositeField.key,
+										).value[compositeField.key], // value of current input,
+										options: compositeField.options,
 										mainCompositeFieldIndex,
-										field.key,
-										compositeField.key,
-									).value[compositeField.key], // value of current input,
-									options: compositeField.options,
-									mainCompositeFieldIndex,
-								});
+									},
+									isOnFirstLoad,
+								);
 							}
 						});
 					});
@@ -585,14 +591,17 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	// to handle all dependency cases with all its actions
-	fieldUpdated(fieldData: {
-		dependency: Dependency[];
-		checkboxTargetValue?: any;
-		inputType: string;
-		value: string | string[];
-		options?: any[];
-		mainCompositeFieldIndex?: number;
-	}): void {
+	fieldUpdated(
+		fieldData: {
+			dependency: Dependency[];
+			checkboxTargetValue?: any;
+			inputType: string;
+			value: string | string[];
+			options?: any[];
+			mainCompositeFieldIndex?: number;
+		},
+		isOnFirstLoad = false,
+	): void {
 		let applyCheckboxAction = true;
 		fieldData.dependency?.forEach((dependency: Dependency) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
@@ -871,18 +880,20 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 							}
 							break;
 						case INPUT_DEPENDENCY_ACTIONS.SET_VALUE:
-							if (canApplyAction) {
+							if (canApplyAction && !isOnFirstLoad) {
 								if (this.registrationFormStep) {
 									registrationFormField.value = dependency.affected_field_value;
 									registrationFormField.answer = dependency.affected_field_value;
 								}
-								sectionFieldControl.forEach((fieldControl: any) => {
-									fieldControl?.patchValue({
-										// if subFieldIndex > -1 then field in composite
-										[targetFieldIndex[0].subFieldIndex > -1
-											? targetFieldIndex[0].subField.key
-											: targetFieldIndex[0].field.key]: dependency.affected_field_value,
-									});
+								sectionFieldControl.forEach((fieldControl: any, index: number) => {
+									if (fieldData.mainCompositeFieldIndex === index) {
+										fieldControl?.patchValue({
+											// if subFieldIndex > -1 then field in composite
+											[targetFieldIndex[0].subFieldIndex > -1
+												? targetFieldIndex[0].subField.key
+												: targetFieldIndex[0].field.key]: dependency.affected_field_value,
+										});
+									}
 								});
 							}
 							break;
