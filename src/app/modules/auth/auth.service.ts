@@ -164,7 +164,6 @@ export class AuthService {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
-			console.log(error);
 			return new Observable(subscribe => {
 				subscribe.error(error);
 			});
@@ -178,7 +177,6 @@ export class AuthService {
 			);
 			if (this.zoomChannel) {
 				this.zoomChannel.onmessage = (response: any) => {
-					console.log(response);
 					if (response) {
 						subscribe.next(response.data);
 					} else {
@@ -410,14 +408,17 @@ export class AuthService {
 		}
 	}
 
-	sendZoomCodeAuth(zoomCode: string, client_id: string, client_secret: string): Observable<any> {
+	sendZoomCodeAuth(
+		zoomCode: string,
+	): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
 		return this.http
-			.post(apiPaths.auth.sendZoomCodeAuth, {
-				zoomCode,
-				client_id,
-				client_secret,
-			})
-			.pipe((data: any) => {
+			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
+				apiPaths.auth.sendZoomCodeAuth,
+				{
+					zoomCode,
+				},
+			)
+			.pipe(data => {
 				return data;
 			});
 	}

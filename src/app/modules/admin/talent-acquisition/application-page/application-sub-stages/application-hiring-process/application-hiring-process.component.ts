@@ -534,7 +534,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				Object.keys(this.selectedDates).length)
 		) {
 			const formValue = this.interviewForm.value;
-			if (true) {
+			if (
+				this.websiteSettings?.zoom_settings?.enabled &&
+				formValue.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
+				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			) {
 				if (this.zoomAuthSubscription) {
 					this.zoomAuthSubscription.unsubscribe();
 				}
@@ -542,29 +546,30 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id)
 					.subscribe(
 						(response: { code: string }) => {
-							console.log(response.code);
 							this.authService
-								.sendZoomCodeAuth(
-									response.code,
-									this.websiteSettings.zoom_settings.required_fields.client_id,
-									this.websiteSettings.zoom_settings.required_fields.client_secret,
-								)
-								.subscribe((data: any) => {
-									console.log(data);
-									formValue.access_token = data.access_token;
-									this.submitInviteInterview(formValue);
-								});
+								.sendZoomCodeAuth(response.code)
+								.subscribe(
+									(result: {
+										data: {
+											access_token: string;
+											token_type: string;
+											expires_in: number;
+											scope: string;
+										};
+									}) => {
+										formValue.access_token = result.data.access_token;
+										this.submitInviteInterview(formValue);
+									},
+								);
 						},
 						error => {
-							console.log(error);
 							this.toastService.show(error?.message, {
 								classname: 'bg-danger text-light',
 								delay: TOAST_DEFAULT_DELAY,
 							});
 						},
 					);
-			}
-			if (
+			} else if (
 				this.websiteSettings?.msteams_settings?.enabled &&
 				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
