@@ -58,6 +58,7 @@
 			[canEdit]="canEdit && !role.deleted && !role.fixed"
 			[canDelete]="canDelete && !role.fixed"
 			[deleted]="role.deleted"
+			[canRestore]="true"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>

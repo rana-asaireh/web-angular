@@ -49,6 +49,12 @@
 								onOrgStructureLevelUnitRemoved(selectedOrgStructure.levels[i], i)
 						"
 					></hyr-form-input>
+					<div class="d-flex mt-1 visibility-input-container" *ngIf="enableVisibiltyBoxOrgStructureUnits">
+						<hyr-form-input
+							[input]="orgStructureVisibilityLevels[i]"
+							[form]="visibilityOrgStructureLevels"
+						></hyr-form-input>
+					</div>
 				</div>
 			</ng-container>
 			<div class="d-flex flex-wrap align-items-center w-100" *ngIf="isFullDetails">
@@ -244,6 +250,7 @@
 									(dropdownScrolled)="dropdownScrolled($event, field)"
 									(textBoxUpdated)="textBoxUpdated($event)"
 									(dateUpdated)="dateUpdated($event, field)"
+									(jobJoiningDateSchemaCreated)="jobJoiningDateSchemaCreated($event)"
 									(jobExpiryDateSchemaCreated)="jobExpiryDateSchemaCreated($event)"
 								>
 								</hyr-job-post-field>
@@ -406,6 +413,7 @@
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
 				{{ 'man_power_plan.job_description' | translate }}
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 			</h2>
 		</div>
 		<div class="w-100">
@@ -423,6 +431,7 @@
 		<div class="page-head py-3">
 			<h2 class="fs-16 text-capitalize">
 				{{ 'man_power_plan.job_requirements' | translate }}
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 			</h2>
 		</div>
 		<div class="w-100">

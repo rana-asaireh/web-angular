@@ -4,12 +4,12 @@
 		<ul class="list-unstyled fs-14">
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_date' | translate }}:
-				{{ interview.details.time | localizedDate: 'd MMM, y' }}
+				{{ interview.details.time | localizedDate: 'd MMM, y':'GMT' + timeZoneOffset }}
 			</li>
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_time' | translate }}:
-				{{ interview.details.time | localizedDate: 'h:mm a':'GMT+' + TIME_ZONES[interview.details.timezone] }}
-				- {{ interviewEndTime | localizedDate: 'h:mm a':'GMT+' + TIME_ZONES[interview.details.timezone] }} ({{
+				{{ interview.details.time | localizedDate: 'h:mm a':'GMT' + timeZoneOffset }}
+				- {{ interviewEndTime | localizedDate: 'h:mm a':'GMT' + timeZoneOffset }} ({{
 					interview.details.timezone
 				}})
 			</li>

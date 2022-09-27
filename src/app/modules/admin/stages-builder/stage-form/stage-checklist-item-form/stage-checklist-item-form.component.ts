@@ -754,7 +754,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		const inCharge = this.getInCharge(this.form?.getRawValue());
 		return (
 			this.showCanApprove &&
-			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER))
+			(inCharge.length > 1 ||
+				(inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER && inCharge[0] !== IN_CHARGE.OFFICER))
 		);
 	}
 

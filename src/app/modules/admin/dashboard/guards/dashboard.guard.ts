@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router, UrlTree } from '@angular/router';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -13,8 +13,7 @@ export class DashboardGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.isSuperAdmin() ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)
+			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
 		) {
 			return true;
 		}

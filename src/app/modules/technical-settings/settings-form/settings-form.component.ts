@@ -275,21 +275,6 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
-	newDynamicRegistrationForm: DynamicInput = {
-		key: 'dynamic_registration_form',
-		label: 'technical_settings.show_dynamic_registration_form',
-		validations: {
-			exists: true,
-		},
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: true,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
 	addJob: DynamicInput = {
 		key: 'add_job',
 		label: 'technical_settings.add_job',
@@ -305,6 +290,20 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	hideSalaryScale: DynamicInput = {
+		key: 'hide_salary_scale',
+		label: 'technical_settings.hide_salary_scale',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	multiFactorAuthentication: DynamicInput = {
 		key: 'multi_factor_authentication',
 		label: 'technical_settings.mfa_enable',
@@ -502,6 +501,33 @@ export class SettingsFormComponent implements OnInit {
 			pattern: URL_REGEX,
 		},
 	};
+	preventSalaryRangeInOffers: DynamicInput = {
+		key: 'enable_salary_range',
+		label: 'technical_settings.prevent_salary_range_in_offer_latters',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	enableVisibilityOfOrganizationStructure: DynamicInput = {
+		key: 'show_org_structure_unit',
+		label: 'technical_settings.enable_visibility_of_organization_structure_units',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -604,7 +630,6 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
-			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
@@ -628,6 +653,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
@@ -641,6 +667,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
+			formValue.enable_salary_range = websiteSettings.enable_salary_range;
+			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -781,7 +809,6 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
-				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
@@ -820,6 +847,9 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_score: this.formGroup.value.evaluation_form_score,
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
+				enable_salary_range: this.formGroup.value.enable_salary_range,
+				hide_salary_scale: this.formGroup.value.hide_salary_scale,
+				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

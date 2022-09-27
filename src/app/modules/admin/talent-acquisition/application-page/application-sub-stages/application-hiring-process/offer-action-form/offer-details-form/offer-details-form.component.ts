@@ -35,6 +35,9 @@ import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { JOB_CURRENCY } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -61,7 +64,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() isGenerateNewOfferDisabled = false;
+	@Input() isGenerateNewOfferDisabled = true;
+	@Input() isGeneratingNewOfferLabel = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	editorConfig = {
 		readOnly: false,
@@ -77,6 +81,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedRoutingDocId = '';
 	benefitsList = '';
 	isOfferEditModeActive = false;
+	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'talent_acquisition.select_offer_letter',
@@ -124,28 +129,36 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			labelClasses: 'font-weight-bold mx-0',
 			hideTopLabel: true,
 			isSwitch: true,
+			switchSize: 'sm',
 			isReadOnly: false,
 		},
 	});
-	generateInCandidateCurrency = new Checkbox({
-		key: 'generateInCandidateCurrency',
+	generateInCandidateCurrency: DynamicInput = {
+		key: JOB_CURRENCY.JOB_SEEKER_CURRENCY,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		label: 'settings.offer_settings.generate_in_candidate_currency',
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-0',
-			inputClasses: 'mt-3',
 			hideTopLabel: true,
 			isSwitch: true,
+			switchSize: 'sm',
 			isReadOnly: false,
 		},
-	});
+	};
 	salaryScaleLevelInputs: any = [];
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
-	salaryScale = '';
+	salaryScale: { label: string; from: number; to: number; showSalaryOutOfRangeWarning: boolean } = {
+		label: '-',
+		from: 0,
+		to: 0,
+		showSalaryOutOfRangeWarning: false,
+	};
+
 	offerLettersList!: OfferLetter[];
 	routingDocsList!: RoutingDoc[];
-	salaryChanged: Subject<string> = new Subject<string>();
+	salaryChanged: Subject<any> = new Subject<any>();
 	noBenefits = false;
 	logoFullPath: any;
 	submitted = false;
@@ -165,6 +178,28 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	calculatedBenefits?: CalculatedBenefits;
 	withRoutingDoc = false;
 
+	generateInJobCurrency: DynamicInput = {
+		key: JOB_CURRENCY.JOB_POST_CURRENCY,
+		label: 'settings.offer_settings.generate_in_job_currency',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-0 ',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+			isReadOnly: false,
+		},
+	};
+
+	currencySwitchToggle:
+		| {
+				[currency: string]: {
+					change: () => void;
+					convertedCurrency: string | undefined;
+				};
+		  }
+		| undefined;
+
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
@@ -177,6 +212,22 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();
+		}
+		if (this.application) {
+			this.currencySwitchToggle = {
+				[JOB_CURRENCY.JOB_POST_CURRENCY]: {
+					change: () => {
+						this.formGroup.controls?.[JOB_CURRENCY.JOB_SEEKER_CURRENCY]?.patchValue(false);
+					},
+					convertedCurrency: this.application?.job_post?.extra_details?.salary_currency?.abbreviation,
+				},
+				[JOB_CURRENCY.JOB_SEEKER_CURRENCY]: {
+					change: () => {
+						this.formGroup?.controls?.[JOB_CURRENCY.JOB_POST_CURRENCY]?.patchValue(false);
+					},
+					convertedCurrency: this.application?.jobseeker?.preferred_currency?.abbreviation,
+				},
+			};
 		}
 	}
 
@@ -250,7 +301,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			salaryScaleLevels: this.fb.array([]),
 			salaryToBeOffer: this.inputsGenerator.generateFormControl(this.salaryToBeOffer),
 			benefitsInput: this.inputsGenerator.generateFormControl(this.benefitsInput),
-			generateInCandidateCurrency: this.inputsGenerator.generateFormControl(this.generateInCandidateCurrency),
 			showYearlyBenefits: this.inputsGenerator.generateFormControl(this.showYearlyBenefits),
 		});
 	}
@@ -292,12 +342,29 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryToBeOfferUpdated(filterText: any): void {
 		if (this.salaryChanged.observers.length === 0) {
 			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
-				this.calculateBenefits(filterQuery);
+				const filterControl = filterQuery.control;
+				const filterControlValidation = filterControl.valid;
+				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
+					const isSalaryOutOfRange = this.isOutOfRange(
+						filterControl.value,
+						this.salaryScale.from,
+						this.salaryScale.to,
+					);
+					this.salaryScale.showSalaryOutOfRangeWarning = isSalaryOutOfRange;
+					isSalaryOutOfRange
+						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
+						: this.calculateBenefits(filterQuery);
+					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
+				} else {
+					if (filterQuery.control.valid) {
+						this.calculateBenefits(filterQuery);
+					}
+					this.isGenerateNewOfferDisabled = !filterControlValidation;
+					this.salaryScale.showSalaryOutOfRangeWarning = false;
+				}
 			});
 		}
-		if (filterText.control.valid) {
-			this.salaryChanged.next(filterText);
-		}
+		this.salaryChanged.next(filterText);
 	}
 
 	toggleYearlyBenefits(): void {
@@ -311,16 +378,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const params = {
 			salary,
 			units: this.salaryScaleSelectedUnits,
-			use_preferred_currency: this.formGroup.value.generateInCandidateCurrency,
+			use_preferred_currency: this.preferredCurrency,
 		};
 		this.benefitsList = '';
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
-				this.generatedCurrency = data.is_converted
-					? this.application.jobseeker.preferred_currency?.abbreviation ||
-					  this.websiteSettings.default_currency
-					: this.websiteSettings.default_currency;
+				this.generatedCurrency =
+					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
+					this.websiteSettings.default_currency;
 				if (data.all_benefits.length === 0) {
 					this.assignBenefits({
 						_id: null,
@@ -577,6 +643,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	salaryScaleLevelChanged(): void {
+		this.resetSalaryScale();
 		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
 			.map((selectedUnit: any) => selectedUnit.name)
 			.filter(unit => unit) as string[];
@@ -588,23 +655,39 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	generatedCurrencyChanged(): void {
+	generatedCurrencyChanged($event: any): void {
+		if ($event.event.control.value) {
+			this.preferredCurrency = $event.input.key;
+			this.currencySwitchToggle?.[$event.input.key].change();
+		} else {
+			this.preferredCurrency = JOB_CURRENCY.SYSTEM_CURRENCY;
+		}
 		if (this.formGroup.value.salaryToBeOffer) {
 			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
 		}
 	}
 
 	generateSalaryScale(): void {
+		const salaryToBeOfferForm = this.formGroup.get('salaryToBeOffer');
+
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
 				if (data.range_from && data.range_to) {
-					this.salaryScale = `${data.range_from} - ${data.range_to}`;
+					this.salaryScale = {
+						label: `${data.range_from} - ${data.range_to}`,
+						from: data.range_from,
+						to: data.range_to,
+						showSalaryOutOfRangeWarning: false,
+					};
+					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
 				} else {
-					this.salaryScale = '-';
+					this.resetSalaryScale();
+					this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
 				}
 			},
 			() => {
-				this.salaryScale = '-';
+				this.resetSalaryScale();
+				this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
 			},
 		);
 	}
@@ -650,6 +733,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
+			this.isGenerateNewOfferDisabled = true;
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,
 				document: this.currentOfferLetter?.document,
@@ -866,5 +950,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	routingDocsSearched(event: any): void {
 		this.getRoutingDocs(event.data.term);
+	}
+
+	isOutOfRange(salary: string, from: number, to: number): boolean {
+		const salaryInteger = parseInt(salary, 10);
+		return !(from <= salaryInteger && to >= salaryInteger);
+	}
+
+	resetSalaryScale(): void {
+		this.salaryScale = {
+			label: '-',
+			from: 0,
+			to: 0,
+			showSalaryOutOfRangeWarning: false,
+		};
 	}
 }
