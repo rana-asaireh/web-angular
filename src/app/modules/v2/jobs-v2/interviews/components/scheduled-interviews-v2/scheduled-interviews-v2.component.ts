@@ -24,12 +24,12 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
-		public dynamicFilterService: FiltersV2Service,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.route.queryParams.subscribe(_ => {
-			this.loadInterviews(1);
+			this.loadInterviews();
 		});
 		this.getActiveLayout();
 	}
@@ -40,7 +40,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		});
 	}
 
-	loadInterviews(page: number): void {
+	loadInterviews(page: number = 1): void {
 		this.talentAcquisitionService
 			.getInterviews({
 				...this.route.snapshot.queryParams,
@@ -50,23 +50,23 @@ export class ScheduledInterviewsV2Component implements OnInit {
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
-				this.dynamicFilterService.allAggregations = data?.all_aggregations;
-				this.interviewList = this.dynamicFilterService.formatElasticHits(data.hits);
-				this.dynamicFilterService.setPagination(
-					this.dynamicFilterService.pagination?.page,
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.interviewList = this.filtersV2Service.formatElasticHits(data.hits);
+				this.filtersV2Service.setPagination(
+					this.filtersV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.dynamicFilterService.pagination.pageSize,
+					this.filtersV2Service.pagination.pageSize,
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
 			});
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.dynamicFilterService.pagination.page);
+		this.loadInterviews(this.filtersV2Service.pagination.page);
 	}
 
 	changePage(event: number): void {
-		this.dynamicFilterService.changePage(event);
-		this.loadInterviews(this.dynamicFilterService.pagination.page);
+		this.filtersV2Service.changePage(event);
+		this.loadInterviews(this.filtersV2Service.pagination.page);
 	}
 }

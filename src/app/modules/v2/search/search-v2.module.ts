@@ -4,7 +4,7 @@ import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-a
 import { SharedModule } from '@shared/shared.module';
 import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { SearchSchemaBuilderComponent } from './components/search-schema-builder/search-schema-builder.component';
-import { DynamicFiltersV2Component } from './components/dynamic-filters-v2/dynamic-filters-v2.component';
+import { FiltersV2Component } from './components/filters-v2/filters-v2.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { SearchInputComponent } from './components/search-input/search-input.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -17,7 +17,7 @@ import { FoldersDetailsV2Component } from './components/folders-details-v2/folde
 		CandidateSearchV2Component,
 		CandidatesListV2Component,
 		SearchSchemaBuilderComponent,
-		DynamicFiltersV2Component,
+		FiltersV2Component,
 		SearchInputComponent,
 		FoldersDetailsV2Component,
 	],
@@ -31,6 +31,6 @@ import { FoldersDetailsV2Component } from './components/folders-details-v2/folde
 		TranslateModule,
 		NgbTooltipModule,
 	],
-	exports: [DynamicFiltersV2Component, SearchInputComponent, SearchSchemaBuilderComponent],
+	exports: [FiltersV2Component, SearchInputComponent, SearchSchemaBuilderComponent],
 })
 export class SearchV2Module {}

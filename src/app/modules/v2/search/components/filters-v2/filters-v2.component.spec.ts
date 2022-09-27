@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PublishedJobsV2Component } from './published-jobs-v2.component';
+import { FiltersV2Component } from './filters-v2.component';
 
-describe('PublishedJobsV2Component', () => {
-	let component: PublishedJobsV2Component;
-	let fixture: ComponentFixture<PublishedJobsV2Component>;
+describe('FiltersV2Component', () => {
+	let component: FiltersV2Component;
+	let fixture: ComponentFixture<FiltersV2Component>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [PublishedJobsV2Component],
+			declarations: [FiltersV2Component],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(PublishedJobsV2Component);
+		fixture = TestBed.createComponent(FiltersV2Component);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

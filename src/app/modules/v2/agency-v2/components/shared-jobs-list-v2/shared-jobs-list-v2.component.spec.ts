@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DynamicFiltersV2Component } from './dynamic-filters-v2.component';
+import { SharedJobsListV2Component } from './shared-jobs-list-v2.component';
 
-describe('DynamicFiltersV2Component', () => {
-	let component: DynamicFiltersV2Component;
-	let fixture: ComponentFixture<DynamicFiltersV2Component>;
+describe('SharedJobsListV2Component', () => {
+	let component: SharedJobsListV2Component;
+	let fixture: ComponentFixture<SharedJobsListV2Component>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [DynamicFiltersV2Component],
+			declarations: [SharedJobsListV2Component],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(DynamicFiltersV2Component);
+		fixture = TestBed.createComponent(SharedJobsListV2Component);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

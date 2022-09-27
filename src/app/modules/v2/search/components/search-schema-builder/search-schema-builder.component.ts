@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
@@ -21,12 +22,11 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	@Input() withDynamicFilter = false;
 	@Input() resetCandidateSearch = false;
 	@Output() resetSearch = new EventEmitter();
-	@Output() searchSubmitted = new EventEmitter();
 
 	inputSchema: InputBase = {
 		value: '',
 		controlType: CONTROLLER_TYPES.TEXTBOX,
-		key: 'term',
+		key: JOB_POST_GENERAL.TERM,
 		label: '',
 		placeholder: 'fields_list.search',
 		validation: {},
@@ -43,16 +43,16 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	expandedPanelsIds: string[] = [];
 	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
-	EXTENDE_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
+	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 
 	constructor(
-		public dynamicFiltersService: FiltersV2Service,
+		public filterV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
 	) {}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.dynamicFiltersService.setSearchInputValue();
+		this.searchInputValue = this.filterV2Service.setSearchInputValue();
 		this.expandedPanelsIds = [];
 
 		if (this.resetCandidateSearch) {
@@ -76,24 +76,22 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					if (filter.key === 'interviews' && filterInput.key === 'org_structure') {
 						this.loadOrgStructures('', filterInput);
 					}
-					this.dynamicFiltersService.fillFilterAnswers(filterInput, this.route);
+					this.filterV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
-					this.dynamicFiltersService.fillFilterAnswers(filterInput, this.route);
+					this.filterV2Service.fillFilterAnswers(filterInput, this.route);
 					if (
-						this.dynamicFiltersService.latestActiveFilter &&
-						filterInput.key === this.dynamicFiltersService.latestActiveFilter
+						this.filterV2Service.latestActiveFilter &&
+						filterInput.key === this.filterV2Service.latestActiveFilter
 					) {
-						const activeFilterAggregation = this.dynamicFiltersService.allAggregations?.[filterInput.key];
+						const activeFilterAggregation = this.filterV2Service.allAggregations?.[filterInput.key];
 						if (activeFilterAggregation) {
 							this.handleFilterOptionsTypes(activeFilterAggregation, filterInput);
 						}
 					} else if (aggregation) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 					}
-
-					// must be under => to DISCUSS
-					this.dynamicFiltersService.filterOptionsCountController(filterInput);
+					this.filterV2Service.filterOptionsCountController(filterInput);
 				}
 				filterInput.isShowMore = false;
 				filterInput.keyReference = Math.random();
@@ -118,7 +116,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 			} else if (
 				aggregation.value &&
 				(filterInput.type === this.INPUTS_TYPES.DATE ||
-					filterInput.type === this.EXTENDE_INPUTS_TYPES.SLIDER ||
+					filterInput.type === this.EXTEND_INPUTS_TYPES.SLIDER ||
 					filterInput.type === this.INPUTS_TYPES.DROPDOWN_LIST ||
 					filterInput.type === this.INPUTS_TYPES.DROPDOWN_VALUES)
 			) {
@@ -139,7 +137,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 
 	showMoreHandler(section: DynamicInput, filter: FiltersSchema): void {
 		section.isShowMore = !section.isShowMore;
-		this.searchSchema.map(schemaFilter => {
+		this.searchSchema.forEach(schemaFilter => {
 			if (schemaFilter.key === filter.key) {
 				schemaFilter.filter_inputs.map(filterSection => {
 					if (filterSection.key === section.key) {
@@ -156,29 +154,29 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	}
 
 	getDynamicFilterFields(): void {
-		this.dynamicFiltersService.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
-			data.map(dynamicFilter => {
+		this.filterV2Service.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
+			data.forEach(dynamicFilter => {
 				dynamicFilter.config = {
 					...dynamicFilter.config,
 					hideTopLabel: true,
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
-				this.dynamicFiltersService.fillFilterAnswers(dynamicFilter, this.route);
-				const dyFilter: FiltersSchema = {
+				this.filterV2Service.fillFilterAnswers(dynamicFilter, this.route);
+				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
 					filter_inputs: [dynamicFilter],
 				};
-				this.expandedPanelsIds.push(dyFilter.key);
-				this.searchSchema.push(dyFilter);
+				this.expandedPanelsIds.push(filter.key);
+				this.searchSchema.push(filter);
 			});
-			this.thereIsDynamicFilters = data.length > 0 ? true : false;
+			this.thereIsDynamicFilters = data.length > 0;
 		});
 	}
 
 	searchSubmit(event: FormGroup): void {
-		this.dynamicFiltersService.submitSearch({ key: 'term', value: event?.value?.term });
+		this.filterV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {

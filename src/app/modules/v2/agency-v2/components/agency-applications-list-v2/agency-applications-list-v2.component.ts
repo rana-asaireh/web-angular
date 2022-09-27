@@ -19,15 +19,14 @@ import { agencySharedApplicationsSchema } from '@v2/search/schemas/agency-shared
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
-	selector: 'hyr-agency-shared-applications-list-v2',
-	templateUrl: './agency-shared-applications-list-v2.component.html',
-	styleUrls: ['./agency-shared-applications-list-v2.component.scss'],
+	selector: 'hyr-agency-applications-list-v2',
+	templateUrl: './agency-applications-list-v2.component.html',
+	styleUrls: ['./agency-applications-list-v2.component.scss'],
 })
-export class AgencySharedApplicationsListV2Component implements OnInit {
+export class AgencyApplicationsListV2Component implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
-	agencyId!: string;
+	agencyId = '';
 	applicationList!: Applicants;
-	filterParams: { name: string; value: string }[] = [];
 	params = {};
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;

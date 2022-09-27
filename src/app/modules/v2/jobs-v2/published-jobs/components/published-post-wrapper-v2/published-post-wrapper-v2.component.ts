@@ -7,7 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -15,16 +15,14 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
 
 @Component({
-	selector: 'hyr-published-jobs-v2',
-	templateUrl: './published-jobs-v2.component.html',
-	styleUrls: ['./published-jobs-v2.component.scss'],
+	selector: 'hyr-published-post-wrapper-v2',
+	templateUrl: './published-post-wrapper-v2.component.html',
+	styleUrls: ['./published-post-wrapper-v2.component.scss'],
 })
-export class PublishedJobsV2Component implements OnInit {
+export class PublishedPostWrapperV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	jobPostsList: any = {};
-	filterSections: any[] = [];
 	postCount = 0;
-	statuses: any[] = [];
 	params = [];
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -37,7 +35,7 @@ export class PublishedJobsV2Component implements OnInit {
 		private modalService: NgbModal,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
-		public dynamicFilterService: FiltersV2Service,
+		public filterV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -53,31 +51,31 @@ export class PublishedJobsV2Component implements OnInit {
 	loadPublishedPosts(params = []): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
-				page: this.dynamicFilterService.pagination.page,
+				page: this.filterV2Service.pagination.page,
 				...params,
 				...this.activatedRoute?.snapshot?.queryParams,
-				activity_status: 'published',
-				sort: 'created_at:-1',
+				activity_status: JOB_POST_GENERAL.PUBLISHED,
+				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
-				this.dynamicFilterService.allAggregations = data?.all_aggregations;
-				this.jobPostsList = this.dynamicFilterService.formatElasticHits(data.hits);
+				this.filterV2Service.allAggregations = data?.all_aggregations;
+				this.jobPostsList = this.filterV2Service.formatElasticHits(data.hits);
 				this.postCount = data?.hits?.total?.value;
-				this.dynamicFilterService.setPagination(
-					this.dynamicFilterService.pagination?.page,
+				this.filterV2Service.setPagination(
+					this.filterV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.dynamicFilterService.pagination.pageSize,
+					this.filterV2Service.pagination.pageSize,
 				);
 			});
 	}
 
 	reset(event: FormGroup): void {
-		this.dynamicFilterService.resetFilters(event);
+		this.filterV2Service.resetFilters(event);
 	}
 
 	changePage(event: number): void {
-		this.dynamicFilterService.changePage(event);
+		this.filterV2Service.changePage(event);
 		this.loadPublishedPosts(this.params);
 	}
 

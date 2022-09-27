@@ -9,7 +9,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Admin } from '@shared/models/admin.model';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
@@ -21,7 +20,7 @@ import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -58,7 +57,7 @@ export class StagesV2Component implements OnInit {
 		count: 0,
 	};
 	numberOfApplications: DynamicInput = {
-		key: 'sort_applicants_by',
+		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		placeholder: 'talent_acquisition.number_of_applications',
@@ -87,7 +86,6 @@ export class StagesV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
 	leftSideFilterFormValue: any = {};
-	filterSchema: FilterValueSchema[] = [];
 	urlParams: any = {};
 	isLoading = false;
 	selectedAll = false;
@@ -115,7 +113,7 @@ export class StagesV2Component implements OnInit {
 		private permissionsService: PermissionsService,
 		private currentUserService: CurrentUserService,
 		private authService: AuthService,
-		public dynamicFilterService: FiltersV2Service,
+		public filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -127,7 +125,7 @@ export class StagesV2Component implements OnInit {
 		});
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParams.subscribe(_ => {
-			this.getApplicantsList(this.jobId, '', this.dynamicFilterService.pagination.page);
+			this.getApplicantsList(this.jobId, '', this.filterV2Service.pagination.page);
 		});
 
 		this.getWebsiteSettings();
@@ -136,7 +134,6 @@ export class StagesV2Component implements OnInit {
 	getJobDetails(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
 			this.jobDetails = data;
-			//this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
 			this.onPageLoadConfig();
 		});
@@ -147,12 +144,12 @@ export class StagesV2Component implements OnInit {
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
-			this.dynamicFilterService.pagination.page = newSelectedPageInUrl;
+			this.filterV2Service.pagination.page = newSelectedPageInUrl;
 			this.selectedStageInUrl = newSelectedStageInUrl;
 			this.getApplicantsList(
 				this.jobId,
 				this.activeStage?._id,
-				this.dynamicFilterService.pagination.page,
+				this.filterV2Service.pagination.page,
 				this.urlParams,
 			);
 		});
@@ -177,7 +174,7 @@ export class StagesV2Component implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.defaultCurrency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
@@ -218,7 +215,6 @@ export class StagesV2Component implements OnInit {
 	stageSelected(stage: Stage): void {
 		this.stageUpdated = true;
 		const oldStage = this.activeStage;
-		//this.urlParams = this.processFilterService.processFilters([], true);
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
 		this.selectionActions = [];
@@ -243,7 +239,7 @@ export class StagesV2Component implements OnInit {
 			relativeTo: this.route,
 			queryParams: {
 				'selected-stage': this.activeStage._id,
-				'selected-page': isNewStage ? 1 : this.dynamicFilterService.pagination.page,
+				'selected-page': isNewStage ? 1 : this.filterV2Service.pagination.page,
 				...params,
 			},
 		});
@@ -281,12 +277,12 @@ export class StagesV2Component implements OnInit {
 			.subscribe((data: any) => {
 				this.stageUpdated = false;
 				this.searchData = data;
-				this.applicantsList = this.dynamicFilterService.formatElasticHits(data.hits);
-				this.dynamicFilterService.allAggregations = data?.all_aggregations;
+				this.applicantsList = this.filterV2Service.formatElasticHits(data.hits);
+				this.filterV2Service.allAggregations = data?.all_aggregations;
 				if (this.selectedAll) {
 					this.setAllSelected(true);
 				}
-				this.dynamicFilterService.setPagination(
+				this.filterV2Service.setPagination(
 					this.applicantsList.page,
 					data?.hits?.total?.value,
 					this.applicationsLimits,
@@ -303,13 +299,13 @@ export class StagesV2Component implements OnInit {
 			this.applicationsLimits = LIMIT_10;
 		}
 		if (this.applicationsLimits > LIMIT_10) {
-			this.dynamicFilterService.pagination.page = 1;
+			this.filterV2Service.pagination.page = 1;
 		}
 		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
 	changePage(page: number): void {
-		this.dynamicFilterService.changePage(page);
+		this.filterV2Service.changePage(page);
 		this.updateURL();
 	}
 
@@ -438,7 +434,7 @@ export class StagesV2Component implements OnInit {
 	}
 
 	searchReset(event: FormGroup): void {
-		this.dynamicFilterService.resetFilters(event);
+		this.filterV2Service.resetFilters(event);
 		this.reset();
 	}
 
@@ -449,7 +445,6 @@ export class StagesV2Component implements OnInit {
 		this.setAllSelected(false);
 		this.formGroup.reset();
 		this.urlParams = {};
-		//this.processFilterService.resetURLExceptActiveTab();
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
@@ -502,7 +497,7 @@ export class StagesV2Component implements OnInit {
 		this.talentAcquisitionService
 			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
 			.subscribe((activeInterview: any) => {
-				hasActiveInterview = this.dynamicFilterService.formatElasticHits(activeInterview).docs.length;
+				hasActiveInterview = this.filterV2Service.formatElasticHits(activeInterview).docs.length;
 			});
 		return hasActiveInterview;
 	}

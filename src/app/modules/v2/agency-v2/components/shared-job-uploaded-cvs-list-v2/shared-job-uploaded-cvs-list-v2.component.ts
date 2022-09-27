@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
-	selector: 'hyr-shared-job-loaded-cvs-list-v2',
-	templateUrl: './shared-job-loaded-cvs-list-v2.component.html',
-	styleUrls: ['./shared-job-loaded-cvs-list-v2.component.scss'],
+	selector: 'hyr-shared-job-uploaded-cvs-list-v2',
+	templateUrl: './shared-job-uploaded-cvs-list-v2.component.html',
+	styleUrls: ['./shared-job-uploaded-cvs-list-v2.component.scss'],
 })
-export class SharedJobLoadedCvsListV2Component implements OnInit {
+export class SharedJobUploadedCvsListV2Component implements OnInit {
 	jobInfo = { jobId: '', jobTitle: '' };
 
 	constructor(private route: ActivatedRoute) {}

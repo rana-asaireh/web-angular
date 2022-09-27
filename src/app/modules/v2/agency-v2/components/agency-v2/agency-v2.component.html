@@ -66,9 +66,8 @@
 			</div>
 		</div>
 	</div>
-	<br />
-	<ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="activeId">
-		<li *ngFor="let route of routings; index as i" ngbNavItem [domId]="route.route">
+	<ul ngbNav class="nav-tabs my-4 border-bottom" [activeId]="activeId">
+		<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
 			<a ngbNavLink [routerLink]="route.route">{{ 'fields_list.' + route.label | translate }}</a>
 		</li>
 	</ul>

@@ -8,11 +8,11 @@ import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/uplo
 import { JobDetailsComponent } from '../job-seeker/jobs/job-details/job-details.component';
 import { AgenciesListV2Component } from '@v2/agency-v2/components/agencies-list-v2/agencies-list-v2.component';
 import { AgencyV2Component } from '@v2/agency-v2/components/agency-v2/agency-v2.component';
-import { AgencySharedJobsListV2Component } from '@v2/agency-v2/components/agency-shared-jobs-list-v2/agency-shared-jobs-list-v2.component';
-import { AgencySharedApplicationsListV2Component } from '@v2/agency-v2/components/agency-shared-applications-list-v2/agency-shared-applications-list-v2.component';
+import { SharedJobsListV2Component } from '@v2/agency-v2/components/shared-jobs-list-v2/shared-jobs-list-v2.component';
+import { AgencyApplicationsListV2Component } from '@v2/agency-v2/components/agency-applications-list-v2/agency-applications-list-v2.component';
 import { AgencyEmployeesComponent } from './agency-employees/agency-employees.component';
 import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency-shared-documents.component';
-import { SharedJobLoadedCvsListV2Component } from '@v2/agency-v2/components/shared-job-loaded-cvs-list-v2/shared-job-loaded-cvs-list-v2.component';
+import { SharedJobUploadedCvsListV2Component } from '@v2/agency-v2/components/shared-job-uploaded-cvs-list-v2/shared-job-uploaded-cvs-list-v2.component';
 
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
@@ -21,16 +21,16 @@ const routes: Routes = [
 		component: AgencyV2Component,
 		canActivate: [IsAdminGuard],
 		children: [
-			{ path: '', component: AgencySharedJobsListV2Component },
-			{ path: 'shared-jobs', component: AgencySharedJobsListV2Component },
-			{ path: 'shared-applications', component: AgencySharedApplicationsListV2Component },
+			{ path: '', component: SharedJobsListV2Component },
+			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{ path: 'shared-applications', component: AgencyApplicationsListV2Component },
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 		],
 	},
 	{
 		path: 'uploaded-job-applications/:jobId',
-		component: SharedJobLoadedCvsListV2Component,
+		component: SharedJobUploadedCvsListV2Component,
 		canActivate: [IsAgencyGuard],
 	},
 	{ path: 'upload-cv', component: UploadCvSubmitComponent, canActivate: [IsAgencyGuard] },

@@ -26,7 +26,6 @@
 					(dropdownChanged)="jobRequisitionTypeChange($event)"
 				></hyr-form-input>
 			</div>
-			<!-- <div class="w-100 d-lg-flex justify-content-xl-end mt-4" *ngIf="websiteSettings.add_job"> -->
 			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
 			</div>
@@ -67,9 +66,9 @@
 			<hyr-pagination
 				*ngIf="jobPostList && jobPostList.totalPages > 1"
 				(valueChange)="changePage($event)"
-				[page]="dynamicFilterService.pagination.page"
-				[collectionSize]="dynamicFilterService.pagination.collectionSize"
-				[pageSize]="dynamicFilterService.pagination.pageSize"
+				[page]="filterV2Service.pagination.page"
+				[collectionSize]="filterV2Service.pagination.collectionSize"
+				[pageSize]="filterV2Service.pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 				[maxSize]="5"
 			>

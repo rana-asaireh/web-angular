@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-search-input',
@@ -27,6 +28,6 @@ export class SearchInputComponent implements OnChanges {
 	constructor() {}
 
 	ngOnChanges(): void {
-		this.formGroup.get('term')?.patchValue(this.inputValue);
+		this.formGroup.get(JOB_POST_GENERAL.TERM)?.patchValue(this.inputValue);
 	}
 }

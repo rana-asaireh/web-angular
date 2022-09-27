@@ -6,30 +6,25 @@ import { EXTENDED_INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/con
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
-	selector: 'hyr-dynamic-filters-v2',
-	templateUrl: './dynamic-filters-v2.component.html',
-	styleUrls: ['./dynamic-filters-v2.component.scss'],
+	selector: 'hyr-filters-v2',
+	templateUrl: './filters-v2.component.html',
+	styleUrls: ['./filters-v2.component.scss'],
 })
-export class DynamicFiltersV2Component {
+export class FiltersV2Component {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
-	queryKeyTypes = {
-		SPECIFIC: 'specific',
-		RANGE: 'range',
-	};
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
-	sliderInitialValues = SLIDER_INITIAL_VALUES;
 
-	constructor(private dynamicFilterService: FiltersV2Service) {}
+	constructor(private filterV2Service: FiltersV2Service) {}
 
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
-		this.dynamicFilterService.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
+		this.filterV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
 	}
 
 	dropDownUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.dynamicFilterService.submitSearch({
+		this.filterV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event.id ? $event.event.id : null,
 		});
@@ -37,7 +32,7 @@ export class DynamicFiltersV2Component {
 
 	checkboxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.dynamicFilterService.submitSearch({
+		this.filterV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
 		});
@@ -45,7 +40,7 @@ export class DynamicFiltersV2Component {
 
 	phoneUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.dynamicFilterService.submitSearch({
+		this.filterV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event.control.value ? $event.event.control.value : null,
 		});
@@ -53,25 +48,25 @@ export class DynamicFiltersV2Component {
 
 	sliderRangeUpdated($event: any, input: DynamicInput): void {
 		this.setLatestActiveFilter(input.key);
-		this.dynamicFilterService.submitSearch({
+		this.filterV2Service.submitSearch({
 			key: '',
 			value: {
 				[input.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
 				[input.key + '_to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
 			},
-			type: this.queryKeyTypes.RANGE,
+			type: this.filterV2Service.queryKeyTypes.RANGE,
 		});
 	}
 
 	textBoxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
-		this.dynamicFilterService.submitSearch({
+		this.filterV2Service.submitSearch({
 			key: $event.input.key,
 			value: $event.event.control.value ? $event.event.control.value : null,
 		});
 	}
 
-	setLatestActiveFilter(filterKey: string) {
-		this.dynamicFilterService.latestActiveFilter = filterKey;
+	setLatestActiveFilter(filterKey: string): void {
+		this.filterV2Service.latestActiveFilter = filterKey;
 	}
 }

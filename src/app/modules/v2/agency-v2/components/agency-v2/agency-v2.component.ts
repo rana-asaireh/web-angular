@@ -28,8 +28,9 @@ export class AgencyV2Component implements OnInit {
 	isAgencyAdmin = true;
 	addAgencyModalReference: NgbModalRef | null = null;
 	canListSharedApplication = false;
+	SHARED_JOBS = 'shared-jobs';
 
-	routings = [
+	routing = [
 		{
 			route: 'shared-jobs',
 			name: 'sharedJobs',
@@ -52,7 +53,7 @@ export class AgencyV2Component implements OnInit {
 		},
 	];
 
-	activeId = 'shared-jobs';
+	activeId = this.SHARED_JOBS;
 
 	constructor(
 		private currentUserService: CurrentUserService,

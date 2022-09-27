@@ -4,10 +4,10 @@ import { SharedModule } from '@shared/shared.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
-import { JobsRequestionsV2Component } from './components/jobs-requestions-v2/jobs-requestions-v2.component';
+import { JobsRequisitionsV2Component } from './components/jobs-requisitions-v2/jobs-requisitions-v2.component';
 
 @NgModule({
-	declarations: [JobsRequestionsV2Component],
+	declarations: [JobsRequisitionsV2Component],
 	imports: [CommonModule, SearchV2Module, ManPowerPlanModule, SharedModule, NgbModule],
 })
 export class JobsRequestionsV2Module {}

@@ -10,6 +10,7 @@ import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constan
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -30,7 +31,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	inputSchema: InputBase = {
 		value: '',
 		controlType: CONTROLLER_TYPES.TEXTBOX,
-		key: 'term',
+		key: JOB_POST_GENERAL.TERM,
 		label: '',
 		placeholder: 'fields_list.search',
 		validation: {},
@@ -43,7 +44,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	});
 	searchInputValue = '';
 	numberOfApplications: DynamicInput = {
-		key: 'sort_applicants_by',
+		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		placeholder: 'talent_acquisition.number_of_candidates',
@@ -67,7 +68,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
-		private dynamicFiltersService: FiltersV2Service,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -79,15 +80,15 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.dynamicFiltersService.setSearchInputValue();
+		this.searchInputValue = this.filterV2Service.setSearchInputValue();
 	}
 
 	searchSubmit(event: FormGroup): void {
-		this.dynamicFiltersService.submitSearch({ key: 'term', value: event?.value?.term });
+		this.filterV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {
-		this.dynamicFiltersService.resetFilters(event);
+		this.filterV2Service.resetFilters(event);
 		this.resetCandidateSearch = true;
 		this.resetSearch.emit(true);
 	}

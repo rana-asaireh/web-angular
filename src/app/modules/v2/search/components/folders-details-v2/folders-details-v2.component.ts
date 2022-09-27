@@ -26,22 +26,21 @@ export class FoldersDetailsV2Component implements OnInit {
 	withDynamicFilter = true;
 	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };
 	candidates!: JobSeekers | undefined;
-	selectedCheckboxes: any = {};
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
-		private dynamicFilterService: FiltersV2Service,
+		private filterV2Service: FiltersV2Service,
 		public route: ActivatedRoute,
 		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.folderId = this.route.snapshot.paramMap.get('id') || '';
+		this.customParams.folder = this.folderId;
 		this.talentAcquisitionService.getFolderData(this.folderId).subscribe((data: Folder) => {
 			this.folderName = data.name || '';
 		});
-		this.customParams.folder = this.folderId;
 		this.route.queryParams.subscribe(_ => {
 			Object.keys(_).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
@@ -54,7 +53,7 @@ export class FoldersDetailsV2Component implements OnInit {
 
 	loadCandidates(listCandidates: boolean): any {
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
-		this.searchQuery.page = this.dynamicFilterService.pagination?.page;
+		this.searchQuery.page = this.filterV2Service.pagination?.page;
 		Object.keys(this.searchQuery).forEach((prop: string) => {
 			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
 				delete this.searchQuery[prop];
@@ -71,26 +70,26 @@ export class FoldersDetailsV2Component implements OnInit {
 			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })
 			.subscribe((data: ElasticResponse) => {
 				this.searchData = data;
-				this.dynamicFilterService.allAggregations = data?.all_aggregations;
+				this.filterV2Service.allAggregations = data?.all_aggregations;
 
 				if (this.router.url.includes('?')) {
 					listCandidates = true;
 				}
 				if (listCandidates || this.resetFlag) {
-					this.candidates = this.dynamicFilterService.formatElasticHits(data.hits);
+					this.candidates = this.filterV2Service.formatElasticHits(data.hits);
 					this.resetFlag = false;
 				}
 			});
 	}
 
 	changePage(event: number): void {
-		this.dynamicFilterService.changePage(event);
+		this.filterV2Service.changePage(event);
 		this.loadCandidates(true);
 	}
 
 	setCardsLimits(limit: number): void {
 		if (limit > LIMIT_10) {
-			this.dynamicFilterService.pagination.page = 1;
+			this.filterV2Service.pagination.page = 1;
 		}
 		this.numberOfCardsToShow = limit;
 		this.loadCandidates(true);

@@ -13,11 +13,11 @@ import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-sc
 import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
-	selector: 'hyr-agency-shared-jobs-list-v2',
-	templateUrl: './agency-shared-jobs-list-v2.component.html',
-	styleUrls: ['./agency-shared-jobs-list-v2.component.scss'],
+	selector: 'hyr-shared-jobs-list-v2',
+	templateUrl: './shared-jobs-list-v2.component.html',
+	styleUrls: ['./shared-jobs-list-v2.component.scss'],
 })
-export class AgencySharedJobsListV2Component implements OnInit {
+export class SharedJobsListV2Component implements OnInit {
 	agencyId = '';
 	sharedJobsList!: AgencySharedJobsGetModel;
 	noResultsFound = false;

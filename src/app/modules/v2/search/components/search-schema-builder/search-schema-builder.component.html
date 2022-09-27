@@ -24,10 +24,10 @@
 						</button>
 					</ng-template>
 					<ng-template ngbPanelContent>
-						<hyr-dynamic-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-dynamic-filters-v2>
+						<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
 						<hyr-button
 							*ngIf="
-								section?.config?.cachedOptions?.length > dynamicFiltersService.OPTIONS_LIMIT &&
+								section?.config?.cachedOptions?.length > filterV2Service.OPTIONS_LIMIT &&
 								section.type === INPUTS_TYPE_MULTIPLE_CHOICES
 							"
 							type="button"

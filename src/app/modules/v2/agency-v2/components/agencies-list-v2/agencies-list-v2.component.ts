@@ -46,7 +46,7 @@ export class AgenciesListV2Component implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
-		public dynamicFilterService: FiltersV2Service,
+		public filterV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -71,7 +71,7 @@ export class AgenciesListV2Component implements OnInit {
 	}
 
 	reset(event: FormGroup): void {
-		this.dynamicFilterService.resetFilters(event);
+		this.filterV2Service.resetFilters(event);
 	}
 
 	getAgenciesList(
@@ -89,8 +89,8 @@ export class AgenciesListV2Component implements OnInit {
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
-				this.agenciesList = this.dynamicFilterService.formatElasticHits(data.hits);
-				this.dynamicFilterService.allAggregations = data?.all_aggregations;
+				this.agenciesList = this.filterV2Service.formatElasticHits(data.hits);
+				this.filterV2Service.allAggregations = data?.all_aggregations;
 				this.searchLoading = false;
 			});
 	}
@@ -151,7 +151,7 @@ export class AgenciesListV2Component implements OnInit {
 	}
 
 	changePage(page: number): void {
-		this.dynamicFilterService.changePage(page);
+		this.filterV2Service.changePage(page);
 		this.getAgenciesList(page, this.params, this.selectedFilter);
 	}
 }

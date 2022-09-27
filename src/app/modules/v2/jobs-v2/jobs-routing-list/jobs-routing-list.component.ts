@@ -9,7 +9,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./jobs-routing-list.component.scss'],
 })
 export class JobsRoutingListComponent {
-	routings = [
+	BUDGET_VACANCIES = 'budget-vacancies';
+	routing = [
 		{
 			route: 'budget-vacancies',
 			name: 'budgetedVacancies',
@@ -46,8 +47,7 @@ export class JobsRoutingListComponent {
 			label: 'shared_applicants',
 		},
 	];
-
-	activeId = '';
+	activeId = this.BUDGET_VACANCIES;
 
 	constructor(public router: Router, private currentUserService: CurrentUserService) {
 		this.activeId = router.url.split('?')[0];
