@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SharedOffersModels } from '@shared/models/shared-offers.model';
+import { SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
@@ -41,7 +41,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	isSuperAdmin = false;
 	isApproveReasonRequired = false;
-
+	canAcceptRejectOffer: boolean[] = [];
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -75,6 +75,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.applicationDetailService.sharedOffersList({ page }).subscribe((data: SharedOffersModels) => {
 			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
+			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
 	}
 
@@ -170,5 +171,20 @@ export class SharedOfferActionsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.getSharedOffersList(this.pagination.page);
+	}
+
+	canAcceptOrRejectOffer(sharedOffersList: SharedOffersModels): boolean[] {
+		const canAcceptRejectOffer: boolean[] = [];
+		sharedOffersList?.docs.forEach((offer: SharedOffersModel) => {
+			if (offer?.current_approver) {
+				offer?.current_approver.includes(this.currentUserId)
+					? canAcceptRejectOffer.push(true)
+					: canAcceptRejectOffer.push(false);
+			} else {
+				canAcceptRejectOffer.push(false);
+			}
+		});
+
+		return canAcceptRejectOffer;
 	}
 }

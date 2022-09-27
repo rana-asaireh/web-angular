@@ -24,7 +24,7 @@ export interface SharedOffersModel {
 	routing_doc_file: string;
 	createdAt: Date;
 	updatedAt: Date;
-	current_approver: string;
+	current_approver: string[];
 	job_post: JobPost;
 	job_seeker: JobSeeker;
 }
