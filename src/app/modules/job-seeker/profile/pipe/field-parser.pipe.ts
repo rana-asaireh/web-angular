@@ -2,12 +2,17 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 import { Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Pipe({
 	name: 'fieldParser',
 })
 export class FieldParserPipe implements PipeTransform {
-	constructor(private agePipe: AgePipe, private translateService: TranslateService) {}
+	constructor(
+		private agePipe: AgePipe,
+		private translateService: TranslateService,
+		private currentUser: CurrentUserService,
+	) {}
 	// parse profile object to string value
 	transform(value: any, ...args: any[]): string {
 		const prefix = args[1] || '';
@@ -44,7 +49,8 @@ export class FieldParserPipe implements PipeTransform {
 		langs.forEach((lang: any, index: number) => {
 			text +=
 				(index ? ', ' : '') +
-				lang?.language?.job_seeker +
+				(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+					lang?.language?.job_seeker) +
 				' (' +
 				this.translateService.instant('job_seeker.' + lang.level) +
 				')';
