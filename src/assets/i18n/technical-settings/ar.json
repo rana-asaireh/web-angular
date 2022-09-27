@@ -88,6 +88,10 @@
         "evaluation_form_settings":"اعدادات نموذج التقييم",
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
-        "company_website":"موقع الشركة الالكتروني"
+        "company_website":"موقع الشركة الالكتروني",
+        "zoom_api_link":"زووم لينك Api",
+        "zoom_client_id":"رقم الزووم للعميل",
+        "zoom_secret_id":"رقم الزووم السري",
+        "zoom_enabled":"مفعل"
     }
 }

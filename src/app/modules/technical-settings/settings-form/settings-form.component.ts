@@ -488,6 +488,55 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	zoomClientId: DynamicInput = {
+		key: 'zoom_client_id',
+		label: 'technical_settings.zoom_client_id',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			exists: true,
+		},
+	};
+	zoomClientSecret: DynamicInput = {
+		key: 'zoom_client_secret',
+		label: 'technical_settings.zoom_secret_id',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			exists: true,
+		},
+	};
+	zoomApiLink: DynamicInput = {
+		key: 'zoom_api_link',
+		label: 'technical_settings.zoom_api_link',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			pattern: URL_REGEX,
+			exists: true,
+		},
+	};
+
+	zoomEnabled: DynamicInput = {
+		key: 'zoom_enabled',
+		label: 'technical_settings.zoom_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -602,6 +651,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.zoom_enabled = !!websiteSettings.zoom_settings?.enabled;
+			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
+			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
+			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
@@ -774,6 +827,10 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
+				zoom_enabled: this.formGroup.value.zoom_enabled,
+				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
+				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
+				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
 				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.head_scripts && {
 					head_scripts: this.formGroup.value.head_scripts,
@@ -906,6 +963,18 @@ export class SettingsFormComponent implements OnInit {
 		} else {
 			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
 			this.formGroup.get(this.msTeamsClientId.key)?.disable();
+		}
+	}
+
+	zoomEnabledChanged(value: boolean): void {
+		if (value) {
+			this.formGroup.get(this.zoomApiLink.key)?.enable();
+			this.formGroup.get(this.zoomClientId.key)?.enable();
+			this.formGroup.get(this.zoomClientSecret.key)?.enable();
+		} else {
+			this.formGroup.get(this.zoomApiLink.key)?.disable();
+			this.formGroup.get(this.zoomClientId.key)?.disable();
+			this.formGroup.get(this.zoomClientSecret.key)?.disable();
 		}
 	}
 

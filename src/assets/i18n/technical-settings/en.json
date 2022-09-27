@@ -93,7 +93,10 @@
         "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "company_name":"Company Name",
-        "company_website":"Company Website"
-
+        "company_website":"Company Website",
+        "zoom_api_link":"Zoom Api Link",
+        "zoom_client_id":"Zoom Client Id",
+        "zoom_secret_id":"Zoom Secret Id",
+        "zoom_enabled":"Enabled"
     }
 }

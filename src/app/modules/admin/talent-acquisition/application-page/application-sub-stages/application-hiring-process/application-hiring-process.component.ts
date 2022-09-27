@@ -95,6 +95,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
 	msalAuthSubscription!: Subscription;
+	zoomAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
@@ -533,6 +534,36 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				Object.keys(this.selectedDates).length)
 		) {
 			const formValue = this.interviewForm.value;
+			if (true) {
+				if (this.zoomAuthSubscription) {
+					this.zoomAuthSubscription.unsubscribe();
+				}
+				this.zoomAuthSubscription = this.authService
+					.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id)
+					.subscribe(
+						(response: { code: string }) => {
+							console.log(response.code);
+							this.authService
+								.sendZoomCodeAuth(
+									response.code,
+									this.websiteSettings.zoom_settings.required_fields.client_id,
+									this.websiteSettings.zoom_settings.required_fields.client_secret,
+								)
+								.subscribe((data: any) => {
+									console.log(data);
+									formValue.access_token = data.access_token;
+									this.submitInviteInterview(formValue);
+								});
+						},
+						error => {
+							console.log(error);
+							this.toastService.show(error?.message, {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+			}
 			if (
 				this.websiteSettings?.msteams_settings?.enabled &&
 				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
