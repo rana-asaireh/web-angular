@@ -125,15 +125,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		setTimeout(() => {
 			this.currentUserObject = this.currentUserService.getUserData().user;
 			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-			this.isOfficerAndCanApprove =
-				(this.item.document ||
-					this.item.two_way_upload ||
-					this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
-				this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
+			this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
 					...this.item.input_definition,
@@ -151,7 +148,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			} else if (this.isBayanatiGrade) {
 				this.loadBayanatiGradOptions();
 			}
-			this.loadWaitingMessage();
 		}, 1000);
 	}
 
@@ -532,6 +528,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (!this.editableMode) {
 			return false;
 		}
+		if (!this.item.can_confirm?.length) {
+			// If no approvers are stored dont show button
+			return false;
+		}
 		const officerApproversTurn = this.item?.officer_approvers?.some(
 			officer => officer._id === this.currentUserObject?._id,
 		);
@@ -577,7 +577,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return false;
 			}
 
-			return this.isCurrentUserCanConfirm();
+			return this.isCurrentUserCanConfirm() && !!this.item?.input_definition?.answer;
 		}
 
 		return false;
@@ -589,10 +589,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.item?.can_confirm?.length &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
-			let jobSeekerCanConfirm = false;
-			this.item?.can_confirm?.some(item => {
-				jobSeekerCanConfirm = item === IN_CHARGE.CANDIDATE;
-			});
+			const jobSeekerCanConfirm = this.item?.can_confirm?.some(item => item === IN_CHARGE.CANDIDATE);
 			if (jobSeekerCanConfirm) {
 				const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 				return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;

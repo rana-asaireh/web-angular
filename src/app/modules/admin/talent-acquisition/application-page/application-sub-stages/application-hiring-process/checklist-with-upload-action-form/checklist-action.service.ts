@@ -117,7 +117,8 @@ export class ChecklistActionService {
 				checklist.actions[0]?.file ||
 				checklist.actions[0]?.input_definition.dynamic_document) &&
 				(checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
-					checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED))
+					checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED ||
+					!checklist.checklist.can_confirm?.length))
 		);
 	};
 }
