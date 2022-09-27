@@ -1,4 +1,4 @@
-<div class="d-flex">
+<div class="d-flex align-items-start">
 	<div class="d-flex flex-column justify-content-center align-items-center">
 		<div
 			*ngIf="applicantAvatar && !applicantAvatar.includes('undefined')"
@@ -34,11 +34,11 @@
 		<span class="text-body">
 			{{ jobSeekerData?.registration_form?.name }}
 		</span>
-		<span *ngIf="jobSeekerData.created_at" class="text-body">
+		<span *ngIf="jobSeekerData.created_at" class="fs-14">
 			{{ 'job_seeker.registration_date' | translate }}:
 			{{ jobSeekerData.created_at | localizedDate: 'd MMM, y' }}
 		</span>
-		<span *ngIf="jobSeekerData.last_login_date" class="text-body">
+		<span *ngIf="jobSeekerData.last_login_date" class="fs-14">
 			{{ 'job_seeker.last_seen' | translate }}:
 			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}
 		</span>
@@ -61,9 +61,7 @@
 				{{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>
-		<span
-			class="flex-auto-basis px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius text-primary text-capitalize text-center"
-		>
+		<span class="flex-auto-basis mt-1 fs-14 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
 		</span>
 	</div>

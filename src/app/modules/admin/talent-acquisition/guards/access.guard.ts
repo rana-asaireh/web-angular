@@ -52,9 +52,12 @@ export class AccessGuard implements CanActivate {
 	}
 
 	checkRecruiters(recruiters: any[]): boolean {
-		// if the user is a recruiter check if they are assigned for this job
-		if (!recruiters.length) {
-			// if no recruiters assigned, allow all recruiters to access
+		// if the user is a recruiter check if they are assigned for this job or has permission to see all jobs
+		if (
+			!recruiters.length ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS)
+		) {
+			// if no recruiters assigned or the recruiter has permission to see all jobs, allow recruiters to access
 			return true;
 		}
 		const rec = recruiters.find(recruiter => {

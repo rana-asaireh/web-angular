@@ -152,7 +152,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 						},
 					);
 					setTimeout(() => {
-						this.router.navigate(['/admin/form-builder/fields-builder']);
+						this.router.navigate(['/system-admin/form-builder/fields-builder']);
 					}, REDIRECT_AFTER_TIME);
 				},
 				() => {
@@ -182,7 +182,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 						},
 					);
 					setTimeout(() => {
-						this.router.navigate(['/admin/form-builder/fields-builder']);
+						this.router.navigate(['/system-admin/form-builder/fields-builder']);
 					}, REDIRECT_AFTER_TIME);
 				},
 				() => {
