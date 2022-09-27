@@ -97,6 +97,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobRecruiters: Admin[] = [];
 	today = new Date();
 	filterByOrg = false;
+	hideSalaryScale = false;
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -197,6 +198,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	});
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
+	orgStructureVisibilityLevels: Checkbox[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
@@ -247,6 +249,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		}),
 	};
+
 	extraDetailsFields: JobPostField[] = [
 		{
 			key: 'jobType',
@@ -987,6 +990,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	language = LANGUAGE.EN;
 	targetedOrgStructureEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
+	enableVisibiltyBoxOrgStructureUnits = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1066,8 +1070,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.hideSalaryScale = websiteSettings.hide_salary_scale;
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
+			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
 		});
 	}
 
@@ -1457,6 +1463,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
 			this.loadCountryCities(1, true);
 		}
+
+		if (
+			this.hideSalaryScale &&
+			this.currentUserService?.isHiringManager() &&
+			!this.currentUserService?.isRecruiter() &&
+			!this.currentUserService?.isSuperAdmin()
+		) {
+			const monthlySalaryRange = this.extraDetailsFields.find(extraDetailsField => {
+				return extraDetailsField.groupLabel === 'monthly_salary_range';
+			});
+
+			if (monthlySalaryRange) {
+				monthlySalaryRange.children = [];
+				monthlySalaryRange.visibilityField = 'false';
+			}
+		}
 	}
 
 	assignOrgStructure(): void {
@@ -1726,12 +1748,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	addLevelsFormGroup(): void {
 		if (this.selectedOrgStructure) {
-			// delete all orgStructureLevel controls
+			// delete all orgStructureLevel and orgStructureVisibilityLevels controls
+			this.form.removeControl('orgStructureVisibilityLevels');
 			this.form.removeControl('orgStructureLevels');
 			// add level controls from the new selected ogr structure
 			this.orgStructureLevelSchemas = [];
+			this.orgStructureVisibilityLevels = [];
+			const visiblityFormGroup = {};
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach((level, index) => {
+				const orgStructureVisibilityUnit = new Checkbox({
+					key: this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level),
+					label: 'man_power_plan.is_visible_on_job_seeker_side',
+					value: false,
+					config: {
+						labelClasses: 'mx-0 ',
+						hideTopLabel: true,
+						isSwitch: true,
+						switchSize: 'sm',
+					},
+				});
+
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
@@ -1751,13 +1788,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							  })
 							: [],
 				});
+
+				this.orgStructureVisibilityLevels.push(orgStructureVisibilityUnit);
 				this.orgStructureLevelSchemas.push(schema);
+
+				visiblityFormGroup[
+					this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level)
+				] = this.inputsGenerator.generateFormControl(orgStructureVisibilityUnit);
+
 				formGroup[
 					this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
+
 			const levelsFormControlsGroup = this.fb.group(formGroup);
+			const visibiltyLevelsFormControlsGroup = this.fb.group(visiblityFormGroup);
+
 			this.form.addControl('orgStructureLevels', levelsFormControlsGroup);
+			this.form.addControl('orgStructureVisibilityLevels', visibiltyLevelsFormControlsGroup);
 		}
 	}
 
@@ -1846,6 +1894,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	get orgStructureLevelHiringManagers(): FormGroup {
 		return this.form.controls.orgStructureLevelHiringManagers as FormGroup;
+	}
+
+	get visibilityOrgStructureLevels(): FormGroup {
+		return this.form.controls.orgStructureVisibilityLevels as FormGroup;
 	}
 
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
@@ -2777,7 +2829,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			});
 	}
-	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date) {
+	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date): void {
 		if (schema && schema.validation) {
 			schema.validation.min = {
 				day: date.getDate(),
