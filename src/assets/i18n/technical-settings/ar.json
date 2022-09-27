@@ -88,6 +88,8 @@
         "evaluation_form_settings":"اعدادات نموذج التقييم",
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
-        "company_website":"موقع الشركة الالكتروني"
+        "company_website":"موقع الشركة الالكتروني",
+        "interview_evaluation_approval_enabled": "تفعيل الموافقة على التقييمات",
+        "can_fill_evaluation_before_time": "يستطيع ملئ التقييم قبل وقت المقابلة"
     }
 }

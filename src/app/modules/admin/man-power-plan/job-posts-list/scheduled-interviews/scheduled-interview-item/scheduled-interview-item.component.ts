@@ -73,7 +73,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 		this.checkPermissions();
 		this.formatInterviewerStr();
-		this.getInterviewTime();
 		this.loadWebsiteSettings();
 	}
 
@@ -84,6 +83,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 			this.websiteSettings = websiteSettings;
 			this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+			this.getInterviewTime();
 		});
 	}
 
@@ -119,7 +119,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
-		if (this.interviewDate < now && !this.evaluationFilled) {
+		if (
+			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
+			!this.evaluationFilled
+		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 		} else if (this.interviewDate >= now) {
