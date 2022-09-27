@@ -103,7 +103,7 @@ export class StagesV2Component implements OnInit {
 	jobsStagesSchema = jobsStagesSchema;
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
-
+	lang!: string;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -125,7 +125,7 @@ export class StagesV2Component implements OnInit {
 				this.getJobDetails(this.jobId);
 			}
 		});
-
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParams.subscribe(_ => {
 			this.getApplicantsList(this.jobId, '', this.dynamicFilterService.pagination.page);
 		});

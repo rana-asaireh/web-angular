@@ -64,7 +64,7 @@ export class UsersListComponent implements OnInit {
 			options: [],
 		},
 	];
-
+	currentLang!: string;
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -80,10 +80,10 @@ export class UsersListComponent implements OnInit {
 		if (routerStatus && routerAction) {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
-
 		this.loadUsers();
 		this.initFilters();
 		this.initRoles();
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	loadUsers(): void {
@@ -214,10 +214,9 @@ export class UsersListComponent implements OnInit {
 	}
 
 	showFixedRoleDescription(role: Role): void {
-		const currentLang = this.translateService.currentLang.toUpperCase();
 		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.header = this.translateService.instant('settings.roles.description');
-		modal.componentInstance.body = role.translations?.[currentLang]?.description;
+		modal.componentInstance.body = role.translations?.[this.currentLang]?.description;
 		modal.result.then(
 			() => {},
 			() => {},
