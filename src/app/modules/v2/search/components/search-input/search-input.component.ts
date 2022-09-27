@@ -22,7 +22,7 @@ export class SearchInputComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputValue = '';
 	@Output() resetSearch = new EventEmitter();
-	@Output() searchSubmitted = new EventEmitter();
+	@Output() submitSearch = new EventEmitter();
 
 	constructor() {}
 

@@ -1,5 +1,9 @@
 {
     "fields_list": {
+        "shared_jobs": "Shared Jobs",
+        "shared_applications": "Shared Applications",
+        "employees": "Employees",
+        "shared_documents": "Shared Documents",
         "show_more": "Show More",
         "show_less": "Show Less",
         "budget_vacancies": "Budget Vacancies",

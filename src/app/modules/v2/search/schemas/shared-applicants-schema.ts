@@ -476,11 +476,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
+				config: { hideTopLabel: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -501,29 +497,6 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 			},
-			// this section do not return with api aggregations
-			// {
-			// 	key: 'performance_measurement',
-			// 	label: 'Performance Measurement',
-			// 	filter_inputs: [
-			// 		{
-			// 			config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-			// 			key: 'from',
-			// 			label: 'From',
-			// 			options: [],
-			// 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			// 			answer: [],
-			// 		},
-			// 		{
-			// 			config: { show_filter_as: INPUT_BUILDER_TYPES.TEXT_INPUT },
-			// 			key: 'to',
-			// 			label: 'To',
-			// 			options: [],
-			// 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-			// 			answer: [],
-			// 		},
-			// 	],
-			// },
 		],
 	},
 	{

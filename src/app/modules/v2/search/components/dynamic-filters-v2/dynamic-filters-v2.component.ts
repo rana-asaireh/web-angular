@@ -1,10 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { ActivatedRoute, Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { EXTENDED_INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
-import { DynamicFiltersV2Service } from '@v2/search/services/dynamic-filters-v2.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-dynamic-filters-v2',
@@ -21,25 +20,24 @@ export class DynamicFiltersV2Component {
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	sliderInitialValues = SLIDER_INITIAL_VALUES;
 
-	constructor(
-		private dynamicFilterService: DynamicFiltersV2Service,
-		private router: Router,
-		private activatedRoute: ActivatedRoute,
-	) {}
+	constructor(private dynamicFilterService: FiltersV2Service) {}
 
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
-		this.updateRoute({ key: $event.input.key, value: yearMonthDay($event.event.date) });
+		this.dynamicFilterService.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
 	}
 
 	dropDownUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.updateRoute({ key: $event.event.input.key, value: $event.event.id ? $event.event.id : null });
+		this.dynamicFilterService.submitSearch({
+			key: $event.event.input.key,
+			value: $event.event.id ? $event.event.id : null,
+		});
 	}
 
 	checkboxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.updateRoute({
+		this.dynamicFilterService.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
 		});
@@ -47,7 +45,7 @@ export class DynamicFiltersV2Component {
 
 	phoneUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.updateRoute({
+		this.dynamicFilterService.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event.control.value ? $event.event.control.value : null,
 		});
@@ -55,7 +53,7 @@ export class DynamicFiltersV2Component {
 
 	sliderRangeUpdated($event: any, input: DynamicInput): void {
 		this.setLatestActiveFilter(input.key);
-		this.updateRoute({
+		this.dynamicFilterService.submitSearch({
 			key: '',
 			value: {
 				[input.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
@@ -67,21 +65,9 @@ export class DynamicFiltersV2Component {
 
 	textBoxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
-		this.updateRoute({
+		this.dynamicFilterService.submitSearch({
 			key: $event.input.key,
 			value: $event.event.control.value ? $event.event.control.value : null,
-		});
-	}
-
-	updateRoute(query: { key: string; value?: any; type?: string }): void {
-		const queryParamsValue = query.value;
-		this.router.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams:
-				query.type === this.queryKeyTypes.RANGE ? { ...queryParamsValue } : { [query.key]: queryParamsValue },
-			queryParamsHandling: 'merge',
-			skipLocationChange: false,
-			replaceUrl: true,
 		});
 	}
 

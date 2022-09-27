@@ -485,11 +485,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
+				config: { hideTopLabel: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [

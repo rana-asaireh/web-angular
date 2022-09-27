@@ -1,5 +1,9 @@
 {
     "fields_list": {
+        "shared_jobs": "الوظائف المشاركة",
+        "shared_applications": "الطلبات المشاركة",
+        "employees": "الموظفين",
+        "shared_documents": "الوثائق المشاركة",
         "completed": "مكتمل",
         "schedualed": "مجدول",
         "show_more": "المزيد",

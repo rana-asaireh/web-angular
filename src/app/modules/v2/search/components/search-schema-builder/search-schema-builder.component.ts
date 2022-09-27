@@ -4,11 +4,11 @@ import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { CONTROLLER_TYPES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
+import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { DynamicFiltersV2Service } from '@v2/search/services/dynamic-filters-v2.service';
-import { SharedV2Service } from '@v2/search/services/shared-v2.service';
-
+import { OrgStructure } from '@shared/models/org-structure';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 @Component({
 	selector: 'hyr-search-schema-builder',
 	templateUrl: './search-schema-builder.component.html',
@@ -39,7 +39,6 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	});
 	searchInputValue = '';
 	formGroup: FormGroup = new FormGroup({});
-	showMoreOptionsFlag = false;
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
 	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
@@ -47,13 +46,13 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	EXTENDE_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 
 	constructor(
-		private dynamicFiltersService: DynamicFiltersV2Service,
+		public dynamicFiltersService: FiltersV2Service,
+		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
-		private sharedV2Service: SharedV2Service,
 	) {}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.sharedV2Service.setSearchInputValue();
+		this.searchInputValue = this.dynamicFiltersService.setSearchInputValue();
 		this.expandedPanelsIds = [];
 
 		if (this.resetCandidateSearch) {
@@ -72,35 +71,37 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);
+				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData.aggregations) {
-					this.dynamicFiltersService.appendSelectedFiltersValues(filterInput, this.route);
-					filterInput.keyReference = Math.random();
-					return;
+					if (filter.key === 'interviews' && filterInput.key === 'org_structure') {
+						this.loadOrgStructures('', filterInput);
+					}
+					this.dynamicFiltersService.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
-					this.dynamicFiltersService.appendSelectedFiltersValues(filterInput, this.route);
+					this.dynamicFiltersService.fillFilterAnswers(filterInput, this.route);
 					if (
 						this.dynamicFiltersService.latestActiveFilter &&
 						filterInput.key === this.dynamicFiltersService.latestActiveFilter
 					) {
-						const innerAggregation = this.dynamicFiltersService.allAggregations?.[filterInput.key];
-						if (innerAggregation) {
-							this.handleFilterOptionsTypes(innerAggregation, filterInput);
+						const activeFilterAggregation = this.dynamicFiltersService.allAggregations?.[filterInput.key];
+						if (activeFilterAggregation) {
+							this.handleFilterOptionsTypes(activeFilterAggregation, filterInput);
 						}
-					} else {
-						if (aggregation) {
-							this.handleFilterOptionsTypes(aggregation, filterInput);
-						}
+					} else if (aggregation) {
+						this.handleFilterOptionsTypes(aggregation, filterInput);
 					}
-				}
 
-				this.dynamicFiltersService.handleCachedOptions(filterInput);
+					// must be under => to DISCUSS
+					this.dynamicFiltersService.filterOptionsCountController(filterInput);
+				}
+				filterInput.isShowMore = false;
 				filterInput.keyReference = Math.random();
 			});
 		});
 	}
 
-	handleFilterOptionsTypes(aggregation: any, filterInput: DynamicInput): void {
+	handleFilterOptionsTypes(aggregation: Aggregations, filterInput: DynamicInput): void {
 		if (!aggregation.value && aggregation.buckets?.length === 0) {
 			filterInput.options = [];
 		}
@@ -137,12 +138,12 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	}
 
 	showMoreHandler(section: DynamicInput, filter: FiltersSchema): void {
-		this.showMoreOptionsFlag = !this.showMoreOptionsFlag;
+		section.isShowMore = !section.isShowMore;
 		this.searchSchema.map(schemaFilter => {
 			if (schemaFilter.key === filter.key) {
 				schemaFilter.filter_inputs.map(filterSection => {
 					if (filterSection.key === section.key) {
-						if (this.showMoreOptionsFlag) {
+						if (section.isShowMore) {
 							filterSection.options = filterSection.config.cachedOptions;
 						} else {
 							filterSection.options = filterSection.options.slice(0, 7);
@@ -155,7 +156,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	}
 
 	getDynamicFilterFields(): void {
-		this.dynamicFiltersService.getFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
+		this.dynamicFiltersService.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
 			data.map(dynamicFilter => {
 				dynamicFilter.config = {
 					...dynamicFilter.config,
@@ -163,7 +164,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
-				this.dynamicFiltersService.appendSelectedFiltersValues(dynamicFilter, this.route);
+				this.dynamicFiltersService.fillFilterAnswers(dynamicFilter, this.route);
 				const dyFilter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
@@ -177,11 +178,25 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	}
 
 	searchSubmit(event: FormGroup): void {
-		this.sharedV2Service.searchSubmit(event);
+		this.dynamicFiltersService.submitSearch({ key: 'term', value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {
 		this.formGroup.reset();
 		this.resetSearch.emit(event);
+	}
+
+	loadOrgStructures(name = '', filterInput: DynamicInput): void {
+		this.orgStructureService.getAll({ name }).subscribe(data => {
+			filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
+				return {
+					_id: orgStructure._id,
+					label: orgStructure.name,
+					key: orgStructure._id,
+					option: orgStructure.name,
+				};
+			});
+			filterInput.keyReference = Math.random();
+		});
 	}
 }

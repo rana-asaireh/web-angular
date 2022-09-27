@@ -62,7 +62,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				key: 'org_structure',
 				label: 'org_structure',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
 			},
 			{

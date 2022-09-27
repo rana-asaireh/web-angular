@@ -1,9 +1,8 @@
 <form [formGroup]="formGroup" class="d-flex align-items-end">
 	<hyr-form-input [input]="inputSchema" [form]="formGroup" class="mx-1 w-100"></hyr-form-input>
-
 	<hyr-button
 		type="submit"
-		(clicked)="searchSubmitted.emit(formGroup)"
+		(clicked)="submitSearch.emit(formGroup)"
 		classes="btn-primary material-icons"
 		class="mb-1"
 		icon="search"

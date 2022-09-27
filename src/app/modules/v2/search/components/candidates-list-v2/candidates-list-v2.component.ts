@@ -9,7 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { SharedV2Service } from '@v2/search/services/shared-v2.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -67,7 +67,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
-		private sharedV2Service: SharedV2Service,
+		private dynamicFiltersService: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -79,15 +79,15 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.sharedV2Service.setSearchInputValue();
+		this.searchInputValue = this.dynamicFiltersService.setSearchInputValue();
 	}
 
 	searchSubmit(event: FormGroup): void {
-		this.sharedV2Service.searchSubmit(event);
+		this.dynamicFiltersService.submitSearch({ key: 'term', value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {
-		this.sharedV2Service.reset(event);
+		this.dynamicFiltersService.resetFilters(event);
 		this.resetCandidateSearch = true;
 		this.resetSearch.emit(true);
 	}

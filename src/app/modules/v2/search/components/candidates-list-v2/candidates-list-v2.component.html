@@ -8,7 +8,7 @@
 			[formGroup]="searchInputFormGroup"
 			[inputSchema]="inputSchema"
 			[inputValue]="searchInputValue"
-			(searchSubmitted)="searchSubmit($event)"
+			(submitSearch)="searchSubmit($event)"
 			(resetSearch)="reset($event)"
 		></hyr-search-input>
 		<div *ngIf="candidates" class="text-headings mt-2">

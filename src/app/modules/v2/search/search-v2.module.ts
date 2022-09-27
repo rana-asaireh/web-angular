@@ -10,6 +10,7 @@ import { SearchInputComponent } from './components/search-input/search-input.com
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CandidateSearchV2Component } from './components/candidate-search-v2/candidate-search-v2.component';
 import { CandidatesListV2Component } from './components/candidates-list-v2/candidates-list-v2.component';
+import { FoldersDetailsV2Component } from './components/folders-details-v2/folders-details-v2.component';
 
 @NgModule({
 	declarations: [
@@ -18,6 +19,7 @@ import { CandidatesListV2Component } from './components/candidates-list-v2/candi
 		SearchSchemaBuilderComponent,
 		DynamicFiltersV2Component,
 		SearchInputComponent,
+		FoldersDetailsV2Component,
 	],
 	imports: [
 		CommonModule,

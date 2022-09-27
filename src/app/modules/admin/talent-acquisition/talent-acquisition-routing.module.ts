@@ -1,4 +1,3 @@
-import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
@@ -13,8 +12,9 @@ import { CandidateProfileGuard } from './guards/candidate-profile.guard';
 import { SuggestedCandidatesGuard } from './guards/suggested-candidates.guard';
 import { ApplicantAnalysisGuard } from './guards/applicant-analysis.guard';
 import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
-import { CandidateSearchV2Component } from '../../v2/search/components/candidate-search-v2/candidate-search-v2.component';
-import { StagesV2Component } from '@v2/jobs/stages-v2/stages-v2.component';
+import { CandidateSearchV2Component } from '@v2/search/components/candidate-search-v2/candidate-search-v2.component';
+import { StagesV2Component } from '@v2/jobs-v2/stages-v2/stages-v2.component';
+import { FoldersDetailsV2Component } from '@v2/search/components/folders-details-v2/folders-details-v2.component';
 
 const routes: Routes = [
 	{
@@ -23,7 +23,7 @@ const routes: Routes = [
 		canActivate: [SuggestedCandidatesGuard],
 	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
-	{ path: 'folders/:id', component: FoldersDetailsComponent, canActivate: [FoldersListGuard] },
+	{ path: 'folders/:id', component: FoldersDetailsV2Component, canActivate: [FoldersListGuard] },
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesV2Component },
 	{

@@ -1,7 +1,7 @@
 <div class="bg-white border">
 	<div *ngIf="isSearchInputVisible" class="p-2">
 		<hyr-search-input
-			(searchSubmitted)="searchSubmit($event)"
+			(submitSearch)="searchSubmit($event)"
 			(resetSearch)="reset($event)"
 			[formGroup]="searchInputFormGroup"
 			[inputSchema]="inputSchema"
@@ -26,12 +26,15 @@
 					<ng-template ngbPanelContent>
 						<hyr-dynamic-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-dynamic-filters-v2>
 						<hyr-button
-							*ngIf="section?.options?.length > 6 && section.type === INPUTS_TYPE_MULTIPLE_CHOICES"
+							*ngIf="
+								section?.config?.cachedOptions?.length > dynamicFiltersService.OPTIONS_LIMIT &&
+								section.type === INPUTS_TYPE_MULTIPLE_CHOICES
+							"
 							type="button"
 							classes="btn-sm btn-outline-primary text-headings p-2 m-3"
 							[id]="section.key"
 							(clicked)="showMoreHandler(section, filter)"
-							[label]="showMoreOptionsFlag ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'"
+							[label]="section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'"
 						></hyr-button>
 					</ng-template>
 				</ngb-panel>
