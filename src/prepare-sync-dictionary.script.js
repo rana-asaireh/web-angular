@@ -3,29 +3,35 @@ const fs = require('fs');
 const dir = fs.readdirSync(`${__dirname}/assets/i18n`);
 let en = '{';
 let ar = '{';
-dir.forEach(file => {
+dir.forEach((file, index) => {
 	if (fs.lstatSync(`${__dirname}/assets/i18n/${file}`).isDirectory()) {
 		let filenameEn = fs.readFileSync(`${__dirname}/assets/i18n/${file}/en.json`, {
 			encoding: 'utf8',
 		});
-
-		filenameEn = filenameEn.slice(1, -1);
-		filenameEn += ',';
+		filenameEnIndex = filenameEn.indexOf('{');
+		filenameEnLastIndex = filenameEn.lastIndexOf('}');
+		filenameEn = filenameEn.slice(undefined, filenameEnLastIndex);
+		filenameEn = filenameEn.slice(filenameEnIndex + 1);
+		if (index !== dir.length - 1) {
+			filenameEn += ',';
+		}
 		en += filenameEn;
 
 		let filenameAr = fs.readFileSync(`${__dirname}/assets/i18n/${file}/ar.json`, {
 			encoding: 'utf8',
 		});
-
-		filenameAr = filenameAr.slice(1, -1);
-		filenameAr += ',';
+		filenameArIndex = filenameAr.indexOf('{');
+		filenameArLastIndex = filenameAr.lastIndexOf('}');
+		filenameAr = filenameAr.slice(undefined, filenameArLastIndex);
+		filenameAr = filenameAr.slice(filenameArIndex + 1);
+		if (index !== dir.length - 1) {
+			filenameAr += ',';
+		}
 		ar += filenameAr;
 	}
 });
 
-en = en.slice(undefined, -1);
 en += '}';
-ar = ar.slice(undefined, -1);
 ar += '}';
 
 function prepareTranslationsForSync(translationsObj) {
