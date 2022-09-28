@@ -176,11 +176,11 @@ export class AuthService {
 				`https://zoom.us/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${window.location.origin}/assets/html/redirect.html`,
 			);
 			if (this.zoomChannel) {
-				this.zoomChannel.onmessage = (response: any) => {
-					if (response) {
+				this.zoomChannel.onmessage = (response: MessageEvent) => {
+					if (response.data) {
 						subscribe.next(response.data);
 					} else {
-						subscribe.error(response.data);
+						subscribe.error('interview.there_is_a_problem_with_zoom_code');
 					}
 					this.zoomChannel?.close();
 				};
@@ -416,7 +416,7 @@ export class AuthService {
 				apiPaths.auth.sendZoomCodeAuth,
 				{
 					code: zoomCode,
-					redirect_uri: 'http://localhost:8001/api/interview-slots/zoom-callback',
+					redirect_uri: `${window.location.origin}/assets/html/redirect.html`,
 				},
 			)
 			.pipe(data => {

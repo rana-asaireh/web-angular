@@ -561,7 +561,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							);
 						},
 						error => {
-							this.toastService.show(error?.message, {
+							this.toastService.show(this.translateService.instant(error), {
 								classname: 'bg-danger text-light',
 								delay: TOAST_DEFAULT_DELAY,
 							});

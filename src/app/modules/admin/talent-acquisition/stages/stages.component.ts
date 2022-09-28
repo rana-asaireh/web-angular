@@ -103,6 +103,7 @@ export class StagesComponent implements OnInit {
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	msalAuthSubscription!: Subscription;
+	zoomAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
@@ -857,6 +858,39 @@ export class StagesComponent implements OnInit {
 
 	doBulkInterview(data: any): void {
 		if (
+			this.websiteSettings?.zoom_settings?.enabled &&
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			if (this.zoomAuthSubscription) {
+				this.zoomAuthSubscription.unsubscribe();
+			}
+			this.zoomAuthSubscription = this.authService
+				.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id)
+				.subscribe(
+					code => {
+						this.authService.sendZoomCodeAuth(code).subscribe(
+							(result: {
+								data: {
+									access_token: string;
+									token_type: string;
+									expires_in: number;
+									scope: string;
+								};
+							}) => {
+								data.interview_details.access_token = result.data.access_token;
+								this.submitBulkInterview(data);
+							},
+						);
+					},
+					error => {
+						this.toastService.show(this.translateService.instant(error), {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
+		} else if (
 			this.websiteSettings?.msteams_settings?.enabled &&
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
