@@ -496,6 +496,8 @@ export class SettingsFormComponent implements OnInit {
 		},
 		validations: {
 			isFloat: true,
+			min: 1,
+			max: 50,
 		},
 	};
 
