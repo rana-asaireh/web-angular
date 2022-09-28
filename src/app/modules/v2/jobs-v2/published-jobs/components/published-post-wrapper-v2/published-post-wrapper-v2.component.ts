@@ -35,7 +35,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 		private modalService: NgbModal,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
-		public filterV2Service: FiltersV2Service,
+		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -51,7 +51,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	loadPublishedPosts(params = []): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
-				page: this.filterV2Service.pagination.page,
+				page: this.filtersV2Service.pagination.page,
 				...params,
 				...this.activatedRoute?.snapshot?.queryParams,
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
@@ -59,23 +59,23 @@ export class PublishedPostWrapperV2Component implements OnInit {
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
-				this.filterV2Service.allAggregations = data?.all_aggregations;
-				this.jobPostsList = this.filterV2Service.formatElasticHits(data.hits);
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.jobPostsList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.postCount = data?.hits?.total?.value;
-				this.filterV2Service.setPagination(
-					this.filterV2Service.pagination?.page,
+				this.filtersV2Service.setPagination(
+					this.filtersV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.filterV2Service.pagination.pageSize,
+					this.filtersV2Service.pagination.pageSize,
 				);
 			});
 	}
 
 	reset(event: FormGroup): void {
-		this.filterV2Service.resetFilters(event);
+		this.filtersV2Service.resetFilters(event);
 	}
 
 	changePage(event: number): void {
-		this.filterV2Service.changePage(event);
+		this.filtersV2Service.changePage(event);
 		this.loadPublishedPosts(this.params);
 	}
 

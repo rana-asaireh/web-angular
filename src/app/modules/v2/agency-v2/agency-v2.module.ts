@@ -7,7 +7,7 @@ import { AgenciesListV2Component } from './components/agencies-list-v2/agencies-
 import { AgencyModule } from '../../agency/agency.module';
 import { SharedJobsListV2Component } from './components/shared-jobs-list-v2/shared-jobs-list-v2.component';
 import { AgencyApplicationsListV2Component } from './components/agency-applications-list-v2/agency-applications-list-v2.component';
-import { AgencyV2Component } from './components/agency-v2/agency-v2.component';
+import { AgencyWrapperComponent } from './components/agency-wrapper/agency-wrapper.component';
 import { RouterModule } from '@angular/router';
 import { SharedJobUploadedCvsListV2Component } from './components/shared-job-uploaded-cvs-list-v2/shared-job-uploaded-cvs-list-v2.component';
 
@@ -16,7 +16,7 @@ import { SharedJobUploadedCvsListV2Component } from './components/shared-job-upl
 		AgenciesListV2Component,
 		SharedJobsListV2Component,
 		AgencyApplicationsListV2Component,
-		AgencyV2Component,
+		AgencyWrapperComponent,
 		SharedJobUploadedCvsListV2Component,
 	],
 	imports: [CommonModule, SearchV2Module, AgencyModule, SharedModule, NgbModule, RouterModule],

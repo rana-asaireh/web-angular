@@ -15,16 +15,16 @@ export class FiltersV2Component {
 	@Input() searchData!: DynamicInput;
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 
-	constructor(private filterV2Service: FiltersV2Service) {}
+	constructor(private filtersV2Service: FiltersV2Service) {}
 
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
-		this.filterV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
+		this.filtersV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
 	}
 
 	dropDownUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.filterV2Service.submitSearch({
+		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event.id ? $event.event.id : null,
 		});
@@ -32,7 +32,7 @@ export class FiltersV2Component {
 
 	checkboxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.filterV2Service.submitSearch({
+		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
 		});
@@ -40,7 +40,7 @@ export class FiltersV2Component {
 
 	phoneUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
-		this.filterV2Service.submitSearch({
+		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event.control.value ? $event.event.control.value : null,
 		});
@@ -48,25 +48,25 @@ export class FiltersV2Component {
 
 	sliderRangeUpdated($event: any, input: DynamicInput): void {
 		this.setLatestActiveFilter(input.key);
-		this.filterV2Service.submitSearch({
+		this.filtersV2Service.submitSearch({
 			key: '',
 			value: {
 				[input.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
 				[input.key + '_to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
 			},
-			type: this.filterV2Service.queryKeyTypes.RANGE,
+			type: this.filtersV2Service.queryKeyTypes.RANGE,
 		});
 	}
 
 	textBoxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
-		this.filterV2Service.submitSearch({
+		this.filtersV2Service.submitSearch({
 			key: $event.input.key,
 			value: $event.event.control.value ? $event.event.control.value : null,
 		});
 	}
 
 	setLatestActiveFilter(filterKey: string): void {
-		this.filterV2Service.latestActiveFilter = filterKey;
+		this.filtersV2Service.latestActiveFilter = filterKey;
 	}
 }

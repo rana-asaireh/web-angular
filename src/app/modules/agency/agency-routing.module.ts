@@ -7,7 +7,7 @@ import { ApplicationPageComponent } from '../admin/talent-acquisition/applicatio
 import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobDetailsComponent } from '../job-seeker/jobs/job-details/job-details.component';
 import { AgenciesListV2Component } from '@v2/agency-v2/components/agencies-list-v2/agencies-list-v2.component';
-import { AgencyV2Component } from '@v2/agency-v2/components/agency-v2/agency-v2.component';
+import { AgencyWrapperComponent } from '@v2/agency-v2/components/agency-wrapper/agency-wrapper.component';
 import { SharedJobsListV2Component } from '@v2/agency-v2/components/shared-jobs-list-v2/shared-jobs-list-v2.component';
 import { AgencyApplicationsListV2Component } from '@v2/agency-v2/components/agency-applications-list-v2/agency-applications-list-v2.component';
 import { AgencyEmployeesComponent } from './agency-employees/agency-employees.component';
@@ -18,7 +18,7 @@ const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
 	{
 		path: 'details/:id',
-		component: AgencyV2Component,
+		component: AgencyWrapperComponent,
 		canActivate: [IsAdminGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
@@ -36,7 +36,7 @@ const routes: Routes = [
 	{ path: 'upload-cv', component: UploadCvSubmitComponent, canActivate: [IsAgencyGuard] },
 	{ path: 'job-details/:id', component: JobDetailsComponent, canActivate: [IsAgencyGuard] },
 	{ path: 'application-details/:applicationId', component: ApplicationPageComponent, canActivate: [IsAgencyGuard] },
-	{ path: '', component: AgencyV2Component, canActivate: [IsAgencyGuard] },
+	{ path: '', component: AgencyWrapperComponent, canActivate: [IsAgencyGuard] },
 ];
 
 @NgModule({

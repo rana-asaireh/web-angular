@@ -27,11 +27,11 @@
 						<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
 						<hyr-button
 							*ngIf="
-								section?.config?.cachedOptions?.length > filterV2Service.OPTIONS_LIMIT &&
+								section?.config?.cachedOptions?.length > filtersV2Service.OPTIONS_LIMIT &&
 								section.type === INPUTS_TYPE_MULTIPLE_CHOICES
 							"
 							type="button"
-							classes="btn-sm btn-outline-primary text-headings p-2 m-3"
+							classes="btn-sm btn-outline-primary text-headings mx-4 mb-3"
 							[id]="section.key"
 							(clicked)="showMoreHandler(section, filter)"
 							[label]="section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'"

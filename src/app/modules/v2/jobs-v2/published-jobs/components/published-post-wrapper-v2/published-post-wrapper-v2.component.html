@@ -30,9 +30,9 @@
 			<hyr-pagination
 				*ngIf="jobPostsList && jobPostsList.totalPages > 1"
 				(valueChange)="changePage($event)"
-				[page]="filterV2Service.pagination.page"
-				[collectionSize]="filterV2Service.pagination.collectionSize"
-				[pageSize]="filterV2Service.pagination.pageSize"
+				[page]="filtersV2Service.pagination.page"
+				[collectionSize]="filtersV2Service.pagination.collectionSize"
+				[pageSize]="filtersV2Service.pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 				[maxSize]="5"
 			>

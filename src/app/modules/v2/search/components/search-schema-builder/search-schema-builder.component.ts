@@ -46,15 +46,16 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 
 	constructor(
-		public filterV2Service: FiltersV2Service,
+		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
 	) {}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.filterV2Service.setSearchInputValue();
+		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 		this.expandedPanelsIds = [];
 
+		// to reset form group form if the reset button action came from external component reset search trigger
 		if (this.resetCandidateSearch) {
 			this.formGroup.reset();
 		}
@@ -76,22 +77,22 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					if (filter.key === 'interviews' && filterInput.key === 'org_structure') {
 						this.loadOrgStructures('', filterInput);
 					}
-					this.filterV2Service.fillFilterAnswers(filterInput, this.route);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
-					this.filterV2Service.fillFilterAnswers(filterInput, this.route);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 					if (
-						this.filterV2Service.latestActiveFilter &&
-						filterInput.key === this.filterV2Service.latestActiveFilter
+						this.filtersV2Service.latestActiveFilter &&
+						filterInput.key === this.filtersV2Service.latestActiveFilter
 					) {
-						const activeFilterAggregation = this.filterV2Service.allAggregations?.[filterInput.key];
+						const activeFilterAggregation = this.filtersV2Service.allAggregations?.[filterInput.key];
 						if (activeFilterAggregation) {
 							this.handleFilterOptionsTypes(activeFilterAggregation, filterInput);
 						}
 					} else if (aggregation) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 					}
-					this.filterV2Service.filterOptionsCountController(filterInput);
+					this.filtersV2Service.filterOptionsCountController(filterInput);
 				}
 				filterInput.isShowMore = false;
 				filterInput.keyReference = Math.random();
@@ -125,7 +126,9 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		}
 	}
 
-	formatFilterOption(bucket: AggregationBucket): any {
+	formatFilterOption(
+		bucket: AggregationBucket,
+	): { label: string; _id: string; key: string; count: number; option: string } {
 		return {
 			label: bucket.value.buckets[0].key,
 			_id: bucket.key,
@@ -139,7 +142,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		section.isShowMore = !section.isShowMore;
 		this.searchSchema.forEach(schemaFilter => {
 			if (schemaFilter.key === filter.key) {
-				schemaFilter.filter_inputs.map(filterSection => {
+				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
 						if (section.isShowMore) {
 							filterSection.options = filterSection.config.cachedOptions;
@@ -154,7 +157,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	}
 
 	getDynamicFilterFields(): void {
-		this.filterV2Service.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
+		this.filtersV2Service.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
 			data.forEach(dynamicFilter => {
 				dynamicFilter.config = {
 					...dynamicFilter.config,
@@ -162,7 +165,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
-				this.filterV2Service.fillFilterAnswers(dynamicFilter, this.route);
+				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
@@ -176,7 +179,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	}
 
 	searchSubmit(event: FormGroup): void {
-		this.filterV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {

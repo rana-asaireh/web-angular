@@ -34,7 +34,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
-		public filterV2Service: FiltersV2Service,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -63,9 +63,9 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			this.searchData = data;
-			this.filterV2Service.allAggregations = data?.all_aggregations;
-			this.applicantsList = this.filterV2Service.formatElasticHits(data.hits);
-			this.filterV2Service.setPagination(
+			this.filtersV2Service.allAggregations = data?.all_aggregations;
+			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
+			this.filtersV2Service.setPagination(
 				this.applicantsList.page,
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
@@ -74,11 +74,11 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	}
 
 	changePage(page: number): void {
-		this.filterV2Service.changePage(page);
+		this.filtersV2Service.changePage(page);
 		this.getApplicantsList(page, this.urlParams);
 	}
 
 	reset(event: FormGroup): void {
-		this.filterV2Service.resetFilters(event);
+		this.filtersV2Service.resetFilters(event);
 	}
 }

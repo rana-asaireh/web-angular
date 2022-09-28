@@ -15,11 +15,11 @@ import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
 
 @Component({
-	selector: 'hyr-agency-v2',
-	templateUrl: './agency-v2.component.html',
-	styleUrls: ['./agency-v2.component.scss'],
+	selector: 'hyr-agency-wrapper',
+	templateUrl: './agency-wrapper.component.html',
+	styleUrls: ['./agency-wrapper.component.scss'],
 })
-export class AgencyV2Component implements OnInit {
+export class AgencyWrapperComponent implements OnInit {
 	agency!: Agency;
 	agencyStatistics!: AgencyStatistics;
 	agencyId = '';

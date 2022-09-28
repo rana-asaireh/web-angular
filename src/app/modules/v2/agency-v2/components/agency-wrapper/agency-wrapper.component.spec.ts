@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AgencyV2Component } from './agency-v2.component';
+import { AgencyWrapperComponent } from './agency-wrapper.component';
 
-describe('AgencyV2Component', () => {
-	let component: AgencyV2Component;
-	let fixture: ComponentFixture<AgencyV2Component>;
+describe('AgencyWrapperComponent', () => {
+	let component: AgencyWrapperComponent;
+	let fixture: ComponentFixture<AgencyWrapperComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [AgencyV2Component],
+			declarations: [AgencyWrapperComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(AgencyV2Component);
+		fixture = TestBed.createComponent(AgencyWrapperComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

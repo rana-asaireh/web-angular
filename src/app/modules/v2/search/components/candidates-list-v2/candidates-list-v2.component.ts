@@ -68,7 +68,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
-		private filterV2Service: FiltersV2Service,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -80,15 +80,15 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.filterV2Service.setSearchInputValue();
+		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 	}
 
 	searchSubmit(event: FormGroup): void {
-		this.filterV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {
-		this.filterV2Service.resetFilters(event);
+		this.filtersV2Service.resetFilters(event);
 		this.resetCandidateSearch = true;
 		this.resetSearch.emit(true);
 	}

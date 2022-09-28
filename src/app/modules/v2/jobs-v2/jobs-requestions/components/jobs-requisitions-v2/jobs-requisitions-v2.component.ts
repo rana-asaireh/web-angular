@@ -58,7 +58,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
-		public filterV2Service: FiltersV2Service,
+		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
 	) {}
@@ -109,7 +109,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	}
 
 	reset(event: FormGroup): void {
-		this.filterV2Service.resetFilters(event);
+		this.filtersV2Service.resetFilters(event);
 	}
 
 	initRoles(): void {
@@ -163,20 +163,20 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
-				page: this.filterV2Service.pagination.page,
+				page: this.filtersV2Service.pagination.page,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
-				this.filterV2Service.allAggregations = data?.all_aggregations;
-				this.jobPostList = this.filterV2Service.formatElasticHits(data.hits);
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
 				if (this.selectAllJobs) {
 					this.setAllSelected();
 				}
-				this.filterV2Service.setPagination(
-					this.filterV2Service.pagination?.page,
+				this.filtersV2Service.setPagination(
+					this.filtersV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.filterV2Service.pagination.pageSize,
+					this.filtersV2Service.pagination.pageSize,
 				);
 			});
 	}
@@ -189,7 +189,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filterV2Service.changePage(event);
+		this.filtersV2Service.changePage(event);
 		this.loadPosts();
 	}
 
@@ -206,7 +206,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 
 	resetFormData(): void {
 		this.params = [];
-		this.filterV2Service.pagination.page = 1;
+		this.filtersV2Service.pagination.page = 1;
 		this.selectAllJobs = false;
 	}
 
