@@ -160,7 +160,7 @@ export class AuthService {
 		});
 	}
 
-	zoomAuth(clientId: string): Observable<{ code: string }> {
+	zoomAuth(clientId: string): Observable<string> {
 		try {
 			this.zoomChannel = new BroadcastChannel('zoom');
 		} catch (error) {
@@ -415,7 +415,8 @@ export class AuthService {
 			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
 				apiPaths.auth.sendZoomCodeAuth,
 				{
-					zoomCode,
+					code: zoomCode,
+					redirect_uri: 'http://localhost:8001/api/interview-slots/zoom-callback',
 				},
 			)
 			.pipe(data => {

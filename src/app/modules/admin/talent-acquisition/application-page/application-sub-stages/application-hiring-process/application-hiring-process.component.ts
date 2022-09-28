@@ -545,22 +545,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.zoomAuthSubscription = this.authService
 					.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id)
 					.subscribe(
-						(response: { code: string }) => {
-							this.authService
-								.sendZoomCodeAuth(response.code)
-								.subscribe(
-									(result: {
-										data: {
-											access_token: string;
-											token_type: string;
-											expires_in: number;
-											scope: string;
-										};
-									}) => {
-										formValue.access_token = result.data.access_token;
-										this.submitInviteInterview(formValue);
-									},
-								);
+						code => {
+							this.authService.sendZoomCodeAuth(code).subscribe(
+								(result: {
+									data: {
+										access_token: string;
+										token_type: string;
+										expires_in: number;
+										scope: string;
+									};
+								}) => {
+									formValue.access_token = result.data.access_token;
+									this.submitInviteInterview(formValue);
+								},
+							);
 						},
 						error => {
 							this.toastService.show(error?.message, {
