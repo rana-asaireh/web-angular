@@ -253,7 +253,7 @@ export class JobPostSubmitService {
 			orgStructureLevels[this.getLevelControlName('orgStructureLevels', unit.level)] = unit._id;
 			orgStructureVisibilityLevels[
 				this.getLevelControlName('orgStructureVisibilityLevels', unit.level)
-			] = jobPost.hidden_fields?.org_structure_units.includes(unit._id);
+			] = !!jobPost.hidden_fields?.org_structure_units?.includes(unit._id);
 		});
 
 		// create approvers form groups values
