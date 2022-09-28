@@ -171,6 +171,10 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 			data.forEach((input: DynamicInput) => {
 				input.label = `fields_list.${input.label}`;
 				input.placeholder = `fields_list.${input.placeholder}`;
+				if (input.config) {
+					input.config.custom_hint = '';
+					input.config.custom_hint_variable = '';
+				}
 			});
 			Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string]) => {
 				const matchedField = data.find((field: DynamicInput) => {

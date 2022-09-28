@@ -4,6 +4,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { environment } from 'src/environments/environment';
 import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
+import { extractCookieValue } from '@shared/utilities/cookies';
 
 @Component({
 	selector: 'hyr-root',
@@ -15,12 +17,14 @@ export class AppComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
+		private phoneInputService: PhoneInputService,
 	) {}
 
 	ngOnInit(): void {
 		this.readLanguageFromUrl();
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
+		this.checkCountryCodeFromCookies();
 	}
 
 	readLanguageFromUrl(): void {
@@ -52,5 +56,16 @@ export class AppComponent implements OnInit {
 		recaptchaSrc.async = true;
 		recaptchaSrc.defer = true;
 		document.head.appendChild(recaptchaSrc);
+	}
+
+	checkCountryCodeFromCookies(): void {
+		const value = extractCookieValue('countryCode', 1);
+		if (!value) {
+			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
+				const expiryDate = new Date();
+				expiryDate.setMonth(expiryDate.getMonth() + 1);
+				document.cookie = `countryCode=${result.country};expires=${expiryDate.toUTCString()};path=/`;
+			});
+		}
 	}
 }

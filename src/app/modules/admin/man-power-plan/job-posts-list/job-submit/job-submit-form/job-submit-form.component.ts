@@ -97,6 +97,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobRecruiters: Admin[] = [];
 	today = new Date();
 	filterByOrg = false;
+	hideSalaryScale = false;
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -197,6 +198,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	});
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
+	orgStructureVisibilityLevels: Checkbox[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
@@ -247,6 +249,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		}),
 	};
+
 	extraDetailsFields: JobPostField[] = [
 		{
 			key: 'jobType',
@@ -300,6 +303,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				required: true,
 				min: generateDateObject(new Date()),
 			},
+			configs: { defaultEmpty: true },
 		},
 		{
 			key: 'countryOfTheJob',
@@ -527,7 +531,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isJoiningDateVisible',
 			children: [
-				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+				{
+					classes: 'col-md-7',
+					key: 'joiningDate',
+					placeHolder: 'joining_date',
+					validation: {
+						min: generateDateObject(new Date()),
+					},
+				},
 				{ classes: 'col-md-5', key: 'immediately' },
 			],
 			disabled: false,
@@ -851,6 +862,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplatesList: any;
 	jobQuestionsInfo!: { jobQuestionsList: JobQuestions; term: string };
 	jobExpiryDateSchema: InputBase | undefined;
+	jobJoiningDateSchema: InputBase | undefined;
 	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
@@ -978,6 +990,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	language = LANGUAGE.EN;
 	targetedOrgStructureEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
+	enableVisibiltyBoxOrgStructureUnits = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1057,8 +1070,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.hideSalaryScale = websiteSettings.hide_salary_scale;
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
+			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
 		});
 	}
 
@@ -1382,9 +1397,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
+
 				if (jobExpiryDate < new Date()) {
 					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
 				}
+			}
+			if (this.formInitialValue?.joiningDate) {
+				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
+				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
 			}
 
 			this.form.patchValue({
@@ -1442,6 +1462,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
 			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
 			this.loadCountryCities(1, true);
+		}
+
+		if (
+			this.hideSalaryScale &&
+			this.currentUserService?.isHiringManager() &&
+			!this.currentUserService?.isRecruiter() &&
+			!this.currentUserService?.isSuperAdmin()
+		) {
+			const monthlySalaryRange = this.extraDetailsFields.find(extraDetailsField => {
+				return extraDetailsField.groupLabel === 'monthly_salary_range';
+			});
+
+			if (monthlySalaryRange) {
+				monthlySalaryRange.children = [];
+				monthlySalaryRange.visibilityField = 'false';
+			}
 		}
 	}
 
@@ -1682,6 +1718,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelsObj[level._id].hiringManager = '';
 				this.orgStructureLevelsObj[level._id].approver = '';
 			});
+			this.orgStructureLevelSchemas = [];
+			this.orgStructureLevelHiringManagersSchemas = [];
+			this.orgStructureLevelApproverSchemas = [];
 			if (this.selectedOrgStructure) {
 				const params = [{ name: 'status', value: 'active' }];
 				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
@@ -1712,12 +1751,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	addLevelsFormGroup(): void {
 		if (this.selectedOrgStructure) {
-			// delete all orgStructureLevel controls
+			// delete all orgStructureLevel and orgStructureVisibilityLevels controls
+			this.form.removeControl('orgStructureVisibilityLevels');
 			this.form.removeControl('orgStructureLevels');
 			// add level controls from the new selected ogr structure
 			this.orgStructureLevelSchemas = [];
+			this.orgStructureVisibilityLevels = [];
+			const visiblityFormGroup = {};
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach((level, index) => {
+				const orgStructureVisibilityUnit = new Checkbox({
+					key: this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level),
+					label: 'man_power_plan.is_visible_on_job_seeker_side',
+					value: false,
+					config: {
+						labelClasses: 'mx-0 ',
+						hideTopLabel: true,
+						isSwitch: true,
+						switchSize: 'sm',
+					},
+				});
+
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
@@ -1737,13 +1791,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							  })
 							: [],
 				});
+
+				this.orgStructureVisibilityLevels.push(orgStructureVisibilityUnit);
 				this.orgStructureLevelSchemas.push(schema);
+
+				visiblityFormGroup[
+					this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level)
+				] = this.inputsGenerator.generateFormControl(orgStructureVisibilityUnit);
+
 				formGroup[
 					this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
+
 			const levelsFormControlsGroup = this.fb.group(formGroup);
+			const visibiltyLevelsFormControlsGroup = this.fb.group(visiblityFormGroup);
+
 			this.form.addControl('orgStructureLevels', levelsFormControlsGroup);
+			this.form.addControl('orgStructureVisibilityLevels', visibiltyLevelsFormControlsGroup);
 		}
 	}
 
@@ -1832,6 +1897,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	get orgStructureLevelHiringManagers(): FormGroup {
 		return this.form.controls.orgStructureLevelHiringManagers as FormGroup;
+	}
+
+	get visibilityOrgStructureLevels(): FormGroup {
+		return this.form.controls.orgStructureVisibilityLevels as FormGroup;
 	}
 
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
@@ -2566,7 +2635,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.controls.joiningDate.disable();
 			} else {
 				field.children = [
-					{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+					{
+						classes: 'col-md-7',
+						key: 'joiningDate',
+						placeHolder: 'joining_date',
+						validation: { min: this.form.get('jobStartDate')?.value },
+					},
 					{ classes: 'col-md-5 p-0', key: 'immediately' },
 				];
 				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
@@ -2628,19 +2702,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dateUpdated(event: any, field: JobPostField): void {
 		if (field.key === 'jobStartDate') {
 			const minDate = fromNgbDateToDate(event.date);
+			this.changeValidationMinOnSchema(this.jobJoiningDateSchema, minDate);
 			minDate.setDate(minDate.getDate() + 1);
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
-					? (this.jobExpiryDateSchema.validation.min = {
-							day: minDate.getDate(),
-							month: minDate.getMonth() + 1,
-							year: minDate.getFullYear(),
-					  })
-					: (this.jobExpiryDateSchema.validation.min = {
-							day: new Date().getDate(),
-							month: new Date().getMonth() + 1,
-							year: new Date().getFullYear(),
-					  });
+					? this.changeValidationMinOnSchema(this.jobExpiryDateSchema, minDate)
+					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date());
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
@@ -2668,6 +2735,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobRequestEndDateSchema = event;
 	}
 
+	jobJoiningDateSchemaCreated(event: any): void {
+		this.jobJoiningDateSchema = event;
+	}
 	get jobDescription(): AbstractControl {
 		return this.form.controls.jobDescription;
 	}
@@ -2761,5 +2831,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					};
 				});
 			});
+	}
+	changeValidationMinOnSchema(schema: InputBase | undefined, date: Date): void {
+		if (schema && schema.validation) {
+			schema.validation.min = {
+				day: date.getDate(),
+				month: date.getMonth() + 1,
+				year: date.getFullYear(),
+			};
+		}
 	}
 }

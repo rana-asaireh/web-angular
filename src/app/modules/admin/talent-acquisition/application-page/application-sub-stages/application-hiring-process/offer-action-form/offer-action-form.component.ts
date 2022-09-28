@@ -27,7 +27,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Output() offerApproved = new EventEmitter<boolean>();
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
-	isGenerateNewOfferDisabled = false;
+	isGenerateNewOfferDisabled = true;
+	isGeneratingNewOfferLabel = false;
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
 	stageToView!: Stage;
@@ -70,12 +71,14 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	offerSubmitted($event: any): void {
 		if (this.applicationId) {
 			this.isGenerateNewOfferDisabled = true;
+			this.isGeneratingNewOfferLabel = true;
 			if (!$event.salary_scale_units.length) {
 				$event.salary_scale_units.push(null);
 			}
 			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(
 				() => {
 					this.isGenerateNewOfferDisabled = false;
+					this.isGeneratingNewOfferLabel = false;
 					this.isGenerateNewOfferShown = false;
 					this.getApplicationOffers();
 
@@ -94,6 +97,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				},
 				() => {
 					this.isGenerateNewOfferDisabled = false;
+					this.isGeneratingNewOfferLabel = false;
 				},
 			);
 		}
@@ -126,7 +130,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 										return firstApprover.order - secondApprover.order;
 									},
 								);
-								if (this.activeOffer.approved_by_approvers === 1) {
+								if (
+									this.activeOffer.approved_by_approvers === 1 ||
+									!this.activeOffer.approvers.length
+								) {
 									this.isOfferApprovedByApprovers = true;
 								}
 								if (this.activeOffer.approved_by_jobseeker.approved === 1) {

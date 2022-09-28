@@ -4,8 +4,8 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { CategoryDictionaryItemsGetModel, Dictionary, DictionaryLanguage } from '@shared/models/dictionary.model';
-import * as en from 'src/assets/i18n/en.json';
-import * as ar from 'src/assets/i18n/ar.json';
+const en = require('src/assets/dist/en.json');
+const ar = require('src/assets/dist/ar.json');
 
 @Injectable({
 	providedIn: 'root',
@@ -65,8 +65,8 @@ export class DictionaryService {
 
 	syncTranslations(): Observable<any> {
 		const translations = {
-			en: this.prepareTranslationsForSync(en.default),
-			ar: this.prepareTranslationsForSync(ar.default),
+			en: this.prepareTranslationsForSync(en),
+			ar: this.prepareTranslationsForSync(ar),
 		};
 		return this.http.put(apiPaths.admin.dictionary.sync, translations).pipe(
 			map((data: any) => {

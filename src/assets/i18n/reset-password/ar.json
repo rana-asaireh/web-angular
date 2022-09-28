@@ -1,0 +1,13 @@
+{
+    "reset_password": {
+        "reset_password": "إعادة تعيين كلمة المرور",
+        "password": "كلمة المرور",
+        "confirm_password": "تأكيد كلمة المرور",
+        "change_password": "تغيير كلمة المرور",
+        "password_updated_successfully": "لقد تم تحديث كلمة المرور الخاصة بك بنجاح!",
+        "go_to_login": "انتقل إلى تسجيل الدخول",
+        "cancel": "إلغاء",
+        "reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة"
+
+    }
+}

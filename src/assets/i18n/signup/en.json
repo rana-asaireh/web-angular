@@ -1,0 +1,21 @@
+{ "signup": {
+    "first_name": "First Name",
+    "first_name_placeholder": "Enter First Name",
+    "last_name": "Last Name",
+    "last_name_placeholder": "Enter Last Name",
+    "email": "Email ID",
+    "email_placeholder": "Enter Email ID",
+    "password": "Password",
+    "password_placeholder": "Enter Password",
+    "confirm_password": "Confirm password",
+    "confirm_password_placeholder": "Enter Password Confirmation",
+    "heading_label": "Join as a jobseeker",
+    "signup": "Sign Up",
+    "already_have_account": "already have account?",
+    "cancel": "cancel",
+    "created_successfully": "your account has been created successfully, please check your email for the confirmation link",
+    "national_id": "National ID",
+    "national_id_placeholder": "Enter National ID",
+    "editor_ltr": "LTR",
+    "show_more": "Show More"
+}}

@@ -1,0 +1,5 @@
+{
+    "reset_multi_factor_authentication":{
+        "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
+    }
+}

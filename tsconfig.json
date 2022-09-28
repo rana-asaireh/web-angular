@@ -4,6 +4,7 @@
 	"compilerOptions": {
 		"suppressImplicitAnyIndexErrors": true,
 		"baseUrl": "./",
+		"resolveJsonModule": true,
 		"outDir": "./dist/out-tsc",
 		"forceConsistentCasingInFileNames": true,
 		"strict": true,
