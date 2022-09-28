@@ -62,6 +62,7 @@
 							[id]="item._id"
 							(delete)="onDelete(item)"
 							(edit)="onEdit(item)"
+							[canRestore]="canDelete"
 							[canDelete]="canDelete"
 							[canEdit]="item[type + '_enabled'] && canUpdate"
 							[deleted]="!item[type + '_enabled']"
