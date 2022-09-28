@@ -1,6 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Admin } from '@shared/models/admin.model';
+import { Approvers, HireOfferModel } from '@shared/models/hiring-offer.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
@@ -8,19 +9,43 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 	templateUrl: './status-approvals-list.component.html',
 	styleUrls: ['./status-approvals-list.component.scss'],
 })
-export class StatusApprovalsListComponent {
+export class StatusApprovalsListComponent implements OnInit {
 	document = document;
-
+	approversOrRejectors: string[] = [];
 	constructor(public translateService: TranslateService) {}
-	@Input() activeOffer!: HiringOfferModel;
 
-	formatAdminsStr(admins: any): string {
-		const approversNames = [];
+	@Input() activeOffer!: HireOfferModel;
+
+	ngOnInit(): void {
+		this.initApproversAndRejectors();
+	}
+
+	initApproversAndRejectors(): void {
+		this.activeOffer.approvers.forEach(level => {
+			if (level.action_by) {
+				this.approversOrRejectors.push(this.getApprover(level));
+			}
+		});
+	}
+
+	getApprover(approvers: Approvers) {
+		const approverID = approvers.approver
+			.map(approver => {
+				return approver._id;
+			})
+			.indexOf(approvers.action_by);
+		return approvers.approver[approverID].full_name;
+	}
+
+	formatAdminsStr(admins: Admin[]): string {
+		const approversNames: string[] = [];
 		const fullNamePipe = new FullNamePipe();
-		for (const admin of admins) {
+
+		admins.forEach(admin => {
 			const adminSt = fullNamePipe.transform(admin);
 			approversNames.push(adminSt);
-		}
+		});
+
 		return approversNames.join(', ');
 	}
 }

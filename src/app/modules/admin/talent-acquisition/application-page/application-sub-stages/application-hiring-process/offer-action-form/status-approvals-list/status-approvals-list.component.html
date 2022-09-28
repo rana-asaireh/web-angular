@@ -1,20 +1,26 @@
 <div class="d-flex flex-wrap offer-approver-container">
 	<div class="w-100 p-3 border-bottom" *ngIf="activeOffer">
-		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let approver of activeOffer?.approvers">
-			<div>
-				<h6 class="mb-0">{{ formatAdminsStr(approver.approver) }}</h6>
+		<div
+			class="d-flex justify-content-between w-100 mb-4"
+			*ngFor="let approver of activeOffer?.approvers; index as i"
+		>
+			<div class="px-0 col-sm-6 col-lg-8 col-xl-9">
+				<h6 class="mb-0 fs-15">{{ formatAdminsStr(approver.approver) }}</h6>
+
 				<span class="fs-13">
 					{{ approver.shared_at | localizedDate: 'd MMM, y h:mm a' }}
 				</span>
 			</div>
 			<div class="d-flex flex-wrap">
-				<label
-					class="mx-1 d-flex flex-column align-items-end justify-content-end"
-					*ngIf="approver.approved === 0"
-				>
+				<label class="mx-1 d-flex align-items-end justify-content-end" *ngIf="approver.approved === 0">
 					<span class="d-flex align-items-center">
 						<span class="material-icons text-danger fs-18"> cancel </span>
-						<span class="font-weight-bold text-danger">
+
+						<span
+							class="font-weight-bold text-danger"
+							[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+							[ngbTooltip]="approversOrRejectors[i]"
+						>
 							{{ 'talent_acquisition.rejected' | translate }}
 						</span>
 					</span>
@@ -28,7 +34,12 @@
 				</label>
 				<label class="d-flex align-items-center mx-1 text-success" *ngIf="approver.approved === 1">
 					<span class="material-icons fs-18"> check_circle </span>
-					<span class="font-weight-bold">
+
+					<span
+						class="font-weight-bold"
+						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+						[ngbTooltip]="approversOrRejectors[i]"
+					>
 						{{ 'talent_acquisition.approved' | translate }}
 					</span>
 					<span

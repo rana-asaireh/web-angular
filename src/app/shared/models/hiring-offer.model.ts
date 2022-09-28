@@ -21,6 +21,8 @@ export interface Approver {
 	reason?: string;
 	shared_at: Date;
 	order: number;
+	action_by: string;
+	action_at: Date;
 }
 
 export interface ApproversData extends WithFullName {
@@ -36,7 +38,7 @@ export interface ApproversData extends WithFullName {
 }
 
 //when there is more than one Approver
-export interface Approvers extends Omit<ApproversData, 'approver'> {
+export interface Approvers extends Omit<Approver, 'approver'> {
 	approver: Admin[];
 }
 export interface OfferLetter {
