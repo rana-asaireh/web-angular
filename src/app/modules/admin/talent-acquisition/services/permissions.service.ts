@@ -43,9 +43,14 @@ export class PermissionsService {
 			const inChargeAgency = !!matchedCurrentStageCopy?.categories.some((category: ActionCategory) => {
 				if (category.check_list) {
 					return category.check_list.some((checkListItem: CheckListItem) => {
-						return checkListItem.incharge.some((inCharge: string) => {
-							return inCharge === USER_TYPES.AGENCY;
-						});
+						return (
+							checkListItem.incharge.some((inCharge: string) => {
+								return inCharge === USER_TYPES.AGENCY;
+							}) ||
+							checkListItem.can_confirm?.some((canConfirm: string) => {
+								return canConfirm === USER_TYPES.AGENCY;
+							})
+						);
 					});
 				}
 				return;
@@ -113,10 +118,9 @@ export class PermissionsService {
 			);
 		} else if (ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS === action) {
 			return (
-				this.isApplicationPages() &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.isRecruiter() ||
-					this.currentUserService.hasPermission(action))
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.hasPermission(action)
 			);
 		} else if (ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE === action) {
 			return (

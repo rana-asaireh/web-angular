@@ -212,7 +212,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				fileMaxSize: 3,
 				showPreviewContainer: true,
 			},
-			validation: { required: true },
+			validation: { required: false },
 		}),
 	];
 	selectedCountry = '';
@@ -460,12 +460,23 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		if (fileUploadInput.key === 'cv') {
 			this.filesUploaded.cvUploaded = true;
 		}
+		if (fileUploadInput.key === 'profile_picture') {
+			this.filesUploaded.profilePictureUploaded = true;
+		}
 	}
 
 	fileRemoved(fileUploadInput: FileUpload): void {
 		if (fileUploadInput.key === 'profile_picture') {
 			// profile_picture is not required
 			this.filesUploaded.profilePictureUploaded = true;
+		} else if (fileUploadInput.key === 'cv') {
+			this.filesUploaded.cvUploaded = true;
+		}
+	}
+
+	fileStartedUploading(fileUploadInput: FileUpload): void {
+		if (fileUploadInput.key === 'profile_picture') {
+			this.filesUploaded.profilePictureUploaded = false;
 		} else if (fileUploadInput.key === 'cv') {
 			this.filesUploaded.cvUploaded = false;
 		}
