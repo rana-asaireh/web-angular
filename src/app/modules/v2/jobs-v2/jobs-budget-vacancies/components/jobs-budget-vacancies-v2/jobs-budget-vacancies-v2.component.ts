@@ -130,11 +130,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 
 	loadPosts(): void {
 		this.params = {
-			...this.params,
-			...this.activatedRoute?.snapshot?.queryParams,
 			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
+			...this.activatedRoute?.snapshot?.queryParams,
 		};
-
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,

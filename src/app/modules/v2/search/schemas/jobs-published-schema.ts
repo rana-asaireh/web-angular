@@ -91,7 +91,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 		],
 	},
 	{
-		key: 'status',
+		key: 'availability_status',
 		label: 'Status',
 		filter_inputs: [
 			{
@@ -100,7 +100,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'status',
+				key: 'availability_status',
 				label: 'status',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,

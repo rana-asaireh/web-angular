@@ -21,6 +21,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -158,23 +159,19 @@ export class JobsRequisitionsV2Component implements OnInit {
 	}
 
 	loadPosts(): void {
-		if (this.selectedOrgStructId !== '') {
-			this.params = {
-				...this.params,
-				org_structures: this.selectedOrgStructId,
-			};
-		}
+		this.params = {
+			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
+			...this.activatedRoute?.snapshot?.queryParams,
+		};
 		if (!this.received) {
 			this.params = {
 				...this.params,
 				sent: true,
-				...this.activatedRoute.snapshot.queryParams,
 			};
 		} else {
 			this.params = {
 				...this.params,
 				received: true,
-				...this.activatedRoute.snapshot.queryParams,
 			};
 		}
 

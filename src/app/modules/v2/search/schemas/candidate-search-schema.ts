@@ -1,4 +1,4 @@
-import { DROPDOWN_VALUES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
@@ -71,7 +71,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: DROPDOWN_VALUES.SECTORS,
+				key: 'sector',
 				label: 'sector',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -83,7 +83,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'functional_areas',
+				key: 'functional_area',
 				label: 'functional_area',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -102,7 +102,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'experience_levels',
+				key: 'experience_level',
 				label: 'Experience Level',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -184,7 +184,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'languages',
+				key: 'language',
 				label: 'Languages',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -262,7 +262,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'nationalities',
+				key: 'nationality',
 				label: 'Nationality',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -274,7 +274,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'visa_statuses',
+				key: 'visa_status',
 				label: 'Visa Status',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -305,7 +305,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'marital_statuses',
+				key: 'marital_status',
 				label: 'Marital Status',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
