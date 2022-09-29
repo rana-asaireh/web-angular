@@ -85,7 +85,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 
 	searchSubmit(event: FormGroup): void {
 		if (!this.searchInputValue || this.searchInputValue === '') {
-			this.filtersV2Service.submitSearch({ key: 'any', value: 1 });
+			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}
 		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}

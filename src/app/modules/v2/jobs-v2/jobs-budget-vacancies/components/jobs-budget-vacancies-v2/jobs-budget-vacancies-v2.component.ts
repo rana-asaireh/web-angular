@@ -21,6 +21,7 @@ import { jobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/job
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -128,16 +129,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	}
 
 	loadPosts(): void {
-		if (this.selectedOrgStructId !== '') {
-			this.params = {
-				...this.params,
-				org_structures: this.selectedOrgStructId,
-			};
-		}
-
 		this.params = {
 			...this.params,
 			...this.activatedRoute?.snapshot?.queryParams,
+			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
 		};
 
 		this.jobSeekerJobsService

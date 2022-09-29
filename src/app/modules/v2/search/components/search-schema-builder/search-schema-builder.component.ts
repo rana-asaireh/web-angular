@@ -83,24 +83,17 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
-					if (
-						this.filtersV2Service.latestActiveFilter &&
-						filterInput.key === this.filtersV2Service.latestActiveFilter
-					) {
-						const activeFilterAggregation = this.filtersV2Service.allAggregations?.[filterInput.key];
-						if (activeFilterAggregation) {
-							this.handleFilterOptionsTypes(activeFilterAggregation, filterInput);
-						}
-					} else if (aggregation) {
+					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
+						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
-					this.filtersV2Service.filterOptionsCountController(filterInput);
 				}
-				filterInput.isShowMore = false;
-				filterInput.keyReference = Math.random();
+				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
+					filterInput.isShowMore = false;
+					filterInput.keyReference = Math.random();
+				}
 			});
 		});
-		console.log(this.searchSchema);
 	}
 
 	handleFilterOptionsTypes(aggregation: Aggregations, filterInput: DynamicInput): void {

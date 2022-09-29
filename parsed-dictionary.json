@@ -3515,6 +3515,7 @@
 			"offer_settings.variable_cant_be_found": "Variable ({{variableName}}) can't be found",
 			"offer_settings.invalid_variables": "Formula contains invalid variable",
 			"offer_settings.edit_salary_range": "Edit Salary Range",
+			"offer_settings.generate_in_job_currency": "Generate in job currency",
 			"email_templates.email_reset_success": "Email template  reset successfully",
 			"email_templates.emails_reset_success": "Email templates reset successfully",
 			"email_templates.reset": "Reset",
@@ -3629,7 +3630,8 @@
 			"stages_builder.criteria": "Criteria",
 			"stages_builder.confirm": "Confirm",
 			"stages_builder.can_confirm": "Can Confirm Document",
-			"stages_builder.can_approve": "Can Approve Document",
+			"stages_builder.can_approve": "Can Approve",
+			"stages_builder.approved_by": "Approved by",
 			"stages_builder.variable_name": "Variable name",
 			"stages_builder.cc_stakeholders_on_reject": "CC Stakeholders on reject",
 			"stages_builder.on_site_candidate_signature": "on-site candidate signature",
@@ -3931,6 +3933,7 @@
 			"show_more": "Show More"
 		},
 		"talent_acquisition": {
+			"the_salary_is_out_of_the_salary_scale": "The salary is out of the salary scale range",
 			"view_approvers": "View Approvers",
 			"evaluation_results": "Evaluation Results",
 			"view_evaluation_forms": "View Evaluation Forms",
@@ -4467,9 +4470,19 @@
 			"internal": "Internal",
 			"external": "External",
 			"referred_by": "Referred by {{name}}",
-			"registration_form": "Registration Form"
+			"registration_form": "Registration Form",
+			"date_from": "Date From",
+			"date_to": "Date to",
+			"accepted": "Accepted",
+			"view_cv": "View CV",
+			"view_profile": "View Profile",
+			"moved_to_offer_date": "Moved To Offer Stage Date",
+			"generated_offer_date": "Generated Offer Date"
 		},
 		"technical_settings": {
+			"enable_visibility_of_organization_structure_units": "Enable visibility of organization structure units",
+			"offer_letters_settings": "Offer Letters Settings",
+			"prevent_salary_range_in_offer_latters": "Prevent out of range salaries",
 			"allow_move_to_previous_stage": "Allow move to previous stage",
 			"profile_action_automated": "Accept/Reject profile action automated",
 			"scripts_to_be_added_to_head": "Scripts to be added to head",
@@ -4557,7 +4570,8 @@
 			"suggest_interview_date": "Suggest Interview Date",
 			"interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
 			"company_name": "Company Name",
-			"company_website": "Company Website"
+			"company_website": "Company Website",
+			"hide_salary_scale": "Hide salary scale for hiring manager"
 		},
 		"user_settings": {
 			"change_password": "Change Password",
@@ -8784,6 +8798,7 @@
 			"offer_settings.select_benefit": "اختر المزايا/ الخصومات",
 			"offer_settings.content_is_required": "المحتوى مطلوب",
 			"offer_settings.edit_salary_range": "تعديل نطاق الرواتب",
+			"offer_settings.generate_in_job_currency": "إنشاء بعملة الوظيفة",
 			"email_templates.email_templates": "قوالب البريد الإلكتروني",
 			"email_templates.template_editor": "محرر القوالب",
 			"email_templates.template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: $ {متغير}",
@@ -8885,7 +8900,8 @@
 			"stages_builder.criteria": "المعايير",
 			"stages_builder.confirm": "تأكيد",
 			"stages_builder.can_confirm": "يستطيع التأكيد على الوثيقة",
-			"stages_builder.can_approve": "يستطيع الموافقة على الوثائق",
+			"stages_builder.can_approve": "يستطيع الموافقة",
+			"stages_builder.approved_by": "تمت الموافقة من",
 			"stages_builder.variable_name": "إسم المتغير",
 			"stages_builder.cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
 			"stages_builder.on_site_candidate_signature": "توقيع المرشح في الموقع",
@@ -9183,6 +9199,8 @@
 			"national_id_placeholder": "أدخل الرقم الوطني"
 		},
 		"talent_acquisition": {
+			"offer_letters_settings": "إعدادات خطابات العرض",
+			"prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
 			"view_approvers": "عرض المعتمدين",
 			"approvers": "المعتمدون",
 			"approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
@@ -9695,9 +9713,19 @@
 			"internal": "داخلي",
 			"external": "خارجي",
 			"referred_by": " رشح من قبل {{name}}",
-			"registration_form": "نموذج التسجيل"
+			"registration_form": "نموذج التسجيل",
+			"date_from": "التاريخ من",
+			"date_to": "التاريح الى",
+			"accepted": "تم القبول",
+			"view_cv": "مشاهدة ملف CV",
+			"view_profile": "مشاهدة الملف الشخصي",
+			"moved_to_offer_date": " الوقت الذي تم فيه الانتقال الى مرحلة العرض الوظيفي ",
+			"generated_offer_date": "الوقت الذي تم فيه انشاء العرض الوظيفي"
 		},
 		"technical_settings": {
+			"enable_visibility_of_organization_structure_units": "تفعيل إمكانية رؤية وحدات الهيكل",
+			"offer_letters_settings": "إعدادات خطابات العرض",
+			"prevent_salary_range_in_offer_latters": "منع الراتب خارج نطاق الرواتب",
 			"scripts_to_be_added_to_head": "Scripts to be added to head",
 			"scripts_to_be_added_to_body": "Scripts to be added to body",
 			"company_domain": "دومين الشركة",
@@ -9780,7 +9808,8 @@
 			"evaluation_form_settings": "اعدادات نموذج التقييم",
 			"evaluation_form_score": "علامة نموذج التقييم",
 			"company_name": "اسم الشركة",
-			"company_website": "موقع الشركة الالكتروني"
+			"company_website": "موقع الشركة الالكتروني",
+			"hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف"
 		},
 		"user_settings": {
 			"change_password": "تعديل كلمة السر",

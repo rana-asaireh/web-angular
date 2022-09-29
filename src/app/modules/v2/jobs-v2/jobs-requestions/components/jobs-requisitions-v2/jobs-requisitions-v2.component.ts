@@ -168,18 +168,16 @@ export class JobsRequisitionsV2Component implements OnInit {
 			this.params = {
 				...this.params,
 				sent: true,
+				...this.activatedRoute.snapshot.queryParams,
 			};
 		} else {
 			this.params = {
 				...this.params,
 				received: true,
+				...this.activatedRoute.snapshot.queryParams,
 			};
 		}
 
-		this.params = {
-			...this.params,
-			...this.activatedRoute.snapshot.queryParams,
-		};
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
