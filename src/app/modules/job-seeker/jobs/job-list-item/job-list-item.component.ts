@@ -15,7 +15,6 @@ export class JobListItemComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isPublic = false;
 	isAllShareOptionsOff = false;
-	isLoggedIn = false;
 	isVisbilityWebsiteSettingEnabled = false;
 
 	constructor(
@@ -28,6 +27,7 @@ export class JobListItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+			this.isVisbilityWebsiteSettingEnabled = settings.show_org_structure_unit;
 		});
 	}
 
