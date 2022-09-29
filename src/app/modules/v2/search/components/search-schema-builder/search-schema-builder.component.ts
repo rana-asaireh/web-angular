@@ -44,6 +44,8 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
+	INTERVIEWS = 'interviews';
+	ORG_STRUCTURE = 'org_structure';
 
 	constructor(
 		public filtersV2Service: FiltersV2Service,
@@ -74,7 +76,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData.aggregations) {
-					if (filter.key === 'interviews' && filterInput.key === 'org_structure') {
+					if (filter.key === this.INTERVIEWS && filterInput.key === this.ORG_STRUCTURE) {
 						this.loadOrgStructures('', filterInput);
 					}
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
@@ -98,6 +100,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 				filterInput.keyReference = Math.random();
 			});
 		});
+		console.log(this.searchSchema);
 	}
 
 	handleFilterOptionsTypes(aggregation: Aggregations, filterInput: DynamicInput): void {
@@ -107,12 +110,12 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		filterInput.options = [];
 		if (aggregation.buckets) {
 			aggregation.buckets.forEach((bucket: AggregationBucket) => {
-				filterInput?.options?.push(this.formatFilterOption(bucket));
+				filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 			});
 		} else {
 			if (!aggregation.buckets && aggregation.value instanceof Object) {
 				aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
-					filterInput?.options?.push(this.formatFilterOption(bucket));
+					filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 				});
 			} else if (
 				aggregation.value &&
@@ -128,13 +131,14 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 
 	formatFilterOption(
 		bucket: AggregationBucket,
+		filter: DynamicInput,
 	): { label: string; _id: string; key: string; count: number; option: string } {
 		return {
 			label: bucket.value.buckets[0].key,
 			_id: bucket.key,
 			key: bucket.key,
 			count: bucket.doc_count,
-			option: bucket.key,
+			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
 		};
 	}
 
@@ -147,7 +151,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 						if (section.isShowMore) {
 							filterSection.options = filterSection.config.cachedOptions;
 						} else {
-							filterSection.options = filterSection.options.slice(0, 7);
+							filterSection.options = filterSection.options.slice(0, this.filtersV2Service.OPTIONS_LIMIT);
 						}
 						filterSection.keyReference = Math.random();
 					}

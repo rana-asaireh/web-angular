@@ -8,8 +8,8 @@ import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.gu
 import { JobUpdateGuard } from './job-posts-list/job-submit/guards/job-update.guard';
 import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
 import { SharedOfferActionsListComponent } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
-import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
 import { JobsBudgetVacanciesV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancies-v2/jobs-budget-vacancies-v2.component';
+import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
 import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/components/jobs-requisitions-v2/jobs-requisitions-v2.component';
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
 import { ScheduledInterviewsV2Component } from '@v2/jobs-v2/interviews/components/scheduled-interviews-v2/scheduled-interviews-v2.component';

@@ -10,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class JobsRoutingListComponent {
 	BUDGET_VACANCIES = 'budget-vacancies';
+	activeId = this.BUDGET_VACANCIES;
 	routing = [
 		{
 			route: 'budget-vacancies',
@@ -47,11 +48,8 @@ export class JobsRoutingListComponent {
 			label: 'shared_applicants',
 		},
 	];
-	activeId = this.BUDGET_VACANCIES;
 
-	constructor(public router: Router, private currentUserService: CurrentUserService) {
-		this.activeId = router.url.split('?')[0];
-	}
+	constructor(public router: Router, private currentUserService: CurrentUserService) {}
 
 	isRouteVisible(routeName: string): boolean {
 		const canSeeRoute = {

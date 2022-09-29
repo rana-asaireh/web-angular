@@ -496,6 +496,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				answer: [],
 			},
 		],
 	},

@@ -505,6 +505,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				answer: [],
 			},
 		],
 	},

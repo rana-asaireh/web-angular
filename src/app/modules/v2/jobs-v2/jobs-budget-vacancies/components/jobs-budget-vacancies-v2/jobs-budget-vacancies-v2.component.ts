@@ -128,17 +128,18 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	}
 
 	loadPosts(): void {
-		const params = this.activatedRoute.snapshot.queryParams;
 		if (this.selectedOrgStructId !== '') {
 			this.params = {
-				...params,
+				...this.params,
 				org_structures: this.selectedOrgStructId,
 			};
-		} else {
-			this.params = {
-				...params,
-			};
 		}
+
+		this.params = {
+			...this.params,
+			...this.activatedRoute?.snapshot?.queryParams,
+		};
+
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,

@@ -55,6 +55,8 @@
 					[form]="postsFormGroup"
 					[type]="type"
 					[received]="received"
+					(editJobPostItem)="openJobPostSubmit(jobPost._id)"
+					(deleteJobPostItem)="deleteJobPostItem(jobPost._id)"
 					(jobPostUpdated)="jobPostUpdated()"
 					(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 					[userOrgStructures]="userOrgStructures"

@@ -29,6 +29,7 @@ export class AgencyWrapperComponent implements OnInit {
 	addAgencyModalReference: NgbModalRef | null = null;
 	canListSharedApplication = false;
 	SHARED_JOBS = 'shared-jobs';
+	activeId = this.SHARED_JOBS;
 
 	routing = [
 		{
@@ -52,8 +53,6 @@ export class AgencyWrapperComponent implements OnInit {
 			label: 'shared_documents',
 		},
 	];
-
-	activeId = this.SHARED_JOBS;
 
 	constructor(
 		private currentUserService: CurrentUserService,
