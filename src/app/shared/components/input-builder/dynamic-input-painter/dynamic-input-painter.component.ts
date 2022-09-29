@@ -218,7 +218,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.countrySchema = undefined;
 				if (this.isCityOrUniversity) {
-					if (answer && Array.isArray(answer)) {
+					if (answer) {
 						const answerArr = answer.split(',');
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];
@@ -333,6 +333,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					value: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
