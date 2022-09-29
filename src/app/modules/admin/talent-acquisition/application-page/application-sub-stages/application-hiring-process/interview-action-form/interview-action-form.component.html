@@ -72,6 +72,7 @@
 		class="bg-body py-3"
 	>
 		<hyr-evaluation-approvers
+			*ngIf="activeInterview?.shared_with_approvers"
 			[editableMode]="editableMode"
 			[activeInterview]="activeInterview"
 			(refreshApplicant)="refreshApplicant.emit()"

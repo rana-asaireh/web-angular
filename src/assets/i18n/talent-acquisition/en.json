@@ -546,6 +546,7 @@
         "view_cv": "View CV",
         "view_profile":"View Profile",
         "moved_to_offer_date":"Moved To Offer Stage Date",
-        "generated_offer_date":"Generated Offer Date"
+        "generated_offer_date":"Generated Offer Date",
+        "interview_shared_with_approvers": "The interview has been shared with approvers successfully!"
     }
 }
