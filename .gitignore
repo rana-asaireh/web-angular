@@ -4,6 +4,9 @@
 /dist
 /tmp
 /out-tsc
+parsed-dictionary.json
+src/assets/dist/ar.json
+src/assets/dist/en.json
 # Only exists if Bazel was run
 /bazel-out
 
