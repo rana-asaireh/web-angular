@@ -10,7 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -29,7 +29,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
-	offer!: HiringOfferModel;
+	offer!: HireOfferModel;
 	jobPost!: JobPostGETModel;
 	approver!: Admin;
 	pageInformationReady = false;
@@ -73,17 +73,19 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	setupPageData(id: string): void {
 		this.applicationDetailService.getSharedOfferDetails(id).subscribe((data: PublicAction) => {
-			if (data.job_application) {
-				this.application = data.job_application;
-				this.jobSeeker = data?.job_application?.jobseeker;
-				this.jobPost = data?.job_application?.job_post;
-			} else if (data.job_post) {
-				this.jobPost = data.job_post;
+			if (data) {
+				if (data?.job_application) {
+					this.application = data.job_application;
+					this.jobSeeker = data?.job_application?.jobseeker;
+					this.jobPost = data?.job_application?.job_post;
+				} else if (data?.job_post) {
+					this.jobPost = data.job_post;
+				}
+				this.offer = data?.offer;
+				this.approver = data?.approver;
+				this.actionType = data?.action;
+				this.pageInformationReady = true;
 			}
-			this.offer = data?.offer;
-			this.approver = data.approver;
-			this.actionType = data.action;
-			this.pageInformationReady = true;
 		});
 	}
 

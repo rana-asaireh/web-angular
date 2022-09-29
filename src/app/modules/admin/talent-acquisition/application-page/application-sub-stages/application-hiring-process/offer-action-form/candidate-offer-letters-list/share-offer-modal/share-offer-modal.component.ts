@@ -94,7 +94,6 @@ export class ShareOfferModalComponent implements OnInit {
 
 	initDropDownsOptions(index: number): void {
 		this.approvers.options = this.users.map((user: User) => {
-			console.log('user', user);
 			return {
 				_id: user._id,
 				key: user._id,
@@ -112,18 +111,28 @@ export class ShareOfferModalComponent implements OnInit {
 			this.approversSchemas[index].keyReference = Math.random();
 			this.keyReference = Math.random();
 		} else {
-			this.approvers.config = {
-				...this.approvers.config,
-				currentOption: this.approversList.map((approvers: Approvers) => {
-					return approvers?.approver.map((approver: Admin) => {
-						return {
-							id: index,
-							key: approver._id,
-							value: `${approver.first_name} ${approver.last_name}`,
-						};
-					});
+			const currentApprovers: any[] = [];
+			const removeDuplication = new Set(
+				this.approvers.options.map(approvers => {
+					return approvers?._id;
 				}),
-			};
+			);
+			this.approversList.forEach((approvers: Approvers) => {
+				approvers?.approver.forEach((approver: Admin) => {
+					if (!removeDuplication.has(approver._id)) {
+						removeDuplication.add(approver._id);
+						currentApprovers.push({
+							id: approver._id,
+							key: approver._id,
+							value: this.fullName.transform(approver),
+						});
+					}
+				});
+			}),
+				(this.approvers.config = {
+					...this.approvers.config,
+					currentOption: currentApprovers,
+				});
 
 			this.approversList.map((app: Approvers) => {
 				this.approversSchemas.push({

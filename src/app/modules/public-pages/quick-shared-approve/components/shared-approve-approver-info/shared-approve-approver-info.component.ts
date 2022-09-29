@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { HiringOfferModel, Approver } from '@shared/models/hiring-offer.model';
-import { Approvers } from '@shared/models/public-action-modal';
+import { Approvers, HireOfferModel } from '@shared/models/hiring-offer.model';
 import { OFFER_STATUS } from '@shared/constants/general';
 import { ACTION_STATUS } from '@shared/constants/stages';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-shared-approve-approver-info',
@@ -10,25 +10,32 @@ import { ACTION_STATUS } from '@shared/constants/stages';
 	styleUrls: ['./shared-approve-approver-info.component.scss'],
 })
 export class SharedApprverApproverInfoComponent implements OnInit {
-	@Input() offer!: HiringOfferModel;
-	approversStatus: Approvers[] = [];
+	@Input() offer!: HireOfferModel;
+	approversStatus: { apprverName: string; status: string }[] = [];
 	pendingStatusTranslations = ACTION_STATUS.PENDING;
 	doneStatusTranslations = ACTION_STATUS.ACCEPTED;
 
 	ngOnInit(): void {
 		this.setUpApproversStatusList();
+		console.log(this.offer);
 	}
 
 	setUpApproversStatusList(): void {
-		this.offer.approvers.forEach((approver: Approver) => {
+		this.offer.approvers.forEach((approver: Approvers) => {
 			this.approversStatus.push({
-				apprverName: approver.approver.full_name,
+				apprverName: this.getApproversNames(approver.approver),
 				status: this.checkApproverStatus(approver),
 			});
 		});
 	}
-
-	checkApproverStatus(approver: Approver): string {
+	getApproversNames(approvers: Admin[]): string {
+		let approversName = '';
+		approvers.forEach((approver: Admin) => {
+			approversName += `${approver.full_name} , `;
+		});
+		return approversName.slice(0, approversName.length - 3);
+	}
+	checkApproverStatus(approver: Approvers): string {
 		const actionModalInit = {
 			[OFFER_STATUS.REJECTED]: {
 				message: ACTION_STATUS.REJECTED,

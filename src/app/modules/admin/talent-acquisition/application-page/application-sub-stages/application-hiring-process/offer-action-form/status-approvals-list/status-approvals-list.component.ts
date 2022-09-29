@@ -11,7 +11,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 })
 export class StatusApprovalsListComponent implements OnInit {
 	document = document;
-	approversOrRejectors: string[] = [];
+	approverOrRejector: string[] = [];
 	constructor(public translateService: TranslateService) {}
 
 	@Input() activeOffer!: HireOfferModel;
@@ -23,18 +23,18 @@ export class StatusApprovalsListComponent implements OnInit {
 	initApproversAndRejectors(): void {
 		this.activeOffer.approvers.forEach(level => {
 			if (level.action_by) {
-				this.approversOrRejectors.push(this.getApprover(level));
+				this.approverOrRejector.push(this.getApproverOrRejector(level));
 			}
 		});
 	}
 
-	getApprover(approvers: Approvers) {
-		const approverID = approvers.approver
+	getApproverOrRejector(approvers: Approvers) {
+		const approverIndex = approvers.approver
 			.map(approver => {
 				return approver._id;
 			})
 			.indexOf(approvers.action_by);
-		return approvers.approver[approverID].full_name;
+		return (approvers.approved ? 'Approved by : ' : 'Rejected by : ') + approvers.approver[approverIndex].full_name;
 	}
 
 	formatAdminsStr(admins: Admin[]): string {
