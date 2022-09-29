@@ -17,7 +17,6 @@ export class SharedApprverApproverInfoComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.setUpApproversStatusList();
-		console.log(this.offer);
 	}
 
 	setUpApproversStatusList(): void {
