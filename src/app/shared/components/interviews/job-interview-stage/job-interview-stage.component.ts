@@ -198,6 +198,7 @@ export class JobInterviewStageComponent implements OnInit {
 				});
 				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 			}
+			this.actionClicked.emit();
 		});
 	}
 
@@ -222,7 +223,6 @@ export class JobInterviewStageComponent implements OnInit {
 					} else {
 						this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
 					}
-					this.actionClicked.emit();
 				})
 				.catch(() => {});
 		}
@@ -237,7 +237,6 @@ export class JobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
-				this.actionClicked.emit();
 			})
 			.catch(() => {});
 	}

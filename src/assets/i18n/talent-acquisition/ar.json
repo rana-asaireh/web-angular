@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "offer_letters_settings" : "إعدادات خطابات العرض",
+        "prevent_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
         "view_approvers" : "عرض المعتمدين",
         "approvers": "المعتمدون",
         "approve_job_confirmation_msg": "هل أنت متأكد أنك تريد الموافقة على هذه الوظيفة. ولا يمكن التراجع عن هذا الإجراء",
@@ -514,6 +516,13 @@
         "internal":"داخلي",
         "external":"خارجي",
         "referred_by":" رشح من قبل {{name}}",
-        "registration_form":"نموذج التسجيل"
-	}
+        "registration_form":"نموذج التسجيل",
+        "date_from":"التاريخ من",
+        "date_to": "التاريح الى",
+        "accepted":"تم القبول",
+        "view_cv": "مشاهدة ملف CV",
+        "view_profile":"مشاهدة الملف الشخصي",
+        "moved_to_offer_date":" الوقت الذي تم فيه الانتقال الى مرحلة العرض الوظيفي ",
+        "generated_offer_date":"الوقت الذي تم فيه انشاء العرض الوظيفي"
+    }
 }

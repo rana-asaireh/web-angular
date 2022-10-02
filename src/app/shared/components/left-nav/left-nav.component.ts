@@ -6,6 +6,7 @@ import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dic
 import { LeftNavItem } from '@shared/models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
+import { USER_TYPES } from '@shared/constants/users';
 @Component({
 	selector: 'hyr-left-nav',
 	templateUrl: './left-nav.component.html',
@@ -20,6 +21,7 @@ export class LeftNavComponent implements OnInit {
 	showLeftSideBar = false;
 	subNavMouseleaveTimer!: NodeJS.Timeout;
 	documentObj = document;
+	userTypes = USER_TYPES;
 
 	constructor(
 		private leftNavService: LeftNavService,

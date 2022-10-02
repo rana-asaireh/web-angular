@@ -212,7 +212,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				fileMaxSize: 3,
 				showPreviewContainer: true,
 			},
-			validation: { required: true },
+			validation: { required: false },
 		}),
 	];
 	selectedCountry = '';
@@ -470,7 +470,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			// profile_picture is not required
 			this.filesUploaded.profilePictureUploaded = true;
 		} else if (fileUploadInput.key === 'cv') {
-			this.filesUploaded.cvUploaded = false;
+			this.filesUploaded.cvUploaded = true;
 		}
 	}
 
