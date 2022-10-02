@@ -514,10 +514,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	enableInterviewEditMode(): void {
-		this.application.interview_slot = undefined;
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
+		this.hasActiveInterview = false;
 		this.selectedDates = {};
 	}
 
@@ -859,6 +859,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 	resetInterviewToDefault(): void {
+		if (this.interviewForm.get('evaluationForms')) {
+			this.interviewForm.removeControl('evaluationForms');
+		}
 		this.interviewForm.reset();
 		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
