@@ -10,11 +10,10 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 	styleUrls: ['./status-approvals-list.component.scss'],
 })
 export class StatusApprovalsListComponent implements OnInit {
+	@Input() activeOffer!: HireOfferModel;
 	document = document;
 	approverOrRejector: string[] = [];
 	constructor(public translateService: TranslateService) {}
-
-	@Input() activeOffer!: HireOfferModel;
 
 	ngOnInit(): void {
 		this.initApproversAndRejectors();
@@ -28,7 +27,7 @@ export class StatusApprovalsListComponent implements OnInit {
 		});
 	}
 
-	getApproverOrRejector(approvers: Approvers) {
+	getApproverOrRejector(approvers: Approvers): string {
 		const approverIndex = approvers.approver
 			.map(approver => {
 				return approver._id;

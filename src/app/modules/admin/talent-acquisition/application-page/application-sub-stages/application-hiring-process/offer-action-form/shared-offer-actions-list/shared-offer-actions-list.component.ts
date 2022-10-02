@@ -176,13 +176,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 	canAcceptOrRejectOffer(sharedOffersList: SharedOffersModels): boolean[] {
 		const canAcceptRejectOffer: boolean[] = [];
 		sharedOffersList?.docs.forEach((offer: SharedOffersModel) => {
-			if (offer?.current_approver) {
-				offer?.current_approver.includes(this.currentUserId)
-					? canAcceptRejectOffer.push(true)
-					: canAcceptRejectOffer.push(false);
-			} else {
-				canAcceptRejectOffer.push(false);
-			}
+			offer?.current_approver && offer?.current_approver?.includes(this.currentUserId)
+				? canAcceptRejectOffer.push(true)
+				: canAcceptRejectOffer.push(false);
 		});
 
 		return canAcceptRejectOffer;
