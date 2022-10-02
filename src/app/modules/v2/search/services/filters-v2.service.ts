@@ -180,7 +180,7 @@ export class FiltersV2Service {
 			};
 		});
 		// mimic paginated response from elastic response
-		const responseData = {
+		return {
 			docs: applicantsList?.length ? applicantsList : [],
 			page: this.PAGE,
 			limit: this.PAGE_LIMIT,
@@ -188,11 +188,9 @@ export class FiltersV2Service {
 			totalPages: (hits?.total?.value || 10) / this.PAGE_LIMIT,
 			totalDocs: hits?.total?.value,
 		};
-
-		return responseData;
 	}
 
-	deleteQueryParameterFromCurrentRoute(filterName: string) {
+	deleteQueryParameterFromCurrentRoute(filterName: string): void {
 		const params = { ...this.route.snapshot.queryParams };
 		delete params?.[filterName];
 		this.router.navigate([], { queryParams: params });
