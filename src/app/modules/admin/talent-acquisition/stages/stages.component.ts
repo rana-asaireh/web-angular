@@ -109,7 +109,7 @@ export class StagesComponent implements OnInit {
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
 	stageUpdated = false;
-
+	lang!: string;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -132,7 +132,7 @@ export class StagesComponent implements OnInit {
 				this.getJobDetails(this.jobId, true);
 			}
 		});
-
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getWebsiteSettings();
 	}
 

@@ -8,8 +8,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { upperCase } from '@shared/utilities/string';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -39,9 +39,9 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE);
+		this.canCreate = this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
+		this.canEdit = this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
+		this.canDelete = this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
 	}
 
 	getRegistrationFormList(

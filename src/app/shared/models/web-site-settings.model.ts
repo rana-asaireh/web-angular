@@ -64,6 +64,9 @@ export interface WebsiteSettings {
 	interview_evaluation_approval_enabled: boolean;
 	evaluation_form_score: number;
 	zoom_settings: ActiveService;
+	hide_salary_scale: boolean;
+	enable_salary_range: boolean;
+	show_org_structure_unit: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

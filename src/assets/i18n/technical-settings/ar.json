@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "enable_visibility_of_organization_structure_units" : "تفعيل إمكانية رؤية وحدات الهيكل",
+        "offer_letters_settings" : "إعدادات خطابات العرض",
+        "prevent_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",
@@ -92,6 +95,7 @@
         "zoom_api_link":"زووم لينك Api",
         "zoom_client_id":"رقم الزووم للعميل",
         "zoom_secret_id":"رقم الزووم السري",
-        "zoom_enabled":"مفعل"
+        "zoom_enabled":"مفعل",
+        "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف"
     }
 }

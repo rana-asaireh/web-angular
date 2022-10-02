@@ -138,6 +138,9 @@ export class JobPostSubmitService {
 					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
+					org_structure_units: formData.orgStructureVisibilityLevels
+						? this.convertVisibilityObjectToIDArray(formData)
+						: [],
 				},
 			};
 		}
@@ -208,6 +211,9 @@ export class JobPostSubmitService {
 				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
+				org_structure_units: formData.orgStructureVisibilityLevels
+					? this.convertVisibilityObjectToIDArray(formData)
+					: [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -242,9 +248,14 @@ export class JobPostSubmitService {
 	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings, queryParams: Params): any {
 		// create level units from group
 		const orgStructureLevels = {};
+		const orgStructureVisibilityLevels = {};
 		jobPost.basic_details.org_structure_units.forEach(unit => {
 			orgStructureLevels[this.getLevelControlName('orgStructureLevels', unit.level)] = unit._id;
+			orgStructureVisibilityLevels[
+				this.getLevelControlName('orgStructureVisibilityLevels', unit.level)
+			] = !!jobPost.hidden_fields?.org_structure_units?.includes(unit._id);
 		});
+
 		// create approvers form groups values
 		const approversFormGroup = {};
 		jobPost.basic_details.approvers.forEach(approver => {
@@ -414,6 +425,7 @@ export class JobPostSubmitService {
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,
+			orgStructureVisibilityLevels,
 			// stages clone
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
@@ -426,6 +438,7 @@ export class JobPostSubmitService {
 				? queryParams?.applicants_names?.length
 				: jobPost.basic_details.applicants_names?.length,
 		};
+
 		return jobPostFormModel;
 	}
 
@@ -438,5 +451,13 @@ export class JobPostSubmitService {
 
 	getStages(): Observable<Stage[]> {
 		return this.http.get<Stage[]>(apiPaths.admin.jobPosting.getStages);
+	}
+	convertVisibilityObjectToIDArray(formData: any): string[] {
+		const orgStructureLevels = Object.values(formData?.orgStructureLevels);
+		return Object.values(formData?.orgStructureVisibilityLevels)
+			.map((value, index) => {
+				return value ? orgStructureLevels[index] : '';
+			})
+			.filter(value => value) as string[];
 	}
 }

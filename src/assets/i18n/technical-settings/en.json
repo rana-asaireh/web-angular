@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
+        "offer_letters_settings" : "Offer Letters Settings",
+        "prevent_salary_range_in_offer_latters" : "Prevent out of range salaries",
         "allow_move_to_previous_stage": "Allow move to previous stage",
         "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
@@ -97,6 +100,7 @@
         "zoom_api_link":"Zoom Api Link",
         "zoom_client_id":"Zoom Client Id",
         "zoom_secret_id":"Zoom Secret Id",
-        "zoom_enabled":"Enabled"
+        "zoom_enabled":"Enabled",
+        "hide_salary_scale": "Hide salary scale for hiring manager"
     }
 }
