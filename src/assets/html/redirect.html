@@ -1,15 +1,15 @@
-<script>
-    const urlSearchParams = new URLSearchParams(window.location.search);
-const params = Object.fromEntries(urlSearchParams.entries());
-let brodcastChannel =  new BroadcastChannel('zoom')
-brodcastChannel.postMessage(params.code)
-brodcastChannel.close()
-window.close()
-
-</script>
 <html>
     <head>
+        <script>
+            const urlSearchParams = new URLSearchParams(window.location.search);
+        const params = Object.fromEntries(urlSearchParams.entries());
+        let broadcastChannel =  new BroadcastChannel('zoom')
+        broadcastChannel.postMessage(params.code)
+        broadcastChannel.close()
+        window.close()
+        </script>
 </head>
+
     <body>
         <p>redirecting ....</p>
     </body>
