@@ -954,6 +954,7 @@ export class SettingsFormComponent implements OnInit {
 			) as any;
 		}
 		this.msTeamsEnabledChanged(websiteSettings.msteams_settings?.enabled);
+		this.zoomEnabledChanged(websiteSettings.zoom_settings?.enabled);
 	}
 
 	msTeamsEnabledChanged(value: boolean): void {
