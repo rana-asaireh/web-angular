@@ -20,7 +20,6 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	@Input() searchData!: ElasticResponse;
 	@Input() isSearchInputVisible = false;
 	@Input() withDynamicFilter = false;
-	@Input() resetCandidateSearch = false;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {
@@ -56,11 +55,6 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 		this.expandedPanelsIds = [];
-
-		// to reset form group form if the reset button action came from external component reset search trigger
-		if (this.resetCandidateSearch) {
-			this.formGroup.reset();
-		}
 
 		if (this.searchData) {
 			this.formatFilter();
@@ -179,7 +173,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 
-	reset(event: FormGroup): void {
+	reset(event?: FormGroup): void {
 		this.formGroup.reset();
 		this.resetSearch.emit(event);
 	}

@@ -62,7 +62,9 @@ export class FiltersV2Component {
 		this.setLatestActiveFilter($event.input.key);
 		this.filtersV2Service.submitSearch({
 			key: $event.input.key,
-			value: $event.event.control.value ? $event.event.control.value : null,
+			value: $event.event.control.value
+				? $event.event.control.value
+				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute($event.input.key),
 		});
 	}
 

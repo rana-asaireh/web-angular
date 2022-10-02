@@ -191,4 +191,10 @@ export class FiltersV2Service {
 
 		return responseData;
 	}
+
+	deleteQueryParameterFromCurrentRoute(filterName: string) {
+		const params = { ...this.route.snapshot.queryParams };
+		delete params?.[filterName];
+		this.router.navigate([], { queryParams: params });
+	}
 }
