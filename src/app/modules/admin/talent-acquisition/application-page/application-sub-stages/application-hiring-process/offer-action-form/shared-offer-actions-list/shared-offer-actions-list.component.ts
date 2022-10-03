@@ -127,17 +127,18 @@ export class SharedOfferActionsListComponent implements OnInit {
 		});
 	}
 	canAcceptOrRejectOffer(sharedOffersList: SharedOffersModels): boolean[][] {
-		const canAcceptRejectOffer: boolean[][] = [];
+		const canAcceptOrRejectOffer2D: boolean[][] = [];
+		const canAcceptRejectOffer: boolean[] = [];
 
-		sharedOffersList?.docs.forEach((jobOffers: JobOffers, index: number) => {
+		sharedOffersList?.docs.forEach((jobOffers: JobOffers) => {
 			jobOffers.data.forEach((offer: SharedOffersModel) => {
 				offer?.current_approver && offer?.current_approver?.includes(this.currentUserId)
-					? canAcceptRejectOffer[index].push(true)
-					: canAcceptRejectOffer[index].push(false);
+					? canAcceptRejectOffer.push(true)
+					: canAcceptRejectOffer.push(false);
 			});
+			canAcceptOrRejectOffer2D.push(canAcceptRejectOffer);
 		});
-
-		return canAcceptRejectOffer;
+		return canAcceptOrRejectOffer2D;
 	}
 
 	previewOffer(fileName: string): void {
