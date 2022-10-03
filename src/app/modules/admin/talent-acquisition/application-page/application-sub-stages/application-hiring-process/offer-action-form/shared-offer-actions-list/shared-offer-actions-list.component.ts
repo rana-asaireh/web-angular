@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
+import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
@@ -29,6 +29,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
+	canAcceptRejectOffer: boolean[][] = [];
 	modalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -122,7 +123,21 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
 			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
+			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
+	}
+	canAcceptOrRejectOffer(sharedOffersList: SharedOffersModels): boolean[][] {
+		const canAcceptRejectOffer: boolean[][] = [];
+
+		sharedOffersList?.docs.forEach((jobOffers: JobOffers, index: number) => {
+			jobOffers.data.forEach((offer: SharedOffersModel) => {
+				offer?.current_approver && offer?.current_approver?.includes(this.currentUserId)
+					? canAcceptRejectOffer[index].push(true)
+					: canAcceptRejectOffer[index].push(false);
+			});
+		});
+
+		return canAcceptRejectOffer;
 	}
 
 	previewOffer(fileName: string): void {
