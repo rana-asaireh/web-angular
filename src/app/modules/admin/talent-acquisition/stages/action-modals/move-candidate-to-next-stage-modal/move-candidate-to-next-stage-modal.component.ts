@@ -15,6 +15,7 @@ import { DownloadProfileService } from '../../../services/download-profile.servi
 import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
 	templateUrl: './move-candidate-to-next-stage-modal.component.html',
@@ -39,18 +40,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		email_enabled: false,
 	};
 
-	notifyCandidate: DynamicInput = {
-		key: 'notify_candidate',
-		label: 'talent_acquisition.notify_candidate',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: true,
-
-		config: {
-			hideTopLabel: true,
-		},
-	};
-
+	notifyCandidate: DynamicInput | undefined;
 	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -69,6 +61,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		}
 		this.getModalData();
 		this.getEmailTemplate();
+		this.getWebsiteSettings();
 	}
 
 	getEmailTemplate(): void {
@@ -159,5 +152,22 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 					this.isLoading = false;
 				},
 			);
+	}
+	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
+		this.notifyCandidate = {
+			key: 'notify_candidate',
+			label: 'talent_acquisition.notify_candidate',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: notifyCandidateValue,
+			config: {
+				hideTopLabel: true,
+			},
+		};
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.initNotifyCandidateInput(!data.notify_candidate_default_false);
+		});
 	}
 }
