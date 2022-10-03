@@ -141,13 +141,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
 						?.input_definition?.answer,
 				};
-				this.ref.detectChanges();
 				this.checkIfChecklistRequired();
 			} else if (this.isVisaDropdown) {
 				this.prepareVisaConditions();
 			} else if (this.isBayanatiGrade) {
 				this.loadBayanatiGradOptions();
 			}
+			this.loadWaitingMessage();
+			this.ref.detectChanges();
 		}, 1000);
 	}
 
