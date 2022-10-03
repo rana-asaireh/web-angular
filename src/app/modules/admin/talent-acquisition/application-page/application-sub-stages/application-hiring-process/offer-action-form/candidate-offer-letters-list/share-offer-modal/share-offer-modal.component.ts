@@ -89,7 +89,6 @@ export class ShareOfferModalComponent implements OnInit {
 
 	initDropDownsOptions(index: number): void {
 		this.approvers.options = this.users.map((user: User) => {
-			console.log('user', user);
 			return {
 				_id: user._id,
 				key: user._id,
