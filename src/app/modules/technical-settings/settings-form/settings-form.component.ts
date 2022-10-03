@@ -290,6 +290,20 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	hideSalaryScale: DynamicInput = {
+		key: 'hide_salary_scale',
+		label: 'technical_settings.hide_salary_scale',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	multiFactorAuthentication: DynamicInput = {
 		key: 'multi_factor_authentication',
 		label: 'technical_settings.mfa_enable',
@@ -487,6 +501,33 @@ export class SettingsFormComponent implements OnInit {
 			pattern: URL_REGEX,
 		},
 	};
+	preventSalaryRangeInOffers: DynamicInput = {
+		key: 'enable_salary_range',
+		label: 'technical_settings.prevent_salary_range_in_offer_latters',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	enableVisibilityOfOrganizationStructure: DynamicInput = {
+		key: 'show_org_structure_unit',
+		label: 'technical_settings.enable_visibility_of_organization_structure_units',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -612,6 +653,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
@@ -625,6 +667,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
+			formValue.enable_salary_range = websiteSettings.enable_salary_range;
+			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -803,6 +848,9 @@ export class SettingsFormComponent implements OnInit {
 				evaluation_form_score: this.formGroup.value.evaluation_form_score,
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
+				enable_salary_range: this.formGroup.value.enable_salary_range,
+				hide_salary_scale: this.formGroup.value.hide_salary_scale,
+				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

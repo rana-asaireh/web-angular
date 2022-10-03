@@ -96,9 +96,12 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			}
 		});
 		this.setApprvoers();
-		this.approvers.options = this.approvers.options?.filter((option: { key: string }) => {
-			return this.selectedUsers.indexOf(option.key) === -1;
-		});
+
+		/* commented the code below in case to reuse it again, it's removing the duplication of approvers in case if there is no need
+		to duplicate approvers in multiple levels */
+		// this.approvers.options = this.approvers.options?.filter((option: { key: string }) => {
+		// 	return this.selectedUsers.indexOf(option.key) === -1;
+		// });
 	}
 
 	get levels(): FormArray {

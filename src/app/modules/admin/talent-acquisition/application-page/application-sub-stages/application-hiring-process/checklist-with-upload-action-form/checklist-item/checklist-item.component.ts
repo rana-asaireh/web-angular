@@ -125,18 +125,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		setTimeout(() => {
 			this.currentUserObject = this.currentUserService.getUserData().user;
 			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-			this.isOfficerAndCanApprove =
-				(this.item.document ||
-					this.item.two_way_upload ||
-					this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
-				this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
+			this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 			this.prepareForm();
 			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			this.loadWaitingMessage();
 			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 				this.checklistItemInputDefinition = {
 					...this.item.input_definition,
+					dropdown_values_type:
+						this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.HOSPITAL
+							? DROPDOWN_VALUES_SECTION_TYPES.JOB_POST
+							: this.item.input_definition?.dropdown_values_type,
 					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
 						?.input_definition?.answer,
 				};
@@ -186,16 +187,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// update item answer
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
-
-				if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
-					// reload visa after answer change
-					this.getSelectedVisa(this.item.input_definition?.answer[0]);
-					this.formGroup?.get(this.item.input_definition?.label)?.reset();
-					if (!this.isCandidate) {
-						// reload visa dropdown options
-						this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+				setTimeout(() => {
+					if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
+						// reload visa after answer change
+						this.getSelectedVisa(this.item.input_definition?.answer?.[0] || '');
+						this.formGroup?.get(this.item.input_definition?.label)?.reset();
+						if (!this.isCandidate) {
+							// reload visa dropdown options
+							this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+						}
 					}
-				}
+				}, 1000);
 			}
 			this.loadWaitingMessage();
 		}
@@ -527,6 +529,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (!this.editableMode) {
 			return false;
 		}
+		if (!this.item.can_confirm?.length) {
+			// If no approvers are stored dont show button
+			return false;
+		}
 		const officerApproversTurn = this.item?.officer_approvers?.some(
 			officer => officer._id === this.currentUserObject?._id,
 		);
@@ -572,7 +578,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return false;
 			}
 
-			return this.isCurrentUserCanConfirm();
+			return this.isCurrentUserCanConfirm() && !!this.item?.input_definition?.answer;
 		}
 
 		return false;
@@ -584,10 +590,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.item?.can_confirm?.length &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
-			let jobSeekerCanConfirm = false;
-			this.item?.can_confirm?.some(item => {
-				jobSeekerCanConfirm = item === IN_CHARGE.CANDIDATE;
-			});
+			const jobSeekerCanConfirm = this.item?.can_confirm?.some(item => item === IN_CHARGE.CANDIDATE);
 			if (jobSeekerCanConfirm) {
 				const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 				return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;

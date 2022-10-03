@@ -519,6 +519,14 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		}
 
 		this.initShowFilterAsInput();
+		if (
+			($event.id === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+				$event.id === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
+				$event.id === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) &&
+			!this.inputValues?.length
+		) {
+			this.insertAnswer();
+		}
 		this.inputTypeChanged.emit($event);
 	}
 
@@ -669,7 +677,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			}
 		}
 	}
-
+	changeMinMaxDate(event: any): void {
+		if (event.event.control.value) {
+			this.formGroup.get('min_date')?.patchValue(false);
+			this.formGroup.get('max_date')?.patchValue(false);
+		}
+	}
 	ngOnDestroy(): void {
 		// on destroy remove controls
 		this.removeAllControls();

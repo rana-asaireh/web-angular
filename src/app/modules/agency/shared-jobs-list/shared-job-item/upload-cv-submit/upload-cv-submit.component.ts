@@ -29,7 +29,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
-	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
+	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 
 	constructor(
@@ -85,7 +85,7 @@ export class UploadCvSubmitComponent implements OnInit {
 					visa_expiry_date: yearMonthDay(submittedFormValue.visa_expiry_date),
 				}),
 				profile_picture: submittedFormValue.profile_picture,
-				cvs: [{ file: submittedFormValue.cv, default: true }],
+				cvs: submittedFormValue.cv ? [{ file: submittedFormValue.cv, default: true }] : [],
 				job_title: submittedFormValue.job_title,
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,
