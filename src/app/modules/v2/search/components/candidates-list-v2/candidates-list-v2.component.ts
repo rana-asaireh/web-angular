@@ -1,6 +1,6 @@
 import { FormControl, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, Input, OnInit, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Router } from '@angular/router';
@@ -11,6 +11,7 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -27,6 +28,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
+	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
 
 	inputSchema: InputBase = {
 		value: '',
@@ -63,7 +65,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
 	numberOfSelectedCards = LIMIT_10;
-	resetCandidateSearch = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -92,7 +93,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
-		this.resetCandidateSearch = true;
+		this.candidateSearchFilterBuilder.reset();
 		this.resetSearch.emit(true);
 	}
 

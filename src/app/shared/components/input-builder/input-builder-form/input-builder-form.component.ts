@@ -677,7 +677,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			}
 		}
 	}
-
+	changeMinMaxDate(event: any): void {
+		if (event.event.control.value) {
+			this.formGroup.get('min_date')?.patchValue(false);
+			this.formGroup.get('max_date')?.patchValue(false);
+		}
+	}
 	ngOnDestroy(): void {
 		// on destroy remove controls
 		this.removeAllControls();

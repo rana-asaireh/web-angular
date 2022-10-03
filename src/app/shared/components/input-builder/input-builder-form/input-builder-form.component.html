@@ -100,20 +100,23 @@
 				class="col-12"
 				*ngIf="formGroup.value.inputTypes === inputBuilderInputs.DATE"
 			>
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="minDate"
-					(checkboxUpdated)="updateMinDate($event)"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="maxDate"
-					(checkboxUpdated)="updateMaxDate($event)"
-				></hyr-dynamic-input-painter>
+				<div *ngIf="!formGroup.value.is_birth_date">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="minDate"
+						(checkboxUpdated)="updateMinDate($event)"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="maxDate"
+						(checkboxUpdated)="updateMaxDate($event)"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div class="d-flex align-items-start">
 					<hyr-dynamic-input-painter
 						[formGroup]="formGroup"
 						[inputData]="isBirthDate"
+						(checkboxUpdated)="changeMinMaxDate($event)"
 					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-dynamic-input-painter
