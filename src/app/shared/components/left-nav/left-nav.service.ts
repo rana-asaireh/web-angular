@@ -38,9 +38,7 @@ export class LeftNavService {
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW),
 			},
 			{
 				section: 'man_power_plane',
@@ -569,32 +567,6 @@ export class LeftNavService {
 						],
 					},
 					{
-						title: 'settings.form_builder.reg_form_builder',
-						link: '/admin/form-builder',
-						hasPermission:
-							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
-						children: [
-							{
-								title: 'settings.form_builder.fields_builder',
-								link: '/admin/form-builder/fields-builder',
-								hasPermission: this.currentUserService.hasPermission(
-									ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST,
-								),
-							},
-							{
-								title: 'settings.form_builder.reg_form_builder',
-								link: '/admin/form-builder/registration-form',
-								hasPermission:
-									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
-							},
-						],
-					},
-					{
 						title: 'settings.sorting_criteria.sorting_criteria',
 						link: '/admin/sorting-criteria',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA),
@@ -625,7 +597,7 @@ export class LeftNavService {
 				id: '11',
 				icon: '<span class="material-icons">add_task</span>',
 				children: [],
-				link: '/system-admin',
+				link: '/system-admin/website-settings',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
@@ -658,6 +630,27 @@ export class LeftNavService {
 				link: '/system-admin/login-providers',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'reg_form_builder',
+				id: '15',
+				userType: USER_TYPES.SYSTEM,
+				title: 'settings.form_builder.reg_form_builder',
+				icon: '<span class="material-icons-outlined">app_registration </span>',
+				link: '',
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+				children: [
+					{
+						title: 'settings.form_builder.fields_builder',
+						link: '/system-admin/form-builder/fields-builder',
+						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+					},
+					{
+						title: 'settings.form_builder.reg_form_builder',
+						link: '/system-admin/form-builder/registration-form',
+						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+					},
+				],
 			},
 		];
 	}
