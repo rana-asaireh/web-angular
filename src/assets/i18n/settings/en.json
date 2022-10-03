@@ -248,7 +248,8 @@
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
         "hospitals": "Hospitals",
-        "email": "Email"
+        "email": "Email",
+        "contract_type":"Contract Type"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",

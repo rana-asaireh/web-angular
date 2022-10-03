@@ -344,6 +344,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.contract_type',
+										link: '',
+										hasPermission: true,
+									},
 								],
 							},
 							{

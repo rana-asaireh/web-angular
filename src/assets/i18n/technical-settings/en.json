@@ -97,6 +97,7 @@
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "company_name":"Company Name",
         "company_website":"Company Website",
-        "hide_salary_scale": "Hide salary scale for hiring manager"
+        "hide_salary_scale": "Hide salary scale for hiring manager",
+        "enable_visibility_of_contract_type": "Contract Type"
     }
 }

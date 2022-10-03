@@ -528,6 +528,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enableVisibilityOfContractType: DynamicInput = {
+		key: 'show_org_contract_type',
+		label: 'technical_settings.enable_visibility_of_contract_type',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -773,6 +785,8 @@ export class SettingsFormComponent implements OnInit {
 
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
+		console.log(this.formGroup);
+
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {

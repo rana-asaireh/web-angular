@@ -241,7 +241,8 @@
         "specialties-levels": "مستويات التخصصات",
         "rejection_reasons": "أسباب الرفض",
         "hospitals": "المستشفيات",
-        "email": "الإيميل"
+        "email": "الإيميل",
+        "contract_type":"نوع العقد"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
