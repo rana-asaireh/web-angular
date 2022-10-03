@@ -10,6 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { getPaginationInitials } from '@shared/constants/general';
 import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
 	providedIn: 'root',
@@ -194,5 +195,13 @@ export class FiltersV2Service {
 		const params = { ...this.route.snapshot.queryParams };
 		delete params?.[filterName];
 		this.router.navigate([], { queryParams: params });
+	}
+
+	getInternalData(q: string): Observable<any> {
+		return this.http.get(environment.apiPath + `/drop-downs?q=${q}&name=`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }

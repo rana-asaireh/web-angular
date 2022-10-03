@@ -10,6 +10,7 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+
 @Component({
 	selector: 'hyr-search-schema-builder',
 	templateUrl: './search-schema-builder.component.html',
@@ -69,10 +70,11 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
-				if (!this.searchData.aggregations) {
-					if (filter.key === this.INTERVIEWS && filterInput.key === this.ORG_STRUCTURE) {
-						this.loadOrgStructures('', filterInput);
-					}
+				if (!this.searchData.aggregations && !filterInput.notElasticKey) {
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
+					return;
+				} else if (filterInput.notElasticKey) {
+					this.loadingUnElasticData('', filterInput, filterInput?.notElasticKey);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
@@ -178,17 +180,45 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		this.resetSearch.emit(event);
 	}
 
-	loadOrgStructures(name = '', filterInput: DynamicInput): void {
-		this.orgStructureService.getAll({ name }).subscribe(data => {
-			filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
-				return {
-					_id: orgStructure._id,
-					label: orgStructure.name,
-					key: orgStructure._id,
-					option: orgStructure.name,
-				};
-			});
-			filterInput.keyReference = Math.random();
+	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = ''): any {
+		const loadData = {
+			orgStructure: () => {
+				return this.orgStructureService.getAll({ name }).subscribe(data => {
+					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
+						return {
+							_id: orgStructure._id,
+							label: orgStructure.name,
+							key: orgStructure._id,
+							option: orgStructure.name,
+						};
+					});
+					filterInput.keyReference = Math.random();
+				});
+			},
+			keyTalent: () => {
+				return this.filtersV2Service.getInternalData('key_talent').subscribe(data => {
+					this.formatDropDownFilterOptions(filterInput, data);
+				});
+			},
+			evaluationRating: () => {
+				return this.filtersV2Service.getInternalData('performance_result').subscribe(data => {
+					this.formatDropDownFilterOptions(filterInput, data);
+				});
+			},
+		};
+
+		return loadData[filterName]();
+	}
+
+	formatDropDownFilterOptions(filterInput: DynamicInput, data: any): void {
+		filterInput.options = data.hits.hits.map((dataList: any) => {
+			return {
+				_id: dataList._id,
+				label: dataList._source.name,
+				key: dataList._id,
+				option: dataList._source.name,
+			};
 		});
+		filterInput.keyReference = Math.random();
 	}
 }

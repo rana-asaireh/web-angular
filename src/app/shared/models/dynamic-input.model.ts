@@ -7,6 +7,7 @@ export interface DynamicInput {
 	_id?: string;
 	placeholder?: string;
 	key: string;
+	notElasticKey?: string;
 	label: string;
 	type: string;
 	options?: Option[];
