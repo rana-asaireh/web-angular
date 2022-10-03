@@ -122,7 +122,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
 			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
-			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
 	}
 
