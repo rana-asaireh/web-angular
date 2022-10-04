@@ -528,6 +528,19 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	defaultNumberOfVacancies: DynamicInput = {
+		key: 'number_of_vacancies',
+		label: 'technical_settings.default_number_of_vacancies',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+		},
+		validations: {
+			isFloat: true,
+			min: 1,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -669,6 +682,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -850,6 +864,9 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
+				...(!!this.formGroup.value.number_of_vacancies && {
+					number_of_vacancies: this.formGroup.value.number_of_vacancies,
+				}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

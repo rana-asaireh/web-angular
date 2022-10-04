@@ -150,7 +150,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.number_of_vacancies',
 		validation: {
 			required: true,
-			min: 0,
+			min: 1,
 		},
 		config: {
 			inputClasses: 'mb-3',
@@ -1074,6 +1074,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
 		});
 	}
 
