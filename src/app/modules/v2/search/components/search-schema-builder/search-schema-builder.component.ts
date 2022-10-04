@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
@@ -70,11 +70,11 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
-				if (!this.searchData.aggregations && !filterInput.notElasticKey) {
+				if (!this.searchData.aggregations && !filterInput.dataSource) {
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 					return;
-				} else if (filterInput.notElasticKey) {
-					this.loadingUnElasticData('', filterInput, filterInput?.notElasticKey);
+				} else if (filterInput.dataSource) {
+					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
@@ -118,15 +118,11 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		}
 	}
 
-	formatFilterOption(
-		bucket: AggregationBucket,
-		filter: DynamicInput,
-	): { label: string; _id: string; key: string; count: number; option: string } {
+	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		return {
 			label: bucket.value.buckets[0].key,
 			_id: bucket.key,
-			key: bucket.key,
-			count: bucket.doc_count,
+			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
 		};
 	}
@@ -188,7 +184,6 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 						return {
 							_id: orgStructure._id,
 							label: orgStructure.name,
-							key: orgStructure._id,
 							option: orgStructure.name,
 						};
 					});
@@ -215,7 +210,6 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 			return {
 				_id: dataList._id,
 				label: dataList._source.name,
-				key: dataList._id,
 				option: dataList._source.name,
 			};
 		});

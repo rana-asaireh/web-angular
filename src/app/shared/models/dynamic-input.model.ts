@@ -7,7 +7,7 @@ export interface DynamicInput {
 	_id?: string;
 	placeholder?: string;
 	key: string;
-	notElasticKey?: string;
+	dataSource?: string; // for use it in filling filter options from api
 	label: string;
 	type: string;
 	options?: Option[];
@@ -100,6 +100,7 @@ export interface Option {
 	disabled?: boolean;
 	with_comment?: boolean;
 	with_checkbox?: boolean;
+	secondary_label?: string | number;
 }
 
 export interface Dependency {
