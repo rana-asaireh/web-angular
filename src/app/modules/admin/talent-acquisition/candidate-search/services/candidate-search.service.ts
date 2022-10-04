@@ -4,11 +4,11 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants';
 import { SuggestionItem } from '@shared/models/suggestion-item.model';
 import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Filters } from '@shared/models/filterAccordionSection.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

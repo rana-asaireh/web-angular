@@ -4,6 +4,7 @@
 	"compilerOptions": {
 		"suppressImplicitAnyIndexErrors": true,
 		"baseUrl": "./",
+		"resolveJsonModule": true,
 		"outDir": "./dist/out-tsc",
 		"forceConsistentCasingInFileNames": true,
 		"strict": true,
@@ -22,7 +23,9 @@
 		"noUnusedParameters": true /* Report errors on unused parameters. */,
 		"paths": {
 			"@shared/*": ["src/app/shared/*"],
-			"@shared-features/*": ["src/app/shared-features/*"]
+			"@shared-v2/*": ["src/app/shared-v2/*"],
+			"@shared-features/*": ["src/app/shared-features/*"],
+			"@v2/*": ["src/app/modules/v2/*"]
 		}
 	},
 	"angularCompilerOptions": {

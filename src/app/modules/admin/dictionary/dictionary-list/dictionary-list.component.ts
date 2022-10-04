@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY, getPaginationInitials } from '@shared/constants';
 import {
 	DictionaryItemGetModel,
 	CategoryDictionaryItemsGetModel,
@@ -19,6 +18,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dictionary-list',

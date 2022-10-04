@@ -8,15 +8,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
-import {
-	BAYANATI_GRADE,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	DYNAMIC_DOCUMENT,
-	HIDDEN_FIELDS,
-	INPUT_BUILDER_TYPES,
-	IN_CHARGE,
-	VISA_MANAGEMENT,
-} from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -30,6 +21,15 @@ import { ListService } from '../../../dropdown-values/list/list.service';
 import { DynamicDocumentService } from '../../../dynamic-document/dynamic-document.service';
 import { UsersService } from '../../../users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
+import {
+	BAYANATI_GRADE,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DYNAMIC_DOCUMENT,
+	INPUT_BUILDER_TYPES,
+	VISA_MANAGEMENT,
+} from '@shared/constants/inputs';
+import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { IN_CHARGE } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -713,12 +713,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
-		const inCharge = this.getInCharge(this.form?.getRawValue());
+
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
-		this.canApproveError =
-			this.showCanApprove &&
-			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER)) &&
-			isApprover.length === 0;
+		this.canApproveError = this.isCanApproveRequired() && isApprover.length === 0;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
@@ -751,6 +748,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				selectedCountryOfResidence: this.selectedCountryOfResidence,
 			});
 		}
+	}
+
+	isCanApproveRequired(): boolean {
+		const inCharge = this.getInCharge(this.form?.getRawValue());
+		return (
+			this.showCanApprove &&
+			(inCharge.length > 1 ||
+				(inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER && inCharge[0] !== IN_CHARGE.OFFICER))
+		);
 	}
 
 	isInChargeValid(): boolean {

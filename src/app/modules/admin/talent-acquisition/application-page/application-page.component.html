@@ -14,7 +14,7 @@
 					class="mr-2 text-body fs-14"
 					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 				>
-					{{ unit.name }}
+					{{ unit?.translations?.[lang]?.name || unit.name }}
 					<span *ngIf="!last">,</span>
 				</span>
 			</div>
@@ -58,8 +58,13 @@
 			<hyr-spinner></hyr-spinner>
 		</div>
 		<div class="col-12 col-md-9 px-1" *ngIf="application">
-			<hyr-application-stages [application]="application" [stages]="stages"></hyr-application-stages>
+			<hyr-application-stages
+				[application]="application"
+				[stages]="stages"
+				(stageToViewChange)="setStageToView($event)"
+			></hyr-application-stages>
 			<hyr-application-sub-stages
+				[stageToView]="stageToView"
 				[stages]="stages"
 				[profileFields]="profile"
 				[application]="application"

@@ -31,6 +31,13 @@
 		</hyr-employee-specialties-section>
 	</div>
 	<div class="d-flex justify-content-end p-4" *ngIf="isEditMode">
-		<hyr-button label="others.submit" type="button" classes="btn-primary" (clicked)="onSubmit()"></hyr-button>
+		<hyr-button
+			label="others.submit"
+			type="button"
+			classes="btn-primary"
+			(clicked)="onSubmit()"
+			[loading]="loading"
+			[disabled]="loading"
+		></hyr-button>
 	</div>
 </div>

@@ -8,6 +8,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class SocialButtonsComponent implements OnInit {
 	@Input() url = '';
+	@Input() jobPostId = '';
+
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {}

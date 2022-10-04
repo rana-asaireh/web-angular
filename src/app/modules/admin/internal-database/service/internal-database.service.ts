@@ -31,10 +31,9 @@ export class InternalDatabaseService {
 		return {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
-			scrollable: true,
 			size: 'xl',
 			animation: true,
-			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+			windowClass: 'w-100 text-capitalize',
 			backdrop: 'static',
 		};
 	}

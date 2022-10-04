@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -9,6 +8,7 @@ import { RemindersService } from './reminders.service';
 import { Reminder, Reminders } from '@shared/models/reminders.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-reminders',

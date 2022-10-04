@@ -3,9 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -83,7 +83,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 						this.categoryFreeQuestions.length && this.weightedQuestionsWeightSum
 							? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
 							: criterion.weight,
-					value: 0,
+					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
 				};
 			});

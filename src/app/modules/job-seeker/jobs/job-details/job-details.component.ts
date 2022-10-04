@@ -5,7 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
@@ -13,15 +13,15 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
-import { INPUT_BUILDER_TYPES, LANGUAGE } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
-import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -59,7 +59,7 @@ export class JobDetailsComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettingsData = settings;
-			this.checkSharingOptions();
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
 
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -121,7 +121,15 @@ export class JobDetailsComponent implements OnInit {
 					this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
 						translateDropDownField(benefit);
 					});
+					// translate skills
+					this.jobDetails?.preferable?.skills.forEach(skill => {
+						translateDropDownField(skill);
+					});
 				}
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+				this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
+					orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', currentLanguage);
+				});
 
 				this.jobSeekerJobsService.resetMainInfoArray();
 
@@ -210,7 +218,7 @@ export class JobDetailsComponent implements OnInit {
 
 	applyJob(): void {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
-		if (this.router.url.includes('job-seeker')) {
+		if (this.router.url.includes('job-seeker') || this.currentUserService.isCurrentUserLoggedIn()) {
 			if (!this.currentUserService.isProfileCompleted()) {
 				this.router.navigate(['/job-seeker']);
 				return;
@@ -268,6 +276,8 @@ export class JobDetailsComponent implements OnInit {
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
+		modal.componentInstance.jobPostId = this.jobDetails._id;
+
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -322,11 +332,26 @@ export class JobDetailsComponent implements OnInit {
 				show_facebook_icon,
 				show_twitter_icon,
 				show_whatsapp_icon,
-				show_linkedIn_icon,
+				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
 			} = this.websiteSettingsData.social_media;
 			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
+				// eslint-disable-line  @typescript-eslint/naming-convention
 				this.isAllShareOptionsOff = true;
 			}
 		}
+	}
+	getOrgStructureUnitsName(): string {
+		let orgStructureUnits = '';
+		this.jobDetails.basic_details?.org_structure_units?.forEach(unit => {
+			if (this.jobDetails.hidden_fields?.org_structure_units?.includes(unit._id)) {
+				orgStructureUnits += unit?.name + ' , ';
+			}
+		});
+		// to remove last comma with it's space
+		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
+		return orgStructureUnits;
+	}
+	translateField(item: any, key: string, language: string): string {
+		return item.translations?.[language]?.[key] || item.name;
 	}
 }

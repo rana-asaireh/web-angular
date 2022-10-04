@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { LANGUAGE } from '@shared/constants';
 import { Language } from '@shared/models/language';
+import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
 	selector: 'hyr-salary-scale-units-submit',
 	templateUrl: './salary-scale-units-submit.component.html',

@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -11,6 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
 	templateUrl: './survey-builder-theme-list.component.html',

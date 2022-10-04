@@ -1,21 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
 import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
-import { HIDDEN_FIELDS } from '@shared/constants';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { HIDDEN_FIELDS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
 	templateUrl: './dashboard-wrapper.component.html',
 	styleUrls: ['./dashboard-wrapper.component.scss'],
 })
-export class DashboardWrapperComponent implements OnInit {
+export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	analytics!: DashboardDataModel;
 	countriesData: any[] = [];
 	requisitionStatistics = {};
@@ -46,6 +46,7 @@ export class DashboardWrapperComponent implements OnInit {
 	hiddenFields = HIDDEN_FIELDS;
 	formGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
+	isDestroyed = new Subject();
 
 	constructor(
 		private dashboardService: DashboardService,
@@ -68,13 +69,16 @@ export class DashboardWrapperComponent implements OnInit {
 
 	getAdvancedFiltersData($event: any = ''): void {
 		this.searchQuery = $event;
-		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
-			this.analytics = data;
-			this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
-				? this.decimalPipe.transform(this.analytics.days_to_hire, NUMBER_ROUND_2_DIGITS) || ''
-				: this.analytics.days_to_hire;
-			this.processAnalytics();
-		});
+		this.dashboardService
+			.getAdvancedFiltersData($event)
+			.pipe(takeUntil(this.isDestroyed))
+			.subscribe((data: any) => {
+				this.analytics = data;
+				this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
+					? this.decimalPipe.transform(this.analytics.days_to_hire, NUMBER_ROUND_2_DIGITS) || ''
+					: this.analytics.days_to_hire;
+				this.processAnalytics();
+			});
 	}
 
 	processAnalytics(): void {
@@ -215,8 +219,7 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	openAnalyticsDetailsModal($event: any, api: string): void {
-		let analyticsDetailsModalReference: NgbModalRef | null;
-		analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
+		const analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
 			size: 'lg',
 			centered: true,
 		});
@@ -232,5 +235,9 @@ export class DashboardWrapperComponent implements OnInit {
 
 	mapClicked($event: any): void {
 		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
+	}
+	ngOnDestroy() {
+		this.isDestroyed.next(true);
+		this.isDestroyed.complete();
 	}
 }

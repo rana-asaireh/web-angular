@@ -4,13 +4,17 @@
 		<div
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 mb-2 mb-md-0 campany-avatar"
 		>
-			<hyr-logo></hyr-logo>
+			<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-15">{{ jobDetails?.basic_details?.title }}</h6>
 			<span class="font-weight-bold">
 				{{ jobDetails?.basic_details?.org_structure?.name }}
 			</span>
+			<span
+				*ngIf="websiteSettingsData?.show_org_structure_unit && jobDetails?.hidden_fields?.org_structure_units"
+				[innerText]="getOrgStructureUnitsName()"
+			></span>
 			<span class=""
 				>{{ jobDetails?.extra_details?.job_city | joinArray }}
 				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
@@ -101,7 +105,7 @@
 			<ul class="list-unstyled">
 				<li *ngFor="let skill of jobDetails?.preferable?.skills" class="position-relative">
 					<span class="position-absolute mt-1">
-						{{ skill.job_post }}
+						{{ skill?.job_post }}
 					</span>
 				</li>
 			</ul>

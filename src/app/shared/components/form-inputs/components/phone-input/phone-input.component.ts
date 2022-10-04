@@ -1,8 +1,8 @@
-import { PhoneInputService } from './phone-input.service';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
+import { extractCookieValue } from '@shared/utilities/cookies';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -25,7 +25,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
 
-	constructor(private phoneInputService: PhoneInputService) {
+	constructor() {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -79,12 +79,13 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
-			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
-				if (!this.form.controls[this.input.key].value) {
-					this.intlTelInput.setCountry(result.country);
+			if (!this.form.controls[this.input.key].value) {
+				const value = extractCookieValue('countryCode', 1);
+				if (value) {
+					this.intlTelInput.setCountry(value);
 					this.syncValueWithNationalNumberValue();
 				}
-			});
+			}
 		}
 	}
 

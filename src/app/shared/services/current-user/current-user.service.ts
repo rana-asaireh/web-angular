@@ -1,7 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { LANGUAGE } from '@shared/constants';
 import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,6 +11,7 @@ import { WebsiteSettingsService } from '../website-settings/website-settings.ser
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -248,11 +248,7 @@ export class CurrentUserService {
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
-				if (
-					this.isSuperAdmin() ||
-					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
-				) {
+				if (this.isSuperAdmin() || this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)) {
 					return '/admin/dashboard';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -280,7 +276,7 @@ export class CurrentUserService {
 			case USER_TYPES.AGENCY:
 				return '/agency';
 			case USER_TYPES.SYSTEM:
-				return '/system-admin';
+				return '/system-admin/website-settings';
 		}
 		return '';
 	}

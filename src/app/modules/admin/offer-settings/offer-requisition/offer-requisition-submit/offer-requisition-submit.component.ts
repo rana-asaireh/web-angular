@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { OFFER_REQUISITION_TYPE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { OFFER_REQUISITION_TYPE } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-offer-requisition-submit',

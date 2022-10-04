@@ -30,3 +30,9 @@ button,
 	-moz-appearance: none !important;
 	appearance: none !important;
 }
+ngb-modal-backdrop {
+	z-index: 1050 !important;
+}
+.visually-hidden {
+	display: none;
+}

@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -14,6 +13,7 @@ import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { objectWithoutNullableData } from '@shared/utilities/object';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -29,7 +29,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
-	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
+	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 
 	constructor(
@@ -85,7 +85,7 @@ export class UploadCvSubmitComponent implements OnInit {
 					visa_expiry_date: yearMonthDay(submittedFormValue.visa_expiry_date),
 				}),
 				profile_picture: submittedFormValue.profile_picture,
-				cvs: [{ file: submittedFormValue.cv, default: true }],
+				cvs: submittedFormValue.cv ? [{ file: submittedFormValue.cv, default: true }] : [],
 				job_title: submittedFormValue.job_title,
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,

@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -16,8 +15,9 @@ import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { JOB_STATUS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobAction } from '@shared/models/job-post-item.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -233,7 +233,7 @@ export class JobPostListService {
 	performAction(
 		id: string,
 		action: string,
-		bodyInfo?: { expiry_date?: string; reason?: string },
+		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string },
 		params?: { send_email: string },
 	): Observable<any> {
 		let body = {};
@@ -453,6 +453,7 @@ export class JobPostListService {
 				jobPost.basic_details.recruiters.some(recruiter => {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
 				}) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_RECRUITER_CAN_SEE_ALL_JOBS) ||
 				(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 					!jobPost.basic_details.recruiters.length) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH))
@@ -582,5 +583,9 @@ export class JobPostListService {
 
 	exportApplications(params: any): Observable<{ file_key: string }> {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.jobPosting.exportApplications, { params });
+	}
+
+	getJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
+		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getJobTitles, { params });
 	}
 }

@@ -39,15 +39,15 @@ export class ResetPasswordComponent implements OnInit {
 					userId: this.userId,
 					token: this.token,
 				})
-				.subscribe((data: { qrcode: string; user: User }) => {
+				.subscribe((data: { qr_code: string; user: User }) => {
 					this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
 				});
 		}
 	}
 
-	openMultiFactorAuthenticationModal(data: { qrcode: string; user: User }, action: actions): void {
+	openMultiFactorAuthenticationModal(data: { qr_code: string; user: User }, action: actions): void {
 		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
-		model.componentInstance.qrCode = data?.qrcode;
+		model.componentInstance.qrCode = data?.qr_code;
 		model.componentInstance.user = data?.user;
 		model.componentInstance.action = action;
 		model.result.then(() => {

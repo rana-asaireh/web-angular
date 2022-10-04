@@ -14,9 +14,9 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobSeekerLanguage, Language } from '@shared/models/languages.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-languages-form',

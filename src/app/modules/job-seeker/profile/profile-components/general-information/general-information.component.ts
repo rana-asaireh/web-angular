@@ -5,12 +5,15 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -25,6 +28,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {
 		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
 	}
@@ -78,12 +83,19 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		}
 	}
 	getCv(): void {
+		let fileKey = '';
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
-			const fileKey = this.fields.cvs.find(item => item.default).file;
+			fileKey = this.fields.cvs.find(item => item.default).file;
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
 		} else if (this.fields?.cvs?.[0]) {
-			const fileKey = this.fields.cvs[0]?.file;
+			fileKey = this.fields.cvs[0]?.file;
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+		}
+		if (!fileKey) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 		}
 	}
 	socialLinks(): any[] {

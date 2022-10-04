@@ -2,12 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import {
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	INPUT_BUILDER_TYPES,
-	VISA_MANAGEMENT,
-} from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
@@ -21,6 +15,12 @@ import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string
 import { combineLatest, Observable, Subscriber } from 'rxjs';
 import { ListService } from '../dropdown-values/list/list.service';
 import { VisaManagementService } from '../visa-management/service/visa-management.service';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	VISA_MANAGEMENT,
+} from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',

@@ -1,12 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import {
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	EXTENDED_INPUT_BUILDER_TYPES,
-	INPUT_BUILDER_TYPES,
-	EXTENSIONS_MAP,
-} from '@shared/constants';
 
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -21,6 +14,13 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { generateDateObject } from '@shared/utilities/dates';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	EXTENSIONS_MAP,
+	INPUT_BUILDER_TYPES,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -199,6 +199,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				if (this.inputData?.answer) {
 					this.inputData?.answer.forEach(optionAnswer => {
@@ -217,7 +218,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.countrySchema = undefined;
 				if (this.isCityOrUniversity) {
-					if (answer && Array.isArray(answer)) {
+					if (answer) {
 						const answerArr = answer.split(',');
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];
@@ -332,6 +333,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					value: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
@@ -390,6 +392,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.inputSchema.key,
 					this.inputsGenerator.generateFormControl(this.inputSchema),
 				);
+
 				break;
 			case 'array':
 				this.formGroup.addControl(
@@ -436,13 +439,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.isCommentBoxShown = false;
 			}
 		}
-
 		// save the selection state
 		if ($event.input.controlType === 'checkbox' && Array.isArray($event.control.value)) {
 			inputData.value = [...$event.control.value];
 			inputData.answer = [...$event.control.value];
 		}
-
 		this.checkboxUpdated.emit({ event: $event, input: inputData });
 	}
 

@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-evaluation',

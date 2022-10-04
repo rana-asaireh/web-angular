@@ -9,7 +9,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -22,6 +21,10 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
 import { isNotNullable } from '@shared/utilities/object';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
+
 @Component({
 	selector: 'hyr-stage-form',
 	templateUrl: './stage-form.component.html',

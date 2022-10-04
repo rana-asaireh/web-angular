@@ -27,6 +27,7 @@ export interface Stage {
 	cc_stakeholders_on_reject?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
+	clickable?: boolean;
 }
 
 export interface StagesList {

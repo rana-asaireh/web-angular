@@ -4,14 +4,13 @@ import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { LANGUAGE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { camelCase, upperCase } from '@shared/utilities/string';
-import { META_TAGS_NAMES } from '@shared/constants';
 import { MetaService } from '../meta.service';
 import { Title } from '@angular/platform-browser';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
+import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -106,5 +105,26 @@ export class WebsiteSettingsService {
 
 	isHiddenField(field: string): boolean {
 		return this.hiddenFields.includes(camelCase(field));
+	}
+
+	isAllSharingOptionsOff(data: any): boolean {
+		const {
+			show_facebook_icon,
+			show_twitter_icon,
+			show_whatsapp_icon,
+			show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
+			show_email_icon,
+		} = data.social_media;
+		if (
+			!show_facebook_icon &&
+			!show_twitter_icon &&
+			!show_whatsapp_icon &&
+			!show_linkedIn_icon && // eslint-disable-line  @typescript-eslint/naming-convention
+			(!show_email_icon || !this.currentUserService.isCurrentUserLoggedIn())
+		) {
+			return true;
+		} else {
+			return false;
+		}
 	}
 }

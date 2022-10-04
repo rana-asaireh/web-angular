@@ -4,7 +4,6 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobExtraFieldsService } from '../service/job-extra-fields.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NavigationStart, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -13,6 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { compareObject } from '@shared/utilities/object';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',

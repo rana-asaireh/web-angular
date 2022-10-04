@@ -3,7 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { IMAGE_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants';
+import { IMAGE_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-visual-information-form',

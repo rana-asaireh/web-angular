@@ -4,13 +4,6 @@ import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.servi
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import {
-	TOAST_DEFAULT_DELAY,
-	INTERVIEW_TIME_TYPE,
-	INTERVIEW_CHANNEL,
-	DAYS_OF_WEEK,
-	TIME_ZONES,
-} from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -18,10 +11,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
-import { LocationGetModel } from '@shared/models/locations.model';
-import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -29,7 +18,10 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-
+import { DAYS_OF_WEEK, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
+import spacetime from 'spacetime';
 @Component({
 	selector: 'hyr-job-interview-stage',
 	templateUrl: './job-interview-stage.component.html',
@@ -56,8 +48,6 @@ export class JobInterviewStageComponent implements OnInit {
 	selectedSlot = '';
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
-	interviewLocation: LocationGetModel | undefined;
-	TIME_ZONES = TIME_ZONES;
 	interviewAvailableTime: InputBase<any> = new Dropdown({
 		key: 'interviewAvailableTime',
 		value: '',
@@ -70,6 +60,7 @@ export class JobInterviewStageComponent implements OnInit {
 	});
 	localizedDatePipe: LocalizedDatePipe;
 	interviewSlot!: InterviewSlotGET;
+	timeZoneOffset?: string;
 
 	constructor(
 		private jobsService: JobsService,
@@ -78,9 +69,9 @@ export class JobInterviewStageComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
 		private datePipe: DatePipe,
-		private locationsService: LocationsService,
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		public locationsService: LocationsService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -132,6 +123,9 @@ export class JobInterviewStageComponent implements OnInit {
 				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
 				this.interview = responseData.docs[0];
 				if (this.interview) {
+					const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
+					this.timeZoneOffset =
+						interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 					this.interviewEndTime = new Date(this.interview.details.time);
 					this.interviewEndTime.setMinutes(
 						this.interviewEndTime.getMinutes() + this.interview.details.duration,
@@ -164,14 +158,6 @@ export class JobInterviewStageComponent implements OnInit {
 							this.interview.details.duration,
 							this.interview.details.timezone,
 						);
-					}
-					if (
-						this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-						this.interview.details.address &&
-						isObjectId(this.interview.details.address)
-					) {
-						// if this is an id, then load location else it's old data
-						this.loadLocation(this.interview.details.address);
 					}
 				}
 			});
@@ -212,6 +198,7 @@ export class JobInterviewStageComponent implements OnInit {
 				});
 				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 			}
+			this.actionClicked.emit();
 		});
 	}
 
@@ -236,7 +223,6 @@ export class JobInterviewStageComponent implements OnInit {
 					} else {
 						this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
 					}
-					this.actionClicked.emit();
 				})
 				.catch(() => {});
 		}
@@ -251,7 +237,6 @@ export class JobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
-				this.actionClicked.emit();
 			})
 			.catch(() => {});
 	}
@@ -261,23 +246,6 @@ export class JobInterviewStageComponent implements OnInit {
 		if (this.reasonForm.valid) {
 			modal.close();
 		}
-	}
-
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
-	}
-
-	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
-		modalReference.componentInstance.placeToSearchFor = location.address;
-		modalReference.componentInstance.width = '100%';
-		modalReference.componentInstance.height = '500';
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 
 	selectInterviewTime(): void {

@@ -8,9 +8,14 @@
 			[formGroup]="assessmentForm"
 			class="col-md-12"
 			(dropDownSearch)="assessmentDropdownSearched($event)"
+			[disabled]="!editableMode"
 		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter [inputData]="startDate" [formGroup]="assessmentForm" class="mt-3 col-md-12">
-		</hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[disabled]="!editableMode"
+			[inputData]="startDate"
+			[formGroup]="assessmentForm"
+			class="mt-3 col-md-12"
+		></hyr-dynamic-input-painter>
 		<hyr-form-input
 			*ngIf="startTime && assessmentForm.controls['start_time']"
 			[input]="startTime"
@@ -21,6 +26,7 @@
 			[inputData]="timeZone"
 			[formGroup]="assessmentForm"
 			class="mt-3 col-md-12"
+			[disabled]="!editableMode"
 		></hyr-dynamic-input-painter>
 	</div>
 </div>

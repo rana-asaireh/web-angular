@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { snakeCase } from '@shared/utilities/string';
 import { isNotNullable } from '@shared/utilities/object';
+import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,7 +18,17 @@ export class InputBuilderService {
 			key: inputData?.key
 				? inputData?.key
 				: formValues.inputLabel
-				? snakeCase(formValues.inputLabel)?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
+				? snakeCase(
+						formValues.inputLabel +
+							' ' +
+							formValues.inputTypes +
+							(formValues.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && formValues.isFloat
+								? ' float'
+								: '' +
+								  (formValues.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST && formValues.multiple
+										? ' multiple'
+										: '')),
+				  )?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
 				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
@@ -35,6 +45,9 @@ export class InputBuilderService {
 					max: formValues.max,
 				}),
 				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
+				...(!!(isNotNullable(formValues.minAge) && (formValues.inputLength || formValues.minAge)) && {
+					minAge: formValues.is_birth_date ? formValues.minAge : '',
+				}),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
@@ -46,6 +59,13 @@ export class InputBuilderService {
 					can_accept_custom_values: formValues.can_accept_custom_values,
 				}),
 				show_filter_as: formValues.show_filter_as,
+				...(isNotNullable(formValues.minAge) && {
+					custom_hint: formValues.is_birth_date ? `fields_list.minimum_age_is` : '',
+					custom_hint_variable: formValues.is_birth_date ? formValues.minAge : '',
+				}),
+				...(isNotNullable(formValues.is_birth_date) && {
+					is_birth_date: formValues.is_birth_date,
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

@@ -5,13 +5,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials } from '@shared/constants';
 import { Item } from '@shared/models/dropdown-values.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-roles-list',

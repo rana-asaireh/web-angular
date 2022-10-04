@@ -5,7 +5,6 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY, STAGE_ORDER } from '@shared/constants';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -26,6 +25,8 @@ import { DownloadProfileService } from '../../../services/download-profile.servi
 import { MoveToUnsuccessfulModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ApplicantAction } from '@shared/models/applicant-action';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -79,7 +80,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
-
+	isLoading = false;
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
@@ -494,15 +495,22 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	applyToJob(selectedJob: string): void {
+		this.isLoading = true;
 		this.candidateSearchService
 			.moveToAppliedStage({ job_post: selectedJob, job_seeker: this.applicantData?.jobseeker?._id })
-			.subscribe(() => {
-				this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.closeModal();
-			});
+			.subscribe(
+				() => {
+					this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.isLoading = false;
+					this.closeModal();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	// invite candidate to apply to the job

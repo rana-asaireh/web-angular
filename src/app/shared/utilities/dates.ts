@@ -1,6 +1,6 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
-import { TIME_ZONES } from '@shared/constants';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import spacetime from 'spacetime';
 
 /**
  * format date y-m-d
@@ -44,15 +44,34 @@ export function fromNgbDateToDate(ngbDate: NgbDate): Date {
 }
 
 export function getDifferenceInDays(date1: Date, date2: Date): number {
-	const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+	const _MS_PER_DAY = 1000 * 60 * 60 * 24; // eslint-disable-line  @typescript-eslint/naming-convention
 	// discard the time and time-zone information.
 	const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
 	const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
 	return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
 }
 
+export function getDifferenceInMS(date1: Date, date2: Date): number {
+	const utc1 = Date.UTC(
+		date1.getUTCFullYear(),
+		date1.getUTCMonth(),
+		date1.getUTCDate(),
+		date1.getUTCHours(),
+		date1.getUTCMinutes(),
+	);
+	const utc2 = Date.UTC(
+		date2.getUTCFullYear(),
+		date2.getUTCMonth(),
+		date2.getUTCDate(),
+		date2.getUTCHours(),
+		date2.getUTCMinutes(),
+	);
+
+	return Math.abs(utc2 - utc1);
+}
+
 export function dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
-	const difference = TIME_ZONES[timeZone] * 3600 * 1000;
+	const difference = (spacetime.now(timeZone).offset() / 60) * 3600 * 1000;
 	utcDate -= difference;
 	return new Date(utcDate);
 }
@@ -64,8 +83,10 @@ export function UTCToTimezone(
 	addTimezone: boolean = false,
 ): string {
 	// Mon 15 Feb 2022, 05:15 AM
+	const interviewTimeZoneOffset = spacetime.now().offset() / 60;
+	const timeZoneOffset = interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 	return (
-		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT+' + TIME_ZONES[timeZone]) as string) +
+		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT' + timeZoneOffset) as string) +
 		(addTimezone ? ` ${timeZone}` : '')
 	);
 }

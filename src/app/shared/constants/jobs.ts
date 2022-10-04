@@ -33,3 +33,44 @@ export const JOB_DETAILS_FIELDS = {
 	GENDER: 'gender',
 	MARITAL_STATUS: 'marital_status',
 };
+export const LOOKUPS = {
+	ALL_CITIES_OPTION: 'ALL_CITIES_OPTION',
+	BOTH_GENDER_OPTION: 'BOTH_GENDER_OPTION',
+};
+export const JOB_POST_ITEM_ACTIONS = {
+	CREATE_JOB: 'create_job',
+	REQUEST_JOB: 'request_job',
+	RE_REQUEST_JOB: 're_request_job',
+	DELETE_JOB: 'delete_job',
+	MODIFY_JOB: 'modify_job',
+	DETAILS: 'details',
+	RECEIVE_DETAILS: 'receive_details',
+	PUT_ON_HOLD: 'put_on_hold',
+	CANCEL_JOB: 'cancel_job',
+	CLOSE_JOB: 'close_job',
+	RE_OPEN_JOB: 're_open_job',
+	PUBLISH_JOB: 'publish_job',
+	APPROVE_JOB: 'approve_job',
+	REJECT_JOB: 'reject_job',
+	SHARE_TO_AGENCY: 'share_to_agency',
+	COPY_JOB_POST: 'copy_job_post',
+	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
+	EXPORT_JOB: 'export_job',
+	EXPORT_APPLICATIONS: 'export_applications',
+	GENERATE_REPORT: 'generate_report',
+};
+export const BULK_JOB_POST_IMPORT_TYPE = {
+	REQUESTED: 'requested',
+	APPROVED: 'approved',
+};
+export const REQUISITION_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+	ADDITIONAL: 'additional',
+};
+
+export const JOB_CURRENCY = {
+	JOB_SEEKER_CURRENCY: 'JOB_SEEKER',
+	JOB_POST_CURRENCY: 'JOB_POST',
+	SYSTEM_CURRENCY: 'SYSTEM',
+};

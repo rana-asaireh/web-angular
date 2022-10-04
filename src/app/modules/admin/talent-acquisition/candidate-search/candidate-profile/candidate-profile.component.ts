@@ -3,7 +3,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Profile } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import {
@@ -14,6 +13,7 @@ import {
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ProfileService } from '../../../../job-seeker/profile/services/profile.service';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-candidate-profile',

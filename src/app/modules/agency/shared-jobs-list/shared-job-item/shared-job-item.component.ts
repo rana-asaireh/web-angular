@@ -5,7 +5,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EXCEL_EXTENSIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { USER_TYPES } from '@shared/constants/users';
 import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -16,6 +15,8 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { AgencyService } from '../../services/agency.service';
 import { UploadCvSubmitComponent } from './upload-cv-submit/upload-cv-submit.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-shared-job-item',

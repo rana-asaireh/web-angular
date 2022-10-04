@@ -2,9 +2,9 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '../../../services/profile.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-tags-modal',

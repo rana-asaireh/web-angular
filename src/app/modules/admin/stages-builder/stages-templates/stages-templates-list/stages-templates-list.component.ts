@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { Pagination } from '@shared/models/pagination.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';

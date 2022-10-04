@@ -1,9 +1,11 @@
 import { Component, OnInit, Output, EventEmitter, Input, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES, MEETING_LINK_TYPES, URL_REGEX } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { URL_REGEX } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { MEETING_LINK_TYPES } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-meeting-interview-default-values-form',

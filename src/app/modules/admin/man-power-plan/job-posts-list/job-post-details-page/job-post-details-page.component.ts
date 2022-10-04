@@ -6,7 +6,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { META_TAGS_NAMES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
 import { MetaService } from '@shared/services/meta.service';
@@ -14,6 +13,8 @@ import { Title } from '@angular/platform-browser';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { META_TAGS_NAMES } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-job-post-details-page',

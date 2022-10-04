@@ -1,7 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { REQUEST_STATUS } from '@shared/constants';
 import { SurveyGetModel, Surveys } from '@shared/models/survey.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -9,6 +8,7 @@ import { SurveyLayoutService } from '../service/survey-layout.service';
 import { SurveyThemeService } from '../service/survey-theme.service';
 import { SurveyService } from '../service/survey.service';
 import { SurveyLayoutPreviewComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
+import { REQUEST_STATUS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-survey-table',
 	templateUrl: './survey-table.component.html',

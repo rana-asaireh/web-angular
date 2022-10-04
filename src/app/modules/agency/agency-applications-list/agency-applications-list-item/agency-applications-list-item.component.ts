@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { STAGE_ACTIONS } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-agency-applications-list-item',

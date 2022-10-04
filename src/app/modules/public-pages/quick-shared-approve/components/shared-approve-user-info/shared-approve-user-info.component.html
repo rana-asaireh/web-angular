@@ -77,10 +77,16 @@
 		}}</label>
 		<input disabled type="text" class="form-control" id="candidateWorkCompany" [value]="lastEmployerName" />
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="yearOfExperience">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.years_of_experience">
 		<label for="CandidateYearsofexperience" class="form-label text-headings">{{
 			'job_seeker.years_of_experience' | translate
 		}}</label>
-		<input disabled type="text" class="form-control" id="CandidateYearsofexperience" [value]="yearOfExperience" />
+		<input
+			disabled
+			type="text"
+			class="form-control"
+			id="CandidateYearsofexperience"
+			[value]="jobSeeker.years_of_experience"
+		/>
 	</div>
 </div>

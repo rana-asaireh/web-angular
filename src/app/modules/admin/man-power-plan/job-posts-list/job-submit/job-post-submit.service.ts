@@ -16,12 +16,12 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { REQUISITION_TYPES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { REQUISITION_TYPES } from '@shared/constants/jobs';
 
 @Injectable({
 	providedIn: 'root',
@@ -137,6 +137,10 @@ export class JobPostSubmitService {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
 					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
+					org_structure_units: formData.orgStructureVisibilityLevels
+						? this.convertVisibilityObjectToIDArray(formData)
+						: [],
 				},
 			};
 		}
@@ -185,10 +189,13 @@ export class JobPostSubmitService {
 					? formData.expectedMonthlySalaryTo
 					: undefined,
 				salary_currency: formData.salaryCurrency,
-				internal_hiring: !!formData.internalHiring,
+				internal_hiring: formData.internalHiring,
+				targeted_org_structures: formData.targetedOrgStructures,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
-				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
+				joining_date: formData.immediately
+					? yearMonthDay(formData.jobStartDate)
+					: yearMonthDay(formData.joiningDate),
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
@@ -203,6 +210,10 @@ export class JobPostSubmitService {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
 				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
+				org_structure_units: formData.orgStructureVisibilityLevels
+					? this.convertVisibilityObjectToIDArray(formData)
+					: [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -238,9 +249,14 @@ export class JobPostSubmitService {
 	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings, queryParams: Params): any {
 		// create level units from group
 		const orgStructureLevels = {};
+		const orgStructureVisibilityLevels = {};
 		jobPost.basic_details.org_structure_units.forEach(unit => {
 			orgStructureLevels[this.getLevelControlName('orgStructureLevels', unit.level)] = unit._id;
+			orgStructureVisibilityLevels[
+				this.getLevelControlName('orgStructureVisibilityLevels', unit.level)
+			] = !!jobPost.hidden_fields?.org_structure_units?.includes(unit._id);
 		});
+
 		// create approvers form groups values
 		const approversFormGroup = {};
 		jobPost.basic_details.approvers.forEach(approver => {
@@ -315,9 +331,12 @@ export class JobPostSubmitService {
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
+					targetedOrgStructures: jobPost.extra_details.targeted_org_structures,
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
-					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
+					joiningDate: jobPost.extra_details.immediately
+						? generateDateObject(jobPost.extra_details.start_date)
+						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
 					age_group: jobPost.extra_details.age_group?._id,
@@ -407,6 +426,7 @@ export class JobPostSubmitService {
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,
+			orgStructureVisibilityLevels,
 			// stages clone
 			stage_template: jobPost.stage_template,
 			stages_clone: jobPost.stages_clone,
@@ -420,6 +440,7 @@ export class JobPostSubmitService {
 				? queryParams?.applicants_names?.length
 				: jobPost.basic_details.applicants_names?.length,
 		};
+
 		return jobPostFormModel;
 	}
 
@@ -432,5 +453,13 @@ export class JobPostSubmitService {
 
 	getStages(): Observable<Stage[]> {
 		return this.http.get<Stage[]>(apiPaths.admin.jobPosting.getStages);
+	}
+	convertVisibilityObjectToIDArray(formData: any): string[] {
+		const orgStructureLevels = Object.values(formData?.orgStructureLevels);
+		return Object.values(formData?.orgStructureVisibilityLevels)
+			.map((value, index) => {
+				return value ? orgStructureLevels[index] : '';
+			})
+			.filter(value => value) as string[];
 	}
 }

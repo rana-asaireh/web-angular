@@ -7,10 +7,10 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AgencyDocument } from '@shared/models/agency.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyService } from '../../services/agency.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-agency-document-modal',

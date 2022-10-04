@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { User } from '@shared/models/user.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 export enum actions {
 	disableMultiFactorAuthentication,
 	verifyMultiFactorAuthentication,
@@ -17,6 +17,7 @@ export enum actions {
 })
 export class MultiFactorAuthenticationModalComponent {
 	qrCode = '';
+	isLoading = false;
 	user!: User;
 	formGroup = new FormGroup({});
 	action: actions = actions.verifyMultiFactorAuthentication;
@@ -28,27 +29,43 @@ export class MultiFactorAuthenticationModalComponent {
 			exists: true,
 		},
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		value: true,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 		},
 	};
+
+	@HostListener('document:keydown.enter')
+	enterIsPressed(): void {
+		this.submitForm();
+	}
+
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && !this.isLoading) {
+			this.isLoading = true;
 			if (this.action === actions.verifyMultiFactorAuthentication) {
-				this.authService
-					.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id })
-					.subscribe(() => {
+				this.authService.verifyCode({ formGroup: this.formGroup.value, user_id: this.user._id }).subscribe(
+					() => {
+						this.isLoading = false;
 						this.modal.close({ action: 'enabled' });
-					});
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			} else if (this.action === actions.disableMultiFactorAuthentication) {
 				this.authService
 					.disableMultiFactorAuthentication({ formGroup: this.formGroup.value, user_id: this.user._id })
-					.subscribe(() => {
-						this.modal.close({ action: 'disabled' });
-					});
+					.subscribe(
+						() => {
+							this.isLoading = false;
+							this.modal.close({ action: 'disabled' });
+						},
+						() => {
+							this.isLoading = false;
+						},
+					);
 			}
 		}
 	}

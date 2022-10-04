@@ -53,7 +53,6 @@ import { WizardNumberComponent } from './components/wizard-number/wizard-number.
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
 import { PeriodPipe } from './pipes/period.pipe';
-import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
@@ -85,12 +84,11 @@ import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fie
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
-import { SignaturePadModule } from 'angular2-signaturepad';
+import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 import { JoinArrayPipe } from './pipes/join-array.pipe';
-import { DynamicFiltersComponent } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filters.component';
 import { MarkingCriteriaFormComponent } from '@shared/components/survey-components/marking-criteria-form/marking-criteria-form.component';
 import { CriteriaFormComponent } from '@shared/components/survey-components/criteria-form/criteria-form.component';
 import { EvaluationRecommendationComponent } from '@shared/components/survey-components/evaluation-recommendation/evaluation-recommendation.component';
@@ -141,7 +139,6 @@ const components = [
 	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,
-	LeftSideFilterComponent,
 	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
@@ -178,7 +175,6 @@ const components = [
 	SignaturePadComponent,
 	OrgStructeSelectionModalComponent,
 	JoinArrayPipe,
-	DynamicFiltersComponent,
 	MarkingCriteriaFormComponent,
 	CriteriaFormComponent,
 	EvaluationRecommendationComponent,
@@ -203,7 +199,7 @@ const components = [
 		CKEditorModule,
 		NgbNavModule,
 		NgbCollapseModule,
-		SignaturePadModule,
+		AngularSignaturePadModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

@@ -7,12 +7,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-suggested-candidates',

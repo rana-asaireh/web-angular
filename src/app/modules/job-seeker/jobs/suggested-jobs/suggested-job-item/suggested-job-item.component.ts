@@ -24,21 +24,15 @@ export class SuggestedJobItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.jobPost = this.suggestedJobItem.job_post;
-		this.checkSharingOptions();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+		});
 	}
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
+		modal.componentInstance.jobPostId = this.jobPost._id;
 		modal.result.then(() => {}).catch(() => {});
-	}
-
-	checkSharingOptions(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media;
-			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
-				this.isAllShareOptionsOff = true;
-			}
-		});
 	}
 }

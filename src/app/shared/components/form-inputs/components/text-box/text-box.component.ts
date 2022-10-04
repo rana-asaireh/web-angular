@@ -13,11 +13,11 @@ import {
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
-import { WILD_REGREX } from '@shared/constants';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
+import { WILD_REGEX } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -170,7 +170,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 			this.input.validation = {};
 		}
 		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
-			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGREX });
+			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGEX });
 		}
 	}
 

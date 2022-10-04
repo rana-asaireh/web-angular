@@ -3,7 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import {
 	CompensationAndBenefitItem,
@@ -15,6 +14,7 @@ import {
 import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { InternalDatabaseService } from '../service/internal-database.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-edit-employee-form',
@@ -30,6 +30,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	specialtyItems: SelectedSpecialtyItem[] = [];
 	jobsSeekerId = '';
 	internalDatabaseFields: InternalDatabaseFields | undefined;
+	loading = false;
 
 	constructor(
 		private router: Router,
@@ -49,6 +50,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.loading = true;
 		const payload = {
 			additional_info: this.prepareAdditionalInformationPayload(),
 			key_talents: this.prepareKeyTalentsPayload(),
@@ -65,6 +67,7 @@ export class EditEmployeeFormComponent implements OnInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.loading = false;
 		});
 	}
 

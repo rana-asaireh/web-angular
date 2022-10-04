@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +10,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -78,7 +78,7 @@ export class OrgListComponent implements OnInit {
 		this.loading = true;
 		this.searchFilter.query = query;
 		this.searchFilter.filter = filter;
-		this.orgStructureService.getAll({ name: query, status: filter }).subscribe(res => {
+		this.orgStructureService.getAll({ name: query, status: filter, sort: 'createdAt:desc' }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.organizationList = res;
 			this.noResultsFound = !this.organizationList.docs.length;

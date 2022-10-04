@@ -6,7 +6,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { getPaginationInitials, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -16,6 +15,8 @@ import { OrgStructureService } from '../../org-structure/service/org-structure.s
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { getPaginationInitials } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -63,7 +64,7 @@ export class UsersListComponent implements OnInit {
 			options: [],
 		},
 	];
-
+	currentLang!: string;
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -79,10 +80,10 @@ export class UsersListComponent implements OnInit {
 		if (routerStatus && routerAction) {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
-
 		this.loadUsers();
 		this.initFilters();
 		this.initRoles();
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	loadUsers(): void {
@@ -213,10 +214,9 @@ export class UsersListComponent implements OnInit {
 	}
 
 	showFixedRoleDescription(role: Role): void {
-		const currentLang = this.translateService.currentLang.toUpperCase();
 		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.header = this.translateService.instant('settings.roles.description');
-		modal.componentInstance.body = role.translations?.[currentLang]?.description;
+		modal.componentInstance.body = role.translations?.[this.currentLang]?.description;
 		modal.result.then(
 			() => {},
 			() => {},

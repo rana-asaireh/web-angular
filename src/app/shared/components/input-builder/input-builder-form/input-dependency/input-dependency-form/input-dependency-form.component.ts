@@ -1,9 +1,14 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { COMPOSITE, DROPDOWN_VALUES, INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants';
+import { COMPOSITE } from '@shared/constants/general';
+import {
+	DROPDOWN_VALUES,
+	INPUT_BUILDER_TYPES,
+	INPUT_DEPENDENCY_ACTIONS,
+	INPUT_DEPENDENCY_CONDITIONS,
+} from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-input-dependency-form',
@@ -276,6 +281,9 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				...(INPUT_BUILDER_TYPES.DROPDOWN_VALUES && { dropdown_values_key: affectedField?.dropdown_values_key }),
 				answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
 				keyReference: Math.random(),
+				config: {
+					...affectedField?.config,
+				},
 			};
 		});
 	}

@@ -7,6 +7,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { JobOffer } from '@shared/models/applicant';
+import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -137,12 +138,24 @@ export class ApplicationDetailService {
 	 */
 	shareOfferLetter($event: any): Observable<any> {
 		const shareWithApi = $event.isApproversFirst
-			? apiPaths.admin.talentAcquisition.shareOfferWithApprovers.replace('{id}', $event.selectedOfferId)
-			: apiPaths.admin.talentAcquisition.shareOfferWithCandidate.replace('{id}', $event.selectedOfferId);
+			? {
+					link: apiPaths.admin.talentAcquisition.shareOfferWithApprovers.replace(
+						'{id}',
+						$event.selectedOfferId,
+					),
+					type: JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS,
+			  }
+			: {
+					link: apiPaths.admin.talentAcquisition.shareOfferWithCandidate.replace(
+						'{id}',
+						$event.selectedOfferId,
+					),
+					type: JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE,
+			  };
 
-		return this.http.put(shareWithApi, {}).pipe(
+		return this.http.put(shareWithApi.link, {}).pipe(
 			map((data: any) => {
-				return data;
+				return { data, type: shareWithApi.type };
 			}),
 		);
 	}
@@ -221,9 +234,9 @@ export class ApplicationDetailService {
 	 * get list of shared offers
 	 * @return Observable
 	 */
-	sharedOffersList(options: any = {}): Observable<any> {
+	sharedOffersList(params: any = {}): Observable<any> {
 		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.sharedOffersList}?sort=createdAt:-1&page=${options.page || ''}`)
+			.get<any>(`${apiPaths.admin.talentAcquisition.sharedOffersList}?sort=createdAt:-1`, { params })
 			.pipe(
 				map((data: any) => {
 					return data;

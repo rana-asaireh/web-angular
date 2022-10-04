@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { DROPDOWN_VALUES_SECTION_TYPES, LANGUAGE, LIMIT_10 } from '@shared/constants';
 import { ApiPaths, FilterOptions, Item, List } from '@shared/models/dropdown-values.model';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,6 +7,8 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',

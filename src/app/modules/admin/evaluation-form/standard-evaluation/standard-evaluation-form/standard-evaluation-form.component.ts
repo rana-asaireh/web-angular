@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import {
 	Category,
+	Criterion,
 	EvaluationMarkingCriterion,
 	EvaluationSubmitModel,
 	InterviewerInformation,
@@ -16,11 +17,11 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
+import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -40,6 +41,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() evaluationFormName = '';
 	@Input() interviewId = '';
 	@Input() themeContent = '';
+	@Input() scoreFullMark = 5;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -61,7 +63,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		validation: { required: true },
 	});
 	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
-	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	themeVariables: ThemeVariables = {
 		isRadio: true,
@@ -337,7 +338,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			).length;
 			return {
 				categoryId: category._id,
-				score: 0,
+				score: this.calculateCategoryScore(Object.values(category.criteria), category.weight) || 0,
 				allFreeQuestions: numberOfFreeQuestions === category.criteria.length,
 				weight: category.weight,
 			};
@@ -364,7 +365,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				: evaluationInformationItem.score;
 		});
 		// the calculated score is out of 100, convert it to out of 5
-		this.totalScore = this.totalScore / 20.0;
+		this.totalScore = (this.totalScore / 100.0) * this.scoreFullMark;
 	}
 
 	ngOnDestroy(): void {
@@ -372,5 +373,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		if (oldStyle) {
 			oldStyle.remove();
 		}
+	}
+
+	calculateCategoryScore(categoryInformation: Criterion[], weight: number): number {
+		let categoryScore = 0;
+		categoryInformation.forEach((criterion: Criterion) => {
+			categoryScore += ((criterion.value ?? 0) * criterion.weight) / 100.0;
+		});
+		categoryScore = (categoryScore * weight) / 100.0;
+		return categoryScore;
 	}
 }

@@ -1,10 +1,10 @@
 import { Component, Input, OnInit, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant, ListItem } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { JobsService } from '../../services/jobs.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-my-job-selected-stage',

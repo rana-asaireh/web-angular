@@ -4,11 +4,15 @@
 			[routerLink]="isPublic ? 'details/' + jobPost._id : '/job-seeker/jobs/details/' + jobPost._id"
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer mb-2 mb-md-0 company-avatar"
 		>
-			<hyr-logo [clickable]="false"></hyr-logo>
+			<hyr-logo [clickable]="false" [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-16">{{ jobPost?.basic_details?.title }}</h6>
 			<span class="font-weight-bold fs-14">{{ jobPost?.basic_details?.org_structure?.name }}</span>
+			<span
+				*ngIf="isVisbilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
+				[innerText]="getOrgStructureUnitsName()"
+			></span>
 			<span class="fs-14">
 				{{ jobPost?.extra_details?.job_city | joinArray
 				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">,</span>

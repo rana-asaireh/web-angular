@@ -2,12 +2,15 @@
 	<hyr-interview-action-form
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
+		[stageToView]="stageToView"
 		[interviewForm]="interviewForm"
 		[activeInterview]="activeInterview"
+		[interviewsHistory]="interviewsHistory"
 		[evaluationResults]="evaluationResults"
 		[interviewFormSubmitted]="interviewFormSubmitted"
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
+		[editableMode]="editableMode"
 		[jobPost]="jobPost"
 		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-form>
@@ -18,6 +21,7 @@
 		></hyr-interview-slot-details>
 	</div>
 	<hyr-checklist-with-upload-action-form
+		[editableMode]="editableMode"
 		[currentStage]="currentStage"
 		[application]="application"
 		[jobPost]="jobPost"
@@ -26,12 +30,13 @@
 		(documentUpdated)="documentUpdated.emit($event)"
 	>
 	</hyr-checklist-with-upload-action-form>
-
 	<hyr-offer-action-form
 		*ngIf="isOfferCycleActionVisible"
 		[applicationId]="application._id"
+		[currentStageToView]="stageToView"
 		[application]="application"
 		[jobPost]="jobPost"
+		[editableMode]="editableMode"
 		(offerApproved)="offerApproved($event)"
 		(offerUpdated)="offerUpdated.emit($event)"
 	>
@@ -41,6 +46,7 @@
 
 	<hyr-assessment-action-form
 		*ngIf="isAssessmentActionVisible"
+		[editableMode]="editableMode"
 		[assessmentForm]="assessmentForm"
 		[application]="application"
 		[jobPost]="jobPost"
@@ -51,7 +57,7 @@
 
 	<div class="row no-gutters p-3">
 		<hyr-button
-			*ngIf="canShowAddSurveysButton()"
+			*ngIf="canShowAddSurveysButton() && editableMode"
 			classes="btn-primary mr-md-2 btn-sm"
 			type="button"
 			[label]="'talent_acquisition.add_surveys' | translate"
@@ -65,9 +71,11 @@
 				></hyr-survey-table>
 			</div>
 			<hyr-shared-action
-				[application]="application"
-				[jobPost]="jobPost"
 				*ngIf="isProfileApprovalActionVisible"
+				[application]="application"
+				[stageToView]="stageToView"
+				[editableMode]="editableMode"
+				[jobPost]="jobPost"
 				(refreshApplicant)="refreshApplicant.emit({})"
 				[websiteSettings]="websiteSettings"
 			></hyr-shared-action>
@@ -79,7 +87,8 @@
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
 								previousStage &&
-								canShowMoveToPreviousStageButton(application.current_stage)
+								canShowMoveToPreviousStageButton(application.current_stage) &&
+								editableMode
 							"
 							type="button"
 							classes="btn-primary mr-md-2"
@@ -92,7 +101,8 @@
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
 								nextStage &&
-								canShowMoveToNextStageButton(application.current_stage)
+								canShowMoveToNextStageButton(application.current_stage) &&
+								editableMode
 							"
 							type="button"
 							classes="btn-primary mr-2"
@@ -103,7 +113,7 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
-							*ngIf="isInterviewActionVisible"
+							*ngIf="isInterviewActionVisible && editableMode"
 							(clicked)="
 								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
 									? enableInterviewEditMode()
@@ -119,7 +129,7 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
-							*ngIf="canViewInviteAssessmentButton()"
+							*ngIf="canViewInviteAssessmentButton() && editableMode"
 							(clicked)="
 								hasActiveAssessment && !assessmentEditMode
 									? enableAssessmentEditMode()
@@ -142,7 +152,8 @@
 						*ngIf="
 							unsuccessfulStage &&
 							isCurrentUseAJobPostRecruiter() &&
-							!application.current_stage.stage.final_stage
+							!application.current_stage.stage.final_stage &&
+							editableMode
 						"
 					>
 					</hyr-button>

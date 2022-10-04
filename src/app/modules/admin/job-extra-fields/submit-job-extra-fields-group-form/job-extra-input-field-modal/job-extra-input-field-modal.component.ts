@@ -84,7 +84,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	submitInput(): void {
 		this.formGroup.markAllAsTouched();
 		const formValues = this.formGroup.value;
-		const FormData: JobExtraFieldInput = {
+		const formData: JobExtraFieldInput = {
 			...this.inputBuilderService.formatPayLoad(this.formGroup),
 			...(formValues?.is_exportable && { is_exportable: formValues.is_exportable }),
 			...(formValues?.is_importable && { is_importable: formValues.is_importable }),
@@ -93,7 +93,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
 			this.activeModal.close({
-				value: FormData,
+				value: formData,
 				action: this.action,
 			});
 		}

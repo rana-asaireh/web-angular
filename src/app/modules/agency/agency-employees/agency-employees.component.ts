@@ -1,15 +1,16 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AgencyEmployee, AgencyEmployeeFilter, PaginatedEmployeesResponse } from '@shared/models/agency.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-agency-employees',
@@ -17,7 +18,7 @@ import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-
 	styleUrls: ['./agency-employees.component.scss'],
 })
 export class AgencyEmployeesComponent implements OnInit {
-	@Input() agencyId = '';
+	agencyId = '';
 	employees: Partial<PaginatedEmployeesResponse> = { docs: [], limit: 10 };
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: AgencyEmployeeFilter = {
@@ -31,9 +32,11 @@ export class AgencyEmployeesComponent implements OnInit {
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private toastService: ToastService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.loadEmployees();
 	}
 

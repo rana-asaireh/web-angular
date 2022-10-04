@@ -1,11 +1,10 @@
-import { IN_CHARGE } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
-import { USER_TYPES } from '@shared/constants/users';
+import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
@@ -15,6 +14,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
+	@Input() editableMode = true;
 	@Input() category!: ActionCategory;
 	@Input() currentStage: Stage | null = null;
 	@Input() application!: Applicant;
@@ -35,6 +35,9 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	fillItems(): void {
 		this.category.check_list =
 			this.category?.check_list?.filter(item => {
+				if (item && item.input_definition) {
+					item.input_definition.value = item.input_definition.answer;
+				}
 				return this.showChecklistItem(item);
 			}) || [];
 	}

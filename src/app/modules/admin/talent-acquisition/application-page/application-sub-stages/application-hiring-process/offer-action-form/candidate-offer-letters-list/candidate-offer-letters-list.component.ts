@@ -12,8 +12,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
-import { OFFER_STATUS } from '@shared/constants';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
+import { OFFER_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -25,6 +25,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Output() offerUpdated = new EventEmitter<void>();
+	@Input() stageToView: Stage | undefined;
+	@Input() editableMode = true;
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
 	@Input() application!: Applicant;
@@ -48,6 +50,13 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
+		this.showStageToView();
+	}
+
+	showStageToView(): void {
+		if (!this.editableMode && this.stageToView) {
+			this.currentStageId = this.stageToView?._id;
+		}
 	}
 
 	getWebsiteSettings(): void {
@@ -103,6 +112,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					selectedOfferId: this.selectedOfferId,
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
+					updatedApproversThroughShareWithCandidateModal:
+						!isApproversFirst && data.length && data[0].approver ? true : false,
 				});
 			})
 			.catch(() => {})

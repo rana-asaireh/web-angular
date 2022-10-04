@@ -1,7 +1,7 @@
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
-import { DROPDOWN_VALUES } from '@shared/constants';
 import { EffectAllowed } from 'ngx-drag-drop';
+import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 
 export interface DynamicInput {
 	_id?: string;
@@ -34,6 +34,7 @@ export interface DynamicInput {
 	searchable?: boolean;
 	custom_field_path?: string;
 	is_hospital?: boolean;
+	isShowMore?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -73,6 +74,11 @@ export interface DynamicInputConfigs {
 	rows?: number;
 	meridian?: boolean;
 	spinners?: boolean;
+	custom_hint?: string;
+	custom_hint_variable?: any;
+	icon?: string;
+	is_birth_date?: boolean;
+	cachedOptions?: Option[];
 }
 
 export interface Validations {
@@ -85,6 +91,7 @@ export interface Validations {
 	isIn?: any;
 	isBoolean?: boolean;
 	pattern?: RegExp;
+	minAge?: number;
 }
 
 export interface Option {

@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
-import { ANALYTICS_BARS_DEFAULT_LIMIT, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -10,6 +9,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { DashboardService } from 'src/app/modules/admin/dashboard/service/dashboard.service';
+import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-funnel-analytics',

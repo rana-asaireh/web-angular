@@ -9,16 +9,21 @@ import { apiPaths } from '../../api-paths';
 })
 export class LogoComponent implements OnInit {
 	@Input() clickable: boolean | string = true;
+	@Input() logoUrl? = '';
 	logoName = '';
 	logoFullPath: any;
 	constructor(private themeService: ThemeService) {}
 
 	ngOnInit(): void {
 		// get logo on app load or update theme
-		this.themeService.themeObservable$.subscribe(theme => {
-			if (theme && theme.logo) {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
-			}
-		});
+		if (this.logoUrl?.length) {
+			this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.logoUrl));
+		} else {
+			this.themeService.themeObservable$.subscribe(theme => {
+				if (theme && theme.logo) {
+					this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+				}
+			});
+		}
 	}
 }
