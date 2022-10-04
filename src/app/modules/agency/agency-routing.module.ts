@@ -13,6 +13,7 @@ import { AgencyApplicationsListV2Component } from '@v2/agency-v2/components/agen
 import { AgencyEmployeesComponent } from './agency-employees/agency-employees.component';
 import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency-shared-documents.component';
 import { SharedJobUploadedCvsListV2Component } from '@v2/agency-v2/components/shared-job-uploaded-cvs-list-v2/shared-job-uploaded-cvs-list-v2.component';
+import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
 
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
@@ -20,6 +21,18 @@ const routes: Routes = [
 		path: 'details/:id',
 		component: AgencyWrapperComponent,
 		canActivate: [IsAdminGuard],
+		children: [
+			{ path: '', component: SharedJobsListV2Component },
+			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{ path: 'shared-applications', component: AgencyApplicationsListV2Component },
+			{ path: 'employees', component: AgencyEmployeesComponent },
+			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
+		],
+	},
+	{
+		path: 'agency-details/:id',
+		component: AgencyWrapperComponent,
+		canActivate: [AuthenticatedGuard, IsAgencyGuard],
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },
