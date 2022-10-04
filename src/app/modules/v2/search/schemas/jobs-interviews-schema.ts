@@ -36,18 +36,14 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: 1,
+						_id: '1',
 						label: 'fields_list.completed',
-						key: 'completed',
 						option: 'completed',
-						count: null,
 					},
 					{
-						_id: 2,
+						_id: '2',
 						label: 'fields_list.schedualed',
-						key: 'scheduled',
 						option: 'scheduled',
-						count: null,
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -61,6 +57,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				},
 				key: 'org_structure',
 				label: 'org_structure',
+				dataSource: 'orgStructure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],

@@ -274,7 +274,7 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.AGENCY:
-				return '/agency';
+				return `/agency/agency-details/${this.getUserData().user._id}`;
 			case USER_TYPES.SYSTEM:
 				return '/system-admin/website-settings';
 		}

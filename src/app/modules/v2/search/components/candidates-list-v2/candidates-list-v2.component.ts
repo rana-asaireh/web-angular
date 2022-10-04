@@ -69,7 +69,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
-		private filtersV2Service: FiltersV2Service,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {

@@ -1,5 +1,10 @@
 {
     "fields_list": {
+        "performance_measurement_from": "مقياس الأداء من",
+        "performance_measurement_to": "مقياس الأداء إلى",
+        "profile_pic": "الصورة الشخصية",
+        "elevator_pitch": "الخطوة التالية",
+        "other_search": "أخرى",
         "shared_jobs": "الوظائف المشاركة",
         "shared_applications": "الطلبات المشاركة",
         "employees": "الموظفين",
