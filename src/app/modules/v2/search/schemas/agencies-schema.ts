@@ -1,4 +1,5 @@
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const agenciesSchema: FiltersSchema[] = [
@@ -18,7 +19,7 @@ export const agenciesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'general_information',
@@ -68,6 +69,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];

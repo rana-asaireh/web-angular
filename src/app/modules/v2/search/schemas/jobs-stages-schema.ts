@@ -50,7 +50,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'professional_information',
@@ -129,7 +129,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 			},
 			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
-				key: 'currently_monthly_salary',
+				key: 'last_month_salary',
 				label: 'currently_monthly_salary',
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
@@ -155,7 +155,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'educational_information',
@@ -203,30 +203,22 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'grading_system',
 				options: [
 					{
-						_id: 1,
-						key: '4',
-						value: '4',
+						_id: '1',
 						option: '4',
 						label: '4',
 					},
 					{
-						_id: 2,
-						key: '5',
-						value: '5',
+						_id: '2',
 						option: '5',
 						label: '5',
 					},
 					{
-						_id: 3,
-						key: '7',
-						value: '7',
+						_id: '3',
 						option: '7',
 						label: '7',
 					},
 					{
-						_id: 4,
-						key: '100',
-						value: '100',
+						_id: '4',
 						option: '100',
 						label: '100',
 					},
@@ -234,7 +226,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 
 	{
@@ -261,7 +253,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'demographically_information',
@@ -322,7 +314,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'personal_information',
@@ -363,7 +355,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'other_information',
@@ -378,7 +370,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'status',
@@ -394,38 +386,30 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: 1,
+						_id: '1',
 						option: 'active_complete',
-						key: 'active_complete',
 						label: 'fields_list.active_complete',
-						count: 0,
 					},
 					{
-						_id: 2,
+						_id: '2',
 						option: 'active_incomplete',
-						key: 'active_incomplete',
 						label: 'fields_list.active_incomplete',
-						count: 0,
 					},
 					{
-						_id: 3,
+						_id: '3',
 						option: 'inactive',
-						key: 'inactive',
 						label: 'fields_list.inactive',
-						subLabel: 0,
 					},
 					{
-						_id: 4,
+						_id: '4',
 						option: 'from_internal_database',
-						key: 'from_internal_database',
 						label: 'fields_list.internal_database',
-						subLabel: 0,
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'internal_database',
@@ -490,24 +474,20 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'recommendation',
 				options: [
 					{
-						_id: 1,
+						_id: '1',
 						label: 'fields_list.yes',
-						key: 'yes',
 						option: 'yes',
-						count: 0,
 					},
 					{
-						_id: 2,
+						_id: '2',
 						label: 'fields_list.no',
-						key: 'no',
 						option: 'no',
-						count: 0,
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'date_of_birth',
@@ -529,7 +509,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'agencies',
@@ -547,6 +527,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];

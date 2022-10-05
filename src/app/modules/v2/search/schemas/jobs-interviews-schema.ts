@@ -1,4 +1,5 @@
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const jobsInterviewsSchema: FiltersSchema[] = [
@@ -22,7 +23,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'interviews',
@@ -36,18 +37,14 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: 1,
+						_id: '1',
 						label: 'fields_list.completed',
-						key: 'completed',
 						option: 'completed',
-						count: null,
 					},
 					{
-						_id: 2,
+						_id: '2',
 						label: 'fields_list.schedualed',
-						key: 'scheduled',
 						option: 'scheduled',
-						count: null,
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -61,6 +58,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				},
 				key: 'org_structure',
 				label: 'org_structure',
+				dataSource: 'orgStructure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
@@ -74,6 +72,6 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];

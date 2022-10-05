@@ -50,7 +50,6 @@ export class CandidateSearchV2Component implements OnInit {
 				delete this.searchQuery[prop];
 			}
 		});
-
 		this.searchQuery = {
 			...this.searchQuery,
 			...activeCheckboxes,
