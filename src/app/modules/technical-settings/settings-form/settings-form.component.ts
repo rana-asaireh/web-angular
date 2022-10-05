@@ -528,6 +528,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	editJobOnPublish: DynamicInput = {
+		key: 'edit_job_on_publish',
+		label: 'technical_settings.edit_job_on_publish',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -669,6 +681,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -851,6 +864,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
+				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
