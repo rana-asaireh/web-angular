@@ -1,4 +1,5 @@
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const jobsPublishedSchema: FiltersSchema[] = [
@@ -66,7 +67,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'published_date',
@@ -88,7 +89,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'availability_status',
@@ -106,6 +107,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];

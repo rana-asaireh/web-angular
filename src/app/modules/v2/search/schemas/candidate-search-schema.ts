@@ -1,4 +1,5 @@
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const candidateSearchSchema: FiltersSchema[] = [
@@ -19,7 +20,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'location',
@@ -49,7 +50,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'professional_information',
@@ -147,7 +148,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'educational_information',
@@ -218,7 +219,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 
 	{
@@ -245,7 +246,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'demographically_information',
@@ -306,7 +307,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'personal_information',
@@ -347,7 +348,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'other_information',
@@ -390,7 +391,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'status',
@@ -429,7 +430,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'internal_database',
@@ -509,7 +510,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'date_of_birth',
@@ -531,7 +532,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'performance_measurement',
@@ -555,7 +556,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				validations: { isFloat: true },
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'agencies',
@@ -573,6 +574,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];

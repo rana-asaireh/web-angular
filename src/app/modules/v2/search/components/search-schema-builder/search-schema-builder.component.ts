@@ -134,9 +134,12 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
 						if (section.isShowMore) {
-							filterSection.options = filterSection.config.cachedOptions;
+							filterSection.options = filterSection.config?.cachedOptions;
 						} else {
-							filterSection.options = filterSection.options.slice(0, this.filtersV2Service.OPTIONS_LIMIT);
+							filterSection.options = filterSection.options?.slice(
+								0,
+								this.filtersV2Service.OPTIONS_LIMIT,
+							);
 						}
 						filterSection.keyReference = Math.random();
 					}
