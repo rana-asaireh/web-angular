@@ -72,7 +72,12 @@ export class JobPostDetailsPageComponent implements OnInit {
 				this.showDeleteButton = false;
 			}
 			for (const unit of data.basic_details.org_structure_units) {
-				this.units.push({ unitName: unit.name, levelName: unit.level.name });
+				this.units.push({
+					unitName:
+						unit.translations?.[this.currentUserService?.getCurrentLanguage()?.toUpperCase()].name ||
+						unit.name,
+					levelName: unit.level.name,
+				});
 			}
 
 			this.metaService.updateMeta([
