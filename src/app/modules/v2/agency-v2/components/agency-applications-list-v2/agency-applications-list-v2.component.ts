@@ -98,7 +98,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			this.agencyService.getSharedApplicationsWithAgency({ page, sort: 'createdAt:-1', ...this.params }),
 			this.registrationFormService.getRegistrationFormList(),
 		]).subscribe((data: any) => {
-			this.applicationList = this.filtersV2Service.formatElasticHits(data[0].hits);
+			this.applicationList = this.filtersV2Service.formatElasticHits(data?.hits);
 			this.searchData = data[0];
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.filtersV2Service.setPagination(
@@ -122,7 +122,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 		this.agencyService.getUploadedApplicationsToJobPost(this.params).subscribe((data: ElasticResponse) => {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
-			this.applicationList = this.filtersV2Service.formatElasticHits(data[0].hits);
+			this.applicationList = this.filtersV2Service.formatElasticHits(data?.hits);
 			this.filtersV2Service.setPagination(
 				this.filtersV2Service.pagination?.page,
 				data?.hits?.total?.value,
