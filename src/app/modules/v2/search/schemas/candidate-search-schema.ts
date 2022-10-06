@@ -57,7 +57,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Professional Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'company_name',
 				label: 'company_name',
 				placeholder: 'fields_list.enter_company_name',
@@ -420,11 +420,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						_id: '3',
 						option: 'inactive',
 						label: 'fields_list.inactive',
+						websiteSettingKey: 'show_unconfirmed_candidates',
 					},
 					{
 						_id: '4',
 						option: 'from_internal_database',
 						label: 'fields_list.internal_database',
+						websiteSettingKey: 'internal_database',
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -437,7 +439,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Internal Database',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'current_project',
 				label: 'current_project',
 				placeholder: 'fields_list.current_project',
@@ -446,7 +448,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'latest_position',
 				label: 'latest_position',
 				placeholder: 'fields_list.latest_position',
@@ -455,7 +457,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'grade',
 				label: 'Grade',
 				placeholder: 'fields_list.Grade',
@@ -464,7 +466,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -474,7 +476,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'performance_result',
 				label: 'latest_evaluation_rating',
 				dataSource: 'evaluationRating',
@@ -484,7 +486,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 50000, hideTopLabel: true },
+				config: { min: 0, max: 50000, hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'base_salary',
 				label: 'base_salary',
 				options: [],
@@ -492,7 +494,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -517,7 +519,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Demob Date',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'date_of_birth_from',
 				label: 'date_of_birth_from',
 				placeholder: 'fields_list.date_of_birth_from',
@@ -525,7 +527,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
 				key: 'date_of_birth_to',
 				label: 'date_of_birth_to',
 				placeholder: 'fields_list.date_of_birth_to',
@@ -539,7 +541,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Performance Measurement',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: {
+					hideTopLabel: true,
+					websiteSettingKey: ['internal_database', 'performance_measurement_enabled'],
+				},
 				key: 'performance_measurement_from',
 				label: 'performance_measurement_from',
 				placeholder: 'fields_list.performance_measurement_from',
@@ -548,7 +553,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: {
+					hideTopLabel: true,
+					websiteSettingKey: ['internal_database', 'performance_measurement_enabled'],
+				},
 				key: 'performance_measurement_to',
 				label: 'performance_measurement_to',
 				placeholder: 'fields_list.performance_measurement_to',

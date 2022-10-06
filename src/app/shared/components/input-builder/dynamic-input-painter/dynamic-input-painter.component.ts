@@ -191,6 +191,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								value: option.option,
 								label: option.label,
 								secondary_label: option.count || option.secondary_label,
+								...(option.websiteSettingKey && { websiteSettingKey: option.websiteSettingKey }),
 							};
 						}),
 						...this.inputData?.config,

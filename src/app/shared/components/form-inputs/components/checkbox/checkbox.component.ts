@@ -2,6 +2,9 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-checkbox',
@@ -18,8 +21,9 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
 	encodeURIComponent = encodeURIComponent;
+	websiteSettings!: WebsiteSettings;
 
-	constructor() {
+	constructor(private websiteSettingsService: WebsiteSettingsService) {
 		this.input = {
 			value: true,
 			controlType: '',
@@ -33,7 +37,11 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		};
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
+			this.websiteSettings = website;
+		});
+	}
 
 	ngOnChanges(): void {
 		// preselect checkboxes for related checkboxes
@@ -76,5 +84,15 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		}
 
 		this.inputChanged(e.target.value);
+	}
+
+	createNgIfStatement(checkbox: any): boolean {
+		if (checkbox.websiteSettingKey) {
+			const key = this.websiteSettings?.[checkbox.websiteSettingKey];
+			if (isNotNullable(key) && checkbox?.websiteSettingKey) {
+				return key;
+			}
+		}
+		return true;
 	}
 }
