@@ -11,7 +11,7 @@ import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 @Component({
 	selector: 'hyr-salary-range',
 	templateUrl: './salary-range.component.html',
@@ -37,6 +37,7 @@ export class SalaryRangeComponent implements OnInit {
 		private salaryRangeService: SalaryRangeService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -94,7 +95,12 @@ export class SalaryRangeComponent implements OnInit {
 	buildRow(salaryRange: SalaryRange): TableRow {
 		const rowData: TableRow = [
 			...this.levels.map(level => {
-				return { value: salaryRange.units.find(unit => unit.level === level._id)?.name };
+				const salaryRangeUnit = salaryRange.units.find(unit => unit.level === level._id);
+				return {
+					value: salaryRangeUnit
+						? this.translateFieldService.translateField(salaryRangeUnit as any, 'name')
+						: '',
+				};
 			}),
 		];
 		rowData.push({
