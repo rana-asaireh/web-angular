@@ -504,34 +504,25 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				isReadOnly: !this.editableMode,
 				hideTopLabel: true,
-				classes: 'align-items-baseline',
 				values: [
 					{
 						value: MEETING_LINK_TYPES.ZOOM,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
-						imageClasses: 'img-sm',
 						imageSrc: 'assets/svg/zoom-meet.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
-						imageClasses: 'img-sm',
 						imageSrc: 'assets/svg/microsoft-teams.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.GOOGLE_MEET,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
-						imageClasses: 'img-sm',
 						imageSrc: 'assets/svg/google-meet.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.WEBEX,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
-						imageClasses: 'img-sm',
 						imageSrc: 'assets/images/meeting-links-logo/webex-logo.png',
 					},
 					{

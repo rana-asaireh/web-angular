@@ -17,7 +17,6 @@
 					: (input['label'] | translate)
 			"
 			aria-label="text-box"
-			[ngClass]="input.config?.classes"
 			(keydown)="keyDown($event)"
 			(keyup)="keyup()"
 			(change)="onChange()"
@@ -66,7 +65,6 @@
 						: (input['label'] | translate)
 				"
 				aria-label="text-box"
-				[ngClass]="input.config?.classes"
 				(keyup)="keyup()"
 				aria-describedby="ats-text-input"
 			/>

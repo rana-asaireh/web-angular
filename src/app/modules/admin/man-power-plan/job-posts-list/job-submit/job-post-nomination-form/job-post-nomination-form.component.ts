@@ -60,7 +60,6 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				accept: '.pdf,.doc,.docx',
 				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 				icon: 'upload_file',
-				classes: 'text-primary fs-40',
 				mainHint: 'man_power_plan.upload_cv',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,

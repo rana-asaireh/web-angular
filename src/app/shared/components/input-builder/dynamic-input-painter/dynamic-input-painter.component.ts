@@ -93,7 +93,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				},
 				config: {
 					hideTopLabel: true,
-					classes: 'mt-2',
 				},
 			});
 			if (

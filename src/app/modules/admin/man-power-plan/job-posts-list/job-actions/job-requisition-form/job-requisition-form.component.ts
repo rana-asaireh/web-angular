@@ -20,7 +20,6 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.',
 		config: {
 			hideTopLabel: true,
-			classes: 'align-items-baseline',
 			values: Object.values(REQUISITION_TYPES).map((requisitionType: string) => {
 				return {
 					value: requisitionType,
@@ -101,7 +100,6 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 			label: 'man_power_plan.applicants_names',
 			validation: { required: true },
 			config: {
-				classes: 'w-100',
 				hideTopLabel: true,
 			},
 		});

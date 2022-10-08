@@ -83,7 +83,6 @@ export class VisaManagementFormComponent implements OnInit {
 		key: 'visa_status',
 		label: 'settings.visa_management.visa_status',
 		config: {
-			classes: 'align-items-baseline',
 			values: [
 				{
 					value: true,

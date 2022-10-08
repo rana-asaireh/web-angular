@@ -28,7 +28,6 @@ export class JobPostImportModalComponent implements OnInit {
 		label: 'man_power_plan.',
 		config: {
 			hideTopLabel: true,
-			classes: 'align-items-baseline',
 			values: [
 				{
 					value: '',
@@ -78,7 +77,6 @@ export class JobPostImportModalComponent implements OnInit {
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				icon: 'upload_file',
-				classes: 'text-primary fs-40',
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateJobPostsFile(file);
 				},

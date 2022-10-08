@@ -47,7 +47,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		label: 'settings.offer_settings.offer_type',
 		value: false,
 		config: {
-			classes: 'align-items-baseline',
 			values: [
 				{
 					value: false,
@@ -72,7 +71,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 			extensions: DOC_EXTENSIONS,
 			icon: 'upload_file',
-			classes: 'text-primary fs-40',
 			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 			showPreviewContainer: true,

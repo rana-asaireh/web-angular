@@ -65,7 +65,6 @@ export class CertificatesFormComponent implements OnInit {
 			accept: '.pdf',
 			extensions: PDF_EXTENSIONS,
 			icon: 'upload_file',
-			classes: 'text-primary fs-40',
 			bg: '#ffffff',
 			mainHint: 'job_seeker.document',
 			subHint: 'job_seeker.maximum_upload_3_mb',

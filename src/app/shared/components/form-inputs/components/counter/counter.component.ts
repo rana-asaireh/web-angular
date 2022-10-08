@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 @Component({
@@ -6,7 +6,7 @@ import { InputBase } from '../../input-base';
 	templateUrl: './counter.component.html',
 	styleUrls: ['./counter.component.scss'],
 })
-export class CounterComponent implements OnInit, OnChanges {
+export class CounterComponent implements OnInit {
 	@Input() input: InputBase<number>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputIncremented = new EventEmitter<any>();
@@ -47,6 +47,4 @@ export class CounterComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.counterValue = this.input?.value ? this.input?.value : 0;
 	}
-
-	ngOnChanges(): void {}
 }

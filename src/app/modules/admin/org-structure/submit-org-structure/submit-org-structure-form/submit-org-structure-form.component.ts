@@ -173,7 +173,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 				extensions: IMAGE_EXTENSIONS,
 				hideTopLabel: true,
 				icon: 'upload_file',
-				classes: 'text-primary fs-40',
 				showPreviewContainer: true,
 			},
 		};

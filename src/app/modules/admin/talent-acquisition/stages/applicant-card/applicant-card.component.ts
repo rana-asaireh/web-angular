@@ -44,7 +44,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		value: this.isSelected,
 		config: {
 			hideTopLabel: true,
-			classes: 'text-headings fs-14',
 		},
 	});
 	isTagSubmitButtonDisabled = false;

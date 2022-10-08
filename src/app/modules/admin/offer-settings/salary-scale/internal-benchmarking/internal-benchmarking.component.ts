@@ -31,7 +31,6 @@ export class InternalBenchmarkingComponent implements OnInit {
 			accept: '.csv',
 			extensions: CSV_EXTENSIONS,
 			icon: 'upload_file',
-			classes: 'text-primary fs-18',
 		},
 		validation: { required: true },
 	});

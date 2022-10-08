@@ -61,7 +61,6 @@ export class SharedJobItemComponent implements OnInit {
 				customValidator: (file: File): Observable<boolean> => {
 					return this.agenciesService.validateCvsFile(file, this.sharedJob.job_post._id);
 				},
-				classes: 'w-100',
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);

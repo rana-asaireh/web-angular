@@ -181,9 +181,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 							{
 								key: 'evaluationFormId',
 								label: 'talent_acquisition.evaluation_form',
-								config: {
-									classes: 'text-align',
-								},
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 								options: Object.values(availableEvaluationForms),
 								validations: {

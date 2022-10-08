@@ -90,7 +90,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		],
 		config: {
 			hideTopLabel: true,
-			classes: 'w-100',
 		},
 	};
 	sortTypeInput: DynamicInput = {
@@ -98,7 +97,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		key: 'sort_type',
 		label: '',
 		config: {
-			classes: 'w-100',
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [

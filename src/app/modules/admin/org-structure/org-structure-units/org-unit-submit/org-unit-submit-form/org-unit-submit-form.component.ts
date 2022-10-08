@@ -46,16 +46,12 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
 		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	parent: InputBase<string> = new Dropdown({
 		key: 'parent',
 		label: 'settings.org_structure.unit.parent',
 		validation: { required: true },
 		config: {
-			classes: 'w-100',
 			isSearchable: true,
 		},
 	});
@@ -64,7 +60,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		label: 'settings.org_structure.unit.hiring_manager',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
-			classes: 'w-100',
 			multiple: true,
 			isSearchable: true,
 		},
@@ -74,7 +69,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		label: 'settings.org_structure.unit.approvers',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
-			classes: 'w-100',
 			multiple: true,
 			isSearchable: true,
 		},

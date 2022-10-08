@@ -115,9 +115,6 @@ export class TalentAcquisitionFiltersServiceService {
 								key: 'companyName',
 								label: 'talent_acquisition.company_name',
 								value: '',
-								config: {
-									classes: 'w-100',
-								},
 								placeholder: 'talent_acquisition.enter_company_name',
 							}),
 							{

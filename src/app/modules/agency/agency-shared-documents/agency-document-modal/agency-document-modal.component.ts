@@ -36,7 +36,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			icon: 'upload_file',
-			classes: 'text-primary fs-40',
 			mainHint: 'agency.documents.upload_document',
 			showPreviewContainer: true,
 		},

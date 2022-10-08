@@ -33,7 +33,6 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 		},
 		config: {
 			rows: 2,
-			classes: 'fs-14',
 		},
 	});
 
