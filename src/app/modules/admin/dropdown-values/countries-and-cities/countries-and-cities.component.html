@@ -10,8 +10,6 @@
 							{{ 'settings.dropdown_values.country' | translate }}
 						</h5>
 						<hyr-button
-							type="button"
-							classes="btn-primary"
 							label="settings.dropdown_values.create_new"
 							(clicked)="createNewCountry()"
 							*ngIf="canCreateCountry && !isUniversity"
@@ -40,21 +38,18 @@
 						>
 							<hyr-button
 								(click)="onEditCountry(country)"
-								classes="btn-edit p-1 mr-1 primary-border text-primary"
 								*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
 								icon=" create"
 							>
 							</hyr-button>
 							<hyr-button
 								(click)="onDeleteCountry(country)"
-								classes="btn-delete p-1 primary-border text-danger"
 								*ngIf="country[type + '_enabled'] && canDeleteCountry && !isUniversity"
 								icon="delete"
 							>
 							</hyr-button>
 							<hyr-button
 								(click)="onDeleteCountry(country)"
-								classes="btn-delete p-1 primary-border"
 								*ngIf="!country[type + '_enabled'] && canDeleteCountry"
 								icon="restore"
 							>
@@ -86,8 +81,6 @@
 							}}
 						</h5>
 						<hyr-button
-							type="button"
-							classes="btn-primary"
 							label="settings.dropdown_values.create_new"
 							(clicked)="createNewCity()"
 							*ngIf="isUniversity ? canCreateUniversity : canCreateCity"
@@ -112,20 +105,17 @@
 						<hyr-button
 							*ngIf="city[type + '_enabled'] && (isUniversity ? canUpdateUniversity : canUpdateCity)"
 							(clicked)="onEditCity(city)"
-							classes="btn-edit p-1 mr-1 primary-border text-primary"
 							icon="create"
 						>
 						</hyr-button>
 						<hyr-button
 							*ngIf="city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
 							(clicked)="onDeleteCity(city)"
-							classes="btn-delete p-1 primary-border text-danger"
 							icon="delete"
 						>
 						</hyr-button>
 						<hyr-button
 							(clicked)="onDeleteCity(city)"
-							classes="btn-delete p-1 primary-border"
 							*ngIf="!city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
 							icon="restore"
 						>

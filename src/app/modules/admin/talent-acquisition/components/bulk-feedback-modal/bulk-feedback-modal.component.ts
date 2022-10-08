@@ -12,6 +12,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -36,7 +37,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', type: 'submit', submitDisabled: false };
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;

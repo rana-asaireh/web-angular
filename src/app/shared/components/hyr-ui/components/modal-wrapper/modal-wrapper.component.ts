@@ -1,0 +1,31 @@
+import { Component, ContentChild, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+
+@Component({
+	selector: 'hyr-modal-wrapper',
+	templateUrl: './modal-wrapper.component.html',
+	styleUrls: ['./modal-wrapper.component.scss'],
+})
+export class ModalWrapperComponent implements OnInit {
+	@Input() modalSchema: ModalWrapper = {
+		title: '',
+		submitLabel: '',
+		size: '',
+		type: 'submit',
+		submitDisabled: false,
+	};
+	@Output() submitClicked = new EventEmitter();
+	@ContentChild('itemTemplate')
+	itemTemplateRef!: TemplateRef<any>;
+	@ContentChild('buttonsTemplate')
+	buttonsTemplateRef!: TemplateRef<any>;
+
+	constructor(public activeModal: NgbActiveModal) {}
+
+	ngOnInit(): void {}
+
+	onSubmitClick(): void {
+		this.submitClicked.emit();
+	}
+}

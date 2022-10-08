@@ -30,6 +30,7 @@ import {
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
 import { IN_CHARGE } from '@shared/constants/users';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -40,6 +41,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() editMode = false;
 	form: FormGroup | null = null;
+	modalSchema: ModalWrapper = { title: '', type: 'submit', submitDisabled: false };
 	availableInputTypes = [
 		INPUT_BUILDER_TYPES.TEXT_INPUT,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -279,6 +281,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.modalSchema.title = this.editMode
+			? 'settings.stages_builder.edit_check_list_item'
+			: 'settings.stages_builder.add_new_check_list_item';
+		this.modalSchema.submitLabel = this.modalSchema.title;
 		this.showCanApprove =
 			!!this?.itemObject?.document || this?.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT;
 		// here we need to load countries for all dropdowns: nationality and project location and countryOfResidence and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them

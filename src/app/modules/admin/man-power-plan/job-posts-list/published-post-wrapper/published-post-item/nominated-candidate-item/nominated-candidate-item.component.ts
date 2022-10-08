@@ -73,7 +73,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 	}
 
 	openApplyToJobModal(): void {
-		const modalReference = this.modalService.open(UploadCvSubmitComponent, { centered: true, size: 'xl' });
+		const modalReference = this.modalService.open(UploadCvSubmitComponent, { centered: true });
 		modalReference.componentInstance.formValue = {
 			first_name: this.nominatedCandidate.first_name,
 			last_name: this.nominatedCandidate.last_name,

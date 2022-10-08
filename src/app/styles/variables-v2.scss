@@ -6,3 +6,82 @@ $grid-breakpoints: (
 	xl: 1200px,
 	xxl: 1400px,
 );
+
+//border
+$border-color: #f1f1f1;
+$border-width: 1px;
+$border: $border-width solid $border-color;
+$border-radius: 0.375rem;
+$border-radius-sm: 0.25rem;
+$border-radius-lg: 0.5rem;
+$border-radius-xl: 1rem;
+$border-radius-2xl: 2rem;
+$border-radius-pill: 50rem;
+$borders-radius: (
+	'border-radius': $border-radius,
+	'border-radius-sm': $border-radius-sm,
+	'border-radius-lg': $border-radius-lg,
+	'border-radius-xl': $border-radius-xl,
+	'border-radius-2xl': $border-radius-2xl,
+	'border-radius-pill': $border-radius-pill,
+);
+
+//z-index
+$zindex-modal: 1055;
+
+// colors
+$desabled: #ced3ea30;
+$blue-marguerite-2: #7b61ff2b;
+$white: #ffffff;
+$headings-color: #333333;
+$black: $headings-color;
+$primary: #3177f6;
+$secondary: #594bcd;
+$success: #1dd1a1;
+$info: #1dd1a1;
+$warning: #f7b44a;
+$danger: #ef5d5d;
+$light-danger: #f3babd;
+$border-color: #f1f1f1;
+$text-color: $headings-color;
+$input-color: $headings-color;
+$body-bg: #f4f7fc;
+$light-blue: #e7f0ff;
+$light-blue-200: #e2e9f2;
+$light-blue-300: #d2dde8;
+$border-color: #f1f1f1;
+$body-color: #808d93;
+$blue: #3177f6;
+$light: #f1f2f4;
+$light-grey: #f8f9fb;
+$gray-800: #343a40;
+$dark: $gray-800;
+$readonly-bg: #ededed61;
+$link-hover-color: $headings-color;
+$gold: #edb249;
+$facebook: #1877f2;
+$linkedin: #0077b5;
+$theme-colors: () !default;
+$placeholder-color: #999;
+
+$theme-colors: map-merge(
+	(
+		'desabled': $desabled,
+		'blue-marguerite-2': $blue-marguerite-2,
+		'primary': $primary,
+		'secondary': $secondary,
+		'success': $success,
+		'info': $info,
+		'warning': $warning,
+		'danger': $danger,
+		'light': $light,
+		'dark': $dark,
+		'body': $body-bg,
+		'headings': $headings-color,
+		'black': $black,
+		'body-color': $body-color,
+		'gold': $gold,
+		'placeholder-color': $placeholder-color,
+	),
+	$theme-colors
+);

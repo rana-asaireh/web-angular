@@ -4,6 +4,7 @@ import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationApproversModalComponent } from '../evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { EvaluationResultsModalComponent } from '../evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 
@@ -18,6 +19,11 @@ export class InterviewListHistoryModalComponent {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.interviews_history_list',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(public modalService: NgbModal, public modal: NgbActiveModal) {}
 

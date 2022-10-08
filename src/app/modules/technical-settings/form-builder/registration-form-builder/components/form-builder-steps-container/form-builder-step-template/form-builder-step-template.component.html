@@ -10,25 +10,19 @@
 		></hyr-dynamic-input-painter>
 		<div class="d-flex justify-content-end col-md-3">
 			<hyr-button
-				type="button"
 				icon="vertical_align_top"
-				classes="btn-light btn-sm primary-border mx-1"
 				[ngbTooltip]="'settings.form_builder.move_up' | translate"
 				(clicked)="moveUpSectionClicked.emit(sectionIndex)"
 				*ngIf="formStepSections.length > 1 && sectionIndex !== 0"
 			></hyr-button>
 			<hyr-button
-				type="button"
 				icon="vertical_align_bottom"
-				classes="btn-light btn-sm primary-border mx-1"
 				[ngbTooltip]="'settings.form_builder.move_below' | translate"
 				(clicked)="moveDownSectionClicked.emit(sectionIndex)"
 				*ngIf="formStepSections.length > 1 && sectionIndex !== formStepSections.length - 1"
 			></hyr-button>
 			<hyr-button
-				type="button"
 				icon="delete"
-				classes="btn-light btn-sm primary-border mx-1"
 				[ngbTooltip]="'settings.form_builder.delete_section' | translate"
 				(clicked)="removeSectionClicked.emit(sectionIndex)"
 			></hyr-button>
@@ -67,22 +61,9 @@
 					translationsPrefix="fields_list"
 				></hyr-dynamic-input-painter>
 				<div class="d-flex align-self-start">
-					<hyr-button
-						classes="btn-none btn-sm mx-1 border-body"
-						font="fs-14"
-						type="button"
-						icon="edit"
-						(clicked)="showInputConfigModal(subItem, sectionIndex, fieldIndex)"
-					>
+					<hyr-button icon="edit" (clicked)="showInputConfigModal(subItem, sectionIndex, fieldIndex)">
 					</hyr-button>
-					<hyr-button
-						classes="btn-none btn-sm mx-1 border-body"
-						font="fs-14"
-						type="button"
-						icon="delete"
-						(clicked)="deleteField(sectionIndex, fieldIndex)"
-					>
-					</hyr-button>
+					<hyr-button icon="delete" (clicked)="deleteField(sectionIndex, fieldIndex)"> </hyr-button>
 				</div>
 			</section>
 
@@ -93,14 +74,7 @@
 				<div class="d-flex justify-content-between">
 					<h6 class="mb-2">{{ subItem.label }}</h6>
 					<div class="d-flex">
-						<hyr-button
-							classes="btn-light btn-sm mx-1"
-							font="fs-16"
-							type="button"
-							icon="delete"
-							(clicked)="deleteField(sectionIndex, fieldIndex)"
-						>
-						</hyr-button>
+						<hyr-button icon="delete" (clicked)="deleteField(sectionIndex, fieldIndex)"> </hyr-button>
 						<hyr-dynamic-input-painter
 							*ngIf="!subItem.flat_field"
 							[formGroup]="fieldGroup(sectionIndex, fieldIndex)"
@@ -124,9 +98,6 @@
 					</div>
 					<div class="d-flex align-self-start">
 						<hyr-button
-							classes="btn-none btn-sm mx-1 border-body"
-							font="fs-14"
-							type="button"
 							icon="edit"
 							(clicked)="
 								showInputConfigModal(compositeField, sectionIndex, fieldIndex, subFieldIndex, subItem)
@@ -135,9 +106,6 @@
 						>
 						</hyr-button>
 						<hyr-button
-							classes="btn-none btn-sm mx-1 border-body"
-							font="fs-14"
-							type="button"
 							icon="delete"
 							(clicked)="deleteField(sectionIndex, fieldIndex, subFieldIndex)"
 							*ngIf="subItem.children && subItem.children.length > 1"
@@ -151,11 +119,6 @@
 </section>
 
 <div class="d-flex justify-content-end w-100 px-3 my-4">
-	<hyr-button
-		classes="btn-outline-primary btn-sm"
-		type="button"
-		label="settings.form_builder.add_new_section"
-		(clicked)="addNewSectionButtonClicked.emit()"
-	>
+	<hyr-button label="settings.form_builder.add_new_section" (clicked)="addNewSectionButtonClicked.emit()">
 	</hyr-button>
 </div>

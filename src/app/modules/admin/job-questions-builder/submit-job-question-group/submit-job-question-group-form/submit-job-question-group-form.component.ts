@@ -79,7 +79,6 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 
 	showQuestionBuilderModal(input: DynamicInput | null = null, index: number = -1): void {
 		this.inputBuilderModalReference = this.modalService.open(InputBuilderModalComponent, {
-			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});

@@ -19,12 +19,7 @@
 			>
 			</hyr-form-input>
 		</div>
-		<hyr-button
-			icon="add"
-			label="settings.evaluation_form.add_new"
-			classes="w-100 fs-14 text-primary btn-outline-primary"
-			(clicked)="openAddCategoryModal(content)"
-		>
+		<hyr-button icon="add" label="settings.evaluation_form.add_new" (clicked)="openAddCategoryModal(content)">
 		</hyr-button>
 		<div class="text-danger fs-11 mt-2" *ngIf="atLeastOneCriteriaFormError">
 			{{ 'settings.evaluation_form.at_least_one_category_should_be_selected' | translate }}

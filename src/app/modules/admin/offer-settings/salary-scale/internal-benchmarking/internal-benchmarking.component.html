@@ -6,8 +6,6 @@
 
 		<div class="d-flex">
 			<hyr-button
-				type="button"
-				classes="btn btn-primary"
 				(clicked)="export()"
 				[loading]="loading"
 				fontIcon="icomoon-export-to-excel fs-20"
@@ -16,9 +14,6 @@
 			</hyr-button>
 			<hyr-button
 				*ngIf="canImport"
-				type="button"
-				[classes]="'btn btn-primary ml-2'"
-				fontIcon="icomoon-import-to-excel fs-20"
 				label="settings.internal_benchmarking.import_excel_file"
 				(click)="importExcelFile(upload)"
 			></hyr-button>
@@ -40,20 +35,8 @@
 			</div>
 		</div>
 		<div class="modal-footer d-flex justify-content-center align-items-center">
-			<hyr-button
-				type="button"
-				[classes]="'btn btn-primary'"
-				label="settings.internal_benchmarking.close"
-				(clicked)="modal.dismiss()"
-			>
-			</hyr-button>
-			<hyr-button
-				type="button"
-				[classes]="'btn btn-primary'"
-				label="settings.internal_benchmarking.submit"
-				(clicked)="fileSubmitted()"
-			>
-			</hyr-button>
+			<hyr-button label="settings.internal_benchmarking.close" (clicked)="modal.dismiss()"> </hyr-button>
+			<hyr-button label="settings.internal_benchmarking.submit" (clicked)="fileSubmitted()"> </hyr-button>
 		</div>
 	</ng-template>
 

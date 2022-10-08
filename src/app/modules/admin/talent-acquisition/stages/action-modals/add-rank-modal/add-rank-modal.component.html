@@ -7,11 +7,6 @@
 	<hyr-form-input [input]="rank" [form]="formGroup"></hyr-form-input>
 </div>
 <div class="modal-footer justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="others.cancel"
-		(clicked)="closeModal.emit()"
-	></hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="others.save" (clicked)="submitRank()"></hyr-button>
+	<hyr-button label="others.cancel" (clicked)="closeModal.emit()"></hyr-button>
+	<hyr-button label="others.save" (clicked)="submitRank()"></hyr-button>
 </div>

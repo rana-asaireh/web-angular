@@ -6,6 +6,7 @@ import { JobQuestionsFilter, JobQuestionsFilterResult, JobQuestionsGroup } from 
 import { JobQuestionsService } from '../../../job-questions-builder/service/job-questions.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-job-questionnaire-filter-modal',
@@ -28,6 +29,11 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 	];
 	questionnaireId = '';
 	questionnaireName = '';
+	modalSchema: ModalWrapper = {
+		title: 'settings.job_questions.questionnaire_form',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(
 		public activeModal: NgbActiveModal,

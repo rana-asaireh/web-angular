@@ -1,26 +1,17 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ modalHeader }}
-	</h6>
-</div>
-<div class="modal-body fs-14">
-	{{ modalBody }}
-	<div class="d-flex w-100" *ngIf="hideNotifyCandidate() && emailTemplate?.email_enabled">
-		<hyr-dynamic-input-painter [inputData]="notifyCandidate" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	</div>
-</div>
-<div class="modal-footer justify-content-center">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		label="others.no"
-		(clicked)="closeModalFunction()"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="others.yes"
-		(clicked)="onSubmit()"
-		[disabled]="isLoading"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div>
+			{{ modalBody }}
+			<div class="d-flex w-100" *ngIf="hideNotifyCandidate() && emailTemplate?.email_enabled">
+				<hyr-dynamic-input-painter
+					[inputData]="notifyCandidate"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<ng-template #buttonsTemplate>
+			<hyr-button label="others.no" (clicked)="closeModalFunction()"></hyr-button>
+			<hyr-button label="others.yes" (clicked)="onSubmit()" [disabled]="isLoading"></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

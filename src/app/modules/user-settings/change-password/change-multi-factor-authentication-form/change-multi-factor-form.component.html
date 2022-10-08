@@ -4,7 +4,6 @@
 <div *ngIf="!currentUserService.isMultiFactorAuthenticated()">
 	<hyr-button
 		label="user_settings.multi_factor_authentication_enable_button_label"
-		classes="btn-primary w-100 mt-3"
 		(clicked)="enableMultiFactorAuthentication()"
 		[loading]="isLoading"
 	>
@@ -13,7 +12,6 @@
 <div *ngIf="currentUserService.isMultiFactorAuthenticated()">
 	<hyr-button
 		label="user_settings.multi_factor_authentication_disable_button_label"
-		classes="btn-primary w-100 mt-3"
 		[disabled]="
 			webSiteSettingsMultiFactorIsEnabled &&
 			[userType.ADMIN, userType.AGENCY, userType.OFFICER].includes(userData.user.type)

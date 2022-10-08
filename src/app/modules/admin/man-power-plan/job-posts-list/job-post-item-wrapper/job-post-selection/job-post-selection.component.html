@@ -21,7 +21,6 @@
 	>
 		<hyr-button
 			*ngFor="let action of actions"
-			classes="btn-outline-primary btn-sm mx-1"
 			[label]="action.labelAll"
 			(clicked)="performAction(action)"
 		></hyr-button>

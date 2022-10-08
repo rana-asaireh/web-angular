@@ -33,6 +33,7 @@ $placeholder-color: #999;
 
 $theme-colors: map-merge(
 	(
+		'khaled': red,
 		'primary': $primary,
 		'secondary': $secondary,
 		'success': $success,

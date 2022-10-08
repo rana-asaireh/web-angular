@@ -5,6 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-create-dictionary',
@@ -12,7 +13,7 @@ import { DictionaryLanguage } from '@shared/models/dictionary.model';
 	styleUrls: ['./create-dictionary.component.scss'],
 })
 export class CreateDictionaryComponent implements OnInit {
-	@Input() formValue: any;
+	@Input() formValue!: any;
 	@Input() languages: DictionaryLanguage[] = [];
 	form!: FormGroup;
 	languageSchemas: TextBox[] = [];
@@ -23,6 +24,12 @@ export class CreateDictionaryComponent implements OnInit {
 		config: { isReadOnly: false },
 		validation: { required: true },
 	});
+	modalSchema: ModalWrapper = {
+		title: this.formValue ? 'settings.dictionary.edit_dictionary' : 'settings.dictionary.add_new_dictionary',
+		submitLabel: 'settings.dictionary.submit',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 

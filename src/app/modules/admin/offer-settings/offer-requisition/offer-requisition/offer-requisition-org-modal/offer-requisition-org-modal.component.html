@@ -5,19 +5,6 @@
 </div>
 
 <div class="modal-footer justify-content-center border-0 py-3 text-capitalize">
-	<hyr-button
-		type="button"
-		[classes]="'btn btn-outline-primary text-capitalize'"
-		label="others.no"
-		(clicked)="modal.close(false)"
-	>
-	</hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn btn-primary text-capitalize"
-		label="others.yes"
-		(clicked)="modal.close(true)"
-		ngbAutofocus
-	>
-	</hyr-button>
+	<hyr-button label="others.no" (clicked)="modal.close(false)"> </hyr-button>
+	<hyr-button label="others.yes" (clicked)="modal.close(true)" ngbAutofocus> </hyr-button>
 </div>

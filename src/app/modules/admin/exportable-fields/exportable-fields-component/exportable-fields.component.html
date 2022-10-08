@@ -4,14 +4,7 @@
 			{{ 'settings.exportable_fields.' + type + '_exportable_fields' | translate }}
 		</h2>
 		<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto">
-			<hyr-button
-				type="button"
-				classes="btn-primary"
-				label="settings.exportable_fields.update"
-				(click)="onUpdate()"
-				*ngIf="canUpdate"
-			>
-			</hyr-button>
+			<hyr-button label="settings.exportable_fields.update" (click)="onUpdate()" *ngIf="canUpdate"> </hyr-button>
 		</div>
 	</div>
 	<hyr-spinner *ngIf="!includedList.length && !excludeList.length"></hyr-spinner>
@@ -52,36 +45,28 @@
 
 		<div class="d-flex flex-column col-12 col-md-1 justify-content-center p-2">
 			<hyr-button
-				type="button"
 				icon="double_arrow"
-				classes="btn p-0 bg-white primary-border mb-2"
 				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_all' | translate"
 				(clicked)="onExclude(true)"
 			></hyr-button>
 			<hyr-button
-				type="button"
 				icon="keyboard_arrow_right"
-				classes="btn p-0 bg-white primary-border mb-2"
 				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_selected' | translate"
 				(clicked)="onExclude()"
 			></hyr-button>
 			<hyr-button
-				type="button"
 				icon="keyboard_arrow_left"
-				classes="btn p-0 bg-white primary-border mb-2"
 				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_selected' | translate"
 				(clicked)="onInclude()"
 			></hyr-button>
 			<hyr-button
-				type="button"
 				icon="double_arrow"
-				classes="btn p-0 bg-white primary-border mb-2"
 				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir !== 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"

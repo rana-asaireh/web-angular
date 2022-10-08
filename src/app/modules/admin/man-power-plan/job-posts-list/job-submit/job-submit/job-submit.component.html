@@ -2,13 +2,7 @@
 	<h2 class="fs-18 mb-0">
 		{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
 	</h2>
-	<hyr-button
-		type="button"
-		classes="btn-primary btn-sm mt-3 mt-md-0"
-		label="talent_acquisition.back"
-		(clicked)="goBack()"
-	>
-	</hyr-button>
+	<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
 </div>
 <hyr-job-submit-form
 	[form]="form"
@@ -33,7 +27,6 @@
 >
 	<hyr-button
 		*ngIf="!isFullDetails"
-		classes="fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
 		label="man_power_plan.show_full_form_details"
 		icon="add"
 		id="full-details"
@@ -41,8 +34,6 @@
 	></hyr-button>
 	<hyr-button
 		*ngIf="!isCopy"
-		type="button"
-		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="submitJobForm()"
 		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
 		[loading]="loading"
@@ -51,7 +42,6 @@
 	</hyr-button>
 	<hyr-button
 		*ngIf="isCopy"
-		classes="btn-primary fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
 		label="man_power_plan.copy_job_button"
 		icon="content_copy"
 		(clicked)="submitJobForm()"

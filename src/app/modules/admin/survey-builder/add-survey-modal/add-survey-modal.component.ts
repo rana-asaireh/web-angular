@@ -14,6 +14,7 @@ import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-add-survey-modal',
@@ -23,6 +24,12 @@ import { IN_CHARGE } from '@shared/constants/users';
 export class AddSurveyModalComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.add_surveys',
+		submitLabel: 'others.submit',
+		type: 'submit',
+		submitDisabled: false,
+	};
 	formArrays: FormArray = new FormArray([]);
 	surveyInputs: DynamicInput[] = [];
 	userRolesInputs: DynamicInput[] = [];

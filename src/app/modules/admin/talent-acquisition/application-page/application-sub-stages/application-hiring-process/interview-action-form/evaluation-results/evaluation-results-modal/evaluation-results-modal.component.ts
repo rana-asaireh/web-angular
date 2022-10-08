@@ -4,6 +4,7 @@ import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-evaluation-results-modal',
@@ -15,6 +16,7 @@ export class EvaluationResultsModalComponent {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.evaluation_results', type: 'info', submitDisabled: false };
 
 	constructor(public modal: NgbActiveModal) {}
 }

@@ -52,16 +52,6 @@
 	</form>
 </div>
 <div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-	></hyr-button>
-	<hyr-button
-		(clicked)="formSubmitted.emit(formGroup.value)"
-		type="button"
-		classes="btn-primary"
-		label="talent_acquisition.add"
-	></hyr-button>
+	<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
+	<hyr-button (clicked)="formSubmitted.emit(formGroup.value)" label="talent_acquisition.add"></hyr-button>
 </div>

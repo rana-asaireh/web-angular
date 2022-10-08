@@ -116,7 +116,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 	openCreateModal(): void {
 		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
-			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
 		createModal.componentInstance.levels = this.levels;

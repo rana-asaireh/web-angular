@@ -15,19 +15,7 @@
 		}}</span>
 	</div>
 	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady">
-		<hyr-button
-			type="button"
-			classes="btn-outline-danger px-3 mr-2"
-			label="others.reject"
-			(clicked)="openActionModal(actionType, false)"
-		>
-		</hyr-button>
-		<hyr-button
-			type="button"
-			classes="btn-outline-success px-3"
-			label="others.accept"
-			(clicked)="openActionModal(actionType, true)"
-		>
-		</hyr-button>
+		<hyr-button label="others.reject" (clicked)="openActionModal(actionType, false)"> </hyr-button>
+		<hyr-button label="others.accept" (clicked)="openActionModal(actionType, true)"> </hyr-button>
 	</div>
 </div>

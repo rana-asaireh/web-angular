@@ -27,11 +27,9 @@
 	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
 	<hyr-button
 		label="signup.signup"
-		type="submit"
 		class="w-100 my-2"
 		id="submit-btn"
 		[loading]="isLoading"
-		[classes]="'btn-primary w-100 text-capitalize'"
 		[disabled]="!form.valid || isLoading || weakPassword"
 	></hyr-button>
 	<div class="text-center my-4 text-capitalize">

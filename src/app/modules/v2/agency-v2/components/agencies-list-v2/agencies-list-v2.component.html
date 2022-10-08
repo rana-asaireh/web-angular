@@ -20,12 +20,7 @@
 					filter="active"
 					[hideInputSearch]="true"
 				></hyr-search-bar>
-				<hyr-button
-					classes="btn-primary w-100 w-sm-auto"
-					label="agency.add_new_agency"
-					(clicked)="showAddNewAgencyModal()"
-					*ngIf="canCreate"
-				>
+				<hyr-button label="agency.add_new_agency" (clicked)="showAddNewAgencyModal()" *ngIf="canCreate">
 				</hyr-button>
 			</div>
 		</div>

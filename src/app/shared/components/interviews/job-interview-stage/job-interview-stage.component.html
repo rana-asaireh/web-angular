@@ -67,18 +67,8 @@
 		</div>
 	</div>
 	<div *ngIf="!interview.details.response" class="w-100 d-flex border-top mt-4 pt-4">
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary"
-			label="job_seeker.reject_interview"
-			(clicked)="rejectInterview()"
-		></hyr-button>
-		<hyr-button
-			type="button"
-			classes="mx-3 btn-primary"
-			label="job_seeker.accept_interview"
-			(clicked)="acceptInterview()"
-		></hyr-button>
+		<hyr-button label="job_seeker.reject_interview" (clicked)="rejectInterview()"></hyr-button>
+		<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
 	</div>
 	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
@@ -94,18 +84,6 @@
 ></hyr-interview-slot-details>
 <div class="d-flex mb-3" *ngIf="interviewSlot">
 	<hyr-form-input [input]="interviewAvailableTime" [form]="slotForm" class="w-100 mx-2"></hyr-form-input>
-	<hyr-button
-		(clicked)="selectInterviewTime()"
-		type="button"
-		class="mt-auto mx-2"
-		classes="btn-outline-primary"
-		label="others.submit"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		class="mt-auto"
-		classes="btn-outline-primary"
-		label="talent_acquisition.reject"
-		(clicked)="rejectBulkInterview()"
-	></hyr-button>
+	<hyr-button (clicked)="selectInterviewTime()" class="mt-auto mx-2" label="others.submit"></hyr-button>
+	<hyr-button class="mt-auto" label="talent_acquisition.reject" (clicked)="rejectBulkInterview()"></hyr-button>
 </div>

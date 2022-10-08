@@ -4,19 +4,11 @@
 		<div class="d-flex align-items-center">
 			<hyr-button
 				*ngIf="canCreate"
-				type="button"
-				classes="btn-primary mr-2"
 				label="settings.dictionary.create_new"
 				(clicked)="openCreateDictionaryModal()"
 			>
 			</hyr-button>
-			<hyr-button
-				*ngIf="canSync"
-				type="button"
-				classes="btn-primary"
-				label="settings.dictionary.sync_translations"
-				(clicked)="syncTranslations()"
-			>
+			<hyr-button *ngIf="canSync" label="settings.dictionary.sync_translations" (clicked)="syncTranslations()">
 			</hyr-button>
 		</div>
 	</div>
@@ -48,18 +40,10 @@
 						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
 					<td class="d-flex justify-content-end">
-						<hyr-button
-							*ngIf="canEdit"
-							type="button"
-							classes="p-1 text-primary border-body mx-1"
-							icon="edit"
-							(clicked)="openEditDictionaryModal(dictionaryItem)"
-						>
+						<hyr-button *ngIf="canEdit" icon="edit" (clicked)="openEditDictionaryModal(dictionaryItem)">
 						</hyr-button>
 						<hyr-button
 							*ngIf="canDelete"
-							type="button"
-							classes="p-1 mr-1 text-danger border-body"
 							icon="delete"
 							(clicked)="deleteDictionaryItem(dictionaryItem)"
 						></hyr-button>

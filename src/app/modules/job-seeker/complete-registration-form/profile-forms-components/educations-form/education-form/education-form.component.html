@@ -1,10 +1,5 @@
 <div class="position-absolute remove-btn z-index-1" *ngIf="educationForms.controls.length > 1">
-	<hyr-button
-		type="button"
-		icon="close"
-		classes="text-danger px-1"
-		(clicked)="removeEducationFrom(index)"
-	></hyr-button>
+	<hyr-button icon="close" (clicked)="removeEducationFrom(index)"></hyr-button>
 </div>
 <div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('country')">
 	<hyr-form-input

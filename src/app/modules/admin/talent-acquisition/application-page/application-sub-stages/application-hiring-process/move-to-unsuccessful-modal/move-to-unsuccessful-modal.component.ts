@@ -8,6 +8,7 @@ import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/ser
 import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { CAUSED_BY } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',
@@ -17,6 +18,12 @@ import { CAUSED_BY } from '@shared/constants/stages';
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage?: string;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.move_to_stage',
+		submitLabel: 'talent_acquisition.move',
+		type: 'submit',
+		submitDisabled: false,
+	};
 	emailTemplate: EmailTemplate = {
 		_id: '',
 		content: '',

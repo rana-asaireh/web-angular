@@ -85,7 +85,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	showInputConfigModal(field: DynamicInput | null = null): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
-			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});

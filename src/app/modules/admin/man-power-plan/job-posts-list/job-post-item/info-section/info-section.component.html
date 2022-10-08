@@ -124,7 +124,6 @@
 				<div class="d-md-flex justify-content-md-start mb-2 mx-1 flex-wrap" *ngIf="showActions">
 					<hyr-button
 						*ngFor="let action of actions"
-						classes="btn-outline-primary btn-sm mx-1 mt-1 mb-md-1"
 						[label]="action.label"
 						(clicked)="performAction(action)"
 					></hyr-button>
@@ -155,7 +154,6 @@
 				<div class="modal-footer">
 					<hyr-button
 						label="man_power_plan.save"
-						classes="btn-outline-primary"
 						[disabled]="expiryDateForm.invalid"
 						(clicked)="modal.close()"
 					></hyr-button>

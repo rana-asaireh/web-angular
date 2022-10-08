@@ -128,7 +128,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		mainParentComposite: DynamicInput | null = null,
 	): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
-			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});

@@ -5,18 +5,10 @@
 		}}</label>
 		<hyr-button
 			[icon]="visa.deleted ? 'restore' : 'delete'"
-			type="button"
 			*ngIf="canDelete"
-			classes="primary-border px-1 fs-16 btn-sm mx-2 text-danger"
 			(clicked)="onDelete(visa.deleted)"
 		></hyr-button>
-		<hyr-button
-			icon="edit"
-			type="button"
-			*ngIf="canUpdate && !visa.deleted"
-			classes="primary-border px-1 fs-16 btn-sm text-primary"
-			[routerLink]="'./update/' + visa._id"
-		></hyr-button>
+		<hyr-button icon="edit" *ngIf="canUpdate && !visa.deleted" [routerLink]="'./update/' + visa._id"></hyr-button>
 	</div>
 	<div class="d-flex justify-content-between p-3">
 		<div class="d-flex flex-column">
@@ -33,11 +25,6 @@
 				<span class="fs-15 mx-1">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
 			</div>
 		</div>
-		<hyr-button
-			type="button"
-			label="settings.visa_management.details"
-			classes="btn-primary btn-sm"
-			(clicked)="openVisaDetailsModal()"
-		></hyr-button>
+		<hyr-button label="settings.visa_management.details" (clicked)="openVisaDetailsModal()"></hyr-button>
 	</div>
 </div>

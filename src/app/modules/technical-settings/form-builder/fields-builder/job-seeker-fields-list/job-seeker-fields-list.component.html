@@ -12,20 +12,12 @@
 				[filter]="filterStatus"
 			></hyr-search-bar>
 			<hyr-button
-				type="button"
-				classes="btn-primary mx-1"
 				label="settings.form_builder.create_custom_single_field"
 				(clicked)="showInputConfigModal()"
 				*ngIf="canCreate"
 			>
 			</hyr-button>
-			<hyr-button
-				type="button"
-				classes="btn-primary"
-				label="settings.form_builder.create_composite_fields"
-				routerLink="./create"
-				*ngIf="canCreate"
-			>
+			<hyr-button label="settings.form_builder.create_composite_fields" routerLink="./create" *ngIf="canCreate">
 			</hyr-button>
 		</div>
 	</div>
@@ -46,15 +38,10 @@
 				<div class="d-flex">
 					<hyr-button
 						[icon]="field?.deleted ? 'replay' : 'delete'"
-						type="button"
-						font="fs-15"
-						classes="p-1 m-1 border-body text-danger"
 						(clicked)="deleteOrRestoreCustomField(field)"
 						*ngIf="canDelete && !field.pre_defined"
 					></hyr-button>
 					<hyr-button
-						type="button"
-						classes="p-1 m-1 text-body border-body text-primary"
 						icon="edit"
 						(clicked)="editFieldClicked(field)"
 						*ngIf="canUpdate && !field.deleted"

@@ -7,6 +7,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { ProfileService } from '../../../services/profile.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-certificates-modal',
@@ -19,6 +20,12 @@ export class CertificatesModalComponent implements OnInit {
 	@Input() submitCertificates = true;
 	@Input() extendedFields: DynamicInput[] = [];
 	loading = false;
+	modalSchema: ModalWrapper = {
+		title: 'job_seeker.certificates',
+		submitLabel: 'others.update',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(
 		private profileService: ProfileService,

@@ -1,49 +1,41 @@
-<div class="d-flex flex-column modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 text-center">
-		{{ 'talent_acquisition.bulk_feedback' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form class="row" [formGroup]="formGroup">
-		<div class="col-12">
-			<hyr-form-input [form]="formGroup" [input]="stage"></hyr-form-input>
-		</div>
-		<div class="col-12 mt-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="selectionCriteria"
-				(checkboxUpdated)="selectionCriteriaChanged()"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div class="col-12 ml-4 mt-2">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="filter"
-				(checkboxUpdated)="filterChanged()"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div class="col-12 ml-4 my-3">
-			<hyr-slider-range
-				[min]="0"
-				[max]="sliderRangeMax"
-				class="w-100"
-				(changed)="sliderRangeChanged($event)"
-			></hyr-slider-range>
-		</div>
-		<div class="col-12 my-2 ml-2">
-			<hyr-dynamic-input-painter
-				[inputData]="notifyCandidate"
-				[formGroup]="formGroup"
-			></hyr-dynamic-input-painter>
-		</div>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-	></hyr-button>
-	<hyr-button (clicked)="onSubmit()" type="button" classes="btn-primary" label="talent_acquisition.send"></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<form class="row" [formGroup]="formGroup">
+			<div class="col-12">
+				<hyr-form-input [form]="formGroup" [input]="stage"></hyr-form-input>
+			</div>
+			<div class="col-12 mt-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="selectionCriteria"
+					(checkboxUpdated)="selectionCriteriaChanged()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-12 ml-4 mt-2">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="filter"
+					(checkboxUpdated)="filterChanged()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-12 ml-4 my-3">
+				<hyr-slider-range
+					[min]="0"
+					[max]="sliderRangeMax"
+					class="w-100"
+					(changed)="sliderRangeChanged($event)"
+				></hyr-slider-range>
+			</div>
+			<div class="col-12 my-2 ml-2">
+				<hyr-dynamic-input-painter
+					[inputData]="notifyCandidate"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</form>
+		<ng-template>
+			<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
+			<hyr-button (clicked)="onSubmit()" label="talent_acquisition.send"></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

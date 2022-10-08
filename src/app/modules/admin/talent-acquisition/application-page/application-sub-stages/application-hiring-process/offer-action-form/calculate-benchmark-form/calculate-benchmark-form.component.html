@@ -17,12 +17,7 @@
 	<div class="mb-2">
 		<hyr-form-input [form]="form" [input]="grade"></hyr-form-input>
 	</div>
-	<hyr-button
-		type="button"
-		label="talent_acquisition.calculate"
-		classes="btn-outline-primary btn-block mt-2"
-		(clicked)="calculateBenchmark()"
-	></hyr-button>
+	<hyr-button label="talent_acquisition.calculate" (clicked)="calculateBenchmark()"></hyr-button>
 	<div class="d-flex fs-14 text-white mt-3" *ngIf="internalBenchmarkResult.length">
 		<div
 			class="flex-fill text-center bg-primary opacity-{{ 2 * i + 1 }} px-2 py-3"

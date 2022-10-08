@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 
 @Component({
@@ -12,6 +13,7 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 export class VisaDetailsComponent implements OnInit {
 	@Input() visa!: VisaManagementItemGetModel;
 	formattedAllowedNationalities = '';
+	modalSchema: ModalWrapper = { title: 'settings.visa_management.visa_details', type: 'info', submitDisabled: false };
 
 	constructor(public modal: NgbActiveModal, public translateService: TranslateService) {}
 

@@ -6,14 +6,7 @@
 		<span class="font-weight-bold text-headings fs-20" *ngIf="action === INPUT_ACTION.UPDATE">{{
 			'settings.extra_fields.update_job_extra_fields' | translate
 		}}</span>
-		<hyr-button
-			*ngIf="extraFieldsGroupId"
-			(clicked)="deleteJobExtraFieldsGroup()"
-			classes="p-1 mr-1 bg-white primary-radius primary-border"
-			type="button"
-			icon="delete"
-		>
-		</hyr-button>
+		<hyr-button *ngIf="extraFieldsGroupId" (clicked)="deleteJobExtraFieldsGroup()" icon="delete"> </hyr-button>
 	</header>
 	<form (ngSubmit)="submitExtraFieldsGroup()" [formGroup]="formGroup" class="p-3 border-top h-100">
 		<div class="row no-gutters mt-4" *ngIf="extraFieldsList?.length">
@@ -36,27 +29,13 @@
 						* {{ 'settings.extra_fields.visible_to_jobseeker' | translate }}
 					</div>
 					<div class="d-flex mt-2">
-						<hyr-button
-							(clicked)="showExtraFieldsBuilderModal(extraField, i)"
-							classes="p-1 mr-1 bg-white primary-radius primary-border"
-							type="button"
-							icon="create"
-						>
-						</hyr-button>
-						<hyr-button
-							(clicked)="deleteField(i)"
-							classes="p-1 bg-white primary-radius primary-border"
-							type="button"
-							icon="delete"
-						>
-						</hyr-button>
+						<hyr-button (clicked)="showExtraFieldsBuilderModal(extraField, i)" icon="create"> </hyr-button>
+						<hyr-button (clicked)="deleteField(i)" icon="delete"> </hyr-button>
 					</div>
 				</div>
 			</div>
 		</div>
 		<hyr-button
-			type="button"
-			classes="btn-outline-primary btn-sm mt-4 w-auto"
 			label="settings.extra_fields.insert_new_field"
 			(clicked)="showExtraFieldsBuilderModal()"
 		></hyr-button>
@@ -65,7 +44,6 @@
 		</h6>
 		<div class="d-flex mt-4 border-top pt-3 float-right">
 			<hyr-button
-				classes="btn-primary"
 				[label]="
 					action === INPUT_ACTION.CREATE
 						? 'settings.extra_fields.add_new_job_extra_field'

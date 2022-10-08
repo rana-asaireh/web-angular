@@ -12,10 +12,8 @@
 		</div>
 		<div class="mt-md-4 pt-1">
 			<hyr-button
-				classes="btn-primary text-capitalize rounded px-4 mt-1"
 				label="others.add"
 				(clicked)="addNewSortCriteria()"
-				type="button"
 				[disabled]="!formGroup.value.main_percent || !formGroup.value.select_criteria"
 			>
 			</hyr-button>
@@ -44,13 +42,7 @@
 				></hyr-form-input>
 			</div>
 			<div class="mx-1">
-				<hyr-button
-					type="button"
-					icon="delete"
-					(clicked)="removeCriteria(index)"
-					classes="w-100 fs-12 px-2 light-shadow text-danger primary-border"
-				>
-				</hyr-button>
+				<hyr-button icon="delete" (clicked)="removeCriteria(index)"> </hyr-button>
 			</div>
 		</div>
 		<div class="text-warning fs-12 col-md-8" *ngIf="subPercentagesSum !== 100">

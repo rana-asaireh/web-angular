@@ -5,6 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { User } from '@shared/models/user.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export enum actions {
 	disableMultiFactorAuthentication,
 	verifyMultiFactorAuthentication,
@@ -21,6 +22,13 @@ export class MultiFactorAuthenticationModalComponent {
 	user!: User;
 	formGroup = new FormGroup({});
 	action: actions = actions.verifyMultiFactorAuthentication;
+	modalSchema: ModalWrapper = {
+		title: 'login.mfa_header',
+		submitLabel: 'others.submit',
+		type: 'submit',
+		submitDisabled: false,
+	};
+
 	constructor(public modal: NgbActiveModal, private authService: AuthService) {}
 	multiFactorAuthenticationCode: DynamicInput = {
 		key: 'multi_factor_authentication_code',

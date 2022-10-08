@@ -207,8 +207,6 @@
 				<div class="flex-grow-initial remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
 					<hyr-button
 						icon="delete"
-						font="12"
-						classes="p-1 primary-border primary-radius btn-sm"
 						(clicked)="removeInputValue(index)"
 						*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
 					></hyr-button>
@@ -232,7 +230,6 @@
 			</div>
 		</div>
 		<hyr-button
-			classes="btn-light btn-sm my-2"
 			label="settings.form_builder.insert_choice"
 			(clicked)="insertAnswer()"
 			*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"

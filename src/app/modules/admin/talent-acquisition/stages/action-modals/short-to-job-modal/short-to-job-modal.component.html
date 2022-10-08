@@ -7,17 +7,6 @@
 	<hyr-form-input [input]="jobsList" [form]="formGroup"></hyr-form-input>
 </div>
 <div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-	></hyr-button>
-	<hyr-button
-		(clicked)="shortToJob()"
-		type="button"
-		[disabled]="!formGroup.valid"
-		classes="btn-primary"
-		label="talent_acquisition.submit"
-	></hyr-button>
+	<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
+	<hyr-button (clicked)="shortToJob()" [disabled]="!formGroup.valid" label="talent_acquisition.submit"></hyr-button>
 </div>

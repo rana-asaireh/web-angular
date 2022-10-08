@@ -377,9 +377,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	openAddNewCategoryPopup(): void {
-		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
-			size: 'lg',
-		});
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent);
 		modalReference.result.then(
 			category => {
 				if (this.stageDetails?._id) {
@@ -406,9 +404,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCategory(categoryIndex: number): void {
-		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
-			size: 'lg',
-		});
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent);
 		modalReference.componentInstance.categoryObject = this.categories[categoryIndex];
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
@@ -482,7 +478,6 @@ export class StageFormComponent implements OnInit {
 
 	openAddNewCheckListItem(category: any, categoryIndex: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'xl',
 			backdrop: 'static',
 		});
 		modalReference.componentInstance.category = category;
@@ -532,9 +527,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
-		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'xl',
-		});
+		const modalReference = this.modalService.open(StageChecklistItemFormComponent);
 		modalReference.componentInstance.itemObject = checkListToEdit;
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(

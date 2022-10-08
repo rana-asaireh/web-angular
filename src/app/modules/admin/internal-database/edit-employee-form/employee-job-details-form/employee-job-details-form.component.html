@@ -4,14 +4,12 @@
 		<hyr-button
 			*ngIf="isEditMode"
 			class="ml-auto mr-2"
-			classes="fs-18 btn-sm btn-outline-primary"
 			(click)="showFormModal(false)"
 			label="internal_database.add_more"
 		></hyr-button>
 		<hyr-button
 			[icon]="tableCollapsed ? 'add' : 'remove'"
 			[ngClass]="{ 'ml-auto mr-1': !isEditMode }"
-			classes="fs-18 btn-sm btn-outline-primary"
 			(click)="collapse.toggle()"
 			[attr.aria-expanded]="!tableCollapsed"
 			aria-controls="collapseExample"

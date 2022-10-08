@@ -2,14 +2,7 @@
 	<h2 class="fs-20 text-capitalize m-0">
 		{{ 'talent_acquisition.folders' | translate }}
 	</h2>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="talent_acquisition.create_new"
-		(clicked)="openCreateNewFolder()"
-		*ngIf="canCreate"
-	>
-	</hyr-button>
+	<hyr-button label="talent_acquisition.create_new" (clicked)="openCreateNewFolder()" *ngIf="canCreate"> </hyr-button>
 </div>
 <hyr-spinner *ngIf="!folderList"></hyr-spinner>
 <div *ngIf="folderList" class="row mx-n1">
@@ -25,20 +18,8 @@
 				</a>
 			</div>
 			<div class="d-flex">
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 border-body text-danger"
-					icon="delete"
-					(clicked)="deleteFolder(folder)"
-					*ngIf="canUpdate"
-				></hyr-button>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body text-primary"
-					icon="edit"
-					(clicked)="renameFolder(folder)"
-					*ngIf="canDelete"
-				></hyr-button>
+				<hyr-button icon="delete" (clicked)="deleteFolder(folder)" *ngIf="canUpdate"></hyr-button>
+				<hyr-button icon="edit" (clicked)="renameFolder(folder)" *ngIf="canDelete"></hyr-button>
 			</div>
 		</div>
 	</div>
@@ -63,14 +44,8 @@
 			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
 		</div>
 		<div class="modal-footer d-flex justify-content-center">
-			<hyr-button
-				label="talent_acquisition.cancel"
-				classes="btn-outline-primary"
-				(clicked)="closeCreateNewFolderPopup()"
-				type="button"
-			>
-			</hyr-button>
-			<hyr-button label="talent_acquisition.save" classes="btn-primary" [disabled]="!form.valid"> </hyr-button>
+			<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()"> </hyr-button>
+			<hyr-button label="talent_acquisition.save" [disabled]="!form.valid"> </hyr-button>
 		</div>
 	</form>
 </ng-template>

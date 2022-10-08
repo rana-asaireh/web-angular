@@ -117,8 +117,6 @@
 					*ngIf="currentOfferLetter?.is_document"
 					label="talent_acquisition.preview"
 					class="w-100"
-					classes="btn-outline-primary mt-3 px-3 w-100"
-					type="button"
 					[disabled]="isGenerateNewOfferDisabled"
 					(clicked)="previewDocumentBasedOffer()"
 				>
@@ -127,8 +125,6 @@
 					*ngIf="!isOfferEditModeActive && editableMode"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
-					classes="btn-outline-primary mt-2 px-3 w-100"
-					type="button"
 					[disabled]="isGenerateNewOfferDisabled"
 					(clicked)="replaceOfferVariablesAndPreview()"
 				>
@@ -138,7 +134,6 @@
 					[label]="
 						isGeneratingNewOfferLabel ? 'talent_acquisition.generating' : 'talent_acquisition.generate'
 					"
-					classes="btn-primary mt-2 px-3 w-100"
 					[disabled]="isGenerateNewOfferDisabled"
 				>
 				</hyr-button>

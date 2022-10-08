@@ -13,7 +13,6 @@
 		<div class="d-lg-flex">
 			<hyr-button
 				[icon]="listItem.children?.length ? 'remove' : 'add'"
-				classes="btn-outline-primary"
 				(click)="toggleItem($event, listItem)"
 				[ngClass]="listItem.number_of_children ? 'visible d-block mr-2' : 'invisible d-none'"
 			></hyr-button>
@@ -23,16 +22,8 @@
 						{{ listItem.name }}
 					</label>
 					<div class="d-flex">
-						<hyr-button
-							icon="delete"
-							classes="bg-white primary-border mx-2 text-danger"
-							(clicked)="deleteBtnClicked.emit(listItem)"
-						></hyr-button>
-						<hyr-button
-							icon="edit"
-							classes="btn bg-white primary-border text-primary"
-							(clicked)="editBtnClicked.emit(listItem)"
-						></hyr-button>
+						<hyr-button icon="delete" (clicked)="deleteBtnClicked.emit(listItem)"></hyr-button>
+						<hyr-button icon="edit" (clicked)="editBtnClicked.emit(listItem)"></hyr-button>
 					</div>
 				</div>
 				<label class="d-flex flex-wrap justify-content-between fs-14 mb-2">

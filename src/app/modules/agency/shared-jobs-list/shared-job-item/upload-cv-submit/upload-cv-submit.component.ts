@@ -14,6 +14,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { objectWithoutNullableData } from '@shared/utilities/object';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -31,6 +32,12 @@ export class UploadCvSubmitComponent implements OnInit {
 	jobPostId = '';
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
+	modalSchema: ModalWrapper = {
+		title: this.isAgency ? 'agency.upload_cv' : '',
+		submitLabel: 'agency.upload_now',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(
 		private location: Location,

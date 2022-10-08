@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Language } from '@shared/models/language';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 @Component({
 	selector: 'hyr-salary-scale-units-submit',
 	templateUrl: './salary-scale-units-submit.component.html',
@@ -14,10 +15,16 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	@Input() selectedUnit: any;
 	@Input() availableLanguages: Language[] = [];
+	modalSchema: ModalWrapper = { title: '', type: 'submit', submitDisabled: false };
 
 	constructor(public modal: NgbActiveModal) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.modalSchema.title = this.selectedUnit
+			? 'settings.offer_settings.update_unit'
+			: 'settings.offer_settings.add_new_unit';
+		this.modalSchema.submitLabel = this.selectedUnit ? 'others.update' : 'others.add';
+	}
 
 	submit(): void {
 		if (this.formGroup) {

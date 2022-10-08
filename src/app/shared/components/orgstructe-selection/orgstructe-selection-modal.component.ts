@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
@@ -17,6 +18,12 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	orgStructDropdown!: Dropdown;
 	selectedOrgStructId = '';
 	isLoading = false;
+	modalSchema: ModalWrapper = {
+		title: 'others.orgstruct_selection',
+		submitLabel: 'others.submit',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

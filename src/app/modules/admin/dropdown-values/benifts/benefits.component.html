@@ -5,13 +5,7 @@
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
 			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
-			<hyr-button
-				type="button"
-				classes="btn btn-primary"
-				label="settings.dropdown_values.create_new"
-				(clicked)="createNew()"
-				*ngIf="canCreate"
-			>
+			<hyr-button label="settings.dropdown_values.create_new" (clicked)="createNew()" *ngIf="canCreate">
 			</hyr-button>
 		</div>
 	</div>
@@ -23,28 +17,12 @@
 						class="w-100 d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start py-2"
 					>
 						<div class="d-flex align-items-center" *ngIf="benefit[type + '_enabled']">
-							<hyr-button
-								(clicked)="onEdit(benefit)"
-								classes="btn-edit p-1 mt-1  mr-1 primary-border text-primary"
-								icon="create"
-								*ngIf="canUpdate"
-							>
+							<hyr-button (clicked)="onEdit(benefit)" icon="create" *ngIf="canUpdate">
 								<span class="p-2 material-icons fs-16"> create </span>
 							</hyr-button>
-							<hyr-button
-								(clicked)="onDelete(benefit)"
-								classes="btn-delete p-1 mt-1 mr-1  primary-border text-danger"
-								*ngIf="canDelete"
-								icon="delete"
-							>
-							</hyr-button>
+							<hyr-button (clicked)="onDelete(benefit)" *ngIf="canDelete" icon="delete"> </hyr-button>
 						</div>
-						<hyr-button
-							*ngIf="!benefit[type + '_enabled']"
-							(clicked)="onDelete(benefit)"
-							classes="btn-delete p-1 mt-1 mr-1  primary-border"
-							icon="restore"
-						>
+						<hyr-button *ngIf="!benefit[type + '_enabled']" (clicked)="onDelete(benefit)" icon="restore">
 						</hyr-button>
 					</div>
 					<div class="image-container mb-3">

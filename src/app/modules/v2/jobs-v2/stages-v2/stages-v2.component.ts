@@ -519,7 +519,6 @@ export class StagesV2Component implements OnInit {
 
 	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
-			size: 'lg',
 			centered: true,
 		});
 		modalReference.componentInstance.editMode = true;

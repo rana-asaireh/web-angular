@@ -1,36 +1,23 @@
-<div class="light-shadow">
-	<div class="text-headings p-4 fs-18" *ngIf="isAgency">
-		{{ 'agency.upload_cv' | translate }}
-	</div>
-	<div
-		class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4 fs-18"
-		*ngIf="!isAgency"
-	>
-		{{ 'agency.upload_cv' | translate }}
-	</div>
-	<div class="bg-white" [ngClass]="{ 'p-4': isAgency, 'p-5': !isAgency }">
-		<hyr-upload-cv-submit-form
-			*ngIf="websiteSettings"
-			[form]="form"
-			[isAgency]="true"
-			[filesUploaded]="filesUploaded"
-			[isAgency]="isAgency"
-			[formValue]="formValue"
-			[certificates]="certificates"
-			[websiteSettings]="websiteSettings"
-		></hyr-upload-cv-submit-form>
-	</div>
-</div>
-
-<div class="modal-footer justify-content-center border-0 p-4" [ngClass]="{ 'justify-content-center': !isAgency }">
-	<hyr-button classes="btn-outline-primary" label="agency.cancel" (clicked)="cancel()"> </hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="agency.upload_now"
-		(clicked)="upload()"
-		[loading]="isLoading"
-		[disabled]="isLoading"
-	>
-	</hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="upload()">
+	<ng-template #itemTemplate>
+		<div
+			class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4 fs-18"
+			*ngIf="!isAgency"
+		>
+			{{ 'agency.upload_cv' | translate }}
+		</div>
+		<div class="bg-white" [ngClass]="{ 'p-4': isAgency, 'p-5': !isAgency }">
+			<hyr-upload-cv-submit-form
+				*ngIf="websiteSettings"
+				[form]="form"
+				[isAgency]="true"
+				[filesUploaded]="filesUploaded"
+				[isAgency]="isAgency"
+				[formValue]="formValue"
+				[certificates]="certificates"
+				[websiteSettings]="websiteSettings"
+			></hyr-upload-cv-submit-form>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>
+<!-- <TODO>what to do with (clicked)="cancel()"</TODO> -->

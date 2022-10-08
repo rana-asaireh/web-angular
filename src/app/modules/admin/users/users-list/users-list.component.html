@@ -13,13 +13,7 @@
 				[extraFilters]="extraFilters"
 				(extraFilterSearch)="orgStructureSearch($event)"
 			></hyr-search-bar>
-			<hyr-button
-				classes="btn-primary text-capitalize rounded px-4 my-1"
-				label="settings.admin.users.create_new"
-				routerLink="./create"
-				*ngIf="canCreate"
-			>
-			</hyr-button>
+			<hyr-button label="settings.admin.users.create_new" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 		</div>
 	</div>
 
@@ -33,12 +27,7 @@
 				</div>
 			</div>
 			<div class="create-user-action">
-				<hyr-button
-					classes="btn-primary text-capitalize px-4 py-2 fs-16"
-					label="settings.admin.users.create_button"
-					routerLink="./create"
-					*ngIf="canCreate"
-				>
+				<hyr-button label="settings.admin.users.create_button" routerLink="./create" *ngIf="canCreate">
 				</hyr-button>
 			</div>
 		</div>
@@ -104,7 +93,6 @@
 								<span *ngIf="role.fixed">{{ role.name }}</span>
 								<hyr-button
 									*ngIf="role.fixed && role.translations?.[currentLang]?.description"
-									classes="btn-link btn-sm p-0 mx-1"
 									icon="info"
 									[ngbTooltip]="'settings.roles.description' | translate"
 									placement="top"

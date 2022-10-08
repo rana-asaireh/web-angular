@@ -31,14 +31,8 @@
 	<div class="col-lg-3 d-flex align-items-center justify-content-lg-end mt-2 mt-lg-0 px-0">
 		<hyr-button
 			label="job_seeker.view_and_apply"
-			classes="btn-primary"
 			[routerLink]="isPublic ? 'details/' + jobPost._id : '/job-seeker/jobs/details/' + jobPost._id"
 		></hyr-button>
-		<hyr-button
-			classes="btn-primary ml-2"
-			icon="share"
-			(clicked)="openSocialSharePopup()"
-			*ngIf="!isAllShareOptionsOff"
-		></hyr-button>
+		<hyr-button icon="share" (clicked)="openSocialSharePopup()" *ngIf="!isAllShareOptionsOff"></hyr-button>
 	</div>
 </div>

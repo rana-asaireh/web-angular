@@ -9,6 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-on-site-candidate-signature',
@@ -18,6 +19,12 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 export class OnSiteCandidateSignatureComponent {
 	@Input() jobOffer?: JobOffer;
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.on_site_candidate_signature',
+		submitLabel: 'others.submit',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(
 		public activeModal: NgbActiveModal,

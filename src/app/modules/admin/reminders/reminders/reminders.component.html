@@ -2,14 +2,7 @@
 	<h2 class="fs-20 text-capitalize m-0">
 		{{ 'settings.reminders.reminders_list' | translate }}
 	</h2>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="settings.reminders.create_new_reminder"
-		routerLink="./create"
-		*ngIf="canCreate"
-	>
-	</hyr-button>
+	<hyr-button label="settings.reminders.create_new_reminder" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 </div>
 <div class="row mx-n1">
 	<div class="p-1 col-md-6" *ngFor="let reminder of remindersList?.docs">
@@ -20,20 +13,8 @@
 				</label>
 			</div>
 			<div class="d-flex">
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 border-body text-danger"
-					icon="delete"
-					(clicked)="deleteReminder(reminder._id)"
-					*ngIf="canDelete"
-				></hyr-button>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body text-primary"
-					icon="edit"
-					[routerLink]="'./update/' + reminder._id"
-					*ngIf="canUpdate"
-				></hyr-button>
+				<hyr-button icon="delete" (clicked)="deleteReminder(reminder._id)" *ngIf="canDelete"></hyr-button>
+				<hyr-button icon="edit" [routerLink]="'./update/' + reminder._id" *ngIf="canUpdate"></hyr-button>
 			</div>
 		</div>
 	</div>

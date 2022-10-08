@@ -14,14 +14,7 @@
 	<hyr-button
 		(clicked)="addNewCategory()"
 		[disabled]="!formGroup.valid"
-		type="button"
-		classes="btn-primary"
 		label="settings.evaluation_form.add_new_category"
 	></hyr-button>
-	<hyr-button
-		(clicked)="cancelModal()"
-		type="button"
-		classes="btn-outline-primary"
-		label="settings.evaluation_form.cancel"
-	></hyr-button>
+	<hyr-button (clicked)="cancelModal()" label="settings.evaluation_form.cancel"></hyr-button>
 </div>

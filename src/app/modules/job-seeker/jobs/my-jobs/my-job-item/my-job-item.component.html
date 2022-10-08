@@ -36,7 +36,6 @@
 						isStage(stageActions.ASSESSMENT)
 					"
 					[label]="isCollapsed ? 'job_seeker.view_employer_feedback' : 'job_seeker.hide_employer_feedback'"
-					classes="fs-14 btn-sm btn-primary mr-md-2 mb-2 mb-md-0"
 					(click)="collapse.toggle()"
 					[attr.aria-expanded]="!isCollapsed"
 					aria-controls="collapseExample"
@@ -44,7 +43,6 @@
 				<hyr-button
 					label="job_seeker.withdraw_button_title"
 					icon="cancel"
-					classes="btn-outline-danger btn-sm "
 					class="mr-md-2 mb-2 mb-md-0"
 					*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
 					(clicked)="withdrawJobApplication()"
@@ -52,13 +50,11 @@
 				<hyr-button
 					label="job_seeker.view_job_details_button"
 					icon="visibility"
-					classes="btn-primary mr-md-2  mb-2 mb-md-0 btn-sm"
 					[routerLink]="'/jobs/details/' + jobItem.job_post._id"
 				></hyr-button>
 				<hyr-button
 					label="job_seeker.view_documents"
 					icon="description"
-					classes="btn-primary btn-sm"
 					(clicked)="openDocsModal()"
 					*ngIf="canSeeAllUploadedDocuments"
 				></hyr-button>
@@ -75,7 +71,7 @@
 		></hyr-arrow-stepper>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100">
 			<div class="py-1" *ngIf="isStage(stageActions.TEST)">
-				<hyr-button classes="btn-primary px-4" label="job_seeker.take_test"></hyr-button>
+				<hyr-button label="job_seeker.take_test"></hyr-button>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.INTERVIEW)">
 				<hyr-job-interview-stage [jobItem]="jobItem"></hyr-job-interview-stage>
@@ -111,11 +107,6 @@
 <ng-template #viewDocumentsModal>
 	<hyr-application-documents [applicationId]="jobItem._id"></hyr-application-documents>
 	<div class="modal-footer justify-content-right mt-3">
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary mr-2"
-			label="others.cancel"
-			(clicked)="closeViewDocumentsModal()"
-		></hyr-button>
+		<hyr-button label="others.cancel" (clicked)="closeViewDocumentsModal()"></hyr-button>
 	</div>
 </ng-template>

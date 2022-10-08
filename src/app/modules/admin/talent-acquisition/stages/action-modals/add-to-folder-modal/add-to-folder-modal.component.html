@@ -39,22 +39,11 @@
 	>
 	</hyr-pagination>
 
-	<hyr-button
-		(clicked)="openCreateNewFolder()"
-		type="button"
-		classes="btn-link mt-4 p-0"
-		label="talent_acquisition.create_new_folder"
-	></hyr-button>
+	<hyr-button (clicked)="openCreateNewFolder()" label="talent_acquisition.create_new_folder"></hyr-button>
 </div>
 <div class="modal-footer d-flex justify-content-center">
-	<hyr-button
-		(clicked)="closeModal.emit()"
-		type="button"
-		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
-	></hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="talent_acquisition.move" (clicked)="moveToFolder()">
-	</hyr-button>
+	<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
+	<hyr-button label="talent_acquisition.move" (clicked)="moveToFolder()"> </hyr-button>
 </div>
 
 <ng-template #createNewFolderModal>
@@ -68,19 +57,9 @@
 			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
 		</div>
 		<div class="modal-footer d-flex justify-content-center mt-3">
-			<hyr-button
-				label="talent_acquisition.cancel"
-				classes="btn-outline-primary btn-sm mx-1"
-				(clicked)="closeCreateNewFolderPopup()"
-				ngbAutofocus
-			>
+			<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()" ngbAutofocus>
 			</hyr-button>
-			<hyr-button
-				label="talent_acquisition.save"
-				classes="btn-primary btn-sm mx-1"
-				(clicked)="onSubmitNewFolder()"
-			>
-			</hyr-button>
+			<hyr-button label="talent_acquisition.save" (clicked)="onSubmitNewFolder()"> </hyr-button>
 		</div>
 	</form>
 </ng-template>

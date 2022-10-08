@@ -44,13 +44,11 @@
 					*ngIf="!index && interviewsHistory.length > 1"
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
-					classes="btn-sm btn-outline-primary mr-2"
 				></hyr-button>
 
 				<hyr-button
 					*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
 					label="talent_acquisition.view_evaluation_form"
-					classes="btn-sm btn-outline-primary fs-13"
 					(clicked)="
 						evaluationResultsService.viewEvaluationForm(
 							evaluationResult,

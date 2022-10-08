@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { JobQuestionsService } from '../../../admin/job-questions-builder/service/job-questions.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-job-questionnaire-modal',
@@ -16,6 +17,12 @@ export class JobQuestionnaireModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	questionsList: DynamicInput[] = [];
 	questionnaireData: JobQuestionsGroup | undefined;
+	modalSchema: ModalWrapper = {
+		title: 'settings.job_questions.questionnaire_form',
+		submitLabel: 'others.submit',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(public activeModal: NgbActiveModal, private jobQuestionsService: JobQuestionsService) {}
 

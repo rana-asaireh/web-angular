@@ -33,7 +33,6 @@
 					label="job_seeker.apply_now"
 					[loading]="isLoading"
 					[disabled]="isLoading"
-					classes="btn-primary"
 					(clicked)="applyJob()"
 					*ngIf="
 						canApply &&
@@ -44,12 +43,7 @@
 				<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails.applied">{{
 					'job_seeker.applied' | translate
 				}}</label>
-				<hyr-button
-					*ngIf="canShare"
-					classes="btn-primary ml-2"
-					icon="share"
-					(clicked)="openSocialSharePopup()"
-				></hyr-button>
+				<hyr-button *ngIf="canShare" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
 			</div>
 		</div>
 	</div>

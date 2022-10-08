@@ -10,20 +10,6 @@
 	></hyr-sorting-criteria-form>
 </div>
 <div class="modal-footer justify-content-center border-0 p-4">
-	<hyr-button
-		type="button"
-		classes="btn-outline-primary"
-		ngbAutofocus
-		label="others.cancel"
-		(clicked)="closeModal.emit()"
-	>
-	</hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="others.update"
-		[disabled]="isSubmitDisabled"
-		(clicked)="submitSortingCriteria()"
-	>
-	</hyr-button>
+	<hyr-button ngbAutofocus label="others.cancel" (clicked)="closeModal.emit()"> </hyr-button>
+	<hyr-button label="others.update" [disabled]="isSubmitDisabled" (clicked)="submitSortingCriteria()"> </hyr-button>
 </div>

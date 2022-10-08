@@ -4,6 +4,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-confirm-rank-modal',
@@ -15,6 +16,12 @@ export class ConfirmRankModalComponent implements OnInit {
 	@Input() rankValue = 0;
 	@Input() applicationId = '';
 	pagination: Pagination = getPaginationInitials();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.rank_application',
+		submitLabel: 'others.ok',
+		type: 'submit',
+		submitDisabled: false,
+	};
 
 	constructor(private talentAcquisitionService: TalentAcquisitionService, public modal: NgbActiveModal) {}
 

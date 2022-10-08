@@ -9,6 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',
@@ -24,6 +25,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	warningMessage = '';
 	previousStage!: Stage;
 	isLoading = false;
+	modalSchema: ModalWrapper = { title: this.modalHeader, type: 'submit', submitDisabled: false };
 
 	constructor(
 		private translateService: TranslateService,

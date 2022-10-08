@@ -69,7 +69,7 @@ export class LocationsComponent implements OnInit {
 	}
 
 	openAddNewLocationModal(location?: LocationGetModel): void {
-		const modalReference = this.modalService.open(LocationFormComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(LocationFormComponent);
 		if (location) {
 			modalReference.componentInstance.locationInformation = location;
 		}

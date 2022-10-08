@@ -1,14 +1,7 @@
 <div class="card mb-2 light-shadow {{ fullHeight ? 'h-100' : '' }}" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between" *ngIf="fullHeight">
 		<span class="font-weight-bold text-headings fs-16">{{ 'job_seeker.general_information' | translate }}</span>
-		<hyr-button
-			type="button"
-			icon="edit"
-			classes="px-1 rounded btn-sm btn-outline-primary"
-			[font]="'fs-16'"
-			(clicked)="openModal()"
-			*ngIf="editable"
-		></hyr-button>
+		<hyr-button icon="edit" (clicked)="openModal()" *ngIf="editable"></hyr-button>
 	</div>
 	<div class="card-body d-flex flex-column">
 		<div class="border-bottom pb-3 d-md-flex">
@@ -46,10 +39,8 @@
 						{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
 					</span>
 					<hyr-button
-						type="button"
 						(clicked)="getCv()"
 						*ngIf="fields && fields.cvs.length"
-						classes="btn-primary text-capitalize py-0 px-2 mt-1"
 						label="{{ 'job_seeker.view_cv' | translate }}"
 					>
 					</hyr-button>

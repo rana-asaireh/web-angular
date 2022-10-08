@@ -121,7 +121,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		});
 		if (this.sentSurvey) {
 			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
-				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl' });
+				const modal = this.modalService.open(SurveyLayoutPreviewComponent);
 				modal.componentInstance.content = layout?.content;
 				modal.componentInstance.categories = this.sentSurvey?.categories;
 				modal.componentInstance.markingCriteria = this.sentSurvey?.survey_marking_criteria;

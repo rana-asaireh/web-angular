@@ -1,0 +1,15 @@
+<div class="d-flex">
+	<button
+		type="button"
+		class="d-flex align-items-center justify-content-center btn"
+		(click)="onClick($event)"
+		[ngClass]="[type, curve, schema.buttonClasses]"
+		[disabled]="disabled"
+	>
+		<i *ngIf="icon" [ngClass]="[icon, schema.iconClasses]"></i>
+		<span *ngIf="label">
+			{{ label | translate }}
+		</span>
+		<!-- <hyr-btn-spinner *ngIf="loading"></hyr-btn-spinner> -->
+	</button>
+</div>
