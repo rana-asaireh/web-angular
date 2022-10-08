@@ -36,7 +36,6 @@ export class DocumentDetailsComponent implements OnInit {
 					accept: '.pdf, image/*, .doc, .docx',
 					extensions: [...PDF_EXTENSIONS, ...IMAGE_EXTENSIONS, ...DOC_EXTENSIONS],
 					icon: 'upload_file',
-					classes: 'text-primary fs-25',
 					bg: '#ffffff',
 				},
 				validation: { required: true },

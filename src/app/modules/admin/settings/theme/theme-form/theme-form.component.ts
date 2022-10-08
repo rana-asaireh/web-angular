@@ -47,7 +47,6 @@ export class ThemeFormComponent implements OnInit {
 		label: 'settings.theme.primary_color',
 		config: {
 			hideTopLabel: true,
-			classes: 'p-0 border-0',
 		},
 	});
 	secondaryColor: InputBase<string> = new TextBox({
@@ -57,7 +56,6 @@ export class ThemeFormComponent implements OnInit {
 		label: 'settings.theme.secondary_color',
 		config: {
 			hideTopLabel: true,
-			classes: 'p-0 border-0',
 		},
 	});
 	headingColor: InputBase<string> = new TextBox({
@@ -67,7 +65,6 @@ export class ThemeFormComponent implements OnInit {
 		label: 'settings.theme.heading_color',
 		config: {
 			hideTopLabel: true,
-			classes: 'p-0 border-0',
 		},
 	});
 	textColor: InputBase<string> = new TextBox({
@@ -77,7 +74,6 @@ export class ThemeFormComponent implements OnInit {
 		label: 'settings.theme.text_color',
 		config: {
 			hideTopLabel: true,
-			classes: 'p-0 border-0',
 		},
 	});
 

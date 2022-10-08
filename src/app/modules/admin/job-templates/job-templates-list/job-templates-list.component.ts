@@ -75,7 +75,6 @@ export class JobTemplatesListComponent implements OnInit {
 					});
 					return validateJobTemplateFileObservable;
 				},
-				classes: 'w-100',
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);

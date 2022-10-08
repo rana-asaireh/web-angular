@@ -83,7 +83,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					key: this.getLevelControlName(level),
 					label: level.name,
 					config: {
-						classes: 'w-100',
 						isReadOnly: !!index,
 						isSearchable: true,
 					},
@@ -125,9 +124,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		const schema = new Dropdown({
 			key: this.getLevelControlName(level),
 			label: level.name,
-			config: {
-				classes: 'w-100',
-			},
 		});
 
 		return this.inputsGenerator.generateFormControl(schema);

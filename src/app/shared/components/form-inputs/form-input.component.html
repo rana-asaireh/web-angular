@@ -1,19 +1,18 @@
-<div class="form-inputs-container" [ngClass]="input?.config?.inputClasses" *ngIf="input">
-	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
+<div class="form-inputs-container" *ngIf="input">
+	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}
 		</span>
 		<span *ngIf="!input?.config?.translationsPrefix">
 			{{ input['label'] | translate }}
 		</span>
-		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+		<span *ngIf="input['subLabel']">({{ input['subLabel'] | translate }})</span>
 		<span
 			*ngIf="input && input.validation && input.validation.required && input.label"
 			[ngbTooltip]="'validation.is_required' | translate"
-			class="text-danger fs-13"
 			>*</span
 		>
-		<div class="text-body opacity-3" *ngIf="input?.config?.description">
+		<div *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}
 		</div>
 	</label>
@@ -132,7 +131,7 @@
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
 	<!--Validation messages-->
-	<div class="text-danger fs-11 text-lowercase mt-1" *ngIf="!input.config?.isReadOnly">
+	<div class="text-danger text-lowercase mt-1" *ngIf="!input.config?.isReadOnly">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"

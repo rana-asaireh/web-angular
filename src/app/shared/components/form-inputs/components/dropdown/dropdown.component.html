@@ -14,7 +14,6 @@
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
-			[ngClass]="input.config?.classes"
 			[selectableGroup]="true"
 			(change)="changed($event)"
 			[searchable]="input?.config?.isSearchable"
@@ -133,7 +132,6 @@
 					: (input['label'] | translate)
 			"
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
-			[ngClass]="input.config?.classes"
 			[selectableGroup]="true"
 			[searchable]="input?.config?.isSearchable"
 			[readonly]="input?.config?.isReadOnly"

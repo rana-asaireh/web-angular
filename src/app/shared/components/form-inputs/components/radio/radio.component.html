@@ -1,4 +1,4 @@
-<div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
+<div [formGroup]="form" class="d-flex flex-column" *ngIf="!input.config?.isNgbRadio">
 	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
@@ -13,12 +13,8 @@
 			>*</span
 		>
 	</label>
-	<div class="d-flex flex-wrap custom-radio-container" [ngClass]="input.config?.radioListClasses">
-		<div
-			*ngFor="let radio of input?.config?.values; index as i"
-			[ngClass]="radio.classes"
-			class="custom-control custom-radio mx-2 mb-1 flex-grow-1"
-		>
+	<div class="d-flex flex-wrap">
+		<div *ngFor="let radio of input?.config?.values; index as i" class="custom-control">
 			<ngb-progressbar
 				height="10px"
 				[value]="getProgressBarValue(radio)"
@@ -33,13 +29,11 @@
 				aria-label="radio"
 				(change)="inputChanged(radio.value)"
 				[attr.disabled]="input?.config?.isReadOnly ? false : null"
-				class="custom-control-input"
 			/>
 			<label
 				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
 				[for]="radio.key"
 				*ngIf="radio.label !== '' || radio.imageSrc"
-				class="custom-control-label"
 			>
 				<span *ngIf="input?.config?.translationsPrefix">
 					{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
@@ -47,28 +41,21 @@
 				<span *ngIf="!input?.config?.translationsPrefix">
 					{{ input.label + radio.label | translate }}
 				</span>
-				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
+				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
 			</label>
-			<span class="checkmark"></span>
 		</div>
 	</div>
 </div>
 
 <!-- ngb radio -->
 <div [formGroup]="form" *ngIf="input.config?.isNgbRadio">
-	<div
-		class="btn-group btn-group-toggle"
-		ngbRadioGroup
-		[formControlName]="input.key"
-		[ngClass]="input.config?.classes"
-	>
+	<div class="btn-group" ngbRadioGroup [formControlName]="input.key">
 		<label ngbButtonLabel class="btn-outline-primary" *ngFor="let radio of input?.config?.values; index as i">
 			<input
 				ngbButton
 				type="radio"
 				[value]="radio.value"
 				[id]="input.key + i"
-				[ngClass]="radio.classes"
 				[disabled]="input?.config?.isReadOnly"
 				(change)="inputChanged(radio.value)"
 			/>

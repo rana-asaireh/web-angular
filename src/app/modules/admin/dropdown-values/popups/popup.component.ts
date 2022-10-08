@@ -37,45 +37,30 @@ export class CreatePopupComponent implements OnInit {
 		type: 'text',
 		label: 'settings.dropdown_values.name',
 		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	experienceTo: InputBase<string> = new TextBox({
 		key: 'experienceTo',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_to',
 		validation: { required: true, min: 0 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	experienceFrom: InputBase<string> = new TextBox({
 		key: 'experienceFrom',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_from',
 		validation: { required: true, min: 0 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	min: InputBase<string> = new TextBox({
 		key: 'min',
 		type: 'number',
 		label: 'others.min',
 		validation: { required: true, min: 0, max: 100 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	max: InputBase<string> = new TextBox({
 		key: 'max',
 		type: 'number',
 		label: 'others.max',
 		validation: { required: true, min: 0, max: 100 },
-		config: {
-			classes: 'w-100',
-		},
 	});
 
 	icon: InputBase<string> = new FileUpload({
@@ -95,9 +80,6 @@ export class CreatePopupComponent implements OnInit {
 		type: 'text',
 		label: '',
 		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
 	});
 	constructor(
 		public activeModal: NgbActiveModal,

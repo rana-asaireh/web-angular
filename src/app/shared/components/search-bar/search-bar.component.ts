@@ -41,7 +41,6 @@ export class SearchBarComponent implements OnInit {
 		placeholder: this.searchLabel || 'others.search',
 		config: {
 			hideTopLabel: true,
-			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});
@@ -62,7 +61,6 @@ export class SearchBarComponent implements OnInit {
 		label: 'others.range_from',
 		config: {
 			hideTopLabel: true,
-			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});
@@ -71,7 +69,6 @@ export class SearchBarComponent implements OnInit {
 		label: 'others.range_to',
 		config: {
 			hideTopLabel: true,
-			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});

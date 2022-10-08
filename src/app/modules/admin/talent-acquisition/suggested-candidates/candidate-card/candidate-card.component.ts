@@ -39,7 +39,6 @@ export class CandidateCardComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			classes: 'text-headings fs-14',
 		},
 	});
 	actions = [

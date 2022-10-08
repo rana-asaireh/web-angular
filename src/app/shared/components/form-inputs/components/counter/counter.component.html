@@ -1,6 +1,6 @@
 <div *ngIf="!fGroupName">
-	<div class="input-group m-0" [formGroup]="form">
-		<input type="button" value="-" class="button-minus" data-field="quantity" (click)="decrement()" />
+	<div class="input-group" [formGroup]="form">
+		<input type="button" value="-" data-field="quantity" (click)="decrement()" />
 		<input
 			class="form-control"
 			[readOnly]="input.config?.isReadOnly"
@@ -11,18 +11,17 @@
 			[formControlName]="input['key']"
 			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
 			aria-label="counter"
-			[ngClass]="input.config?.classes"
 			aria-describedby="ats-text-input"
 		/>
-		<input type="button" value="+" class="button-plus" data-field="quantity" (click)="increment()" />
+		<input type="button" value="+" data-field="quantity" (click)="increment()" />
 	</div>
 </div>
 
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div [formGroup]="form">
-		<div class="input-group m-0" formGroupName="{{ fGroupName }}">
-			<input type="button" value="-" class="button-minus" data-field="quantity" (click)="decrement()" />
+		<div class="input-group" formGroupName="{{ fGroupName }}">
+			<input type="button" value="-" data-field="quantity" (click)="decrement()" />
 			<input
 				class="form-control"
 				[readOnly]="input.config?.isReadOnly"
@@ -33,10 +32,9 @@
 				[formControlName]="input['key']"
 				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
 				aria-label="counter"
-				[ngClass]="input.config?.classes"
 				aria-describedby="ats-text-input"
 			/>
-			<input type="button" value="+" class="button-plus" data-field="quantity" (click)="increment()" />
+			<input type="button" value="+" data-field="quantity" (click)="increment()" />
 		</div>
 	</div>
 </div>

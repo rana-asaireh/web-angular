@@ -54,7 +54,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		key: 'recommendation_options',
 		label: '',
 		config: {
-			classes: 'w-100',
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [],
