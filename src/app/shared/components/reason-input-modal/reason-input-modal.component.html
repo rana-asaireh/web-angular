@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
 	<ng-template #itemTemplate>
 		<div class="form-group">
 			<hyr-form-input [input]="comment" [form]="formGroup"></hyr-form-input>
@@ -11,7 +11,6 @@
 		</div>
 		<ng-template #buttonsTemplate>
 			<hyr-button [label]="config.labels.cancelButtonLabel" (clicked)="closeClicked()"></hyr-button>
-			<hyr-button [label]="config.labels.confirmButtonLabel" (clicked)="confirmClicked()"></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

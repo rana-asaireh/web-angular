@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="moveToFolder()">
 	<ng-template #itemTemplate>
 		<div *ngIf="folderList">
 			<div
@@ -39,25 +39,19 @@
 
 		<ng-template #buttonsTemplate>
 			<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
-			<hyr-button label="talent_acquisition.move" (clicked)="moveToFolder()"> </hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>
 
 <ng-template #createNewFolderModal>
-	<div class="modal-header">
-		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-			{{ 'talent_acquisition.folder' | translate }}
-		</h6>
-	</div>
-	<form [formGroup]="form">
-		<div class="modal-body">
-			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
-		</div>
-		<div class="modal-footer d-flex justify-content-center mt-3">
-			<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()" ngbAutofocus>
-			</hyr-button>
-			<hyr-button label="talent_acquisition.save" (clicked)="onSubmitNewFolder()"> </hyr-button>
-		</div>
-	</form>
+	<hyr-modal-wrapper [modalSchema]="modalSchema2" (submitClicked)="onSubmitNewFolder()">
+		<ng-template #itemTemplate>
+			<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
+				<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
+			</form>
+			<ng-template #buttonsTemplate>
+				<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()"> </hyr-button>
+			</ng-template>
+		</ng-template>
+	</hyr-modal-wrapper>
 </ng-template>

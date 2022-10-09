@@ -20,7 +20,12 @@ export class ShortToJobModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Output() shortedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.short_candidate_to_job', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.short_candidate_to_job',
+		submitLabel: 'talent_acquisition.submit',
+		isSubmitButtonDisabled: !this.formGroup.valid,
+		isCloseButtonShown: false,
+	};
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'talent_acquisition.select_job',

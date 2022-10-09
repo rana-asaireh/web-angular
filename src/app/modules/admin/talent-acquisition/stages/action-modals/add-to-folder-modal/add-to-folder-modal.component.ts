@@ -26,7 +26,16 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	@Output() folderDeleted = new EventEmitter<any>();
 	@Output() folderUpdated = new EventEmitter<any>();
 	@Output() pageChanged = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.add_to_folder', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.add_to_folder',
+		submitLabel: 'talent_acquisition.move',
+		isCloseButtonShown: false,
+	};
+	modalSchema2: ModalWrapper = {
+		title: 'talent_acquisition.folder',
+		submitLabel: 'talent_acquisition.save',
+		isCloseButtonShown: false,
+	};
 	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
 	folderToEditId = '';

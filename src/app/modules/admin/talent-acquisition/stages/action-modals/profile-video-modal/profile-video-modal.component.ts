@@ -13,7 +13,12 @@ export class ProfileVideoModalComponent implements OnInit {
 	@Input() video: any;
 	@Output() shareVideo = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.profile_video', isSubmitButtonShown: false, type: 'info' };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.profile_video',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+		type: 'info',
+	};
 
 	ngOnInit(): void {
 		this.getProfileVideo();

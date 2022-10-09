@@ -17,7 +17,12 @@ export class TagsModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.create_tags', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.create_tags',
+		submitLabel: 'talent_acquisition.add',
+		isSubmitButtonDisabled: this.isDisabled,
+		isCloseButtonShown: false,
+	};
 	tags: InputBase<string> = new Dropdown({
 		key: 'tags',
 		label: 'job_seeker.tags_label',

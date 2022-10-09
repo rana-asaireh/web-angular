@@ -17,7 +17,11 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
 	@Output() invitedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'candidate_search.invite_candidate_to_apply', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'candidate_search.invite_candidate_to_apply',
+		submitLabel: 'others.invite',
+		isCloseButtonShown: false,
+	};
 	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',

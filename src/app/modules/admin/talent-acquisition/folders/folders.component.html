@@ -44,18 +44,14 @@
 	></hyr-pagination>
 </div>
 <ng-template #createNewFolderModal>
-	<div class="modal-header">
-		<h5 class="modal-title w-100 font-weight-bold gray-text-600 text-center">
-			{{ 'talent_acquisition.folder' | translate }}
-		</h5>
-	</div>
-	<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
-		<div class="modal-body">
-			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
-		</div>
-		<div class="modal-footer d-flex justify-content-center">
-			<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()"> </hyr-button>
-			<hyr-button label="talent_acquisition.save" [disabled]="!form.valid"> </hyr-button>
-		</div>
-	</form>
+	<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmitNewFolder()">
+		<ng-template #itemTemplate>
+			<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
+				<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
+			</form>
+			<ng-template #buttonsTemplate>
+				<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()"> </hyr-button>
+			</ng-template>
+		</ng-template>
+	</hyr-modal-wrapper>
 </ng-template>

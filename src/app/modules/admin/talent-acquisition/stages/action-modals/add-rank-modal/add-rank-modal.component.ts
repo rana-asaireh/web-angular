@@ -20,7 +20,11 @@ export class AddRankModalComponent implements OnInit {
 	@Input() applicationRank: number | undefined = undefined;
 	@Output() rankSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.rank_application', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.rank_application',
+		submitLabel: 'others.save',
+		isCloseButtonShown: false,
+	};
 	formGroup: FormGroup = new FormGroup({});
 	rank = new TextBox({
 		key: 'rank',

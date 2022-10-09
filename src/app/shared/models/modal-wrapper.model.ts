@@ -3,6 +3,7 @@ export interface ModalWrapper {
 	submitLabel?: string;
 	isSubmitButtonDisabled?: boolean;
 	isSubmitButtonShown?: boolean;
+	isCloseButtonShown?: boolean;
 	size?: string;
 	type?: modalType;
 }

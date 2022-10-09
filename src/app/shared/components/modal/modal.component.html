@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
 	<ng-template #itemTemplate>
 		<div [innerHTML]="body | safeHtml"></div>
 		<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
@@ -15,13 +15,7 @@
 		<hyr-button
 			*ngIf="type === modalTypes.CONFIRMATION"
 			(clicked)="modal.close(true)"
-			[label]="'others.ok' | translate"
-		>
-		</hyr-button>
-		<hyr-button
-			*ngIf="type === modalTypes.FORM"
-			(clicked)="submitForm()"
-			[label]="submitLabel || 'others.submit' | translate"
+			[label]="'others.close' | translate"
 		>
 		</hyr-button>
 	</ng-template>

@@ -6,6 +6,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -26,6 +27,12 @@ export class ApplyToJobModalComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	modalSchema: ModalWrapper = {
+		title: 'candidate_search.apply',
+		submitLabel: 'others.submit',
+		isCloseButtonShown: false,
+		isSubmitButtonDisabled: !this.formGroup.valid || this.isLoading ? true : false,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

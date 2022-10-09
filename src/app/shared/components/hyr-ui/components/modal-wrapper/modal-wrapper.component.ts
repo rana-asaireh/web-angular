@@ -8,23 +8,25 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./modal-wrapper.component.scss'],
 })
 export class ModalWrapperComponent implements OnInit {
-	@Input() modalSchema: ModalWrapper = {
-		title: '',
-		submitLabel: 'others.save_changes',
-		size: '',
-		type: 'submit',
-		isSubmitButtonDisabled: false,
-		isSubmitButtonShown: true,
-	};
+	@Input() modalSchema!: ModalWrapper;
 	@Output() submitClicked = new EventEmitter();
-	@ContentChild('itemTemplate')
-	itemTemplateRef!: TemplateRef<any>;
-	@ContentChild('buttonsTemplate')
-	buttonsTemplateRef!: TemplateRef<any>;
+	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	@ContentChild('buttonsTemplate') buttonsTemplateRef!: TemplateRef<any>;
 
 	constructor(public activeModal: NgbActiveModal) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.modalSchema = {
+			title: 'others.confirmation',
+			submitLabel: 'others.save_changes',
+			size: '',
+			type: 'submit',
+			isSubmitButtonDisabled: false,
+			isSubmitButtonShown: true,
+			isCloseButtonShown: true,
+			...this.modalSchema,
+		};
+	}
 
 	onSubmitClick(): void {
 		this.submitClicked.emit();

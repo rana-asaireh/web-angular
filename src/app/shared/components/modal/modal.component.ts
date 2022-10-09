@@ -23,7 +23,11 @@ export class ModalComponent implements OnInit {
 	@Input() submitLabel?: string;
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
-	modalSchema: ModalWrapper = { title: this.header, isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: this.header || 'others.confirmation',
+		submitLabel: this.submitLabel || 'others.submit',
+		isCloseButtonShown: false,
+	};
 
 	constructor(public modal: NgbActiveModal) {}
 
