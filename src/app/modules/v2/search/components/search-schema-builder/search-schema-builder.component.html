@@ -11,8 +11,11 @@
 
 	<form [formGroup]="formGroup">
 		<div *ngFor="let filter of searchSchema">
-			<div *ngFor="let section of filter.filter_inputs; index as i">
-				<ngb-accordion *ngIf="createNgIfStatement(section)" [activeIds]="expandedPanelsIds">
+			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+				<ngb-accordion
+					*ngIf="filtersV2Service.hideSection(this.websiteSettings, section)"
+					[activeIds]="expandedPanelsIds"
+				>
 					<ngb-panel [id]="section.key">
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
@@ -42,7 +45,7 @@
 						</ng-template>
 					</ngb-panel>
 				</ngb-accordion>
-			</div>
+			</ng-container>
 		</div>
 	</form>
 </div>

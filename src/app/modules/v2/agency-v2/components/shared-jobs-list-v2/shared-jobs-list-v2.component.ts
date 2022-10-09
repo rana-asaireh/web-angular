@@ -11,6 +11,8 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-schema';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-shared-jobs-list-v2',
@@ -26,18 +28,23 @@ export class SharedJobsListV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	agencySharedJobsSchema = agencySharedJobsSchema;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private agencyService: AgencyService,
 		public currentUserService: CurrentUserService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParams.subscribe(_ => {
 			this.loadSharedJobs();
+		});
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
+			this.websiteSettings = websiteSetting;
 		});
 	}
 

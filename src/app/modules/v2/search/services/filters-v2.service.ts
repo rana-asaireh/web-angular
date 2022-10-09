@@ -11,6 +11,7 @@ import { getPaginationInitials } from '@shared/constants/general';
 import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -203,5 +204,33 @@ export class FiltersV2Service {
 				return data;
 			}),
 		);
+	}
+
+	hideSection(websiteSettings: WebsiteSettings, section: DynamicInput) {
+		/* This function is used to hide sections and sections options based on website settings keys */
+		if (Object.keys(websiteSettings).length) {
+			if (section.options?.length) {
+				const newOptions = section.options.filter(data => {
+					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+						return websiteSettings?.[key];
+					});
+					if (keys && keys.length && data?.filterConfig?.dependsOnWebsiteSettingKeys) {
+						return keys.every((value: boolean) => value);
+					}
+					return true;
+				});
+				section.options = newOptions;
+			}
+			if (Array.isArray(section.filterConfig?.dependsOnWebsiteSettingKeys)) {
+				const keys = section.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+					return websiteSettings?.[key];
+				});
+				if (keys && keys.length && section?.filterConfig?.dependsOnWebsiteSettingKeys) {
+					return keys.every((value: boolean) => value);
+				}
+			}
+			return true;
+		}
+		return true;
 	}
 }

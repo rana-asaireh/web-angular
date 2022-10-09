@@ -17,6 +17,8 @@ import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { agencySharedApplicationsSchema } from '@v2/search/schemas/agency-shared-applications-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list-v2',
@@ -33,6 +35,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	agencySharedApplicationsSchema = agencySharedApplicationsSchema;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private location: Location,
@@ -43,6 +46,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 		private registrationFormService: RegistrationFormService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -75,6 +79,9 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			},
 		});
 		this.bulkCVFormGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
+			this.websiteSettings = website;
+		});
 	}
 
 	loadApplicationList(page = 1): void {

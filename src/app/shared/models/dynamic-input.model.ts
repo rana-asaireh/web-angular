@@ -36,6 +36,7 @@ export interface DynamicInput {
 	custom_field_path?: string;
 	is_hospital?: boolean;
 	isShowMore?: boolean;
+	filterConfig?: FilterConfig;
 }
 
 export interface DynamicInputConfigs {
@@ -78,7 +79,6 @@ export interface DynamicInputConfigs {
 	icon?: string;
 	is_birth_date?: boolean;
 	cachedOptions?: Option[];
-	websiteSettingKey?: string[];
 }
 
 export interface Validations {
@@ -102,7 +102,7 @@ export interface Option {
 	with_comment?: boolean;
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
-	websiteSettingKey?: string;
+	filterConfig?: FilterConfig;
 }
 
 export interface Dependency {
@@ -119,4 +119,8 @@ export interface SearchEvent {
 		term: string;
 	};
 	input: InputBase;
+}
+
+export interface FilterConfig {
+	dependsOnWebsiteSettingKeys?: string[];
 }

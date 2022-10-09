@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -10,7 +10,6 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -18,13 +17,13 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './search-schema-builder.component.html',
 	styleUrls: ['./search-schema-builder.component.scss'],
 })
-export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
+export class SearchSchemaBuilderComponent implements OnChanges {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
 	@Input() isSearchInputVisible = false;
 	@Input() withDynamicFilter = false;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() resetSearch = new EventEmitter();
-	websiteSetting!: WebsiteSettings;
 
 	inputSchema: InputBase = {
 		value: '',
@@ -54,16 +53,11 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
-		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
-	ngOnInit(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSetting = data;
-		});
-	}
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
+
 		this.expandedPanelsIds = [];
 
 		if (this.searchData) {
@@ -226,15 +220,5 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 			};
 		});
 		filterInput.keyReference = Math.random();
-	}
-
-	createNgIfStatement(section: DynamicInput): boolean {
-		const keys = section.config?.websiteSettingKey?.map((key: string) => {
-			return this.websiteSetting?.[key];
-		});
-		if (keys && keys.length && section?.config?.websiteSettingKey) {
-			return keys.every((value: boolean) => value);
-		}
-		return true;
 	}
 }

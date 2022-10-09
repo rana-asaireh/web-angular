@@ -57,13 +57,16 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Professional Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'company_name',
 				label: 'company_name',
 				placeholder: 'fields_list.enter_company_name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
 				config: {
@@ -420,13 +423,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						_id: '3',
 						option: 'inactive',
 						label: 'fields_list.inactive',
-						websiteSettingKey: 'show_unconfirmed_candidates',
+						filterConfig: {
+							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
+						},
 					},
 					{
 						_id: '4',
 						option: 'from_internal_database',
 						label: 'fields_list.internal_database',
-						websiteSettingKey: 'internal_database',
+						filterConfig: {
+							dependsOnWebsiteSettingKeys: ['internal_database'],
+						},
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -439,34 +446,43 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Internal Database',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'current_project',
 				label: 'current_project',
 				placeholder: 'fields_list.current_project',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'latest_position',
 				label: 'latest_position',
 				placeholder: 'fields_list.latest_position',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'grade',
 				label: 'Grade',
 				placeholder: 'fields_list.Grade',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -474,9 +490,12 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'performance_result',
 				label: 'latest_evaluation_rating',
 				dataSource: 'evaluationRating',
@@ -484,17 +503,23 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { min: 0, max: 50000, hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'base_salary',
 				label: 'base_salary',
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -511,6 +536,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 		] as DynamicInput[],
 	},
@@ -519,20 +547,26 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Demob Date',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'date_of_birth_from',
 				label: 'date_of_birth_from',
 				placeholder: 'fields_list.date_of_birth_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 			{
-				config: { hideTopLabel: true, websiteSettingKey: ['internal_database'] },
+				config: { hideTopLabel: true },
 				key: 'date_of_birth_to',
 				label: 'date_of_birth_to',
 				placeholder: 'fields_list.date_of_birth_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+				},
 			},
 		] as DynamicInput[],
 	},
@@ -543,7 +577,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
-					websiteSettingKey: ['internal_database', 'performance_measurement_enabled'],
 				},
 				key: 'performance_measurement_from',
 				label: 'performance_measurement_from',
@@ -551,11 +584,13 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: { isFloat: true },
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
+				},
 			},
 			{
 				config: {
 					hideTopLabel: true,
-					websiteSettingKey: ['internal_database', 'performance_measurement_enabled'],
 				},
 				key: 'performance_measurement_to',
 				label: 'performance_measurement_to',
@@ -563,6 +598,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: { isFloat: true },
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
+				},
 			},
 		] as DynamicInput[],
 	},
