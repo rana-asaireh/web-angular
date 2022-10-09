@@ -11,6 +11,7 @@ import { LoginProvidersComponent } from './login-providers/login-providers.compo
 import { SocialMediaSettingsComponent } from './settings-form/social-media-settings/social-media-settings.component';
 import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meeting-interview-default-values-form/meeting-interview-default-values-form/meeting-interview-default-values-form.component';
 import { ZoomSettingsComponent } from './settings-form/zoom-settings/zoom-settings.component';
+import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-teams-settings.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +22,7 @@ import { ZoomSettingsComponent } from './settings-form/zoom-settings/zoom-settin
 		SocialMediaSettingsComponent,
 		MeetingInterviewDefaultValuesFormComponent,
 		ZoomSettingsComponent,
+		MsTeamsSettingsComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })

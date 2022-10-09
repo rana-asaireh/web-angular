@@ -76,6 +76,7 @@ export class InterviewService {
 				.catch(() => {});
 		});
 	}
+
 	sendZoomRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
 		return new Observable(subscribe =>
 			this.authService.zoomAuth(websiteSettings.zoom_settings.required_fields.client_id).subscribe(
@@ -90,12 +91,27 @@ export class InterviewService {
 							};
 						}) => {
 							subscribe.next(result.data.access_token);
-							return result.data.access_token;
 						},
 					);
 				},
 				error => {
 					this.toastService.show(this.translateService.instant(error), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			),
+		);
+	}
+
+	sendMsRequest(websiteSettings: WebsiteSettings): Observable<{ accessToken: string } | undefined> {
+		return new Observable(subscribe =>
+			this.authService.microsoftAuth(websiteSettings.msteams_settings.required_fields?.client_id).subscribe(
+				(response: { accessToken: string }) => {
+					subscribe.next(response);
+				},
+				error => {
+					this.toastService.show(error?.message, {
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

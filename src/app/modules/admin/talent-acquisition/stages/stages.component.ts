@@ -20,8 +20,6 @@ import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
-import { AuthService } from 'src/app/modules/auth/auth.service';
-import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TalentAcquisitionFiltersServiceService } from '../talent-acquisition-filters/talent-acquisition-filters-service.service';
@@ -103,7 +101,6 @@ export class StagesComponent implements OnInit {
 	interviewStage = false;
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
-	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
@@ -121,7 +118,6 @@ export class StagesComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private permissionsService: PermissionsService,
 		private currentUserService: CurrentUserService,
-		private authService: AuthService,
 		private talentAcquisitionFiltersServiceService: TalentAcquisitionFiltersServiceService,
 		private interviewService: InterviewService,
 	) {}
@@ -876,23 +872,12 @@ export class StagesComponent implements OnInit {
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
-			if (this.msalAuthSubscription) {
-				this.msalAuthSubscription.unsubscribe();
-			}
-			this.msalAuthSubscription = this.authService
-				.microsoftAuth(this.websiteSettings.msteams_settings.required_fields?.client_id)
-				.subscribe(
-					(response: { accessToken: string }) => {
-						data.interview_details.access_token = response.accessToken;
-						this.submitBulkInterview(data);
-					},
-					error => {
-						this.toastService.show(error?.message, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+				if (response) {
+					data.interview_details.access_token = response.accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
 		} else {
 			this.submitBulkInterview(data);
 		}

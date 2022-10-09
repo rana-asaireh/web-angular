@@ -227,19 +227,7 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 11, key: 'marital_status', value: 'marital_status' },
 		],
 	});
-	msTeamsEnabled: DynamicInput = {
-		key: 'msteams_enabled',
-		label: 'technical_settings.microsoft_teams.enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		validations: {
-			exists: true,
-		},
-		config: {
-			isSwitch: true,
-			switchSize: 'sm',
-			hideTopLabel: true,
-		},
-	};
+
 	showRoutingDocs: DynamicInput = {
 		key: 'show_routing_docs',
 		label: 'technical_settings.show_routing_docs',
@@ -251,14 +239,6 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	msTeamsApiLink: DynamicInput = {
-		key: 'msteams_api_link',
-		label: 'technical_settings.microsoft_teams.api_link',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
 	currencyExchangeServiceUrl: DynamicInput = {
 		key: 'currency_exchange_url',
 		label: 'technical_settings.currency_exchange_url',
@@ -267,14 +247,7 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
-	msTeamsClientId: DynamicInput = {
-		key: 'msteams_client_id',
-		label: 'technical_settings.microsoft_teams.client_id',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
+
 	addJob: DynamicInput = {
 		key: 'add_job',
 		label: 'technical_settings.add_job',
@@ -950,17 +923,6 @@ export class SettingsFormComponent implements OnInit {
 				},
 				this.jobPostSector,
 			) as any;
-		}
-		this.msTeamsEnabledChanged(websiteSettings.msteams_settings?.enabled);
-	}
-
-	msTeamsEnabledChanged(value: boolean): void {
-		if (value) {
-			this.formGroup.get(this.msTeamsApiLink.key)?.enable();
-			this.formGroup.get(this.msTeamsClientId.key)?.enable();
-		} else {
-			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
-			this.formGroup.get(this.msTeamsClientId.key)?.disable();
 		}
 	}
 

@@ -7,7 +7,7 @@ import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable, Subscription } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -23,7 +23,6 @@ import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
@@ -95,7 +94,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isProfileApprovalActionVisible = false;
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
-	msalAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
@@ -118,7 +116,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private checklistActionService: ChecklistActionService,
 		private dynamicDocumentService: DynamicDocumentService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private authService: AuthService,
 		private assessmentService: AssessmentsService,
 		private modal: NgbActiveModal,
 		private interviewService: InterviewService,
@@ -553,23 +550,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 			) {
-				if (this.msalAuthSubscription) {
-					this.msalAuthSubscription.unsubscribe();
-				}
-				this.msalAuthSubscription = this.authService
-					.microsoftAuth(this.websiteSettings.msteams_settings.required_fields.client_id)
-					.subscribe(
-						(response: { accessToken: string }) => {
-							formValue.access_token = response.accessToken;
-							this.submitInviteInterview(formValue);
-						},
-						error => {
-							this.toastService.show(error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-						},
-					);
+				this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+					if (response) {
+						formValue.access_token = response.accessToken;
+						this.submitInviteInterview(formValue);
+					}
+				});
 			} else {
 				this.submitInviteInterview(formValue);
 			}
