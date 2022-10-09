@@ -10,6 +10,7 @@ import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
 import { SocialMediaSettingsComponent } from './settings-form/social-media-settings/social-media-settings.component';
 import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meeting-interview-default-values-form/meeting-interview-default-values-form/meeting-interview-default-values-form.component';
+import { ZoomSettingsComponent } from './settings-form/zoom-settings/zoom-settings.component';
 
 @NgModule({
 	declarations: [
@@ -19,6 +20,7 @@ import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meet
 		LoginProvidersComponent,
 		SocialMediaSettingsComponent,
 		MeetingInterviewDefaultValuesFormComponent,
+		ZoomSettingsComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })

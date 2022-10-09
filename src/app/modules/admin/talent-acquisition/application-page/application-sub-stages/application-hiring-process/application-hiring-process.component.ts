@@ -44,6 +44,7 @@ import {
 	STAGE_ORDER,
 	SUBMISSION_STATUS,
 } from '@shared/constants/stages';
+import { InterviewService } from '../../../services/interview.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -95,7 +96,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
 	msalAuthSubscription!: Subscription;
-	zoomAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
@@ -121,6 +121,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private authService: AuthService,
 		private assessmentService: AssessmentsService,
 		private modal: NgbActiveModal,
+		private interviewService: InterviewService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -539,34 +540,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				formValue.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
 				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 			) {
-				if (this.zoomAuthSubscription) {
-					this.zoomAuthSubscription.unsubscribe();
-				}
-				this.zoomAuthSubscription = this.authService
-					.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id)
-					.subscribe(
-						code => {
-							this.authService.sendZoomCodeAuth(code).subscribe(
-								(result: {
-									data: {
-										access_token: string;
-										token_type: string;
-										expires_in: number;
-										scope: string;
-									};
-								}) => {
-									formValue.access_token = result.data.access_token;
-									this.submitInviteInterview(formValue);
-								},
-							);
-						},
-						error => {
-							this.toastService.show(this.translateService.instant(error), {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-						},
-					);
+				this.interviewService
+					.sendZoomRequest(this.websiteSettings)
+					.subscribe((access_token: string | undefined) => {
+						if (access_token) {
+							formValue.access_token = access_token;
+							this.submitInviteInterview(formValue);
+						}
+					});
 			} else if (
 				this.websiteSettings?.msteams_settings?.enabled &&
 				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&

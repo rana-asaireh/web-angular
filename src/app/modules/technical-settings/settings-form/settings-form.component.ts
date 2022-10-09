@@ -529,55 +529,6 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	zoomClientId: DynamicInput = {
-		key: 'zoom_client_id',
-		label: 'technical_settings.zoom_client_id',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			classes: 'mb-2',
-		},
-		validations: {
-			exists: true,
-		},
-	};
-	zoomClientSecret: DynamicInput = {
-		key: 'zoom_client_secret',
-		label: 'technical_settings.zoom_secret_id',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			classes: 'mb-2',
-		},
-		validations: {
-			exists: true,
-		},
-	};
-	zoomApiLink: DynamicInput = {
-		key: 'zoom_api_link',
-		label: 'technical_settings.zoom_api_link',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			classes: 'mb-2',
-		},
-		validations: {
-			pattern: URL_REGEX,
-			exists: true,
-		},
-	};
-
-	zoomEnabled: DynamicInput = {
-		key: 'zoom_enabled',
-		label: 'technical_settings.zoom_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		validations: {
-			exists: true,
-		},
-		config: {
-			isSwitch: true,
-			switchSize: 'sm',
-			hideTopLabel: true,
-		},
-	};
-
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1001,7 +952,6 @@ export class SettingsFormComponent implements OnInit {
 			) as any;
 		}
 		this.msTeamsEnabledChanged(websiteSettings.msteams_settings?.enabled);
-		this.zoomEnabledChanged(websiteSettings.zoom_settings?.enabled);
 	}
 
 	msTeamsEnabledChanged(value: boolean): void {
@@ -1011,18 +961,6 @@ export class SettingsFormComponent implements OnInit {
 		} else {
 			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
 			this.formGroup.get(this.msTeamsClientId.key)?.disable();
-		}
-	}
-
-	zoomEnabledChanged(value: boolean): void {
-		if (value) {
-			this.formGroup.get(this.zoomApiLink.key)?.enable();
-			this.formGroup.get(this.zoomClientId.key)?.enable();
-			this.formGroup.get(this.zoomClientSecret.key)?.enable();
-		} else {
-			this.formGroup.get(this.zoomApiLink.key)?.disable();
-			this.formGroup.get(this.zoomClientId.key)?.disable();
-			this.formGroup.get(this.zoomClientSecret.key)?.disable();
 		}
 	}
 

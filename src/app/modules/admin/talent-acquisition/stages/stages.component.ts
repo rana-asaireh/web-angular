@@ -34,6 +34,7 @@ import {
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { InterviewService } from '../services/interview.service';
 
 @Component({
 	selector: 'hyr-stages',
@@ -103,7 +104,6 @@ export class StagesComponent implements OnInit {
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	msalAuthSubscription!: Subscription;
-	zoomAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
@@ -123,6 +123,7 @@ export class StagesComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private authService: AuthService,
 		private talentAcquisitionFiltersServiceService: TalentAcquisitionFiltersServiceService,
+		private interviewService: InterviewService,
 	) {}
 
 	ngOnInit(): void {
@@ -862,34 +863,14 @@ export class StagesComponent implements OnInit {
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
 			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
-			if (this.zoomAuthSubscription) {
-				this.zoomAuthSubscription.unsubscribe();
-			}
-			this.zoomAuthSubscription = this.authService
-				.zoomAuth(this.websiteSettings.zoom_settings.required_fields.client_id)
-				.subscribe(
-					code => {
-						this.authService.sendZoomCodeAuth(code).subscribe(
-							(result: {
-								data: {
-									access_token: string;
-									token_type: string;
-									expires_in: number;
-									scope: string;
-								};
-							}) => {
-								data.interview_details.access_token = result.data.access_token;
-								this.submitBulkInterview(data);
-							},
-						);
-					},
-					error => {
-						this.toastService.show(this.translateService.instant(error), {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+			this.interviewService
+				.sendZoomRequest(this.websiteSettings)
+				.subscribe((access_token: string | undefined) => {
+					if (access_token) {
+						data.interview_details.access_token = access_token;
+						this.submitBulkInterview(data);
+					}
+				});
 		} else if (
 			this.websiteSettings?.msteams_settings?.enabled &&
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&

@@ -84,9 +84,24 @@
 				[formGroup]="formGroup"
 				class="w-100 d-flex mb-3"
 			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="companyDomain" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="companyName" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="companyWebsite" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="companyDomain"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="companyName"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="companyWebsite"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<h6 class="my-2 fs-16">{{ 'technical_settings.interviews' | translate }}:</h6>
 		<div class="row p-2">
@@ -219,30 +234,7 @@
 			</div>
 			<div class="my-3">
 				<hr class="w-100" />
-				<h6 class="fs-16">
-					{{ 'technical_settings.zoom' | translate }}
-				</h6>
-				<div class="row">
-					<div class="col-md-12 d-flex justify-content-start mb-2">
-						<hyr-dynamic-input-painter
-							[inputData]="zoomEnabled"
-							[formGroup]="formGroup"
-							(checkboxUpdated)="zoomEnabledChanged($event.event.control.value)"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter [inputData]="zoomApiLink" [formGroup]="formGroup">
-						</hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter [inputData]="zoomClientId" [formGroup]="formGroup">
-						</hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter [inputData]="zoomClientSecret" [formGroup]="formGroup">
-						</hyr-dynamic-input-painter>
-					</div>
-				</div>
+				<hyr-zoom-settings [formGroup]="formGroup" [websiteSettings]="websiteSettings"></hyr-zoom-settings>
 			</div>
 			<hr class="w-100" />
 			<h6>
