@@ -206,9 +206,9 @@ export class FiltersV2Service {
 		);
 	}
 
-	hideSection(websiteSettings: WebsiteSettings, section: DynamicInput) {
-		/* This function is used to hide sections and sections options based on website settings keys */
-		if (Object.keys(websiteSettings).length) {
+	/* This function is used to hide sections and sections options based on website settings keys */
+	hideSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput) {
+		if (Object.keys(websiteSettings).length && section.filterConfig?.checkForWebsiteSettingKeys) {
 			if (section.options?.length) {
 				const newOptions = section.options.filter(data => {
 					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {

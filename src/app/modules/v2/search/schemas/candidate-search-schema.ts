@@ -66,6 +66,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -433,11 +434,15 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						label: 'fields_list.internal_database',
 						filterConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
+							checkForWebsiteSettingKeys: true,
 						},
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},
@@ -455,6 +460,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -467,6 +473,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -479,6 +486,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -492,6 +500,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -505,6 +514,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -516,6 +526,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -538,6 +549,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 		] as DynamicInput[],
@@ -555,6 +567,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -566,6 +579,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 		] as DynamicInput[],
@@ -586,6 +600,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 			{
@@ -600,6 +615,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
+					checkForWebsiteSettingKeys: true,
 				},
 			},
 		] as DynamicInput[],

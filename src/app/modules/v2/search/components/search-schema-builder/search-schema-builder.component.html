@@ -13,7 +13,7 @@
 		<div *ngFor="let filter of searchSchema">
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
-					*ngIf="filtersV2Service.hideSection(this.websiteSettings, section)"
+					*ngIf="filtersV2Service.hideSectionFilter(this.websiteSettings, section)"
 					[activeIds]="expandedPanelsIds"
 				>
 					<ngb-panel [id]="section.key">
