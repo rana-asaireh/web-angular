@@ -11,7 +11,12 @@
 					*ngIf="canDelete"
 					(clicked)="deleteAgency()"
 				></hyr-button>
-				<hyr-button icon="edit" *ngIf="canUpdate" (clicked)="showEditAgencyModal()"></hyr-button>
+				<hyr-button
+					type="btn-outline-primary"
+					icon="edit"
+					*ngIf="canUpdate"
+					(clicked)="showEditAgencyModal()"
+				></hyr-button>
 			</div>
 		</div>
 		<div class="bg-white d-sm-flex justify-content-sm-between align-items-center p-3 fs-16">

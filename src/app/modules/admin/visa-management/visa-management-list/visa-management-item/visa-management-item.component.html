@@ -8,7 +8,12 @@
 			*ngIf="canDelete"
 			(clicked)="onDelete(visa.deleted)"
 		></hyr-button>
-		<hyr-button icon="edit" *ngIf="canUpdate && !visa.deleted" [routerLink]="'./update/' + visa._id"></hyr-button>
+		<hyr-button
+			type="btn-outline-primary"
+			icon="edit"
+			*ngIf="canUpdate && !visa.deleted"
+			[routerLink]="'./update/' + visa._id"
+		></hyr-button>
 	</div>
 	<div class="d-flex justify-content-between p-3">
 		<div class="d-flex flex-column">

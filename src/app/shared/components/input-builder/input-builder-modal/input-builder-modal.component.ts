@@ -35,8 +35,6 @@ export class InputBuilderModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: this.action === 'create' ? 'settings.form_builder.add_new_input' : 'settings.form_builder.update_input',
 		submitLabel: this.action === 'create' ? 'others.add' : 'others.update',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

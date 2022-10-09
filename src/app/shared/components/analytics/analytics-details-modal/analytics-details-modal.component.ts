@@ -16,7 +16,7 @@ export class AnalyticsDetailsModalComponent implements OnInit {
 	@Input() api = '';
 	@Input() searchQuery = '';
 	@Output() showMoreClicked = new EventEmitter();
-	modalSchema: ModalWrapper = { title: 'dashboard.analytics_details', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: 'dashboard.analytics_details', isSubmitButtonShown: false };
 	details!: AnalyticsDetailsModel;
 	pagination: Pagination = getPaginationInitials();
 

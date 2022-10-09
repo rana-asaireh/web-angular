@@ -23,8 +23,6 @@ export class CertificatesModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'job_seeker.certificates',
 		submitLabel: 'others.update',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

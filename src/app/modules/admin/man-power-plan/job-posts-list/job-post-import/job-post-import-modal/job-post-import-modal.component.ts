@@ -50,8 +50,6 @@ export class JobPostImportModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.import_jobs_modal_title',
 		submitLabel: 'others.import',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

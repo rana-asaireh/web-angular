@@ -41,7 +41,8 @@
 						label="settings.internal_benchmarking.delete" (clicked)="deleteRow(row)">
 					</hyr-button> -->
 
-					<hyr-button (clicked)="deleteRow(row)" *ngIf="canDelete" icon="delete"> </hyr-button>
+					<hyr-button type="btn-outline-primary" (clicked)="deleteRow(row)" *ngIf="canDelete" icon="delete">
+					</hyr-button>
 				</td>
 			</tr>
 		</tbody>

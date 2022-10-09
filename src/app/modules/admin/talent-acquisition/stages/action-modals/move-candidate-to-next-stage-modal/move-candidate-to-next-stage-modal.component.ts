@@ -50,7 +50,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	modalSchema: ModalWrapper = { title: this.modalHeader, type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: this.modalHeader, isSubmitButtonShown: false };
 
 	constructor(
 		private translateService: TranslateService,

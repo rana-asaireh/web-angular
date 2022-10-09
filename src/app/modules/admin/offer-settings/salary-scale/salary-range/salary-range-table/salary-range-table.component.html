@@ -18,9 +18,19 @@
 				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.HIDDEN"></td>
 				<td *ngIf="cell.EDIT || cell.DELETE">
 					<div class="d-flex align-items-center justify-content-end">
-						<hyr-button (clicked)="edit.emit({ row: row, index: i })" *ngIf="cell.EDIT" icon="create">
+						<hyr-button
+							type="btn-outline-primary"
+							(clicked)="edit.emit({ row: row, index: i })"
+							*ngIf="cell.EDIT"
+							icon="create"
+						>
 						</hyr-button>
-						<hyr-button (clicked)="delete.emit({ row: row, index: i })" *ngIf="cell.DELETE" icon="delete">
+						<hyr-button
+							type="btn-outline-primary"
+							(clicked)="delete.emit({ row: row, index: i })"
+							*ngIf="cell.DELETE"
+							icon="delete"
+						>
 						</hyr-button>
 					</div>
 				</td>

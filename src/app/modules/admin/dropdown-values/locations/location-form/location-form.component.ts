@@ -44,8 +44,6 @@ export class LocationFormComponent implements OnInit {
 			? 'settings.dropdown_values.locations.edit_location'
 			: 'settings.dropdown_values.locations.add_new_location',
 		submitLabel: 'others.save',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}

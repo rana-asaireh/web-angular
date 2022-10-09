@@ -23,8 +23,6 @@ export class CloseJobPostModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.close_job_post_confirmation',
 		submitLabel: 'others.ok',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(private inputsGenerator: InputsGeneratorService, public modal: NgbActiveModal) {}

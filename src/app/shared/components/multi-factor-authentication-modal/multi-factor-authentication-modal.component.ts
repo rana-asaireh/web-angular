@@ -25,8 +25,6 @@ export class MultiFactorAuthenticationModalComponent {
 	modalSchema: ModalWrapper = {
 		title: 'login.mfa_header',
 		submitLabel: 'others.submit',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public modal: NgbActiveModal, private authService: AuthService) {}

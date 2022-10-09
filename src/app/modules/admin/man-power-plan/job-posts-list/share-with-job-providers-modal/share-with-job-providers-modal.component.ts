@@ -44,7 +44,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		show_gulf_icon: false,
 	};
 	isAllShareOptionsOff = false;
-	modalSchema: ModalWrapper = { title: 'man_power_plan.share', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: 'man_power_plan.share', isSubmitButtonShown: false };
 
 	constructor(
 		public activeModal: NgbActiveModal,

@@ -13,8 +13,6 @@ export class CopyJobPostModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.copy_job',
 		submitLabel: 'others.ok',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}

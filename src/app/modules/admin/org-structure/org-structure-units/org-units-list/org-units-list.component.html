@@ -11,6 +11,7 @@
 			<hyr-logo *ngIf="this.orgStructure" [logoUrl]="this.orgStructure?.logo"></hyr-logo>
 			<div class="mx-1">
 				<hyr-button
+					type="btn-outline-primary"
 					[routerLink]="'/admin/org-structure/update/' + orgStructureId"
 					icon="create"
 					*ngIf="canUpdate"

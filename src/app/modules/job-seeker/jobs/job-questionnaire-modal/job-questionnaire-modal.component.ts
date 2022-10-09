@@ -20,8 +20,6 @@ export class JobQuestionnaireModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'settings.job_questions.questionnaire_form',
 		submitLabel: 'others.submit',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public activeModal: NgbActiveModal, private jobQuestionsService: JobQuestionsService) {}

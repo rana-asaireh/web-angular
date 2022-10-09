@@ -19,7 +19,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
-	modalSchema: ModalWrapper = { title: this.currentStage.name, type: 'info', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: this.currentStage.name, isSubmitButtonShown: false, type: 'info' };
 
 	constructor(public activeModal: NgbActiveModal, private checklistActionService: ChecklistActionService) {}
 

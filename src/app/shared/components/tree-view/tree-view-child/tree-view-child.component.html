@@ -22,8 +22,16 @@
 						{{ listItem.name }}
 					</label>
 					<div class="d-flex">
-						<hyr-button icon="delete" (clicked)="deleteBtnClicked.emit(listItem)"></hyr-button>
-						<hyr-button icon="edit" (clicked)="editBtnClicked.emit(listItem)"></hyr-button>
+						<hyr-button
+							type="btn-outline-primary"
+							icon="delete"
+							(clicked)="deleteBtnClicked.emit(listItem)"
+						></hyr-button>
+						<hyr-button
+							type="btn-outline-primary"
+							icon="edit"
+							(clicked)="editBtnClicked.emit(listItem)"
+						></hyr-button>
 					</div>
 				</div>
 				<label class="d-flex flex-wrap justify-content-between fs-14 mb-2">

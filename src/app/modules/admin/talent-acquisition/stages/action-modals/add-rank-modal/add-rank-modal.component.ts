@@ -8,6 +8,7 @@ import { UsedRanks } from '@shared/models/used-rank.model';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ConfirmRankModalComponent } from './confirm-rank-modal/confirm-rank-modal.component';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-add-rank-modal',
@@ -19,6 +20,7 @@ export class AddRankModalComponent implements OnInit {
 	@Input() applicationRank: number | undefined = undefined;
 	@Output() rankSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.rank_application', isSubmitButtonShown: false };
 	formGroup: FormGroup = new FormGroup({});
 	rank = new TextBox({
 		key: 'rank',

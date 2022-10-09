@@ -13,7 +13,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./create-dictionary.component.scss'],
 })
 export class CreateDictionaryComponent implements OnInit {
-	@Input() formValue!: any;
+	@Input() formValue: any;
 	@Input() languages: DictionaryLanguage[] = [];
 	form!: FormGroup;
 	languageSchemas: TextBox[] = [];
@@ -25,15 +25,15 @@ export class CreateDictionaryComponent implements OnInit {
 		validation: { required: true },
 	});
 	modalSchema: ModalWrapper = {
-		title: this.formValue ? 'settings.dictionary.edit_dictionary' : 'settings.dictionary.add_new_dictionary',
 		submitLabel: 'settings.dictionary.submit',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.modalSchema.title = this.formValue
+			? 'settings.dictionary.edit_dictionary'
+			: 'settings.dictionary.add_new_dictionary';
 		this.generateForm();
 		if (this.formValue && this.key.config) {
 			this.form.patchValue(this.formValue);

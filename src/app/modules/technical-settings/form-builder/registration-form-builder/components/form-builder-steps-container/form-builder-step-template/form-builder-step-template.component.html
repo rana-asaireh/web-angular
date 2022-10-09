@@ -10,18 +10,21 @@
 		></hyr-dynamic-input-painter>
 		<div class="d-flex justify-content-end col-md-3">
 			<hyr-button
+				type="btn-outline-primary"
 				icon="vertical_align_top"
 				[ngbTooltip]="'settings.form_builder.move_up' | translate"
 				(clicked)="moveUpSectionClicked.emit(sectionIndex)"
 				*ngIf="formStepSections.length > 1 && sectionIndex !== 0"
 			></hyr-button>
 			<hyr-button
+				type="btn-outline-primary"
 				icon="vertical_align_bottom"
 				[ngbTooltip]="'settings.form_builder.move_below' | translate"
 				(clicked)="moveDownSectionClicked.emit(sectionIndex)"
 				*ngIf="formStepSections.length > 1 && sectionIndex !== formStepSections.length - 1"
 			></hyr-button>
 			<hyr-button
+				type="btn-outline-primary"
 				icon="delete"
 				[ngbTooltip]="'settings.form_builder.delete_section' | translate"
 				(clicked)="removeSectionClicked.emit(sectionIndex)"

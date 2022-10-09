@@ -10,7 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class SocialButtonsComponent implements OnInit {
 	@Input() url = '';
 	@Input() jobPostId = '';
-	modalSchema: ModalWrapper = { title: 'others.share_on_social_media', type: 'info', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: 'others.share_on_social_media', isSubmitButtonShown: false, type: 'info' };
 
 	constructor(public modal: NgbActiveModal) {}
 

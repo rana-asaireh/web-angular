@@ -1,12 +1,9 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'candidate_search.invite_candidate_to_apply' | translate }}
-	</h6>
-</div>
-<div class="modal-body fs-14">
-	<hyr-form-input [input]="jobsList" [form]="formGroup" (dropDownSearch)="getJobsList($event)"></hyr-form-input>
-</div>
-<div class="modal-footer justify-content-center">
-	<hyr-button (clicked)="closeModal.emit()" label="others.cancel"></hyr-button>
-	<hyr-button (clicked)="inviteCandidate()" label="others.invite"></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-form-input [input]="jobsList" [form]="formGroup" (dropDownSearch)="getJobsList($event)"></hyr-form-input>
+		<ng-template #buttonsTemplate>
+			<hyr-button (clicked)="closeModal.emit()" label="others.cancel"></hyr-button>
+			<hyr-button (clicked)="inviteCandidate()" label="others.invite"></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

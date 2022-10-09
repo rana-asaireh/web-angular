@@ -286,6 +286,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		const modal = this.modalService.open(SurveyLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
+			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.form = this.formGroup;

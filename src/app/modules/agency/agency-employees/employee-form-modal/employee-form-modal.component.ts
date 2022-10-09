@@ -24,8 +24,6 @@ export class EmployeeFormModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: this.employee?._id ? 'agency.employees.update_employee' : 'agency.employees.create_new_employee',
 		submitLabel: 'others.save',
-		type: 'submit',
-		submitDisabled: false,
 	};
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',

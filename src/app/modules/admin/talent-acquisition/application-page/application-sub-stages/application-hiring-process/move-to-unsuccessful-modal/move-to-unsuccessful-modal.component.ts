@@ -21,8 +21,6 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.move_to_stage',
 		submitLabel: 'talent_acquisition.move',
-		type: 'submit',
-		submitDisabled: false,
 	};
 	emailTemplate: EmailTemplate = {
 		_id: '',

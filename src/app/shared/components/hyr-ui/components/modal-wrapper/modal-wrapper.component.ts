@@ -10,10 +10,11 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class ModalWrapperComponent implements OnInit {
 	@Input() modalSchema: ModalWrapper = {
 		title: '',
-		submitLabel: '',
+		submitLabel: 'others.save_changes',
 		size: '',
 		type: 'submit',
-		submitDisabled: false,
+		isSubmitButtonDisabled: false,
+		isSubmitButtonShown: true,
 	};
 	@Output() submitClicked = new EventEmitter();
 	@ContentChild('itemTemplate')

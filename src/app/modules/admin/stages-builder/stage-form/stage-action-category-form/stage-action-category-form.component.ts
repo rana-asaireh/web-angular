@@ -23,7 +23,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	modalSchema: ModalWrapper = { title: '', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = {};
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, public modal: NgbActiveModal) {}
 

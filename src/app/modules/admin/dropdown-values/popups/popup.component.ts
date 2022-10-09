@@ -30,8 +30,6 @@ export class CreatePopupComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: this.header ? this.header : '',
 		submitLabel: 'others.ok',
-		type: 'submit',
-		submitDisabled: false,
 	};
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});

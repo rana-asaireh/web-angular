@@ -1,6 +1,7 @@
 <div class="d-md-flex flex-wrap justify-content-md-between">
 	<div class="d-md-flex mx-n1 mt-1">
 		<hyr-button
+			type="btn-outline-primary"
 			*ngIf="canViewSuggestedCandidates()"
 			icon="perm_identity"
 			label="talent_acquisition.suggested_Candidates"
@@ -8,12 +9,14 @@
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
+			type="btn-outline-primary"
 			*ngIf="activeStage?._id && !activeStage?.final_stage && canBulkFeedback"
 			icon="app_registration"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
 		></hyr-button>
 		<hyr-button
+			type="btn-outline-primary"
 			*ngIf="canUploadCv()"
 			icon="upload_file"
 			label="talent_acquisition.upload_cv"

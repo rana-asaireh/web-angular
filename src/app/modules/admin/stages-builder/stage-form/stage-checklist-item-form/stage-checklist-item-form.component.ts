@@ -41,7 +41,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() editMode = false;
 	form: FormGroup | null = null;
-	modalSchema: ModalWrapper = { title: '', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = {};
 	availableInputTypes = [
 		INPUT_BUILDER_TYPES.TEXT_INPUT,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,

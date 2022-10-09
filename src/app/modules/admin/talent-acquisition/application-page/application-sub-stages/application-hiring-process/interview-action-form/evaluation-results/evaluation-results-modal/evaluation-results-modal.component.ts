@@ -16,7 +16,11 @@ export class EvaluationResultsModalComponent {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.evaluation_results', type: 'info', submitDisabled: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.evaluation_results',
+		isSubmitButtonShown: false,
+		type: 'info',
+	};
 
 	constructor(public modal: NgbActiveModal) {}
 }

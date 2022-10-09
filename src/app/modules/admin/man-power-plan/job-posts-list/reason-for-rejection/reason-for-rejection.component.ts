@@ -20,8 +20,6 @@ export class ReasonForRejectionComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.reason_for_rejection_title',
 		submitLabel: 'man_power_plan.save',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}

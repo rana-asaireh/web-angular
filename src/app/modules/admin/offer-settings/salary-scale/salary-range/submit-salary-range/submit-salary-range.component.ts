@@ -20,7 +20,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	modal: NgbActiveModal;
 	salaryRange: SalaryRange | null = null;
 	title!: string;
-	modalSchema: ModalWrapper = { title: this.title, submitLabel: 'others.ok', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: this.title, submitLabel: 'others.ok' };
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,

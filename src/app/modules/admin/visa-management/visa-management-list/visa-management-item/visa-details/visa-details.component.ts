@@ -13,7 +13,11 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 export class VisaDetailsComponent implements OnInit {
 	@Input() visa!: VisaManagementItemGetModel;
 	formattedAllowedNationalities = '';
-	modalSchema: ModalWrapper = { title: 'settings.visa_management.visa_details', type: 'info', submitDisabled: false };
+	modalSchema: ModalWrapper = {
+		title: 'settings.visa_management.visa_details',
+		isSubmitButtonShown: false,
+		type: 'info',
+	};
 
 	constructor(public modal: NgbActiveModal, public translateService: TranslateService) {}
 

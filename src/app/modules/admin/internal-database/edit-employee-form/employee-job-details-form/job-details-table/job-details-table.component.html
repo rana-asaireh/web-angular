@@ -81,8 +81,8 @@
 			<td>{{ item.remark }}<span *ngIf="!item.remark">-</span></td>
 			<td>{{ item.vacation }}<span *ngIf="!item.vacation && item.vacation !== 0">-</span></td>
 			<td class="d-flex justify-content-end text-right" *ngIf="isEditMode">
-				<hyr-button icon="edit" (clicked)="edit.emit(i)"></hyr-button>
-				<hyr-button icon="delete" (clicked)="delete.emit(i)"></hyr-button>
+				<hyr-button type="btn-outline-primary" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
+				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="delete.emit(i)"></hyr-button>
 			</td>
 		</tr>
 	</tbody>

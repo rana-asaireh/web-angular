@@ -13,8 +13,6 @@ export class ShareJobWithProviderResponseModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.share_with_job_posting_services_response',
 		submitLabel: 'others.ok',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}

@@ -37,7 +37,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', isSubmitButtonShown: false };
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;

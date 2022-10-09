@@ -13,8 +13,18 @@
 				</label>
 			</div>
 			<div class="d-flex">
-				<hyr-button icon="delete" (clicked)="deleteReminder(reminder._id)" *ngIf="canDelete"></hyr-button>
-				<hyr-button icon="edit" [routerLink]="'./update/' + reminder._id" *ngIf="canUpdate"></hyr-button>
+				<hyr-button
+					type="btn-outline-primary"
+					icon="delete"
+					(clicked)="deleteReminder(reminder._id)"
+					*ngIf="canDelete"
+				></hyr-button>
+				<hyr-button
+					type="btn-outline-primary"
+					icon="edit"
+					[routerLink]="'./update/' + reminder._id"
+					*ngIf="canUpdate"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

@@ -21,8 +21,7 @@ export class InterviewListHistoryModalComponent {
 	@Input() application!: Applicant;
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.interviews_history_list',
-		type: 'submit',
-		submitDisabled: false,
+		isSubmitButtonShown: false,
 	};
 
 	constructor(public modalService: NgbModal, public modal: NgbActiveModal) {}

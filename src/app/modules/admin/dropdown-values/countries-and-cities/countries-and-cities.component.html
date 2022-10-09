@@ -37,18 +37,21 @@
 							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
 						>
 							<hyr-button
+								type="btn-outline-primary"
 								(click)="onEditCountry(country)"
 								*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
 								icon=" create"
 							>
 							</hyr-button>
 							<hyr-button
+								type="btn-outline-primary"
 								(click)="onDeleteCountry(country)"
 								*ngIf="country[type + '_enabled'] && canDeleteCountry && !isUniversity"
 								icon="delete"
 							>
 							</hyr-button>
 							<hyr-button
+								type="btn-outline-primary"
 								(click)="onDeleteCountry(country)"
 								*ngIf="!country[type + '_enabled'] && canDeleteCountry"
 								icon="restore"
@@ -103,18 +106,21 @@
 					<div>{{ city[type] }}</div>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
 						<hyr-button
+							type="btn-outline-primary"
 							*ngIf="city[type + '_enabled'] && (isUniversity ? canUpdateUniversity : canUpdateCity)"
 							(clicked)="onEditCity(city)"
 							icon="create"
 						>
 						</hyr-button>
 						<hyr-button
+							type="btn-outline-primary"
 							*ngIf="city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
 							(clicked)="onDeleteCity(city)"
 							icon="delete"
 						>
 						</hyr-button>
 						<hyr-button
+							type="btn-outline-primary"
 							(clicked)="onDeleteCity(city)"
 							*ngIf="!city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
 							icon="restore"

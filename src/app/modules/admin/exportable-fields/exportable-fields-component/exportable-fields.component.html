@@ -45,29 +45,29 @@
 
 		<div class="d-flex flex-column col-12 col-md-1 justify-content-center p-2">
 			<hyr-button
+				type="btn-outline-primary"
 				icon="double_arrow"
-				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_all' | translate"
 				(clicked)="onExclude(true)"
 			></hyr-button>
 			<hyr-button
+				type="btn-outline-primary"
 				icon="keyboard_arrow_right"
-				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_selected' | translate"
 				(clicked)="onExclude()"
 			></hyr-button>
 			<hyr-button
+				type="btn-outline-primary"
 				icon="keyboard_arrow_left"
-				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_selected' | translate"
 				(clicked)="onInclude()"
 			></hyr-button>
 			<hyr-button
+				type="btn-outline-primary"
 				icon="double_arrow"
-				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir !== 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"
 				(clicked)="onInclude(true)"

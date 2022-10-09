@@ -23,8 +23,6 @@ export class AcceptOfferModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.approve_offer',
 		submitLabel: 'others.submit',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

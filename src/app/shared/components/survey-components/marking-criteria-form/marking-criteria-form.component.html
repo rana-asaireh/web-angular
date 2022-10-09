@@ -17,7 +17,8 @@
 				<hyr-form-input [input]="markingCriterionValue" [form]="$any(markingCriterionForm)"></hyr-form-input>
 			</div>
 			<div class="col-lg-2 survey-delete-btn" *ngIf="markingCriteria.controls.length > 1">
-				<hyr-button icon="delete" (clicked)="removeMarkingCriterionForm(i)"> </hyr-button>
+				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeMarkingCriterionForm(i)">
+				</hyr-button>
 			</div>
 		</div>
 	</div>

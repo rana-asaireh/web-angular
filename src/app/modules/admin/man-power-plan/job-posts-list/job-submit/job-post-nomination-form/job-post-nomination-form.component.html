@@ -8,7 +8,8 @@
 			*ngFor="let nominatedCandidateFormGroup of nominatedCandidatesFormArray.controls; index as i"
 		>
 			<div class="d-flex justify-content-end">
-				<hyr-button icon="close" (clicked)="removeNominateCandidateForm(i)"> </hyr-button>
+				<hyr-button type="btn-outline-primary" icon="close" (clicked)="removeNominateCandidateForm(i)">
+				</hyr-button>
 			</div>
 			<hyr-nominated-candidate-item-wrapper
 				[nominatedCandidateFormGroup]="$any(nominatedCandidateFormGroup)"

@@ -1,18 +1,15 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.create_tags' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form [formGroup]="formGroup">
-		<hyr-form-input [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
-	</form>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
-	<hyr-button
-		[disabled]="isDisabled"
-		(clicked)="submitTags.emit(formGroup.value)"
-		label="talent_acquisition.add"
-	></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup">
+			<hyr-form-input [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
+		</form>
+		<ng-template #buttonsTemplate>
+			<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
+			<hyr-button
+				[disabled]="isDisabled"
+				(clicked)="submitTags.emit(formGroup.value)"
+				label="talent_acquisition.add"
+			></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

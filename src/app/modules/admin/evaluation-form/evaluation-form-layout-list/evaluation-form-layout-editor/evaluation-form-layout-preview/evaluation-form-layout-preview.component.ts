@@ -31,7 +31,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
-	modalSchema: ModalWrapper = { title: '', submitLabel: 'others.print', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { submitLabel: 'others.print' };
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,

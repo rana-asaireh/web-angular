@@ -22,8 +22,6 @@ export class OrgUnitExtraApproversComponent implements OnInit {
 			? 'settings.org_structure.unit.add_extra_approvers'
 			: 'settings.org_structure.unit.edit_extra_approvers',
 		submitLabel: 'others.ok',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

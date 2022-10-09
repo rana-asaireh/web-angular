@@ -29,7 +29,7 @@
 					class="col-12 col-lg-auto p-lg-0"
 				></hyr-dynamic-input-painter>
 				<hyr-button
-					class="mb-1 mt-2 mt-lg-0 align-self-end col-12 col-lg-auto"
+					type="btn-outline-primary"
 					icon="restart_alt"
 					(clicked)="reset()"
 					[ngbTooltip]="'others.reset' | translate"
@@ -104,6 +104,7 @@
 							}}</span>
 						</div>
 						<hyr-button
+							type="btn-outline-primary"
 							*ngIf="sharedOffer.offer_letter || sharedOffer.routing_doc"
 							(click)="
 								previewOffer(

@@ -37,11 +37,13 @@
 				</div>
 				<div class="d-flex">
 					<hyr-button
+						type="btn-outline-primary"
 						[icon]="field?.deleted ? 'replay' : 'delete'"
 						(clicked)="deleteOrRestoreCustomField(field)"
 						*ngIf="canDelete && !field.pre_defined"
 					></hyr-button>
 					<hyr-button
+						type="btn-outline-primary"
 						icon="edit"
 						(clicked)="editFieldClicked(field)"
 						*ngIf="canUpdate && !field.deleted"

@@ -21,8 +21,6 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'others.orgstruct_selection',
 		submitLabel: 'others.submit',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

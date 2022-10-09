@@ -22,8 +22,6 @@ export class OnSiteCandidateSignatureComponent {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.on_site_candidate_signature',
 		submitLabel: 'others.submit',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

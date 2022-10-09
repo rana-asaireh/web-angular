@@ -31,7 +31,7 @@ export class ReasonInputModalComponent implements OnInit {
 	@Input() enableNotifyCandidate = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: this.config.labels.modalTitle, type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: this.config.labels.modalTitle, isSubmitButtonShown: false };
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
 	emailTemplate: EmailTemplate = {

@@ -18,7 +18,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
-	modalSchema: ModalWrapper = { title: this.dynamicDocument?.name, type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: this.dynamicDocument?.name, isSubmitButtonShown: false };
 
 	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
 

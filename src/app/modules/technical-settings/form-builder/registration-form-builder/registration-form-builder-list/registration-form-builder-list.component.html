@@ -50,6 +50,7 @@
 					</div>
 					<div class="d-flex justify-content-end w-100">
 						<hyr-button
+							type="btn-outline-primary"
 							icon="edit"
 							*ngIf="canEdit && !item?.deleted"
 							[routerLink]="'update/' + item._id"

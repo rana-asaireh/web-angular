@@ -20,8 +20,7 @@ export class BenefitTypeModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'settings.offer_settings.select_benefit_type',
 		submitLabel: 'others.add',
-		type: 'submit',
-		submitDisabled: this.formGroup.invalid,
+		isSubmitButtonDisabled: this.formGroup.invalid,
 	};
 
 	constructor(

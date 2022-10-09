@@ -19,8 +19,6 @@ export class ConfirmRankModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.rank_application',
 		submitLabel: 'others.ok',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(private talentAcquisitionService: TalentAcquisitionService, public modal: NgbActiveModal) {}

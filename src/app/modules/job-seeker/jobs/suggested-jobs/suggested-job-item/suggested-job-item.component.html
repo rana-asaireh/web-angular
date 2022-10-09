@@ -30,7 +30,12 @@
 					label="job_seeker.view_and_apply"
 					[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
 				></hyr-button>
-				<hyr-button icon="share" *ngIf="!isAllShareOptionsOff" (clicked)="openSocialSharePopup()"></hyr-button>
+				<hyr-button
+					type="btn-outline-primary"
+					icon="share"
+					*ngIf="!isAllShareOptionsOff"
+					(clicked)="openSocialSharePopup()"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

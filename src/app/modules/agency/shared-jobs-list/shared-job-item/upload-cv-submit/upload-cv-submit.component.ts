@@ -35,8 +35,6 @@ export class UploadCvSubmitComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: this.isAgency ? 'agency.upload_cv' : '',
 		submitLabel: 'agency.upload_now',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

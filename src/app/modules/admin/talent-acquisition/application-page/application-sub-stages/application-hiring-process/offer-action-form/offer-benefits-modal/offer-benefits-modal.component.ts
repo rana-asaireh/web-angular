@@ -13,8 +13,8 @@ export class OfferBenefitsModalComponent implements OnInit {
 	@Input() currency = '';
 	modalSchema: ModalWrapper = {
 		title: 'settings.offer_settings.select_benefit',
+		isSubmitButtonShown: false,
 		type: 'info',
-		submitDisabled: false,
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}

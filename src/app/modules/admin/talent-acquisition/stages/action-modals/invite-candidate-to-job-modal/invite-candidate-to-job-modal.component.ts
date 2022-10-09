@@ -6,6 +6,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateService } from '@ngx-translate/core';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-invite-candidate-to-job-modal',
@@ -16,6 +17,7 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
 	@Output() invitedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = { title: 'candidate_search.invite_candidate_to_apply', isSubmitButtonShown: false };
 	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',

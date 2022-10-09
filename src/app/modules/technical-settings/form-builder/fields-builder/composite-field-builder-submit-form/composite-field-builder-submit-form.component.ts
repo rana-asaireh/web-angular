@@ -275,7 +275,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	showInputConfigModal(field: DynamicInput, fieldIndex: number): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			centered: true,
-			backdrop: 'static',
 		});
 
 		inputConfigModalReference.componentInstance.inputData = field;

@@ -29,8 +29,6 @@ export class SubmitAgencyModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'agency.add_new_agency',
 		submitLabel: 'others.add',
-		type: 'submit',
-		submitDisabled: false,
 	};
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({

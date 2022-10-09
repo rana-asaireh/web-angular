@@ -18,8 +18,18 @@
 				</a>
 			</div>
 			<div class="d-flex">
-				<hyr-button icon="delete" (clicked)="deleteFolder(folder)" *ngIf="canUpdate"></hyr-button>
-				<hyr-button icon="edit" (clicked)="renameFolder(folder)" *ngIf="canDelete"></hyr-button>
+				<hyr-button
+					type="btn-outline-primary"
+					icon="delete"
+					(clicked)="deleteFolder(folder)"
+					*ngIf="canUpdate"
+				></hyr-button>
+				<hyr-button
+					type="btn-outline-primary"
+					icon="edit"
+					(clicked)="renameFolder(folder)"
+					*ngIf="canDelete"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

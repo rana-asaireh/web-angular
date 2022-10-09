@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper>
 	<ng-template #itemTemplate>
 		<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="bg-body pb-4">
 			<div class="card w-100 mb-4 p-3">
@@ -266,6 +266,7 @@
 										<div class="w-100">
 											<div class="d-flex justify-content-between">
 												<hyr-button
+													type="btn-outline-primary"
 													label="talent_acquisition.add"
 													icon="add"
 													(clicked)="addTimeSlot(dateObject)"
@@ -280,6 +281,7 @@
 													></hyr-form-input>
 													<div *ngIf="dateObject.slots.controls.length > 1">
 														<hyr-button
+															type="btn-outline-primary"
 															icon="delete"
 															(clicked)="removeTimeSlot(i, dateObjectIndex)"
 														>

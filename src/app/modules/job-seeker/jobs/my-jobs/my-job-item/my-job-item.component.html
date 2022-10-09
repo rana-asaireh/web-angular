@@ -41,18 +41,20 @@
 					aria-controls="collapseExample"
 				></hyr-button>
 				<hyr-button
+					type="btn-outline-primary"
 					label="job_seeker.withdraw_button_title"
 					icon="cancel"
-					class="mr-md-2 mb-2 mb-md-0"
 					*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
 					(clicked)="withdrawJobApplication()"
 				></hyr-button>
 				<hyr-button
+					type="btn-outline-primary"
 					label="job_seeker.view_job_details_button"
 					icon="visibility"
 					[routerLink]="'/jobs/details/' + jobItem.job_post._id"
 				></hyr-button>
 				<hyr-button
+					type="btn-outline-primary"
 					label="job_seeker.view_documents"
 					icon="description"
 					(clicked)="openDocsModal()"

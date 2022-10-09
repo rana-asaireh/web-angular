@@ -17,12 +17,28 @@
 						class="w-100 d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start py-2"
 					>
 						<div class="d-flex align-items-center" *ngIf="benefit[type + '_enabled']">
-							<hyr-button (clicked)="onEdit(benefit)" icon="create" *ngIf="canUpdate">
+							<hyr-button
+								type="btn-outline-primary"
+								(clicked)="onEdit(benefit)"
+								icon="create"
+								*ngIf="canUpdate"
+							>
 								<span class="p-2 material-icons fs-16"> create </span>
 							</hyr-button>
-							<hyr-button (clicked)="onDelete(benefit)" *ngIf="canDelete" icon="delete"> </hyr-button>
+							<hyr-button
+								type="btn-outline-primary"
+								(clicked)="onDelete(benefit)"
+								*ngIf="canDelete"
+								icon="delete"
+							>
+							</hyr-button>
 						</div>
-						<hyr-button *ngIf="!benefit[type + '_enabled']" (clicked)="onDelete(benefit)" icon="restore">
+						<hyr-button
+							type="btn-outline-primary"
+							*ngIf="!benefit[type + '_enabled']"
+							(clicked)="onDelete(benefit)"
+							icon="restore"
+						>
 						</hyr-button>
 					</div>
 					<div class="image-container mb-3">

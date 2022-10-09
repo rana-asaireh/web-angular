@@ -44,7 +44,6 @@ import {
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 } from '@shared/constants/stages';
-import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -69,7 +68,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
-	modalSchema: ModalWrapper = { title: '', type: 'submit', submitDisabled: false };
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;

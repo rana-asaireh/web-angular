@@ -1,6 +1,7 @@
 <div class="d-flex flex-wrap">
 	<hyr-button label="#{{ tag?.name }}"> </hyr-button>
 	<div class="primary-border border-left-0 ml-n1" *ngIf="enableRemove && tag?.can_remove">
-		<hyr-button (clicked)="tagRemoved.emit({ tag: tag, index: index })" icon="delete"> </hyr-button>
+		<hyr-button type="btn-outline-primary" (clicked)="tagRemoved.emit({ tag: tag, index: index })" icon="delete">
+		</hyr-button>
 	</div>
 </div>

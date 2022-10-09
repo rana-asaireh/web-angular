@@ -206,6 +206,7 @@
 				</div>
 				<div class="flex-grow-initial remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
 					<hyr-button
+						type="btn-outline-primary"
 						icon="delete"
 						(clicked)="removeInputValue(index)"
 						*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"

@@ -3,7 +3,7 @@
 		<h6 class="fs-16 mb-0 text-headings font-weight-bold">
 			{{ 'settings.offer_settings.add_benefits_list' | translate }}
 		</h6>
-		<hyr-button icon="add" (clicked)="showSelectBenefitType()"> </hyr-button>
+		<hyr-button type="btn-outline-primary" icon="add" (clicked)="showSelectBenefitType()"> </hyr-button>
 	</div>
 
 	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs mb-4 border-bottom">
@@ -106,6 +106,7 @@
 		*ngIf="!formGroup.get('mainBenefits')?.value?.length"
 	>
 		<hyr-box-card
+			type="btn-outline-primary"
 			icon="add"
 			label="settings.offer_settings.add_new_benefit"
 			(click)="showSelectBenefitType()"

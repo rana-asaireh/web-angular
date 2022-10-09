@@ -13,12 +13,12 @@
 <div class="modal-body">
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
-<div class="modal-footer px-3 border-radius-1">
+<div class="modal-footer px-4 border-radius-1">
 	<hyr-button label="others.close" (clicked)="activeModal.dismiss()"></hyr-button>
 	<hyr-button
-		[disabled]="modalSchema.submitDisabled"
-		*ngIf="modalSchema.submitLabel"
-		[label]="modalSchema.submitLabel"
+		[disabled]="!!modalSchema.isSubmitButtonDisabled"
+		*ngIf="!!modalSchema.isSubmitButtonShown"
+		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
 		(clicked)="onSubmitClick()"
 	></hyr-button>
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>

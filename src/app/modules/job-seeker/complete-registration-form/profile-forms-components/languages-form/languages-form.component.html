@@ -19,7 +19,11 @@
 						[form]="languageGroup(index)"
 					></hyr-form-input>
 					<div class="position-absolute remove-btn z-index-1" *ngIf="languages.length > 1">
-						<hyr-button icon="delete" (clicked)="removeLanguage(index)"></hyr-button>
+						<hyr-button
+							type="btn-outline-primary"
+							icon="delete"
+							(clicked)="removeLanguage(index)"
+						></hyr-button>
 					</div>
 				</div>
 				<div class="my-2">

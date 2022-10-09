@@ -17,8 +17,6 @@ export class ShareToAgencyModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'agency.share_with_agency',
 		submitLabel: 'others.add',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	constructor(

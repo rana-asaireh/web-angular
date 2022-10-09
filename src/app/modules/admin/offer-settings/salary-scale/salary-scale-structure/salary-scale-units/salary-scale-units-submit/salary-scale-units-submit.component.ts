@@ -15,7 +15,7 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	@Input() selectedUnit: any;
 	@Input() availableLanguages: Language[] = [];
-	modalSchema: ModalWrapper = { title: '', type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = {};
 
 	constructor(public modal: NgbActiveModal) {}
 

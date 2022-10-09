@@ -31,8 +31,6 @@ export class ShareOfferModalComponent implements OnInit {
 			: 'talent_acquisition.share_with_candidate',
 		submitLabel:
 			this.canUpdateApprovers && !this.approversUpdated ? 'talent_acquisition.update_and_share' : 'others.share',
-		type: 'submit',
-		submitDisabled: false,
 	};
 	users = [];
 	keyReference = 0;

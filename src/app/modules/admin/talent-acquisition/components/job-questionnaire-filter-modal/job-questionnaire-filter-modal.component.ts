@@ -31,8 +31,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 	questionnaireName = '';
 	modalSchema: ModalWrapper = {
 		title: 'settings.job_questions.questionnaire_form',
-		type: 'submit',
-		submitDisabled: false,
+		isSubmitButtonShown: false,
 	};
 
 	constructor(

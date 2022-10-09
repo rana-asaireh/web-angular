@@ -28,8 +28,6 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'fields_list.' + this.fieldToEdit.label,
 		submitLabel: 'others.update',
-		type: 'submit',
-		submitDisabled: false,
 	};
 
 	ngOnInit(): void {

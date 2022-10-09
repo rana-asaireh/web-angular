@@ -25,7 +25,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	warningMessage = '';
 	previousStage!: Stage;
 	isLoading = false;
-	modalSchema: ModalWrapper = { title: this.modalHeader, type: 'submit', submitDisabled: false };
+	modalSchema: ModalWrapper = { title: this.modalHeader, isSubmitButtonShown: false };
 
 	constructor(
 		private translateService: TranslateService,

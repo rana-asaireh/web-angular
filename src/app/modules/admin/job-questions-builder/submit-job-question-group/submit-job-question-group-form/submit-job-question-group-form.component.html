@@ -22,8 +22,14 @@
 							[index]="i"
 						></hyr-dynamic-input-painter>
 						<div class="d-flex">
-							<hyr-button (clicked)="showQuestionBuilderModal(input, i)" icon="create"> </hyr-button>
-							<hyr-button (clicked)="deleteQuestion(i)" icon="delete"> </hyr-button>
+							<hyr-button
+								type="btn-outline-primary"
+								(clicked)="showQuestionBuilderModal(input, i)"
+								icon="create"
+							>
+							</hyr-button>
+							<hyr-button type="btn-outline-primary" (clicked)="deleteQuestion(i)" icon="delete">
+							</hyr-button>
 						</div>
 					</div>
 				</div>

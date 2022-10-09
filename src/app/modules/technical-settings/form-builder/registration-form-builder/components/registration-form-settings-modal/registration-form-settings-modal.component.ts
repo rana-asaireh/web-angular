@@ -19,8 +19,6 @@ export class RegistrationFormSettingsModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'settings.form_builder.registration_form_settings',
 		submitLabel: 'others.update',
-		type: 'submit',
-		submitDisabled: false,
 	};
 	formGroup: FormGroup = new FormGroup({});
 	arabicName: InputBase<string> = new TextBox({

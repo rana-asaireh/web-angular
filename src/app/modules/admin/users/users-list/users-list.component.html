@@ -92,6 +92,7 @@
 								>
 								<span *ngIf="role.fixed">{{ role.name }}</span>
 								<hyr-button
+									type="btn-outline-primary"
 									*ngIf="role.fixed && role.translations?.[currentLang]?.description"
 									icon="info"
 									[ngbTooltip]="'settings.roles.description' | translate"
