@@ -1,13 +1,13 @@
-@import 'src/app/styles/variables';
-@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
+// @import 'src/app/styles/variables';
+// @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
-.item-container {
-	min-height: 80px;
-	background-color: $body-bg;
-}
+// .item-container {
+// 	min-height: 80px;
+// 	background-color: $body-bg;
+// }
 
-@include media-breakpoint-up('md') {
-	.item-container {
-		min-width: 300px;
-	}
-}
+// @include media-breakpoint-up('md') {
+// 	.item-container {
+// 		min-width: 300px;
+// 	}
+// }

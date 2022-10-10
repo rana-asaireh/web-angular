@@ -1,61 +1,61 @@
-@import '../../../styles/variables.scss';
+// @import '../../../styles/variables.scss';
 
-.user-name {
-	font-size: 14px;
-	line-height: 16px;
-	color: $headings-color;
-}
+// .user-name {
+// 	font-size: 14px;
+// 	line-height: 16px;
+// 	color: $headings-color;
+// }
 
-.user-role {
-	font-size: 14px;
-	line-height: 16px;
-	max-width: 110px;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
+// .user-role {
+// 	font-size: 14px;
+// 	line-height: 16px;
+// 	max-width: 110px;
+// 	overflow: hidden;
+// 	text-overflow: ellipsis;
+// 	white-space: nowrap;
+// }
 
-.user-logo-container {
-	width: 45px;
-	height: 45px;
-	background-color: $body-bg;
+// .user-logo-container {
+// 	width: 45px;
+// 	height: 45px;
+// 	background-color: $body-bg;
 
-	img {
-		width: 45px;
-		height: 45px;
-		object-fit: cover;
-	}
-}
+// 	img {
+// 		width: 45px;
+// 		height: 45px;
+// 		object-fit: cover;
+// 	}
+// }
 
-.list-container {
-	min-width: 200px;
-}
+// .list-container {
+// 	min-width: 200px;
+// }
 
-.menu {
-	display: block;
-	position: relative;
-	cursor: pointer;
-}
+// .menu {
+// 	display: block;
+// 	position: relative;
+// 	cursor: pointer;
+// }
 
-.menu-title {
-	display: block;
-	height: 100%;
-	min-height: 75px;
-	transition: 0.3s background-color;
-}
+// .menu-title {
+// 	display: block;
+// 	height: 100%;
+// 	min-height: 75px;
+// 	transition: 0.3s background-color;
+// }
 
-.menu-dropdown > * {
-	overflow: hidden;
-	height: 30px;
-	white-space: nowrap;
-}
+// .menu-dropdown > * {
+// 	overflow: hidden;
+// 	height: 30px;
+// 	white-space: nowrap;
+// }
 
-.menu:not(:hover) > .menu-dropdown > * {
-	visibility: hidden;
-	height: 0;
-	padding-top: 0;
-	padding-bottom: 0;
-	margin: 0;
-	color: rgba(25, 25, 25, 0);
-	z-index: 99;
-}
+// .menu:not(:hover) > .menu-dropdown > * {
+// 	visibility: hidden;
+// 	height: 0;
+// 	padding-top: 0;
+// 	padding-bottom: 0;
+// 	margin: 0;
+// 	color: rgba(25, 25, 25, 0);
+// 	z-index: 99;
+// }

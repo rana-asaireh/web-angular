@@ -1,25 +1,25 @@
-@import 'src/app/styles/variables.scss';
-.nav-item {
-	display: flex;
-	align-items: center;
-	&:last-child {
-		.separator {
-			display: none;
-		}
-	}
+// @import 'src/app/styles/variables.scss';
+// .nav-item {
+// 	display: flex;
+// 	align-items: center;
+// 	&:last-child {
+// 		.separator {
+// 			display: none;
+// 		}
+// 	}
 
-	.nav-link {
-		color: $headings-color;
-		opacity: 40%;
-		text-transform: capitalize;
-		&.active,
-		&:focus,
-		&:hover {
-			opacity: 100%;
-			color: $headings-color !important;
-		}
-		&.active {
-			font-weight: bold;
-		}
-	}
-}
+// 	.nav-link {
+// 		color: $headings-color;
+// 		opacity: 40%;
+// 		text-transform: capitalize;
+// 		&.active,
+// 		&:focus,
+// 		&:hover {
+// 			opacity: 100%;
+// 			color: $headings-color !important;
+// 		}
+// 		&.active {
+// 			font-weight: bold;
+// 		}
+// 	}
+// }
