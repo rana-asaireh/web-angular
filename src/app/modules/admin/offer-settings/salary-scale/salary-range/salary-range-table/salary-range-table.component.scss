@@ -1,13 +1,13 @@
-@import '../../../../../../styles/variables.scss';
-.table-row {
-	&:nth-child(odd) {
-		background-color: $body-bg;
-	}
-	&:nth-child(even) {
-		background-color: $white;
-	}
-}
+// @import '../../../../../../styles/variables.scss';
+// .table-row {
+// 	&:nth-child(odd) {
+// 		background-color: $body-bg;
+// 	}
+// 	&:nth-child(even) {
+// 		background-color: $white;
+// 	}
+// }
 
-tr th:last-child {
-	text-align: right;
-}
+// tr th:last-child {
+// 	text-align: right;
+// }
