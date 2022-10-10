@@ -13,6 +13,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit',
@@ -32,7 +33,10 @@ export class OrgUnitSubmitComponent implements OnInit {
 	currentUnit: any;
 	adminsList: AdminsList | null = null;
 	websiteSettings!: WebsiteSettings;
-
+	modalSchema: ModalWrapper = {
+		title: !this.unitId ? 'settings.org_structure.unit.create_new' : 'settings.org_structure.unit.edit_unit',
+		submitLabel: 'others.ok',
+	};
 	constructor(
 		public activeModal: NgbActiveModal,
 		private orgStructureUnitsService: OrgStructureUnitsService,

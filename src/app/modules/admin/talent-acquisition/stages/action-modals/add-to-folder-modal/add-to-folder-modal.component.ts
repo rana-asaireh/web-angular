@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Pagination } from '@shared/models/pagination.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-add-to-folder-modal',
@@ -25,6 +26,15 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	@Output() folderDeleted = new EventEmitter<any>();
 	@Output() folderUpdated = new EventEmitter<any>();
 	@Output() pageChanged = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.add_to_folder',
+		submitLabel: 'talent_acquisition.move',
+		isCloseButtonShown: false,
+	};
+	modalSchema2: ModalWrapper = {
+		title: 'talent_acquisition.folder',
+		isCloseButtonShown: false,
+	};
 	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
 	folderToEditId = '';
@@ -62,7 +72,7 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	}
 
 	openCreateNewFolder(): void {
-		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
+		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal, { centered: true });
 	}
 
 	onSubmitNewFolder(): void {

@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-close-job-post-modal',
@@ -19,6 +20,10 @@ export class CloseJobPostModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.close_job_post_confirmation',
+		submitLabel: 'others.ok',
+	};
 
 	constructor(private inputsGenerator: InputsGeneratorService, public modal: NgbActiveModal) {}
 

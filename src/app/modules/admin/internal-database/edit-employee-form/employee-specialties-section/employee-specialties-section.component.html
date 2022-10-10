@@ -4,14 +4,12 @@
 		<hyr-button
 			*ngIf="isEditMode"
 			class="ml-auto mr-2"
-			classes="fs-18 btn-sm btn-outline-primary"
 			(click)="showFormModal(false)"
 			label="internal_database.add_more"
 		></hyr-button>
 		<hyr-button
 			[icon]="tableCollapsed ? 'add' : 'remove'"
 			[ngClass]="{ 'ml-auto mr-1': !isEditMode }"
-			classes="fs-18 btn-sm btn-outline-primary"
 			(click)="collapse.toggle()"
 			[attr.aria-expanded]="!tableCollapsed"
 			aria-controls="collapseExample"
@@ -48,16 +46,10 @@
 						<span *ngIf="!specialtyItem.specialty_level.name">-</span>
 					</td>
 					<td class="d-flex justify-content-end px-0" *ngIf="isEditMode">
+						<hyr-button type="btn-outline-primary" icon="edit" (clicked)="onEditItem(i)"></hyr-button>
 						<hyr-button
-							type="button"
-							classes="text-primary mr-1"
-							icon="edit"
-							(clicked)="onEditItem(i)"
-						></hyr-button>
-						<hyr-button
+							type="btn-outline-primary"
 							*ngIf="isEditMode"
-							type="button"
-							classes="text-danger"
 							icon="delete"
 							(clicked)="removeItem(i)"
 						></hyr-button>

@@ -27,7 +27,6 @@
 	<hyr-button
 		*ngIf="submission?.status === SUBMISSION_STATUS.ACCEPTED"
 		label="job_seeker.start_assessment"
-		classes="btn-primary"
 		(clicked)="startAssessment()"
 	></hyr-button>
 	<h4 *ngIf="submission?.status === SUBMISSION_STATUS.COMPLETED" class="text-success">
@@ -58,7 +57,6 @@
 				[label]="
 					submission.current_question + 1 !== submission.number_of_questions ? 'others.next' : 'others.submit'
 				"
-				classes="btn-primary btn-lg"
 				(clicked)="nextQuestion()"
 			></hyr-button>
 		</div>

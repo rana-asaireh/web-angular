@@ -30,23 +30,18 @@
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
 					*ngIf="canResetEmail"
-					classes="btn-primary mt-3 px-3"
-					type="button"
 					label="settings.email_templates.reset"
 					(clicked)="resetEmailTemplate()"
 				></hyr-button>
 				<hyr-button
 					label="settings.email_templates.preview"
-					type="button"
 					(clicked)="preview()"
-					classes="btn-primary mx-3 mt-3 px-3"
 					[disabled]="!formGroup.valid || !editorContent"
 				>
 				</hyr-button>
 				<hyr-button
 					*ngIf="canUpdate"
 					label="settings.email_templates.update"
-					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
 					[disabled]="!formGroup.valid || !editorContent"
 				>

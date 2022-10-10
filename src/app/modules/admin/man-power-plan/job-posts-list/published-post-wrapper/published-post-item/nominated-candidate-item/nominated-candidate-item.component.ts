@@ -105,7 +105,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 	}
 
 	inviteNominatedCandidate(): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('man_power_plan.invite_nominee_confirmation');
 		modal.result
 			.then(

@@ -6,8 +6,6 @@
 		<div class="row p-2">
 			<div class="col-12 bg-body p-2 mb-3">
 				<hyr-button
-					type="button"
-					classes="btn-light mb-2"
 					(clicked)="collapseHtml.toggle()"
 					[attr.aria-expanded]="!isHtmlCollapsed"
 					aria-controls="collapseHtml"
@@ -20,8 +18,6 @@
 			</div>
 			<div class="col-12 bg-body p-2 mb-3">
 				<hyr-button
-					type="button"
-					classes="btn-light mb-2"
 					(clicked)="collapseScript.toggle()"
 					[attr.aria-expanded]="!isJavascriptCollapsed"
 					aria-controls="collapseScript"
@@ -33,6 +29,6 @@
 				</div>
 			</div>
 		</div>
-		<hyr-button label="others.submit" classes="btn-primary px-4" (clicked)="formSubmitted()"></hyr-button>
+		<hyr-button label="others.submit" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

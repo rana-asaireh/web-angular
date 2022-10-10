@@ -1,4 +1,3 @@
-export * from './button';
 export * from './text-box';
 export * from './textarea';
 export * from './checkbox';

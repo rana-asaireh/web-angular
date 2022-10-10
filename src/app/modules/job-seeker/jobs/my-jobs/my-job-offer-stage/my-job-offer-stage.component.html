@@ -18,12 +18,7 @@
 					</div>
 					<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
 						<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
-						<hyr-button
-							type="button"
-							classes="btn-primary px-3 mb-2"
-							label="job_seeker.preview"
-							(clicked)="previewOffer()"
-						></hyr-button>
+						<hyr-button label="job_seeker.preview" (clicked)="previewOffer()"></hyr-button>
 						<div class="fs-13">
 							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
 							<span>
@@ -60,15 +55,11 @@
 			"
 		>
 			<hyr-button
-				type="button"
-				classes="btn-outline-primary"
 				label="job_seeker.reject_offer"
 				(clicked)="openRejectModal()"
 				*ngIf="isOfferActionButtonShown"
 			></hyr-button>
 			<hyr-button
-				type="button"
-				classes="mx-3 btn-primary"
 				label="job_seeker.accept_offer"
 				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"

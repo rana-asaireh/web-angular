@@ -8,18 +8,8 @@
 		>
 			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
 			<div class="d-flex">
-				<hyr-button
-					classes="btn-primary text-capitalize rounded px-4 m-1"
-					label="talent_acquisition.export_to_excel"
-					(clicked)="exportToExcel()"
-				>
-				</hyr-button>
-				<hyr-button
-					*ngIf="canCreate"
-					classes="btn-primary text-capitalize rounded px-4 my-1"
-					label="settings.visa_management.create_new"
-					routerLink="./create"
-				>
+				<hyr-button label="talent_acquisition.export_to_excel" (clicked)="exportToExcel()"> </hyr-button>
+				<hyr-button *ngIf="canCreate" label="settings.visa_management.create_new" routerLink="./create">
 				</hyr-button>
 			</div>
 		</div>

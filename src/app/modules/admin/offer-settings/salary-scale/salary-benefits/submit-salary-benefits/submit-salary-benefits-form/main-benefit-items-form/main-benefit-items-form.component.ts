@@ -246,7 +246,6 @@ export class MainBenefitItemsFormComponent implements OnInit {
 
 	showSelectBenefitType(): void {
 		this.benefitTypeModalReference = this.modalService.open(BenefitTypeModalComponent, {
-			size: 'md',
 			centered: true,
 		});
 

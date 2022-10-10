@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-candidate-history-modal',
@@ -16,6 +17,12 @@ export class CandidateHistoryModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() jobSeekerData!: JobSeeker;
 	candidateHistoryList = [];
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.candidate_history',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+		type: 'info',
+	};
 
 	ngOnInit(): void {
 		this.getCandidateHistory(this.jobSeekerData._id);

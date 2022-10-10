@@ -1,0 +1,47 @@
+@import '../variables-v2.scss';
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/utilities';
+
+// border radius
+@for $i from 1 to 20 {
+	.border-radius-#{$i} {
+		border-radius: $i + rem !important;
+	}
+	.rounded-top-left-#{$i} {
+		border-top-left-radius: $i + rem !important;
+	}
+	.rounded-top-right-#{$i} {
+		border-top-right-radius: $i + rem !important;
+	}
+	.rounded-bottom-left-#{$i} {
+		border-bottom-left-radius: $i + rem !important;
+	}
+	.rounded-bottom-right-#{$i} {
+		border-bottom-right-radius: $i + rem !important;
+	}
+}
+
+// still unused
+$utilities: (
+	//TODO: must here be merged with $utilities but it still give an error
+	(
+			'rounded': (
+				property: border-radius,
+				class: rounded,
+				values:
+					map-merge(
+						$borders-radius,
+						(
+							null: $border-radius,
+							0: 0,
+							1: $border-radius-sm,
+							2: $border-radius,
+							3: $border-radius-lg,
+							circle: 50%,
+							pill: $border-radius-pill,
+						)
+					),
+			),
+		)
+);

@@ -12,6 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -43,6 +44,8 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		show_gulf_icon: false,
 	};
 	isAllShareOptionsOff = false;
+	modalSchema: ModalWrapper = { title: 'man_power_plan.share', isSubmitButtonShown: false };
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,

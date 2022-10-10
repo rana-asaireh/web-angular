@@ -5,15 +5,7 @@
 		</h5>
 		<ul class="list-unstyled fs-14 text-primary">
 			<li *ngFor="let emailTemplate of emailTemplateGroups">
-				<hyr-button
-					[classes]="
-						emailTemplateItemDetails.name === emailTemplate.name
-							? 'text-primary font-weight-bold px-0 py-1'
-							: 'px-0 py-1 text-left'
-					"
-					[label]="emailTemplate.name"
-					(clicked)="showEmailTemplate(emailTemplate)"
-				></hyr-button>
+				<hyr-button [label]="emailTemplate.name" (clicked)="showEmailTemplate(emailTemplate)"></hyr-button>
 			</li>
 		</ul>
 	</div>

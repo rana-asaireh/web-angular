@@ -21,7 +21,7 @@ export class InterviewService {
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
 		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(ModalComponent);
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.submitLabel = 'others.ok';
 			modalReference.componentInstance.header = this.translateService.instant(

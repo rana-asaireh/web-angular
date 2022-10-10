@@ -169,7 +169,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					if (Object.keys(availableEvaluationForms).length === 1) {
 						this.loadEvaluationFormDetails(this.interview.interviewers[0].evaluation_form._id);
 					} else {
-						const modal = this.modalService.open(ModalComponent);
+						const modal = this.modalService.open(ModalComponent, { centered: true });
 						modal.componentInstance.header = this.translateService.instant(
 							'interview.select_evaluation_form',
 						);
@@ -252,7 +252,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	viewEvaluation(): void {
 		if (this.currentApprover) {
 			// If user approver
-			const modalReference = this.modalService.open(ModalComponent);
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.evaluation_form',

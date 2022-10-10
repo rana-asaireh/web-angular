@@ -53,7 +53,7 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	showDocumentModal(document: AgencyDocument | any = null): void {
-		const ref = this.modalService.open(AgencyDocumentModalComponent);
+		const ref = this.modalService.open(AgencyDocumentModalComponent, { centered: true });
 		ref.componentInstance.agencyId = this.agencyId;
 		ref.componentInstance.document = document;
 		ref.result

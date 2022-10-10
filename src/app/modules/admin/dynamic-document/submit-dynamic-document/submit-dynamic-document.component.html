@@ -8,13 +8,7 @@
 				{{ 'settings.dynamic_document.update' | translate }}
 			</span>
 		</div>
-		<hyr-button
-			type="button"
-			classes="btn-primary btn-sm mt-3 mt-md-0"
-			label="talent_acquisition.back"
-			(clicked)="goBack()"
-		>
-		</hyr-button>
+		<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
 	</header>
 
 	<section class="bg-white p-4 border-top h-100">
@@ -46,11 +40,9 @@
 
 				<div class="d-flex col-12 justify-content-end border-top mt-4">
 					<hyr-button
-						type="button"
 						[label]="
 							!dynamicDocument?._id ? 'settings.offer_settings.save' : 'settings.offer_settings.update'
 						"
-						classes="btn-primary mt-3 px-3"
 						[loading]="isLoading"
 						[disabled]="formGroup.invalid || !editorContent || isLoading"
 						(clicked)="submitForm()"

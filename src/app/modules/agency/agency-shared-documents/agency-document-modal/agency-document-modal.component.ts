@@ -11,6 +11,7 @@ import { AgencyDocument } from '@shared/models/agency.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyService } from '../../services/agency.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-agency-document-modal',
@@ -22,6 +23,9 @@ export class AgencyDocumentModalComponent implements OnInit {
 	@Input() document?: AgencyDocument;
 	uploadInProgress = false;
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: this.document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document',
+	};
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',
 		label: '',

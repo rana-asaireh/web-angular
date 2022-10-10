@@ -29,7 +29,7 @@ export class VisaManagementItemComponent implements OnInit {
 	ngOnInit(): void {}
 
 	onDelete(restore: boolean): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (restore) {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.visa_management.restore_visa_confirmation',
@@ -70,7 +70,7 @@ export class VisaManagementItemComponent implements OnInit {
 	}
 
 	openVisaDetailsModal(): void {
-		const modal = this.modalService.open(VisaDetailsComponent);
+		const modal = this.modalService.open(VisaDetailsComponent, { centered: true });
 		modal.componentInstance.visa = this.visa;
 		modal.result
 			.then(

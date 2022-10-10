@@ -10,6 +10,7 @@ import { AgencyEmployee } from '@shared/models/agency.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../../services/agency-employee.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-employee-form-modal',
@@ -20,6 +21,9 @@ export class EmployeeFormModalComponent implements OnInit {
 	@Input() employee!: AgencyEmployee;
 	@Input() agencyId!: string;
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: this.employee?._id ? 'agency.employees.update_employee' : 'agency.employees.create_new_employee',
+	};
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',

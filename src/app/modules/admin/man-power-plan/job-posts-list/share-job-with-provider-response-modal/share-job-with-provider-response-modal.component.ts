@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-share-job-with-provider-response-modal',
@@ -9,6 +10,10 @@ import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 })
 export class ShareJobWithProviderResponseModalComponent implements OnInit {
 	@Input() responses: ShareJobRequestModel[] = [];
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.share_with_job_posting_services_response',
+		submitLabel: 'others.ok',
+	};
 
 	constructor(public activeModal: NgbActiveModal) {}
 

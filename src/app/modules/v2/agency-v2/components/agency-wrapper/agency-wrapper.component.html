@@ -8,16 +8,13 @@
 			<div class="d-flex">
 				<hyr-button
 					[icon]="agency.deleted ? 'restore' : 'delete'"
-					type="button"
 					*ngIf="canDelete"
-					classes="primary-border px-1 fs-16 btn-sm mx-2 text-danger"
 					(clicked)="deleteAgency()"
 				></hyr-button>
 				<hyr-button
+					type="btn-outline-primary"
 					icon="edit"
-					type="button"
 					*ngIf="canUpdate"
-					classes="primary-border px-1 fs-16 btn-sm text-primary"
 					(clicked)="showEditAgencyModal()"
 				></hyr-button>
 			</div>

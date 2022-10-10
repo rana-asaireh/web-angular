@@ -61,20 +61,13 @@
 									translationsPrefix="fields_list"
 								></hyr-dynamic-input-painter>
 								<hyr-button
-									classes="btn-none btn-sm border-body mx-md-2"
-									type="button"
+									type="btn-outline-primary"
 									icon="edit"
 									*ngIf="!item.pre_defined"
 									(clicked)="showInputConfigModal(item, index)"
 								>
 								</hyr-button>
-								<hyr-button
-									classes="btn-none btn-sm border-body"
-									type="button"
-									icon="delete"
-									(clicked)="removeFieldFromComposite(index)"
-								>
-								</hyr-button>
+								<hyr-button icon="delete" (clicked)="removeFieldFromComposite(index)"> </hyr-button>
 							</div>
 						</div>
 					</div>
@@ -84,8 +77,6 @@
 				<hyr-button
 					(clicked)="submitCompositeForm()"
 					[disabled]="isButtonDisabled"
-					type="button"
-					classes="btn-primary mt-2 px-3"
 					[label]="this.compositeFieldId ? 'others.update' : 'others.create'"
 				></hyr-button>
 			</div>

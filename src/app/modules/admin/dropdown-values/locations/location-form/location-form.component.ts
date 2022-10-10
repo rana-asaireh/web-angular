@@ -6,6 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { LocationGetModel } from '@shared/models/locations.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-location-form',
@@ -14,7 +15,6 @@ import { LocationGetModel } from '@shared/models/locations.model';
 })
 export class LocationFormComponent implements OnInit {
 	@Input() locationInformation: LocationGetModel | undefined;
-
 	formGroup = new FormGroup({});
 	name = new TextBox({
 		key: 'name',
@@ -39,6 +39,11 @@ export class LocationFormComponent implements OnInit {
 	});
 	placeToSearchFor = '/';
 	editMode = false;
+	modalSchema: ModalWrapper = {
+		title: this.editMode
+			? 'settings.dropdown_values.locations.edit_location'
+			: 'settings.dropdown_values.locations.add_new_location',
+	};
 
 	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}
 

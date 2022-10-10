@@ -4,6 +4,7 @@ import { DashboardService } from '../../../../modules/admin/dashboard/service/da
 import { Pagination } from '@shared/models/pagination.model';
 import { AnalyticsDetailsModel } from '@shared/models/analytics-details.model';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-analytics-details-modal',
@@ -15,6 +16,7 @@ export class AnalyticsDetailsModalComponent implements OnInit {
 	@Input() api = '';
 	@Input() searchQuery = '';
 	@Output() showMoreClicked = new EventEmitter();
+	modalSchema: ModalWrapper = { title: 'dashboard.analytics_details', isSubmitButtonShown: false };
 	details!: AnalyticsDetailsModel;
 	pagination: Pagination = getPaginationInitials();
 

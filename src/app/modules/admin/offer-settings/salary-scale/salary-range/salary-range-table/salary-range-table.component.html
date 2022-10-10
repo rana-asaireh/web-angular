@@ -19,15 +19,15 @@
 				<td *ngIf="cell.EDIT || cell.DELETE">
 					<div class="d-flex align-items-center justify-content-end">
 						<hyr-button
+							type="btn-outline-primary"
 							(clicked)="edit.emit({ row: row, index: i })"
-							classes="btn-edit bg-white mr-1 btn-sm p-2 fs-16 primary-border text-primary"
 							*ngIf="cell.EDIT"
 							icon="create"
 						>
 						</hyr-button>
 						<hyr-button
+							type="btn-outline-primary"
 							(clicked)="delete.emit({ row: row, index: i })"
-							classes="btn-delete bg-white mr-1 btn-sm p-2 fs-16 primary-border text-danger"
 							*ngIf="cell.DELETE"
 							icon="delete"
 						>

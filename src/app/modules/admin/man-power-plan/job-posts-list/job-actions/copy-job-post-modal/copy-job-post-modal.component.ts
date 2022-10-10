@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-copy-job-post-modal',
@@ -9,6 +10,10 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class CopyJobPostModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.copy_job',
+		submitLabel: 'others.ok',
+	};
 
 	constructor(public activeModal: NgbActiveModal) {}
 

@@ -1,15 +1,16 @@
-<div class="text-danger p-5 d-flex justify-content-center" *ngIf="errorOcurred">
-	{{ 'others.maps.error_msg' | translate }}
-</div>
-<div [ngClass]="{ 'd-none': errorOcurred }">
-	<iframe
-		[width]="width"
-		[height]="height"
-		style="border: 0"
-		loading="lazy"
-		allowfullscreen
-		[src]="srcUrl"
-		(error)="onError()"
-	>
-	</iframe>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div [ngClass]="{ 'd-none': errorOcurred }">
+			<iframe
+				[width]="width"
+				[height]="height"
+				style="border: 0"
+				loading="lazy"
+				allowfullscreen
+				[src]="srcUrl"
+				(error)="onError()"
+			>
+			</iframe>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

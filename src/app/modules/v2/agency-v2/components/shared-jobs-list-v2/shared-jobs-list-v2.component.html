@@ -11,11 +11,8 @@
 	<div class="col-md-9">
 		<div class="d-flex justify-content-end" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
 			<hyr-button
-				type="button"
 				class="w-100 w-sm-auto mt-2 mt-md-0"
-				classes="btn-outline-primary"
 				label="agency.download_cv_template"
-				fontIcon="icomoon-export-to-excel fs-20"
 				(clicked)="downloadBulkCvTemplate()"
 			></hyr-button>
 		</div>

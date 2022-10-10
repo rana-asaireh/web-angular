@@ -21,25 +21,13 @@
 			</div>
 			<div class="d-md-flex flex-md-column align-items-end w-md-25" *ngIf="editableMode">
 				<div class="d-flex justify-content-md-end">
-					<hyr-button
-						type="button"
-						classes="btn-outline-danger btn-sm px-3 mr-2"
-						label="talent_acquisition.reject"
-						(clicked)="openAcceptRejectModal(false)"
-					>
+					<hyr-button label="talent_acquisition.reject" (clicked)="openAcceptRejectModal(false)">
 					</hyr-button>
-					<hyr-button
-						type="button"
-						classes="btn-outline-success btn-sm px-3"
-						label="talent_acquisition.accept"
-						(clicked)="openAcceptRejectModal(true)"
-					>
-					</hyr-button>
+					<hyr-button label="talent_acquisition.accept" (clicked)="openAcceptRejectModal(true)"> </hyr-button>
 				</div>
 				<hyr-button
 					*ngIf="activeInterview && activeInterview.evaluation.length"
 					label="talent_acquisition.view_evaluation_results"
-					classes="btn-outline-primary btn-sm mt-2"
 					(clicked)="viewEvaluationResults()"
 				></hyr-button>
 			</div>

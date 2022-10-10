@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-share-to-agency-modal',
@@ -13,6 +14,11 @@ import { Agency } from '@shared/models/agency.model';
 	styleUrls: ['./share-to-agency-modal.component.scss'],
 })
 export class ShareToAgencyModalComponent implements OnInit {
+	modalSchema: ModalWrapper = {
+		title: 'agency.share_with_agency',
+		submitLabel: 'others.add',
+	};
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public activeModal: NgbActiveModal,

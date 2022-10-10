@@ -5,6 +5,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SortingCriteriaService } from '../sorting-criteria.service';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-sorting-criteria-modal',
@@ -18,6 +19,12 @@ export class SortingCriteriaModalComponent {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	isSubmitDisabled = false;
+	modalSchema: ModalWrapper = {
+		title: 'settings.sorting_criteria.sorting_criteria',
+		submitLabel: 'others.update',
+		isSubmitButtonDisabled: this.isSubmitDisabled,
+		isCloseButtonShown: false,
+	};
 
 	constructor(
 		private translate: TranslateService,

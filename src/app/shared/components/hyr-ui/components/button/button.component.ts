@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { buttonType } from '@shared/models/button.model';
+import { curve } from '@shared/models/ui.model';
 
 @Component({
 	selector: 'hyr-button',
@@ -7,14 +9,12 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class ButtonComponent implements OnInit {
 	@Input() label = '';
-	@Input() classes = '';
 	@Input() disabled = false;
 	@Input() loading = false;
 	@Input() size = '';
-	@Input() type = '';
+	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
-	@Input() font = '';
-	@Input() fontIcon = '';
+	@Input() curve: curve = 'rounded';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

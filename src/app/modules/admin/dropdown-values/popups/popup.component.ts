@@ -11,6 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-create-popup',
@@ -26,7 +27,9 @@ export class CreatePopupComponent implements OnInit {
 		fields?: any;
 	}[] = [];
 	@Input() extraFields?: DynamicInput[];
-
+	modalSchema: ModalWrapper = {
+		title: this.header ? this.header : '',
+	};
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	showFromToErrorMsg = false;

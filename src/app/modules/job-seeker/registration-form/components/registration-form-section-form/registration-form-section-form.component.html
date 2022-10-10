@@ -178,7 +178,7 @@
 					</div>
 					<div class="d-flex justify-content-end">
 						<hyr-button
-							type="button"
+							type="btn-outline-primary"
 							icon="delete"
 							(clicked)="
 								deleteCompositeField(
@@ -199,8 +199,6 @@
 				</div>
 			</div>
 			<hyr-button
-				type="button"
-				classes="btn-outline-primary btn-sm mt-3"
 				[label]="
 					subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
 						? 'others.add_more'

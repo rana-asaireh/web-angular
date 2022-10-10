@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 
@@ -17,6 +18,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
+	modalSchema: ModalWrapper = { title: this.dynamicDocument?.name, isSubmitButtonShown: false };
 
 	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
 

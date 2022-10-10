@@ -68,7 +68,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	}
 
 	onDeleteTheme(theme: EvaluationFormTheme): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (theme.deleted) {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.evaluation_form.theme.evaluation_form_theme_restore_confirmation',
@@ -115,7 +115,12 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	previewTheme(theme: EvaluationFormTheme): void {
 		if (theme) {
 			this.evluationFormLayoutService.getActiveLayout().subscribe(layout => {
-				const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, { size: 'xl' });
+				const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+					centered: true,
+					scrollable: true,
+					size: 'xl',
+					windowClass: 'modal-dialog-scrollable',
+				});
 				modal.componentInstance.content = layout.content;
 				modal.componentInstance.categories = this.evaluationFormThemeService.generatePreviewLayoutCategories();
 				modal.componentInstance.markingCriteria = this.evaluationFormThemeService.generatePreviewLayoutMarkingCriteria();

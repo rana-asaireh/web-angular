@@ -5,13 +5,7 @@
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
 			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
-			<hyr-button
-				type="button"
-				classes="btn btn-primary"
-				label="settings.dropdown_values.create_new"
-				(clicked)="createNew()"
-				*ngIf="canCreate"
-			>
+			<hyr-button label="settings.dropdown_values.create_new" (clicked)="createNew()" *ngIf="canCreate">
 			</hyr-button>
 		</div>
 	</div>
@@ -24,25 +18,25 @@
 					>
 						<div class="d-flex align-items-center" *ngIf="benefit[type + '_enabled']">
 							<hyr-button
+								type="btn-outline-primary"
 								(clicked)="onEdit(benefit)"
-								classes="btn-edit p-1 mt-1  mr-1 primary-border text-primary"
 								icon="create"
 								*ngIf="canUpdate"
 							>
 								<span class="p-2 material-icons fs-16"> create </span>
 							</hyr-button>
 							<hyr-button
+								type="btn-outline-primary"
 								(clicked)="onDelete(benefit)"
-								classes="btn-delete p-1 mt-1 mr-1  primary-border text-danger"
 								*ngIf="canDelete"
 								icon="delete"
 							>
 							</hyr-button>
 						</div>
 						<hyr-button
+							type="btn-outline-primary"
 							*ngIf="!benefit[type + '_enabled']"
 							(clicked)="onDelete(benefit)"
-							classes="btn-delete p-1 mt-1 mr-1  primary-border"
 							icon="restore"
 						>
 						</hyr-button>

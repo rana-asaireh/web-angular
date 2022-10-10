@@ -1,6 +1,5 @@
 <div class="d-flex justify-content-end border-bottom py-3 mb-3">
-	<hyr-button type="button" classes="btn-primary btn-sm" label="man_power_plan.back" (clicked)="goBack()">
-	</hyr-button>
+	<hyr-button label="man_power_plan.back" (clicked)="goBack()"> </hyr-button>
 </div>
 <div class="h-100 row mr-1" *ngIf="jobPost">
 	<div class="col-md-4">
@@ -31,16 +30,14 @@
 			{{ 'man_power_plan.vacancy_details' | translate }}
 			<div>
 				<hyr-button
+					type="btn-outline-primary"
 					*ngIf="canDelete && showDeleteButton"
-					type="button"
-					classes="p-1 m-1 text-body border-body"
 					icon="delete"
 					(clicked)="deleteJobPostItem(jobPost._id)"
 				></hyr-button>
 				<hyr-button
+					type="btn-outline-primary"
 					*ngIf="canUpdate"
-					type="button"
-					classes="p-1 m-1 text-body border-body"
 					icon="edit"
 					(clicked)="openJobPostSubmit()"
 				></hyr-button>
@@ -115,13 +112,7 @@
 		</div>
 
 		<div class="w-100 d-flex justify-content-center align-items-center mt-5 p-3">
-			<hyr-button
-				*ngIf="canUpdate"
-				type="button"
-				classes="btn-outline-primary btn-sm px-5"
-				label="man_power_plan.add_full_details"
-				(clicked)="openJobPostSubmit()"
-			>
+			<hyr-button *ngIf="canUpdate" label="man_power_plan.add_full_details" (clicked)="openJobPostSubmit()">
 			</hyr-button>
 		</div>
 	</div>

@@ -2,16 +2,13 @@
 	<label class="text-danger fs-12 mt-2 px-3" *ngIf="agency.deleted">{{ 'others.deleted' | translate }}</label>
 	<hyr-button
 		[icon]="agency.deleted ? 'restore' : 'delete'"
-		type="button"
 		*ngIf="canDelete"
-		classes="primary-border px-1 fs-16 btn-sm mx-2 text-danger"
 		(clicked)="deleteAgency.emit(agency)"
 	></hyr-button>
 	<hyr-button
+		type="btn-outline-primary"
 		icon="edit"
-		type="button"
 		*ngIf="!agency.deleted && canUpdate"
-		classes="primary-border px-1 fs-16 btn-sm text-primary"
 		(clicked)="editAgency.emit(agency)"
 	></hyr-button>
 </div>

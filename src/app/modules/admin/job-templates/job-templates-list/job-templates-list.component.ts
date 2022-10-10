@@ -81,7 +81,7 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	downloadBulkJobTemplate(): void {
-		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
+		this.modalService.open(OrgStructeSelectionModalComponent, { centered: true }).result.then(
 			selectedOrgStructId => {
 				this.jobTemplateService
 					.getBulkJobTemplate({ org_structure: selectedOrgStructId })
