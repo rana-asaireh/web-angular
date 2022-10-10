@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
@@ -30,6 +31,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
+	modalSchema: ModalWrapper = { submitLabel: 'others.print' };
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		public modal: NgbActiveModal,

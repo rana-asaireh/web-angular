@@ -16,10 +16,10 @@ import { CarouselComponent } from './components/carousel/carousel.component';
 import { JobPostSmallCardComponent } from './components/job-post-small-card/job-post-small-card.component';
 import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
-import { ButtonComponent } from '@shared/components/form-inputs';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 import { RegistrationFormsListComponent } from '../job-seeker/registration-form/components/registration-forms-list/registration-forms-list.component';
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
+import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',

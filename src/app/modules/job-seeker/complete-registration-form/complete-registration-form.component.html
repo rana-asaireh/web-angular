@@ -112,15 +112,8 @@
 		</ng-container>
 
 		<div class="d-flex flex-row mt-5" *ngIf="numberOfSteps">
+			<hyr-button label="job_seeker.back" (clicked)="back()" *ngIf="activeStep !== 0"></hyr-button>
 			<hyr-button
-				type="button"
-				classes="btn-outline-primary"
-				label="job_seeker.back"
-				(clicked)="back()"
-				*ngIf="activeStep !== 0"
-			></hyr-button>
-			<hyr-button
-				classes="btn-primary mx-2"
 				[label]="activeStep + 1 === numberOfSteps ? 'job_seeker.complete_registration' : 'job_seeker.next'"
 				[disabled]="isNextButtonDisabled"
 			>

@@ -122,7 +122,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		this.selectedInterview = interview;
 		this.interviewTimeString = this.getInterviewTimeString(interview);
 		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
-			size: 'm',
+			centered: true,
 		});
 		this.dateTimeDetailsForInterviewModalReference.result.then(
 			() => {},

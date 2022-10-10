@@ -3,6 +3,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Stage } from '@shared/models/stages.model';
 import { ChecklistActionService } from '../checklist-with-upload-action-form/checklist-action.service';
 
@@ -18,6 +19,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
+	modalSchema: ModalWrapper = { title: this.currentStage.name, isSubmitButtonShown: false, type: 'info' };
 
 	constructor(public activeModal: NgbActiveModal, private checklistActionService: ChecklistActionService) {}
 

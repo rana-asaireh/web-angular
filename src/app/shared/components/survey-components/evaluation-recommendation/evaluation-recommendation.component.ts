@@ -60,7 +60,7 @@ export class EvaluationRecommendationComponent implements OnInit, OnChanges {
 	}
 
 	removeRecommendationOption(index: number): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.evaluation_form.remove_recommendation_option_confirmation',
 		);

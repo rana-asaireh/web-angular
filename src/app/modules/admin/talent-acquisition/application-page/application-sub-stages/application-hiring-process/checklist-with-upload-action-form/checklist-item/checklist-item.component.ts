@@ -812,7 +812,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
-		const modal = this.modalService.open(VisaDetailsComponent);
+		const modal = this.modalService.open(VisaDetailsComponent, { centered: true });
 		modal.componentInstance.visa = visa;
 		modal.result
 			.then(
@@ -826,6 +826,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	openDynamicDocumentModal(): void {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, {
 			size: 'xl',
+			centered: true,
 		});
 		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;

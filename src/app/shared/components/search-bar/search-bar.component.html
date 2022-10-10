@@ -41,19 +41,10 @@
 	></hyr-form-input>
 
 	<div class="search-button d-flex w-100 w-sm-auto mt-1 mt-sm-0">
-		<hyr-button
-			type="submit"
-			[disabled]="!form.valid"
-			class="search-button d-flex"
-			classes="btn-primary material-icons w-100 w-sm-auto"
-			icon="search"
-			[loading]="isLoading"
-		>
+		<hyr-button type="btn-outline-primary" [disabled]="!form.valid" icon="search" [loading]="isLoading">
 		</hyr-button>
 		<hyr-button
-			type="button"
-			class="search-button d-flex pl-1"
-			classes="btn-primary material-icons w-100 w-sm-auto"
+			type="btn-outline-primary"
 			icon="restart_alt"
 			*ngIf="hasReset"
 			(clicked)="reset()"

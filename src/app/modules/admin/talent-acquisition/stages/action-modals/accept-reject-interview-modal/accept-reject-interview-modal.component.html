@@ -1,9 +1,12 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ modalHeader }}
-	</h6>
-	<hyr-button type="button" classes="btn-sm text-primary" icon="close" (clicked)="closeModal(false)"></hyr-button>
-</div>
-<div class="modal-body fs-14 d-flex w-100">
-	<hyr-job-interview-stage [jobItem]="jobApplication" (actionClicked)="closeModal(true)"></hyr-job-interview-stage>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<hyr-job-interview-stage
+			[jobItem]="jobApplication"
+			(actionClicked)="closeModal(true)"
+		></hyr-job-interview-stage>
+
+		<ng-template #buttonsTemplate>
+			<hyr-button type="btn-outline-primary" icon="close" (clicked)="closeModal(false)"></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, OnInit } from '@angular/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-checklist-item-rejection-modal',
@@ -12,6 +13,11 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 })
 export class ChecklistModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.document_confirmation_message_rejection',
+		type: 'danger',
+		submitLabel: 'others.ok',
+	};
 	rejectionReason: InputBase<string> = new TextBox({
 		key: 'reason',
 		label: '',

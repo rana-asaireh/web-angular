@@ -4,6 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-short-to-job-modal',
@@ -19,6 +20,11 @@ export class ShortToJobModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Output() shortedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.short_candidate_to_job',
+		isSubmitButtonDisabled: !this.formGroup.valid,
+		isCloseButtonShown: false,
+	};
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'talent_acquisition.select_job',

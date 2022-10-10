@@ -15,6 +15,7 @@ import { DownloadProfileService } from '../../../services/download-profile.servi
 import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
 	templateUrl: './move-candidate-to-next-stage-modal.component.html',
@@ -48,6 +49,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 		},
+	};
+	modalSchema: ModalWrapper = {
+		title: this.modalHeader,
+		submitLabel: 'others.yes',
+		isSubmitButtonDisabled: this.isLoading,
+		isCloseButtonShown: false,
 	};
 
 	constructor(

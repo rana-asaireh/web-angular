@@ -3,7 +3,6 @@
 		<label class="fs-16 m-0">{{ 'dashboard.advanced_filter' | translate }}</label>
 		<hyr-button
 			[ngbTooltip]="'dashboard.export_to_excel_tooltip' | translate"
-			classes="btn-primary text-capitalize rounded px-4 my-1 mx-1"
 			label="talent_acquisition.export_to_excel"
 			(clicked)="exportToExcel()"
 		>
@@ -84,12 +83,8 @@
 			</ng-container>
 		</form>
 		<div class="d-flex justify-content-md-start">
-			<hyr-button label="others.search" classes="btn-primary px-2" (clicked)="onSubmit()"></hyr-button>
-			<hyr-button
-				label="others.reset"
-				classes="btn-outline-primary mx-2"
-				(clicked)="formGroup.reset(); onSubmit()"
-			></hyr-button>
+			<hyr-button label="others.search" (clicked)="onSubmit()"></hyr-button>
+			<hyr-button label="others.reset" (clicked)="formGroup.reset(); onSubmit()"></hyr-button>
 		</div>
 	</div>
 </div>

@@ -171,7 +171,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	openAdvancedRegistrationFormSettingsModal(): void {
-		const modalReference = this.modalService.open(RegistrationFormSettingsModalComponent);
+		const modalReference = this.modalService.open(RegistrationFormSettingsModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.form_builder.add_new_registration_form',
 		);

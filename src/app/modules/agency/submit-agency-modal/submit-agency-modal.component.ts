@@ -16,6 +16,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -25,6 +26,10 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
 	@Input() websiteSettings!: WebsiteSettings;
+	modalSchema: ModalWrapper = {
+		title: 'agency.add_new_agency',
+		submitLabel: 'others.add',
+	};
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -109,6 +114,8 @@ export class SubmitAgencyModalComponent implements OnInit {
 		this.getCountriesList();
 		if (this.agency) {
 			this.action = 'update';
+			this.modalSchema.title = 'agency.update_agency';
+			this.modalSchema.submitLabel = 'others.update';
 			this.fillFormValues();
 			if (this.email.config) {
 				this.email.config.isReadOnly = true;

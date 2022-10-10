@@ -9,6 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -29,7 +30,9 @@ export class AcceptProfileModalComponent implements OnInit {
 			min: generateDateObject(new Date()),
 		},
 	};
-
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.accept_profile',
+	};
 	comment: DynamicInput | undefined;
 
 	timeZone: DynamicInput | undefined;

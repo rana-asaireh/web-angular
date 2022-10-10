@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -15,6 +16,7 @@ export class MapComponent implements OnInit, OnChanges {
 	srcUrl: any;
 	errorOcurred = false;
 	iframeElement: HTMLElement | null = null;
+	modalSchema: ModalWrapper = { title: 'others.maps.error_msg', isSubmitButtonShown: false, type: 'info' };
 
 	constructor(private sanitizer: DomSanitizer) {}
 

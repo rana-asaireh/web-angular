@@ -79,7 +79,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	}
 
 	removeMarkingCriterionForm(index: number): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.evaluation_form.remove_marking_criterion_confirmation',
 		);

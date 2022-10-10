@@ -215,7 +215,6 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 
 	openAnalyticsDetailsModal($event: any, api: string): void {
 		const analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
-			size: 'lg',
 			centered: true,
 		});
 

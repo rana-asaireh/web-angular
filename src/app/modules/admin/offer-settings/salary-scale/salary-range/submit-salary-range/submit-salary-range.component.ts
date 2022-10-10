@@ -6,6 +6,7 @@ import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-submit-salary-range',
@@ -19,6 +20,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	modal: NgbActiveModal;
 	salaryRange: SalaryRange | null = null;
 	title!: string;
+	modalSchema: ModalWrapper = { title: this.title, submitLabel: 'others.ok' };
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,

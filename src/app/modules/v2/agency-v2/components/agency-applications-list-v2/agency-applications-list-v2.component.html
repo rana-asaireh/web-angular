@@ -2,18 +2,8 @@
 	<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom">
 		<span class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
 		<div class="d-flex">
-			<hyr-button
-				type="button"
-				label="agency.view_job_details"
-				classes="btn-primary mr-2 btn-sm"
-				(clicked)="redirectToJobDetails()"
-			></hyr-button>
-			<hyr-button
-				type="button"
-				label="agency.back"
-				classes="btn-primary btn-sm"
-				(clicked)="goBack()"
-			></hyr-button>
+			<hyr-button label="agency.view_job_details" (clicked)="redirectToJobDetails()"></hyr-button>
+			<hyr-button label="agency.back" (clicked)="goBack()"></hyr-button>
 		</div>
 	</div>
 	<div class="row">
@@ -28,20 +18,9 @@
 		</div>
 		<div class="col-md-9">
 			<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center mb-3">
-				<hyr-button
-					type="button"
-					classes="btn-outline-primary"
-					label="agency.download_cv_template"
-					fontIcon="icomoon-export-to-excel fs-20"
-					(clicked)="downloadBulkCvTemplate()"
-				></hyr-button>
+				<hyr-button label="agency.download_cv_template" (clicked)="downloadBulkCvTemplate()"></hyr-button>
 				<div class="d-flex align-items-baseline">
-					<hyr-button
-						type="button"
-						classes="btn-primary mr-2"
-						label="agency.upload_a_cv"
-						(clicked)="redirectToUploadCV()"
-					></hyr-button>
+					<hyr-button label="agency.upload_a_cv" (clicked)="redirectToUploadCV()"></hyr-button>
 					<hyr-form-input [form]="bulkCVFormGroup" [input]="bulkCvs" class="d-flex pt-2"></hyr-form-input>
 				</div>
 			</div>

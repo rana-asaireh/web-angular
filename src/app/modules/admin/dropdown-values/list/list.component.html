@@ -8,13 +8,7 @@
 		>
 			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" [filter]="selectedFilter">
 			</hyr-search-bar>
-			<hyr-button
-				type="button"
-				classes="btn-primary"
-				label="settings.dropdown_values.create_new"
-				(click)="createNew()"
-				*ngIf="canCreate"
-			>
+			<hyr-button label="settings.dropdown_values.create_new" (click)="createNew()" *ngIf="canCreate">
 			</hyr-button>
 		</div>
 	</div>

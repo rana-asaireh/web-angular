@@ -19,7 +19,6 @@ import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
 import {
-	ButtonComponent,
 	CheckboxComponent,
 	CounterComponent,
 	DatepickerComponent,
@@ -98,7 +97,10 @@ import { AddCategoryFormComponent } from '@shared/components/survey-components/s
 import { InterviewSlotDetailsComponent } from '@shared/components/interviews/interview-slot-details/interview-slot-details.component';
 import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
+import { ModalWrapperComponent } from './components/hyr-ui/components/modal-wrapper/modal-wrapper.component';
+import { ButtonComponent } from './components/hyr-ui/components/button';
 const components = [
+	ModalWrapperComponent,
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
 	DropdownComponent,

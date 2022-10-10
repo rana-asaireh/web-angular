@@ -9,7 +9,6 @@
 	</label>
 	<hyr-button
 		*ngIf="interview.slots.length > 1"
-		classes="btn-primary mb-2 btn-sm"
 		(clicked)="openTimeDetailsForInterview(interview)"
 		label="talent_acquisition.open_interview_date_time"
 	></hyr-button>
@@ -80,10 +79,6 @@
 		[innerHtml]="getInterviewTimeString(selectedInterview)"
 	></div>
 	<div class="d-flex justify-content-center p-3">
-		<hyr-button
-			classes="btn-primary"
-			(clicked)="closeInterviewDateTimePopup()"
-			label="talent_acquisition.cancel"
-		></hyr-button>
+		<hyr-button (clicked)="closeInterviewDateTimePopup()" label="talent_acquisition.cancel"></hyr-button>
 	</div>
 </ng-template>

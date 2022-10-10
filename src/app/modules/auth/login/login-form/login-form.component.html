@@ -14,12 +14,11 @@
 	</div>
 	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
 	<hyr-button
+		(clicked)="onSubmit()"
 		label="login.sign_in"
-		type="submit"
 		class="w-100 my-2"
 		id="submit-btn"
 		[loading]="isLoading"
-		[classes]="'btn-primary w-100'"
 		[disabled]="!form.valid || isLoading"
 	></hyr-button>
 	<div

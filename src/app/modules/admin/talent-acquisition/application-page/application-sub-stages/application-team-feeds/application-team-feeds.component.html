@@ -27,12 +27,7 @@
 				{{ 'talent_acquisition.add_new_notes' | translate }}
 			</div>
 			<hyr-form-input [input]="notesTextArea" [form]="formGroup"></hyr-form-input>
-			<hyr-button
-				[disabled]="!formGroup.valid"
-				classes="btn-primary fs-14 py-2 px-3 mt-3 mb-2"
-				label="talent_acquisition.post"
-			>
-			</hyr-button>
+			<hyr-button [disabled]="!formGroup.valid" label="talent_acquisition.post"> </hyr-button>
 		</form>
 	</div>
 </div>

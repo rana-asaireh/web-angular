@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-profile-video-modal',
@@ -12,6 +13,12 @@ export class ProfileVideoModalComponent implements OnInit {
 	@Input() video: any;
 	@Output() shareVideo = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.profile_video',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+		type: 'info',
+	};
 
 	ngOnInit(): void {
 		this.getProfileVideo();

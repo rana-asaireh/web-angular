@@ -60,7 +60,7 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	}
 
 	onDeleteLayout(layout: SurveyLayoutGetModel): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (layout.deleted) {
 			// restore
 			modal.componentInstance.body = this.translateService.instant('settings.theme.layout_restore_confirmation');

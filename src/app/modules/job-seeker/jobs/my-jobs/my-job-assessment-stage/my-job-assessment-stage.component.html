@@ -38,18 +38,8 @@
 		</div>
 	</div>
 	<div *ngIf="!submission.response" class="w-100 d-flex border-top mt-4 pt-4">
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary"
-			label="job_seeker.reject_assessment"
-			(clicked)="rejectAssessment()"
-		></hyr-button>
-		<hyr-button
-			type="button"
-			classes="mx-3 btn-primary"
-			label="job_seeker.accept_assessment"
-			(clicked)="acceptAssessment()"
-		></hyr-button>
+		<hyr-button label="job_seeker.reject_assessment" (clicked)="rejectAssessment()"></hyr-button>
+		<hyr-button label="job_seeker.accept_assessment" (clicked)="acceptAssessment()"></hyr-button>
 	</div>
 	<div
 		*ngIf="submission.response"
@@ -63,13 +53,7 @@
 				<span> {{ 'job_seeker.you_have_rejected_this_assessment' | translate }}, </span>
 			</div>
 		</div>
-		<hyr-button
-			type="button"
-			classes="mx-3 btn-primary"
-			label="job_seeker.start_assessment"
-			(clicked)="startAssessment()"
-			*ngIf="canStartAssessment()"
-		>
+		<hyr-button label="job_seeker.start_assessment" (clicked)="startAssessment()" *ngIf="canStartAssessment()">
 		</hyr-button>
 	</div>
 </div>

@@ -4,9 +4,7 @@
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 			<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [form]="form" filter="active"></hyr-search-bar>
 			<hyr-button
-				type="button"
 				class="mx-1"
-				classes="btn btn-primary text-capitalize p-2"
 				label="settings.offer_settings.add_new_unit"
 				(clicked)="openCreateModal()"
 				*ngIf="canCreate"
@@ -26,8 +24,8 @@
 		<div class="d-flex align-items-center">
 			<div class="mx-1">
 				<hyr-button
+					type="btn-outline-primary"
 					icon="create"
-					classes="w-100 fs-12 px-1 light-shadow text-primary"
 					routerLink="/admin/offer-settings/salary-scale/structure"
 				>
 				</hyr-button>

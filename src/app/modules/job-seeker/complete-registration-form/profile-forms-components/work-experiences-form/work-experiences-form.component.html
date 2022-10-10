@@ -9,12 +9,7 @@
 		"
 	>
 		<div class="position-absolute remove-btn z-index-1" *ngIf="workExperiencesForms.controls.length > 1">
-			<hyr-button
-				type="button"
-				icon="close"
-				classes="text-danger px-1"
-				(clicked)="removeWorkExperience(index)"
-			></hyr-button>
+			<hyr-button type="btn-outline-primary" icon="close" (clicked)="removeWorkExperience(index)"></hyr-button>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2">
 			<hyr-form-input [controlName]="'company'" [input]="company" [form]="$any(workExperiencesForm)">
@@ -114,7 +109,6 @@
 		</div>
 		<hyr-button
 			[disabled]="!workExperiencesForms.valid"
-			classes="btn btn-outline-primary p-2"
 			(clicked)="addNewForm()"
 			label="job_seeker.add_new_work_experience"
 		></hyr-button>

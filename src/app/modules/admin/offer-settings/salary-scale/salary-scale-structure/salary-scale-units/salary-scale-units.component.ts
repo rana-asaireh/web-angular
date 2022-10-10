@@ -83,7 +83,10 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	onDelete(unit: SalaryScaleUnit): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translate.instant(
 			unit.deleted
 				? 'settings.offer_settings.restore_unit'
@@ -116,7 +119,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 	openCreateModal(): void {
 		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
-			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
 		createModal.componentInstance.levels = this.levels;

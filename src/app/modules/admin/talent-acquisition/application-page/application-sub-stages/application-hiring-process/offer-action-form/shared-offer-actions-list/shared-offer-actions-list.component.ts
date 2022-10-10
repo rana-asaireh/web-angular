@@ -151,7 +151,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;
 		this.offerIdToBeAcceptedOrRejected = offerId;
-		const modalReference = this.modalService.open(this.reasonModal);
+		const modalReference = this.modalService.open(this.reasonModal, { centered: true });
 		modalReference.result.then(
 			() => {},
 			() => {},

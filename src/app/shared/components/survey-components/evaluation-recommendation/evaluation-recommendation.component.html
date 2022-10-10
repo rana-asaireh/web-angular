@@ -2,8 +2,6 @@
 	<div class="d-flex justify-content-between align-items-center bg-body fs-14 mb-3 p-3 font-weight-bold">
 		{{ 'settings.evaluation_form.recommendation_options' | translate }}
 		<hyr-button
-			type="button"
-			classes="btn-primary btn-sm"
 			[label]="
 				recommendationOptions.length ? 'settings.evaluation_form.add_more' : 'settings.evaluation_form.add'
 			"
@@ -18,12 +16,7 @@
 				<hyr-form-input [input]="optionName" [form]="$any(recommendationOption)"></hyr-form-input>
 			</div>
 			<div class="col-lg-2 mt-2 mt-lg-0">
-				<hyr-button
-					classes="text-danger mt-4 border"
-					type="button"
-					icon="delete"
-					(clicked)="removeRecommendationOption(i)"
-				>
+				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeRecommendationOption(i)">
 				</hyr-button>
 			</div>
 		</div>

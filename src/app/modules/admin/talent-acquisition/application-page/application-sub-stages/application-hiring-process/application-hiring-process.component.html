@@ -58,8 +58,6 @@
 	<div class="row no-gutters p-3">
 		<hyr-button
 			*ngIf="canShowAddSurveysButton() && editableMode"
-			classes="btn-primary mr-md-2 btn-sm"
-			type="button"
 			[label]="'talent_acquisition.add_surveys' | translate"
 			(clicked)="openAddSurveyModal()"
 		></hyr-button>
@@ -90,8 +88,6 @@
 								canShowMoveToPreviousStageButton(application.current_stage) &&
 								editableMode
 							"
-							type="button"
-							classes="btn-primary mr-md-2"
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
@@ -104,15 +100,12 @@
 								canShowMoveToNextStageButton(application.current_stage) &&
 								editableMode
 							"
-							type="button"
-							classes="btn-primary mr-2"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
 						>
 						</hyr-button>
 						<hyr-button
-							classes="btn-primary mr-md-2"
 							*ngIf="isInterviewActionVisible && editableMode"
 							(clicked)="
 								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
@@ -128,7 +121,6 @@
 						>
 						</hyr-button>
 						<hyr-button
-							classes="btn-primary mr-md-2"
 							*ngIf="canViewInviteAssessmentButton() && editableMode"
 							(clicked)="
 								hasActiveAssessment && !assessmentEditMode
@@ -145,8 +137,6 @@
 						</hyr-button>
 					</div>
 					<hyr-button
-						type="button"
-						classes="btn-outline-primary"
 						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
 						(clicked)="openMoveToUnsuccessfulModal()"
 						*ngIf="

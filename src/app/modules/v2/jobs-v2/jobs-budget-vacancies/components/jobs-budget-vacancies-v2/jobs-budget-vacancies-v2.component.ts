@@ -194,7 +194,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translate.instant(
 			'man_power_plan.delete_job_post_confirmation_title',
 		);

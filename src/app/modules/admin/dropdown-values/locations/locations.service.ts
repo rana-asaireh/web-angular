@@ -56,7 +56,7 @@ export class LocationsService {
 		);
 	}
 	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(MapComponent, { centered: true });
 		modalReference.componentInstance.placeToSearchFor = location.address;
 		modalReference.componentInstance.width = '100%';
 		modalReference.componentInstance.height = '500';

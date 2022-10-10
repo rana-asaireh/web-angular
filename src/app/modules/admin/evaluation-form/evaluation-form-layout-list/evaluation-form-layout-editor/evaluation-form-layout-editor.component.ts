@@ -85,7 +85,12 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	preview(): void {
-		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, { size: 'xl' });
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
 		modal.componentInstance.content = this.editorContent;
 		modal.result
 			.then(

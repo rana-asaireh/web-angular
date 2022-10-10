@@ -6,6 +6,7 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-hiring-manager-evaluation-results',
@@ -21,6 +22,11 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 	averageScore = 0;
 	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.interview_results',
+		type: 'info',
+		isSubmitButtonShown: false,
+	};
 
 	constructor(
 		public modal: NgbActiveModal,

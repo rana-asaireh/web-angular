@@ -7,6 +7,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-registration-form-settings-modal',
@@ -15,6 +16,10 @@ import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 })
 export class RegistrationFormSettingsModalComponent implements OnInit {
 	@Input() advancedSettings: { arabic_name: string; icon: string; image: string; is_background: boolean } | undefined;
+	modalSchema: ModalWrapper = {
+		title: 'settings.form_builder.registration_form_settings',
+		submitLabel: 'others.update',
+	};
 	formGroup: FormGroup = new FormGroup({});
 	arabicName: InputBase<string> = new TextBox({
 		key: 'arabic_name',

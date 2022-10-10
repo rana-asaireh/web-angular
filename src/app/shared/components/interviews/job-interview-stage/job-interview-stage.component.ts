@@ -249,7 +249,10 @@ export class JobInterviewStageComponent implements OnInit {
 	}
 
 	selectInterviewTime(): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.body = this.translate.instant(
 			'talent_acquisition.interview_selection_confirmation',
 		);

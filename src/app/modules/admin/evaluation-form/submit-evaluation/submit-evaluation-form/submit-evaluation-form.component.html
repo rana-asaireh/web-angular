@@ -44,8 +44,6 @@
 					[label]="
 						action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'
 					"
-					classes="btn-primary mt-2 px-3"
-					type="button"
 					(clicked)="onSubmit()"
 					*ngIf="canCreate || canUpdate"
 				>
@@ -53,8 +51,6 @@
 
 				<hyr-button
 					[label]="'settings.evaluation_form.evaluation_form_preview'"
-					classes="btn-primary mt-2 px-3 ml-md-2"
-					type="button"
 					(clicked)="previewEvaluationForm()"
 					*ngIf="criteriaFormsList.categories.length"
 				>

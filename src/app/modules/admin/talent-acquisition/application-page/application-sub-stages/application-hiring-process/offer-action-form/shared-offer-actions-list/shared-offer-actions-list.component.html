@@ -29,9 +29,7 @@
 					class="col-12 col-lg-auto p-lg-0"
 				></hyr-dynamic-input-painter>
 				<hyr-button
-					type="button"
-					class="mb-1 mt-2 mt-lg-0 align-self-end col-12 col-lg-auto"
-					classes="btn-primary material-icons w-100 w-sm-auto col-12 col-lg-auto"
+					type="btn-outline-primary"
 					icon="restart_alt"
 					(clicked)="reset()"
 					[ngbTooltip]="'others.reset' | translate"
@@ -61,17 +59,14 @@
 						<div class="d-flex mt-2">
 							<hyr-button
 								[label]="'talent_acquisition.view_cv' | translate"
-								classes="btn-outline-primary btn-sm"
 								(clicked)="downloadCv(sharedOffer.job_seeker.cvs[0].file)"
 							></hyr-button>
 							<hyr-button
 								[label]="'talent_acquisition.view_profile' | translate"
-								classes=" btn-outline-primary btn-sm mx-1"
 								(clicked)="viewProfile(sharedOffer.job_seeker._id)"
 							></hyr-button>
 							<hyr-button
 								[label]="'talent_acquisition.view_job_details' | translate"
-								classes=" btn-outline-primary btn-sm"
 								(clicked)="viewJobDetails(sharedOffer.job_post._id)"
 							></hyr-button>
 						</div>
@@ -109,13 +104,13 @@
 							}}</span>
 						</div>
 						<hyr-button
+							type="btn-outline-primary"
 							*ngIf="sharedOffer.offer_letter || sharedOffer.routing_doc"
 							(click)="
 								previewOffer(
 									sharedOffer.routing_doc_file ? sharedOffer.routing_doc_file : sharedOffer.offer_file
 								)
 							"
-							classes="btn-outline-primary btn-sm"
 							icon="file_download"
 							[label]="
 								sharedOffer.routing_doc_file
@@ -179,16 +174,12 @@
 							"
 						>
 							<hyr-button
-								type="button"
-								classes="btn-outline-success btn-sm mx-2 w-100 "
 								label="talent_acquisition.approve"
 								class="fit-height-content"
 								(clicked)="openAcceptOfferModal(sharedOffer._id)"
 							>
 							</hyr-button>
 							<hyr-button
-								type="button"
-								classes="btn-outline-danger btn-sm mx-2 w-100"
 								label="talent_acquisition.reject"
 								class="fit-height-content"
 								(clicked)="openRejectModal(sharedOffer._id)"

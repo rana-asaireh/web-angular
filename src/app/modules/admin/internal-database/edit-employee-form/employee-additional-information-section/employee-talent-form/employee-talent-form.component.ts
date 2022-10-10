@@ -28,7 +28,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 	ngOnInit(): void {}
 
 	removeTalent(index: number): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_talent_confirmation');
 		modal.result.then(
 			() => {
