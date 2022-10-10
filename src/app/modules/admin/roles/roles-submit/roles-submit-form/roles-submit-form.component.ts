@@ -29,7 +29,7 @@ export class RolesSubmitFormComponent implements OnInit {
 		label: 'settings.admin.roles.role_name',
 		validation: { required: true },
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	canCreate = false;
@@ -56,7 +56,7 @@ export class RolesSubmitFormComponent implements OnInit {
 				this.formGroup.controls.name.patchValue(role.name);
 				this.permissionsList = role.permissions;
 				if (role.fixed && this.name.config) {
-					this.name.config.isReadOnly = true;
+					this.name.config.isDisabled = true;
 				}
 			});
 		}

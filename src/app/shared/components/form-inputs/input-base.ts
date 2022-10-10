@@ -1,3 +1,5 @@
+import { inputGroupSize, selectInputSize, textInputSize } from '@shared/models/ui.model';
+
 export interface FormInputConfig<T> {
 	value?: T;
 	key: string;
@@ -12,6 +14,10 @@ export interface FormInputConfig<T> {
 	withDelete?: boolean;
 	custom_hint?: string;
 	custom_hint_variable?: any;
+	textInputSize?: textInputSize;
+	selectInputSize?: selectInputSize;
+	inputGroupSize?: inputGroupSize;
+	isDisabled?: boolean;
 }
 
 export class InputBase<T = {}> {

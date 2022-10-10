@@ -35,7 +35,7 @@ export class BasePayFormComponent implements OnInit {
 		label: 'internal_database.base_pay',
 		type: 'number',
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			description: 'internal_database.base_pay_description',
 		},
 		validation: { min: 0 },

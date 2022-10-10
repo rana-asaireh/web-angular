@@ -41,7 +41,7 @@ export class TotalRemunerationFormComponent implements OnInit {
 		label: 'internal_database.total_remuneration',
 		type: 'number',
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			description: 'internal_database.total_remuneration_description',
 		},
 		validation: { min: 0 },

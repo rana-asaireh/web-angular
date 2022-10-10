@@ -125,7 +125,7 @@ export class SchemaGeneratorService {
 					required,
 				},
 				config: {
-					isReadOnly: false,
+					isDisabled: false,
 				},
 			});
 		}

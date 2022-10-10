@@ -124,7 +124,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						...this.inputData?.config,
 					},
 					type: this.inputData?.validations?.isFloat
