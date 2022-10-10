@@ -43,7 +43,7 @@ export class EmployeeFormModalComponent implements OnInit {
 		label: 'others.input.label.email',
 		validation: { required: true },
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	phoneNumber: InputBase<string> = new PhoneInput({
@@ -70,7 +70,7 @@ export class EmployeeFormModalComponent implements OnInit {
 					this.email.config = {};
 				}
 
-				this.email.config.isReadOnly = true;
+				this.email.config.isDisabled = true;
 			}
 		}
 	}

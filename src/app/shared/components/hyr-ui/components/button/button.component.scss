@@ -1,41 +1,47 @@
-@import 'src/app/styles/variables';
+//@import 'src/app/styles/variables';
 
-.btn-container {
-	min-height: inherit;
+.rounded-circle {
+	width: 32px;
+	height: 32px;
+	font-size: 20px;
 }
 
-.btn:not(.btn-sm) {
-	min-height: 40px;
-	min-width: 40px;
-}
+// .btn-container {
+// 	min-height: inherit;
+// }
 
-button {
-	min-height: inherit;
+// .btn:not(.btn-sm) {
+// 	min-height: 40px;
+// 	min-width: 40px;
+// }
 
-	&:active {
-		-moz-transform: scale(0.95);
-		-webkit-transform: scale(0.95);
-		-o-transform: scale(0.95);
-		-ms-transform: scale(0.95);
-		transform: scale(0.95);
-	}
+// button {
+// 	min-height: inherit;
 
-	&:disabled {
-		cursor: not-allowed;
-		opacity: 0.6;
-	}
-}
+// 	&:active {
+// 		-moz-transform: scale(0.95);
+// 		-webkit-transform: scale(0.95);
+// 		-o-transform: scale(0.95);
+// 		-ms-transform: scale(0.95);
+// 		transform: scale(0.95);
+// 	}
 
-.material-icons {
-	font-size: inherit;
-}
+// 	&:disabled {
+// 		cursor: not-allowed;
+// 		opacity: 0.6;
+// 	}
+// }
 
-.label {
-	font-weight: inherit;
-}
+// .material-icons {
+// 	font-size: inherit;
+// }
 
-.btn-primary.disabled,
-.btn-primary:disabled {
-	background-color: var(--primary) !important;
-	border-color: var(--primary) !important;
-}
+// .label {
+// 	font-weight: inherit;
+// }
+
+// .btn-primary.disabled,
+// .btn-primary:disabled {
+// 	background-color: var(--primary) !important;
+// 	border-color: var(--primary) !important;
+// }

@@ -3,10 +3,10 @@
 		type="button"
 		class="d-flex align-items-center justify-content-center btn"
 		(click)="onClick($event)"
-		[ngClass]="[type, curve, schema.buttonClasses]"
+		[ngClass]="[type, curve]"
 		[disabled]="disabled"
 	>
-		<i *ngIf="icon" [ngClass]="[icon, schema.iconClasses]"></i>
+		<i *ngIf="icon" [ngClass]="[icon]"></i>
 		<span *ngIf="label">
 			{{ label | translate }}
 		</span>

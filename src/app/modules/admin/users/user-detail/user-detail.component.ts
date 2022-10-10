@@ -53,7 +53,7 @@ export class UserDetailComponent implements OnInit {
 		label: 'others.input.label.email',
 		validation: { required: true },
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	mobileNumber: InputBase<string> = new PhoneInput({
@@ -150,7 +150,7 @@ export class UserDetailComponent implements OnInit {
 				this.setOrgStructuresOptions(orgStructures.docs);
 				this.generateInputs();
 				if (this.email.config) {
-					this.email.config.isReadOnly = true;
+					this.email.config.isDisabled = true;
 				}
 				this.setUserData(userData);
 			});
