@@ -106,12 +106,15 @@ export class EvaluationFormThemeService {
 				weight: 30,
 				criteria: [
 					{
+						_id: 'Q1',
 						type: EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 					},
 					{
+						_id: 'Q2',
 						type: EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 					},
 					{
+						_id: 'Q3',
 						type: EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 					},
 				],
