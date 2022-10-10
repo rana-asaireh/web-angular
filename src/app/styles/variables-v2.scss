@@ -1,8 +1,40 @@
-$grid-breakpoints: (
-	xs: 0,
-	sm: 576px,
-	md: 768px,
-	lg: 992px,
-	xl: 1200px,
-	xxl: 1400px,
-);
+// // Colors
+// $white: #ffffff;
+// $red: #fd4f54;
+// $yellow: #f8ac30;
+// $green: #57c22d;
+// $blue: #2593fc;
+// $primary: #7b61ff;
+// $success: $green;
+// $warning: $yellow;
+// $danger: $red;
+// $links: $blue;
+// $gray-500: #333333;
+// $gray-400: #515151;
+// $gray-700: #1f1f1f;
+// $text-color: $gray-400;
+// $heading-color: $gray-700;
+// $theme-colors: () !default;
+
+// $theme-colors: map-merge(
+// 	(
+// 		'primary': $primary,
+// 		'success': $success,
+// 		'warning': $warning,
+// 		'danger': $danger,
+// 		'text': $text-color,
+// 		'heading': $heading-color,
+// 		'links': $links,
+// 	),
+// 	$theme-colors
+// );
+
+// //shadows
+// $grid-breakpoints: (
+// 	xs: 0,
+// 	sm: 576px,
+// 	md: 768px,
+// 	lg: 992px,
+// 	xl: 1200px,
+// 	xxl: 1400px,
+// );

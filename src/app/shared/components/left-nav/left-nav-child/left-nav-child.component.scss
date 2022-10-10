@@ -1,38 +1,38 @@
-@import '../../../../styles/variables.scss';
+// @import '../../../../styles/variables.scss';
 
-hyr-left-nav-child {
-	width: 100%;
-}
+// hyr-left-nav-child {
+// 	width: 100%;
+// }
 
-.children-container {
-	a:not(.with-children) {
-		padding-bottom: 24px;
-	}
-}
-a {
-	&:hover,
-	&:focus {
-		color: $body-color !important;
-	}
-	padding: 0;
-	&:not(:last-child):not(.with-children) {
-		padding-bottom: 25px;
-	}
-}
+// .children-container {
+// 	a:not(.with-children) {
+// 		padding-bottom: 24px;
+// 	}
+// }
+// a {
+// 	&:hover,
+// 	&:focus {
+// 		color: $body-color !important;
+// 	}
+// 	padding: 0;
+// 	&:not(:last-child):not(.with-children) {
+// 		padding-bottom: 25px;
+// 	}
+// }
 
-.title {
-	color: $body-color;
-	&:hover,
-	&:focus {
-		color: $headings-color !important;
-	}
-}
+// .title {
+// 	color: $body-color;
+// 	&:hover,
+// 	&:focus {
+// 		color: $headings-color !important;
+// 	}
+// }
 
-.active-link .title {
-	color: $headings-color !important;
-	font-weight: 600;
-}
+// .active-link .title {
+// 	color: $headings-color !important;
+// 	font-weight: 600;
+// }
 
-.material-icons {
-	color: var(--secondary);
-}
+// .material-icons {
+// 	color: var(--secondary);
+// }
