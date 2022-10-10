@@ -22,7 +22,7 @@
 			(remove)="removed($event)"
 			(clear)="cleared($event)"
 			(open)="opened($event)"
-			[readonly]="input?.config?.isReadOnly"
+			[readonly]="input?.config?.isDisabled"
 			[placeholder]="
 				input['placeholder']
 					? input?.config?.translationsPrefix
@@ -134,7 +134,7 @@
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 			[selectableGroup]="true"
 			[searchable]="input?.config?.isSearchable"
-			[readonly]="input?.config?.isReadOnly"
+			[readonly]="input?.config?.isDisabled"
 			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
 			[addTag]="input?.config?.addTag"
 			(change)="changed($event)"

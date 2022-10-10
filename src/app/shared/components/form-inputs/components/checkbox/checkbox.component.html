@@ -55,7 +55,7 @@
 	<div class="btn-group form-check d-flex flex-wrap" [formGroup]="form">
 		<label *ngFor="let checkBox of input.config?.values">
 			<input
-				[disabled]="input.config?.isReadOnly || form.disabled"
+				[disabled]="input.config?.isDisabled || form.disabled"
 				(change)="onCheckboxChange($event)"
 				type="checkbox"
 				[name]="checkBox['key']"

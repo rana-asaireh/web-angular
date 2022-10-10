@@ -11,7 +11,7 @@
 	>
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
-			*ngIf="isButtonDisabled || input.config?.isReadOnly"
+			*ngIf="isButtonDisabled || input.config?.isDisabled"
 		></div>
 		<ngx-awesome-uploader
 			#uploader
@@ -34,7 +34,7 @@
 				<div
 					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border"
 					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
-					[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
+					[ngClass]="!this.input.config?.isDisabled ? 'cursor-pointer' : ''"
 					[ngStyle]="{ background: input.config?.bg }"
 				>
 					{{
@@ -51,7 +51,7 @@
 				<hyr-button
 					*ngIf="input.config?.asButton"
 					[label]="input.label"
-					[disabled]="isButtonDisabled || input.config?.isReadOnly"
+					[disabled]="isButtonDisabled || input.config?.isDisabled"
 				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>

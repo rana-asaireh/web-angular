@@ -130,7 +130,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				} else if (changes.field.currentValue.name === 'visa_status') {
 					this.getVisaStatusesList();
 				} else if (changes.field.currentValue.name === 'email') {
-					this.inputSchema.config = { isReadOnly: true };
+					this.inputSchema.config = { isDisabled: true };
 				} else if (
 					changes.field.currentValue.name === 'current_city_of_residence' &&
 					this.websiteSettings?.default_values?.jobseeker_country_of_residence

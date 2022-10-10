@@ -1,6 +1,9 @@
 @import 'variables';
 @import 'custom-scrollbar.scss';
 @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
+@import './helpers/_borders';
+@import './helpers/_spaces';
+@import './helpers/_backgrounds';
 
 /* Font sizes */
 @for $i from 8 to 66 {

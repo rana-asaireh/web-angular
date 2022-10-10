@@ -41,7 +41,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 

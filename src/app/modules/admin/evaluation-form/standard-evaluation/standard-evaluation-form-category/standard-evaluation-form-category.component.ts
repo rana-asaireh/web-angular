@@ -63,7 +63,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			label: '',
 			config: {
 				rows: 7,
-				isReadOnly: this.isPreview,
+				isDisabled: this.isPreview,
 			},
 			value: this.category.comment,
 		});

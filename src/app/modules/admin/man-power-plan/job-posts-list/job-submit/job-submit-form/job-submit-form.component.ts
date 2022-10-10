@@ -400,7 +400,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastRequestedPage: 0,
 			lastScroll: 0,
 			configs: {
-				isReadOnly: false,
+				isDisabled: false,
 			},
 		},
 		{

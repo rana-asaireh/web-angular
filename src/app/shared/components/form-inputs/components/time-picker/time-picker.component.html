@@ -6,5 +6,6 @@
 		(ngModelChange)="onTimeChange($event)"
 		aria-label="Time picker"
 		[spinners]="input.config?.spinners"
+		[disabled]="input.config?.isDisabled"
 	></ngb-timepicker>
 </div>

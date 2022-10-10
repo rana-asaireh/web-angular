@@ -3,7 +3,7 @@
 		<input type="button" value="-" data-field="quantity" (click)="decrement()" />
 		<input
 			class="form-control"
-			[readOnly]="input.config?.isReadOnly"
+			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"
 			[(ngModel)]="counterValue"
 			autocomplete="off"
@@ -24,7 +24,7 @@
 			<input type="button" value="-" data-field="quantity" (click)="decrement()" />
 			<input
 				class="form-control"
-				[readOnly]="input.config?.isReadOnly"
+				[disabled]="input.config?.isDisabled"
 				[name]="input.key"
 				[(ngModel)]="counterValue"
 				autocomplete="off"

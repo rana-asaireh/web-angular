@@ -43,7 +43,7 @@ export class ShareOfferModalComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 	approvers: DynamicInput = {

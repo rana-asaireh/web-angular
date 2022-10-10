@@ -365,7 +365,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				multiple: true,
 				isSearchable: true,
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 			validation: {
 				required: true,
@@ -384,7 +384,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
@@ -432,7 +432,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.toDate = new Datepicker({
@@ -442,7 +442,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.time = new TimePicker({
@@ -452,7 +452,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 
@@ -463,7 +463,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 
@@ -481,7 +481,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				};
 			}),
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.customDuration = new TextBox({
@@ -501,7 +501,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			key: 'meetingLinkType',
 			label: '',
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 				hideTopLabel: true,
 				values: [
 					{
@@ -540,7 +540,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),

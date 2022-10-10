@@ -1,8 +1,9 @@
 <div *ngIf="!fGroupName" class="textbox-wrapper">
 	<div class="input-group" [formGroup]="form">
 		<input
-			[ngClass]="[input.config?.textInputSize || 'form-control', 'shadow-none']"
-			[attr.disabled]="input.config?.isDisabled"
+			class="form-control shadow-none"
+			[ngClass]="[input.config?.textInputSize]"
+			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"
 			autocomplete="off"
 			[type]="input['type'] || 'text'"
@@ -47,8 +48,9 @@
 	<div class="input-group" [formGroup]="form">
 		<div formGroupName="{{ fGroupName }}" class="w-100">
 			<input
-				class="form-control"
-				[readOnly]="input.config?.isReadOnly"
+				class="form-control shadow-none"
+				[ngClass]="[input.config?.textInputSize]"
+				[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 				[name]="input.key"
 				autocomplete="off"
 				[min]="input?.validation?.min"

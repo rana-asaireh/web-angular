@@ -57,7 +57,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [],
-			isReadOnly: false,
+			isDisabled: false,
 		},
 		validation: { required: true },
 	});
