@@ -167,7 +167,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
-				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 				modalReference.componentInstance.stage = unsuccessfulStage?.name;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {

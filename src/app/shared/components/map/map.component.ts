@@ -16,7 +16,7 @@ export class MapComponent implements OnInit, OnChanges {
 	srcUrl: any;
 	errorOcurred = false;
 	iframeElement: HTMLElement | null = null;
-	modalSchema: ModalWrapper = { title: 'others.maps.error_msg', isSubmitButtonShown: false, type: 'alert' };
+	modalSchema: ModalWrapper = { title: 'others.maps.error_msg', isSubmitButtonShown: false, type: 'info' };
 
 	constructor(private sanitizer: DomSanitizer) {}
 

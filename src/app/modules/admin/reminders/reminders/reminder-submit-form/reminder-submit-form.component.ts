@@ -258,7 +258,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	// TODO:: to be implemented later
 	showEmailTemplate(): void {
-		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
+		const modal = this.modalService.open(ModalComponent, { size: 'lg', centered: true });
 		modal.componentInstance.body = '';
 		modal.result
 			.then(

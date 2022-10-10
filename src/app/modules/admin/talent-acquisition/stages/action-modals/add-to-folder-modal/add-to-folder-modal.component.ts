@@ -33,7 +33,6 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	};
 	modalSchema2: ModalWrapper = {
 		title: 'talent_acquisition.folder',
-		submitLabel: 'talent_acquisition.save',
 		isCloseButtonShown: false,
 	};
 	pagination: Pagination = getPaginationInitials();
@@ -73,7 +72,7 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	}
 
 	openCreateNewFolder(): void {
-		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
+		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal, { centered: true });
 	}
 
 	onSubmitNewFolder(): void {

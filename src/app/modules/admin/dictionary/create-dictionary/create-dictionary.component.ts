@@ -24,9 +24,7 @@ export class CreateDictionaryComponent implements OnInit {
 		config: { isReadOnly: false },
 		validation: { required: true },
 	});
-	modalSchema: ModalWrapper = {
-		submitLabel: 'settings.dictionary.submit',
-	};
+	modalSchema: ModalWrapper = {};
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 

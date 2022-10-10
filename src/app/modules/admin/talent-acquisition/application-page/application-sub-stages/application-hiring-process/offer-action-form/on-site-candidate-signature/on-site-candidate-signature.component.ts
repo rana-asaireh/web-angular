@@ -21,7 +21,6 @@ export class OnSiteCandidateSignatureComponent {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.on_site_candidate_signature',
-		submitLabel: 'others.submit',
 	};
 
 	constructor(
@@ -52,7 +51,7 @@ export class OnSiteCandidateSignatureComponent {
 			});
 			return;
 		}
-		const confirmRef = this.modalService.open(ModalComponent);
+		const confirmRef = this.modalService.open(ModalComponent, { centered: true });
 		confirmRef.componentInstance.header = this.translateService.instant('talent_acquisition.disclaimer');
 		confirmRef.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.on_site_candidate_disclaimer',

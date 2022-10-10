@@ -10,9 +10,9 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class OfferRequisitionOrgModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'settings.offer_settings.offer_requisition_modal',
-		submitLabel: 'others.ok',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
 	};
-	//TODO: check html close (no), (yes)
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {}

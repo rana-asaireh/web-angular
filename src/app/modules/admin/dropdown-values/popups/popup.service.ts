@@ -19,7 +19,7 @@ export class DropdownValuesPopupService {
 		}[],
 		extraFields?: DynamicInput[],
 	): NgbModalRef {
-		const modalReference = this.modalService.open(CreatePopupComponent);
+		const modalReference = this.modalService.open(CreatePopupComponent, { centered: true });
 		modalReference.componentInstance.inputs = inputs;
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.extraFields = extraFields;
@@ -27,7 +27,7 @@ export class DropdownValuesPopupService {
 	}
 
 	openDeleteConfirmation(header: string, message: string): NgbModalRef {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;

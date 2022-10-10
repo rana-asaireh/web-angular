@@ -8,4 +8,4 @@ export interface ModalWrapper {
 	type?: modalType;
 }
 
-export type modalType = 'danger' | 'submit' | 'alert' | 'info';
+export type modalType = 'danger' | 'submit' | 'info';

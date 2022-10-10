@@ -1,8 +1,3 @@
-export interface Button {
-	iconClasses?: string;
-	buttonClasses?: string;
-}
-
 export type buttonType =
 	| 'btn-primary'
 	| 'btn-secondary'

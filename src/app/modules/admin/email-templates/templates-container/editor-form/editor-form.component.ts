@@ -113,7 +113,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	resetEmailTemplate(): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.email_templates.reset_email_confirmation_header',
 		);

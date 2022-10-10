@@ -85,7 +85,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 	}
 
 	preview(): void {
-		const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl' });
+		const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl', centered: true });
 		modal.componentInstance.content = this.editorContent;
 		modal.result
 			.then(

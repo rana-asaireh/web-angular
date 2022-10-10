@@ -153,7 +153,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	onViewAllJobsClick(): void {
 		if (this.formGroup?.dirty) {
-			const modal = this.modalService.open(ModalComponent);
+			const modal = this.modalService.open(ModalComponent, { centered: true });
 			modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
 			modal.result.then(
 				() => {

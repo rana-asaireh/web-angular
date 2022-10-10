@@ -328,6 +328,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isLoading = true;
 		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
@@ -344,6 +345,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
@@ -729,7 +731,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	openMoveToUnsuccessfulModal(): void {
-		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
 		modalReference.result.then(
@@ -746,7 +748,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	openAddSurveyModal(): void {
-		const modalReference = this.modalService.open(AddSurveyModalComponent);
+		const modalReference = this.modalService.open(AddSurveyModalComponent, { centered: true });
 		modalReference.componentInstance.application = this.application;
 		modalReference.result.then(
 			() => {},

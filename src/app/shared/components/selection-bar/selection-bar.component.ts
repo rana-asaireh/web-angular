@@ -105,7 +105,10 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	}
 
 	openActionConfirmationModal(action: SelectionAction): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
 		modalReference.result
 			.then(() => {

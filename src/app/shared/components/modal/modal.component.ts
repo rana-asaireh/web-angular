@@ -27,6 +27,7 @@ export class ModalComponent implements OnInit {
 		title: this.header || 'others.confirmation',
 		submitLabel: this.submitLabel || 'others.submit',
 		isCloseButtonShown: false,
+		type: 'danger',
 	};
 
 	constructor(public modal: NgbActiveModal) {}

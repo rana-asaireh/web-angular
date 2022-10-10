@@ -97,7 +97,7 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 	}
 
 	openAddCategoryModal(content: any): void {
-		this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+		this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', centered: true }).result.then(
 			() => {},
 			() => {},
 		);

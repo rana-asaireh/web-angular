@@ -25,7 +25,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: this.document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document',
-		submitLabel: 'others.save',
 	};
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',

@@ -132,9 +132,9 @@ export class QuickSharedApproveComponent implements OnInit {
 	openProfileActionModal(action: boolean): void {
 		let modalReference;
 		if (action) {
-			modalReference = this.modalService.open(AcceptProfileModalComponent);
+			modalReference = this.modalService.open(AcceptProfileModalComponent, { centered: true });
 		} else {
-			modalReference = this.modalService.open(ReasonInputModalComponent);
+			modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 		}
 		modalReference.componentInstance.config = this.modalConfigInput;
 		modalReference.componentInstance.enableNotifyCandidate = false;
@@ -196,7 +196,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					);
 				});
 		} else {
-			const modalReference = this.modalService.open(ReasonInputModalComponent);
+			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
 			modalReference.componentInstance.enableNotifyCandidate = false;
 			modalReference.result.then(
@@ -235,7 +235,10 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	openJobRequisitionActionModal(action: boolean): void {
 		if (action) {
-			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			const modalReference = this.modalService.open(ModalComponent, {
+				ariaLabelledBy: 'modal-basic-title',
+				centered: true,
+			});
 			modalReference.componentInstance.header = this.translateService.instant(
 				this.modalConfigInput.labels.modalTitle,
 			);
@@ -248,7 +251,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				})
 				.catch(() => {});
 		} else {
-			const modalReference = this.modalService.open(ReasonInputModalComponent);
+			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
 			modalReference.componentInstance.enableNotifyCandidate = false;
 			modalReference.result

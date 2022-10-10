@@ -7,7 +7,6 @@
 		(clicked)="activeModal.dismiss()"
 		type="btn-light"
 		icon="ri-close-line"
-		[schema]="{ iconClasses: 'fs-18', buttonClasses: 'border-0 p-0' }"
 	></hyr-button>
 </div>
 <div class="modal-body">
@@ -21,8 +20,9 @@
 		(clicked)="activeModal.dismiss()"
 	></hyr-button>
 	<hyr-button
-		[disabled]="!!modalSchema.isSubmitButtonDisabled"
 		*ngIf="!!modalSchema.isSubmitButtonShown"
+		[disabled]="!!modalSchema.isSubmitButtonDisabled"
+		[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
 		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
 		(clicked)="onSubmitClick()"
 	></hyr-button>

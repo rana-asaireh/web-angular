@@ -77,7 +77,7 @@ export class LoginFormComponent implements OnInit {
 	};
 
 	openMfaModal(data: any): void {
-		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
+		const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
 		model.componentInstance.qrCode = data?.qrcode;
 		model.componentInstance.user = data?.user;
 		model.componentInstance.action = actions.verifyMultiFactorAuthentication;

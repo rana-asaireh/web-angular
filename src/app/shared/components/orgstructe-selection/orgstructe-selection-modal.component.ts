@@ -20,7 +20,6 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	isLoading = false;
 	modalSchema: ModalWrapper = {
 		title: 'others.orgstruct_selection',
-		submitLabel: 'others.submit',
 	};
 
 	constructor(

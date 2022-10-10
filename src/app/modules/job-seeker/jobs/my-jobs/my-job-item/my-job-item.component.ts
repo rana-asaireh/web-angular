@@ -87,7 +87,7 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	async withdrawJobApplication(): Promise<void> {
-		const confirmationModal = this.modalService.open(ModalComponent);
+		const confirmationModal = this.modalService.open(ModalComponent, { centered: true });
 		confirmationModal.componentInstance.body = this.translateService.instant(
 			'job_seeker.withdraw_confirmation_message',
 		);
@@ -102,7 +102,7 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	openDocsModal(): void {
-		this.modalService.open(this.viewDocumentsModal);
+		this.modalService.open(this.viewDocumentsModal, { centered: true });
 	}
 	closeViewDocumentsModal(): void {
 		this.modalService.dismissAll();

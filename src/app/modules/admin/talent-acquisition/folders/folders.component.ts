@@ -39,7 +39,6 @@ export class FoldersComponent implements OnInit {
 	canDelete = false;
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.folder',
-		submitLabel: 'talent_acquisition.save',
 		isCloseButtonShown: false,
 	};
 
@@ -107,7 +106,7 @@ export class FoldersComponent implements OnInit {
 	}
 
 	openCreateNewFolder(): void {
-		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
+		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal, { centered: true });
 	}
 
 	onSubmitNewFolder(): void {
