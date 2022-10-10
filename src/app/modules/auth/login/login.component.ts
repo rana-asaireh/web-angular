@@ -208,7 +208,7 @@ export class LoginComponent implements OnInit {
 	};
 
 	openEmailDialog(accessToken: string): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.header = this.translateService.instant('login.enter_your_email');
 		modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
 			'login.no_email_found_please_enter_your_email',
@@ -266,7 +266,7 @@ export class LoginComponent implements OnInit {
 		return false;
 	}
 	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
-		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
+		const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
 		model.componentInstance.qrCode = data?.userData?.qr_code;
 		model.componentInstance.user = data?.userData?.user;
 		model.componentInstance.action = actions.verifyMultiFactorAuthentication;

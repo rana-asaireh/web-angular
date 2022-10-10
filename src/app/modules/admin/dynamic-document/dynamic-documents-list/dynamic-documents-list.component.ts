@@ -60,7 +60,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 	}
 
 	onDeleteDocument(dynamicDocument: DynamicDocument): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (dynamicDocument.deleted) {
 			// restore
 			modal.componentInstance.body = this.translateService.instant(

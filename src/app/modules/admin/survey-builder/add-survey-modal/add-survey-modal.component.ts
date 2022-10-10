@@ -26,7 +26,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.add_surveys',
-		submitLabel: 'others.submit',
 	};
 	formArrays: FormArray = new FormArray([]);
 	surveyInputs: DynamicInput[] = [];

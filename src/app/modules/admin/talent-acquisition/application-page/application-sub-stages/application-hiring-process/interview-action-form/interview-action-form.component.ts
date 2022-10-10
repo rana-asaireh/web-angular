@@ -194,6 +194,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	doActionOnInterview(): void {
 		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		modalReference.componentInstance.modalHeader = this.translateService.instant(
 			'job_seeker.accept_reject_interview_title',

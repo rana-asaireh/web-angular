@@ -377,7 +377,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	openAddNewCategoryPopup(): void {
-		const modalReference = this.modalService.open(StageActionCategoryFormComponent);
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent, { centered: true });
 		modalReference.result.then(
 			category => {
 				if (this.stageDetails?._id) {
@@ -404,7 +404,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCategory(categoryIndex: number): void {
-		const modalReference = this.modalService.open(StageActionCategoryFormComponent);
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent, { centered: true });
 		modalReference.componentInstance.categoryObject = this.categories[categoryIndex];
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
@@ -479,7 +479,7 @@ export class StageFormComponent implements OnInit {
 	openAddNewCheckListItem(category: any, categoryIndex: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
-			backdrop: 'static',
+			centered: true,
 		});
 		modalReference.componentInstance.category = category;
 		modalReference.result.then(
@@ -528,7 +528,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
-		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl' });
+		const modalReference = this.modalService.open(StageChecklistItemFormComponent, { size: 'xl', centered: true });
 		modalReference.componentInstance.itemObject = checkListToEdit;
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
@@ -599,7 +599,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	openDeleteConfirmation(header: string, message: string): NgbModalRef {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;

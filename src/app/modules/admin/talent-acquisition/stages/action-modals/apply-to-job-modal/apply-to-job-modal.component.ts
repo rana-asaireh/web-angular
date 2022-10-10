@@ -29,7 +29,6 @@ export class ApplyToJobModalComponent implements OnInit {
 	});
 	modalSchema: ModalWrapper = {
 		title: 'candidate_search.apply',
-		submitLabel: 'others.submit',
 		isCloseButtonShown: false,
 		isSubmitButtonDisabled: !this.formGroup.valid || this.isLoading ? true : false,
 	};

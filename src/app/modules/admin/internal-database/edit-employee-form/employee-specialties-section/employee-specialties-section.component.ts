@@ -28,7 +28,7 @@ export class EmployeeSpecialtiesSectionComponent implements OnInit {
 	ngOnInit(): void {}
 
 	removeItem(index: number): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'internal_database.remove_specialty_item_confirmation',
 		);

@@ -218,7 +218,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
-			const modalReference = this.modalService.open(ModalComponent);
+			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.submit_survey_confirmation_header',
 			);

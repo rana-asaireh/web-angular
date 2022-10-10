@@ -69,7 +69,7 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
-		const modal = this.modalService.open(CreateDictionaryComponent);
+		const modal = this.modalService.open(CreateDictionaryComponent, { centered: true });
 		modal.componentInstance.languages = this.languages;
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
@@ -153,7 +153,7 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	deleteDictionaryItem(dictionaryItem: DictionaryItemGetModel): void {
-		const modal = this.modalService.open(ModalComponent);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
 		);

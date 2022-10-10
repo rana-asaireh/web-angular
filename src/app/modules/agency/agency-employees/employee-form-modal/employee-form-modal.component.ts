@@ -23,7 +23,6 @@ export class EmployeeFormModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: this.employee?._id ? 'agency.employees.update_employee' : 'agency.employees.create_new_employee',
-		submitLabel: 'others.save',
 	};
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',

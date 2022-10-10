@@ -19,7 +19,6 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() min?: number;
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.reason_for_rejection_title',
-		submitLabel: 'man_power_plan.save',
 	};
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}

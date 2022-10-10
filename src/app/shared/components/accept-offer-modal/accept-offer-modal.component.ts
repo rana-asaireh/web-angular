@@ -22,7 +22,6 @@ export class AcceptOfferModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.approve_offer',
-		submitLabel: 'others.submit',
 	};
 
 	constructor(

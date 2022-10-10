@@ -23,6 +23,7 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.Invitations_details',
 		submitLabel: 'talent_acquisition.cancel',
+		isCloseButtonShown: false,
 	};
 
 	ngOnInit(): void {

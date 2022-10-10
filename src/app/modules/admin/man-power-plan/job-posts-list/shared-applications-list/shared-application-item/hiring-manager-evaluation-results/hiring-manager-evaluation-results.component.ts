@@ -24,6 +24,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.interview_results',
+		type: 'info',
 		isSubmitButtonShown: false,
 	};
 

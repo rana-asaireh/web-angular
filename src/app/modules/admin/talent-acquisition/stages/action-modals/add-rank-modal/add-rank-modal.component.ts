@@ -22,7 +22,6 @@ export class AddRankModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.rank_application',
-		submitLabel: 'others.save',
 		isCloseButtonShown: false,
 	};
 	formGroup: FormGroup = new FormGroup({});

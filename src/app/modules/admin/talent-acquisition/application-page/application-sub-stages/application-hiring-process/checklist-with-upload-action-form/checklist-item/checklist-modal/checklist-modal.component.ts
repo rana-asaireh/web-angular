@@ -15,6 +15,7 @@ export class ChecklistModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.document_confirmation_message_rejection',
+		type: 'danger',
 		submitLabel: 'others.ok',
 	};
 	rejectionReason: InputBase<string> = new TextBox({

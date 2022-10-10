@@ -83,6 +83,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	showRedirectionConfirmation(event: any): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant('settings.extra_fields.warning');
 		modalReference.componentInstance.body = this.translateService.instant('settings.extra_fields.warning_msg');

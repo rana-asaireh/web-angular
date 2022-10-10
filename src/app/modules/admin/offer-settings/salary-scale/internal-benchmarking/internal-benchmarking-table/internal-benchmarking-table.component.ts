@@ -126,7 +126,10 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	}
 
 	deleteRow(row: any): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translate.instant('settings.internal_benchmarking.delete');
 		modalReference.componentInstance.body = this.translate.instant(
 			'settings.internal_benchmarking.are_you_sure_you_want_to_delete',

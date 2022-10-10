@@ -22,7 +22,6 @@ export class ShortToJobModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.short_candidate_to_job',
-		submitLabel: 'talent_acquisition.submit',
 		isSubmitButtonDisabled: !this.formGroup.valid,
 		isCloseButtonShown: false,
 	};

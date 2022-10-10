@@ -29,7 +29,6 @@ export class CreatePopupComponent implements OnInit {
 	@Input() extraFields?: DynamicInput[];
 	modalSchema: ModalWrapper = {
 		title: this.header ? this.header : '',
-		submitLabel: 'others.ok',
 	};
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
