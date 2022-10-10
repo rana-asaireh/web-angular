@@ -116,6 +116,8 @@ export class FiltersV2Service {
 		} else if (routeParam[filter.key]) {
 			routeParam[filter.key] instanceof Array
 				? (filter.answer = routeParam[filter.key])
+				: filter.answer?.includes(routeParam[filter.key])
+				? ''
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
