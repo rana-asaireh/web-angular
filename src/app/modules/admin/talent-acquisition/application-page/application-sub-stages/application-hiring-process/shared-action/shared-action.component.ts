@@ -152,14 +152,14 @@ export class SharedActionComponent implements OnInit, OnChanges {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
-			modalReference = this.modalService.open(AcceptProfileModalComponent);
+			modalReference = this.modalService.open(AcceptProfileModalComponent, { centered: true });
 			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 		} else {
 			this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
 			this.modalConfigInput.validation.required = true;
-			modalReference = this.modalService.open(this.reasonModal);
+			modalReference = this.modalService.open(this.reasonModal, { centered: true });
 		}
 		modalReference.result.then(
 			(result: any) => {

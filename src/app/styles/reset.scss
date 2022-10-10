@@ -1,0 +1,14 @@
+@import './variables-v2.scss';
+
+//make long dialogs scroll work
+.modal-dialog-centered.modal-dialog-scrollable {
+	flex-direction: row !important;
+	justify-content: center;
+	align-items: self-start !important;
+	height: 100%;
+}
+
+//reset modal border radius
+.modal-content {
+	border-radius: $border-radius-xl !important;
+}

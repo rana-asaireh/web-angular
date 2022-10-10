@@ -6,7 +6,7 @@
 		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'update'">{{
 			'settings.job_questions.update_job_questionnaire' | translate
 		}}</span>
-		<hyr-button type="button" classes="btn-primary btn-sm" label="others.back" (clicked)="goBack()"> </hyr-button>
+		<hyr-button label="others.back" (clicked)="goBack()"> </hyr-button>
 	</header>
 	<section class="p-3 border-top h-100">
 		<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100">
@@ -23,32 +23,23 @@
 						></hyr-dynamic-input-painter>
 						<div class="d-flex">
 							<hyr-button
+								type="btn-outline-primary"
 								(clicked)="showQuestionBuilderModal(input, i)"
-								classes="p-1 mr-1 bg-white primary-radius primary-border"
-								type="button"
 								icon="create"
 							>
 							</hyr-button>
-							<hyr-button
-								(clicked)="deleteQuestion(i)"
-								classes="p-1 bg-white primary-radius primary-border"
-								type="button"
-								icon="delete"
-							>
+							<hyr-button type="btn-outline-primary" (clicked)="deleteQuestion(i)" icon="delete">
 							</hyr-button>
 						</div>
 					</div>
 				</div>
 				<hyr-button
-					type="button"
-					classes="btn-outline-primary btn-sm mt-4 w-auto"
 					label="settings.job_questions.insert_new_question"
 					(clicked)="showQuestionBuilderModal()"
 				></hyr-button>
 			</div>
 			<div class="d-flex mt-4 border-top pt-3">
 				<hyr-button
-					classes="btn-primary"
 					[label]="
 						action === 'create'
 							? 'settings.job_questions.add_new_job_questionnaire'

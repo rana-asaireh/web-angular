@@ -3,6 +3,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-candidate-tags-modal',
@@ -16,6 +17,12 @@ export class TagsModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.create_tags',
+		submitLabel: 'talent_acquisition.add',
+		isSubmitButtonDisabled: this.isDisabled,
+		isCloseButtonShown: false,
+	};
 	tags: InputBase<string> = new Dropdown({
 		key: 'tags',
 		label: 'job_seeker.tags_label',

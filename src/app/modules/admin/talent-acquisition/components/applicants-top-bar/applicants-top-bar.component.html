@@ -1,24 +1,24 @@
 <div class="d-md-flex flex-wrap justify-content-md-between">
 	<div class="d-md-flex mx-n1 mt-1">
 		<hyr-button
+			type="btn-outline-primary"
 			*ngIf="canViewSuggestedCandidates()"
 			icon="perm_identity"
-			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.suggested_Candidates"
 			[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
+			type="btn-outline-primary"
 			*ngIf="activeStage?._id && !activeStage?.final_stage && canBulkFeedback"
 			icon="app_registration"
-			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
 		></hyr-button>
 		<hyr-button
+			type="btn-outline-primary"
 			*ngIf="canUploadCv()"
 			icon="upload_file"
-			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.upload_cv"
 			(clicked)="showModal(uploadCvModal, 'xl')"
 		></hyr-button>
@@ -26,25 +26,21 @@
 	<div class="d-flex mt-1">
 		<hyr-button
 			*ngIf="interviewStage"
-			classes="btn-primary fs-12 mx-1"
 			label="talent_acquisition.Invitations_details"
 			(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
 		></hyr-button>
 		<hyr-button
 			*ngIf="canViewAnalytics()"
-			classes="btn-primary fs-12 mx-1"
 			label="talent_acquisition.applicant_analysis"
 			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
 		></hyr-button>
 		<hyr-button
 			*ngIf="jobQuestionnaireId"
-			classes="btn-primary fs-12"
 			label="talent_acquisition.questionnaire_filtering"
 			(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
 		></hyr-button>
 		<hyr-button
 			*ngIf="canUpdateScoringCriteria"
-			classes="bg-white mx-1 fs-12"
 			label="settings.sorting_criteria.update_criteria_value"
 			(clicked)="updateScoringCriteria()"
 		></hyr-button>

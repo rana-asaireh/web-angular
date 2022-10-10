@@ -69,7 +69,7 @@ export class LocationsComponent implements OnInit {
 	}
 
 	openAddNewLocationModal(location?: LocationGetModel): void {
-		const modalReference = this.modalService.open(LocationFormComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(LocationFormComponent, { centered: true });
 		if (location) {
 			modalReference.componentInstance.locationInformation = location;
 		}
@@ -119,7 +119,7 @@ export class LocationsComponent implements OnInit {
 	}
 
 	deleteLocation(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		const restore = location.deleted;
 		if (restore) {
 			modalReference.componentInstance.body = this.translateService.instant(

@@ -7,6 +7,7 @@ import { FormArray } from '@angular/forms';
 import { ProfileService } from '../../../services/profile.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-edit-custom-profile-section-modal',
@@ -24,6 +25,10 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	registrationFormStep!: RegistrationFormStep;
 	constructor(public activeModal: NgbActiveModal, private profileService: ProfileService) {}
 	isButtonDisabled = false;
+	modalSchema: ModalWrapper = {
+		title: 'fields_list.' + this.fieldToEdit.label,
+		submitLabel: 'others.update',
+	};
 
 	ngOnInit(): void {
 		this.registrationFormStep = {

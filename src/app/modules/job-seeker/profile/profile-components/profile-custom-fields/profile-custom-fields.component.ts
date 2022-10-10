@@ -70,7 +70,6 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		const inputConfigModalReference = this.modalService.open(EditCustomProfileSectionModalComponent, {
 			size: field.type === COMPOSITE ? 'xl' : 'lg',
 			centered: true,
-			backdrop: 'static',
 		});
 
 		inputConfigModalReference.componentInstance.customSections = this.customSections;

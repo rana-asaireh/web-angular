@@ -8,14 +8,9 @@
 	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
 		<div class="d-flex w-100" *ngIf="isFileUploaded() && !item.input_definition?.type">
 			<ng-container>
-				<hyr-button
-					label="talent_acquisition.view"
-					classes="mx-1 btn-outline-primary"
-					(clicked)="viewFile()"
-				></hyr-button>
+				<hyr-button label="talent_acquisition.view" (clicked)="viewFile()"></hyr-button>
 				<hyr-button
 					label="talent_acquisition.confirm"
-					classes="mx-1 btn-outline-primary"
 					(clicked)="checklistItemApproval(true)"
 					*ngIf="editableMode && canConfirm()"
 				></hyr-button>
@@ -23,13 +18,11 @@
 				<!-- rejected action allows lower role to re upload doc -->
 				<hyr-button
 					label="talent_acquisition.approve"
-					classes="mx-1 btn-outline-success"
 					(clicked)="checklistItemApproval(true)"
 					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 				></hyr-button>
 				<hyr-button
 					label="talent_acquisition.reject"
-					classes="mx-1 btn-outline-danger"
 					(clicked)="showChecklistItemRejectionModal()"
 					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 				></hyr-button>
@@ -75,7 +68,6 @@
 			<div class="d-flex justify-content-end my-2 mr-1">
 				<hyr-button
 					*ngIf="editableMode && enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
-					classes="btn-outline-primary btn-sm"
 					(clicked)="onSaveClicked()"
 					label="talent_acquisition.save"
 					[disabled]="(isVisaDropdown && isCandidate) || isLoading || !editableMode"
@@ -87,13 +79,11 @@
 						item.input_definition?.type === DYNAMIC_DOCUMENT &&
 						(!item.input_definition?.is_hospital || itemValue?.hospital)
 					"
-					classes="btn-primary mx-1"
 					(clicked)="openDynamicDocumentModal()"
 					label="talent_acquisition.fill"
 				></hyr-button>
 				<hyr-button
 					*ngIf="canViewDynamicDocument()"
-					classes="btn-outline-primary mx-1"
 					(clicked)="viewFile()"
 					label="talent_acquisition.view"
 				></hyr-button>
@@ -101,13 +91,11 @@
 			<div class="d-flex justify-content-end my-2" *ngIf="item.input_definition?.type">
 				<hyr-button
 					label="talent_acquisition.approve"
-					classes="mx-1 btn-outline-success btn-sm"
 					(clicked)="checklistItemApproval(true)"
 					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 				></hyr-button>
 				<hyr-button
 					label="talent_acquisition.reject"
-					classes="mx-1 btn-outline-danger btn-sm"
 					(clicked)="showChecklistItemRejectionModal()"
 					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 				></hyr-button>

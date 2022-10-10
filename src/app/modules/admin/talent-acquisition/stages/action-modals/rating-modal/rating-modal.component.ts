@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeeker } from '@shared/models/applicant';
 import { Rating } from '@shared/models/ratings.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-rating-modal',
@@ -17,6 +18,11 @@ export class RatingModalComponent implements OnInit, OnChanges {
 
 	@Output() confirmRating = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.rate_candidate',
+		submitLabel: 'talent_acquisition.done',
+		isCloseButtonShown: false,
+	};
 	formGroup = new FormGroup({});
 	ratingValue = 0;
 	comments: InputBase<string> = new TextArea({

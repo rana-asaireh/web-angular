@@ -114,6 +114,7 @@ export class SalaryRangeComponent implements OnInit {
 	openAddRangePopup(): void {
 		const modalReference = this.modalService.open(SubmitSalaryRangeComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		modalReference.componentInstance.title = 'settings.offer_settings.add_salary_range';
 		modalReference.result.then(
@@ -128,7 +129,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	onEdit({ row }: { row: TableRow; index: number }): void {
-		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl' });
+		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = 'settings.offer_settings.edit_salary_range';
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
@@ -150,7 +151,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 	onDelete({ row, index }: { row: TableRow; index: number }): void {
 		const salaryRange = this.getSalaryRangeFromRow(row);
-		const modalReference = this.modalService.open(ModalComponent);
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.offer_settings.delete_salary_range',
 		);

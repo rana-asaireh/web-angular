@@ -23,7 +23,7 @@ export class TotalEarningsFormComponent implements OnInit {
 		label: 'internal_database.total_earnings',
 		type: 'number',
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			description: 'internal_database.total_earnings_description',
 		},
 		validation: { min: 0 },

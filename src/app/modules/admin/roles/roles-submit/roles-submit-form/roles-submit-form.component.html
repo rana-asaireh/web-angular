@@ -16,8 +16,6 @@
 
 		<div class="mt-5" *ngIf="(canCreate || canUpdate) && !isViewMode">
 			<hyr-button
-				type="submit"
-				classes="btn-primary btn-block text-capitalize"
 				[disabled]="!formGroup.valid"
 				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
 			>

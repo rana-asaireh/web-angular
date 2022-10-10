@@ -11,6 +11,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -23,10 +24,17 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() approversUpdated = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
+	canUpdateApprovers = false;
+	modalSchema: ModalWrapper = {
+		title: this.isApproversFirst
+			? 'talent_acquisition.share_with_approvers'
+			: 'talent_acquisition.share_with_candidate',
+		submitLabel:
+			this.canUpdateApprovers && !this.approversUpdated ? 'talent_acquisition.update_and_share' : 'others.share',
+	};
 	users = [];
 	keyReference = 0;
 	selectedUsers: any[] = [];
-	canUpdateApprovers = false;
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
 		value: 0,

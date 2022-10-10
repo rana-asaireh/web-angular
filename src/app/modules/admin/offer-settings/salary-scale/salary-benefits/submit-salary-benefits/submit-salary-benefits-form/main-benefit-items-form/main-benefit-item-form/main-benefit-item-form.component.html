@@ -24,9 +24,8 @@
 </div>
 <div class="mt-4 pt-2">
 	<hyr-button
+		type="btn-outline-primary"
 		icon="delete_outline"
-		classes="btn-outline-danger btn-sm p-1 fs-33"
-		type="button"
 		*ngIf="mainBenefits.controls.length > 1"
 		(clicked)="removeMainBenefit.emit()"
 	>

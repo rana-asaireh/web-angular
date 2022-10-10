@@ -111,7 +111,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			hideTopLabel: true,
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	benefitsInput: InputBase<string> = new TextArea({

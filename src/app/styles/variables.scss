@@ -18,6 +18,7 @@ $theme-colors: () !default;
 
 $theme-colors: map-merge(
 	(
+		'khaled': red,
 		'primary': $primary,
 		'success': $success,
 		'warning': $warning,

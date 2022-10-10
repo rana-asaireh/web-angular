@@ -51,9 +51,7 @@
 				<hyr-button
 					*ngIf="input.config?.asButton"
 					[label]="input.label"
-					classes="btn-primary"
 					[disabled]="isButtonDisabled || input.config?.isReadOnly"
-					[classes]="input.config?.buttonClasses || 'btn-primary'"
 				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
@@ -81,13 +79,11 @@
 	<!--uploader button -->
 	<hyr-button
 		[label]="input.label"
-		type="button"
 		class="my-2"
 		id="submit-btn"
 		size="sm"
 		(clicked)="showUploadFileDialog()"
 		*ngIf="input.config?.multiple"
-		[classes]="'btn-outline-primary w-100'"
 	>
 	</hyr-button>
 

@@ -230,7 +230,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	openConfirmation(action: any): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
 		modalReference.result
 			.then(() => {
@@ -249,15 +252,17 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			return;
 		}
 		this.initExpiryDateForm();
-		this.modalService.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title' }).result.then(
-			() => {
-				const value = this.expiryDateForm.value.expiryDate;
-				const date = new Date(value.year, value.month - 1, value.day);
-				const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
-				this.actOnJob('re_open_job', formattedDate);
-			},
-			() => {},
-		);
+		this.modalService
+			.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title', centered: true })
+			.result.then(
+				() => {
+					const value = this.expiryDateForm.value.expiryDate;
+					const date = new Date(value.year, value.month - 1, value.day);
+					const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
+					this.actOnJob('re_open_job', formattedDate);
+				},
+				() => {},
+			);
 	}
 
 	initExpiryDateForm(): void {
@@ -297,7 +302,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	openCloseJobPostModal(): void {
-		const modalReference = this.modalService.open(CloseJobPostModalComponent);
+		const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
 		modalReference.result.then(
 			sendEmail => {
 				// perform action on job

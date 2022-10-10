@@ -1,29 +1,15 @@
-<div class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title" *ngIf="!unitId">
-		{{ 'settings.org_structure.unit.create_new' | translate }}
-	</h5>
-	<h5 class="modal-title m-auto" id="modal-title" *ngIf="unitId">
-		{{ 'settings.org_structure.unit.edit_unit' | translate }}
-	</h5>
-</div>
-<div class="modal-body">
-	<hyr-org-unit-submit-form
-		[unit]="currentUnit"
-		(formCreated)="formCreated($event)"
-		(formSubmitted)="formSubmitted()"
-		(levelChanged)="levelChanged($event)"
-		[organization]="organization"
-		[parentUintList]="parentUintList"
-		[hiringManagersList]="hiringManagersList"
-		[adminsList]="adminsList"
-		[availableLanguages]="availableLanguages"
-	></hyr-org-unit-submit-form>
-</div>
-<div class="modal-footer justify-content-center border-0 py-3">
-	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
-		{{ 'others.ok' | translate }}
-	</button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closeModal()">
+	<ng-template #itemTemplate>
+		<hyr-org-unit-submit-form
+			[unit]="currentUnit"
+			(formCreated)="formCreated($event)"
+			(formSubmitted)="formSubmitted()"
+			(levelChanged)="levelChanged($event)"
+			[organization]="organization"
+			[parentUintList]="parentUintList"
+			[hiringManagersList]="hiringManagersList"
+			[adminsList]="adminsList"
+			[availableLanguages]="availableLanguages"
+		></hyr-org-unit-submit-form>
+	</ng-template>
+</hyr-modal-wrapper>

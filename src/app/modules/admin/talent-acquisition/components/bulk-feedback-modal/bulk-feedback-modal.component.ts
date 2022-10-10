@@ -12,6 +12,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -36,7 +37,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', isSubmitButtonShown: false };
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
@@ -166,7 +167,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
-				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 				modalReference.componentInstance.stage = unsuccessfulStage?.name;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {

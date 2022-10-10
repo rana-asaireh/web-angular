@@ -14,26 +14,16 @@
 		</div>
 		<hyr-button
 			*ngIf="!nominatedCandidate.applied && showActions"
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
 			label="man_power_plan.invite"
 			(clicked)="inviteNominatedCandidate()"
 		>
 		</hyr-button>
 		<hyr-button
 			*ngIf="!nominatedCandidate.applied && showActions"
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
 			label="man_power_plan.apply"
 			(clicked)="openApplyToJobModal()"
 		>
 		</hyr-button>
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary btn-sm w-100 mx-1"
-			label="man_power_plan.view_cv"
-			(clicked)="downloadCandidateCV()"
-		>
-		</hyr-button>
+		<hyr-button label="man_power_plan.view_cv" (clicked)="downloadCandidateCV()"> </hyr-button>
 	</div>
 </div>

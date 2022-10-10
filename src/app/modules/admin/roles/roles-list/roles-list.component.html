@@ -12,12 +12,7 @@
 				</div>
 			</div>
 			<div class="create-user-action">
-				<hyr-button
-					classes="btn-primary text-capitalize px-4 py-2 fs-16"
-					label="settings.admin.users.create_button"
-					routerLink="./create"
-					*ngIf="canCreate"
-				>
+				<hyr-button label="settings.admin.users.create_button" routerLink="./create" *ngIf="canCreate">
 				</hyr-button>
 			</div>
 		</div>
@@ -36,13 +31,7 @@
 				(formSubmitted)="submitSearch($event)"
 				filter="active"
 			></hyr-search-bar>
-			<hyr-button
-				classes="btn-primary text-capitalize rounded px-4 my-1"
-				label="settings.admin.users.create_new"
-				routerLink="./create"
-				*ngIf="canCreate"
-			>
-			</hyr-button>
+			<hyr-button label="settings.admin.users.create_new" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 		</div>
 	</div>
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>

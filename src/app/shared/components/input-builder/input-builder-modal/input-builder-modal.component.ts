@@ -7,6 +7,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-input-builder-modal',
@@ -31,6 +32,10 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() action = 'create';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
+	modalSchema: ModalWrapper = {
+		title: this.action === 'create' ? 'settings.form_builder.add_new_input' : 'settings.form_builder.update_input',
+		submitLabel: this.action === 'create' ? 'others.add' : 'others.update',
+	};
 
 	constructor(
 		public activeModal: NgbActiveModal,

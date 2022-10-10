@@ -68,7 +68,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openExtraApproversPopup(): void {
-		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent);
+		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent, { centered: true });
 		modalReference.componentInstance.currentFinalApprovers = this.orgStructure?.final_approvers;
 		modalReference.componentInstance.orgStructureId = this.orgStructureId;
 		modalReference.result.then(
@@ -82,9 +82,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, {
-			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
-			size: 'lg',
 		});
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
@@ -103,7 +101,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openEditUnit(unit: any): void {
-		const modalReference = this.modalService.open(OrgUnitSubmitComponent);
+		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { centered: true });
 		modalReference.componentInstance.unitId = unit._id;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.componentInstance.organization = this.orgStructure;
@@ -116,7 +114,10 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openDeleteUnit(unit: any): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
 		modalReference.componentInstance.header = this.translate.instant(
 			'settings.org_structure.delete_unit_confirmation_header',
 		);

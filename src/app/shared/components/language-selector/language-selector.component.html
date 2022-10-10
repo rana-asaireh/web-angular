@@ -42,14 +42,12 @@
 				label="EN"
 				[disabled]="getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
 			>
 			</hyr-button>
 			<hyr-button
 				label="عربي"
 				[disabled]="getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
 			>
 			</hyr-button>
 		</div>

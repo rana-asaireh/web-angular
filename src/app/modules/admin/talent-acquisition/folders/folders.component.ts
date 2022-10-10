@@ -12,6 +12,7 @@ import { TalentAcquisitionService } from '../services/talent-acquisition.service
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-folders',
@@ -36,6 +37,10 @@ export class FoldersComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.folder',
+		isCloseButtonShown: false,
+	};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -101,7 +106,7 @@ export class FoldersComponent implements OnInit {
 	}
 
 	openCreateNewFolder(): void {
-		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
+		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal, { centered: true });
 	}
 
 	onSubmitNewFolder(): void {

@@ -6,6 +6,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-org-struct-approvers',
@@ -16,6 +17,12 @@ export class OrgUnitExtraApproversComponent implements OnInit {
 	currentFinalApprovers: FinalApprovers[] = [];
 	orgStructureId: string | '';
 	modal: NgbActiveModal;
+	modalSchema: ModalWrapper = {
+		title: !this.currentFinalApprovers.length
+			? 'settings.org_structure.unit.add_extra_approvers'
+			: 'settings.org_structure.unit.edit_extra_approvers',
+		submitLabel: 'others.ok',
+	};
 
 	constructor(
 		public activeModal: NgbActiveModal,

@@ -1,0 +1,7 @@
+@import '../variables-v2';
+
+@for $i from 0 to 11 {
+	.p-#{$i} {
+		padding: $i + rem !important;
+	}
+}

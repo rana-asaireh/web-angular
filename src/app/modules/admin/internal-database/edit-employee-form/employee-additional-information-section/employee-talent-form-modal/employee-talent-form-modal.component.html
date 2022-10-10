@@ -1,7 +1,7 @@
 <div class="bg-white py-3 px-4 overflow-auto w-100">
 	<div class="d-flex justify-content-between p-3 align-items-center">
 		<h1 class="fs-20 font-weight-bold">{{ 'internal_database.key_talents' | translate }}</h1>
-		<hyr-button icon="close" classes="modal-close" (clicked)="modal.dismiss(false)"></hyr-button>
+		<hyr-button type="btn-outline-primary" icon="close" (clicked)="modal.dismiss(false)"></hyr-button>
 	</div>
 	<hr />
 	<div class="row mb-2">
@@ -37,28 +37,10 @@
 	</div>
 	<hr />
 	<div class="d-flex justify-content-end">
-		<hyr-button
-			classes="btn-outline-primary mr-2 px-4"
-			label="others.reset"
-			(clicked)="resetTalentForm()"
-		></hyr-button>
-		<hyr-button
-			classes="btn-outline-primary mr-2 px-4"
-			label="others.close"
-			(clicked)="modal.dismiss(false)"
-		></hyr-button>
-		<hyr-button
-			*ngIf="!selectedItemForEdit"
-			classes="btn-primary"
-			label="others.add"
-			(clicked)="onAddItem()"
-		></hyr-button>
-		<hyr-button
-			*ngIf="selectedItemForEdit"
-			classes="btn-primary"
-			label="others.update"
-			(clicked)="onUpdateSelectedItem()"
-		></hyr-button>
+		<hyr-button label="others.reset" (clicked)="resetTalentForm()"></hyr-button>
+		<hyr-button label="others.close" (clicked)="modal.dismiss(false)"></hyr-button>
+		<hyr-button *ngIf="!selectedItemForEdit" label="others.add" (clicked)="onAddItem()"></hyr-button>
+		<hyr-button *ngIf="selectedItemForEdit" label="others.update" (clicked)="onUpdateSelectedItem()"></hyr-button>
 	</div>
 	<div class="fs-12 text-danger my-1" *ngIf="formEmpty">
 		{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}

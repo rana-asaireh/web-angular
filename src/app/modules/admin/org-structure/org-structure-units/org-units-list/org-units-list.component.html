@@ -11,9 +11,9 @@
 			<hyr-logo *ngIf="this.orgStructure" [logoUrl]="this.orgStructure?.logo"></hyr-logo>
 			<div class="mx-1">
 				<hyr-button
+					type="btn-outline-primary"
 					[routerLink]="'/admin/org-structure/update/' + orgStructureId"
 					icon="create"
-					classes="w-100 fs-12 px-1 light-shadow text-primary"
 					*ngIf="canUpdate"
 				>
 				</hyr-button>
@@ -24,17 +24,13 @@
 		{{ 'settings.org_structure.organization' | translate: orgStructure }}
 		<div class="d-flex flex-wrap mt-2 mt-md-0">
 			<hyr-button
-				type="button"
 				class="mx-2"
-				classes="btn-primary"
 				label="settings.org_structure.unit.add_extra_approvers"
 				(clicked)="openExtraApproversPopup()"
 				*ngIf="canUpdate && units?.docs?.length"
 			>
 			</hyr-button>
 			<hyr-button
-				type="button"
-				classes="btn-primary"
 				label="settings.org_structure.unit.create_new"
 				(clicked)="openCreateOrgUnitPopup()"
 				*ngIf="canUpdate"

@@ -26,16 +26,12 @@
 	<div class="d-flex">
 		<hyr-button
 			(clicked)="back()"
-			classes="btn-outline-primary px-4"
-			type="button"
 			label="others.previous"
 			[disabled]="isSubmitDisabled"
 			*ngIf="activeStepNumber"
 		></hyr-button>
 		<hyr-button
 			(clicked)="submit()"
-			classes="btn-primary px-4 mx-2"
-			type="button"
 			[disabled]="isSubmitDisabled"
 			[label]="stepsCount === activeStepNumber + 1 ? 'others.submit' : 'others.next'"
 		></hyr-button>

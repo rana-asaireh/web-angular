@@ -14,6 +14,7 @@ import * as Excel from 'exceljs';
 import { BULK_UPLOAD_SHEET_NAME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { BULK_JOB_POST_IMPORT_TYPE } from '@shared/constants/jobs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-job-post-import-modal',
@@ -46,6 +47,10 @@ export class JobPostImportModalComponent implements OnInit {
 	bulkJobPosts!: FileUpload;
 	jobsList: any[] = [];
 	errorsList: any[] = [];
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.import_jobs_modal_title',
+		submitLabel: 'others.import',
+	};
 
 	constructor(
 		private inputsService: InputsGeneratorService,

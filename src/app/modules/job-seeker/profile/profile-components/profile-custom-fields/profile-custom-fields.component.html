@@ -72,14 +72,12 @@
 							alt="profile image"
 						/>
 						<hyr-button
-							type="button"
 							(clicked)="downloadFile(profileData.custom_fields[field.key])"
 							*ngIf="
 								field.type === inputBuilderTypes.UPLOAD &&
 								profileData.custom_fields[field.key] &&
 								!isImage(profileData.custom_fields[field.key])
 							"
-							classes="btn-primary text-capitalize py-0 px-2 mt-1"
 							label="{{ 'others.get_file' | translate }}"
 						>
 						</hyr-button>
@@ -168,7 +166,6 @@
 									alt="profile image"
 								/>
 								<hyr-button
-									type="button"
 									(clicked)="
 										downloadFile(
 											profileData.custom_fields[field.key][compositeIndex][compositeField.key]
@@ -181,7 +178,6 @@
 											profileData.custom_fields[field.key][compositeIndex][compositeField.key]
 										)
 									"
-									classes="btn-primary text-capitalize py-0 px-2 mt-1 mb-3"
 									label="{{ 'others.get_file' | translate }}"
 								>
 								</hyr-button>
@@ -190,10 +186,8 @@
 					</div>
 				</div>
 				<hyr-button
-					type="button"
+					type="btn-outline-primary"
 					icon="edit"
-					classes="px-1 rounded btn-sm btn-outline-primary"
-					font="fs-16"
 					*ngIf="editable"
 					(clicked)="editCustomField(section, sectionIndex, fieldIndex, field)"
 				></hyr-button>

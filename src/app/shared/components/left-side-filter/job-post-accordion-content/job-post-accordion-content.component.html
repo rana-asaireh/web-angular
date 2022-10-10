@@ -92,8 +92,6 @@
 					</div>
 				</div>
 				<hyr-button
-					type="button"
-					classes="btn text-headings p-0 mx-n1"
 					(clicked)="child.showMore = !child.showMore"
 					*ngIf="child.children.length > (child.itemLimit || itemLimit)"
 					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
@@ -154,8 +152,6 @@
 		</div>
 	</div>
 	<hyr-button
-		type="button"
-		classes="btn-link text-headings p-0 mx-n1"
 		(clicked)="toggleShowMore()"
 		*ngIf="section.children.length > itemLimit"
 		[label]="showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"

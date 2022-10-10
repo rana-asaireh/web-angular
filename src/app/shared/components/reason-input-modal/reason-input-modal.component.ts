@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { USER_TYPES } from '@shared/constants/users';
 import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-reason-input-modal',
@@ -30,6 +31,11 @@ export class ReasonInputModalComponent implements OnInit {
 	@Input() enableNotifyCandidate = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	modalSchema: ModalWrapper = {
+		title: this.config.labels.modalTitle,
+		submitLabel: this.config.labels.confirmButtonLabel,
+		isCloseButtonShown: false,
+	};
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
 	emailTemplate: EmailTemplate = {

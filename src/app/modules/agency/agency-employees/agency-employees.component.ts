@@ -72,6 +72,7 @@ export class AgencyEmployeesComponent implements OnInit {
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {
 		const ref = this.modalService.open(EmployeeFormModalComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		ref.componentInstance.agencyId = this.agencyId;
 		ref.componentInstance.employee = employee;

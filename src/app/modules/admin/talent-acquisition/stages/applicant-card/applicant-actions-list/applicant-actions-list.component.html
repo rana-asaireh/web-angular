@@ -4,7 +4,6 @@
 			*ngIf="item.isAllowed"
 			[icon]="item.icon"
 			[disabled]="!item.isAllowed"
-			classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
 			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
 			[ngbTooltip]="item.title | translate"
 		></hyr-button>
@@ -95,12 +94,7 @@
 	<ng-template #viewDocumentsModal>
 		<hyr-application-documents [applicationId]="applicantData._id"></hyr-application-documents>
 		<div class="modal-footer justify-content-right">
-			<hyr-button
-				type="button"
-				classes="btn-outline-primary"
-				label="others.cancel"
-				(clicked)="closeViewDocumentsModal()"
-			></hyr-button>
+			<hyr-button label="others.cancel" (clicked)="closeViewDocumentsModal()"></hyr-button>
 		</div>
 	</ng-template>
 

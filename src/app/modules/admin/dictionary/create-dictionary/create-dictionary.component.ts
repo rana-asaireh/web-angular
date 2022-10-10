@@ -5,6 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-create-dictionary',
@@ -20,17 +21,21 @@ export class CreateDictionaryComponent implements OnInit {
 		key: 'key',
 		label: 'settings.dictionary.key',
 		placeholder: '',
-		config: { isReadOnly: false },
+		config: { isDisabled: false },
 		validation: { required: true },
 	});
+	modalSchema: ModalWrapper = {};
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.modalSchema.title = this.formValue
+			? 'settings.dictionary.edit_dictionary'
+			: 'settings.dictionary.add_new_dictionary';
 		this.generateForm();
 		if (this.formValue && this.key.config) {
 			this.form.patchValue(this.formValue);
-			this.key.config.isReadOnly = true;
+			this.key.config.isDisabled = true;
 		}
 	}
 

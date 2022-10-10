@@ -44,8 +44,6 @@
 			<div class="d-md-flex col-12 justify-content-md-end">
 				<hyr-button
 					[label]="action === 'create' ? 'settings.survey.create' : 'settings.survey.update'"
-					classes="btn-primary mt-2 px-3"
-					type="button"
 					(clicked)="onSubmit()"
 					*ngIf="canCreate || canUpdate"
 				>
@@ -53,8 +51,6 @@
 
 				<hyr-button
 					label="settings.survey.survey_preview"
-					classes="btn-primary mt-2 px-3 ml-md-2"
-					type="button"
 					(clicked)="previewSurvey()"
 					*ngIf="criteriaFormsList.categories.length"
 				>

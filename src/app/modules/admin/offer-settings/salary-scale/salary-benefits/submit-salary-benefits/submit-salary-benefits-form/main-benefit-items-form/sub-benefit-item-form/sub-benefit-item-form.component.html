@@ -24,21 +24,10 @@
 			></hyr-form-input>
 		</div>
 		<div class="w-auto mt-4 pt-2">
-			<hyr-button
-				icon="delete_outline"
-				classes="btn-outline-danger p-1 fs-33"
-				type="button"
-				(clicked)="removeSubBenefit(index)"
-			>
+			<hyr-button type="btn-outline-primary" icon="delete_outline" (clicked)="removeSubBenefit(index)">
 			</hyr-button>
 		</div>
 	</div>
 
-	<hyr-button
-		label="settings.offer_settings.add_sub_benefit"
-		classes="btn-outline-primary btn-sm px-1 fs-12 w-auto"
-		type="button"
-		(clicked)="addNewSubBenefitForm()"
-	>
-	</hyr-button>
+	<hyr-button label="settings.offer_settings.add_sub_benefit" (clicked)="addNewSubBenefitForm()"> </hyr-button>
 </div>

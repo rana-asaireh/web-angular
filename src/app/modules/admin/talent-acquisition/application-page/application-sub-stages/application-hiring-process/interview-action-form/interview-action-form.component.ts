@@ -194,6 +194,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	doActionOnInterview(): void {
 		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
 			size: 'lg',
+			centered: true,
 		});
 		modalReference.componentInstance.modalHeader = this.translateService.instant(
 			'job_seeker.accept_reject_interview_title',
@@ -399,7 +400,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				pattern: URL_REGEX,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.interviewPassCode = new TextBox({
@@ -413,7 +414,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -493,7 +494,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 1,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.meetingLinkType = new Radio({
