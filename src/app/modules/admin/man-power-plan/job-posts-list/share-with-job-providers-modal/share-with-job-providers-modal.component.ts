@@ -55,6 +55,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.getJobPostingProviders();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.socialMediaSettings = settings.social_media;
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
 	}
