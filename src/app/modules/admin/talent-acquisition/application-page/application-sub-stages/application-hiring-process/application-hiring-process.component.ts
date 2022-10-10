@@ -144,18 +144,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 				this.stageToView = currentStage;
 			}
+			this.getInterviewSlotDetails();
 			this.canShowAddSurveysButton();
-			if (this.application?.interview_slot) {
-				const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
-					? (this.application.interview_slot as Slot)?._id
-					: (this.application.interview_slot as string);
-				this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
-					if (!data.docs?.length) {
-						return;
-					}
-					this.interviewSlot = data.docs[0] as InterviewSlotGET;
-				});
-			}
 			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
@@ -164,6 +154,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
+		}
+	}
+
+	getInterviewSlotDetails(): void {
+		if (this.application?.interview_slot) {
+			const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
+				? (this.application.interview_slot as Slot)?._id
+				: (this.application.interview_slot as string);
+			this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
+				if (!data.docs?.length) {
+					return;
+				}
+				this.interviewSlot = data.docs[0] as InterviewSlotGET;
+			});
+		} else {
+			this.hasActiveInterview = false;
 		}
 	}
 
@@ -234,6 +240,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)
 			) {
 				this.isInterviewActionVisible = true;
+				this.getInterviewSlotDetails();
 				// load the active interview and its evaluation results
 				this.loadActiveInterviewAndEvaluationResults(
 					this.application._id,
