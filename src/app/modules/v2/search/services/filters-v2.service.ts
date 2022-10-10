@@ -137,18 +137,16 @@ export class FiltersV2Service {
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
 		this.pagination.page = 1;
-		if (searchQuery.value) {
-			this.router.navigate([], {
-				relativeTo: this.route,
-				queryParams:
-					searchQuery.type === this.queryKeyTypes.RANGE
-						? { ...searchQuery.value }
-						: { [searchQuery.key]: searchQuery.value },
-				queryParamsHandling: 'merge',
-				skipLocationChange: false,
-				replaceUrl: true,
-			});
-		}
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams:
+				searchQuery.type === this.queryKeyTypes.RANGE
+					? { ...searchQuery.value }
+					: { [searchQuery.key]: searchQuery.value },
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	resetFilters(event: FormGroup): void {
@@ -207,8 +205,8 @@ export class FiltersV2Service {
 	}
 
 	/* This function is used to hide sections and sections options based on website settings keys */
-	hideSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput) {
-		if (Object.keys(websiteSettings).length && section.filterConfig?.checkForWebsiteSettingKeys) {
+	canShowSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput) {
+		if (Object.keys(websiteSettings).length) {
 			if (section.options?.length) {
 				const newOptions = section.options.filter(data => {
 					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
