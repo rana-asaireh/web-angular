@@ -529,7 +529,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	uncheckNotifyCandidateCheckBox: DynamicInput = {
-		key: 'notify_candidate_default_false',
+		key: 'notify_candidate',
 		label: 'technical_settings.uncheck_notify_candidate_checkbox',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
@@ -678,7 +678,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
-			formValue.notify_candidate_default_false = websiteSettings.notify_candidate_default_false;
+			formValue.notify_candidate = websiteSettings.notify_candidate;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -861,7 +861,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
-				notify_candidate_default_false: this.formGroup.value.notify_candidate_default_false,
+				notify_candidate: this.formGroup.value.notify_candidate,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
