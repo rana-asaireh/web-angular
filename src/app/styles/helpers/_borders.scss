@@ -1,0 +1,25 @@
+@import 'src/app/styles/variables.scss';
+
+.border {
+	border: $border-width solid var(--border-color);
+}
+
+.border-top {
+	border-top: $border-width solid var(--border-color);
+}
+
+.border-right {
+	border-right: $border-width solid var(--border-color);
+}
+
+.border-bottom {
+	border-bottom: $border-width solid var(--border-color);
+}
+
+.border-left {
+	border-left: $border-width solid var(--border-color);
+}
+
+.border-dashed {
+	border: $border-width dashed var(--border-color);
+}

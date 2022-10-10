@@ -1,66 +1,66 @@
-@import 'src/app/styles/variables';
-input[readonly] {
-	background-color: #fff;
-	height: 40px;
-}
-.calendar {
-	border: 1px solid #ccc;
-}
+// @import 'src/app/styles/variables';
+// input[readonly] {
+// 	background-color: #fff;
+// 	height: 40px;
+// }
+// .calendar {
+// 	border: 1px solid #ccc;
+// }
 
-::ng-deep {
-	.datepicker-container {
-		.dropdown-menu {
-			box-shadow: $card-box-shadow;
-		}
-		.ngb-dp-header {
-			background-color: var(--primary) !important;
-		}
-		.small {
-			background-color: var(--primary) !important;
-		}
-		.ngb-dp-weekday {
-			color: $white !important;
-		}
-		.btn-link {
-			color: $white !important;
-		}
-		.ngb-dp-month:first-child .ngb-dp-week {
-			padding-left: 0px !important;
-		}
-		.ngb-dp-month:last-child .ngb-dp-week {
-			padding-right: 0px !important;
-		}
-	}
-	ngb-datepicker {
-		width: -moz-fit-content;
-		width: fit-content;
-	}
-}
+// ::ng-deep {
+// 	.datepicker-container {
+// 		.dropdown-menu {
+// 			box-shadow: $card-box-shadow;
+// 		}
+// 		.ngb-dp-header {
+// 			background-color: var(--primary) !important;
+// 		}
+// 		.small {
+// 			background-color: var(--primary) !important;
+// 		}
+// 		.ngb-dp-weekday {
+// 			color: $white !important;
+// 		}
+// 		.btn-link {
+// 			color: $white !important;
+// 		}
+// 		.ngb-dp-month:first-child .ngb-dp-week {
+// 			padding-left: 0px !important;
+// 		}
+// 		.ngb-dp-month:last-child .ngb-dp-week {
+// 			padding-right: 0px !important;
+// 		}
+// 	}
+// 	ngb-datepicker {
+// 		width: -moz-fit-content;
+// 		width: fit-content;
+// 	}
+// }
 
-.daypicker-container {
-	::ng-deep {
-		.ngb-dp-month-name,
-		.ngb-dp-header {
-			display: none;
-		}
-	}
+// .daypicker-container {
+// 	::ng-deep {
+// 		.ngb-dp-month-name,
+// 		.ngb-dp-header {
+// 			display: none;
+// 		}
+// 	}
 
-	.day {
-		text-align: center;
-		padding: 0.185rem 0.25rem;
-		display: inline-block;
-		height: 2rem;
-		width: 2rem;
+// 	.day {
+// 		text-align: center;
+// 		padding: 0.185rem 0.25rem;
+// 		display: inline-block;
+// 		height: 2rem;
+// 		width: 2rem;
 
-		&.range,
-		&:hover {
-			background-color: $light-blue;
-			color: $headings-color;
-		}
+// 		&.range,
+// 		&:hover {
+// 			background-color: $light-blue;
+// 			color: $headings-color;
+// 		}
 
-		&.selected {
-			background-color: var(--primary);
-			color: $white;
-		}
-	}
-}
+// 		&.selected {
+// 			background-color: var(--primary);
+// 			color: $white;
+// 		}
+// 	}
+// }

@@ -1,143 +1,143 @@
-//@import 'src/app/styles/variables';
-//
-///*reset and customize file uploader*/
-//.uploader-wrapper {
-//	height: initial;
-//	max-width: 130px;
-//}
-//
-//.file-placeholder {
-//	height: 120px;
-//	width: 120px;
-//	text-align: center;
-//	text-transform: capitalize;
-//}
-//.progress {
-//	width: 120px;
-//	height: 8px;
-//}
-//.remove-btn {
-//	position: absolute;
-//	z-index: 2;
-//	cursor: pointer;
-//	top: 0;
-//	left: 0;
-//}
-//.material-icons {
-//	font-size: inherit !important;
-//}
-//
-//.as-button {
-//	::ng-deep {
-//		.file-drop-wrapper {
-//			padding-top: 0 !important;
-//		}
-//		#dropZone {
-//			padding: 0 !important;
-//		}
-//		file-drop {
-//			margin-bottom: 0 !important;
-//		}
-//	}
-//}
-//
-//::ng-deep {
-//	.other-preview-thumbnail {
-//		width: 126px !important;
-//		height: 126px !important;
-//		&.pdf {
-//			width: 126px !important;
-//			height: 126px !important;
-//		}
-//	}
-//	.lg-thumb {
-//		.other-preview-thumbnail {
-//			width: 126px !important;
-//			height: 126px !important;
-//			&.pdf {
-//				width: 126px !important;
-//				height: 126px !important;
-//			}
-//		}
-//	}
-//	.file-preview-description {
-//		display: none !important;
-//
-//		* {
-//			font-size: inherit !important;
-//		}
-//	}
-//	.single {
-//		.file-upload-percentage,
-//		.file-preview-actions {
-//			display: none !important;
-//		}
-//		.file-upload-error-wrapper {
-//			background: none !important;
-//		}
-//		.img-preview-thumbnail {
-//			height: 126px !important;
-//			width: 126px !important;
-//			display: flex;
-//			justify-content: center;
-//			align-items: center;
-//			padding: 1rem;
-//			border: 1px solid $border-color;
-//			img {
-//				width: auto !important;
-//				height: auto !important;
-//				max-width: 100% !important;
-//				max-height: 100% !important;
-//			}
-//		}
-//	}
-//	.file-upload-progress-bar-wrapper {
-//		display: none;
-//	}
-//	.file-drop-wrapper {
-//		padding-top: 5px !important;
-//	}
-//	file-preview-container,
-//	.file-drop-wrapper {
-//		background: none !important;
-//	}
-//	file-preview-item,
-//	file-drop {
-//		padding: 0 !important;
-//		margin-bottom: 4px !important;
-//		border: none !important;
-//		overflow: hidden;
-//	}
-//	.file-preview-actions {
-//		margin: 0 10px;
-//	}
-//	#dropZone {
-//		background: none !important;
-//		border: none !important;
-//		padding: 2px !important;
-//	}
-//}
-//.file-upload-component {
-//	min-width: 130px;
-//}
-//:host-context([dir='rtl']) {
-//	.file-upload-component {
-//		.remove-btn {
-//			left: auto;
-//		}
-//	}
-//}
-//
-//.read-only {
-//	::ng-deep {
-//		.file-drop-wrapper {
-//			pointer-events: none !important;
-//		}
-//		#dropZone {
-//			pointer-events: none !important;
-//		}
-//		file-drop {
-//			pointer-events: none !important;
-//		}
-//	}
-//}
+// @import 'src/app/styles/variables';
+
+// /*reset and customize file uploader*/
+// .uploader-wrapper {
+// 	height: initial;
+// 	max-width: 130px;
+// }
+
+// .file-placeholder {
+// 	height: 120px;
+// 	width: 120px;
+// 	text-align: center;
+// 	text-transform: capitalize;
+// }
+// .progress {
+// 	width: 120px;
+// 	height: 8px;
+// }
+// .remove-btn {
+// 	position: absolute;
+// 	z-index: 2;
+// 	cursor: pointer;
+// 	top: 0;
+// 	left: 0;
+// }
+// .material-icons {
+// 	font-size: inherit !important;
+// }
+
+// .as-button {
+// 	::ng-deep {
+// 		.file-drop-wrapper {
+// 			padding-top: 0 !important;
+// 		}
+// 		#dropZone {
+// 			padding: 0 !important;
+// 		}
+// 		file-drop {
+// 			margin-bottom: 0 !important;
+// 		}
+// 	}
+// }
+
+// ::ng-deep {
+// 	.other-preview-thumbnail {
+// 		width: 126px !important;
+// 		height: 126px !important;
+// 		&.pdf {
+// 			width: 126px !important;
+// 			height: 126px !important;
+// 		}
+// 	}
+// 	.lg-thumb {
+// 		.other-preview-thumbnail {
+// 			width: 126px !important;
+// 			height: 126px !important;
+// 			&.pdf {
+// 				width: 126px !important;
+// 				height: 126px !important;
+// 			}
+// 		}
+// 	}
+// 	.file-preview-description {
+// 		display: none !important;
+
+// 		* {
+// 			font-size: inherit !important;
+// 		}
+// 	}
+// 	.single {
+// 		.file-upload-percentage,
+// 		.file-preview-actions {
+// 			display: none !important;
+// 		}
+// 		.file-upload-error-wrapper {
+// 			background: none !important;
+// 		}
+// 		.img-preview-thumbnail {
+// 			height: 126px !important;
+// 			width: 126px !important;
+// 			display: flex;
+// 			justify-content: center;
+// 			align-items: center;
+// 			padding: 1rem;
+// 			border: 1px solid $border-color;
+// 			img {
+// 				width: auto !important;
+// 				height: auto !important;
+// 				max-width: 100% !important;
+// 				max-height: 100% !important;
+// 			}
+// 		}
+// 	}
+// 	.file-upload-progress-bar-wrapper {
+// 		display: none;
+// 	}
+// 	.file-drop-wrapper {
+// 		padding-top: 5px !important;
+// 	}
+// 	file-preview-container,
+// 	.file-drop-wrapper {
+// 		background: none !important;
+// 	}
+// 	file-preview-item,
+// 	file-drop {
+// 		padding: 0 !important;
+// 		margin-bottom: 4px !important;
+// 		border: none !important;
+// 		overflow: hidden;
+// 	}
+// 	.file-preview-actions {
+// 		margin: 0 10px;
+// 	}
+// 	#dropZone {
+// 		background: none !important;
+// 		border: none !important;
+// 		padding: 2px !important;
+// 	}
+// }
+// .file-upload-component {
+// 	min-width: 130px;
+// }
+// :host-context([dir='rtl']) {
+// 	.file-upload-component {
+// 		.remove-btn {
+// 			left: auto;
+// 		}
+// 	}
+// }
+
+// .read-only {
+// 	::ng-deep {
+// 		.file-drop-wrapper {
+// 			pointer-events: none !important;
+// 		}
+// 		#dropZone {
+// 			pointer-events: none !important;
+// 		}
+// 		file-drop {
+// 			pointer-events: none !important;
+// 		}
+// 	}
+// }
