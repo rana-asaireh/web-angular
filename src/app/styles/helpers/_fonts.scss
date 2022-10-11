@@ -1,0 +1,7 @@
+@import '../variables.scss';
+/* TODO: px to rem*/
+@for $i from 8 to 66 {
+	.fs-#{$i} {
+		font-size: $i + px !important;
+	}
+}

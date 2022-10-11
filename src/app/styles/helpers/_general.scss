@@ -1,0 +1,52 @@
+@import '../variables.scss';
+
+// Overflow
+.overflow-y-auto {
+	overflow-y: auto;
+}
+
+.overflow-x-auto {
+	overflow-x: auto;
+}
+
+.overflow-y-hidden {
+	overflow-y: hidden;
+}
+
+.overflow-x-hidden {
+	overflow-x: hidden;
+}
+.ltr {
+	direction: ltr;
+}
+
+//Cursor
+.cursor-pointer {
+	cursor: pointer;
+}
+.cursor-move {
+	cursor: move;
+}
+
+.cursor-select {
+	cursor: auto;
+}
+
+//Print
+.print-only {
+	display: none;
+}
+
+@media print {
+	.hide-on-print {
+		display: none !important;
+	}
+
+	.print-only {
+		display: block !important;
+	}
+}
+
+.fit-height-content {
+	height: fit-content;
+}
