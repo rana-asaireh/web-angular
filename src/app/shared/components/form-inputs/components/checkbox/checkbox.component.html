@@ -137,7 +137,7 @@
 				<span *ngIf="!input?.config?.translationsPrefix">
 					{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 				</span>
-				<span class="text-primary" *ngIf="checkBox?.secondary_label">
+				<span class="text-primary" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
 					({{ checkBox.secondary_label | translate }})
 				</span>
 			</span>

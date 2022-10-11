@@ -83,7 +83,7 @@ export class JobTemplateService {
 					if (rows.length) {
 						this.validateBulkCvs(rows).subscribe(
 							() => {
-								subject.next(false);
+								subject.next(true);
 								this.toastService.show(
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
