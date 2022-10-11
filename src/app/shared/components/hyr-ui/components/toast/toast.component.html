@@ -1,0 +1,35 @@
+<ngb-toast
+	*ngFor="let toast of toastService.toasts"
+	class="mr-3 mt-2 ml-auto shadow-lg"
+	[class]="toast.classname"
+	[delay]="toast.delay || 5000"
+	(hidden)="toastService.remove(toast)"
+	[autohide]="toast.autohide"
+	(mouseenter)="toast.autohide = false"
+	(mouseleave)="toast.autohide = true"
+	(hide)="toast.autohide = true"
+>
+	<ng-template [ngIf]="toast.html" [ngIfElse]="text">
+		<div class="toast-content d-flex justify-content-center align-items-center">
+			<div class="d-flex justify-content-center align-items-center fs-16" [innerHTML]="toast.textOrTpl"></div>
+			<hyr-button
+				class="ml-4"
+				curve="rounded-circle-sm"
+				(clicked)="toastService.remove(toast)"
+				type="btn-light"
+				icon="ri-close-line"
+			></hyr-button></div
+	></ng-template>
+
+	<ng-template #text
+		><div class="toast-content d-flex justify-content-center align-items-center fs-16">
+			{{ toast.textOrTpl | translate }}
+			<hyr-button
+				class="ml-4"
+				curve="rounded-circle-sm"
+				type="btn-light"
+				(clicked)="toastService.remove(toast)"
+				icon="ri-close-line"
+			></hyr-button></div
+	></ng-template>
+</ngb-toast>

@@ -18,7 +18,6 @@ $theme-colors: () !default;
 
 $theme-colors: map-merge(
 	(
-		'khaled': red,
 		'primary': $primary,
 		'success': $success,
 		'warning': $warning,
@@ -43,6 +42,9 @@ $border-width: 1px;
 //Fonts
 $font-family: 'Roboto';
 $font-family-base: 'Roboto';
+
+//z-index
+$zindex-modal: 1055;
 
 //breakpoints
 $grid-breakpoints: (
