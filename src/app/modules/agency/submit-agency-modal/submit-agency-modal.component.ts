@@ -118,7 +118,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 			this.modalSchema.submitLabel = 'others.update';
 			this.fillFormValues();
 			if (this.email.config) {
-				this.email.config.isReadOnly = true;
+				this.email.config.isDisabled = true;
 			}
 		} else {
 			this.initializeForm();

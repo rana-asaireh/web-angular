@@ -400,7 +400,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				pattern: URL_REGEX,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.interviewPassCode = new TextBox({
@@ -414,7 +414,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -494,7 +494,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 1,
 			},
 			config: {
-				isReadOnly: !this.editableMode,
+				isDisabled: !this.editableMode,
 			},
 		});
 		this.meetingLinkType = new Radio({

@@ -35,7 +35,7 @@ export class FixedMonthlyCashFormComponent implements OnInit {
 		label: 'internal_database.fixed_monthly_cash',
 		type: 'number',
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			description: 'internal_database.fixed_monthly_cash_description',
 		},
 		validation: { min: 0 },

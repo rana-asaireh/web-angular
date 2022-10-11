@@ -21,7 +21,7 @@ export class CreateDictionaryComponent implements OnInit {
 		key: 'key',
 		label: 'settings.dictionary.key',
 		placeholder: '',
-		config: { isReadOnly: false },
+		config: { isDisabled: false },
 		validation: { required: true },
 	});
 	modalSchema: ModalWrapper = {};
@@ -35,7 +35,7 @@ export class CreateDictionaryComponent implements OnInit {
 		this.generateForm();
 		if (this.formValue && this.key.config) {
 			this.form.patchValue(this.formValue);
-			this.key.config.isReadOnly = true;
+			this.key.config.isDisabled = true;
 		}
 	}
 

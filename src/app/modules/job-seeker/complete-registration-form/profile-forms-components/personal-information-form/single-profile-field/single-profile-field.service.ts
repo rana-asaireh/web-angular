@@ -100,7 +100,7 @@ export class SingleProfileFieldService {
 					required: validations?.exists,
 				},
 				config: {
-					isReadOnly: false,
+					isDisabled: false,
 				},
 			});
 		}

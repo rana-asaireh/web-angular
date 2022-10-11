@@ -1,8 +1,8 @@
 <div *ngIf="!fGroupName" class="textbox-wrapper">
 	<div class="input-group" [formGroup]="form">
 		<input
-			class="form-control"
-			[readOnly]="input.config?.isReadOnly"
+			[ngClass]="[input.config?.textInputSize || 'form-control', 'shadow-none']"
+			[attr.disabled]="input.config?.isDisabled"
 			[name]="input.key"
 			autocomplete="off"
 			[type]="input['type'] || 'text'"
