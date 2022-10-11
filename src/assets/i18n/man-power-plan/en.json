@@ -301,6 +301,7 @@
         "requisition_type": "Requisition Type",
         "additional_information": "Additional Information",
         "targeted_org_structures": "Targeted organization structure",
-        "both":"Both"
+        "both":"Both",
+        "contract_type":"Contract Type"
     }
 }

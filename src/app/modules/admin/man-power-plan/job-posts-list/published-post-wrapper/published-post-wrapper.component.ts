@@ -79,6 +79,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				);
 				this.jobPostsList = response.responseData;
 				this.filters = response.filters;
+				console.log(this.filters);
 				this.postCount = data?.hits?.total?.value;
 				this.fillFilterSections();
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);

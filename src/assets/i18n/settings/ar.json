@@ -242,7 +242,7 @@
         "rejection_reasons": "أسباب الرفض",
         "hospitals": "المستشفيات",
         "email": "الإيميل",
-        "contract_type":"نوع العقد"
+        "contract_types":"نوع العقود"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",

@@ -249,7 +249,7 @@
         "rejection_reasons": "Rejection Reasons",
         "hospitals": "Hospitals",
         "email": "Email",
-        "contract_type":"Contract Type"
+        "contract_types":"Contract Types"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",

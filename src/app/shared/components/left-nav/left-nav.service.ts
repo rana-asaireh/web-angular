@@ -345,8 +345,8 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.contract_type',
-										link: '',
+										title: 'settings.dropdown_values.contract_types',
+										link: '/admin/dropdown-values/job-post/contract-types',
 										hasPermission: true,
 									},
 								],

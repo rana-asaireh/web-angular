@@ -205,6 +205,7 @@ export class JobPostSubmitService {
 				}),
 				...(formData.certificates && { certifications: formData.certificates }),
 				...(formData.age_group && { age_group: formData.age_group }),
+				contract_type: formData.contract_type,
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -341,6 +342,8 @@ export class JobPostSubmitService {
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
+					contract_type: jobPost.extra_details.contract_type._id,
+					contract_typeItem: jobPost.extra_details.contract_type,
 			  }
 			: null;
 		const preferable = jobPost.preferable

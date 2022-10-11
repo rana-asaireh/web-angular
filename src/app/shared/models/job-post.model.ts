@@ -273,6 +273,7 @@ export interface ExtraDetailsPopulated {
 	certifications?: DropdownItem[];
 	similar_job_titles?: string[];
 	similar_majors?: string[];
+	contract_type: DropdownItem;
 }
 
 export interface PreferablePopulated {

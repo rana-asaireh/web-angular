@@ -729,6 +729,35 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				classes: 'd-flex align-content-center mt-4',
 			},
 		},
+		{
+			classes: 'col-md-6 mb-3',
+			key: 'contract_type',
+			label: 'contract_type',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
+				this.loadContractTypes(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
+					return;
+				}
+				if (this.contractTypesInfo.contractTypeList.nextPage) {
+					field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
+					this.loadContractTypes(
+						this.contractTypesInfo.contractTypeList.nextPage,
+						true,
+						this.contractTypesInfo.term,
+					);
+				}
+			},
+			lastRequestedPage: 0,
+			lastScroll: 0,
+			validation: {
+				required: true,
+			},
+		},
 	];
 	internalHiringFields: JobPostField[] = [
 		{
@@ -868,6 +897,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructureLevelsObj: any = {};
 	stageList!: Stage[];
 	registrationForms: RegistrationForm[] = [];
+	contractTypesInfo!: { contractTypeList: List; term: string };
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -983,6 +1013,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
 			this.loadJobQuestionGroups();
+		},
+		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
+			this.loadContractTypes(1, false);
 		},
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
@@ -1413,6 +1446,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
+					console.log(fieldObject);
 					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
 				}
 			});
@@ -2464,13 +2498,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadContractTypes(page: number, keepOldValues: boolean, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.contract_types,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				console.log('mm', response);
+				this.contractTypesInfo = { contractTypeList: response as any, term: term || '' };
+				this.populateDropdownValues(response, 'contract_type', keepOldValues);
+			});
+	}
+
 	get benefitsFormGroup(): FormGroup {
 		return this.form.controls.benefitsFormGroup as FormGroup;
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
 		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
-
+		console.log(field);
 		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
@@ -2527,6 +2575,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
 		const fieldValue = this.form.value[fieldName];
+		console.log('form intial value', this.formInitialValue);
+		console.log(fieldName, this.formInitialValue?.[fieldName + 'Item']);
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {

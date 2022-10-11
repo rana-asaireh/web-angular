@@ -529,7 +529,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	enableVisibilityOfContractType: DynamicInput = {
-		key: 'show_org_contract_type',
+		key: 'contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
