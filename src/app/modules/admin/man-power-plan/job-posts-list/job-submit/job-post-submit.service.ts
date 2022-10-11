@@ -205,7 +205,7 @@ export class JobPostSubmitService {
 				}),
 				...(formData.certificates && { certifications: formData.certificates }),
 				...(formData.age_group && { age_group: formData.age_group }),
-				contract_type: formData.contract_type,
+				...(formData.contract_type && { contract_type: formData.contract_type }),
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,

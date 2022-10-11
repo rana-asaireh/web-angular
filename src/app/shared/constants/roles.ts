@@ -269,9 +269,9 @@ export const ADMIN_ROLES = {
 	ASSESSMENTS_CREATE: 'assessments_create',
 	ASSESSMENTS_UPDATE: 'assessments_update',
 	ASSESSMENTS_DELETE: 'assessments_delete',
-	CONTRACT_TYPES_CREATE: 'contract_types_create',
-	CONTRACT_TYPES_UPDATE: 'contract_types_update',
-	CONTRACT_TYPES_DELETE: 'contract_types_delete',
+	ContractType_CREATE: 'contractType_create',
+	ContractType_UPDATE: 'contractType_update',
+	ContractType_DELETE: 'contractType_delete',
 };
 
 export const FIXED_ROLES = {

@@ -98,6 +98,6 @@
         "company_name":"Company Name",
         "company_website":"Company Website",
         "hide_salary_scale": "Hide salary scale for hiring manager",
-        "enable_visibility_of_contract_type": "Contract Type"
+        "enable_visibility_of_contract_type": "Enable Contract Type"
     }
 }

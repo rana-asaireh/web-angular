@@ -529,7 +529,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	enableVisibilityOfContractType: DynamicInput = {
-		key: 'contract_type',
+		key: 'enable_contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
@@ -681,6 +681,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			formValue.enable_contract_type = websiteSettings.enable_contract_type;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -865,6 +866,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
+				enable_contract_type: this.formGroup.value.enable_contract_type,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -93,7 +93,7 @@
         "company_name":"اسم الشركة",
         "company_website":"موقع الشركة الالكتروني",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
-        "enable_visibility_of_contract_type": "نوع العقد"
+        "enable_visibility_of_contract_type": "تفعيل نوع العقد"
 
     }
 }

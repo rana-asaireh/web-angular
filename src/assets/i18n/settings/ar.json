@@ -675,7 +675,11 @@
         "exportableFields": "حقول قابلة للتصدير",
         "exportableFields_list": "قائمة الحقول قابلة للتصدير",
         "exportableFields_create": "انشاء الحقول قابلة للتصدير",
-        "exportableFields_update": "تحديث الحقول قابلة للتصدير"
+        "exportableFields_update": "تحديث الحقول قابلة للتصدير",
+        "contractType":"نوع العقود",
+        "contractType_create":"انشاء نوع العقود",
+        "contractType_update":"تحديث نوع العقود",
+        "contractType_delete":" حذف نوع العقود"
     },
     "survey": {
         "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

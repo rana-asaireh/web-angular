@@ -729,35 +729,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				classes: 'd-flex align-content-center mt-4',
 			},
 		},
-		{
-			classes: 'col-md-6 mb-3',
-			key: 'contract_type',
-			label: 'contract_type',
-			// its important to define options here so the field take it when you edit on it
-			options: [],
-			dropDownSearch: (event: any, field: JobPostField) => {
-				field.lastRequestedPage = 0;
-				this.loadContractTypes(1, false, event.data.term);
-			},
-			dropdownScrolledToEnd: (field: JobPostField) => {
-				if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
-					return;
-				}
-				if (this.contractTypesInfo.contractTypeList.nextPage) {
-					field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
-					this.loadContractTypes(
-						this.contractTypesInfo.contractTypeList.nextPage,
-						true,
-						this.contractTypesInfo.term,
-					);
-				}
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-			validation: {
-				required: true,
-			},
-		},
 	];
 	internalHiringFields: JobPostField[] = [
 		{
@@ -1107,6 +1078,37 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+			websiteSettings.enable_contract_type
+				? this.extraDetailsFields.push({
+						classes: 'col-md-6 mb-3',
+						key: 'contract_type',
+						label: 'contract_type',
+						// its important to define options here so the field take it when you edit on it
+						options: [],
+						dropDownSearch: (event: any, field: JobPostField) => {
+							field.lastRequestedPage = 0;
+							this.loadContractTypes(1, false, event.data.term);
+						},
+						dropdownScrolledToEnd: (field: JobPostField) => {
+							if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
+								return;
+							}
+							if (this.contractTypesInfo.contractTypeList.nextPage) {
+								field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
+								this.loadContractTypes(
+									this.contractTypesInfo.contractTypeList.nextPage,
+									true,
+									this.contractTypesInfo.term,
+								);
+							}
+						},
+						lastRequestedPage: 0,
+						lastScroll: 0,
+						validation: {
+							required: true,
+						},
+				  })
+				: '';
 		});
 	}
 

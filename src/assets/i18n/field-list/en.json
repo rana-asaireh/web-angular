@@ -223,6 +223,7 @@
         "Institute Name": "Institute Name",
         "Document": "Document",
         "Preferred Currency": "Preferred Currency",
-        "minimum_age_is":"Minimum age is"
+        "minimum_age_is":"Minimum age is",
+        "contract_type":"Contract type"
     }
 }

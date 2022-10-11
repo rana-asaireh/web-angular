@@ -223,6 +223,7 @@
         "Institute Name": "اسم المعهد",
         "Document": "المستند",
         "minimum_age_is":"العمر المسموح هو",
-        "Preferred Currency": "العملة المفضلة"
+        "Preferred Currency": "العملة المفضلة",
+        "contract_type":"نوع العقد"
     }
 }
