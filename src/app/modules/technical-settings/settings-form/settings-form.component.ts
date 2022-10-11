@@ -27,7 +27,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
-import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { SERVICE_PROVIDER_GROUPS, URL_REGEX } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
@@ -857,7 +857,6 @@ export class SettingsFormComponent implements OnInit {
 				this.websiteSettingsService.getWebsiteSettings().subscribe();
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
 		}

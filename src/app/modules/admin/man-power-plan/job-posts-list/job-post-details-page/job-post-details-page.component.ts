@@ -13,7 +13,7 @@ import { Title } from '@angular/platform-browser';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { META_TAGS_NAMES } from '@shared/constants/website-settings';
 
 @Component({
@@ -129,7 +129,6 @@ export class JobPostDetailsPageComponent implements OnInit {
 				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
 					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				});
 				this.router.navigate([`admin/man-power-plan`]);

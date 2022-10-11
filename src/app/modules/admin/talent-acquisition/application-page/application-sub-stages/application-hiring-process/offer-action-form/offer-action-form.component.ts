@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Stage } from '@shared/models/stages.model';
-import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -86,7 +86,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 						this.translationService.instant('talent_acquisition.offer_letter_generated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					if ($event.routing_doc) {
@@ -195,7 +194,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	toastMessage(message: string): void {
 		this.toastService.show(this.translationService.instant(message), {
 			classname: 'bg-success text-light',
-			delay: TOAST_DEFAULT_DELAY,
 		});
 	}
 }

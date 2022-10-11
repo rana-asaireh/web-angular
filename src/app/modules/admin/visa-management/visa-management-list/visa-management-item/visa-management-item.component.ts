@@ -6,7 +6,6 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 import { ToastService } from '@shared/services/toast/toast.service';
 import { VisaManagementService } from '../../service/visa-management.service';
 import { VisaDetailsComponent } from './visa-details/visa-details.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-visa-management-item',
@@ -56,13 +55,13 @@ export class VisaManagementItemComponent implements OnInit {
 			if (restore) {
 				this.toastService.show(
 					this.translateService.instant('settings.visa_management.visa_restored_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			} else {
 				// delete
 				this.toastService.show(
 					this.translateService.instant('settings.visa_management.visa_deleted_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			}
 			this.visaDeleted.emit();

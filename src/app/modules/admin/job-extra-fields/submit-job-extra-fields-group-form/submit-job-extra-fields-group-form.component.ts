@@ -12,7 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { compareObject } from '@shared/utilities/object';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',
@@ -143,7 +143,6 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 					if (fieldExists) {
 						this.toastService.show(this.translateService.instant('settings.extra_fields.cant_add_field'), {
 							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						return;
 					}
@@ -175,7 +174,6 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 						this.translateService.instant('settings.extra_fields.field_deleted_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				}
@@ -197,7 +195,6 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 						this.translateService.instant('settings.extra_fields.extra_field_added_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.action = this.INPUT_ACTION.UPDATE;
@@ -213,7 +210,6 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 						this.translateService.instant('settings.extra_fields.extra_field_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {
@@ -241,14 +237,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 								this.translateService.instant('settings.extra_fields.group_deleted_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						},
 						error => {
 							this.toastService.show(this.translateService.instant(error?.error?.message), {
 								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 						},
 						() => {

@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-change-password',
@@ -36,7 +35,6 @@ export class ChangePasswordComponent implements OnInit {
 					this.isLoading = false;
 					this.toastService.show(this.translate.instant('job_seeker.password_changed_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				},
 				_ => {

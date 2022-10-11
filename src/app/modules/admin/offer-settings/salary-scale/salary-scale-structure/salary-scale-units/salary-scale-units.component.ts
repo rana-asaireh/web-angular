@@ -13,7 +13,7 @@ import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -108,7 +108,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.getSalaryScaleUnitsByLevel();
@@ -130,7 +129,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 					this.salaryScaleService.createSalaryScaleUnits(result).subscribe(() => {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.getSalaryScaleUnitsByLevel();
 					});
@@ -155,7 +153,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 					this.salaryScaleService.updateSalaryScaleUnits(unit._id, result).subscribe(() => {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.getSalaryScaleUnitsByLevel();
 					});

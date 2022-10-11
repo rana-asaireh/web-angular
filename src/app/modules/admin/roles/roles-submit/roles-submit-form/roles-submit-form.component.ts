@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -101,7 +101,7 @@ export class RolesSubmitFormComponent implements OnInit {
 							? 'settings.admin.roles.edited_success_message'
 							: 'settings.admin.roles.created_success_message',
 					),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			},
 			() => {

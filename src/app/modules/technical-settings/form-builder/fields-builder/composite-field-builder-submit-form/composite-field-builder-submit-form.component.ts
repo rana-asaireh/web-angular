@@ -10,7 +10,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -148,7 +148,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 						this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {
@@ -178,7 +177,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 						this.translateService.instant('settings.form_builder.field_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {
@@ -326,7 +324,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.field_deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			})

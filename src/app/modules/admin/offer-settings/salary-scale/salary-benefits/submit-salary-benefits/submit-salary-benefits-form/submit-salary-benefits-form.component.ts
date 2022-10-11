@@ -19,7 +19,7 @@ import { convertNameToVariable } from '@shared/utilities/string';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
-import { SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SALARY_TO_BE_OFFERED } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -293,7 +293,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		allowedVariables.push('${' + SALARY_TO_BE_OFFERED + '}');
 		if (new Set(allowedVariables).size !== allowedVariables.length) {
 			this.toastService.show(this.translateService.instant('settings.offer_settings.duplicate_benefits'), {
-				delay: TOAST_DEFAULT_DELAY,
 				classname: 'bg-danger text-light',
 			});
 			return false;
@@ -333,7 +332,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		if (errors.length) {
 			this.toastService.show(errors.join(', '), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		}
 		return !errors.length;

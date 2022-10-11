@@ -35,7 +35,7 @@ import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-m
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TIME_ZONES, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { TIME_ZONES, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -888,7 +888,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.translateService.instant('talent_acquisition.ends_date_must_greater_than_start_date'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return;
@@ -898,7 +897,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (endTime <= startTime) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}

@@ -24,7 +24,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
@@ -121,7 +121,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 				this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
 					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.reloadJobPost.emit();
 				});

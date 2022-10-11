@@ -14,7 +14,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -118,7 +118,6 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 						this.translateService.instant('settings.job_questions.question_deleted_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				}
@@ -138,7 +137,6 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 						this.translateService.instant('settings.job_questions.questionnaire_added_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {
@@ -156,7 +154,6 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 						this.translateService.instant('settings.job_questions.questionnaire_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					setTimeout(() => {

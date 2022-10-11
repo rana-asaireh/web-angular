@@ -11,7 +11,7 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 import { Language } from '@shared/models/language';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -128,7 +128,6 @@ export class OrgUnitSubmitComponent implements OnInit {
 								this.translate.instant('settings.org_structure.unit.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loading = false;
@@ -145,7 +144,6 @@ export class OrgUnitSubmitComponent implements OnInit {
 								this.translate.instant('settings.org_structure.unit.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loading = false;

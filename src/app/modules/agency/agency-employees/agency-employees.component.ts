@@ -9,7 +9,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -106,7 +106,6 @@ export class AgencyEmployeesComponent implements OnInit {
 							),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.loadEmployees();

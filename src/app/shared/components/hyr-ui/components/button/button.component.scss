@@ -4,13 +4,15 @@
 	font-size: 1.25rem;
 }
 
+/* TODO:: to be enhanced later  */
 .rounded-circle-sm {
-	border-radius: 50% !important;
+	border-radius: 50%;
 	width: 24px;
 	height: 24px;
 	background: rgba(0, 0, 0, 0.2);
 	color: white;
 	border-color: transparent;
+	padding: 0 !important;
 }
 
 // @import 'src/app/styles/variables';

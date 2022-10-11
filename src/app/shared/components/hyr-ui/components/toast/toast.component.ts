@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ToastService } from '../../../../services/toast/toast.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-toasts-container',

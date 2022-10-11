@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -68,7 +68,6 @@ export class SubmitOfferLetterComponent implements OnInit {
 						this.translateService.instant('settings.offer_settings.new_offer_letter_added_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.isLoading = false;
@@ -88,7 +87,6 @@ export class SubmitOfferLetterComponent implements OnInit {
 						this.translateService.instant('settings.offer_settings.offer_letter_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.isLoading = false;

@@ -11,7 +11,7 @@ import { DndDropEvent } from 'ngx-drag-drop';
 import { StagesBuilderService } from '../stages-builder.service';
 import { upperCase } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
@@ -158,7 +158,6 @@ export class StagesBuilderListComponent implements OnInit {
 								: this.translate.instant('settings.stages_builder.deleted_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.loadStages();

@@ -14,7 +14,6 @@ import {
 import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { InternalDatabaseService } from '../service/internal-database.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-edit-employee-form',
@@ -65,7 +64,6 @@ export class EditEmployeeFormComponent implements OnInit {
 		this.internalDatabaseService.updateInternalDatabaseFields(id, payload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('internal_database.employee_updated_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loading = false;
 		});

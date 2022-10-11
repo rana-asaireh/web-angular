@@ -33,7 +33,7 @@ import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { dateToTimeZoneUTC, generateDateObject } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
-import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -316,7 +316,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					.replace('{next_stage}', this.unsuccessfulStage?.name),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.closeModal();
@@ -553,7 +552,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						error => {
 							this.toastService.show(error?.message, {
 								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 						},
 					);
@@ -590,7 +588,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.refreshApplicant.emit();
@@ -812,7 +809,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.translateService.instant('talent_acquisition.you_must_select_a_future_date_and_time'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return;
@@ -830,7 +826,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.translateService.instant('talent_acquisition.invitation_to_assessment_sent'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.loadActiveAssessment(this.application._id, this.currentStage._id);

@@ -9,7 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocationFormComponent } from './location-form/location-form.component';
 import { LocationsService } from './locations.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-locations',
@@ -101,7 +101,7 @@ export class LocationsComponent implements OnInit {
 		this.locationsService.createLocation(locationInformation).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dropdown_values.locations.created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadLocationList(this.pagination.page);
 		});
@@ -112,7 +112,7 @@ export class LocationsComponent implements OnInit {
 		this.locationsService.updateLocation(locationId, locationInformation).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dropdown_values.locations.updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadLocationList(this.pagination.page);
 		});
@@ -136,12 +136,12 @@ export class LocationsComponent implements OnInit {
 					if (restore) {
 						this.toastService.show(
 							this.translateService.instant('settings.dropdown_values.locations.restored_successfully'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 					} else {
 						this.toastService.show(
 							this.translateService.instant('settings.dropdown_values.locations.deleted_successfully'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 					}
 					this.loadLocationList();

@@ -5,7 +5,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
-import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
@@ -64,7 +64,6 @@ export class InterviewService {
 								),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							subscribe.next();

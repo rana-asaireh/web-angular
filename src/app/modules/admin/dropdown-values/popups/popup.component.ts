@@ -9,7 +9,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -162,7 +161,6 @@ export class CreatePopupComponent implements OnInit {
 		if (this.uploadInProgress) {
 			this.toast.show(this.translate.instant('settings.upload_not_done'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}

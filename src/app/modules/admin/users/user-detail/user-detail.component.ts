@@ -17,7 +17,7 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 type actionType = 'edit' | 'create';
@@ -252,7 +252,7 @@ export class UserDetailComponent implements OnInit {
 					() => {
 						this.toastService.show(
 							this.translateService.instant('settings.admin.users.create.user_created_success'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 						this.router.navigate(['/admin/users']);
 					},
@@ -266,7 +266,7 @@ export class UserDetailComponent implements OnInit {
 					(result: User) => {
 						this.toastService.show(
 							this.translateService.instant('settings.admin.users.create.user_updated_success'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 						this.router.navigate(['/admin/users']);
 						this.loading = false;

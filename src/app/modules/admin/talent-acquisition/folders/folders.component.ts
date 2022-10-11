@@ -11,7 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -88,7 +88,6 @@ export class FoldersComponent implements OnInit {
 						this.translateService.instant('talent_acquisition.folder_deleted_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.getFolders(); // reload folders after deletion
@@ -125,7 +124,6 @@ export class FoldersComponent implements OnInit {
 			this.getFolders();
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
@@ -134,7 +132,6 @@ export class FoldersComponent implements OnInit {
 		this.talentAcquisitionService.updateFolder(folder.folderId, folder.name).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.getFolders();
 		});

@@ -6,7 +6,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ProfileService } from '../../../services/profile.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -57,7 +57,6 @@ export class CertificatesModalComponent implements OnInit {
 						() => {
 							this.toastService.show('job_seeker.certificates_update_success', {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 							this.modal.close(true);
 						},

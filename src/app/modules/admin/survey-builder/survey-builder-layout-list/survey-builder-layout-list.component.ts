@@ -10,7 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../service/survey-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-survey-builder-layout-list',
@@ -85,13 +85,13 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 				// restored
 				this.toastService.show(
 					this.translateService.instant('settings.survey.survey_layout_restored_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			} else {
 				// deleted
 				this.toastService.show(
 					this.translateService.instant('settings.survey.survey_layout_deleted_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			}
 			this.getAllLayouts();

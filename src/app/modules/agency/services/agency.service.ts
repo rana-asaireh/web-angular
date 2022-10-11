@@ -15,7 +15,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
@@ -245,7 +245,7 @@ export class AgencyService {
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
 									),
-									{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+									{ classname: 'bg-success text-light' },
 								);
 							},
 							(error: any) => {

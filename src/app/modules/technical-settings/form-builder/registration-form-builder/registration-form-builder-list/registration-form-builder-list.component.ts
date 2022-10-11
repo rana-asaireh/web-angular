@@ -8,7 +8,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { upperCase } from '@shared/utilities/string';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
@@ -89,7 +89,6 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.getRegistrationFormList();

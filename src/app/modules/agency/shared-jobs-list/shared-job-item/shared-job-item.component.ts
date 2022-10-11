@@ -15,7 +15,7 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { AgencyService } from '../../services/agency.service';
 import { UploadCvSubmitComponent } from './upload-cv-submit/upload-cv-submit.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
@@ -101,7 +101,6 @@ export class SharedJobItemComponent implements OnInit {
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				});

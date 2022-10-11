@@ -6,7 +6,7 @@ import { AuthService } from '../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { environment } from 'src/environments/environment';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -58,7 +58,6 @@ export class JobseekerSignupComponent implements OnInit {
 			() => {
 				this.toastService.show(this.translationService.instant('signup.created_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				// redirect to login after success
 				setTimeout(() => {

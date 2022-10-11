@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -133,7 +133,6 @@ export class AgenciesListV2Component implements OnInit {
 							),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.getAgenciesList();

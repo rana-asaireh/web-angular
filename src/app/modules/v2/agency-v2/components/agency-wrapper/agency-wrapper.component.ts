@@ -9,7 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
@@ -124,7 +124,6 @@ export class AgencyWrapperComponent implements OnInit {
 				this.agencyService.updateAgency(value.value, this.agencyId).subscribe(() => {
 					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				});
 				this.getAgencyDetails(this.agencyId);
@@ -146,7 +145,6 @@ export class AgencyWrapperComponent implements OnInit {
 								this.translateService.instant('agency.agency_removed_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							setTimeout(() => {

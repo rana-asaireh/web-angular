@@ -8,7 +8,7 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { DropdownListService } from './dropdown-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ALL_OPTIONS_ID, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -114,7 +114,6 @@ export class DropdownListComponent implements OnInit {
 		this.dropdownListService.updateItem(id, this.dropdownType, payload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadItems();
 		});
@@ -124,7 +123,6 @@ export class DropdownListComponent implements OnInit {
 		this.dropdownListService.createItem(this.dropdownType, payload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('settings.dropdown_values.created_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadItems();
 		});
@@ -157,7 +155,6 @@ export class DropdownListComponent implements OnInit {
 						: this.translateService.instant('settings.dropdown_values.deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.loadItems();

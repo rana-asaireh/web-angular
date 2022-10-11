@@ -7,7 +7,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -84,7 +84,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.closeModal.emit();

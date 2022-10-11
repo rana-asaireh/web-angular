@@ -10,7 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -163,7 +163,6 @@ export class SalaryRangeComponent implements OnInit {
 				this.salaryRangeService.delete(salaryRange?._id).subscribe(() => {
 					this.toastService.show('Deleted Successfully', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.rows.splice(index, 1);
 				});

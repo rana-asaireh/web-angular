@@ -20,7 +20,7 @@ import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -324,7 +324,6 @@ export class StagesV2Component implements OnInit {
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 
@@ -398,7 +397,6 @@ export class StagesV2Component implements OnInit {
 				this.translateService.instant('talent_acquisition.please_select_applications_first'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return;
@@ -421,7 +419,6 @@ export class StagesV2Component implements OnInit {
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			// refresh the stages
 			this.getJobDetails(this.jobId);
@@ -509,7 +506,6 @@ export class StagesV2Component implements OnInit {
 			if (!allowedSelectedIds) {
 				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -569,7 +565,6 @@ export class StagesV2Component implements OnInit {
 					error => {
 						this.toastService.show(error?.message, {
 							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 					},
 				);

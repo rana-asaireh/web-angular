@@ -9,7 +9,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { CSV_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
@@ -66,7 +66,6 @@ export class InternalBenchmarkingComponent implements OnInit {
 				this.loading = false;
 				this.toastService.show(error?.message || '', {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -93,7 +92,6 @@ export class InternalBenchmarkingComponent implements OnInit {
 			this.fileUploadDone = false;
 			this.toastService.show(this.translate.instant('settings.internal_benchmarking.import_successful'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.modalService.dismissAll();
 		});
@@ -108,7 +106,6 @@ export class InternalBenchmarkingComponent implements OnInit {
 			} else {
 				this.toastService.show(this.translate.instant('settings.upload_not_done'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			}
 		}

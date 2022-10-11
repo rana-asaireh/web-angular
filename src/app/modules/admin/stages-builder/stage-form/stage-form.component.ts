@@ -19,7 +19,7 @@ import { StageChecklistItemFormComponent } from './stage-checklist-item-form/sta
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 
@@ -328,7 +328,6 @@ export class StageFormComponent implements OnInit {
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.created_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.creatingNewStage = false;
 					this.router.navigate(['admin/stages-builder']);
@@ -364,7 +363,6 @@ export class StageFormComponent implements OnInit {
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				},
 				() => {},
@@ -391,7 +389,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -424,7 +421,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -454,7 +450,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.category_deleted_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -500,7 +495,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -547,7 +541,6 @@ export class StageFormComponent implements OnInit {
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});
@@ -585,7 +578,6 @@ export class StageFormComponent implements OnInit {
 									),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 							});

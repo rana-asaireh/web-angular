@@ -1,4 +1,16 @@
+::ng-deep {
+	hyr-toasts-container {
+		position: absolute;
+		bottom: 20px;
+		right: 10px;
+	}
+	.toast-body {
+		padding: 0 !important;
+	}
+}
+
 .toast {
+	/*TODO:: to be added dynamicallu from variables*/
 	border-radius: 6px;
 	width: fit-content;
 }

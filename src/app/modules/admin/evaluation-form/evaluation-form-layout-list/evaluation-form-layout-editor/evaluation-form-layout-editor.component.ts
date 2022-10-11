@@ -12,7 +12,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayout } from '@shared/models/evaluation-form-layout.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -108,7 +108,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			if (!this.editorContent) {
 				this.toastService.show(
 					this.translateService.instant('settings.theme.please_fill_in_the_layout_editor'),
-					{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-danger text-light' },
 				);
 				return;
 			}
@@ -132,7 +132,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		this.evaluationFormLayoutService.createLayout(evaluationFormLayout).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.theme.evaluation_form_layout_created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			setTimeout(() => {
 				this.router.navigate(['/admin/evaluation-form/layout']);
@@ -150,7 +150,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		this.evaluationFormLayoutService.updateLayout(id, layoutData).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.theme.evaluation_form_layout_updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			setTimeout(() => {
 				this.router.navigate(['/admin/evaluation-form/layout']);

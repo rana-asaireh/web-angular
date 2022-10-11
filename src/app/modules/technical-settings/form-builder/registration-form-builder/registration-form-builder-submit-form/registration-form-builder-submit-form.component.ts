@@ -17,7 +17,7 @@ import {
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
 import { combineLatest } from 'rxjs';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -376,7 +376,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			} else if (!isAllStepsContainsSections) {
@@ -384,7 +383,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.please_make_sure_all_steps_contains_sections'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			}
@@ -394,7 +392,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.please_fill_registration_form_name'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			}
@@ -409,7 +406,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.new_registration_form_added_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 
@@ -431,7 +427,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.registration_form_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				setTimeout(() => {
@@ -463,7 +458,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.step_deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			})
@@ -487,7 +481,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.form_builder.section_deleted_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			})

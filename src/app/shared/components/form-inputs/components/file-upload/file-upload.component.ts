@@ -20,7 +20,7 @@ import { Observable, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-file-upload',
@@ -111,7 +111,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 				this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
 					size: this.input?.config?.fileMaxSize || this.maxFileSize,
 				}),
-				{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-danger text-light' },
 			);
 		}
 	}

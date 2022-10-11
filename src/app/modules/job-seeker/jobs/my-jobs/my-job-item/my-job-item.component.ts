@@ -9,7 +9,7 @@ import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 @Component({
 	selector: 'hyr-my-job-item',
@@ -95,7 +95,6 @@ export class MyJobItemComponent implements OnInit {
 			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {
 				this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
 		}

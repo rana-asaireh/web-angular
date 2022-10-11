@@ -12,7 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
@@ -204,7 +204,6 @@ export class ListComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 
@@ -301,7 +300,6 @@ export class ListComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loadItems();
@@ -334,7 +332,6 @@ export class ListComponent implements OnInit {
 										: this.translate.instant('settings.dropdown_values.restored_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.loadItems();

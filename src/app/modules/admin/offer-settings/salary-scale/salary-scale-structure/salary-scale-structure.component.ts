@@ -4,7 +4,6 @@ import { SalaryScaleService } from '../service/salary-scale.service';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-salary-scale-structure',
@@ -48,7 +47,7 @@ export class SalaryScaleStructureComponent implements OnInit {
 			() => {
 				this.toastService.show(
 					this.translateService.instant('settings.offer_settings.salary_scale_updated_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				this.isLoading = false;
 				this.getSalaryScalesLevels();
@@ -57,7 +56,6 @@ export class SalaryScaleStructureComponent implements OnInit {
 				this.isLoading = false;
 				this.toastService.show(this.translateService.instant(error?.error?.message), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);

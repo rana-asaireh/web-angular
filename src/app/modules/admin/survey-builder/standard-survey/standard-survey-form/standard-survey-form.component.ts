@@ -14,7 +14,7 @@ import { SurveyThemeService } from '../../service/survey-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { SurveyService } from '../../service/survey.service';
 import { Router } from '@angular/router';
-import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-standard-survey-form',
@@ -293,7 +293,6 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		this.surveyService.fillSurvey(surveyData).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.survey_submitted_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.router.navigate(['/']);
 		});

@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SortingCriteriaService } from '../sorting-criteria.service';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -51,7 +51,6 @@ export class SortingCriteriaModalComponent {
 						this.translate.instant('settings.sorting_criteria.scoring_criterias_successfully_updated'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.closeModal.emit();

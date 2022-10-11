@@ -9,7 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { AgencyEmployee } from '@shared/models/agency.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../../services/agency-employee.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -101,7 +101,6 @@ export class EmployeeFormModalComponent implements OnInit {
 					this.translateService.instant('agency.employees.employee_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.activeModal.close(true);
@@ -110,7 +109,6 @@ export class EmployeeFormModalComponent implements OnInit {
 			this.agencyEmployeeService.create(data).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.employees.employee_added_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.activeModal.close(true);
 			});

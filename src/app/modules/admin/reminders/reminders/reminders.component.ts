@@ -8,7 +8,7 @@ import { RemindersService } from './reminders.service';
 import { Reminder, Reminders } from '@shared/models/reminders.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-reminders',
@@ -62,7 +62,6 @@ export class RemindersComponent implements OnInit {
 							this.translateService.instant('settings.reminders.reminder_deleted_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.getRemindersList();

@@ -5,7 +5,7 @@ import { FinalApprovers } from '@shared/models/job-post.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -49,7 +49,6 @@ export class OrgUnitExtraApproversComponent implements OnInit {
 					this.translateService.instant('settings.org_structure.org_structure_form_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			});
