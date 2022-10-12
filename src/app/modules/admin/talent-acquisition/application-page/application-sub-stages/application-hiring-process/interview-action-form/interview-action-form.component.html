@@ -34,23 +34,12 @@
 				<div class="col-sm-6">
 					<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 				</div>
-				<div *ngIf="!activeInterview.details.response">
-					<div class="col-sm-6">
-						{{
-							('talent_acquisition.accept_reject_the_interview_on_behalf_of_the_candidate' | translate) +
-								': '
-						}}
-					</div>
-					<div class="w-100 d-flex mt-2 col-sm-6">
-						<hyr-button
-							*ngIf="editableMode"
-							type="button"
-							classes="btn-primary btn-sm"
-							label="others.take_action_on_interview"
-							(clicked)="doActionOnInterview()"
-						></hyr-button>
-					</div>
-				</div>
+				<hyr-interview-action-behalf-of-candidate
+					[interview]="activeInterview"
+					[editableMode]="editableMode"
+					[application]="application"
+					(refreshApplicant)="refreshApplicant.emit()"
+				></hyr-interview-action-behalf-of-candidate>
 			</div>
 		</div>
 	</div>
