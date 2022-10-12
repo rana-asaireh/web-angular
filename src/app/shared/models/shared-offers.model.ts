@@ -25,7 +25,7 @@ export interface SharedOffersModel {
 	routing_doc_file: string;
 	createdAt: Date;
 	updatedAt: Date;
-	current_approver: string;
+	current_approver: string[];
 	job_post: JobPost;
 	job_seeker: JobSeeker;
 	job_application: Applicant;
@@ -35,5 +35,11 @@ export interface SharedOffersModel {
 }
 
 export interface SharedOffersModels extends PaginatedResponse {
-	docs: { job_post_number: number; count: number; data: SharedOffersModel[]; _id: string }[];
+	docs: JobOffers[];
+}
+export interface JobOffers {
+	job_post_number: number;
+	count: number;
+	data: SharedOffersModel[];
+	_id: string;
 }

@@ -39,7 +39,7 @@
 				</hyr-button>
 			</div>
 		</div>
-		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs">
+		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs; let i = index">
 			<span class="px-1 fs-14">#{{ sharedOffers.job_post_number }}</span>
 			<div class="px-1 pb-3 job-title-bottom-border fs-20">
 				<span class="text-primary text-headings"> {{ sharedOffers._id }}</span>
@@ -157,7 +157,7 @@
 								(sharedOffer.approved_by_jobseeker.approved === 2 ||
 									sharedOffer.approved_by_approvers === 2) &&
 								!(
-									(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
+									(sharedOffer.current_approver && canAcceptRejectOffer[i][number]) ||
 									(isSuperAdmin &&
 										sharedOffer.approved_by_approvers !== 1 &&
 										sharedOffer.approved_by_approvers !== 0)
@@ -172,7 +172,7 @@
 						<div
 							class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"
 							*ngIf="
-								(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
+								(sharedOffer.current_approver && canAcceptRejectOffer[i][number]) ||
 								(isSuperAdmin &&
 									sharedOffer.approved_by_approvers !== 1 &&
 									sharedOffer.approved_by_approvers !== 0)
