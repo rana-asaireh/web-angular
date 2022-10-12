@@ -46,7 +46,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		const inputKey = this.criterion?._id + 'skip';
 		this.criterionSkipValue = {
 			key: inputKey,
-			label: 'Skip',
+			label: 'settings.evaluation_form.skip',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			config: {
 				isReadOnly: this.isPreview,
