@@ -6,6 +6,10 @@
 			[jobSeeker]="jobSeeker"
 			[offer]="offer"
 			[jobPost]="jobPost"
+			[approver]="approver"
+			[jobItem]="application"
+			[interview]="interview"
+			[interviewSlot]="interviewSlot"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 		></hyr-shared-action-data>
 	</div>
@@ -14,7 +18,10 @@
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 	</div>
-	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady">
+	<div
+		class="col-lg-8 d-flex justify-content-end mt-5"
+		*ngIf="pageInformationReady && actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION"
+	>
 		<hyr-button
 			type="button"
 			classes="btn-outline-danger px-3 mr-2"

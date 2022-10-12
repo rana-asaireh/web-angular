@@ -15,6 +15,18 @@
 	<div class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8">
 		<hyr-shared-approve-job-info [jobPost]="jobPost"></hyr-shared-approve-job-info>
 	</div>
+	<div
+		class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8"
+		*ngIf="actionType === pageActions.INTERVIEW_ACTION"
+	>
+		<hyr-job-interview-stage
+			[jobItem]="jobItem"
+			[easyApproval]="true"
+			[interview]="interview"
+			[interviewSlot]="interviewSlot"
+			[approver]="approver"
+		></hyr-job-interview-stage>
+	</div>
 	<div class="col-lg-8 px-0" *ngIf="actionType === pageActions.OFFER_ACTION">
 		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
 	</div>
