@@ -64,6 +64,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { min: 0, max: 100, hideTopLabel: true },
@@ -97,7 +101,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
+				config: { min: 0, max: 50, hideTopLabel: true },
 				key: 'years_of_experience',
 				label: 'year_of_experience',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
@@ -399,15 +403,26 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						_id: '3',
 						option: 'inactive',
 						label: 'fields_list.inactive',
+						filterConfig: {
+							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
+							checkForWebsiteSettingKeys: true,
+						},
 					},
 					{
 						_id: '4',
 						option: 'from_internal_database',
 						label: 'fields_list.internal_database',
+						filterConfig: {
+							dependsOnWebsiteSettingKeys: ['internal_database'],
+							checkForWebsiteSettingKeys: true,
+						},
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},
@@ -423,6 +438,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -432,6 +451,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -441,6 +464,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -450,6 +477,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -490,24 +521,32 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
-		key: 'date_of_birth',
+		key: 'demob_date',
 		label: 'Demob Date',
 		filter_inputs: [
 			{
 				config: { hideTopLabel: true },
-				key: 'date_of_birth_from',
-				label: 'date_of_birth_from',
-				placeholder: 'fields_list.date_of_birth_from',
+				key: 'demob_date_from',
+				label: 'demob_date_from',
+				placeholder: 'fields_list.demob_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
-				key: 'date_of_birth_to',
-				label: 'date_of_birth_to',
-				placeholder: 'fields_list.date_of_birth_to',
+				key: 'demob_date_to',
+				label: 'demob_date_to',
+				placeholder: 'fields_list.demob_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},

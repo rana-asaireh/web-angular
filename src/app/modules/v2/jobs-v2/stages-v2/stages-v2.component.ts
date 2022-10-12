@@ -143,7 +143,7 @@ export class StagesV2Component implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
-			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
+			const newSelectedPageInUrl = +(params.get('selected-page') || this.filtersV2Service.pagination.page || '1');
 			this.filtersV2Service.pagination.page = newSelectedPageInUrl;
 			this.selectedStageInUrl = newSelectedStageInUrl;
 			this.getApplicantsList(
@@ -256,7 +256,7 @@ export class StagesV2Component implements OnInit {
 		}
 
 		this.searchQuery = {
-			page: page || 1,
+			page: page || this.filtersV2Service.pagination.page || 1,
 			limit: this.applicationsLimits,
 			job_post: jobId || '',
 			...(this.questionnaireFilters?.filters.length && {
