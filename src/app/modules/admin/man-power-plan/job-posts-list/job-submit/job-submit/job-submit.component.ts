@@ -327,7 +327,7 @@ export class JobSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.doExtraActions().then(() => {
+					this.doExtraActions({ comment: formData.comment }).then(() => {
 						this.activeModal.close();
 					});
 				},
@@ -349,22 +349,24 @@ export class JobSubmitComponent implements OnInit {
 		});
 	}
 
-	doExtraActions(): Promise<any> {
+	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {
 		return new Promise(resolve => {
 			// here we need to check if there is additional actions to be done, like approving
 			if (this.requestJob) {
 				// request job approval
-				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB).subscribe(_ => {
-					resolve({});
-					this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+				this.jobPostListService
+					.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB, { comment: passedDataFromForm?.comment })
+					.subscribe(_ => {
+						resolve({});
+						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 
-					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
-					}, REDIRECT_AFTER_TIME);
-				});
+						setTimeout(() => {
+							this.router.navigate(['/admin/man-power-plan']);
+						}, REDIRECT_AFTER_TIME);
+					});
 			} else {
 				resolve({});
 				setTimeout(() => {

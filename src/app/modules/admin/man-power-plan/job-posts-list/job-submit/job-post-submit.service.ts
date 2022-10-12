@@ -242,7 +242,6 @@ export class JobPostSubmitService {
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
-			comment: formData.comment,
 		} as JobPost;
 	}
 
