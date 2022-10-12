@@ -46,9 +46,7 @@
 									field.type === inputBuilderTypes.SINGLE_CHOICES
 								"
 							>
-								{{ profileData.custom_fields[field.key] | json }}
 								{{ 'fields_list.' + profileData.custom_fields[field.key] | translate }}
-								AAAA
 							</span>
 							<span *ngIf="field.type === inputBuilderTypes.MULTIPLE_CHOICES">
 								{{ profileData.custom_fields[field.key] }}

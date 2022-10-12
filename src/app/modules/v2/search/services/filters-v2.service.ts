@@ -36,8 +36,21 @@ export class FiltersV2Service {
 		return this.http.get(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: any) => {
 				// duplicate date field if its date range
-				searchableFields.forEach((field: DynamicInput) => {
+				searchableFields.forEach((field: DynamicInput, index: number) => {
 					field.answer = [];
+					if (
+						field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
+						!field.key.endsWith('-to') &&
+						!field.key.endsWith('-from')
+					) {
+						searchableFields.splice(index + 1, 0, {
+							...field,
+							key: `${field.key}-to`,
+							type: INPUT_BUILDER_TYPES.DATE,
+						});
+						field.type = INPUT_BUILDER_TYPES.DATE;
+						field.key = `${field.key}-from`;
+					}
 				});
 
 				searchableFields.forEach((field: DynamicInput) => {
@@ -73,13 +86,12 @@ export class FiltersV2Service {
 						if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
 							field.config = {
 								...field.config,
-								min: searchData?.all_aggregations?.[`${field.key}_from`]?.value || 0,
-								max: searchData?.all_aggregations?.[`${field.key}_to`]?.value || 100000,
-							};
-							field.validations = {
-								...field.validations,
-								min: searchData?.all_aggregations?.[`${field.key}_from`]?.value || 0,
-								max: searchData?.all_aggregations?.[`${field.key}_to`]?.value || 100000,
+								min:
+									searchData?.all_aggregations?.[`${field.key}_from`]?.value ||
+									SLIDER_INITIAL_VALUES.MIN,
+								max:
+									searchData?.all_aggregations?.[`${field.key}_to`]?.value ||
+									SLIDER_INITIAL_VALUES.MAX,
 							};
 						}
 					}

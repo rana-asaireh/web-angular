@@ -160,27 +160,12 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
-				const inputs = [dynamicFilter];
-				if (
-					dynamicFilter.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
-					!dynamicFilter.key.endsWith('-to') &&
-					!dynamicFilter.key.endsWith('-from')
-				) {
-					inputs.push({
-						...dynamicFilter,
-						key: `${dynamicFilter.key}-to`,
-						type: INPUT_BUILDER_TYPES.DATE,
-					});
-					dynamicFilter.type = INPUT_BUILDER_TYPES.DATE;
-					dynamicFilter.key = `${dynamicFilter.key}-from`;
-				}
-				inputs.forEach((input: DynamicInput) => {
-					this.filtersV2Service.fillFilterAnswers(input, this.route);
-				});
+
+				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
-					filter_inputs: inputs,
+					filter_inputs: [dynamicFilter],
 				};
 				this.expandedPanelsIds.push(filter.key);
 				this.searchSchema.push(filter);

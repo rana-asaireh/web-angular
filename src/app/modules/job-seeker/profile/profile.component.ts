@@ -34,9 +34,10 @@ export class ProfileComponent implements OnInit {
 	loadProfileData = (): void => {
 		this.profileService.profile().subscribe((data: Profile) => {
 			Object.keys(data.custom_fields).forEach(key => {
-				const value = data.custom_fields[key];
-				if (Array.isArray(value) && value.length && value[0].job_seeker) {
-					data[key] = value.map((val: any) => val._id);
+				const customFieldValue = data.custom_fields[key];
+				// If field value is array and first item contains job_seeker, then its a multi dropdown list
+				if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
+					data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
 				}
 			});
 			this.fields = { ...JSON.parse(JSON.stringify(data)) };
