@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { HireOfferModel } from '@shared/models/hiring-offer.model';
 
 @Component({
 	selector: 'hyr-shared-approve-offer-info',
@@ -7,7 +7,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./shared-approve-offer-info.component.scss'],
 })
 export class SharedApproveOfferInfoComponent {
-	@Input() offer!: HiringOfferModel;
+	@Input() offer!: HireOfferModel;
 	editorConfig = {
 		readOnly: true,
 		allowedContent: true,

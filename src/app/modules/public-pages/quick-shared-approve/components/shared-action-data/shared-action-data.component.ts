@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { JobSeeker } from '@shared/models/applicant';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -13,7 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class SharedActionDataComponent implements OnInit {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() offer!: HiringOfferModel;
+	@Input() offer!: HireOfferModel;
 	@Input() actionType!: string;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
