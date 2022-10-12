@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 
@@ -7,20 +7,8 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	templateUrl: './language-selector.component.html',
 	styleUrls: ['./language-selector.component.scss'],
 })
-export class LanguageSelectorComponent implements OnInit {
-	@Input() selectorType = 'dropdown';
-	isMenuActive = false;
+export class LanguageSelectorComponent {
 	languages = LANGUAGE;
 
 	constructor(public currentUserService: CurrentUserService) {}
-
-	ngOnInit(): void {}
-
-	getNotSelectedLanguage(): string {
-		// TODO: change this to support more than 2 languages
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			return LANGUAGE.EN;
-		}
-		return LANGUAGE.AR;
-	}
 }

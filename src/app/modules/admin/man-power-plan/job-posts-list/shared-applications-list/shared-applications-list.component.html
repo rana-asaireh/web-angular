@@ -1,12 +1,13 @@
 <div class="d-flex flex-column">
 	<hyr-spinner *ngIf="!sharedApplicationsList"></hyr-spinner>
 	<div class="w-100 p-1" *ngIf="sharedApplicationsList">
-		<hyr-shared-application-item
-			[application]="sharedApplication"
-			[evaluationFormLayoutContent]="evaluationFormLayoutContent"
-			*ngFor="let sharedApplication of sharedApplicationsList.docs"
-			(applicationUpdated)="loadSharedApplications(1)"
-		></hyr-shared-application-item>
+		<div class="mb-3" *ngFor="let sharedApplication of sharedApplicationsList.docs">
+			<hyr-shared-application-item
+				[application]="sharedApplication"
+				[evaluationFormLayoutContent]="evaluationFormLayoutContent"
+				(applicationUpdated)="loadSharedApplications(1)"
+			></hyr-shared-application-item>
+		</div>
 	</div>
 	<hyr-pagination
 		*ngIf="sharedApplicationsList && sharedApplicationsList.totalPages > 1"
