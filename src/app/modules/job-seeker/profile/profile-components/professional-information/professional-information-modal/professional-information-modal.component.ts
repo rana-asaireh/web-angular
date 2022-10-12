@@ -4,7 +4,6 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '../../../services/profile.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-professional-information-modal',
@@ -43,7 +42,6 @@ export class ProfessionalInformationModalComponent implements OnInit {
 								this.translateService.instant('job_seeker.professional_information_update_success'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.modal.close(true);

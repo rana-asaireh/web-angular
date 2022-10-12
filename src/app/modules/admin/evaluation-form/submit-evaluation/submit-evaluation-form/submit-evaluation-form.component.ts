@@ -16,7 +16,7 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -193,7 +193,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.evaluation_form.category_with_yes_no_questions_only_weight_error'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return false;
@@ -209,7 +208,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return false;
@@ -264,7 +262,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return;
@@ -282,7 +279,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return;

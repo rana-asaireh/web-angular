@@ -4,7 +4,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-tags-modal',
@@ -52,7 +51,6 @@ export class TagsModalComponent implements OnInit {
 					() => {
 						this.toastService.show('job_seeker.tags_update_success', {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.modal.close(true);
 						this.reloadCurrentRoute();

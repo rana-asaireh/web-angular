@@ -11,7 +11,6 @@ import { User } from '@shared/models/user.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-org-struct-approvers-submit-form',
@@ -153,7 +152,6 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			this.formGroup.controls.approverLevelsCounter.patchValue(this.levels.length);
 			this.toastService.show(this.translateService.instant('settings.org_structure.no_approvers'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		}
 	}

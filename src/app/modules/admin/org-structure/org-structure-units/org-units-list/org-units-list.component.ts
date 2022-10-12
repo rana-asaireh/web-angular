@@ -12,7 +12,6 @@ import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.compo
 import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -130,7 +129,6 @@ export class OrgUnitsListComponent implements OnInit {
 				this.loading = false;
 				this.toastService.show(this.translate.instant('settings.org_structure.unit.deleted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.getDirectLevelUnits();
 			});

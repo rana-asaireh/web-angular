@@ -12,7 +12,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Router } from '@angular/router';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { FormGroup } from '@angular/forms';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
 
@@ -131,7 +131,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 				this.translateService.instant('settings.form_builder.new_custom_field_added_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		});
@@ -149,7 +148,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		});
@@ -177,7 +175,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 						),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				});

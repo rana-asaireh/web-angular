@@ -10,7 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
-import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { COMPOSITE } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-profile-custom-fields',
@@ -85,7 +85,6 @@ export class ProfileCustomFieldsComponent implements OnInit {
 				this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
 				this.toastService.show(this.translate.instant('settings.form_builder.field_updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 			() => {},

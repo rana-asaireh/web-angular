@@ -7,7 +7,7 @@ import { JobOffer } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -47,7 +47,6 @@ export class OnSiteCandidateSignatureComponent {
 		if (!this.formGroup.value.pad_signature && !this.formGroup.value.signature_image) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -65,7 +64,6 @@ export class OnSiteCandidateSignatureComponent {
 							this.translateService.instant('talent_acquisition.offer_signed_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.activeModal.close();

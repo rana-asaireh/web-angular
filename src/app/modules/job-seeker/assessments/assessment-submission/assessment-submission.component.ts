@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { AssessmentSubmission, AssessmentSubmissionAnswer } from '@shared/models/assessment.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
@@ -58,7 +58,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 		this.assessmentsService.performAction(this.submission?._id || '', ASSESSMENT_ACTIONS.START).subscribe(() => {
 			this.toastService.show(this.translateService.instant('job_seeker.assessment_started_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadData(this.submission?._id || '');
 		});
@@ -79,7 +78,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 			.subscribe(() => {
 				this.toastService.show(this.translateService.instant('job_seeker.question_submitted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.loadData(this.submission?._id || '');
 			});
@@ -88,7 +86,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 	completeAssessment(): void {
 		this.assessmentsService.performAction(this.submission?._id || '', ASSESSMENT_ACTIONS.COMPLETE).subscribe(() => {
 			this.toastService.show('job_seeker.assessment_completed_successfully', {
-				delay: TOAST_DEFAULT_DELAY,
 				classname: 'bg-success text-light',
 			});
 			this.loadData(this.submission?._id || '');

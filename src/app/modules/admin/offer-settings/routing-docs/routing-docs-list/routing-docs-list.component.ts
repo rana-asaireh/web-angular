@@ -10,7 +10,7 @@ import { RoutingDoc, RoutingDocs } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../service/routing-doc.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-routing-docs-list',
@@ -113,7 +113,6 @@ export class RoutingDocsListComponent implements OnInit {
 									),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 							} else {
@@ -123,7 +122,6 @@ export class RoutingDocsListComponent implements OnInit {
 									),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 							}

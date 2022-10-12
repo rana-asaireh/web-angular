@@ -12,7 +12,7 @@ import {
 } from '@shared/models/exportable-fields.model';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-exportable-fields',
@@ -173,7 +173,6 @@ export class ExportableFieldsComponent implements OnInit {
 			() => {
 				this.toastService.show(this.translate.instant('settings.exportable_fields.updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 			_ => {},

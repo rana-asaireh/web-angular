@@ -10,7 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ErrorResponse } from '@shared/models/errors.model';
-import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -88,7 +88,7 @@ export class JobTemplateService {
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
 									),
-									{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+									{ classname: 'bg-success text-light' },
 								);
 							},
 							(error: any) => {

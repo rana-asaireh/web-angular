@@ -17,7 +17,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { apiPaths } from '@shared/api-paths';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
@@ -169,7 +169,7 @@ export class JobTemplatesListComponent implements OnInit {
 									? 'settings.job_templates.restored_successfully'
 									: 'settings.job_templates.deleted_successfully',
 							),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 					});
 				}

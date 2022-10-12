@@ -18,7 +18,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -118,7 +118,7 @@ export class DictionaryListComponent implements OnInit {
 		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadDictionaryItems(this.pagination.page);
 			this.refreshTranslations();
@@ -145,7 +145,7 @@ export class DictionaryListComponent implements OnInit {
 		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.loadDictionaryItems(this.pagination.page);
 			this.refreshTranslations();
@@ -168,7 +168,7 @@ export class DictionaryListComponent implements OnInit {
 					combineLatest(requests).subscribe(([]) => {
 						this.toastService.show(
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
-							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							{ classname: 'bg-success text-light' },
 						);
 						this.loadDictionaryItems(this.pagination.page);
 						this.refreshTranslations();
@@ -205,7 +205,7 @@ export class DictionaryListComponent implements OnInit {
 		this.dictionaryService.syncTranslations().subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_synced_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			this.refreshTranslations();
 			// let left-nav component reload dictionary categories after sync

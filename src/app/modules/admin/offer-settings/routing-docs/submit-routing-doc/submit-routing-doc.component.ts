@@ -5,7 +5,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../service/routing-doc.service';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-routing-doc',
@@ -64,7 +64,6 @@ export class SubmitRoutingDocComponent implements OnInit {
 						this.translateService.instant('settings.offer_settings.new_routing_doc_added_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					// redirect to list after success
@@ -83,7 +82,6 @@ export class SubmitRoutingDocComponent implements OnInit {
 						this.translateService.instant('settings.offer_settings.routing_doc_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					// redirect to list after success

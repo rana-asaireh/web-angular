@@ -11,7 +11,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Applicant } from '@shared/models/applicant';
 import { Stage, ActionCategory, CheckListItem } from '@shared/models/stages.model';
 import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { IN_CHARGE } from '@shared/constants/users';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -161,7 +161,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		if (this.surveyInputs.length === this.userRolesOptions.length) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.cant_add_more'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -207,7 +206,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		if (!this.formArrays.value.length) {
 			this.toastService.show(this.translateService.instant('settings.survey.submit_survey_error'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -215,7 +213,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			this.surveyService.sendSurvey(surveyData).subscribe(data => {
 				this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.modalService.dismissAll(data);
 			});

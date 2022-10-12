@@ -1,0 +1,19 @@
+<ngb-toast
+	*ngFor="let toast of toastService.toasts"
+	class="shadow-lg"
+	[class]="toast.classname"
+	[delay]="6000"
+	(hidden)="toastService.remove(toast)"
+	[autohide]="toast.autohide"
+>
+	<div class="toast-content d-flex justify-content-center align-items-center">
+		<div class="d-flex justify-content-center align-items-center fs-16">{{ toast.toastMessage }}</div>
+		<hyr-button
+			class="ml-3"
+			curve="rounded-circle-sm"
+			(clicked)="toastService.remove(toast)"
+			type="btn-light"
+			icon="ri-close-line"
+		></hyr-button>
+	</div>
+</ngb-toast>

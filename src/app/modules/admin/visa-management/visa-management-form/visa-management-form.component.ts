@@ -18,7 +18,7 @@ import { ListService } from '../../dropdown-values/list/list.service';
 import { JobTemplateService } from '../../job-templates/services/job-template.service';
 import { VisaManagementService } from '../service/visa-management.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-visa-management-form',
@@ -239,7 +239,7 @@ export class VisaManagementFormComponent implements OnInit {
 			() => {
 				this.toastService.show(
 					this.translateService.instant('settings.visa_management.visa_created_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				setTimeout(() => {
 					this.loading = false;
@@ -257,7 +257,7 @@ export class VisaManagementFormComponent implements OnInit {
 			() => {
 				this.toastService.show(
 					this.translateService.instant('settings.visa_management.visa_updated_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				setTimeout(() => {
 					this.loading = false;

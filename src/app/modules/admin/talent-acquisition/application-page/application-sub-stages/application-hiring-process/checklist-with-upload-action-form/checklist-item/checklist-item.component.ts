@@ -37,7 +37,7 @@ import { IntegrationsService } from '@shared/services/integrations/integrations.
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { IN_CHARGE, USER_TYPES } from '@shared/constants/users';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import {
 	BAYANATI_GRADE,
 	DROPDOWN_VALUES,
@@ -318,7 +318,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.subscribe(() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
 				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
@@ -351,7 +350,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.checklistItemUpdated.emit();
@@ -717,7 +715,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (label && this.formGroup?.value[`${label}`] === '') {
 				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -777,7 +774,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			.subscribe(() => {
 				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
 				this.isLoading = false;

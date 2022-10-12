@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { combineLatest } from 'rxjs';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 
 @Component({
@@ -215,7 +215,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.reminders.new_reminder_added_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 
@@ -246,7 +245,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 					this.translateService.instant('settings.reminders.reminder_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 

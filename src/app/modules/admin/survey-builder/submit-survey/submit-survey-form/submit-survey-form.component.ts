@@ -16,7 +16,7 @@ import {
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { removeSpaces } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { INPUT_ACTION, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -192,7 +192,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.survey.category_with_yes_no_questions_only_weight_error'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return false;
@@ -205,7 +204,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(this.translate.instant('settings.survey.inner_weights_should_equal_100'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return false;
 			}
@@ -259,7 +257,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.survey.total_category_weight_should_equal_100'),
 					{
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				return;
@@ -275,7 +272,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		if (this.generateSurveyPayload().msg === 'totalShouldBeEqual100') {
 			this.toastService.show(this.translate.instant('settings.survey.total_category_weight_should_equal_100'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}

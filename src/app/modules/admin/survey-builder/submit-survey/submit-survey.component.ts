@@ -4,7 +4,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CreateSurveySubmitModel, SurveyGetModel } from '@shared/models/survey.model';
 import { SurveyService } from '../service/survey.service';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-submit-survey',
 	templateUrl: './submit-survey.component.html',
@@ -62,7 +62,6 @@ export class SubmitSurveyComponent implements OnInit {
 							this.translate.instant('settings.survey.new_survey_added_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 
@@ -80,7 +79,6 @@ export class SubmitSurveyComponent implements OnInit {
 						this.isLoading = false;
 						this.toastService.show(this.translate.instant('settings.survey.survey_updated_successfully'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.getSurveyDetails();
 					},

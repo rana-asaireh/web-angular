@@ -11,7 +11,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../job-post-list.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-nominated-candidate-item',
@@ -94,7 +93,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.nominatedCandidateUpdate.emit();
@@ -120,7 +118,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 								),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 						});

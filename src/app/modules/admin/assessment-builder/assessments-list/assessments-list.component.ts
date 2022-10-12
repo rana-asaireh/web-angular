@@ -10,7 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -91,7 +91,6 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 						this.translateService.instant('assessment_builder.assessment_deleted_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.getAssessments();

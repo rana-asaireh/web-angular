@@ -10,7 +10,7 @@ import { Stage } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
-import { TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TIME_ZONES } from '@shared/constants/general';
 import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS } from '@shared/constants/stages';
 
 @Component({
@@ -90,7 +90,6 @@ export class MyJobAssessmentStageComponent implements OnInit {
 						this.translateService.instant('job_seeker.assessment_accepted_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				} else {
@@ -98,7 +97,6 @@ export class MyJobAssessmentStageComponent implements OnInit {
 						this.translateService.instant('job_seeker.assessment_rejected_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				}

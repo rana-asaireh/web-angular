@@ -6,7 +6,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TeamFeed } from '@shared/models/team-feeds.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-team-feeds',
@@ -48,7 +47,6 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 				this.getTeamFeeds();
 				this.toastService.show(this.translate.instant('talent_acquisition.comment_posted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.TeamFeedUpdated.emit({ count: 1, type: 'updateCounter' });
 			});

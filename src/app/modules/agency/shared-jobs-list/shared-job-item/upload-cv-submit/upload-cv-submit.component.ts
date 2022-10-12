@@ -13,7 +13,7 @@ import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { objectWithoutNullableData } from '@shared/utilities/object';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -65,7 +65,6 @@ export class UploadCvSubmitComponent implements OnInit {
 			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
 				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -128,7 +127,6 @@ export class UploadCvSubmitComponent implements OnInit {
 				this.isLoading = false;
 				this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.location.back();
 			},

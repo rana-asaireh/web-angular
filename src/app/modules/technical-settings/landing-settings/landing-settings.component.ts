@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import * as ace from 'ace-builds';
 import { Ace } from 'ace-builds';
 import Editor = Ace.Editor;
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-landing-settings',
@@ -64,7 +63,6 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			});

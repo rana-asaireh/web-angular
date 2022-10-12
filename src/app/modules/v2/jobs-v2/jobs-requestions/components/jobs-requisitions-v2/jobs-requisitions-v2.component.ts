@@ -15,7 +15,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
-import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -306,7 +306,6 @@ export class JobsRequisitionsV2Component implements OnInit {
 				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
 					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.loadPosts();
 				});

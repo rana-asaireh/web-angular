@@ -10,7 +10,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -83,7 +83,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 			() => {
 				this.toastService.show(this.translate.instant('settings.internal_benchmarking.failed_to_load_data'), {
 					classname: 'bg-dark text-danger',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -106,7 +105,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 						this.translate.instant('settings.internal_benchmarking.failed_to_load_data'),
 						{
 							classname: 'bg-dark text-danger',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 				},
@@ -142,7 +140,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 							this.translate.instant('settings.internal_benchmarking.deleted_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.loadTableRows();
@@ -152,7 +149,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 							this.translate.instant('settings.internal_benchmarking.failed_to_delete'),
 							{
 								classname: 'bg-dark text-danger',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 					},

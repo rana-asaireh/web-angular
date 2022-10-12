@@ -11,8 +11,8 @@ import { ListService } from '../list/list.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -110,7 +110,6 @@ export class BenefitsComponent implements OnInit {
 									: this.translate.instant('settings.dropdown_values.restored_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loadBenefits();
@@ -158,7 +157,6 @@ export class BenefitsComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 
@@ -207,7 +205,6 @@ export class BenefitsComponent implements OnInit {
 									this.translate.instant('settings.dropdown_values.updated_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 

@@ -10,7 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
 	templateUrl: './survey-builder-theme-list.component.html',
@@ -92,13 +92,13 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 				// restored
 				this.toastService.show(
 					this.translateService.instant('settings.survey.survey_theme_restored_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			} else {
 				// deleted
 				this.toastService.show(
 					this.translateService.instant('settings.survey.survey_theme_deleted_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			}
 			this.getAllThemes();

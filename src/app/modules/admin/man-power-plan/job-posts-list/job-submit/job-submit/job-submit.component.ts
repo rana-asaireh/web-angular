@@ -22,7 +22,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 
@@ -140,7 +140,6 @@ export class JobSubmitComponent implements OnInit {
 			if (!this.allNominatedCandidatesCVsUploaded()) {
 				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
@@ -233,7 +232,6 @@ export class JobSubmitComponent implements OnInit {
 					),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.doExtraActions().then(() => {
@@ -263,7 +261,6 @@ export class JobSubmitComponent implements OnInit {
 				() => {
 					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.activeModal.close();
 					setTimeout(() => {
@@ -298,7 +295,6 @@ export class JobSubmitComponent implements OnInit {
 				() => {
 					this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
@@ -331,7 +327,6 @@ export class JobSubmitComponent implements OnInit {
 					resolve({});
 					this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 
 					setTimeout(() => {

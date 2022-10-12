@@ -10,7 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
-import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -206,7 +206,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
 					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.loadPosts();
 				});

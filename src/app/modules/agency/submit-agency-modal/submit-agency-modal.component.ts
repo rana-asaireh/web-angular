@@ -15,7 +15,7 @@ import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -240,7 +240,6 @@ export class SubmitAgencyModalComponent implements OnInit {
 			this.agencyService.addNewAgency(this.formGroup.value).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.activeModal.close();
 			});
@@ -248,7 +247,6 @@ export class SubmitAgencyModalComponent implements OnInit {
 			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.activeModal.close();
 			});

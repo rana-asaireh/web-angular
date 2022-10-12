@@ -18,7 +18,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { DAYS_OF_WEEK, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DAYS_OF_WEEK } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
@@ -194,7 +194,6 @@ export class JobInterviewStageComponent implements OnInit {
 						: 'job_seeker.interview_rejected_successfully';
 				this.toastService.show(this.translate.instant(msg), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 			}

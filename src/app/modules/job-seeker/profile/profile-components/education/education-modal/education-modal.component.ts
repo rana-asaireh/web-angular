@@ -8,7 +8,6 @@ import { ProfileService } from '../../../services/profile.service';
 import { HighestEducation } from '@shared/models/profile.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-education-modal',
@@ -72,7 +71,6 @@ export class EducationModalComponent implements OnInit {
 				() => {
 					this.toastService.show('job_seeker.education_update_success', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.modal.close(true);
 				},

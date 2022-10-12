@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables.scss';
+@import '../variables.scss';
 
 .border {
 	border: $border-width solid var(--border-color);

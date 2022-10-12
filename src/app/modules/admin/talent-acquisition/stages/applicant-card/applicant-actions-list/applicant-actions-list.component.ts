@@ -25,7 +25,7 @@ import { DownloadProfileService } from '../../../services/download-profile.servi
 import { MoveToUnsuccessfulModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ApplicantAction } from '@shared/models/applicant-action';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
@@ -307,7 +307,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				}),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return false;
@@ -361,7 +360,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.agencyService.shareApplicationToAgency(this.applicantData._id, data.agencies).subscribe(() => {
 					this.toastService.show(this.translateService.instant('agency.application_shared_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				});
 			})
@@ -428,7 +426,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.talentAcquisitionService.shortToJob(this.applicantData._id, selectedJob).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_shortlisted_to_job_successfully', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.closeModal();
 		});
@@ -438,7 +435,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.talentAcquisitionService.moveCandidateToShortList(this.applicantData._id).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
@@ -452,7 +448,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
@@ -465,7 +460,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.applicationRated.emit();
 				this.closeModal();
@@ -478,7 +472,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.translateService.instant('talent_acquisition.candidate_shared_with_hiring_manager_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		});
@@ -502,7 +495,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				() => {
 					this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.isLoading = false;
 					this.closeModal();
@@ -522,7 +514,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					this.translateService.instant('talent_acquisition.candidate_invited_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			});
@@ -533,7 +524,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.getAllFolders().subscribe(() => {});
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
@@ -546,7 +536,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.translateService.instant('talent_acquisition.candidate_added_to_folder_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		});
@@ -558,7 +547,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.talentAcquisitionService.deleteFolder(id).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_deleted_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.getAllFolders(1).subscribe(() => {}); // reload folders after deletion
 		});
@@ -568,7 +556,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.talentAcquisitionService.updateFolder(event.folderId, event.name).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.getAllFolders(1).subscribe(() => {}); // reload folders after update
 		});
@@ -603,7 +590,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -634,7 +620,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					this.translateService.instant('talent_acquisition.job_seeker_removed_from_folder'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 				this.removedFromFolder.emit();
@@ -647,7 +632,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.translateService.instant('talent_acquisition.application_ranked_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.applicationRanked.emit();
@@ -661,7 +645,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.translateService.instant('talent_acquisition.moved_to_internal_database_successfully'),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.movedToInternalDatabase.emit();

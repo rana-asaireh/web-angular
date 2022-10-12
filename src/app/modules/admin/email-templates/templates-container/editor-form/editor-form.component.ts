@@ -12,7 +12,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { EmailTemplatesService } from '../../service/email-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-email-templates-editor-form',
@@ -128,7 +127,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				this.emailTemplatesService.resetEmailTemplate(this.emailData._id).subscribe((res: EmailTemplate) => {
 					this.toastService.show('settings.email_templates.email_reset_success', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.emailData.content = '';
 					this.formSubmitted.emit({

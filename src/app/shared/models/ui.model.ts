@@ -6,6 +6,7 @@ export type curve =
 	| 'rounded-bottom'
 	| 'rounded-left'
 	| 'rounded-circle'
+	| 'rounded-circle-sm'
 	| 'rounded-0';
 
 // for inputs sizing

@@ -21,7 +21,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { SearchEvent } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -385,7 +384,6 @@ export class AdvancedSearchComponent implements OnInit {
 		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe(() => {
 			this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
