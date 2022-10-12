@@ -21,7 +21,7 @@
 				>
 					{{ cell.value }}
 				</span>
-				<a class="fs-14 cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">{{
+				<a class="cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">{{
 					'talent_acquisition.click_here' | translate
 				}}</a>
 			</td>

@@ -10,39 +10,37 @@
 			*ngIf="!applicantAvatar || applicantAvatar.includes('undefined')"
 			class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar p-3"
 		>
-			<span class="rounded-circle text-primary fs-55 opacity-2 material-icons">{{
-				DEFAULT_USER_LOGO_CLASS
-			}}</span>
+			<span class="rounded-circle text-primary opacity-2 material-icons">{{ DEFAULT_USER_LOGO_CLASS }}</span>
 		</div>
 		<hyr-rating class="w-100" *ngIf="jobSeekerData" [rate]="jobSeekerData.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-16 text-headings mb-0 cursor-pointer">
+		<h6 class="text-headings mb-0 cursor-pointer">
 			{{ jobSeekerData | fullName }}
 		</h6>
-		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.job }}</span>
-		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.company }}</span>
-		<span class="fs-14 text-body">
+		<span class="text-body" *ngIf="currentCompany">{{ currentCompany.job }}</span>
+		<span class="text-body" *ngIf="currentCompany">{{ currentCompany.company }}</span>
+		<span class="text-body">
 			<span>{{ jobSeekerData.current_city_of_residence?.job_post }}</span>
 			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">,</span>
 			{{ jobSeekerData.current_country_of_residence?.job_post }}
 		</span>
-		<span class="fs-14 text-body"
+		<span class="text-body"
 			>{{ 'talent_acquisition.application_date' | translate }}:
 			{{ applicationDate | localizedDate: 'd MMM, y' }}</span
 		>
 		<span class="text-body">
 			{{ jobSeekerData?.registration_form?.name }}
 		</span>
-		<span *ngIf="jobSeekerData.created_at" class="fs-14">
+		<span *ngIf="jobSeekerData.created_at" class="">
 			{{ 'job_seeker.registration_date' | translate }}:
 			{{ jobSeekerData.created_at | localizedDate: 'd MMM, y' }}
 		</span>
-		<span *ngIf="jobSeekerData.last_login_date" class="fs-14">
+		<span *ngIf="jobSeekerData.last_login_date" class="">
 			{{ 'job_seeker.last_seen' | translate }}:
 			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}
 		</span>
-		<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">
+		<span class="bg-light-blue-200 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">
 			<span>
 				{{
 					'talent_acquisition.' + (jobSeekerData.uploaded_by?.is_internal ? 'internal' : 'external')
@@ -56,12 +54,12 @@
 				}}
 			</span>
 		</span>
-		<span class="fs-14 text-body">
+		<span class="text-body">
 			<span class="text-danger" *ngIf="!jobSeekerData?.completed">
 				{{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>
-		<span class="flex-auto-basis mt-1 fs-14 primary-radius text-primary text-capitalize">
+		<span class="flex-auto-basis mt-1 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
 		</span>
 	</div>

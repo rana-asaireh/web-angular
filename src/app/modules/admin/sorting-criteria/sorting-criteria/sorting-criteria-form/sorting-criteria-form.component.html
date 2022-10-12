@@ -45,7 +45,7 @@
 				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeCriteria(index)"> </hyr-button>
 			</div>
 		</div>
-		<div class="text-warning fs-12 col-md-8" *ngIf="subPercentagesSum !== 100">
+		<div class="text-warning col-md-8" *ngIf="subPercentagesSum !== 100">
 			{{ 'settings.sorting_criteria.total_percentage_should_equal_100' | translate }}
 		</div>
 	</div>

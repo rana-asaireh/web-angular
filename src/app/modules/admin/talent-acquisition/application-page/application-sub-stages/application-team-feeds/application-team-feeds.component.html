@@ -1,5 +1,5 @@
-<div class="text-headings bg-white fs-14">
-	<div class="page-head fs-16 text-headings">
+<div class="text-headings bg-white">
+	<div class="page-head text-headings">
 		{{ 'talent_acquisition.feeds' | translate }}
 	</div>
 
@@ -12,7 +12,7 @@
 			<span class="text-capitalize font-weight-bold">
 				{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
 			</span>
-			<span class="fs-13 opacity-2">{{ feed.comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+			<span class="opacity-2">{{ feed.comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
 			<span class="font-italic opacity-4">"{{ feed.comment.comment }}"</span>
 			<div>
 				<span class="mr-1">{{ 'talent_acquisition.at_stage' | translate }}:</span>

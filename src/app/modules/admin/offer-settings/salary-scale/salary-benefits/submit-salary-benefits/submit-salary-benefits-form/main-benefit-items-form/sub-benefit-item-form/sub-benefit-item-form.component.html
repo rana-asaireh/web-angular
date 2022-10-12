@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-	<h5 class="text-warning fs-16 my-3" *ngIf="showSubPercentageTotalWarningMessage">
+	<h5 class="text-warning my-3" *ngIf="showSubPercentageTotalWarningMessage">
 		{{ 'settings.offer_settings.total_sub_percentage_should_be_less_than_100' | translate }}
 	</h5>
 	<div class="d-md-flex mb-2 bg-body p-3" *ngFor="let subBenefit of subBenefits.controls; let index = index">

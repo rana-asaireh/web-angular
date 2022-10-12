@@ -1,14 +1,14 @@
 <div class="row hyrd-info-list">
 	<div class="col-md-6 d-flex flex-column align-items-center justify-content-center">
-		<h3 class="text-primary font-weight-bold fs-35">
+		<h3 class="text-primary font-weight-bold">
 			{{ info.main?.value }}
 		</h3>
-		<label class="text-headings fs-14 m-0">{{ info.main?.label | translate }}</label>
+		<label class="text-headings m-0">{{ info.main?.label | translate }}</label>
 	</div>
 	<div class="col-md-6 border-left d-flex justify-content-around flex-column">
 		<section *ngFor="let subList of info?.sub" class="mb-2">
 			<label
-				class="fs-15 bg-primary w-100 text-white primary-radius font-weight-bold px-2 py-1 mb-0"
+				class="bg-primary w-100 text-white primary-radius font-weight-bold px-2 py-1 mb-0"
 				*ngIf="subList.title"
 			>
 				{{ subList.title | translate }}
@@ -18,11 +18,11 @@
 				[ngClass]="{ 'border-bottom': !last }"
 				*ngFor="let item of subList?.statistics; let last = last"
 			>
-				<label class="text-body fs-14 mb-0">
+				<label class="text-body mb-0">
 					{{ item.label | translate }}
 				</label>
 				<label
-					class="fs-14 primary-radius primary-border text-primary font-weight-bold bg-body py-1 px-3 text-center value-label"
+					class="primary-radius primary-border text-primary font-weight-bold bg-body py-1 px-3 text-center value-label"
 				>
 					{{ item.value }}
 				</label>

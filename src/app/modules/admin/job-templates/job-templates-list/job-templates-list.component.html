@@ -1,6 +1,6 @@
 <div class="h-100 d-flex flex-column">
 	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
+		<h2 class="text-capitalize mb-2 mb-md-0 text-headings">
 			{{ 'settings.job_templates.job_templates' | translate }}
 		</h2>
 		<div
@@ -11,7 +11,7 @@
 			<hyr-button
 				*ngIf="canDownload"
 				label="settings.job_templates.download_job_templates"
-				fontIcon="icomoon-export-to-excel fs-20"
+				fontIcon="icomoon-export-to-excel  "
 				(clicked)="downloadBulkJobTemplate()"
 			></hyr-button>
 			<div *ngIf="canUpload">

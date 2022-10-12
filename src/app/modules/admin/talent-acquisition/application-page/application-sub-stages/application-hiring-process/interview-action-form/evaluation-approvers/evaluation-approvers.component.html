@@ -1,5 +1,5 @@
 <div *ngIf="activeInterview" class="bg-white p-3">
-	<h6 class="mb-3 fs-16">
+	<h6 class="mb-3">
 		{{ 'talent_acquisition.approvers' | translate }}
 	</h6>
 	<div
@@ -19,14 +19,14 @@
 				*ngIf="approver.status === EVALUATION_APPROVAL_STATUS.REJECTED"
 			>
 				<span class="d-flex align-items-center">
-					<span class="material-icons text-danger fs-18"> cancel </span>
+					<span class="material-icons text-danger"> cancel </span>
 					<span class="font-weight-bold text-danger">
 						{{ 'talent_acquisition.rejected' | translate }}
 					</span>
 				</span>
 				<span
 					*ngIf="approver.reason"
-					class="fs-12 text-primary px-3"
+					class="text-primary px-3"
 					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
 					[ngbTooltip]="approver.reason"
 					>{{ 'talent_acquisition.reason' | translate }}</span
@@ -36,13 +36,13 @@
 				class="d-flex align-items-center mx-1 text-success"
 				*ngIf="approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED"
 			>
-				<span class="material-icons fs-18"> check_circle </span>
+				<span class="material-icons"> check_circle </span>
 				<span class="font-weight-bold">
 					{{ 'talent_acquisition.approved' | translate }}
 				</span>
 				<span
 					*ngIf="approver.reason"
-					class="fs-12 text-primary px-3"
+					class="text-primary px-3"
 					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
 					[ngbTooltip]="approver.reason"
 					>{{ 'talent_acquisition.reason' | translate }}</span
@@ -51,8 +51,8 @@
 			<p *ngIf="approver?.at">{{ approver?.at | localizedDate: 'd MMMM, y' }}</p>
 			<div class="d-flex flex-column" *ngIf="approver.status === EVALUATION_APPROVAL_STATUS.PENDING">
 				<label class="d-flex align-items-center mx-1 text-warning">
-					<span class="material-icons fs-18"> pending_actions </span>
-					<span class="font-weight-bold fs-16">
+					<span class="material-icons"> pending_actions </span>
+					<span class="font-weight-bold">
 						{{ 'talent_acquisition.waiting_approver_action' | translate }}
 					</span>
 				</label>

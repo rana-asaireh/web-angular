@@ -31,7 +31,7 @@ export class ChangeProfilePictureComponent implements OnInit {
 			extensions: IMAGE_EXTENSIONS,
 			hideTopLabel: true,
 			icon: 'upload_file',
-			classes: 'text-primary fs-40',
+			classes: 'text-primary  ',
 			mainHint: 'user_settings.change_profile_picture',
 			disableDeleteButton: false,
 			showPreviewContainer: true,

@@ -18,7 +18,7 @@
 			></hyr-button>
 			<div class="d-md-flex flex-md-column item-container p-3 mr-lg-3 primary-radius">
 				<div class="d-md-flex justify-content-md-between w-100 mb-3">
-					<label class="fs-14 font-weight-bold text-primary">
+					<label class="font-weight-bold text-primary">
 						{{ listItem.name }}
 					</label>
 					<div class="d-flex">
@@ -34,35 +34,35 @@
 						></hyr-button>
 					</div>
 				</div>
-				<label class="d-flex flex-wrap justify-content-between fs-14 mb-2">
+				<label class="d-flex flex-wrap justify-content-between mb-2">
 					<span class="text-capitalize text-headings">{{
 						'settings.org_structure.hiring_managers' | translate
 					}}</span>
 					<ng-container *ngIf="listItem.hiring_managers.length">
 						<span
-							class="d-inline-block fs-12 badge-pill bg-white py-1 px-2 ml-1 primary-border"
+							class="d-inline-block badge-pill bg-white py-1 px-2 ml-1 primary-border"
 							*ngFor="let employee of listItem.hiring_managers"
 						>
 							{{ employee.full_name }}
 						</span>
 					</ng-container>
-					<span class="fs-12" *ngIf="!listItem.hiring_managers.length">
+					<span class="" *ngIf="!listItem.hiring_managers.length">
 						{{ 'settings.org_structure.no_hiring_managers' | translate }}
 					</span>
 				</label>
-				<label class="d-flex justify-content-between fs-14 m-0">
+				<label class="d-flex justify-content-between m-0">
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.approvers' | translate }}
 					</span>
 					<ng-container *ngIf="listItem.approvers.length">
 						<span
-							class="d-inline-block fs-12 badge-pill bg-white py-1 px-2 ml-1 mb-2 primary-border"
+							class="d-inline-block badge-pill bg-white py-1 px-2 ml-1 mb-2 primary-border"
 							*ngFor="let employee of listItem.approvers"
 						>
 							{{ employee.full_name }}
 						</span>
 					</ng-container>
-					<span class="fs-12" *ngIf="!listItem.approvers.length">
+					<span class="" *ngIf="!listItem.approvers.length">
 						{{ 'settings.org_structure.no_approvers' | translate }}
 					</span>
 				</label>

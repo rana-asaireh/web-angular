@@ -1,7 +1,7 @@
 <div>
 	<h5 class="border-bottom p-3">{{ 'talent_acquisition.on_boarding' | translate }}</h5>
 
-	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16" [(activeId)]="activeTab">
+	<ul ngbNav #nav="ngbNav" class="mb-2" [(activeId)]="activeTab">
 		<li
 			[ngbNavItem]="step.name"
 			(click)="changeTab(step.name)"

@@ -18,7 +18,7 @@
 			{{ document.name }}
 		</span>
 	</div>
-	<div class="mx-4 my-2 text-danger opacity-4 fs-14" *ngIf="status.response && !status.response.accepted">
+	<div class="mx-4 my-2 text-danger opacity-4" *ngIf="status.response && !status.response.accepted">
 		({{ status.response.reason }})
 	</div>
 	<div

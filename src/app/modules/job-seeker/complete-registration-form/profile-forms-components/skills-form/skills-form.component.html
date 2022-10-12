@@ -2,7 +2,7 @@
 	<label class="w-100">
 		<span class="text-headings">{{ 'job_seeker.add_3_5_skills' | translate }} </span>
 		<span
-			class="text-danger fs-13"
+			class="text-danger"
 			*ngIf="skill?.validation?.isRequired"
 			[ngbTooltip]="'validation.is_required' | translate"
 			>*</span
@@ -40,7 +40,7 @@
 	<div class="d-flex col-12 px-0 justify-content-start" *ngIf="skills.length < 5">
 		<hyr-button label="job_seeker.add_new" (clicked)="addNewSkill()"> </hyr-button>
 	</div>
-	<div *ngIf="skills.errors?.minlength || skills.errors?.maxlength" class="mt-2 text-danger fs-11">
+	<div *ngIf="skills.errors?.minlength || skills.errors?.maxlength" class="mt-2 text-danger">
 		{{ 'job_seeker.skills_length_invalid' | translate }}
 	</div>
 </div>

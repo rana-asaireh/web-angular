@@ -66,15 +66,15 @@ export class ApplicationDocumentsComponent implements OnInit {
 	}
 
 	renderLabel(document: ApplicantDocument): string {
-		return `<div class='fs-16 text-headings'>
+		return `<div class=' text-headings'>
       				${document.name}
     			</div>
 				<div >
-    				<div class=' fs-12 text-body '>
+    				<div class='  text-body '>
       					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
 						${document.created_by.name} (${document.roles})
     				</div>
-    				<div class=' fs-12  date-label text-body'>
+    				<div class='   date-label text-body'>
     					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>
 						${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
     				</div>

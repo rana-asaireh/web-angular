@@ -10,9 +10,7 @@
 		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!pageInformationReady">
-		<span class="w-100 text-center fs-20">{{
-			'talent_acquisition.your_feedback_already_submitted' | translate
-		}}</span>
+		<span class="w-100 text-center">{{ 'talent_acquisition.your_feedback_already_submitted' | translate }}</span>
 	</div>
 	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady">
 		<hyr-button label="others.reject" (clicked)="openActionModal(actionType, false)"> </hyr-button>

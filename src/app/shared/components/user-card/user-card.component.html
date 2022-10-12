@@ -5,8 +5,8 @@
 				<a class="menu">
 					<div class="d-flex justify-content-end menu-title align-items-center">
 						<div class="px-3 font-weight-bold d-none d-md-block">
-							<div class="font-weight-bold gray-text fs-14">{{ user | fullName }}</div>
-							<div class="user-role fs-12 text-body">{{ userRole }}</div>
+							<div class="font-weight-bold gray-text">{{ user | fullName }}</div>
+							<div class="user-role text-body">{{ userRole }}</div>
 						</div>
 						<div
 							class="d-flex user-logo-container align-items-center justify-content-center primary-border rounded-circle"
@@ -20,12 +20,12 @@
 							/>
 							<span
 								*ngIf="!userLogo || userLogoLoadingError"
-								class="rounded-circle text-primary fs-26 opacity-4 material-icons"
+								class="rounded-circle text-primary 6 opacity-4 material-icons"
 							>
 								person_outline
 							</span>
 						</div>
-						<span class="material-icons fs-22 mx-2"> arrow_drop_down </span>
+						<span class="material-icons 2 mx-2"> arrow_drop_down </span>
 					</div>
 					<ul
 						class="position-absolute w-100 z-index-2"
@@ -36,31 +36,31 @@
 							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 							[routerLink]="currentUserService.getUserDefaultPage()"
 						>
-							<span class="material-icons fs-19"> account_balance </span>
-							<span class="fs-14 px-2">{{ 'others.to_the_system' | translate }}</span>
+							<span class="material-icons"> account_balance </span>
+							<span class="px-2">{{ 'others.to_the_system' | translate }}</span>
 						</li>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
 							[routerLink]="currentUserService.getUserDefaultPage()"
 						>
-							<span class="material-icons fs-19"> perm_identity </span>
-							<span class="fs-14 px-2">{{ 'others.profile' | translate }}</span>
+							<span class="material-icons"> perm_identity </span>
+							<span class="px-2">{{ 'others.profile' | translate }}</span>
 						</li>
 						<li
-							class="my-2 border-bottom fs-14 font-weight-bold d-flex flex-row align-items-center"
+							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="
 								currentUserService.isProfileCompleted() ||
 								currentUserService.getUserType() !== userTypes.JOB_SEEKER
 							"
 							routerLink="/user-settings/change-password"
 						>
-							<span class="material-icons fs-19"> settings </span>
-							<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>
+							<span class="material-icons"> settings </span>
+							<span class="px-2 text-body">{{ 'others.settings' | translate }}</span>
 						</li>
-						<li class="my-2 fs-14 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
-							<span class="material-icons fs-19"> power_settings_new </span>
-							<span class="fs-14 px-2 text-body">{{ 'others.sign_out' | translate }}</span>
+						<li class="my-2 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
+							<span class="material-icons"> power_settings_new </span>
+							<span class="px-2 text-body">{{ 'others.sign_out' | translate }}</span>
 						</li>
 					</ul>
 				</a>

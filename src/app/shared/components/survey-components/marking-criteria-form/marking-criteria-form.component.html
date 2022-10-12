@@ -9,7 +9,7 @@
 	</div>
 
 	<div class="form-group mb-2" *ngFor="let markingCriterionForm of markingCriteria.controls; index as i">
-		<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+		<div class="row d-flex align-bottom gray-text-600 font-weight-bold">
 			<div class="col-lg-5">
 				<hyr-form-input [input]="markingCriterionName" [form]="$any(markingCriterionForm)"></hyr-form-input>
 			</div>
@@ -22,10 +22,10 @@
 			</div>
 		</div>
 	</div>
-	<div class="text-danger fs-11 my-1" *ngIf="namesDuplicated">
+	<div class="text-danger my-1" *ngIf="namesDuplicated">
 		{{ 'settings.evaluation_form.marking_criteria_names_should_be_unique' | translate }}
 	</div>
-	<div class="text-danger fs-11 my-1" *ngIf="valuesDuplicated">
+	<div class="text-danger my-1" *ngIf="valuesDuplicated">
 		{{ 'settings.evaluation_form.marking_criteria_values_should_be_unique' | translate }}
 	</div>
 </div>

@@ -1,6 +1,6 @@
 <div class="h-100 d-flex flex-column">
 	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+		<h2 class="text-capitalize mb-2 mb-md-0">
 			{{ 'settings.job_questions.questionnaires' | translate }}
 		</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
@@ -12,7 +12,7 @@
 	<div *ngIf="loaded && !jobQuestionGroupsList.docs.length && !searchQuery.query" class="col-12 h-100">
 		<hyr-no-results-found
 			[noResultsFound]="jobQuestionGroupsList.docs.length === 0"
-			[icon]="{ name: 'quiz', size: 'fs-40' }"
+			[icon]="{ name: 'quiz', size: ' ' }"
 			label="settings.job_questions.no_questionnaires_found"
 			wraperClasses="min-vh-100"
 		>

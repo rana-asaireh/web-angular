@@ -106,7 +106,7 @@
 			[markFirst]="!input?.config?.can_accept_custom_values"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
-				<b class="text-danger text-wrap fs-13">{{ input.config?.customTagHint | translate }}</b>
+				<b class="text-danger text-wrap">{{ input.config?.customTagHint | translate }}</b>
 				: {{ search }}
 			</ng-template>
 		</ng-select>
@@ -153,7 +153,7 @@
 						[checked]="item$.selected"
 						[disabled]="item$.disabled"
 					/>
-					<span class="text-wrap fs-14">{{ item.value }}</span>
+					<span class="text-wrap">{{ item.value }}</span>
 				</div>
 			</ng-template>
 		</ng-select>

@@ -1,12 +1,12 @@
 <div class="border">
 	<div class="p-3 border-bottom">
-		<h3 class="fs-18">{{ 'talent_acquisition.approval_status' | translate }}</h3>
+		<h3 class="">{{ 'talent_acquisition.approval_status' | translate }}</h3>
 	</div>
 	<div *ngFor="let approverStatus of approversStatus; let i = index">
 		<div class="d-flex p-3 justify-content-between border-bottom">
 			<div>
-				<h2 class="fs-16 text-heading mb-0">{{ 'Approver ' + (i + 1) }}</h2>
-				<span class="fs-14">{{ approverStatus.apprverName }}</span>
+				<h2 class="text-heading mb-0">{{ 'Approver ' + (i + 1) }}</h2>
+				<span class="">{{ approverStatus.apprverName }}</span>
 			</div>
 			<div
 				[ngClass]="{

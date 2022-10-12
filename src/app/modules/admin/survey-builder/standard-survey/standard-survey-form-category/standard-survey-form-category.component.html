@@ -35,12 +35,12 @@
 		</hyr-standard-survey-form-criteria>
 	</div>
 
-	<div class="text-danger fs-12 my-1" *ngIf="showFreeQuestionNamesErrorMsg">
+	<div class="text-danger my-1" *ngIf="showFreeQuestionNamesErrorMsg">
 		{{ 'settings.survey.free_questions_names_error_msg' | translate }}
 	</div>
 
 	<div class="category-comments">
-		<h5 class="text-headings fs-18 d-flex justify-content-start">
+		<h5 class="text-headings d-flex justify-content-start">
 			{{ 'settings.survey.comments' | translate }}
 		</h5>
 		<hyr-form-input [input]="comments" [form]="form"></hyr-form-input>

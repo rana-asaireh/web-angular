@@ -24,7 +24,7 @@ export class UploadCvFormComponent implements OnInit {
 			accept: '.pdf, .doc, .docx',
 			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			icon: 'upload_file',
-			classes: 'text-primary fs-40',
+			classes: 'text-primary  ',
 			bg: '#ffffff',
 			mainHint: 'job_seeker.cv',
 			subHint: 'job_seeker.maximum_upload_3_mb',

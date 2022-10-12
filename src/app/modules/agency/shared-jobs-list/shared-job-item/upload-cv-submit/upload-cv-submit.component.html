@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="upload()">
 	<ng-template #itemTemplate>
 		<div
-			class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4 fs-18"
+			class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4"
 			*ngIf="!isAgency"
 		>
 			{{ 'agency.upload_cv' | translate }}

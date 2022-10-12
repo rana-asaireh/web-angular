@@ -1,6 +1,6 @@
 <div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
 	<div *ngIf="usersList && usersList.page" class="page-head mb-2 align-items-start">
-		<h2 class="fs-20 text-capitalize text-nowrap mr-md-2">{{ 'settings.admin.users.all_users' | translate }}</h2>
+		<h2 class="text-capitalize text-nowrap mr-md-2">{{ 'settings.admin.users.all_users' | translate }}</h2>
 		<div
 			class="d-flex flex-wrap form-control-md flex-column flex-md-row align-content-start justify-content-end align-items-md-center"
 		>
@@ -22,7 +22,7 @@
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
 				<div class="material-icons fs-65 text-primary">people</div>
-				<div class="create-user-label text-capitalize fs-20 mb-3">
+				<div class="create-user-label text-capitalize mb-3">
 					{{ 'settings.admin.users.create_label' | translate }}
 				</div>
 			</div>
@@ -57,21 +57,21 @@
 								class="btn btn-edit p-0 primary-border"
 								*ngIf="canEdit && !user.deleted"
 							>
-								<span class="p-2 material-icons fs-16 text-primary"> create </span>
+								<span class="p-2 material-icons text-primary"> create </span>
 							</button>
 							<button
 								(click)="deleteModal(user, false)"
 								class="btn btn-delete p-0 primary-border"
 								*ngIf="canDelete && !user.deleted"
 							>
-								<span class="p-2 material-icons fs-16 text-danger">delete</span>
+								<span class="p-2 material-icons text-danger">delete</span>
 							</button>
 							<button
 								(click)="deleteModal(user, true)"
 								class="btn btn-delete p-0 primary-border"
 								*ngIf="canDelete && user.deleted"
 							>
-								<span class="p-2 material-icons fs-16">restore</span>
+								<span class="p-2 material-icons">restore</span>
 							</button>
 						</div>
 					</div>

@@ -68,7 +68,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	formatDropdownItemLabel(job: JobPostGETModel): string {
 		return (
 			job.basic_details.title +
-			"<div class='font-italic fs-13'>" +
+			"<div class='font-italic '>" +
 			(job.job_post_number
 				? `${this.translateService.instant('candidate_search.job_id')}: ${job.job_post_number || ''},`
 				: '') +

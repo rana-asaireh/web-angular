@@ -35,8 +35,8 @@
 			</tr>
 			<tbody>
 				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
-					<td class="text-headings break-word-all fs-16">{{ dictionaryItem.key }}</td>
-					<td class="text-body fs-16" *ngFor="let lang of languages; index as i">
+					<td class="text-headings break-word-all">{{ dictionaryItem.key }}</td>
+					<td class="text-body" *ngFor="let lang of languages; index as i">
 						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
 					<td class="d-flex justify-content-end">

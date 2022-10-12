@@ -11,7 +11,7 @@ export class NoResultsFoundComponent implements OnInit {
 	@Input() wraperClasses = '';
 	@Input() labelClasses = '';
 	@Input() icon = {
-		size: 'fs-40',
+		size: ' ',
 		name: 'manage_search',
 	};
 

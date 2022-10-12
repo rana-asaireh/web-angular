@@ -188,13 +188,13 @@ export class JobTemplateService {
 				message = message.replace(regularExpression, '');
 			}
 			if (errorsMap[rowNumber]) {
-				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
+				errorsMap[rowNumber] += `<span class=" font-weight-normal px-4 text-danger">${message}</span>`;
 			} else {
 				errorsMap[
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
 					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
+				)} ${rowNumber}: <span class=" font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});
 		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {

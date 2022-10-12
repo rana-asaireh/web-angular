@@ -1,5 +1,5 @@
 <div class="d-flex flex-column bg-white">
-	<div class="page-head py-3 fs-16">
+	<div class="page-head py-3">
 		{{ 'dashboard.top_keyword_searches_run' | translate }}
 	</div>
 	<div class="p-3 keywords-list custom-scroll-bar">
@@ -8,15 +8,15 @@
 				{{ item._id }}
 			</label>
 			<label
-				class="d-flex align-items-center justify-content-center font-weight-bold fs-14 primary-radius primary-border text-primary bg-body px-3"
+				class="d-flex align-items-center justify-content-center font-weight-bold primary-radius primary-border text-primary bg-body px-3"
 			>
 				{{ item.count }}
 			</label>
 		</div>
 		<hyr-no-results-found
 			label="dashboard.no_statistics_available"
-			labelClasses="fs-18"
-			[icon]="{ size: 'fs-35', name: 'keyboard' }"
+			labelClasses=""
+			[icon]="{ size: ' ', name: 'keyboard' }"
 			[noResultsFound]="!keywordsList.length"
 		></hyr-no-results-found>
 	</div>

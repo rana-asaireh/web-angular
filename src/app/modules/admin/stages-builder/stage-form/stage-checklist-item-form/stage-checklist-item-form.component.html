@@ -70,7 +70,7 @@
 				<div class="d-flex flex-column">
 					<label class="mt-2"
 						>{{ 'settings.stages_builder.in_charge' | translate }}
-						<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
+						<span class="text-danger" [ngbTooltip]="'validation.is_required' | translate">*</span>
 					</label>
 					<div class="d-flex justify-content-between border-bottom">
 						<hyr-form-input
@@ -107,7 +107,7 @@
 							></hyr-form-input>
 						</div>
 					</div>
-					<div class="text-danger fs-11">
+					<div class="text-danger">
 						<div *ngIf="inChargeRequiredError" class="my-1">
 							{{ 'settings.stages_builder.in_charge_required' | translate }}
 						</div>
@@ -175,7 +175,7 @@
 				{{ 'settings.stages_builder.can_approve' | translate }}
 				<span
 					*ngIf="isCanApproveRequired()"
-					class="text-danger fs-13"
+					class="text-danger"
 					[ngbTooltip]="'validation.is_required' | translate"
 					>*</span
 				>
@@ -212,7 +212,7 @@
 					></hyr-form-input>
 				</div>
 			</div>
-			<div class="error-messages text-danger fs-11">
+			<div class="error-messages text-danger">
 				<div *ngIf="canApproveError" class="my-1">
 					{{ 'settings.stages_builder.can_confirmed_required' | translate }}
 				</div>

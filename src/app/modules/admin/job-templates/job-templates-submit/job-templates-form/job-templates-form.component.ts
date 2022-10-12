@@ -106,7 +106,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.org_structure',
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: 'fs-15',
+			labelSize: '',
 			isSearchable: true,
 		},
 	});

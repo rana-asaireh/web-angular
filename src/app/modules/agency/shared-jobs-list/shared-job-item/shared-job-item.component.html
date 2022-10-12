@@ -1,4 +1,4 @@
-<div class="bg-white d-md-flex justify-content-md-between align-items-center p-3 mb-2 fs-15">
+<div class="bg-white d-md-flex justify-content-md-between align-items-center p-3 mb-2">
 	<div
 		class="d-flex justify-content-between align-items-center cursor-pointer mb-2 mb-md-0"
 		[routerLink]="
@@ -18,12 +18,12 @@
 			<div class="font-weight-bold text-capitalize text-headings">
 				{{ sharedJob.job_post.basic_details.title }}
 			</div>
-			<div class="text-capitalize fs-14">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
-			<div class="fs-14">
+			<div class="text-capitalize">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
+			<div class="">
 				{{ sharedJob.job_post.extra_details.job_city | joinArray }},
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
-			<div class="fs-14">
+			<div class="">
 				{{ 'agency.assigned_on' | translate }}
 				{{ sharedJob.created_at | localizedDate: 'd MMMM, y' }}
 			</div>
@@ -33,8 +33,8 @@
 		<div
 			class="fixed-rectangle bg-body mr-3 px-3 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
 		>
-			<div class="font-weight-bold text-headings fs-16">{{ sharedJob.cvs_uploaded }}</div>
-			<div class="opacity-4 fs-14">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
+			<div class="font-weight-bold text-headings">{{ sharedJob.cvs_uploaded }}</div>
+			<div class="opacity-4">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
 		</div>
 
 		<div class="d-flex flex-column" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
