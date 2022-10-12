@@ -49,6 +49,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			max: 255,
 		},
 	};
+	invalidStage = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -74,17 +75,24 @@ export class QuickSharedApproveComponent implements OnInit {
 	setupPageData(id: string): void {
 		this.applicationDetailService.getSharedOfferDetails(id).subscribe((data: PublicAction) => {
 			if (data) {
-				if (data?.job_application) {
-					this.application = data.job_application;
-					this.jobSeeker = data?.job_application?.jobseeker;
-					this.jobPost = data?.job_application?.job_post;
-				} else if (data?.job_post) {
-					this.jobPost = data.job_post;
+				if (
+					data.action === this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION &&
+					data.offer?.stage !== data.job_application?.current_stage?.stage?._id
+				) {
+					this.invalidStage = true;
+				} else {
+					if (data?.job_application) {
+						this.application = data.job_application;
+						this.jobSeeker = data?.job_application?.jobseeker;
+						this.jobPost = data?.job_application?.job_post;
+					} else if (data?.job_post) {
+						this.jobPost = data.job_post;
+					}
+					this.offer = data?.offer;
+					this.approver = data?.approver;
+					this.actionType = data?.action;
+					this.pageInformationReady = true;
 				}
-				this.offer = data?.offer;
-				this.approver = data?.approver;
-				this.actionType = data?.action;
-				this.pageInformationReady = true;
 			}
 		});
 	}

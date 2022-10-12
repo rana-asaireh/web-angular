@@ -1,5 +1,8 @@
 <div class="bg-white p-5">
-	<div *ngIf="pageInformationReady">
+	<div *ngIf="invalidStage">
+		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
+	</div>
+	<div *ngIf="pageInformationReady && !invalidStage">
 		<hyr-shared-action-data
 			*ngIf="pageInformationReady"
 			[actionType]="actionType"
@@ -9,12 +12,12 @@
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!pageInformationReady">
+	<div *ngIf="!pageInformationReady && !invalidStage">
 		<span class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 	</div>
-	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady">
+	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady && !invalidStage">
 		<hyr-button
 			type="button"
 			classes="btn-outline-danger px-3 mr-2"
