@@ -79,6 +79,7 @@ export interface DynamicInputConfigs {
 	icon?: string;
 	is_birth_date?: boolean;
 	cachedOptions?: Option[];
+	disableAddTag?: boolean;
 }
 
 export interface Validations {

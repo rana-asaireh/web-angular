@@ -123,7 +123,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		return {
-			label: bucket.value.buckets[0].key,
+			label: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
@@ -160,11 +160,27 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
-				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
+				const inputs = [dynamicFilter];
+				if (
+					dynamicFilter.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
+					!dynamicFilter.key.endsWith('-to') &&
+					!dynamicFilter.key.endsWith('-from')
+				) {
+					inputs.push({
+						...dynamicFilter,
+						key: `${dynamicFilter.key}-to`,
+						type: INPUT_BUILDER_TYPES.DATE,
+					});
+					dynamicFilter.type = INPUT_BUILDER_TYPES.DATE;
+					dynamicFilter.key = `${dynamicFilter.key}-from`;
+				}
+				inputs.forEach((input: DynamicInput) => {
+					this.filtersV2Service.fillFilterAnswers(input, this.route);
+				});
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
-					filter_inputs: [dynamicFilter],
+					filter_inputs: inputs,
 				};
 				this.expandedPanelsIds.push(filter.key);
 				this.searchSchema.push(filter);

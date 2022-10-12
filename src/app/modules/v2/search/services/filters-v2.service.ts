@@ -36,21 +36,8 @@ export class FiltersV2Service {
 		return this.http.get(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: any) => {
 				// duplicate date field if its date range
-				searchableFields.forEach((field: DynamicInput, index: number) => {
+				searchableFields.forEach((field: DynamicInput) => {
 					field.answer = [];
-					if (
-						field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
-						!field.key.endsWith('-to') &&
-						!field.key.endsWith('-from')
-					) {
-						searchableFields.splice(index + 1, 0, {
-							...field,
-							key: `${field.key}-to`,
-							type: INPUT_BUILDER_TYPES.DATE,
-						});
-						field.type = INPUT_BUILDER_TYPES.DATE;
-						field.key = `${field.key}-from`;
-					}
 				});
 
 				searchableFields.forEach((field: DynamicInput) => {
@@ -60,6 +47,10 @@ export class FiltersV2Service {
 						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					) {
 						field.options = this.getElasticFieldOptions({ elasticData: searchData, field });
+						field.config = {
+							...field.config,
+							disableAddTag: true,
+						};
 					}
 
 					if (
@@ -79,6 +70,18 @@ export class FiltersV2Service {
 								acceptMultiplePhoneControl: true,
 							};
 						}
+						if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+							field.config = {
+								...field.config,
+								min: searchData?.all_aggregations?.[`${field.key}_from`]?.value || 0,
+								max: searchData?.all_aggregations?.[`${field.key}_to`]?.value || 100000,
+							};
+							field.validations = {
+								...field.validations,
+								min: searchData?.all_aggregations?.[`${field.key}_from`]?.value || 0,
+								max: searchData?.all_aggregations?.[`${field.key}_to`]?.value || 100000,
+							};
+						}
 					}
 				});
 				return searchableFields;
@@ -87,7 +90,7 @@ export class FiltersV2Service {
 	}
 
 	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
-		if (!data.elasticData.aggregations) {
+		if (!data.elasticData.aggregations?.[data.field.key]?.buckets) {
 			return [];
 		}
 		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {
@@ -110,8 +113,14 @@ export class FiltersV2Service {
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
 			filter.config = {
 				...filter.config,
-				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
-				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
+				values: {
+					min: routeParam[filter.key + '_from']
+						? routeParam[filter.key + '_from']
+						: filter.config?.min || SLIDER_INITIAL_VALUES.MIN,
+					max: routeParam[filter.key + '_to']
+						? routeParam[filter.key + '_to']
+						: filter.config?.max || SLIDER_INITIAL_VALUES.MAX,
+				},
 			};
 		} else if (routeParam[filter.key]) {
 			routeParam[filter.key] instanceof Array

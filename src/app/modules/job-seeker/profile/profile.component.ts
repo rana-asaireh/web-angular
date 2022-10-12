@@ -8,6 +8,8 @@ import {
 } from '@shared/models/registration-form.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { COMPOSITE } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-profile',
@@ -31,6 +33,12 @@ export class ProfileComponent implements OnInit {
 
 	loadProfileData = (): void => {
 		this.profileService.profile().subscribe((data: Profile) => {
+			Object.keys(data.custom_fields).forEach(key => {
+				const value = data.custom_fields[key];
+				if (Array.isArray(value) && value.length && value[0].job_seeker) {
+					data[key] = value.map((val: any) => val._id);
+				}
+			});
 			this.fields = { ...JSON.parse(JSON.stringify(data)) };
 
 			// call dynamic registration form fields schema just for new dynamic reg forms
@@ -72,6 +80,15 @@ export class ProfileComponent implements OnInit {
 										}
 									}
 								} else if (!field.pre_defined) {
+									if (
+										field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
+										field.multiple &&
+										this.fields?.[field.key]
+									) {
+										this.fields[field.key] = this.fields[field.key].map(
+											(option: DropdownItem) => option._id,
+										);
+									}
 									customFields.push(field);
 								}
 							});
