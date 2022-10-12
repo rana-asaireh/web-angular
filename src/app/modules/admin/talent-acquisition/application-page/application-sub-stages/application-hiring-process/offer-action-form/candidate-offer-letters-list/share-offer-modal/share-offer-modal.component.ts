@@ -3,7 +3,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { ApproversData } from '@shared/models/hiring-offer.model';
+import { Approvers } from '@shared/models/hiring-offer.model';
 import { User } from '@shared/models/user.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { UsersService } from '../../../../../../../users/services/users.service';
@@ -11,6 +11,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-share-offer-modal',
@@ -18,7 +19,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 	styleUrls: ['./share-offer-modal.component.scss'],
 })
 export class ShareOfferModalComponent implements OnInit {
-	@Input() approversList: ApproversData[] = [];
+	@Input() approversList: Approvers[] = [];
 	@Input() isApproversFirst = false;
 	@Input() approversUpdated = false;
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -47,6 +48,7 @@ export class ShareOfferModalComponent implements OnInit {
 			exists: true,
 		},
 		config: {
+			multiple: true,
 			hideTopLabel: true,
 		},
 		options: [],
@@ -84,12 +86,14 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	setApprover($event: any, index: number): void {
-		this.approversSchemas[index].answer = [$event.id];
+		this.approversSchemas[index].answer = [];
+		($event.event?.id as Array<any>).forEach((id: string) => {
+			this.approversSchemas[index].answer?.push(id);
+		});
 	}
 
 	initDropDownsOptions(index: number): void {
 		this.approvers.options = this.users.map((user: User) => {
-			console.log('user', user);
 			return {
 				_id: user._id,
 				key: user._id,
@@ -107,22 +111,35 @@ export class ShareOfferModalComponent implements OnInit {
 			this.approversSchemas[index].keyReference = Math.random();
 			this.keyReference = Math.random();
 		} else {
-			this.approvers.config = {
-				...this.approvers.config,
-				currentOption: this.approversList.map((approver: ApproversData) => {
-					console.log('approver', approver);
-					return {
-						id: index,
-						key: approver.approver._id,
-						value: `${approver.approver.first_name} ${approver.approver.last_name}`,
-					};
+			const currentApprovers: any[] = [];
+			const removeDuplication = new Set(
+				this.approvers.options.map(approvers => {
+					return approvers?._id;
 				}),
-			};
+			);
+			this.approversList.forEach((approvers: Approvers) => {
+				approvers?.approver.forEach((approver: Admin) => {
+					if (!removeDuplication.has(approver._id)) {
+						removeDuplication.add(approver._id);
+						currentApprovers.push({
+							id: approver._id,
+							key: approver._id,
+							value: this.fullName.transform(approver),
+						});
+					}
+				});
+			}),
+				(this.approvers.config = {
+					...this.approvers.config,
+					currentOption: currentApprovers,
+				});
 
-			this.approversList.map((app: ApproversData) => {
+			this.approversList.map((app: Approvers) => {
 				this.approversSchemas.push({
 					...this.approvers,
-					answer: [app.approver._id],
+					answer: app?.approver.map((approver: Admin) => {
+						return approver._id;
+					}),
 				});
 			});
 			this.formGroup.addControl('levels', new FormArray(this.approversList.map(() => new FormGroup({}))));

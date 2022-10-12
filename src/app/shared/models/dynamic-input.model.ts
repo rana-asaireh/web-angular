@@ -7,6 +7,7 @@ export interface DynamicInput {
 	_id?: string;
 	placeholder?: string;
 	key: string;
+	dataSource?: string; // for use it in filling filter options from api
 	label: string;
 	type: string;
 	options?: Option[];
@@ -34,6 +35,7 @@ export interface DynamicInput {
 	searchable?: boolean;
 	custom_field_path?: string;
 	is_hospital?: boolean;
+	isShowMore?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -75,6 +77,7 @@ export interface DynamicInputConfigs {
 	custom_hint_variable?: any;
 	icon?: string;
 	is_birth_date?: boolean;
+	cachedOptions?: Option[];
 }
 
 export interface Validations {
@@ -97,6 +100,7 @@ export interface Option {
 	disabled?: boolean;
 	with_comment?: boolean;
 	with_checkbox?: boolean;
+	secondary_label?: string | number;
 }
 
 export interface Dependency {

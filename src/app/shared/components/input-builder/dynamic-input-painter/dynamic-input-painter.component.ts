@@ -190,7 +190,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								key: option._id,
 								value: option.option,
 								label: option.label,
-								secondary_label: option.count,
+								secondary_label: option.count || option.secondary_label,
 							};
 						}),
 						...this.inputData?.config,
@@ -199,6 +199,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				if (this.inputData?.answer) {
 					this.inputData?.answer.forEach(optionAnswer => {
@@ -217,7 +218,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.countrySchema = undefined;
 				if (this.isCityOrUniversity) {
-					if (answer) {
+					if (answer && this.renderCountryWithCity) {
 						const answerArr = answer.split(',');
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];
@@ -391,6 +392,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.inputSchema.key,
 					this.inputsGenerator.generateFormControl(this.inputSchema),
 				);
+
 				break;
 			case 'array':
 				this.formGroup.addControl(
@@ -437,13 +439,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.isCommentBoxShown = false;
 			}
 		}
-
 		// save the selection state
 		if ($event.input.controlType === 'checkbox' && Array.isArray($event.control.value)) {
 			inputData.value = [...$event.control.value];
 			inputData.answer = [...$event.control.value];
 		}
-
 		this.checkboxUpdated.emit({ event: $event, input: inputData });
 	}
 

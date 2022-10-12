@@ -1,0 +1,19 @@
+<form [formGroup]="formGroup" class="d-flex align-items-end">
+	<hyr-form-input [input]="inputSchema" [form]="formGroup" class="w-100"></hyr-form-input>
+	<hyr-button
+		type="submit"
+		(clicked)="submitSearch.emit(formGroup)"
+		classes="btn-primary material-icons"
+		class="mb-1 px-1"
+		icon="search"
+	>
+	</hyr-button>
+	<hyr-button
+		type="button"
+		(clicked)="resetSearch.emit(formGroup)"
+		classes="btn-primary material-icons"
+		class="mb-1"
+		icon="restart_alt"
+	>
+	</hyr-button>
+</form>

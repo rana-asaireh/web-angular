@@ -4,6 +4,9 @@
 /dist
 /tmp
 /out-tsc
+parsed-dictionary.json
+src/assets/dist/ar.json
+src/assets/dist/en.json
 # Only exists if Bazel was run
 /bazel-out
 
@@ -26,8 +29,8 @@ speed-measure-plugin*.json
 # IDE - VSCode
 .vscode/*
 .vscode/settings.json
+.vscode/launch.json
 !.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
 .history/*
 .idea/*
