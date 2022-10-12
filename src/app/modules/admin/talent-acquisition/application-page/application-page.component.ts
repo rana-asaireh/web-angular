@@ -12,7 +12,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
@@ -164,7 +164,6 @@ export class ApplicationPageComponent implements OnInit {
 		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.loadApplication();
 		});

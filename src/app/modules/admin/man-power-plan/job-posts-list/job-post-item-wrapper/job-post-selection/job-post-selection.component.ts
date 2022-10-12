@@ -18,7 +18,6 @@ import { Unit } from '@shared/models/org-structure';
 import { AddRecruiterModalComponent } from '../../job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-post-selection',
@@ -185,12 +184,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 					const messages = responses.map((response: { message?: string; code?: number }) => response.message);
 					this.toastService.show(messages.join(', '), {
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				} else {
 					this.toastService.show(this.translate.instant('man_power_plan.success'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				}
 				this.form?.controls?.selectFirstPage?.setValue(false);

@@ -10,7 +10,7 @@ import { ActiveService, SmsSettings } from '@shared/models/service-provider.mode
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
-import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SERVICE_PROVIDER_GROUPS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-sms-settings',
@@ -123,7 +123,6 @@ export class SmsSettingsComponent implements OnInit {
 			this.serviceProviderService.updateSmsSettings(payload).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
 		}

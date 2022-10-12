@@ -5,7 +5,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBuilderService } from '../input-builder.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -68,7 +68,6 @@ export class InputBuilderModalComponent implements OnInit {
 				this.translate.instant('settings.form_builder.please_make_sure_all_dependencies_are_valid'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 		}

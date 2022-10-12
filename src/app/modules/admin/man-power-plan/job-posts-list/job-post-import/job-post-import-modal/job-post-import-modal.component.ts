@@ -11,7 +11,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { Observable, Subject } from 'rxjs';
 import { JobPostListService } from '../../job-post-list.service';
 import * as Excel from 'exceljs';
-import { BULK_UPLOAD_SHEET_NAME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { BULK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { BULK_JOB_POST_IMPORT_TYPE } from '@shared/constants/jobs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -90,7 +90,6 @@ export class JobPostImportModalComponent implements OnInit {
 				} else {
 					this.toastService.show(this.translateService.instant('man_power_plan.bulk_import_success'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.modalService.close();
 				}
@@ -123,7 +122,6 @@ export class JobPostImportModalComponent implements OnInit {
 									this.translateService.instant(`${e?.message} at row: ${index}`),
 									{
 										classname: 'bg-danger text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 							}

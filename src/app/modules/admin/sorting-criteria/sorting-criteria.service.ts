@@ -6,7 +6,6 @@ import { HttpClient } from '@angular/common/http';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,7 +27,6 @@ export class SortingCriteriaService {
 				this.translate.instant('settings.sorting_criteria.total_percentage_should_equal_100'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return false;
@@ -37,7 +35,6 @@ export class SortingCriteriaService {
 				this.translate.instant('settings.sorting_criteria.all_scoring_criterias_should_have_percent'),
 				{
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			return false;

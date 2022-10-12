@@ -8,7 +8,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableData } from '@shared/utilities/object';
 import { ProfileService } from '../../../services/profile.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-personal-information-modal',
@@ -52,7 +51,6 @@ export class PersonalInformationModalComponent implements OnInit {
 					() => {
 						this.toastService.show('job_seeker.personal_information_update_success', {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.ref.detectChanges();
 						this.modal.close(true);

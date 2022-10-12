@@ -10,7 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -147,7 +147,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		if (this.levels.controls.length < 1) {
 			this.toastService.show(this.translate.instant('settings.org_structure.at_least_one_level_required'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}

@@ -10,7 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dynamic-documents-list',
@@ -89,13 +89,13 @@ export class DynamicDocumentsListComponent implements OnInit {
 				// restored
 				this.toastService.show(
 					this.translateService.instant('settings.dynamic_document.dynamic_document_restored_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			} else {
 				// deleted
 				this.toastService.show(
 					this.translateService.instant('settings.dynamic_document.dynamic_document_deleted_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 			}
 			this.getAllDocuments();

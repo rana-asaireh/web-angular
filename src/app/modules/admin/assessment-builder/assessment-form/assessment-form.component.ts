@@ -13,7 +13,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -163,7 +163,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 							this.translateService.instant('assessment_builder.assessment.updated_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.goBack();
@@ -180,7 +179,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 							this.translateService.instant('assessment_builder.assessment.added_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.goBack();
@@ -227,7 +225,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 				if (index < 3) {
 					this.toastService.show(error, {
 						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				}
 			});

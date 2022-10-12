@@ -19,7 +19,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 
 @Component({
@@ -183,7 +183,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				.subscribe(() => {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.refreshApplicant.emit({});
 				});
@@ -193,7 +192,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				this.refreshApplicant.emit({});
 				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
 		}

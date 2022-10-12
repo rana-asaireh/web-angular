@@ -12,7 +12,7 @@ import { SurveyLayout } from '@shared/models/survey-layout.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-survey-layout-editor',
@@ -103,7 +103,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 			if (!this.editorContent) {
 				this.toastService.show(
 					this.translateService.instant('settings.theme.please_fill_in_the_layout_editor'),
-					{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-danger text-light' },
 				);
 				return;
 			}
@@ -127,7 +127,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 		this.surveyLayoutService.createLayout(surveyLayout).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.survey.survey_layout_created_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			setTimeout(() => {
 				this.router.navigate(['/admin/survey-builder/layout']);
@@ -145,7 +145,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 		this.surveyLayoutService.updateLayout(id, layoutData).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.survey.survey_layout_updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				{ classname: 'bg-success text-light' },
 			);
 			setTimeout(() => {
 				this.router.navigate(['/admin/survey-builder/layout']);

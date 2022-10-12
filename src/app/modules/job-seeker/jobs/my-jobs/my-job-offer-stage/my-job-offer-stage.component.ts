@@ -9,7 +9,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -77,7 +76,6 @@ export class MyJobOfferStageComponent implements OnInit {
 					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			});
@@ -96,7 +94,6 @@ export class MyJobOfferStageComponent implements OnInit {
 					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 			});

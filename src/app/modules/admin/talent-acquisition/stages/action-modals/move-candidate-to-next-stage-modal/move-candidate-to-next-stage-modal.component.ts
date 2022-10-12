@@ -12,7 +12,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
 import { EmailTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
-import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -155,7 +155,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 						this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
 						{
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
 					this.closeModal.emit();

@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
 
 @Component({
@@ -242,7 +242,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.created_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loading = false;
@@ -289,7 +288,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 							() => {
 								this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								});
 								this.loading = false;
 								this.loadCountries();
@@ -332,7 +330,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 										: this.translate.instant('settings.dropdown_values.restored_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.selectedCountry = null;
@@ -400,7 +397,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 									this.translate.instant('settings.dropdown_values.created_successfully'),
 									{
 										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
 								this.loading = false;
@@ -468,7 +464,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.translate.instant('settings.dropdown_values.updated_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loading = false;
@@ -518,7 +513,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 									: this.translate.instant('settings.dropdown_values.restored_successfully'),
 								{
 									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
 							this.loadCountyCities();

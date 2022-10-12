@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SurveyService } from '../service/survey.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',
@@ -67,7 +67,6 @@ export class SurveyBuilderListComponent implements OnInit {
 				this.alertType = ALERT_TYPES.ERROR;
 				this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -123,7 +122,7 @@ export class SurveyBuilderListComponent implements OnInit {
 								this.translateService.instant('settings.survey.delete_form_success', {
 									form: name,
 								}),
-								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+								{ classname: 'bg-success text-light' },
 							);
 						},
 						(error: HttpErrorResponse) => {
@@ -131,7 +130,6 @@ export class SurveyBuilderListComponent implements OnInit {
 							this.alertType = ALERT_TYPES.ERROR;
 							this.toastService.show(error.error?.errors[0]?.msg, {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 						},
 						() => {

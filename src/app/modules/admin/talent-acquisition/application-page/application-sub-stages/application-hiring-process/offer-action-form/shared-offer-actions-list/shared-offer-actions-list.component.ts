@@ -11,7 +11,7 @@ import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { getPaginationInitials, OFFER_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { getPaginationInitials, OFFER_STATUS } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
@@ -141,7 +141,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 			this.getSharedOffersList(this.param);
 			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
@@ -194,7 +193,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
 					{
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
 

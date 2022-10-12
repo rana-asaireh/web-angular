@@ -1,0 +1,23 @@
+::ng-deep {
+	hyr-toasts-container {
+		position: absolute;
+		bottom: 20px;
+		right: 10px;
+	}
+	.toast-body {
+		padding: 0 !important;
+	}
+}
+
+.toast {
+	/*TODO:: to be added dynamicallu from variables*/
+	border-radius: 6px;
+	width: fit-content;
+}
+
+.toast-content {
+	padding: 22px 26px;
+	min-height: 50px;
+	font-size: 16px;
+	font-weight: 400;
+}

@@ -12,7 +12,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { LOGIN_PROVIDERS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	actions,
@@ -53,7 +53,6 @@ export class LoginComponent implements OnInit {
 					if (result.confirmed) {
 						this.toastService.show(this.translateService.instant('login.confirmation_success'), {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 					}
 				},
@@ -201,7 +200,6 @@ export class LoginComponent implements OnInit {
 			error => {
 				this.toastService.show(this.translateService.instant(`validation.${error.error.message}`), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -246,7 +244,6 @@ export class LoginComponent implements OnInit {
 				} else {
 					this.toastService.show(this.translateService.instant('validation.please_confirm_your_account'), {
 						classname: 'bg-warning text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				}
 				this.isLoading = false;

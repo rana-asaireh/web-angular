@@ -28,7 +28,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -192,7 +191,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.init();
 			this.toastService.show(this.translate.instant('man_power_plan.success'), {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}
@@ -271,7 +269,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				this.agencyService.shareJobToAgency(this.jobPost._id, data.agencies).subscribe(() => {
 					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 				});
 			})

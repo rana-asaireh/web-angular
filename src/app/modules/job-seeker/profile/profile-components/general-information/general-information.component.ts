@@ -13,7 +13,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -94,7 +93,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		}
 	}

@@ -6,7 +6,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { UsersService } from '../../admin/users/services/users.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
@@ -49,7 +49,7 @@ export class ChangeProfilePictureComponent implements OnInit {
 				this.currentUserService.setProfilePicture(fileKey);
 				this.toastService.show(
 					this.translateService.instant('settings.admin.users.profile_picture_updated_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				this.formGroup.reset({});
 			});

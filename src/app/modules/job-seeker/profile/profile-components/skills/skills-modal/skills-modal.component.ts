@@ -3,7 +3,6 @@ import { ProfileService } from '../../../services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-skills-modal',
@@ -31,7 +30,6 @@ export class SkillsModalComponent implements OnInit {
 					() => {
 						this.toastService.show('job_seeker.skills_update_success', {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.modal.close(true);
 					},

@@ -13,7 +13,7 @@ import {
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ProfileService } from '../../../../job-seeker/profile/services/profile.service';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
-import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { COMPOSITE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-candidate-profile',
@@ -80,7 +80,6 @@ export class CandidateProfileComponent implements OnInit {
 		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.closeModal();
 		});

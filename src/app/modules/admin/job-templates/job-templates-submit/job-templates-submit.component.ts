@@ -6,7 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -92,7 +92,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			this.templateService.update(this.id, event).subscribe(() => {
 				this.toastService.show(this.translateService.instant('settings.job_templates.updated_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				setTimeout(() => {
 					this.router.navigate(['/admin/job-templates']);
@@ -102,7 +101,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			this.templateService.create(event).subscribe(() => {
 				this.toastService.show(this.translateService.instant('settings.job_templates.created_successfully'), {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				setTimeout(() => {
 					this.router.navigate(['/admin/job-templates']);

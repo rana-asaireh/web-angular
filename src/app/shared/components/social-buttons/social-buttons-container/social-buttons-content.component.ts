@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
@@ -67,7 +66,6 @@ export class SocialButtonsContentComponent implements OnInit {
 				() => {
 					this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.activeModal.dismiss();
 				},

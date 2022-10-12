@@ -10,7 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { AgencyDocument } from '@shared/models/agency.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyService } from '../../services/agency.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -80,7 +80,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 		if (this.uploadInProgress) {
 			this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
@@ -96,7 +95,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 					this.toastService.show(
 						this.translateService.instant('agency.documents.document_updated_successfully'),
 						{
-							delay: TOAST_DEFAULT_DELAY,
 							classname: 'bg-success text-light',
 						},
 					);
@@ -107,7 +105,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 					this.toastService.show(
 						this.translateService.instant('agency.documents.document_uploaded_successfully'),
 						{
-							delay: TOAST_DEFAULT_DELAY,
 							classname: 'bg-success text-light',
 						},
 					);

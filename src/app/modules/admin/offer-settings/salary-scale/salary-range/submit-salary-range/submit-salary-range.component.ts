@@ -5,7 +5,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -63,7 +63,6 @@ export class SubmitSalaryRangeComponent implements OnInit {
 							this.loading = false;
 							this.toastService.show('settings.offer_settings.salary_scale.range_updated_successfully', {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 							this.modal.close();
 						},
@@ -77,7 +76,6 @@ export class SubmitSalaryRangeComponent implements OnInit {
 							this.loading = false;
 							this.toastService.show('settings.offer_settings.salary_scale.range_created_successfully', {
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							});
 							this.modal.close();
 						},

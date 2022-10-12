@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-evaluation',
@@ -63,7 +63,6 @@ export class SubmitEvaluationComponent implements OnInit {
 							this.translate.instant('settings.evaluation_form.new_evaluation_form_added_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 
@@ -83,7 +82,6 @@ export class SubmitEvaluationComponent implements OnInit {
 							this.translate.instant('settings.evaluation_form.evaluation_form_updated_successfully'),
 							{
 								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
 						this.getEvaluationFormDetails();

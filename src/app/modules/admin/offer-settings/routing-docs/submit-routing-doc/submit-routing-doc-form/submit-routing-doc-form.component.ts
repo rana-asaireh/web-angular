@@ -9,7 +9,7 @@ import { OfferLetterService } from '../../../offer-letter/service/offer-letter.s
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',
@@ -81,7 +81,6 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		if (!this.editorContent) {
 			this.toastService.show(this.translate.instant('settings.offer_settings.content_is_required'), {
 				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
 			this.formGroup.value.content = this.editorContent;

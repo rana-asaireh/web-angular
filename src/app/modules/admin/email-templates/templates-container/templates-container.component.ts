@@ -10,7 +10,6 @@ import { SmsTemplatesService } from '../../sms-templates/sms-templates.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -96,7 +95,7 @@ export class TemplatesContainerComponent implements OnInit {
 			() => {
 				this.toastService.show(
 					this.translateService.instant('settings.email_templates.email_template_updated_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				this.isLoading = false;
 				this.getEmailTemplatesList();
@@ -106,7 +105,6 @@ export class TemplatesContainerComponent implements OnInit {
 				this.isLoading = false;
 				this.toastService.show(this.translateService.instant(error?.error?.message), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
@@ -128,7 +126,6 @@ export class TemplatesContainerComponent implements OnInit {
 				this.emailTemplatesService.resetAllEmailTemplates().subscribe((res: EmailTemplate[]) => {
 					this.toastService.show('settings.email_templates.emails_reset_success', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.getEmailTemplatesList();
 					this.showEmailTemplate(res[0]);
@@ -143,7 +140,7 @@ export class TemplatesContainerComponent implements OnInit {
 			() => {
 				this.toastService.show(
 					this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					{ classname: 'bg-success text-light' },
 				);
 				this.isLoading = false;
 				this.getEmailTemplatesList();
@@ -153,7 +150,6 @@ export class TemplatesContainerComponent implements OnInit {
 				this.isLoading = false;
 				this.toastService.show(this.translateService.instant(error?.error?.message), {
 					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);

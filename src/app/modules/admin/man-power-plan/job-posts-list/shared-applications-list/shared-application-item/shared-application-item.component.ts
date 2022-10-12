@@ -15,7 +15,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
@@ -175,7 +175,6 @@ export class SharedApplicationItemComponent implements OnInit {
 				.subscribe(() => {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.applicationUpdated.emit();
 				});
@@ -184,7 +183,6 @@ export class SharedApplicationItemComponent implements OnInit {
 			this.talentAcquisitionService.rejectApplicant(this.application._id, event.comment).subscribe(() => {
 				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.applicationUpdated.emit();
 			});
