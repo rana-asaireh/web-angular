@@ -32,6 +32,7 @@
 				classes="btn-primary my-2"
 				[label]="nominatedCandidatesFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
 				(clicked)="addNewNominateCandidateForm()"
+				[disabled]="disabled"
 			>
 			</hyr-button>
 		</div>

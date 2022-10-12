@@ -1011,7 +1011,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
@@ -1074,6 +1074,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+			this.websiteSettings = websiteSettings;
 		});
 	}
 
@@ -1345,6 +1346,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		this.currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request
+			? this.form?.disable()
+			: '';
+		this.orgStructureLevelControlLevels?.disable();
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
@@ -1739,6 +1744,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
+					this.currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request
+						? this.form?.disable()
+						: '';
 					subscriber.next();
 				});
 			} else {

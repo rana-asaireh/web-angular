@@ -4,7 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
@@ -25,6 +25,8 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -53,6 +55,7 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
+	hiringManagerComment?: string;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -67,6 +70,8 @@ export class JobSubmitComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -109,6 +114,7 @@ export class JobSubmitComponent implements OnInit {
 							}
 							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
 								(websiteSettings: WebsiteSettings) => {
+									this.websiteSettings = websiteSettings;
 									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 										response,
 										websiteSettings,
@@ -128,12 +134,32 @@ export class JobSubmitComponent implements OnInit {
 								},
 							);
 						});
+					this.hiringManagerComment = response.comment;
 				});
 			}
 		});
 	}
 
-	submitJobForm(): void {
+	CheckForCommentAndSubmitJobForm(): void {
+		if (
+			this.currentUserService.isHiringManager() &&
+			this.websiteSettings?.comment_on_request_job &&
+			!this.hiringManagerComment
+		) {
+			const reasonModal = this.modalService.open(ReasonInputModalComponent);
+			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
+			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
+			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'talent_acquisition.save'),
+				(reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel'),
+				reasonModal.result.then((data: { comment: string }) => {
+					this.submitJobForm({ comment: data.comment });
+				});
+		} else {
+			this.submitJobForm();
+		}
+	}
+
+	submitJobForm(extraData?: { comment: string }): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
@@ -145,6 +171,7 @@ export class JobSubmitComponent implements OnInit {
 				return;
 			}
 			const formData = this.form.getRawValue();
+			extraData?.comment ? (formData.comment = extraData.comment) : '';
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});

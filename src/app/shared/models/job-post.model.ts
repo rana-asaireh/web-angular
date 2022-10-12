@@ -343,6 +343,7 @@ export interface JobPostGETModel {
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
+	comment?: string;
 }
 
 export interface JobPosts {

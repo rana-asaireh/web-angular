@@ -243,6 +243,7 @@
         "additional": "إضافي",
         "requisition_type": "نوع الطلب",
         "additional_information": "معلومة اضافية",
-        "both":"كلاهما"
+        "both":"كلاهما",
+        "comment":"تعليق"
     }
 }
