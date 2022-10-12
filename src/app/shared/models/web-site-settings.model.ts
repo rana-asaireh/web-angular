@@ -66,6 +66,7 @@ export interface WebsiteSettings {
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
+	allow_skip_evaluation_question: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

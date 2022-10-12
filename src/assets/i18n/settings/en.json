@@ -687,6 +687,7 @@
         "jobApplication_share_with_agency":"Job Applications - Share with Agency"
     },
     "evaluation_form": {
+        "this_question_was_not_included" : "This question was not included in the calculation of the total score",
         "select_category": "Select Category",
         "add_new": "Add New",
         "excellent": "Excellent",

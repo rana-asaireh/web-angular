@@ -45,6 +45,7 @@
 				{{ (input.config?.placeHolder | translate) || (input['label'] | translate) }}
 			</span>
 			<input
+				[disabled]="input.config?.isReadOnly || form.disabled"
 				type="checkbox"
 				ngbButton
 				[formControlName]="input['key']"

@@ -748,6 +748,7 @@
         "failed_to_load_form": "تعذر تحميل الملف"
     },
     "evaluation_form": {
+        "this_question_was_not_included" : "هذا السؤال لم يدخل في حساب النتيجة",
         "select_category": "اختر الفئة",
         "add_new": "اضف جديد",
         "excellent": "ممتاز",
@@ -1425,4 +1426,6 @@
         "list_of_variables": "قائمةالمتغيرات",
         "dynamic_document": "مستند ديناميكي"
     }
-}}
+}
+
+}
