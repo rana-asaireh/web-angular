@@ -1,35 +1,45 @@
-<div class="mb-2" *ngIf="application">
-	<div class="d-md-flex justify-content-md-between primary-radius p-4 bg-white">
-		<div>
-			<div *ngFor="let sharedItem of shared">
-				<hyr-shared-application-item-status
-					[application]="application"
-					[sharedItem]="sharedItem"
-				></hyr-shared-application-item-status>
+<hyr-primary-card-wrapper>
+	<ng-template #itemTemplate>
+		<div class="mb-2" *ngIf="application">
+			<div class="d-md-flex justify-content-md-between primary-radius p-4 bg-white">
+				<div>
+					<div *ngFor="let sharedItem of shared">
+						<hyr-shared-application-item-status
+							[application]="application"
+							[sharedItem]="sharedItem"
+						></hyr-shared-application-item-status>
+					</div>
+				</div>
+				<div
+					class="d-flex flex-column align-items-md-end mt-2 mt-md-0"
+					[ngClass]="{ 'w-25': activeInterview && activeInterview.evaluation.length }"
+				>
+					<div class="d-flex" *ngIf="shared.length <= 1 && isActionButtonsShown && !actionSubmitted">
+						<hyr-button
+							label="talent_acquisition.reject"
+							(clicked)="openAcceptRejectModal(false)"
+						></hyr-button>
+						<hyr-button
+							label="talent_acquisition.accept"
+							(clicked)="openAcceptRejectModal(true)"
+						></hyr-button>
+					</div>
+					<hyr-button
+						*ngIf="activeInterview && activeInterview.evaluation.length"
+						label="talent_acquisition.view_evaluation_results"
+						(clicked)="viewEvaluationResults()"
+					></hyr-button>
+				</div>
 			</div>
 		</div>
-		<div
-			class="d-flex flex-column align-items-md-end mt-2 mt-md-0"
-			[ngClass]="{ 'w-25': activeInterview && activeInterview.evaluation.length }"
-		>
-			<div class="d-flex" *ngIf="shared.length <= 1 && isActionButtonsShown && !actionSubmitted">
-				<hyr-button label="talent_acquisition.reject" (clicked)="openAcceptRejectModal(false)"></hyr-button>
-				<hyr-button label="talent_acquisition.accept" (clicked)="openAcceptRejectModal(true)"></hyr-button>
-			</div>
-			<hyr-button
-				*ngIf="activeInterview && activeInterview.evaluation.length"
-				label="talent_acquisition.view_evaluation_results"
-				(clicked)="viewEvaluationResults()"
-			></hyr-button>
-		</div>
-	</div>
-</div>
 
-<ng-template #reasonModal>
-	<hyr-reason-input-modal
-		[enableNotifyCandidate]="false"
-		[config]="modalConfigInput"
-		(confirm)="modalConfirmed({ comment: $event })"
-		(closeModal)="closeModal()"
-	></hyr-reason-input-modal>
-</ng-template>
+		<ng-template #reasonModal>
+			<hyr-reason-input-modal
+				[enableNotifyCandidate]="false"
+				[config]="modalConfigInput"
+				(confirm)="modalConfirmed({ comment: $event })"
+				(closeModal)="closeModal()"
+			></hyr-reason-input-modal>
+		</ng-template>
+	</ng-template>
+</hyr-primary-card-wrapper>
