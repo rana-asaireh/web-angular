@@ -134,4 +134,6 @@ export interface FilterConfig {
 	website settings value and will always show the section/options
 	*/
 	checkForWebsiteSettingKeys?: boolean;
+	min?: number;
+	max?: number;
 }

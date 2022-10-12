@@ -94,7 +94,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
+				config: { min: 0, max: 50, hideTopLabel: true },
 				key: 'years_of_experience',
 				label: 'year_of_experience',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
@@ -434,7 +434,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						label: 'fields_list.internal_database',
 						filterConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							checkForWebsiteSettingKeys: true,
 						},
 					},
 				],
@@ -555,14 +554,14 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
-		key: 'date_of_birth',
+		key: 'demob_date',
 		label: 'Demob Date',
 		filter_inputs: [
 			{
 				config: { hideTopLabel: true },
-				key: 'date_of_birth_from',
-				label: 'date_of_birth_from',
-				placeholder: 'fields_list.date_of_birth_from',
+				key: 'demob_date_from',
+				label: 'demob_date_from',
+				placeholder: 'fields_list.demob_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 				filterConfig: {
@@ -572,9 +571,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			},
 			{
 				config: { hideTopLabel: true },
-				key: 'date_of_birth_to',
-				label: 'date_of_birth_to',
-				placeholder: 'fields_list.date_of_birth_to',
+				key: 'demob_date_to',
+				label: 'demob_date_to',
+				placeholder: 'fields_list.demob_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 				filterConfig: {

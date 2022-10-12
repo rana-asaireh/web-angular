@@ -108,10 +108,14 @@ export class FiltersV2Service {
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
-			filter.config = {
-				...filter.config,
-				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
-				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
+			filter.filterConfig = {
+				...filter.filterConfig,
+				min: routeParam[filter.key + '_from']
+					? routeParam[filter.key + '_from']
+					: filter.config?.min ?? SLIDER_INITIAL_VALUES.MIN,
+				max: routeParam[filter.key + '_to']
+					? routeParam[filter.key + '_to']
+					: filter.config?.max ?? SLIDER_INITIAL_VALUES.MAX,
 			};
 		} else if (routeParam[filter.key]) {
 			routeParam[filter.key] instanceof Array
@@ -143,8 +147,18 @@ export class FiltersV2Service {
 			relativeTo: this.route,
 			queryParams:
 				searchQuery.type === this.queryKeyTypes.RANGE
-					? { ...searchQuery.value }
-					: { [searchQuery.key]: searchQuery.value },
+					? {
+							...searchQuery.value,
+							...(this.route.snapshot.queryParamMap.get('selected-page') && {
+								'selected-page': this.pagination.page,
+							}),
+					  }
+					: {
+							[searchQuery.key]: searchQuery.value,
+							...(this.route.snapshot.queryParamMap.get('selected-page') && {
+								'selected-page': this.pagination.page,
+							}),
+					  },
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,
 			replaceUrl: true,
