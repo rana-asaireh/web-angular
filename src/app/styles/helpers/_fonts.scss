@@ -1,5 +1,5 @@
 /* TODO: px to rem*/
-@for $i from 8 to 66 {
+@for $i from 3 to 50 {
 	.fs-#{$i} {
 		font-size: $i + px !important;
 	}
