@@ -144,7 +144,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 				this.stageToView = currentStage;
 			}
-			this.getInterviewSlotDetails();
 			this.canShowAddSurveysButton();
 			this.setNotRequiredItemNumber();
 		}
