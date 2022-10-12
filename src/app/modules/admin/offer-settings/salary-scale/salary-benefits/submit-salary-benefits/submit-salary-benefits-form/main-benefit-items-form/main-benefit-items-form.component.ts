@@ -50,7 +50,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		combined: [],
 	};
 	noBenefitsIcon = {
-		size: ' ',
+		size: 'fs-40',
 		name: 'request_quote',
 	};
 	lang!: string;

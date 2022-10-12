@@ -18,28 +18,28 @@
 				(click)="edit.emit(id || label)"
 				class="btn btn-edit p-0 bg-white mr-1 primary-border"
 			>
-				<span class="p-2 material-icons text-primary"> create </span>
+				<span class="p-2 material-icons fs-16 text-primary"> create </span>
 			</button>
 			<button
 				*ngIf="canDelete && !deleted"
 				(click)="delete.emit(id || label)"
 				class="btn btn-delete p-0 bg-white primary-border mr-1"
 			>
-				<span class="p-2 material-icons text-danger">delete</span>
+				<span class="p-2 material-icons fs-16 text-danger">delete</span>
 			</button>
 			<button
 				*ngIf="canRestore && deleted"
 				(click)="delete.emit(id || label)"
 				class="btn btn-delete p-0 bg-white primary-border mr-1"
 			>
-				<span class="p-2 material-icons text-danger">restore</span>
+				<span class="p-2 material-icons fs-16 text-danger">restore</span>
 			</button>
 			<button
 				*ngIf="canDownload"
 				(click)="download.emit(id || label)"
 				class="btn btn-restore p-0 bg-white primary-border"
 			>
-				<span class="p-2 material-icons">download</span>
+				<span class="p-2 material-icons fs-16">download</span>
 			</button>
 			<span class="material-icons mx-1 cursor-move" *ngIf="canReorder"> drag_indicator </span>
 		</div>

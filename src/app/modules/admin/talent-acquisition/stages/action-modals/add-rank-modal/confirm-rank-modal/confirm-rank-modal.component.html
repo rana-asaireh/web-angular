@@ -5,7 +5,7 @@
 				>{{ 'talent_acquisition.the_following_jobseekers_have_the_same_rank' | translate }}:</span
 			>
 			<ul class="mt-2" *ngIf="jobseekersWithSameRank">
-				<li class="my-1" *ngFor="let jobseeker of jobseekersWithSameRank.docs">
+				<li class="fs-14 my-1" *ngFor="let jobseeker of jobseekersWithSameRank.docs">
 					{{ jobseeker.jobseeker | fullName }}
 				</li>
 			</ul>

@@ -1,10 +1,10 @@
-<div class="row">
+<div class="row fs-14">
 	<div class="col-12 col-md-6 col-lg-4 d-flex flex-column">
-		<span class="font-weight-bold text-headings">{{ field.certificate }}</span>
-		<span class="text-body">{{ field.institute_name }}</span>
+		<span class="font-weight-bold text-headings fs-14">{{ field.certificate }}</span>
+		<span class="text-body fs-14">{{ field.institute_name }}</span>
 	</div>
 	<div class="col-12 col-md-6 col-lg-4 d-flex flex-column">
-		<span class="text-body"
+		<span class="text-body fs-14"
 			>{{ field.start_date | localizedDate: 'd MMM, y' }} <span *ngIf="field.end_date">-</span>
 			{{ field.end_date | localizedDate: 'd MMM, y' }}</span
 		>

@@ -3,13 +3,13 @@
 		*ngIf="!offerLettersList.docs.length && !searchQuery.name"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
 	>
-		<div class="mb-5 font-weight-bold text-headings">
+		<div class="fs-20 mb-5 font-weight-bold text-headings">
 			{{ 'settings.offer_settings.offer_letter' | translate }}
 		</div>
 		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
 			<hyr-box-card
 				routerLink="./create"
-				fontIcon="add  "
+				fontIcon="add fs-40"
 				label="settings.offer_settings.create_new_offer_letter"
 			></hyr-box-card>
 		</div>
@@ -17,7 +17,7 @@
 
 	<div *ngIf="offerLettersList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
 		<div class="page-head">
-			<h2 class="text-headings m-0">{{ 'settings.offer_settings.offer_letters' | translate }}</h2>
+			<h2 class="fs-20 text-headings m-0">{{ 'settings.offer_settings.offer_letters' | translate }}</h2>
 			<div
 				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 			>

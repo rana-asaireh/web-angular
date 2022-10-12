@@ -7,14 +7,14 @@
 					*ngIf="!profileImage"
 					class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar py-3"
 				>
-					<span class="rounded-circle text-primary opacity-2 material-icons">{{
+					<span class="rounded-circle text-primary fs-55 opacity-2 material-icons">{{
 						DEFAULT_USER_LOGO_CLASS
 					}}</span>
 				</div>
 			</div>
 			<div class="col-lg-7">
-				<div class="d-flex flex-column text-center text-md-left">
-					<span class="font-weight-bold">{{ fields?.first_name }} {{ fields?.last_name }}</span>
+				<div class="d-flex flex-column fs-14 text-center text-md-left">
+					<span class="font-weight-bold fs-16">{{ fields?.first_name }} {{ fields?.last_name }}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience">{{
 						currentWorkExperience?.company
@@ -36,8 +36,8 @@
 		</div>
 		<div class="row pt-2 pb-3 px-2 px-lg-0">
 			<div class="col-12">
-				<div class="d-flex flex-column align-items-center align-items-md-start">
-					<span class="text-headings">{{ 'job_seeker.contact_information' | translate }}</span>
+				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
+					<span class="fs-16 text-headings">{{ 'job_seeker.contact_information' | translate }}</span>
 					<span
 						class="text-body"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
@@ -61,7 +61,7 @@
 						>{{ 'job_seeker.last_seen' | translate }}:
 						{{ fields?.last_login_date | localizedDate: 'd MMM, y' }}</span
 					>
-					<span class="bg-light-blue-200 px-2 py-1 rounded text-body mt-1" *ngIf="fields?.uploaded_by">
+					<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body mt-1" *ngIf="fields?.uploaded_by">
 						<span>
 							{{
 								'talent_acquisition.' + (fields?.uploaded_by?.is_internal ? 'internal' : 'external')
@@ -81,7 +81,7 @@
 								target="_blank"
 								*ngIf="this.fields && this.fields[social[0]]"
 								[href]="this.fields[social[0]]"
-								class="text-primary  mr-1 p-0   icomoon-{{ social[1].icon }} rounded"
+								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social[1].icon }} rounded"
 							></a>
 						</div>
 					</div>

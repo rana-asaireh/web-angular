@@ -7,13 +7,13 @@
 		></hyr-applicant-main-info>
 
 		<div class="col-md-4 d-flex flex-column align-items-md-end px-0">
-			<label class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
+			<label class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">{{
 				'talent_acquisition.completed' | translate
 			}}</label>
-			<label class="font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission"
+			<label class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission"
 				>{{ 'talent_acquisition.pending' | translate }}
 			</label>
-			<span class="" *ngIf="daysUntilInterview"
+			<span class="fs-14" *ngIf="daysUntilInterview"
 				>({{
 					'talent_acquisition.in_number_of_days'
 						| translate
@@ -48,13 +48,13 @@
 					class="d-flex align-items-center mx-1 text-success"
 					*ngIf="currentApprover.status === EVALUATION_APPROVAL_STATUS.ACCEPTED"
 				>
-					<span class="material-icons"> check_circle </span>
+					<span class="material-icons fs-18"> check_circle </span>
 					<span class="font-weight-bold">
 						{{ 'talent_acquisition.approved' | translate }}
 					</span>
 					<span
 						*ngIf="currentApprover.reason"
-						class="text-primary px-3"
+						class="fs-12 text-primary px-3"
 						[ngbTooltip]="currentApprover.reason"
 						>{{ 'talent_acquisition.reason' | translate }}</span
 					>
@@ -63,13 +63,13 @@
 					class="d-flex align-items-center mx-1 text-danger"
 					*ngIf="currentApprover.status === EVALUATION_APPROVAL_STATUS.REJECTED"
 				>
-					<span class="material-icons"> cancel </span>
+					<span class="material-icons fs-18"> cancel </span>
 					<span class="font-weight-bold">
 						{{ 'talent_acquisition.rejected' | translate }}
 					</span>
 					<span
 						*ngIf="currentApprover.reason"
-						class="text-primary px-3"
+						class="fs-12 text-primary px-3"
 						[ngbTooltip]="currentApprover.reason"
 						>{{ 'talent_acquisition.reason' | translate }}</span
 					>
@@ -79,9 +79,9 @@
 	</div>
 
 	<div class="p-3">
-		<div class="d-flex flex-column mx-n1 mb-3" *ngIf="interview.job_application?.job_post">
+		<div class="d-flex flex-column fs-14 mx-n1 mb-3" *ngIf="interview.job_application?.job_post">
 			<div class="d-flex">
-				<h6 class="">{{ 'talent_acquisition.job_details' | translate }}</h6>
+				<h6 class="fs-16">{{ 'talent_acquisition.job_details' | translate }}</h6>
 			</div>
 			<div class="d-flex mx-n1">
 				<div class="px-1 text-headings">{{ 'talent_acquisition.org_structure' | translate }}:</div>
@@ -91,7 +91,7 @@
 				<div class="px-1 text-headings">{{ 'talent_acquisition.org_units' | translate }}:</div>
 				<span
 					*ngFor="let unit of interview.job_application.job_post.basic_details.org_structure_units"
-					class="mr-2 text-body"
+					class="mr-2 text-body fs-14"
 				>
 					{{ unit.name }}
 				</span>
@@ -102,9 +102,9 @@
 			</div>
 		</div>
 		<div *ngIf="!evaluationFilled">
-			<div class="d-flex flex-column mx-n1">
+			<div class="d-flex flex-column fs-14 mx-n1">
 				<div class="d-flex">
-					<h6 class="">{{ 'talent_acquisition.interview_details' | translate }}</h6>
+					<h6 class="fs-16">{{ 'talent_acquisition.interview_details' | translate }}</h6>
 				</div>
 				<div class="d-flex mx-n1">
 					<div class="px-1 text-headings">{{ 'talent_acquisition.interview_date_time' | translate }}:</div>
@@ -163,9 +163,9 @@
 
 		<div class="d-flex flex-column mx-n1" *ngIf="evaluationFilled && currentEvaluation">
 			<div class="d-flex">
-				<h6 class="">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+				<h6 class="fs-16">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
 			</div>
-			<div class="d-flex flex-column">
+			<div class="d-flex flex-column fs-14">
 				<div class="d-flex mx-n1">
 					<div class="px-1 text-headings">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
 					<span>{{ evaluator }}</span>

@@ -1,6 +1,6 @@
 <div class="h-100 d-flex flex-column">
 	<div class="page-head">
-		<h2 class="text-capitalize mb-2 mb-md-0 text-headings">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
 			{{ 'settings.form_builder.reg_form_builder_list' | translate }}
 		</h2>
 		<div
@@ -16,10 +16,10 @@
 	</div>
 	<div class="row mt-2 bg-white no-gutters">
 		<section class="col-md-5 col-xl-4 p-3" *ngFor="let form of [availableForms, selectedForms]; let index = index">
-			<h5 class="text-uppercase" *ngIf="index === 0">
+			<h5 class="fs-16 text-uppercase" *ngIf="index === 0">
 				{{ 'settings.form_builder.available' | translate }}
 			</h5>
-			<h5 class="text-uppercase" *ngIf="index === 1">{{ 'settings.form_builder.selected' | translate }}</h5>
+			<h5 class="fs-16 text-uppercase" *ngIf="index === 1">{{ 'settings.form_builder.selected' | translate }}</h5>
 			<div
 				[dndDropzone]
 				dndEffectAllowed="move"

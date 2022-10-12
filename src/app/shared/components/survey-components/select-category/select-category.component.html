@@ -1,5 +1,5 @@
 <div class="categories-list pr-md-4">
-	<header class="gray-text-600 font-weight-bold mb-2 py-2">
+	<header class="gray-text-600 font-weight-bold fs-14 mb-2 py-2">
 		{{ 'settings.evaluation_form.select_category' | translate }}
 	</header>
 	<form [formGroup]="formGroup">
@@ -26,7 +26,7 @@
 			(clicked)="openAddCategoryModal(content)"
 		>
 		</hyr-button>
-		<div class="text-danger mt-2" *ngIf="atLeastOneCriteriaFormError">
+		<div class="text-danger fs-11 mt-2" *ngIf="atLeastOneCriteriaFormError">
 			{{ 'settings.evaluation_form.at_least_one_category_should_be_selected' | translate }}
 		</div>
 	</form>

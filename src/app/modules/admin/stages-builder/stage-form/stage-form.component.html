@@ -1,5 +1,5 @@
 <div class="page-head">
-	<h2 class="text-capitalize mb-2 mb-lg-0">
+	<h2 class="fs-20 text-capitalize mb-2 mb-lg-0">
 		{{ 'settings.stages_builder.stages_builder' | translate }}
 	</h2>
 	<div class="d-flex flex-column flex-md-row form-control-md">
@@ -130,27 +130,27 @@
 						<h6 class="d-flex align-items-center mb-0">
 							{{ checkListItem.name }}
 						</h6>
-						<div class="d-flex" *ngIf="checkListItem.incharge">
+						<div class="d-flex fs-12" *ngIf="checkListItem.incharge">
 							<span class="mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
 							<span *ngFor="let item of checkListItem.incharge; let innerLast = last">
 								{{ 'settings.stages_builder.' + item?.toLowerCase() | translate: { Default: item }
 								}}<span class="mr-1" *ngIf="!innerLast">,</span>
 							</span>
 						</div>
-						<div class="d-flex">
+						<div class="d-flex fs-12">
 							<span class="mr-2">
 								{{ 'settings.stages_builder.document_upload' | translate }}:
 								{{ (checkListItem.document ? 'others.yes' : 'others.no') | translate }}
 							</span>
 						</div>
-						<div class="d-flex" *ngIf="checkListItem.document">
+						<div class="d-flex fs-12" *ngIf="checkListItem.document">
 							<span class="mr-2">
 								{{ 'settings.stages_builder.is_two_way_upload' | translate }}:
 								{{ (checkListItem.two_way_upload ? 'others.yes' : 'others.no') | translate }}
 							</span>
 						</div>
 						<div
-							class="d-flex"
+							class="d-flex fs-12"
 							*ngIf="
 								(checkListItem.document && !checkListItem.two_way_upload) ||
 								checkListItem?.input_definition?.type === DYNAMIC_DOCUMENT
@@ -162,7 +162,7 @@
 							</span>
 						</div>
 						<div
-							class="d-flex"
+							class="d-flex fs-12"
 							*ngIf="!checkListItem.document && checkListItem.input_definition?.type !== DYNAMIC_DOCUMENT"
 						>
 							<span class="mr-2 font-italic">
@@ -188,7 +188,7 @@
 						></hyr-button>
 					</div>
 				</div>
-				<div class="">
+				<div class="fs-13">
 					<hyr-checklist-item-criteria-section
 						[checklistItem]="checkListItem"
 					></hyr-checklist-item-criteria-section>

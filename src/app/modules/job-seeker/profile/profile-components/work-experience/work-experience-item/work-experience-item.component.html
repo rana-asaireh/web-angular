@@ -1,12 +1,12 @@
 <div>
 	<div class="row">
 		<div class="col-12 col-lg-6 d-flex flex-column">
-			<span class="font-weight-bold text-headings" *ngIf="field.job">{{ field.job }}</span>
-			<span class="text-body" *ngIf="field.company">{{ field.company }}</span>
-			<span class="text-body" *ngIf="field.sector?.job_seeker">{{
+			<span class="font-weight-bold text-headings fs-14" *ngIf="field.job">{{ field.job }}</span>
+			<span class="text-body fs-14" *ngIf="field.company">{{ field.company }}</span>
+			<span class="text-body fs-14" *ngIf="field.sector?.job_seeker">{{
 				'sectors.' + field.sector?.job_seeker | translate: { Default: field.sector?.job_seeker }
 			}}</span>
-			<span *ngIf="field.city?.job_seeker" class="text-body"
+			<span *ngIf="field.city?.job_seeker" class="text-body fs-14"
 				>{{ 'cities.' + field.city?.job_seeker | translate: { Default: field.city?.job_seeker } }},
 			</span>
 			<span *ngIf="field.country?.job_seeker">{{
@@ -14,7 +14,7 @@
 			}}</span>
 		</div>
 		<div class="col-12 col-lg-6 d-flex flex-column">
-			<span class="text-body">
+			<span class="text-body fs-14">
 				<span *ngIf="field.start_date">{{ field.start_date | localizedDate: 'mediumDate' }}</span>
 				<span *ngIf="field?.start_date"> - </span>
 				<span *ngIf="!field?.currently_working">{{ field?.end_date | localizedDate: 'mediumDate' }}</span>
@@ -28,9 +28,11 @@
 	</div>
 	<div class="row mt-3" *ngIf="field.roles_and_responsibilities?.length">
 		<div class="col-12 d-flex flex-column">
-			<span class="font-weight-bold text-headings">{{ 'job_seeker.role_and_responsibilities' | translate }}</span>
+			<span class="font-weight-bold text-headings fs-14">{{
+				'job_seeker.role_and_responsibilities' | translate
+			}}</span>
 			<ul class="mx-0">
-				<li *ngFor="let role of field.roles_and_responsibilities" class="text-body">
+				<li *ngFor="let role of field.roles_and_responsibilities" class="text-body fs-14">
 					{{ role }}
 				</li>
 			</ul>

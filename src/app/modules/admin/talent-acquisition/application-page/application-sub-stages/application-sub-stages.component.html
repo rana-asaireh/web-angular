@@ -1,5 +1,5 @@
 <div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="mb-2 mx-n1" [(activeId)]="activeTab">
+	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16 mx-n1" [(activeId)]="activeTab">
 		<li [ngbNavItem]="HIRING_PROCESS" (click)="changeTab(HIRING_PROCESS)" *ngIf="isHiringProcessTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.hiring_process' | translate }}

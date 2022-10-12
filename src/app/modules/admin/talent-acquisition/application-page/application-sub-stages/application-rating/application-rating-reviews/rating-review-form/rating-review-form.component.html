@@ -1,9 +1,9 @@
 <div class="d-flex flex-column text-capitalize">
 	<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-		<span class="">{{ 'talent_acquisition.add_new_rating' | translate }}</span>
+		<span class="fs-14">{{ 'talent_acquisition.add_new_rating' | translate }}</span>
 		<div class="review-rating">
 			<hyr-rating
-				class=" "
+				class="fs-30"
 				[rate]="1"
 				[readonly]="false"
 				(rateChanged)="rateChanged($event)"

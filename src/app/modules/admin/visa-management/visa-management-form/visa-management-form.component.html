@@ -1,9 +1,9 @@
 <div class="h-100 d-flex flex-column mt-2 bg-white">
 	<div class="page-head rounded-bottom align-items-center">
-		<h2 class="text-capitalize" *ngIf="!visaId">
+		<h2 class="text-capitalize fs-20" *ngIf="!visaId">
 			{{ 'settings.visa_management.create_new' | translate }}
 		</h2>
-		<h2 class="text-capitalize" *ngIf="visaId">
+		<h2 class="text-capitalize fs-20" *ngIf="visaId">
 			{{ 'settings.visa_management.update' | translate }}
 		</h2>
 		<hyr-button label="others.back" (clicked)="goBack()"> </hyr-button>

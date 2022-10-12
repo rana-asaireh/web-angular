@@ -1,6 +1,6 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
 	<div class="page-head px-3 py-2">
-		<div class="d-flex">
+		<div class="d-flex fs-14">
 			<hyr-form-input
 				[input]="selectApplicant"
 				[form]="formGroup"
@@ -8,10 +8,10 @@
 			></hyr-form-input>
 			<span
 				*ngIf="interviewStage && !applicantData?.interview && hasPendingInterview"
-				class="mr-1 text-primary pl-3"
+				class="mr-1 text-primary fs-13 pl-3"
 				>{{ 'talent_acquisition.pending_acceptance' | translate }}</span
 			>
-			<span *ngIf="interviewStage && hasActiveInterview()" class="mr-1 text-primary pl-3">{{
+			<span *ngIf="interviewStage && hasActiveInterview()" class="mr-1 text-primary fs-13 pl-3">{{
 				'talent_acquisition.already_has_an_interview' | translate
 			}}</span>
 			<span class="mr-1 text-headings">{{ 'talent_acquisition.rank' | translate }}:</span>
@@ -28,7 +28,7 @@
 				(applicationRanked)="reloadApplication.emit()"
 				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 			></hyr-applicant-actions-list>
-			<span class="text-primary pl-3">{{ currentStageName?.name }}</span>
+			<span class="text-primary fs-13 pl-3">{{ currentStageName?.name }}</span>
 		</div>
 	</div>
 
@@ -49,14 +49,14 @@
 		</div>
 		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3" (click)="openApplication()">
 			<div class="d-flex flex-column col-md-5 px-0 px-md-2" *ngIf="applicantData?.jobseeker?.skills?.length">
-				<span class="text-headings font-weight-bold text-right">{{
+				<span class="text-headings fs-16 font-weight-bold text-right">{{
 					'talent_acquisition.skills' | translate
 				}}</span>
-				<div *ngFor="let field of applicantData?.jobseeker?.skills | slice: 0:3" class="mb-1">
+				<div *ngFor="let field of applicantData?.jobseeker?.skills | slice: 0:3" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="px-md-3 text-center">
+			<div class="px-md-3 fs-12 text-center">
 				<hyr-circle-progress-bar
 					[value]="
 						applicantData.scoring_criteria_percentage
@@ -64,13 +64,13 @@
 							: 0 || 0
 					"
 				></hyr-circle-progress-bar>
-				<span class="text-headings font-weight-bold">{{
+				<span class="text-headings font-weight-bold fs-12">{{
 					'talent_acquisition.special_matching_percentage' | translate
 				}}</span>
 			</div>
-			<div class="px-md-3 text-center">
+			<div class="px-md-3 fs-12 text-center">
 				<hyr-circle-progress-bar [value]="applicantData?.jobseeker?.score || 0"></hyr-circle-progress-bar>
-				<span class="text-headings font-weight-bold w-50">{{
+				<span class="text-headings font-weight-bold fs-12 w-50">{{
 					'talent_acquisition.matching_score' | translate
 				}}</span>
 			</div>
@@ -80,45 +80,45 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1 mb-1 mb-md-0"
 				>
-					<h6 class="text-headings">
+					<h6 class="fs-16 text-headings">
 						{{ translateField(applicantData.jobseeker?.highest_education) }}
 					</h6>
-					<h6 class="text-black" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
-					<span class="text-body">{{ 'talent_acquisition.highest_education' | translate }}</span>
+					<h6 class="fs-14 text-black" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1 mb-1 mb-md-0"
 				>
-					<h6 class="text-headings" *ngIf="applicantData.jobseeker?.years_of_experience">
+					<h6 class="fs-16 text-headings" *ngIf="applicantData.jobseeker?.years_of_experience">
 						{{ applicantData.jobseeker?.years_of_experience }}
 					</h6>
 					<h6 *ngIf="!applicantData.jobseeker?.years_of_experience">-</h6>
-					<span class="text-body">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1 mb-1 mb-md-0"
 				>
-					<h6 class="text-headings" *ngIf="applicantData.jobseeker?.expected_monthly_salary">
+					<h6 class="fs-16 text-headings" *ngIf="applicantData.jobseeker?.expected_monthly_salary">
 						<span *ngIf="applicantData.jobseeker?.expected_monthly_salary"> {{ defaultCurrency }} </span>
 						{{ applicantData.jobseeker?.expected_monthly_salary }}
 					</h6>
 					<h6 *ngIf="!applicantData.jobseeker?.expected_monthly_salary">-</h6>
-					<span class="text-body">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="text-headings" *ngIf="applicantData.jobseeker?.nationality?.job_post">
+					<h6 class="fs-16 text-headings" *ngIf="applicantData.jobseeker?.nationality?.job_post">
 						{{ translateField(applicantData.jobseeker?.nationality) }}
 					</h6>
 					<h6 *ngIf="!applicantData.jobseeker?.nationality?.job_post">-</h6>
-					<span class="text-body">{{ 'talent_acquisition.nationality' | translate }}</span>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.nationality' | translate }}</span>
 				</div>
 			</div>
 		</div>

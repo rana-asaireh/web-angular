@@ -44,7 +44,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			focus: true,
-			classes: '  font-weight-bold bg-body primary-border',
+			classes: 'fs-20 font-weight-bold bg-body primary-border',
 		},
 	};
 	advancedSettings: { arabic_name: string; icon: string; image: string; is_background: boolean } = {

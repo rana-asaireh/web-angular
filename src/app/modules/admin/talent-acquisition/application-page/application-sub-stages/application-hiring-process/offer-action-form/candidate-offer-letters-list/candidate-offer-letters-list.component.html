@@ -4,13 +4,13 @@
 			<div class="d-flex col-lg-4 justify-content-between px-0">
 				<div class="d-flex flex-column flex-wrap px-0">
 					<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
-					<span class="">
+					<span class="fs-12">
 						{{ 'talent_acquisition.requested_at' | translate }}
 						<span>
 							{{ activeOffer.createdAt | localizedDate: 'd MMM, y h:mm a' }}
 						</span>
 					</span>
-					<span class="d-flex flex-md-nowrap"
+					<span class="d-flex flex-md-nowrap fs-12"
 						>{{ 'talent_acquisition.created_by' | translate }}:
 						{{ activeOffer.created_by | fullName }}</span
 					>

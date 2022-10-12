@@ -1,5 +1,5 @@
 <div class="d-flex justify-content-between border-bottom py-2 mb-3">
-	<div class="text-headings">{{ 'talent_acquisition.applicant_analysis' | translate }}</div>
+	<div class="fs-20 text-headings">{{ 'talent_acquisition.applicant_analysis' | translate }}</div>
 	<div class="d-flex">
 		<hyr-button label="others.print" (clicked)="print()"> </hyr-button>
 		<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
@@ -37,7 +37,7 @@
 							class="d-flex flex-column justify-content-center align-items-center text-center primary-border py-4 w-100 h-100"
 						>
 							<hyr-circle-progress-bar [value]="analysisItem.values" size="lg"></hyr-circle-progress-bar>
-							<label class="mt-2 font-weight-bold text-black">{{
+							<label class="mt-2 font-weight-bold text-black fs-16">{{
 								'talent_acquisition.success_ratio' | translate
 							}}</label>
 						</div>
@@ -49,14 +49,16 @@
 						<div
 							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3"
 						>
-							<label class="">{{ 'talent_acquisition.average_cost_hired_candidates' | translate }}</label>
-							<span class="4 font-weight-bold gray-text">-</span>
+							<label class="fs-14">{{
+								'talent_acquisition.average_cost_hired_candidates' | translate
+							}}</label>
+							<span class="fs-24 font-weight-bold gray-text">-</span>
 						</div>
 						<div
 							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3 mt-2 mb-3 mb-lg-0"
 						>
-							<label class="">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
-							<span class="4 font-weight-bold gray-text">{{ analysisItem.values }}</span>
+							<label class="fs-14">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
+							<span class="fs-24 font-weight-bold gray-text">{{ analysisItem.values }}</span>
 						</div>
 					</div>
 				</ng-container>

@@ -104,7 +104,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: '',
+			labelSize: 'fs-15',
 		},
 	});
 	jobCode: InputBase<string> = new TextBox({
@@ -113,7 +113,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: '',
+			labelSize: 'fs-15',
 		},
 	});
 	jobTemplates: InputBase<string> = new Dropdown({
@@ -121,7 +121,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.job_templates',
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: '',
+			labelSize: 'fs-15',
 			isSearchable: true,
 		},
 	});
@@ -131,7 +131,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: '',
+			labelSize: 'fs-15',
 			isSearchable: true,
 		},
 	});
@@ -140,7 +140,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: '',
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: '',
+			labelSize: 'fs-15',
 		},
 	});
 	recruiters?: InputBase<string>;
@@ -154,7 +154,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: '',
+			labelSize: 'fs-15',
 		},
 	});
 	budgeted: InputBase<string | boolean> = new Radio({
@@ -2241,7 +2241,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				multiple: true,
 				inputClasses: 'mb-3',
-				labelSize: '',
+				labelSize: 'fs-15',
 				isSearchable: true,
 				currentOption,
 			},
@@ -2441,7 +2441,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								withImage: true,
 								image: benefit.icon,
 								classes: 'benefit-box',
-								labelClasses: 'd-inline-block  label mt-1 mx-1 text-truncate mw-100',
+								labelClasses: 'd-inline-block fs-14 label mt-1 mx-1 text-truncate mw-100',
 							},
 						}),
 					);

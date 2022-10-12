@@ -1,11 +1,11 @@
 <div class="h-100 d-flex flex-column bg-white">
 	<div class="page-head">
-		<h2 class="text-capitalize">{{ 'technical_settings.login_providers.login_providers' | translate }}</h2>
+		<h2 class="fs-20 text-capitalize">{{ 'technical_settings.login_providers.login_providers' | translate }}</h2>
 	</div>
 	<form class="p-4" [formGroup]="formGroup">
 		<div *ngFor="let provider of loginProviders" class="mb-3">
 			<div class="d-flex align-items-center">
-				<h6 class="my-2 mr-3 text-capitalize">{{ provider.name }}</h6>
+				<h6 class="my-2 mr-3 fs-16 text-capitalize">{{ provider.name }}</h6>
 				<hyr-form-input
 					[input]="loginProviderInputs[provider.name].enabled"
 					[form]="getFormGroup(provider, false)"

@@ -101,7 +101,7 @@
 				></hyr-button>
 			</div>
 			<div
-				class="my-1 text-warning"
+				class="my-1 text-warning fs-12"
 				*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length"
 			>
 				{{ 'settings.visa_management.no_suitable_visas_for_application' | translate }}
@@ -116,11 +116,11 @@
 		<div class="my-1 d-flex flex-column" *ngIf="isBayanatiGrade && itemValue?.actions?.length">
 			<span> {{ item?.input_definition?.label }} </span>
 			<div class="ml-2 d-flex flex-column">
-				<span class="">
+				<span class="fs-12">
 					{{ 'settings.job_templates.bayanati_grade_pushed_by' | translate }}:
 					{{ getCreatedByFromLatestAction() }}
 				</span>
-				<span class="" *ngIf="getCreatedAtFromLatestAction()">
+				<span class="fs-12" *ngIf="getCreatedAtFromLatestAction()">
 					{{ 'settings.job_templates.bayanati_grade_pushed_at' | translate }}:
 					{{ getCreatedAtFromLatestAction() | date: 'dd MMM, yyyy - HH:mma' }}
 				</span>
@@ -143,15 +143,15 @@
 		"
 	>
 		{{ 'talent_acquisition.pending' | translate }}
-		<span class="font-italic">
+		<span class="fs-12 font-italic">
 			{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
 		</span>
-		<span class="font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
+		<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
 			{{ 'talent_acquisition.first' | translate }}
 		</span>
 	</label>
 	<label
-		class="mb-0 px-2 font-italic text-success align-self-end"
+		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
 		*ngIf="
 			lastAction?.created_by?.name &&
@@ -162,7 +162,7 @@
 		{{ 'talent_acquisition.handled_by' | translate: { handledBy: lastAction?.created_by?.name } }}
 	</label>
 	<label
-		class="mb-0 px-2 font-italic text-warning align-self-end"
+		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
 		*ngIf="
 			lastAction &&
@@ -174,7 +174,7 @@
 		{{ 'talent_acquisition.waiting_confirmation' | translate }}
 	</label>
 	<label
-		class="mb-0 px-2 font-italic text-success align-self-end"
+		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
 		*ngIf="
 			(item.document && item.can_confirm?.length && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||

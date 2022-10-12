@@ -43,7 +43,7 @@
 				hideMainFields ? 'border-0' : ''
 			]"
 		>
-			<h4 [ngClass]="hideMainFields ? 'px-0' : 'px-3'" class="font-weight-bold">
+			<h4 [ngClass]="hideMainFields ? 'px-0' : 'px-3'" class="fs-14 font-weight-bold">
 				{{ 'settings.form_builder.input_validation' | translate }}
 			</h4>
 			<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12">
@@ -138,7 +138,7 @@
 				formGroup.value.inputTypes !== inputBuilderInputs.FREE_TEXT
 			"
 		>
-			<h4 class="mt-2">{{ 'settings.form_builder.configs' | translate }}</h4>
+			<h4 class="mt-2 fs-15">{{ 'settings.form_builder.configs' | translate }}</h4>
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="isSearchable"
@@ -177,7 +177,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-12 pt-3 pl-0 flex-grow-auto" *ngIf="inputValues.controls.length">
-			<h4 class="font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
+			<h4 class="fs-16 font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
 			<div
 				class="d-flex px-0 form-group w-100"
 				*ngFor="let inputControl of inputValues.controls; let index = index"

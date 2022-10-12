@@ -1,7 +1,7 @@
 <div class="row no-gutters" *ngIf="interview">
 	<div class="col-md-5">
 		<h6>{{ 'job_seeker.interview_details' | translate }}</h6>
-		<ul class="list-unstyled">
+		<ul class="list-unstyled fs-14">
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_date' | translate }}:
 				{{ interview.details.time | localizedDate: 'd MMM, y':'GMT' + timeZoneOffset }}
@@ -51,7 +51,7 @@
 			</li>
 		</ul>
 		<div
-			class=""
+			class="fs-14"
 			*ngIf="
 				interview.type === interviewTimeType.CALENDER &&
 				interview.details.response &&
@@ -61,7 +61,7 @@
 			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
 			{{ selectedSlot }}
 		</div>
-		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="">
+		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-14">
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
@@ -74,7 +74,7 @@
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
 	</div>
 </div>
-<div *ngIf="!interview && !interviewSlot" class="text-headings">
+<div *ngIf="!interview && !interviewSlot" class="text-headings fs-16">
 	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 </div>
 <hyr-interview-slot-details

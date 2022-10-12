@@ -2,7 +2,7 @@
 	<ng-container *ngFor="let child of section.children">
 		<a
 			[routerLink]="child.children && child.children.length ? null : child.link"
-			class="text-nowrap text-body w-100 d-flex flex-column text-decoration-none text-capitalize"
+			class="text-nowrap text-body w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize"
 			(click)="toggleChild($event, child)"
 			[ngClass]="{ 'active-link': isActiveChild(child), 'with-children': isWithChildren(child) }"
 			*ngIf="child.hasPermission"
@@ -11,10 +11,10 @@
 				class="d-flex w-100 justify-content-between"
 				[ngClass]="{ 'pb-3 mb-3 border-bottom': isWithChildren(child) }"
 			>
-				<span class="title" *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
+				<span class="title fs-14" *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
 					{{ child.title | translate }}
 				</span>
-				<span class="title" *ngIf="child.isDictionaryCategory">
+				<span class="title fs-14" *ngIf="child.isDictionaryCategory">
 					{{ child.title | translate: { Default: child.title } }}
 				</span>
 				<span class="material-icons minimal" *ngIf="isWithChildren(child) && !child.expanded"> add </span>

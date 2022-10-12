@@ -38,8 +38,8 @@
 			</div>
 		</div>
 		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs">
-			<span class="px-1">#{{ sharedOffers.job_post_number }}</span>
-			<div class="px-1 pb-3 job-title-bottom-border">
+			<span class="px-1 fs-14">#{{ sharedOffers.job_post_number }}</span>
+			<div class="px-1 pb-3 job-title-bottom-border fs-20">
 				<span class="text-primary text-headings"> {{ sharedOffers._id }}</span>
 				<span class="ml-1 text-headings">({{ sharedOffers.count }})</span>
 			</div>
@@ -128,7 +128,7 @@
 								sharedOffer.approved_by_approvers === 0
 							"
 						>
-							<span class="material-icons text-danger"> cancel </span>
+							<span class="material-icons text-danger fs-18"> cancel </span>
 							<span class="font-weight-bold text-danger">
 								{{ 'talent_acquisition.rejected' | translate }}
 							</span>
@@ -140,7 +140,7 @@
 								sharedOffer.approved_by_approvers === 1
 							"
 						>
-							<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
+							<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
 							<span class="text-success font-weight-bold">{{
 								'talent_acquisition.approved' | translate
 							}}</span>
@@ -159,7 +159,7 @@
 								)
 							"
 						>
-							<span class="material-icons"> hourglass_top </span>
+							<span class="material-icons fs-18"> hourglass_top </span>
 							<span class="font-weight-bold">
 								{{ 'talent_acquisition.pending' | translate }}
 							</span>
@@ -214,7 +214,7 @@
 
 <hyr-no-results-found
 	label="talent_acquisition.no_shared_Offers"
-	[icon]="{ size: ' ', name: 'description' }"
+	[icon]="{ size: 'fs-30', name: 'description' }"
 	[noResultsFound]="!sharedOffersList || !sharedOffersList.docs.length"
 	wraperClasses="min-vh-100"
 ></hyr-no-results-found>
