@@ -326,7 +326,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					.replace('{next_stage}', this.unsuccessfulStage?.name),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.closeModal();
