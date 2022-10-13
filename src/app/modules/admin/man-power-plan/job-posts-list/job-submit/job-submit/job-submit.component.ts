@@ -25,7 +25,6 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
@@ -56,6 +55,7 @@ export class JobSubmitComponent implements OnInit {
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
 	hiringManagerComment?: string;
+	hideSaveButton = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -70,7 +70,6 @@ export class JobSubmitComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
-		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 	) {
 		this.jobExtraFields = [];
@@ -140,13 +139,9 @@ export class JobSubmitComponent implements OnInit {
 		});
 	}
 
-	CheckForCommentAndSubmitJobForm(): void {
-		if (
-			this.currentUserService.isHiringManager() &&
-			this.websiteSettings?.comment_on_request_job &&
-			!this.hiringManagerComment
-		) {
-			const reasonModal = this.modalService.open(ReasonInputModalComponent);
+	checkForCommentAndSubmitJobForm(): void {
+		if (this.websiteSettings?.comment_on_request_job && !this.hiringManagerComment && this.requestJob) {
+			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
 			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'talent_acquisition.save'),
@@ -448,5 +443,13 @@ export class JobSubmitComponent implements OnInit {
 
 	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
 		this.orgStructureList = orgStructureList;
+	}
+
+	formDisabled($event: { value: boolean }): void {
+		if (this.requestJob) {
+			this.hideSaveButton = false;
+		} else {
+			this.hideSaveButton = $event.value;
+		}
 	}
 }

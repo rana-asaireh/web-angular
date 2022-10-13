@@ -92,6 +92,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
+	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -1346,10 +1347,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		this.currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request
-			? this.form?.disable()
-			: '';
-		this.orgStructureLevelControlLevels?.disable();
+		if (
+			this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.websiteSettings?.edit_job_on_request
+		) {
+			this.form?.disable();
+			this.isFormDisabled.emit({ value: true });
+		}
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
@@ -1744,9 +1749,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
-					this.currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request
-						? this.form?.disable()
-						: '';
+					if (
+						this.currentUserService.isHiringManager() &&
+						!this.currentUserService.isSuperAdmin() &&
+						!this.websiteSettings?.edit_job_on_request
+					) {
+						this.form?.disable();
+					}
 					subscriber.next();
 				});
 			} else {

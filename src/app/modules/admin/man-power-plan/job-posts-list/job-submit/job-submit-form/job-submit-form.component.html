@@ -421,7 +421,9 @@
 				<div class="col-12 p-3">
 					<hyr-editor
 						[isDisabled]="
-							currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request
+							currentUserService.isHiringManager() &&
+							!currentUserService.isSuperAdmin() &&
+							!this.websiteSettings?.edit_job_on_request
 						"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
@@ -442,7 +444,9 @@
 				<div class="col-12 p-3">
 					<hyr-editor
 						[isDisabled]="
-							currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request
+							currentUserService.isHiringManager() &&
+							!currentUserService.isSuperAdmin() &&
+							!this.websiteSettings?.edit_job_on_request
 						"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"
@@ -506,7 +510,11 @@
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
-			[disabled]="currentUserService.isHiringManager() && !this.websiteSettings?.edit_job_on_request"
+			[disabled]="
+				currentUserService.isHiringManager() &&
+				!currentUserService.isSuperAdmin() &&
+				!this.websiteSettings?.edit_job_on_request
+			"
 		></hyr-job-post-nomination-form>
 	</div>
 	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">

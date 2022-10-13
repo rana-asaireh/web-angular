@@ -48,6 +48,16 @@
 				'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate
 			}}</span>
 		</div>
+		<div class="d-flex" *ngIf="jobPost?.comment">
+			<span class="mr-1 text-headings fs-14"> {{ 'man_power_plan.comment' | translate }}:</span>
+			<span
+				class="text-body fs-14"
+				[ngbTooltip]="'by: ' + jobPost.comment?.by?.full_name"
+				[placement]="document.dir === 'rtl' ? 'left' : 'right'"
+			>
+				{{ jobPost?.comment?.body }}</span
+			>
+		</div>
 		<div class="d-flex" *ngIf="jobPost?.basic_details?.applicants_names?.length">
 			<span class="mr-1 text-headings fs-14">{{ 'man_power_plan.replacements' | translate }}:</span>
 			<span class="text-body fs-14">{{ jobPost?.basic_details?.applicants_names?.join(', ') }}</span>
