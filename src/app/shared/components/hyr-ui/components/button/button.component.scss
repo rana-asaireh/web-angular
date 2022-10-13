@@ -1,3 +1,4 @@
+@import 'src/app/styles/variables';
 .rounded-circle {
 	width: 32px;
 	height: 32px;
@@ -15,6 +16,17 @@
 	padding: 0 !important;
 }
 
+.btn {
+	&:hover {
+		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 35%);
+	}
+}
+.btn-outline-primary {
+	&:hover {
+		background-color: inherit;
+		color: var(--primary) !important;
+	}
+}
 // @import 'src/app/styles/variables';
 
 // .btn-container {
