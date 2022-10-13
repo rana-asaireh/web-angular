@@ -34,21 +34,12 @@
 					<div class="col-sm-6">
 						<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 					</div>
-					<div *ngIf="!activeInterview.details.response">
-						<div class="col-sm-6">
-							{{
-								('talent_acquisition.accept_reject_the_interview_on_behalf_of_the_candidate'
-									| translate) + ': '
-							}}
-						</div>
-						<div class="w-100 d-flex mt-2 col-sm-6">
-							<hyr-button
-								*ngIf="editableMode"
-								label="others.take_action_on_interview"
-								(clicked)="doActionOnInterview()"
-							></hyr-button>
-						</div>
-					</div>
+					<hyr-interview-action-behalf-of-candidate
+						[interview]="activeInterview"
+						[editableMode]="editableMode"
+						[application]="application"
+						(refreshApplicant)="refreshApplicant.emit()"
+					></hyr-interview-action-behalf-of-candidate>
 				</div>
 			</div>
 		</div>
@@ -266,7 +257,6 @@
 										<div class="w-100">
 											<div class="d-flex justify-content-between">
 												<hyr-button
-													type="btn-outline-primary"
 													label="talent_acquisition.add"
 													icon="add"
 													(clicked)="addTimeSlot(dateObject)"
@@ -281,7 +271,6 @@
 													></hyr-form-input>
 													<div *ngIf="dateObject.slots.controls.length > 1">
 														<hyr-button
-															type="btn-outline-primary"
 															icon="delete"
 															(clicked)="removeTimeSlot(i, dateObjectIndex)"
 														>
@@ -332,7 +321,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="d-felx flex-column mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="d-flex flex-column mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
 				<label class="border-bottom w-100">
 					{{ 'talent_acquisition.interview_channel' | translate }}
 				</label>
@@ -391,6 +380,10 @@
 					<hyr-form-input [input]="interviewPassCode" [form]="interviewForm"></hyr-form-input>
 				</div>
 			</div>
+		</div>
+		<div *ngIf="bulkInterview" class="modal-footer justify-content-center border-0 py-3">
+			<hyr-button label="others.cancel" (clicked)="modal.dismiss(false)"> </hyr-button>
+			<hyr-button label="others.ok" (clicked)="submit()"> </hyr-button>
 		</div>
 		<ng-template *ngIf="bulkInterview" #buttonsTemplate>
 			<hyr-button label="others.ok" (clicked)="submit()"></hyr-button>

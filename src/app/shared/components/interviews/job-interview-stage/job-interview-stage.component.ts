@@ -266,6 +266,9 @@ export class JobInterviewStageComponent implements OnInit {
 					jobseeker: this.jobItem.jobseeker,
 				};
 				this.talentAcquisitionService.bookAnInterview(body, {}).subscribe(_ => {
+					this.toastService.show(this.translate.instant('job_seeker.interview_accepted_successfully'), {
+						classname: 'bg-success text-light',
+					});
 					window.location.reload();
 				});
 			})
@@ -286,6 +289,9 @@ export class JobInterviewStageComponent implements OnInit {
 					reason: this.reasonForm.value.reason,
 				};
 				this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(_ => {
+					this.toastService.show(this.translate.instant('job_seeker.interview_rejected_successfully'), {
+						classname: 'bg-success text-light',
+					});
 					window.location.reload();
 				});
 			})
