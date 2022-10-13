@@ -2353,7 +2353,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	loadSkills(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
-			.getList(apiPaths.admin.dropdownValues.skills, { name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getList(
+				apiPaths.admin.dropdownValues.skills,
+				{ name: term, page, sort: term ? '_score:desc' : '' },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.skillsInfo = { skillsList: response as any, term: term || '' };
 				this.populateDropdownValues(response, 'skills', keepOldValues);
