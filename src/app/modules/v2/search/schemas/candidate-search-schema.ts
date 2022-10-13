@@ -239,6 +239,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -249,6 +253,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},
