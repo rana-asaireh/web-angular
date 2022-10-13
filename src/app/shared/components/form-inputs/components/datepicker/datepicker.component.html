@@ -1,6 +1,11 @@
-<div class="input-group datepicker-container" *ngIf="!input.config?.days" [formGroup]="form">
+<div
+	class="input-group datepicker border"
+	[ngClass]="input.config?.datePickerSize || ''"
+	*ngIf="input.config?.dateType === 'single'"
+	[formGroup]="form"
+>
 	<input
-		class="form-control"
+		class="shadow-none border-0 position-relative"
 		[formControlName]="input['key']"
 		[(ngModel)]="this.input.value || dateModel"
 		[placeholder]="
@@ -14,7 +19,6 @@
 		"
 		[minDate]="input.validation?.min ? input.validation?.min : { year: 1940, month: 1, day: 1 }"
 		[maxDate]="input.validation?.max ? input.validation?.max : { year: 2040, month: 1, day: 1 }"
-		[ngClass]="input.config?.classes"
 		ngbDatepicker
 		[disabled]="input.config?.isDisabled"
 		[markDisabled]="input.config?.markDisabled || defaultMarkDisabled"
@@ -22,25 +26,22 @@
 		#date="ngbDatepicker"
 		aria-label="datepicker"
 	/>
-	<div class="input-group-append">
-		<button
-			class="btn calendar py-0 px-2 d-flex align-items-center"
-			(click)="date.toggle()"
-			type="button"
+	<div class="input-group-append position-absolute">
+		<hyr-button
+			type="btn-light"
+			icon="ri-calendar-line"
+			(clicked)="date.toggle()"
 			[disabled]="disabled || input.config?.isDisabled || input.config?.isReadOnly"
 		>
-			<span class="material-icons"> date_range </span>
-		</button>
+		</hyr-button>
 	</div>
+	<ng-template #dayTemplate let-date="date" let-focused="focused">
+		<span class="day" [class.focused]="focused" [class.selected]="isSelected(date)" (click)="onDayClicked(date)">
+			{{ date.day }}
+		</span>
+	</ng-template>
 </div>
-<div class="daypicker-container" *ngIf="input.config?.days">
-	<ngb-datepicker
-		[dayTemplate]="dayTemplate"
-		[startDate]="{ day: 1, month: 8, year: 2022 }"
-		outsideDays="collapsed"
-		navigation="none"
-	></ngb-datepicker>
-</div>
+
 <div *ngIf="minErrorMsg" class="text-danger fs-11 my-1">
 	{{ 'validation.minimum_value_should_be' | translate }} {{ minDateFormatted }}
 </div>
@@ -48,8 +49,50 @@
 	{{ 'validation.maximum_value_should_be' | translate }} {{ maxDateFormatted }}
 </div>
 
-<ng-template #dayTemplate let-date="date" let-focused="focused">
-	<span class="day" [class.focused]="focused" [class.selected]="isSelected(date)" (click)="onDayClicked(date)">
-		{{ date.day }}
-	</span>
-</ng-template>
+<!-- for wide datepicker -->
+<form class="row row-cols-sm-auto">
+	<div class="col-12">
+		<div class="dp-hidden position-absolute">
+			<div class="input-group">
+				<input
+					name="datepicker"
+					class="form-control"
+					ngbDatepicker
+					#datepicker="ngbDatepicker"
+					[autoClose]="'outside'"
+					(dateSelect)="onDateSelection($event)"
+					[displayMonths]="2"
+					[dayTemplate]="t"
+					outsideDays="visible"
+					[startDate]="fromDate!"
+					tabindex="-1"
+				/>
+				<ng-template #t let-date let-focused="focused">
+					<span
+						class="custom-day"
+						[class.focused]="focused"
+						[class.range]="isRange(date)"
+						[class.faded]="isHovered(date) || isInside(date)"
+						(mouseenter)="hoveredDate = date"
+						(mouseleave)="hoveredDate = null"
+					>
+						{{ date.day }}
+					</span>
+				</ng-template>
+			</div>
+		</div>
+		<div class="input-group">
+			<input
+				#dpFromDate
+				class="form-control"
+				placeholder="yyyy-mm-dd"
+				name="dpFromDate"
+				[value]="formatter.format(fromDate)"
+				(input)="fromDate = validateInput(fromDate, dpFromDate.value)"
+			/>
+			<div class="input-group-append position-absolute">
+				<hyr-button type="btn-light" icon="ri-calendar-line" (clicked)="datepicker.toggle()"></hyr-button>
+			</div>
+		</div>
+	</div>
+</form>

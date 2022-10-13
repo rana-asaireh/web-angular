@@ -1,5 +1,6 @@
 // Colors
 $white: #ffffff;
+$black: #000;
 $red: #fd4f54;
 $gold: #f8ac30;
 $green: #57c22d;
@@ -10,10 +11,12 @@ $warning: $gold;
 $danger: $red;
 $links: $blue;
 $gray: #333333;
+$gray-light: #ced3ea;
 $gray-400: #515151;
 $gray-700: #1f1f1f;
 $text-color: $gray-400;
 $heading-color: $gray-700;
+$transparent: transparent;
 $theme-colors: () !default;
 
 $theme-colors: map-merge(
@@ -36,8 +39,12 @@ $box-shadow: 0rem 0.5rem 0.625rem rgba(179, 155, 210, 0.2);
 $box-shadow-lg: 0rem 1rem 2.5rem rgba(179, 155, 210, 0.2);
 
 //Borders
-$border-color: $gray;
+$border-color: $gray-light;
 $border-width: 1px;
+$border-radius-xl: 1rem;
+$border-radius-lg: 0.5rem;
+$border-radius-md: 0.375rem;
+$border-radius-sm: 0.25rem;
 
 //Fonts
 $font-family: 'Roboto';
@@ -55,6 +62,3 @@ $grid-breakpoints: (
 	xl: 1200px,
 	xxl: 1400px,
 );
-
-//z-index
-$zindex-modal: 1055;

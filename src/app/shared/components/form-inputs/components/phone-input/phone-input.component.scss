@@ -1,7 +1,16 @@
-.input-group {
-	::ng-deep {
-		ul {
-			z-index: 3;
-		}
+@import 'src/app/styles/variables.scss';
+
+::ng-deep {
+	.form-control {
+		border: $border-width solid $gray-light !important;
+	}
+	.form-control::placeholder {
+		color: #1f1f1f !important;
+		opacity: 0.4 !important;
+	}
+	.form-control:disabled {
+		background-color: var(--disabled-color);
+		opacity: 1;
+		background: rgba(206, 211, 234, 0.19) !important;
 	}
 }

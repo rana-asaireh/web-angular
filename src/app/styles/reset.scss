@@ -1,14 +1,24 @@
 @import './variables.scss';
 
 //make long dialogs scroll work
-// .modal-dialog-centered.modal-dialog-scrollable {
-// 	flex-direction: row !important;
-// 	justify-content: center;
-// 	align-items: self-start !important;
-// 	height: 100%;
-// }
+.modal-dialog-centered.modal-dialog-scrollable {
+	flex-direction: row !important;
+	justify-content: center;
+	align-items: self-start !important;
+	height: 100%;
+}
 
 //reset modal border radius
-// .modal-content {
-// 	border-radius: $border-radius-xl !important;
-// }
+.modal-content {
+	border-radius: $border-radius-xl !important;
+}
+
+//remove outline from inputs
+.custom-control-input:focus ~ .custom-control-label::before {
+	box-shadow: none !important;
+}
+
+//form-control radius
+.form-control {
+	border-radius: $border-radius-sm !important;
+}

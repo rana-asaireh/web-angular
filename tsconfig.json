@@ -24,10 +24,6 @@
 		"paths": {
 			"@shared/*": ["src/app/shared/*"],
 			"@hyr-ui/*": ["src/app/shared/hyr-ui/*"],
-			"@hyr-layout/*": ["src/app/shared/hyr-ui/hyr-layout/*"],
-			"@hyr-components/*": ["src/app/shared/hyr-ui/hyr-components/*"],
-			"@hyr-forms/*": ["src/app/shared/hyr-ui/hyr-forms/*"],
-			"@shared-v2/*": ["src/app/shared-v2/*"],
 			"@shared-features/*": ["src/app/shared-features/*"],
 			"@v2/*": ["src/app/modules/v2/*"]
 		}

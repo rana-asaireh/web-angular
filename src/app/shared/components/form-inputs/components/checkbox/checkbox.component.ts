@@ -19,17 +19,6 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	selectedCheckboxes: string[] = [];
 	encodeURIComponent = encodeURIComponent;
 
-	// TODO:: to be searched and removed
-	//     [ngClass]="[
-	//     form.controls[this.input.key]?.value ? 'checked' : '',
-	//     input.config?.isCard ? '' : '',
-	//     input.config?.icon || input.config?.withImage
-	//         ? ''
-	//         : '',
-	//     input.config?.isSwitch ? '' : '',
-	//     input.config?.isCheckboxButton ? '' : '',
-	//     input.config?.filterStyle ? '' : ''
-	// ]"
 	constructor() {
 		this.input = {
 			value: true,

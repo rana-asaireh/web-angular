@@ -1,0 +1,67 @@
+@import 'src/app/styles/variables.scss';
+
+.select-input-lg {
+	height: calc(1.5em + 1rem + 2px);
+	font-size: 1.125rem;
+	line-height: 1.5;
+	border-radius: $border-radius-sm;
+}
+.select-input-sm {
+	height: calc(1.5em + 0.5rem + 2px);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	border-radius: $border-radius-sm;
+}
+
+::ng-deep {
+	.text-wrap {
+		font-size: 16px;
+		font-weight: 400;
+	}
+	.ng-placeholder {
+		color: $gray-light !important;
+	}
+	.ng-select-container {
+		border: $border-width solid $border-color !important;
+		border-radius: $border-radius-md !important;
+	}
+	.ng-dropdown-panel {
+		margin-top: 0.25rem !important;
+		border: $border-width solid $border-color !important;
+		border-radius: $border-radius-md !important;
+		box-shadow: $box-shadow-lg !important;
+	}
+	.scroll-host {
+		overflow-y: hidden !important;
+	}
+	.ng-option.ng-option-selected {
+		background-color: rgba(206, 211, 234, 0.19) !important;
+		font-size: 1rem !important;
+		line-height: 1.25rem !important;
+	}
+
+	//tag style
+	.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+		background: rgba(123, 97, 255, 0.1);
+		border-radius: $border-radius-sm !important;
+		color: var(--primary);
+	}
+	.ng-select.ng-select-multiple .ng-select-container .ng-value-container .text-wrap {
+		font-weight: 400;
+		font-size: 12px;
+		line-height: 9px;
+		color: var(--primary);
+	}
+	.ng-value-icon {
+		border-right: 0 !important;
+		color: var(--primary);
+	}
+	.ng-clear-wrapper {
+		width: 25px !important;
+		color: black !important;
+		font-weight: 500 !important;
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+	}
+}
