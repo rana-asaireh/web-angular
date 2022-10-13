@@ -2,6 +2,10 @@
 
 .form-control {
 	border-radius: 0 !important;
+	text-align: center !important;
+}
+.form-control:disabled {
+	background: transparent !important;
 }
 .input-group-text {
 	background-color: transparent !important;
