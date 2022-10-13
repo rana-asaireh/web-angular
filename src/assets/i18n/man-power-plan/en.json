@@ -302,6 +302,7 @@
         "additional_information": "Additional Information",
         "targeted_org_structures": "Targeted organization structure",
         "both":"Both",
-        "comment":"Comment"
+        "comment":"Comment",
+        "by":"by?"
     }
 }
