@@ -166,7 +166,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 						(criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criteria.weight)),
 			)
 			.map(criteria => criteria.weight)
-			.reduce((total_score, current_score) => total_score + current_score, 0);
+			.reduce((totalScore: number, currentScore: number) => totalScore + currentScore, 0);
 		totalCriteriaWeight
 			? this.categoryInformation.criteria
 					.filter(criterion => !criterion.not_calculated)
