@@ -1448,7 +1448,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
-					console.log(fieldObject);
 					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
 				}
 			});
@@ -2508,7 +2507,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
-				console.log('mm', response);
 				this.contractTypesInfo = { contractTypeList: response as any, term: term || '' };
 				this.populateDropdownValues(response, 'contract_type', keepOldValues);
 			});
@@ -2520,7 +2518,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
 		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
-		console.log(field);
 		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
@@ -2577,8 +2574,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
 		const fieldValue = this.form.value[fieldName];
-		console.log('form intial value', this.formInitialValue);
-		console.log(fieldName, this.formInitialValue?.[fieldName + 'Item']);
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {

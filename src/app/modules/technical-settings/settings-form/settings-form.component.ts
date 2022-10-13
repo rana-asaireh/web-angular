@@ -787,8 +787,6 @@ export class SettingsFormComponent implements OnInit {
 
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
-		console.log(this.formGroup);
-
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
