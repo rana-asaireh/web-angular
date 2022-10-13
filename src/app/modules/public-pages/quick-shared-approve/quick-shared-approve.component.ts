@@ -36,6 +36,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	approver!: Admin | JobSeeker;
 	interview!: InterviewGETModel;
 	interviewSlot!: InterviewSlotGET;
+	actionStatus!: string;
 	pageInformationReady = false;
 	actionType = '';
 	actionToken = '';
@@ -85,16 +86,18 @@ export class QuickSharedApproveComponent implements OnInit {
 				} else if (data?.job_post) {
 					this.jobPost = data.job_post;
 				}
-
 				if (data?.interview) {
 					this.interview = data?.interview;
 				} else if (data?.interview_slot) {
 					this.interviewSlot = data?.interview_slot;
 				}
+				if (data?.action_status) {
+					this.actionStatus = data.action_status;
+				}
 				this.offer = data?.offer;
 				this.approver = data?.approver;
 				this.actionType = data?.action;
-				this.pageInformationReady = true;
+				this.pageInformationReady = !!!data.action_status;
 			}
 		});
 	}
@@ -301,8 +304,6 @@ export class QuickSharedApproveComponent implements OnInit {
 			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION:
 				this.openJobRequisitionActionModal(action);
 				break;
-			// case this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION:
-			// 	this.openInterviewActionModal(action)
 		}
 	}
 }

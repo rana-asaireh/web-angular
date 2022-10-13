@@ -6,6 +6,7 @@ import { Admin, JobPostGETModel } from './job-post.model';
 export interface PublicAction {
 	job_application: Applicant;
 	approver: Admin;
+	action_status: string;
 	action: string;
 	offer: HireOfferModel;
 	job_post: JobPostGETModel;

@@ -14,9 +14,12 @@
 		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!pageInformationReady">
-		<span class="w-100 text-center fs-20">{{
+		<span *ngIf="!actionStatus" class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
+		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
+			{{ actionStatus }}
+		</span>
 	</div>
 	<div
 		class="col-lg-8 d-flex justify-content-end mt-5"

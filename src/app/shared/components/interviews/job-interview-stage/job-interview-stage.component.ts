@@ -214,7 +214,11 @@ export class JobInterviewStageComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				if (this.easyApproval) {
+					window.location.reload();
+				} else {
+					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				}
 			}
 			this.actionClicked.emit();
 		});
@@ -274,7 +278,9 @@ export class JobInterviewStageComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				const body = {
-					interview_slot: (this.jobItem.interview_slot as Slot)?._id
+					interview_slot: this.easyApproval
+						? this.interviewSlot._id
+						: (this.jobItem.interview_slot as Slot)?._id
 						? (this.jobItem.interview_slot as Slot)?._id
 						: (this.jobItem.interview_slot as string),
 					interview_time: this.slotForm.controls.interviewAvailableTime.value,
@@ -294,7 +300,9 @@ export class JobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const body = {
-					interview_slot: (this.jobItem.interview_slot as Slot)?._id
+					interview_slot: this.easyApproval
+						? this.interviewSlot._id
+						: (this.jobItem.interview_slot as Slot)?._id
 						? (this.jobItem.interview_slot as Slot)?._id
 						: (this.jobItem.interview_slot as string),
 					job_application: this.jobItem._id,
