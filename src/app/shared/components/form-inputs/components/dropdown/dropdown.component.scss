@@ -1,16 +1,51 @@
 @import 'src/app/styles/variables.scss';
 
+.select-input {
+	::ng-deep {
+		.ng-select-container {
+			height: calc(1.5em + 0.75rem + 2px) !important;
+		}
+	}
+}
+
 .select-input-lg {
 	height: calc(1.5em + 1rem + 2px);
 	font-size: 1.125rem;
 	line-height: 1.5;
-	border-radius: $border-radius-sm;
+	::ng-deep {
+		.ng-select-container {
+			height: calc(1.5em + 1rem + 2px) !important;
+		}
+		.ng-dropdown-panel {
+			border-radius: $border-radius-lg !important;
+		}
+	}
 }
 .select-input-sm {
 	height: calc(1.5em + 0.5rem + 2px);
 	font-size: 0.875rem;
 	line-height: 1.5;
-	border-radius: $border-radius-sm;
+	::ng-deep {
+		.ng-select-container {
+			height: calc(1.5em + 0.5rem + 2px) !important;
+		}
+		.ng-dropdown-panel {
+			border-radius: $border-radius-sm !important;
+		}
+	}
+}
+
+.input-group-append {
+	right: 0;
+	top: 0;
+	font-size: 18px;
+	color: $text-color;
+	width: 2rem;
+	height: 100%;
+}
+
+.ri-search-2-line {
+	opacity: 0.3;
 }
 
 ::ng-deep {
@@ -18,8 +53,13 @@
 		font-size: 16px;
 		font-weight: 400;
 	}
+	.ng-dropdown-header {
+		padding: 0.625rem !important;
+		border-bottom: 0 !important;
+	}
 	.ng-placeholder {
-		color: $gray-light !important;
+		color: $text-color !important;
+		opacity: 0.4;
 	}
 	.ng-select-container {
 		border: $border-width solid $border-color !important;
@@ -35,9 +75,16 @@
 		overflow-y: hidden !important;
 	}
 	.ng-option.ng-option-selected {
-		background-color: rgba(206, 211, 234, 0.19) !important;
+		background-color: rgba($desabled-color, 0.19) !important;
 		font-size: 1rem !important;
 		line-height: 1.25rem !important;
+	}
+	.ng-option-marked {
+		background-color: rgba($desabled-color, 0.19) !important;
+	}
+	.ng-clear {
+		font-weight: 400 !important;
+		margin-right: 8px !important;
 	}
 
 	//tag style
@@ -58,7 +105,7 @@
 	}
 	.ng-clear-wrapper {
 		width: 25px !important;
-		color: black !important;
+		color: $heading-color !important;
 		font-weight: 500 !important;
 		display: flex !important;
 		justify-content: center !important;

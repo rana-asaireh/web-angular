@@ -1,11 +1,32 @@
 <div class="input-group" [formGroup]="form">
-	<ngb-timepicker
-		[formControlName]="input['key']"
-		[meridian]="input.config?.meridian"
-		[ngModel]="timeModel"
-		(ngModelChange)="onTimeChange($event)"
-		aria-label="Time picker"
-		[spinners]="input.config?.spinners"
-		[disabled]="input.config?.isDisabled"
-	></ngb-timepicker>
+	<input
+		class="form-control timepicker-input shadow-none position-relative"
+		type="text"
+		aria-describedby="ats-text-input"
+		aria-label="text-box"
+		[value]="time"
+		[placeholder]="'job_seeker.select_time' | translate"
+		readonly
+		(click)="showTimePicker()"
+	/>
+	<div id="timePicker" class="d-none shadow-lg border p-1">
+		<ng-container [ngTemplateOutlet]="timePicker"> </ng-container>
+	</div>
+	<div class="input-group-append position-absolute">
+		<span>
+			<i (click)="showTimePicker()" class="ri-time-line"></i>
+		</span>
+	</div>
+
+	<ng-template #timePicker>
+		<ngb-timepicker
+			[formControlName]="input['key']"
+			[meridian]="input.config?.meridian"
+			[(ngModel)]="timeModel"
+			(ngModelChange)="onTimeChange($event)"
+			aria-label="Time picker"
+			[spinners]="input.config?.spinners"
+			[disabled]="input.config?.isDisabled"
+		></ngb-timepicker>
+	</ng-template>
 </div>

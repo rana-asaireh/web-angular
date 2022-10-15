@@ -1,6 +1,6 @@
 <div
-	class="input-group datepicker border"
-	[ngClass]="input.config?.datePickerSize || ''"
+	class="input-group datepicker border single"
+	[ngClass]="[input.config?.datePickerSize || '']"
 	*ngIf="input.config?.dateType === 'single'"
 	[formGroup]="form"
 >
@@ -26,15 +26,8 @@
 		#date="ngbDatepicker"
 		aria-label="datepicker"
 	/>
-	<div class="input-group-append position-absolute">
-		<hyr-button
-			type="btn-light"
-			icon="ri-calendar-line"
-			(clicked)="date.toggle()"
-			[disabled]="disabled || input.config?.isDisabled || input.config?.isReadOnly"
-		>
-		</hyr-button>
-	</div>
+	<ng-container [ngTemplateOutlet]="datePickerButton" [ngTemplateOutletContext]="{ $implicit: date }"> </ng-container>
+
 	<ng-template #dayTemplate let-date="date" let-focused="focused">
 		<span class="day" [class.focused]="focused" [class.selected]="isSelected(date)" (click)="onDayClicked(date)">
 			{{ date.day }}
@@ -50,7 +43,11 @@
 </div>
 
 <!-- for wide datepicker -->
-<form class="row row-cols-sm-auto">
+<form
+	*ngIf="input.config?.dateType === 'range'"
+	class="row row-cols-sm-auto range"
+	[ngClass]="[input.config?.datePickerSize || '']"
+>
 	<div class="col-12">
 		<div class="dp-hidden position-absolute">
 			<div class="input-group">
@@ -63,7 +60,6 @@
 					(dateSelect)="onDateSelection($event)"
 					[displayMonths]="2"
 					[dayTemplate]="t"
-					outsideDays="visible"
 					[startDate]="fromDate!"
 					tabindex="-1"
 				/>
@@ -90,9 +86,14 @@
 				[value]="formatter.format(fromDate)"
 				(input)="fromDate = validateInput(fromDate, dpFromDate.value)"
 			/>
-			<div class="input-group-append position-absolute">
-				<hyr-button type="btn-light" icon="ri-calendar-line" (clicked)="datepicker.toggle()"></hyr-button>
-			</div>
+			<ng-container [ngTemplateOutlet]="datePickerButton" [ngTemplateOutletContext]="{ $implicit: datepicker }">
+			</ng-container>
 		</div>
 	</div>
 </form>
+
+<ng-template #datePickerButton let-date>
+	<div class="input-group-append d-flex justify-content-center align-items-center position-absolute">
+		<span class="ri-calendar-line" (click)="date.toggle()"> </span>
+	</div>
+</ng-template>

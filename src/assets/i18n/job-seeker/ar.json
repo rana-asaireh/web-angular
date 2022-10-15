@@ -205,6 +205,7 @@
         "accept_interview_confirmation_title": "قبول المقابلة",
         "accept_interview_confirmation_body": "هل أنت متأكد أنك تريد قبول هذه المقابلة؟",
         "select_time_slot": "اختر وقت مناسب",
+        "select_time": "اختر وقت",
         "selected_time_slot": "الوقت الذي تم اختياره",
         "upload_documents": "تحميل المستندات",
         "files_uploaded_successfully": "تم رفع الملفات بنجاح",

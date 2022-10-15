@@ -57,7 +57,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				asButton: true,
+				fileUploadType: 'with-button',
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				showValidationMsg: false,

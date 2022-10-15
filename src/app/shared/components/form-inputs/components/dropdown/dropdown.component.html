@@ -6,7 +6,7 @@
 		<ng-select
 			#select
 			[class.d-block]="input.options?.length || isLoaderHidden"
-			class="select-menu w-100 d-none"
+			class="select-input w-100 d-none"
 			[ngClass]="[input.config?.ngSelectInputSize || '']"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
@@ -38,6 +38,22 @@
 			[dropdownPosition]="input.config?.dropdownPosition ? input.config?.dropdownPosition : 'dropdownPosition'"
 			[markFirst]="!input?.config?.addTag"
 		>
+			<ng-template #searchBox ng-header-tmp>
+				<div class="input-group" [formGroup]="form">
+					<input
+						[formControlName]="input['key']"
+						(search)="searched($event)"
+						[placeholder]="'others.search' | translate"
+						class="search-box form-control shadow-none position-relative"
+						type="text"
+					/>
+					<div class="input-group-append d-flex justify-content-center align-items-center position-absolute">
+						<span>
+							<i class="ri-search-2-line"></i>
+						</span>
+					</div>
+				</div>
+			</ng-template>
 			<ng-option
 				*ngFor="let option of input.options"
 				[value]="option.key"
@@ -63,7 +79,7 @@
 	<div class="input-group" *ngIf="input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<ng-select
 			#select
-			class="select-menu w-100"
+			class="select-input w-100"
 			[ngClass]="[input.config?.ngSelectInputSize || '']"
 			[bindLabel]="input?.config?.can_accept_custom_values ? 'value' : 'name'"
 			[bindValue]="input?.config?.can_accept_custom_values ? 'key' : ''"
@@ -102,7 +118,7 @@
 	<div class="input-group" *ngIf="input?.config?.withCheckboxes">
 		<ng-select
 			#select
-			class="select-menu w-100"
+			class="select-input w-100"
 			[ngClass]="[input.config?.ngSelectInputSize || '']"
 			bindLabel="value"
 			bindValue="key"
@@ -133,15 +149,33 @@
 			(add)="addTag.emit($event)"
 			[markFirst]="!input?.config?.addTag"
 		>
-			<ng-template ng-option-tmp let-item="item" let-item$="item$">
-				<div class="form-check">
+			<ng-template #searchBox ng-header-tmp>
+				<div class="input-group" [formGroup]="form">
 					<input
-						class="form-check-input"
+						[formControlName]="input['key']"
+						(search)="searched($event)"
+						[placeholder]="'others.search' | translate"
+						class="search-box form-control shadow-none position-relative"
+						type="text"
+					/>
+					<div class="input-group-append d-flex justify-content-center align-items-center position-absolute">
+						<span>
+							<i class="ri-search-2-line"></i>
+						</span>
+					</div>
+				</div>
+			</ng-template>
+
+			<ng-template ng-option-tmp let-item="item" let-item$="item$">
+				<div class="custom-control custom-checkbox">
+					<input
+						class="custom-control-input"
 						type="checkbox"
+						[id]="item"
 						[checked]="item$.selected"
 						[disabled]="item$.disabled"
 					/>
-					<span class="text-wrap fs-14">{{ item.value }}</span>
+					<label class="custom-control-label" [for]="item">{{ item.value }}</label>
 				</div>
 			</ng-template>
 		</ng-select>
@@ -152,8 +186,15 @@
 <div class="input-group" *ngIf="input?.config?.withImage">
 	<ng-select
 		#select
-		class="select-menu w-100"
-		[ngClass]="[input.config?.ngSelectInputSize || '']"
+		class="select-input w-100"
+		[ngClass]="[
+			input.config?.ngSelectInputSize || '',
+			field?.invalid && (field?.dirty || field?.touched)
+				? 'is-invalid'
+				: field?.valid && field?.touched
+				? 'is-valid'
+				: ''
+		]"
 		bindLabel="value"
 		bindValue="key"
 		[items]="input.options || []"
@@ -183,6 +224,22 @@
 		(add)="addTag.emit($event)"
 		[markFirst]="!input?.config?.addTag"
 	>
+		<ng-template #searchBox ng-header-tmp>
+			<div class="input-group" [formGroup]="form">
+				<input
+					[formControlName]="input['key']"
+					(search)="searched($event)"
+					[placeholder]="'others.search' | translate"
+					class="search-box form-control shadow-none position-relative"
+					type="text"
+				/>
+				<div class="input-group-append d-flex justify-content-center align-items-center position-absolute">
+					<span>
+						<i class="ri-search-2-line"></i>
+					</span>
+				</div>
+			</div>
+		</ng-template>
 		<ng-option
 			*ngFor="let option of input.options"
 			[value]="option.key"

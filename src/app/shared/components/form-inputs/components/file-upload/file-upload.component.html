@@ -5,10 +5,7 @@
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div
-		class="row flex-row mx-0 position-relative"
-		[ngClass]="{ 'as-button': input.config?.asButton, 'read-only': isButtonDisabled }"
-	>
+	<div class="row flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
@@ -23,282 +20,135 @@
 			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
 			(uploadSuccess)="fileUploaded($event)"
 			(validationError)="validationFailed($event)"
-			class="uploader-wrapper d-flex"
-			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
-			[ngClass]="(input.config?.bottomPreview ? '' : 'flex-column-reverse') + ' ' + input.config?.classes"
+			class="uploader-wrapper d-flex justify-content-center align-items-center"
+			[showPreviewContainer]="
+				input.config?.showPreviewContainer &&
+				input.config?.fileUploadType !== 'drag' &&
+				input.config?.fileUploadType !== undefined
+					? true
+					: false
+			"
+			[ngClass]="input.config?.fileUploadType ? input.config?.fileUploadType : 'drag'"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 		>
 			<!--Custom template -->
-			<div
-				class="dropzoneTemplate d-flex flex-column align-items-center justify-content-center"
-				id="dropzoneTemplate"
-			>
-				<!--Single file uploader container-->
-				<ng-container [ngTemplateOutlet]="dragDropTemplate"> </ng-container>
-				<!-- <div
-					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border"
-					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
-					[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
-					[ngStyle]="{ background: input.config?.bg }"
+			<div class="dropzoneTemplate d-flex align-items-center justify-content-center" id="dropzoneTemplate">
+				<ng-container
+					*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
+					[ngTemplateOutlet]="dragDropTemplate"
 				>
-					{{
-						input?.config?.hideInnerLabel || input.config?.icon
-							? ''
-							: input?.config?.translationsPrefix
-							? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-							: (input['label'] | translate)
-					}}
-					<span class="material-icons" *ngIf="input.config?.icon">
-						{{ input.config?.icon }}
-					</span>
-				</div> -->
+				</ng-container>
+				<ng-container
+					*ngIf="
+						(!input.config?.multiple && input.config?.fileUploadType === 'with-button') ||
+						(input.config?.fileUploadType === 'with-hovered-buttons' && !uploader!.files.length)
+					"
+					[ngTemplateOutlet]="withButtonTemplate"
+				>
+				</ng-container>
 				<hyr-button
-					*ngIf="input.config?.asButton"
-					[label]="input.label"
-					[disabled]="isButtonDisabled || input.config?.isReadOnly"
+					*ngIf="
+						!input.config?.multiple &&
+						input.config?.fileUploadType === 'with-button' &&
+						!uploader!.files.length
+					"
+					type="btn-secondary"
+					label="Upload Photo"
 				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
-		<!-- <div
-			class="mx-2 align-self-center"
-			*ngIf="input.config?.mainHint || input.config?.subHint || input.config?.showPreviewFile"
-		>
-			<h5 class="d-flex fs-18">
-				{{ input.config?.mainHint | translate }}
-				<span
-					*ngIf="input?.validation?.required"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger px-2 fs-13"
-					>*</span
-				>
-			</h5>
-
-			<span class="d-flex fs-14 text-body">{{ input.config?.subHint | translate }}</span>
-			<a class="fs-14" *ngIf="input.config?.showPreviewFile && fileName" (click)="downloadFile()">{{
-				'others.preivew_file' | translate
-			}}</a>
-		</div> -->
 	</div>
 
-	<!--uploader button -->
-	<hyr-button
-		[label]="input.label"
-		class="my-2"
-		id="submit-btn"
-		size="sm"
-		(clicked)="showUploadFileDialog()"
-		*ngIf="input.config?.multiple"
-	>
-	</hyr-button>
-
-	<!--progress for single file uploader-->
-	<ngb-progressbar
-		*ngIf="
-			!input.config?.multiple &&
-			adapter.uploadProgress !== 0 &&
-			adapter.uploadProgress !== 100 &&
-			uploader.files.length
-		"
-		type="success"
-		[value]="adapter.uploadProgress"
-		class="my-2"
-	>
-	</ngb-progressbar>
-
-	<!--Remove file icon-->
-	<span
-		class="material-icons text-danger remove-btn"
-		(click)="removeFiles()"
-		*ngIf="
-			uploader!.files.length &&
-			showDeleteIcon &&
-			!input.config?.multiple &&
-			!input.config?.disableDeleteButton &&
-			!input.config?.disabled
-		"
-	>
-		cancel
-	</span>
-</div>
-
-<ng-template #dragDropTemplate>
-	<span class="drag-drop-icon mb-3"
-		><i class="ri-upload-2-line upload-icon d-flex text-primary align-items-center justify-content-center"></i
-	></span>
-	<span class="drag-drop-text drag-drop-title">Drag and drop or <u class="text-primary">browse</u> your files</span>
-	<span class="drag-drop-text drag-drop-hint">Only JPEG, PNG, Doc, PDF files with max size of 15 MB</span>
-</ng-template>
-
-<!-- <div
-	[id]="input.key"
-	[ngClass]="[input.config?.multiple ? 'multi' : 'single']"
-	(mouseenter)="showDeleteIcon = true"
-	(mouseleave)="showDeleteIcon = false"
->
+	<!--drag custom preview-->
 	<div
-		class="row flex-row mx-0 position-relative"
-		[ngClass]="{ 'as-button': input.config?.asButton, 'read-only': isButtonDisabled }"
+		*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
+		class="files-preview d-flex flex-row"
 	>
-		<div *ngIf="isButtonDisabled || input.config?.isDisabled"></div>
-		<ngx-awesome-uploader
-			#uploader
-			[adapter]="adapter"
-			[uploadType]="input.config?.multiple ? 'multi' : 'single'"
-			(fileAdded)="fileAdded()"
-			[fileMaxSize]="input.config?.fileMaxSize ? input.config?.fileMaxSize : maxFileSize"
-			[accept]="input.config?.accept ? input.config?.accept : ''"
-			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
-			(uploadSuccess)="fileUploaded($event)"
-			(validationError)="validationFailed($event)"
-			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
-			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
-			
-		>
-			<div class="dropzoneTemplate d-flex flex-column align-items-center justify-content-center">
-				<ng-container *ngIf="input.config?.fileUploadType === 'drag' || !input.config?.fileUploadType" [ngTemplateOutlet]="dragDropTemplate"> </ng-container>
-				<ng-container *ngIf="input.config?.fileUploadType === 'with-button'" [ngTemplateOutlet]="withButtonTemplate"> </ng-container>
-				<ng-container *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" [ngTemplateOutlet]="withHoveredButtonsTemplate"> </ng-container>
-			</div>
-			<div id="dropzoneTemplate">
-				<div
-					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
-					[ngClass]="!this.input.config?.isDisabled ? 'cursor-pointer' : ''"
-					[ngStyle]="{ background: input.config?.bg }"
-				>
-					{{
-						input?.config?.hideInnerLabel || input.config?.icon
-							? ''
-							: input?.config?.translationsPrefix
-							? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-							: (input['label'] | translate)
-					}}
-					<span *ngIf="input.config?.icon">
-						{{ input.config?.icon }}
-					</span>
+		<div *ngFor="let fileItem of uploader.files" class="drag-preview d-flex flex-row align-items-center">
+			<span class="doc-image border">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
+					<path fill="none" d="M0 0h24v24H0z" />
+					<path
+						d="M5 11.1l2-2 5.5 5.5 3.5-3.5 3 3V5H5v6.1zm0 2.829V19h3.1l2.986-2.985L7 11.929l-2 2zM10.929 19H19v-2.071l-3-3L10.929 19zM4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm11.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"
+						fill="rgba(81,81,81,1)"
+					/>
+				</svg>
+			</span>
+			<div class="d-flex flex-column flex-grow-1 ml-3">
+				<div class="d-flex flex-row justify-content-between file-name">
+					<span class="fs-14">{{ fileItem.fileName }}</span>
+					<span class="ri-close-fill" (click)="removeFiles()"> </span>
 				</div>
-				<hyr-button
-					*ngIf="input.config?.asButton"
-					[label]="input.label"
-					[disabled]="isButtonDisabled || input.config?.isDisabled"
-				></hyr-button>
+				<div class="d-flex flex-row">
+					<ngb-progressbar type="success" [value]="adapter.uploadProgress" class="my-2"> </ngb-progressbar>
+				</div>
+				<div class="d-flex flex-row justify-content-between fs-14 file-size">
+					<span>{{ fileItem.file.size / 1024 | number: '1.0-0' }} kb</span>
+					<span>{{ adapter.uploadProgress }} %</span>
+				</div>
 			</div>
-		</ngx-awesome-uploader>
-		<div *ngIf="input.config?.mainHint || input.config?.subHint || input.config?.showPreviewFile">
-			<h5 class="d-flex fs-18">
-				{{ input.config?.mainHint | translate }}
-				<span
-					*ngIf="input?.validation?.required"
-					[ngbTooltip]="'validation.is_required' | translate"
-					class="text-danger px-2 fs-13"
-					>*</span
-				>
-			</h5>
-
-			<span class="d-flex fs-14 text-body">{{ input.config?.subHint | translate }}</span>
-			<a class="fs-14" *ngIf="input.config?.showPreviewFile && fileName" (click)="downloadFile()">{{
-				'others.preivew_file' | translate
-			}}</a>
 		</div>
 	</div>
 
-	<hyr-button
-		[label]="input.label"
-		id="submit-btn"
-		size="sm"
-		(clicked)="showUploadFileDialog()"
-		*ngIf="input.config?.multiple"
-	>
-	</hyr-button>
-
-	<ngb-progressbar
+	<!-- for buttons hovered on photo -->
+	<div
 		*ngIf="
-			!input.config?.multiple &&
-			adapter.uploadProgress !== 0 &&
-			adapter.uploadProgress !== 100 &&
-			uploader.files.length
-		"
-		type="success"
-		[value]="adapter.uploadProgress"
-		class="my-2"
-	>
-	</ngb-progressbar>
-
-	
-	<span
-		(click)="removeFiles()"
-		*ngIf="
+			input.config?.fileUploadType === 'with-hovered-buttons' &&
 			uploader!.files.length &&
 			showDeleteIcon &&
 			!input.config?.multiple &&
 			!input.config?.disableDeleteButton &&
 			!input.config?.disabled
 		"
+		class="action-buttons d-flex flex-row justify-content-between align-items-center"
 	>
-		cancel
-	</span>
+		<hyr-button type="btn-light" icon="ri-pencil-fill" (clicked)="showUploadFileDialog()"> </hyr-button>
+		<hyr-button type="btn-light" icon="ri-delete-bin-6-fill" (clicked)="removeFiles()"> </hyr-button>
+	</div>
+
+	<!-- for photo with buttons -->
+	<div
+		*ngIf="
+			input.config?.fileUploadType === 'with-button' &&
+			uploader!.files.length &&
+			showDeleteIcon &&
+			!input.config?.multiple &&
+			!input.config?.disableDeleteButton &&
+			!input.config?.disabled
+		"
+		class="upload-buttons d-flex flex-column justify-content-between"
+	>
+		<hyr-button (clicked)="showUploadFileDialog()" type="btn-secondary" label="Change Photo"> </hyr-button>
+		<span class="remove-photo mt-2 fs-14" (click)="removeFiles()"> Remove Photo </span>
+	</div>
 </div>
 
+<!-- drag template -->
 <ng-template #dragDropTemplate>
-	<span class="drag-drop-icon mb-3"
-		><i class="ri-upload-2-line upload-icon d-flex text-primary align-items-center justify-content-center"></i
-	></span>
-	<span class="drag-drop-text drag-drop-title">Drag and drop or <u class="text-primary">browse</u> your files</span>
-	<span class="drag-drop-text drag-drop-hint">Only JPEG, PNG, Doc, PDF files with max size of 15 MB</span>
-</ng-template>
-
-<ng-template #withHoveredButtonsTemplate>
-	<div class="container border p-1 d-flex flex-column align-items-center justify-content-center">
-		<i class="ri-user-3-line fs-35 file-upload"></i>
-		<hyr-button type="btn-light" label="Upload"></hyr-button>
+	<div class="drag-upload d-flex justify-content-center align-items-center">
+		<span class="drag-drop-icon mb-3"
+			><i class="ri-upload-2-line upload-icon d-flex text-primary align-items-center justify-content-center"></i
+		></span>
+		<span class="drag-drop-text drag-drop-title"
+			>Drag and drop or <u class="text-primary">browse</u> your files</span
+		>
+		<span class="drag-drop-text drag-drop-hint">Only JPEG, PNG, Doc, PDF files with max size of 15 MB</span>
 	</div>
 </ng-template>
 
+<!-- for buttons template -->
 <ng-template #withButtonTemplate>
-	<div class="container">
-		<i class="ri-user-3-line"></i>
-		<hyr-button label="Upload Photo"></hyr-button>
-	</div>
-</ng-template>
-
-
-<ng-template #itemTemplate let-fileItem="fileItem" let-uploadProgress="uploadProgress">
-	<div class="d-flex flex-row">
-		<img [src]="environment.apiPath + '/files?fileKey=' + fileItem.uploadResponse?.file_key" class="doc-image" />
-		<div class="d-flex flex-column">
-			<div class="d-flex flex-row justify-content-between">
-				<span>{{ fileItem.fileName }}</span>
-				<hyr-button
-					*ngIf="
-						uploader!.files.length &&
-						showDeleteIcon &&
-						!input.config?.multiple &&
-						!input.config?.disableDeleteButton &&
-						!input.config?.disabled
-					"
-					type="btn-light"
-					icon="ri-close-fill"
-					(clicked)="removeFiles()"
-				>
-				</hyr-button>
-			</div>
-			<div class="d-flex flex-row">
-				<ngb-progressbar
-					*ngIf="
-						!input.config?.multiple &&
-						adapter.uploadProgress !== 0 &&
-						adapter.uploadProgress !== 100 &&
-						uploader.files.length
-					"
-					type="success"
-					[value]="adapter.uploadProgress"
-					class="my-2"
-				>
-				</ngb-progressbar>
-			</div>
-			<div class="d-flex flex-row justify-content-between">
-				<span>{{ fileItem.file.size / 1024 }} mb</span>
-				<span>{{ adapter.uploadProgress }} %</span>
-			</div>
+	<div
+		class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border"
+		*ngIf="!uploader!.files.length && !input.config?.multiple && input.config?.fileUploadType !== 'drag'"
+		[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
+		[ngStyle]="{ background: input.config?.bg }"
+	>
+		<div class="with-button border d-flex flex-column align-items-center justify-content-center">
+			<i class="ri-user-3-line fs-45 file-upload"></i>
+			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image"
+				>Upload</span
+			>
 		</div>
 	</div>
-</ng-template> -->
+</ng-template>

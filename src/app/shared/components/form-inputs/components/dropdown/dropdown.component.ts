@@ -178,4 +178,8 @@ export class DropdownComponent implements OnInit, OnChanges {
 			});
 		}
 	}
+
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }

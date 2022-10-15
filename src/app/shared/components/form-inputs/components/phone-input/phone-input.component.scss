@@ -5,7 +5,7 @@
 		border: $border-width solid $gray-light !important;
 	}
 	.form-control::placeholder {
-		color: #1f1f1f !important;
+		color: $heading-color !important;
 		opacity: 0.4 !important;
 	}
 	.form-control:disabled {

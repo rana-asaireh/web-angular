@@ -1,5 +1,5 @@
 <div *ngIf="!fGroupName">
-	<div class="input-group" [formGroup]="form">
+	<div class="input-group" [formGroup]="form" [ngClass]="[input.config?.inputGroupSize || '']">
 		<ng-container [ngTemplateOutlet]="prepend"> </ng-container>
 		<input
 			class="form-control shadow-none"
@@ -21,7 +21,7 @@
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div [formGroup]="form">
-		<div class="input-group" formGroupName="{{ fGroupName }}">
+		<div class="input-group" [ngClass]="[input.config?.inputGroupSize || '']" formGroupName="{{ fGroupName }}">
 			<ng-container [ngTemplateOutlet]="prepend"> </ng-container>
 			<input
 				class="form-control shadow-none"
@@ -43,14 +43,14 @@
 
 <ng-template #prepend>
 	<div class="input-group-prepend" (click)="decrement()">
-		<span class="input-group-text"> <i class="ri-subtract-line fs-16"></i> </span>
+		<span class="input-group-text"> <i class="ri-subtract-line"></i> </span>
 	</div>
 </ng-template>
 
 <ng-template #append>
 	<div class="input-group-append" (click)="increment()">
 		<span class="input-group-text">
-			<i class="ri-add-fill fs-16"></i>
+			<i class="ri-add-fill"></i>
 		</span>
 	</div>
 </ng-template>

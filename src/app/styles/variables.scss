@@ -1,7 +1,7 @@
 // Colors
 $white: #ffffff;
 $black: #000;
-$red: #fd4f54;
+$red: #ff6a6a;
 $gold: #f8ac30;
 $green: #57c22d;
 $blue: #2593fc;
@@ -11,11 +11,14 @@ $warning: $gold;
 $danger: $red;
 $links: $blue;
 $gray: #333333;
-$gray-light: #ced3ea;
+$gray-light: #e5e5e5;
 $gray-400: #515151;
 $gray-700: #1f1f1f;
 $text-color: $gray-400;
 $heading-color: $gray-700;
+$danger-color: $red;
+$success-color: $green;
+$desabled-color: rgb(206, 211, 234);
 $transparent: transparent;
 $theme-colors: () !default;
 

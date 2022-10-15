@@ -2,7 +2,10 @@
 
 .form-control {
 	border-radius: 0 !important;
+	border-left: 0 !important;
+	border-right: 0 !important;
 	text-align: center !important;
+	color: rgba($text-color, 0.4);
 }
 .form-control:disabled {
 	background: transparent !important;

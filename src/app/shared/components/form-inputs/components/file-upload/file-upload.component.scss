@@ -1,26 +1,96 @@
 @import 'src/app/styles/variables.scss';
 
+.drag-upload {
+	border: dashed 1px $border-color !important;
+	padding: 1rem !important;
+	border-radius: $border-radius-md !important;
+	background-color: $white !important;
+	min-height: 16rem !important;
+	min-width: 100% !important;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.upload-btn-on-image {
+	font-size: 16px;
+	color: red;
+	font-weight: 500;
+	line-height: 20px;
+}
+.file-name {
+	height: 15px !important;
+}
+
+.file-size {
+	height: 17px !important;
+}
+.files-preview {
+	gap: 1.5rem;
+}
+
+.remove-photo {
+	color: $danger-color;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.drag-preview {
+	width: 30% !important;
+}
+
 ::ng-deep {
-	.custom-drag {
-		border: dashed 1px #ced3ea !important;
-		padding: 1rem !important;
-		border-radius: $border-radius-md !important;
-		background-color: $white !important;
-		min-height: 16rem !important;
-		min-width: 100% !important;
-		display: flex;
-		justify-content: center;
-		align-items: center;
+	ngb-progressbar {
+		width: 100% !important;
+	}
+	.progress-bar {
+		background-color: var(--primary) !important;
 	}
 
-	.btn-light {
-		background: transparent;
-		border: 0;
-		color: var(--primary);
-		font-weight: 500;
-		font-size: 14px;
-		line-height: 20px;
-		padding: 0;
+	.btn-secondary,
+	.btn-secondary:hover,
+	.btn-secondary:active {
+		background-color: $desabled-color !important;
+		color: $primary !important;
+		border-style: none !important;
+		box-shadow: none !important;
+		&:focus {
+			box-shadow: none !important;
+		}
+	}
+
+	.action-buttons {
+		position: absolute;
+		top: 36% !important;
+		left: 1% !important;
+		z-index: 10;
+	}
+	.upload-buttons {
+		position: absolute;
+		top: 28% !important;
+		left: 12% !important;
+	}
+	.action-buttons hyr-button .btn-light,
+	.btn-light:hover,
+	.btn-light:active {
+		font-size: 16px;
+		margin: 0 4px 0 4px;
+		width: 32px !important;
+		height: 32px !important;
+		border-radius: $border-radius-md !important;
+		background-color: $white;
+		box-shadow: none !important;
+		&:focus {
+			box-shadow: none !important;
+		}
+		::ng-deep {
+			.ri-pencil-fill {
+				color: var(--primary);
+			}
+			.ri-delete-bin-6-fill {
+				color: #ff6a6a;
+			}
+		}
 	}
 }
 
@@ -52,16 +122,23 @@
 }
 
 .doc-image {
-	height: 2.625rem;
-	width: 2.625rem;
-	background: $white;
 	border-radius: $border-radius-md;
+	padding: 6px;
+	display: flex;
+	justify-content: center;
+	width: fit-content;
 }
 
-.container {
+.doc-image svg {
+	color: $heading-color;
+	opacity: 0.3;
+}
+
+.with-button {
 	min-width: 6.25rem;
 	min-height: 6.25rem;
 	border-radius: 0.75rem;
+	margin: 1rem;
 }
 
 .file-upload {
@@ -70,7 +147,7 @@
 /*reset and customize file uploader*/
 .uploader-wrapper {
 	height: initial;
-	max-width: 130px;
+	max-width: auto;
 }
 
 .file-placeholder {
@@ -92,20 +169,6 @@
 }
 .material-icons {
 	font-size: inherit !important;
-}
-
-.as-button {
-	::ng-deep {
-		.file-drop-wrapper {
-			padding-top: 0 !important;
-		}
-		#dropZone {
-			padding: 0 !important;
-		}
-		file-drop {
-			margin-bottom: 0 !important;
-		}
-	}
 }
 
 ::ng-deep {
@@ -135,6 +198,20 @@
 		}
 	}
 	.single {
+		file-preview-item {
+			width: 100px !important;
+		}
+		.drag {
+			file-preview-item {
+				width: auto !important;
+			}
+		}
+		.file-preview-wrapper {
+			justify-content: center;
+		}
+		.with-button file-preview-container {
+			flex-direction: row !important;
+		}
 		.file-upload-percentage,
 		.file-preview-actions {
 			display: none !important;
@@ -143,16 +220,14 @@
 			background: none !important;
 		}
 		.img-preview-thumbnail {
-			height: 126px !important;
-			width: 126px !important;
+			height: 100px !important;
+			width: 100px !important;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			padding: 1rem;
 			border: 1px solid $border-color;
+			border-radius: 0.75rem;
 			img {
-				width: auto !important;
-				height: auto !important;
 				max-width: 100% !important;
 				max-height: 100% !important;
 			}
