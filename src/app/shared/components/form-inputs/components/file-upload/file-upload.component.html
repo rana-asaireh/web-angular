@@ -118,8 +118,9 @@
 		"
 		class="upload-buttons d-flex flex-column justify-content-between"
 	>
-		<hyr-button (clicked)="showUploadFileDialog()" type="btn-secondary" label="Change Photo"> </hyr-button>
-		<span class="remove-photo mt-2 fs-14" (click)="removeFiles()"> Remove Photo </span>
+		<hyr-button (clicked)="showUploadFileDialog()" type="btn-secondary" [label]="'others.change_photo' | translate">
+		</hyr-button>
+		<span class="remove-photo mt-2 fs-14" (click)="removeFiles()"> {{ 'others.remove_photo' | translate }} </span>
 	</div>
 </div>
 
@@ -130,9 +131,12 @@
 			><i class="ri-upload-2-line upload-icon d-flex text-primary align-items-center justify-content-center"></i
 		></span>
 		<span class="drag-drop-text drag-drop-title"
-			>Drag and drop or <u class="text-primary">browse</u> your files</span
+			>{{ 'others.drag' | translate }} <u class="text-primary">{{ 'others.browse' | translate }}</u>
+			{{ 'others.your_files' | translate }}</span
 		>
-		<span class="drag-drop-text drag-drop-hint">Only JPEG, PNG, Doc, PDF files with max size of 15 MB</span>
+		<span class="drag-drop-text drag-drop-hint"
+			>{{ 'others.only' | translate }} JPEG, PNG, Doc, PDF {{ 'others.files_max_size' | translate }}</span
+		>
 	</div>
 </ng-template>
 
@@ -146,9 +150,9 @@
 	>
 		<div class="with-button border d-flex flex-column align-items-center justify-content-center">
 			<i class="ri-user-3-line fs-45 file-upload"></i>
-			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image"
-				>Upload</span
-			>
+			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image">{{
+				'others.upload' | translate
+			}}</span>
 		</div>
 	</div>
 </ng-template>

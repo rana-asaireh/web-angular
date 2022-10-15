@@ -1,6 +1,13 @@
 {
     "others": {
         "save_changes": "حفظ التغييرات",
+        "change_photo": "تغيير الصورة",
+        "remove_photo": "حذف الصورة",
+        "drag": "اسحب وألقي أو",
+        "browse": "تصفَح",
+        "your_files": "ملفاتك",
+        "only": "فقط",
+        "files_max_size": "ملفات بأقصى حجم لحد 15 ميجابايت",
         "confirmation": "تأكيد",
         "at": "في",
         "take_action_on_interview": "قبول / رفض المقابلة",

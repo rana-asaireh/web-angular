@@ -1,6 +1,13 @@
 {
     "others": {
         "save_changes": "Save Changes",
+        "change_photo": "Change Photo",
+        "remove_photo": "Remove Photo",
+        "drag": "Drag and drop or",
+        "browse": "browse",
+        "your_files": "your files",
+        "only": "Only",
+        "files_max_size": "files with max size of 15 MB",
         "confirmation": "Confirmation",
         "at": "at",
         "take_action_on_interview": "Accept / Reject interview",
