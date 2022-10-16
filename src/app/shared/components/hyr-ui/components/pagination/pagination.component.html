@@ -1,6 +1,5 @@
-<div class="pagination-container mt-3" *ngIf="collectionSize > pageSize">
+<div class="hyr-pagination" *ngIf="collectionSize > pageSize">
 	<ngb-pagination
-		class="border-0"
 		(pageChange)="pageChange($event)"
 		[pageSize]="pageSize"
 		[collectionSize]="collectionSize"
@@ -10,8 +9,8 @@
 		[rotate]="true"
 		[size]="size"
 	>
-		<ng-template ngbPaginationPrevious>Previous</ng-template>
-		<ng-template ngbPaginationNext>Next</ng-template>
+		<ng-template ngbPaginationPrevious>{{ 'others.previous' | translate }}</ng-template>
+		<ng-template ngbPaginationNext>{{ 'others.next' | translate }}</ng-template>
 		<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
 	</ngb-pagination>
 </div>
