@@ -18,16 +18,13 @@
 
 .btn {
 	&:hover {
-		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 35%);
+		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
 	}
 }
 .btn-outline-primary {
-	&:hover {
-		background-color: inherit;
-		color: var(--primary) !important;
-	}
+	&:hover,
 	&:active {
-		background-color: var(--primary);
-		color: #ffffff;
+		background-color: #ffffff !important;
+		color: var(--primary) !important;
 	}
 }
