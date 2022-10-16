@@ -40,7 +40,6 @@ import { LogoComponent } from './components/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
-import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
 import { ToastsContainerComponent } from './components/hyr-ui/components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
@@ -100,9 +99,11 @@ import { JobInterviewStageComponent } from '@shared/components/interviews/job-in
 import { ModalWrapperComponent } from './components/hyr-ui/components/modal-wrapper/modal-wrapper.component';
 import { ButtonComponent } from './components/hyr-ui/components/button/button.component';
 import { PrimaryCardWrapperComponent } from './components/hyr-ui/components/primary-card-wrapper/primary-card-wrapper.component';
+import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 
 const components = [
+	PrimarySpinnerComponent,
 	PrimaryCardWrapperComponent,
 	ModalWrapperComponent,
 	InterviewActionDetailsComponent,
@@ -116,7 +117,6 @@ const components = [
 	ButtonComponent,
 	ToastsContainerComponent,
 	FormInputComponent,
-	BtnSpinnerComponent,
 	JobInterviewStageComponent,
 	InterviewSlotDetailsComponent,
 	HeaderComponent,
