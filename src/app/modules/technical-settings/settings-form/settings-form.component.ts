@@ -225,6 +225,7 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 9, key: 'criteriaApplicantNationality', value: 'criteriaApplicantNationality' },
 			{ id: 10, key: 'date_of_birth', value: 'date_of_birth' },
 			{ id: 11, key: 'marital_status', value: 'marital_status' },
+			{ id: 12, key: 'drivingLicense', value: 'drivingLicense' },
 		],
 	});
 	msTeamsEnabled: DynamicInput = {
