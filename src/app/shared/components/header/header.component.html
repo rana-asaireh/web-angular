@@ -2,20 +2,20 @@
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<hyr-logo></hyr-logo>
 		<div class="d-flex">
-			<hyr-language-selector class="px-2 font-weight-bold d-sm-block d-none shadow-none"></hyr-language-selector>
-			<hyr-user-card class="pl-4" *ngIf="isAuthenticated"></hyr-user-card>
-			<div
-				*ngIf="isAuthenticated"
-				class="position-relative clickable"
-				(click)="isNotificationPanelShown = !isNotificationPanelShown"
-			>
+			<hyr-language-selector class="mx-4 font-weight-bold d-sm-block d-none shadow-none"></hyr-language-selector>
+			<div class="d-inline-flex justify-content-end position-relative fs-22 mt-1" *ngIf="isAuthenticated">
+				<hyr-button
+					curve="rounded-circle"
+					icon="ri-notification-2-line"
+					type="btn-light"
+					(clicked)="isNotificationPanelShown = !isNotificationPanelShown"
+				></hyr-button>
 				<span
 					*ngIf="unseenNotificationsCount"
 					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
-					>{{ unseenNotificationsCount >= 100 ? '99+' : unseenNotificationsCount }}</span
-				>
-				<span class="icon material-icons p-2 rounded-circle bg-body fs-32"> notifications </span>
+				></span>
 			</div>
+			<hyr-user-card class="ml-2" *ngIf="isAuthenticated"></hyr-user-card>
 		</div>
 	</div>
 </nav>

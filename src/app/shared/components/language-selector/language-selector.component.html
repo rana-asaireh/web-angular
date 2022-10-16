@@ -1,10 +1,12 @@
-<hyr-button
-	type="btn-outline-primary"
-	[label]="currentUserService.getCurrentLanguage() === languages.EN ? 'العربية' : 'English'"
-	(clicked)="
-		currentUserService.switchLanguage(
-			currentUserService.getCurrentLanguage() === languages.EN ? languages.AR : languages.EN
-		)
-	"
->
-</hyr-button>
+<div class="language-switch-btn-container">
+	<hyr-button
+		type="btn-outline-dark"
+		[label]="currentUserService.getCurrentLanguage() === languages.EN ? 'العربية' : 'English'"
+		(clicked)="
+			currentUserService.switchLanguage(
+				currentUserService.getCurrentLanguage() === languages.EN ? languages.AR : languages.EN
+			)
+		"
+	>
+	</hyr-button>
+</div>

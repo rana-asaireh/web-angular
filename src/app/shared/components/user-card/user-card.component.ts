@@ -15,7 +15,6 @@ export class UserCardComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
-	isMenuActive = false;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
