@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables';
+::ng-deep {
+	.page-link {
+		border: none;
+		border-radius: 0.25rem;
+		margin: 0.1rem;
+		color: var(--text-color);
+	}
+	.page-link:hover {
+		color: var(--primary);
+	}
+	.page-item.active .page-link {
+		background-color: var(--primary);
+	}
+}
