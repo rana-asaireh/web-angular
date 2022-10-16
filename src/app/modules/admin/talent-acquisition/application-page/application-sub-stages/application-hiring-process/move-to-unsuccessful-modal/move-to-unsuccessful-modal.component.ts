@@ -3,8 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { EmailTemplate } from '@shared/models/templates';
-import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
+import { AlertTemplate } from '@shared/models/templates';
+import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { CAUSED_BY } from '@shared/constants/stages';
@@ -18,11 +18,12 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage?: string;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
+	alertTemplate?: AlertTemplate;
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.move_to_stage',
 		submitLabel: 'talent_acquisition.move',
 	};
-	emailTemplate: EmailTemplate = {
+	emailTemplate: AlertTemplate = {
 		_id: '',
 		content: '',
 		name: '',
@@ -83,7 +84,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
-		private emailTemplatesService: EmailTemplatesService,
+		private alertTemplatesService: AlertTemplatesService,
 	) {}
 
 	ngOnInit(): void {
@@ -95,10 +96,10 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.emailTemplatesService
+		this.alertTemplatesService
 			.getItemByName(EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE)
-			.subscribe((data: EmailTemplate[]) => {
-				this.emailTemplate = data[0];
+			.subscribe((data: AlertTemplate[]) => {
+				this.alertTemplate = data[0];
 			});
 	}
 

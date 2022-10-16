@@ -9,8 +9,8 @@ import { Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
+import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -31,14 +31,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
-	emailTemplate: EmailTemplate = {
-		_id: '',
-		content: '',
-		name: '',
-		subject: '',
-		email_variables: [],
-		email_enabled: false,
-	};
+	alertTemplate?: AlertTemplate;
 
 	notifyCandidate: DynamicInput = {
 		key: 'notify_candidate',
@@ -62,7 +55,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
-		private emailTemplatesService: EmailTemplatesService,
+		private alertTemplatesService: AlertTemplatesService,
 		private downloadProfileService: DownloadProfileService,
 	) {}
 
@@ -79,8 +72,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.emailTemplatesService.getItemByName(this.getStageName()).subscribe((data: EmailTemplate[]) => {
-			this.emailTemplate = data[0];
+		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: AlertTemplate[]) => {
+			this.alertTemplate = data[0];
 		});
 	}
 

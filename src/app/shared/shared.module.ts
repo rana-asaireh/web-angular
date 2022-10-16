@@ -100,6 +100,7 @@ import { JobInterviewStageComponent } from '@shared/components/interviews/job-in
 import { ModalWrapperComponent } from './components/hyr-ui/components/modal-wrapper/modal-wrapper.component';
 import { ButtonComponent } from './components/hyr-ui/components/button/button.component';
 import { PrimaryCardWrapperComponent } from './components/hyr-ui/components/primary-card-wrapper/primary-card-wrapper.component';
+import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 
 const components = [
 	PrimaryCardWrapperComponent,
@@ -186,10 +187,12 @@ const components = [
 	EvaluationRecommendationComponent,
 	SelectCategoryComponent,
 	FormTopSectionComponent,
+	NotificationPanelComponent,
+	AddCategoryFormComponent,
 ];
 
 @NgModule({
-	declarations: [components, AddCategoryFormComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
