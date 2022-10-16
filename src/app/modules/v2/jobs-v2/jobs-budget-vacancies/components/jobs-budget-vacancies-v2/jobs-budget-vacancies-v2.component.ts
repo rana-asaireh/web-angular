@@ -73,6 +73,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 
 		this.getWebsiteSettings();
 		this.initRoles();
+		scrollTo({ top: 0 });
 	}
 
 	getWebsiteSettings(): void {
