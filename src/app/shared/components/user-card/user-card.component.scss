@@ -1,9 +1,12 @@
+@import 'src/app/styles/variables';
+
 .user-name {
 	min-height: 24px;
 }
 .user-image {
 	width: 38px;
 	height: 38px;
+	text-align: center;
 }
 .drop {
 	box-shadow: none;
@@ -11,4 +14,17 @@
 }
 .drop-menu {
 	margin-top: 20px !important;
+}
+
+::ng-deep {
+	.dropdown-item {
+		color: var(--text-color);
+		&:active {
+			color: var(--text-color);
+			background-color: #f8f9fa;
+		}
+		&:focus {
+			outline: 0;
+		}
+	}
 }
