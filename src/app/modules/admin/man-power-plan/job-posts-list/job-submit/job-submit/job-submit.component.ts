@@ -336,12 +336,14 @@ export class JobSubmitComponent implements OnInit {
 
 					setTimeout(() => {
 						this.router.navigate(['/admin/man-power-plan']);
+						scrollTo({ top: 0 });
 					}, REDIRECT_AFTER_TIME);
 				});
 			} else {
 				resolve({});
 				setTimeout(() => {
 					this.router.navigate(['/admin/man-power-plan']);
+					scrollTo({ top: 0 });
 				}, REDIRECT_AFTER_TIME);
 			}
 		});
