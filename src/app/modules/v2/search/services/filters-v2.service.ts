@@ -83,17 +83,15 @@ export class FiltersV2Service {
 								acceptMultiplePhoneControl: true,
 							};
 						}
-						if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
-							field.config = {
-								...field.config,
-								min:
-									searchData?.all_aggregations?.[`${field.key}_from`]?.value ||
-									SLIDER_INITIAL_VALUES.MIN,
-								max:
-									searchData?.all_aggregations?.[`${field.key}_to`]?.value ||
-									SLIDER_INITIAL_VALUES.MAX,
-							};
-						}
+					}
+					if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+						field.config = {
+							...field.config,
+							min: +(field.validations?.min ?? SLIDER_INITIAL_VALUES.MIN),
+							max: +(field.validations?.max ?? SLIDER_INITIAL_VALUES.MAX),
+						};
+					} else {
+						delete field.validations;
 					}
 				});
 				return searchableFields;
