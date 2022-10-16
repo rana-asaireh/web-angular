@@ -11,7 +11,7 @@
 	width: 24px;
 	height: 24px;
 	background: rgba(0, 0, 0, 0.2);
-	color: white;
+	color: #ffffff;
 	border-color: transparent;
 	padding: 0 !important;
 }
@@ -26,45 +26,8 @@
 		background-color: inherit;
 		color: var(--primary) !important;
 	}
+	&:active {
+		background-color: var(--primary);
+		color: #ffffff;
+	}
 }
-// @import 'src/app/styles/variables';
-
-// .btn-container {
-// 	min-height: inherit;
-// }
-
-// .btn:not(.btn-sm) {
-// 	min-height: 40px;
-// 	min-width: 40px;
-// }
-
-// button {
-// 	min-height: inherit;
-
-// 	&:active {
-// 		-moz-transform: scale(0.95);
-// 		-webkit-transform: scale(0.95);
-// 		-o-transform: scale(0.95);
-// 		-ms-transform: scale(0.95);
-// 		transform: scale(0.95);
-// 	}
-
-// 	&:disabled {
-// 		cursor: not-allowed;
-// 		opacity: 0.6;
-// 	}
-// }
-
-// .material-icons {
-// 	font-size: inherit;
-// }
-
-// .label {
-// 	font-weight: inherit;
-// }
-
-// .btn-primary.disabled,
-// .btn-primary:disabled {
-// 	background-color: var(--primary) !important;
-// 	border-color: var(--primary) !important;
-// }

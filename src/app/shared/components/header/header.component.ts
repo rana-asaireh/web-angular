@@ -1,10 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-header',
 	templateUrl: './header.component.html',
 	styleUrls: ['./header.component.scss'],
 })
-export class HeaderComponent {
-	constructor() {}
+export class HeaderComponent implements OnInit {
+	isAuthenticated = false;
+
+	constructor(private currentUserService: CurrentUserService) {}
+
+	ngOnInit(): void {
+		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+	}
 }
