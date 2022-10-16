@@ -214,9 +214,7 @@ export class JobInterviewStageComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				if (this.easyApproval) {
-					window.location.reload();
-				} else {
+				if (!this.easyApproval) {
 					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 				}
 			}

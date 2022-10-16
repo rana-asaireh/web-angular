@@ -7,7 +7,7 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { PublicAction } from '@shared/models/public-action-modal';
+import { actionStatus, PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
@@ -36,7 +36,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	approver!: Admin | JobSeeker;
 	interview!: InterviewGETModel;
 	interviewSlot!: InterviewSlotGET;
-	actionStatus!: string;
+	actionStatus!: actionStatus;
 	pageInformationReady = false;
 	actionType = '';
 	actionToken = '';

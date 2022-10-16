@@ -5,7 +5,10 @@
 		</h2>
 	</div>
 	<div class="bg-white row mt-4">
-		<div class="col-lg-8 border-bottom pb-3 mb-3 pr-1" *ngIf="actionType !== pageActions.JOB_REQUISITION_ACTION">
+		<div
+			class="col-lg-8 border-bottom pb-3 mb-3 pr-1"
+			*ngIf="actionType !== pageActions.JOB_REQUISITION_ACTION && actionType !== pageActions.INTERVIEW_ACTION"
+		>
 			<hyr-shared-approve-user-info [jobSeeker]="jobSeeker"></hyr-shared-approve-user-info>
 		</div>
 		<div class="col-lg-4" *ngIf="actionType === pageActions.OFFER_ACTION">
@@ -25,6 +28,7 @@
 			[interview]="interview"
 			[interviewSlot]="interviewSlot"
 			[approver]="approver"
+			(actionClicked)="actionClickedEvent()"
 		></hyr-job-interview-stage>
 	</div>
 	<div class="col-lg-8 px-0" *ngIf="actionType === pageActions.OFFER_ACTION">

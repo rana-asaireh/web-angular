@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
@@ -26,6 +26,7 @@ export class SharedActionDataComponent implements OnInit {
 		JOB_REQUISITION_ACTION: string;
 		INTERVIEW_ACTION: string;
 	};
+	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
 
@@ -37,6 +38,10 @@ export class SharedActionDataComponent implements OnInit {
 		});
 	}
 
+	actionClickedEvent(): void {
+		this.actionClicked.emit();
+	}
+
 	setPageDetails(): void {
 		this.actionModalInit = {
 			[this.pageActions.PROFILE_ACTION]: {
@@ -46,7 +51,7 @@ export class SharedActionDataComponent implements OnInit {
 				title: this.translateService.instant('talent_acquisition.offer_approval'),
 			},
 			[this.pageActions.INTERVIEW_ACTION]: {
-				title: this.translateService.instant('talent_acquisition.offer_approval'),
+				title: this.translateService.instant('talent_acquisition.interview_invitation'),
 			},
 		};
 	}
