@@ -1,6 +1,5 @@
-import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
-import { Component, Input, OnInit } from '@angular/core';
-import { CurrentUserService } from '../../services/current-user/current-user.service';
+import { Component, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { Notification } from '@shared/models/notification.model';
 
@@ -10,17 +9,11 @@ import { Notification } from '@shared/models/notification.model';
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	@Input() showBurgerMenu = false;
-	isNavbarCollapsed = true;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
 	unseenNotificationsCount = 0;
 
-	constructor(
-		private currentUserService: CurrentUserService,
-		private leftNavService: LeftNavService,
-		private notificationsService: NotificationsService,
-	) {}
+	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
@@ -33,13 +26,5 @@ export class HeaderComponent implements OnInit {
 				(notification: Notification) => !notification.seen,
 			).length;
 		});
-	}
-
-	triggerLeftNavDisplay(): void {
-		this.leftNavService.triggerLeftNavDisplay();
-	}
-
-	switchLanguage(lang: string): void {
-		this.currentUserService.switchLanguage(lang);
 	}
 }

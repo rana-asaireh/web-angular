@@ -1,70 +1,54 @@
-<div class="d-flex align-items-center" (mouseleave)="isMenuActive = false" (mouseenter)="isMenuActive = true">
-	<div class="d-flex flex-column position-relative">
-		<ul class="list-container list-unstyled m-0" *ngIf="user">
-			<li class="w-100">
-				<a class="menu">
-					<div class="d-flex justify-content-end menu-title align-items-center">
-						<div class="px-3 font-weight-bold d-none d-md-block">
-							<div class="font-weight-bold gray-text fs-14">{{ user | fullName }}</div>
-							<div class="user-role fs-12 text-body">{{ userRole }}</div>
-						</div>
-						<div
-							class="d-flex user-logo-container align-items-center justify-content-center primary-border rounded-circle"
-						>
-							<img
-								(error)="userLogoLoadingError = true"
-								[src]="userLogo"
-								class="rounded-circle"
-								alt="user"
-								*ngIf="userLogo && !userLogoLoadingError"
-							/>
-							<span
-								*ngIf="!userLogo || userLogoLoadingError"
-								class="rounded-circle text-primary fs-26 opacity-4 material-icons"
-							>
-								person_outline
-							</span>
-						</div>
-						<span class="material-icons fs-22 mx-2"> arrow_drop_down </span>
-					</div>
-					<ul
-						class="position-absolute w-100 z-index-2"
-						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white py-1 px-3' : 'd-none'"
-					>
-						<li
-							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
-							[routerLink]="currentUserService.getUserDefaultPage()"
-						>
-							<span class="material-icons fs-19"> account_balance </span>
-							<span class="fs-14 px-2">{{ 'others.to_the_system' | translate }}</span>
-						</li>
-						<li
-							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
-							[routerLink]="currentUserService.getUserDefaultPage()"
-						>
-							<span class="material-icons fs-19"> perm_identity </span>
-							<span class="fs-14 px-2">{{ 'others.profile' | translate }}</span>
-						</li>
-						<li
-							class="my-2 border-bottom fs-14 font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="
-								currentUserService.isProfileCompleted() ||
-								currentUserService.getUserType() !== userTypes.JOB_SEEKER
-							"
-							routerLink="/user-settings/change-password"
-						>
-							<span class="material-icons fs-19"> settings </span>
-							<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>
-						</li>
-						<li class="my-2 fs-14 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
-							<span class="material-icons fs-19"> power_settings_new </span>
-							<span class="fs-14 px-2 text-body">{{ 'others.sign_out' | translate }}</span>
-						</li>
-					</ul>
-				</a>
-			</li>
-		</ul>
+<div *ngIf="user" class="d-flex align-items-center">
+	<div class="d-inline-flex justify-content-end">
+		<hyr-button curve="rounded-circle" icon="ri-notification-2-line" type="btn-light"></hyr-button>
+	</div>
+	<div class="col text-right">
+		<div class="font-weight-bold text-dark fs-14">{{ user | fullName }}</div>
+		<div class="user-role fs-14 text-secondary">{{ userRole }}</div>
+	</div>
+	<img
+		(error)="userLogoLoadingError = true"
+		[src]="userLogo"
+		class="rounded-circle user-image"
+		alt="user"
+		*ngIf="userLogo && !userLogoLoadingError"
+	/>
+	<div class="d-inline-block" ngbDropdown>
+		<button class="btn btn-link mr-2 drop" id="dropdownManual" ngbDropdownToggle></button>
+		<div class="p-3 drop-menu" ngbDropdownMenu aria-labelledby="dropdownManual">
+			<button
+				ngbDropdownItem
+				class="d-flex flex-row align-items-center px-0"
+				*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+				[routerLink]="currentUserService.getUserDefaultPage()"
+			>
+				<i class="ri-briefcase-4-fill fs-16 pr-2"></i>
+				<span class="fs-16 pl-2">{{ 'others.to_the_system' | translate }}</span>
+			</button>
+			<button
+				ngbDropdownItem
+				class="d-flex flex-row align-items-center px-0"
+				*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+				[routerLink]="currentUserService.getUserDefaultPage()"
+			>
+				<i class="ri-briefcase-4-fill fs-16 pr-2"></i>
+				<span class="fs-16 pl-2">{{ 'others.profile' | translate }}</span>
+			</button>
+			<button
+				ngbDropdownItem
+				class="d-flex flex-row align-items-center px-0"
+				*ngIf="
+					currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER
+				"
+				routerLink="/user-settings/change-password"
+			>
+				<i class="ri-briefcase-4-fill fs-16 pr-2"></i>
+				<span class="fs-16 text-body pl-2">{{ 'others.settings' | translate }}</span>
+			</button>
+			<button ngbDropdownItem class="fs-16 d-flex flex-row align-items-center px-0" (click)="logout()">
+				<i class="ri-briefcase-4-fill pr-2"></i>
+				<span class="fs-16 text-body pl-2">{{ 'others.sign_out' | translate }}</span>
+			</button>
+		</div>
 	</div>
 </div>
