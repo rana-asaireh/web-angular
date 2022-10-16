@@ -6,10 +6,10 @@
 		[ngClass]="[type, curve]"
 		[disabled]="disabled"
 	>
+		<hyr-btn-spinner *ngIf="loading" class="mr-1 mb-1" type="spinner-xs"></hyr-btn-spinner>
 		<i *ngIf="icon" [ngClass]="[icon]"></i>
 		<span *ngIf="label">
 			{{ label | translate }}
 		</span>
-		<!-- <hyr-btn-spinner *ngIf="loading"></hyr-btn-spinner> -->
 	</button>
 </div>
