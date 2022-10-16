@@ -132,6 +132,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
+			planned: true,
 		};
 		this.jobSeekerJobsService
 			.getPublicJobsList({
@@ -187,7 +188,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		this.router.navigate(['admin/man-power-plan/add-vacancy']);
 	}
 
-	openJobPostSubmit(id: string, requestJob: boolean = true): void {
+	openJobPostSubmit(id: string, requestJob: boolean = false): void {
 		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
 			queryParams: { requestJob: String(!!requestJob) },
 		});
