@@ -99,10 +99,10 @@ import { JobInterviewStageComponent } from '@shared/components/interviews/job-in
 import { ModalWrapperComponent } from './components/hyr-ui/components/modal-wrapper/modal-wrapper.component';
 import { ButtonComponent } from './components/hyr-ui/components/button/button.component';
 import { PrimaryCardWrapperComponent } from './components/hyr-ui/components/primary-card-wrapper/primary-card-wrapper.component';
-import { BtnSpinnerComponent } from './components/hyr-ui/components/btn-spinner/btn-spinner.component';
+import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 
 const components = [
-	BtnSpinnerComponent,
+	PrimarySpinnerComponent,
 	PrimaryCardWrapperComponent,
 	ModalWrapperComponent,
 	InterviewActionDetailsComponent,

@@ -1,1 +1,1 @@
-export type spinnerType = 'spinner-xs' | 'spinner-sm' | 'spinner-md' | 'spinner-lg';
+export type spinnerSize = 'spinner-xs' | 'spinner-sm' | 'spinner-md' | 'spinner-lg';

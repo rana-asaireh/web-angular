@@ -1,20 +1,20 @@
 /* tslint:disable:no-unused-variable */
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BtnSpinnerComponent } from './btn-spinner.component';
+import { PrimarySpinnerComponent } from './primary-spinner.component';
 
-describe('BtnSpinnerComponent', () => {
-	let component: BtnSpinnerComponent;
-	let fixture: ComponentFixture<BtnSpinnerComponent>;
+describe('PrimarySpinnerComponent', () => {
+	let component: PrimarySpinnerComponent;
+	let fixture: ComponentFixture<PrimarySpinnerComponent>;
 
 	beforeEach(async(() => {
 		TestBed.configureTestingModule({
-			declarations: [BtnSpinnerComponent],
+			declarations: [PrimarySpinnerComponent],
 		}).compileComponents();
 	}));
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(BtnSpinnerComponent);
+		fixture = TestBed.createComponent(PrimarySpinnerComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

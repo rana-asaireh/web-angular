@@ -6,7 +6,11 @@
 		[ngClass]="[type, curve]"
 		[disabled]="disabled"
 	>
-		<hyr-btn-spinner *ngIf="loading" class="mr-1 mb-1" type="spinner-xs"></hyr-btn-spinner>
+		<hyr-primary-spinner
+			*ngIf="loading"
+			class="d-flex align-items-center justify-content-center mr-1"
+			size="spinner-xs"
+		></hyr-primary-spinner>
 		<i *ngIf="icon" [ngClass]="[icon]"></i>
 		<span *ngIf="label">
 			{{ label | translate }}
