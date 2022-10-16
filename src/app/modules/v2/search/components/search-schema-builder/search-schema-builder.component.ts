@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -17,7 +17,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './search-schema-builder.component.html',
 	styleUrls: ['./search-schema-builder.component.scss'],
 })
-export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
+export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
 	@Input() isSearchInputVisible = false;
@@ -55,9 +55,6 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 		private route: ActivatedRoute,
 	) {}
 
-	ngOnInit(): void {
-		this.filtersV2Service.pagination.page = 1;
-	}
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 
@@ -66,6 +63,10 @@ export class SearchSchemaBuilderComponent implements OnInit, OnChanges {
 		if (this.searchData) {
 			this.formatFilter();
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.filtersV2Service.pagination.page = 1;
 	}
 
 	formatFilter(): void {

@@ -1,16 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-checkbox',
 	templateUrl: './checkbox.component.html',
 	styleUrls: ['./checkbox.component.scss'],
 })
-export class CheckboxComponent implements OnInit, OnChanges {
+export class CheckboxComponent implements OnChanges {
 	@Input() input: InputBase<boolean>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -20,9 +18,8 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
 	encodeURIComponent = encodeURIComponent;
-	websiteSettings!: WebsiteSettings;
 
-	constructor(private websiteSettingsService: WebsiteSettingsService) {
+	constructor() {
 		this.input = {
 			value: true,
 			controlType: '',
@@ -34,12 +31,6 @@ export class CheckboxComponent implements OnInit, OnChanges {
 			options: [],
 			config: {},
 		};
-	}
-
-	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
-			this.websiteSettings = website;
-		});
 	}
 
 	ngOnChanges(): void {
