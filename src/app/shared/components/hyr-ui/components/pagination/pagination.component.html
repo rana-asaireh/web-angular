@@ -1,0 +1,16 @@
+<div class="hyr-pagination" *ngIf="collectionSize > pageSize">
+	<ngb-pagination
+		(pageChange)="pageChange($event)"
+		[pageSize]="pageSize"
+		[collectionSize]="collectionSize"
+		[(page)]="page"
+		aria-label="Custom pagination"
+		[maxSize]="maxSize"
+		[rotate]="true"
+		[size]="size"
+	>
+		<ng-template ngbPaginationPrevious>{{ 'others.previous' | translate }}</ng-template>
+		<ng-template ngbPaginationNext>{{ 'others.next' | translate }}</ng-template>
+		<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
+	</ngb-pagination>
+</div>
