@@ -24,7 +24,9 @@
 		[markDisabled]="input.config?.markDisabled || defaultMarkDisabled"
 		(dateSelect)="onDateSelected($event)"
 		#date="ngbDatepicker"
-		aria-label="datepicker"
+		readonly="readonly"
+		onfocus="this.blur()"
+		(click)="date.toggle()"
 	/>
 	<ng-container [ngTemplateOutlet]="datePickerButton" [ngTemplateOutletContext]="{ $implicit: date }"> </ng-container>
 
@@ -85,6 +87,9 @@
 				name="dpFromDate"
 				[value]="formatter.format(fromDate)"
 				(input)="fromDate = validateInput(fromDate, dpFromDate.value)"
+				readonly="readonly"
+				onfocus="this.blur()"
+				(click)="datepicker.toggle()"
 			/>
 			<ng-container [ngTemplateOutlet]="datePickerButton" [ngTemplateOutletContext]="{ $implicit: datepicker }">
 			</ng-container>

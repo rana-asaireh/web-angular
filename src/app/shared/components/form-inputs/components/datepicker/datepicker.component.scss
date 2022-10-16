@@ -17,6 +17,9 @@
 .border-0 {
 	outline: none;
 }
+.form-control[readonly] {
+	background-color: $white !important;
+}
 
 ::ng-deep {
 	.dropdown-menu {
@@ -36,6 +39,10 @@
 		padding: 1.2rem !important;
 		border-top-left-radius: $border-radius-lg !important;
 		border-top-right-radius: $border-radius-lg !important;
+	}
+	.ngb-dp-months,
+	.ngb-dp-header {
+		margin: -1px;
 	}
 	.ngb-dp-weekday {
 		font-size: 14px !important;
@@ -159,7 +166,7 @@
 }
 .custom-day.range,
 .custom-day:hover {
-	background-color: $primary;
+	background-color: var(--primary);
 	color: white;
 }
 .custom-day.faded {

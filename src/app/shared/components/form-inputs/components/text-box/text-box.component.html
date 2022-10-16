@@ -7,11 +7,7 @@
 			class="form-control shadow-none"
 			[ngClass]="[
 				input.config?.textInputSize || '',
-				field?.invalid && (field?.dirty || field?.touched)
-					? 'is-invalid'
-					: field?.valid && field?.touched
-					? 'is-valid'
-					: ''
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : ''
 			]"
 			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"

@@ -6,6 +6,7 @@
 		<div *ngIf="input.config?.isSwitch" class="custom-control custom-switch">
 			<input
 				type="checkbox"
+				[disabled]="input.config?.isDisabled || form.disabled"
 				class="switch custom-control-input"
 				[id]="input['key']"
 				[value]="input['value']"
@@ -24,6 +25,7 @@
 				[id]="input['key']"
 				[value]="input['value']"
 				(change)="inputChanged()"
+				[disabled]="input.config?.isDisabled || form.disabled"
 			/>
 			<label class="custom-control-label fs-16" [for]="input['key']" ngbButtonLabel>
 				<span>

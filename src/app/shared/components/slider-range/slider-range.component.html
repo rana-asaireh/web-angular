@@ -2,6 +2,7 @@
 	<!-- <label class="d-flex align-items-center fs-12 text-white bg-primary primary-radius px-1 range-label"> -->
 	<span class="tooltip left">{{ from }}</span>
 	<span class="tooltip right">{{ to }}</span>
+	<span class="arrow-down"></span>
 	<!-- </label> -->
 	<label class="range-thumb">
 		<input
@@ -13,6 +14,7 @@
 			type="range"
 			[(ngModel)]="from"
 			(change)="sliderChanged()"
+			(input)="valueChanged($event)"
 		/>
 	</label>
 	<label>
@@ -25,6 +27,7 @@
 			type="range"
 			[(ngModel)]="to"
 			(change)="sliderChanged()"
+			(input)="valueChanged($event)"
 		/>
 	</label>
 </div>

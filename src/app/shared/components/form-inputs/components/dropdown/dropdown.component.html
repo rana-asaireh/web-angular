@@ -42,7 +42,6 @@
 				<div class="input-group" [formGroup]="form">
 					<input
 						[formControlName]="input['key']"
-						(search)="searched($event)"
 						[placeholder]="'others.search' | translate"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
@@ -76,7 +75,7 @@
 			</ng-template>
 		</ng-select>
 	</div>
-	<div class="input-group" *ngIf="input?.config?.isTagMenu && !input?.config?.withCheckboxes">
+	<div class="input-group" *ngIf="input?.config?.isTagMenu">
 		<ng-select
 			#select
 			class="select-input w-100"
@@ -112,10 +111,22 @@
 				<b class="text-danger text-wrap fs-13">{{ input.config?.customTagHint | translate }}</b>
 				: {{ search }}
 			</ng-template>
+			<ng-template ng-option-tmp let-item="item" let-item$="item$">
+				<div class="custom-control custom-checkbox">
+					<input
+						class="custom-control-input"
+						type="checkbox"
+						[id]="item"
+						[checked]="item$.selected"
+						[disabled]="item$.disabled"
+					/>
+					<label class="custom-control-label" [for]="item">{{ item.value }}</label>
+				</div>
+			</ng-template>
 		</ng-select>
 	</div>
 
-	<div class="input-group" *ngIf="input?.config?.withCheckboxes">
+	<div class="input-group" *ngIf="input?.config?.withCheckboxes || input?.config?.addTag">
 		<ng-select
 			#select
 			class="select-input w-100"

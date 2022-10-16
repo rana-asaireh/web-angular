@@ -55,4 +55,7 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 		// send toEqualsMax flag with the event, in case someone needs it
 		this.changed.emit({ from: this.from, to: this.to, toEqualsMax });
 	}
+	valueChanged(e: any): void {
+		console.log(e);
+	}
 }

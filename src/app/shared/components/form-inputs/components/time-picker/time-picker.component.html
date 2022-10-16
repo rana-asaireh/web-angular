@@ -7,6 +7,7 @@
 		[value]="time"
 		[placeholder]="'job_seeker.select_time' | translate"
 		readonly
+		onfocus="this.blur()"
 		(click)="showTimePicker()"
 	/>
 	<div id="timePicker" class="d-none shadow-lg border p-1">
