@@ -1,7 +1,7 @@
 <div class="bg-white p-5">
-	<div *ngIf="pageInformationReady">
+	<div *ngIf="showPublicAction">
 		<hyr-shared-action-data
-			*ngIf="pageInformationReady"
+			*ngIf="showPublicAction"
 			[actionType]="actionType"
 			[jobSeeker]="jobSeeker"
 			[offer]="offer"
@@ -14,7 +14,7 @@
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!pageInformationReady">
+	<div *ngIf="!showPublicAction">
 		<span *ngIf="!actionStatus" class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
@@ -27,7 +27,7 @@
 	</div>
 	<div
 		class="col-lg-8 d-flex justify-content-end mt-5"
-		*ngIf="pageInformationReady && actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION"
+		*ngIf="showPublicAction && actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION"
 	>
 		<hyr-button
 			type="button"

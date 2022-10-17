@@ -37,7 +37,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	interview!: InterviewGETModel;
 	interviewSlot!: InterviewSlotGET;
 	actionStatus!: actionStatus;
-	pageInformationReady = false;
+	showPublicAction = false;
 	actionType = '';
 	actionToken = '';
 	isApproveReasonRequired = false;
@@ -97,7 +97,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				this.offer = data?.offer;
 				this.approver = data?.approver;
 				this.actionType = data?.action;
-				this.pageInformationReady = !!!data.action_status;
+				this.showPublicAction = !!!data.action_status;
 			}
 		});
 	}
@@ -120,7 +120,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.pageInformationReady = false;
+				this.showPublicAction = false;
 			});
 	}
 
@@ -140,7 +140,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.pageInformationReady = false;
+				this.showPublicAction = false;
 			});
 	}
 
@@ -171,7 +171,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.pageInformationReady = false;
+							this.showPublicAction = false;
 						});
 				} else {
 					this.talentAcquisitionService
@@ -184,7 +184,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.pageInformationReady = false;
+							this.showPublicAction = false;
 						});
 				}
 			},
@@ -287,7 +287,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.pageInformationReady = false;
+			this.showPublicAction = false;
 		});
 	}
 
