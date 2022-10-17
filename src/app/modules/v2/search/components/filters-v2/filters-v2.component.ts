@@ -33,7 +33,7 @@ export class FiltersV2Component {
 	}
 
 	checkboxUpdated($event: any): void {
-		this.setLatestActiveFilter($event.event.input.key);
+		this.setLatestActiveFilter($event.input.answer.length ? $event.event.input.key : '');
 		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,

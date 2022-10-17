@@ -1,19 +1,6 @@
-// @import 'src/app/styles/variables';
-// @media (min-width: 768px) {
-// 	.navbar {
-// 		max-height: $header-height;
-// 		min-height: $header-height;
-// 	}
-// }
-// .seperator {
-// 	height: inherit;
-// 	width: 1px;
-// 	background-color: $border-color;
-// }
-
-// :host-context([dir='rtl']) {
-// 	.pl-3 {
-// 		padding-left: inherit !important;
-// 		padding-right: 1rem;
-// 	}
-// }
+.notification-count {
+	min-width: 8px;
+	height: 8px;
+	right: 6px;
+	top: 5px;
+}

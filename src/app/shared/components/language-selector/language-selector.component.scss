@@ -1,3 +1,8 @@
-.language-switch {
-	min-height: 75px;
+::ng-deep {
+	.language-switch-btn-container {
+		button {
+			min-width: 80px;
+			font-weight: bold;
+		}
+	}
 }

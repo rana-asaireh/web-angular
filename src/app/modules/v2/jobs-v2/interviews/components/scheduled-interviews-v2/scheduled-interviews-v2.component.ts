@@ -6,6 +6,8 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { jobsInterviewsSchema } from '@v2/search/schemas/jobs-interviews-schema';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -19,12 +21,14 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	jobsInterviewsSchema = jobsInterviewsSchema;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
 		public filtersV2Service: FiltersV2Service,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -32,6 +36,9 @@ export class ScheduledInterviewsV2Component implements OnInit {
 			this.loadInterviews();
 		});
 		this.getActiveLayout();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
+			this.websiteSettings = websiteSetting;
+		});
 	}
 
 	getActiveLayout(): void {

@@ -24,7 +24,7 @@ export class MyJobsV2Component implements OnInit {
 		totalPages: 0,
 	};
 	params: any = {};
-	webSiteSettings: WebsiteSettings | null = null;
+	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	myJobsSchema = myJobsSchema;
@@ -38,8 +38,8 @@ export class MyJobsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
-			this.webSiteSettings = webSiteSettings;
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
 		});
 		this.activatedRoute.queryParams.subscribe(_ => {
 			this.loadMyJobs(1);

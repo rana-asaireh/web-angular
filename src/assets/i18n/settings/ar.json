@@ -1028,6 +1028,7 @@
     },
     "email_templates": {
         "email_templates": "قوالب البريد الإلكتروني",
+        "alert_templates": "قوالب الإشعارات",
         "template_editor": "محرر القوالب",
         "template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: $ {متغير}",
         "update": "تحديث",

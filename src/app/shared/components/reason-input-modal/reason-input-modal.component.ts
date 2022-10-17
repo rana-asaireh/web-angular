@@ -5,8 +5,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
-import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
+import { AlertTemplate } from '@shared/models/templates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { EMAIL } from '@shared/constants/general';
@@ -38,14 +38,7 @@ export class ReasonInputModalComponent implements OnInit {
 	};
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
-	emailTemplate: EmailTemplate = {
-		_id: '',
-		content: '',
-		name: '',
-		subject: '',
-		email_variables: [],
-		email_enabled: false,
-	};
+	alertTemplate?: AlertTemplate;
 
 	notifyCandidate: DynamicInput = {
 		key: 'notify_candidate',
@@ -61,7 +54,7 @@ export class ReasonInputModalComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public modal: NgbActiveModal,
-		private emailTemplatesService: EmailTemplatesService,
+		private alertTemplatesService: AlertTemplatesService,
 		private currentUserService: CurrentUserService,
 	) {}
 
@@ -81,10 +74,10 @@ export class ReasonInputModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.emailTemplatesService
+		this.alertTemplatesService
 			.getItemByName(EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE)
-			.subscribe((data: EmailTemplate[]) => {
-				this.emailTemplate = data[0];
+			.subscribe((data: AlertTemplate[]) => {
+				this.alertTemplate = data[0];
 			});
 	}
 	confirmClicked(): void {

@@ -11,6 +11,7 @@ import { getPaginationInitials } from '@shared/constants/general';
 import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -93,7 +94,7 @@ export class FiltersV2Service {
 			return {
 				_id: bucket.key,
 				key: bucket.key,
-				//TODO: TO BE UNIFIED IN ONE OPTION VALUE
+				// TODO: TO BE UNIFIED IN ONE OPTION VALUE
 				option:
 					data.field.config?.show_filter_as === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? bucket.key
@@ -107,14 +108,21 @@ export class FiltersV2Service {
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
-			filter.config = {
-				...filter.config,
-				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
-				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
+			filter.filterConfig = {
+				...filter.filterConfig,
+				min: routeParam[filter.key + '_from']
+					? routeParam[filter.key + '_from']
+					: filter.config?.min ?? SLIDER_INITIAL_VALUES.MIN,
+				max: routeParam[filter.key + '_to']
+					? routeParam[filter.key + '_to']
+					: filter.config?.max ?? SLIDER_INITIAL_VALUES.MAX,
 			};
 		} else if (routeParam[filter.key]) {
 			routeParam[filter.key] instanceof Array
 				? (filter.answer = routeParam[filter.key])
+				: filter.answer?.includes(routeParam[filter.key])
+				? // tslint:disable-next-line:no-unused-expression
+				  ''
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
@@ -136,18 +144,26 @@ export class FiltersV2Service {
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
 		this.pagination.page = 1;
-		if (searchQuery.value) {
-			this.router.navigate([], {
-				relativeTo: this.route,
-				queryParams:
-					searchQuery.type === this.queryKeyTypes.RANGE
-						? { ...searchQuery.value }
-						: { [searchQuery.key]: searchQuery.value },
-				queryParamsHandling: 'merge',
-				skipLocationChange: false,
-				replaceUrl: true,
-			});
-		}
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams:
+				searchQuery.type === this.queryKeyTypes.RANGE
+					? {
+							...searchQuery.value,
+							...(this.route.snapshot.queryParamMap.get('selected-page') && {
+								'selected-page': this.pagination.page,
+							}),
+					  }
+					: {
+							[searchQuery.key]: searchQuery.value,
+							...(this.route.snapshot.queryParamMap.get('selected-page') && {
+								'selected-page': this.pagination.page,
+							}),
+					  },
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	resetFilters(event: FormGroup): void {
@@ -203,5 +219,32 @@ export class FiltersV2Service {
 				return data;
 			}),
 		);
+	}
+
+	/* This function is used to hide sections and sections options based on website settings keys */
+	canShowSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput): boolean {
+		if (Object.keys(websiteSettings).length) {
+			if (section.options?.length) {
+				section.options = section.options.filter(data => {
+					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+						return websiteSettings?.[key];
+					});
+					if (keys && keys.length && data?.filterConfig?.dependsOnWebsiteSettingKeys) {
+						return keys.every((value: boolean) => value);
+					}
+					return true;
+				});
+			}
+			if (Array.isArray(section.filterConfig?.dependsOnWebsiteSettingKeys)) {
+				const keys = section.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+					return websiteSettings?.[key];
+				});
+				if (keys && keys.length && section?.filterConfig?.dependsOnWebsiteSettingKeys) {
+					return keys.every((value: boolean) => value);
+				}
+			}
+			return true;
+		}
+		return true;
 	}
 }

@@ -15,13 +15,11 @@ export class UserCardComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
-	isMenuActive = false;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
 	location = location;
 	constructor(public currentUserService: CurrentUserService, private router: Router) {}
-
 	ngOnInit(): void {
 		// Todo:: example to be removed
 
@@ -39,6 +37,9 @@ export class UserCardComponent implements OnInit {
 						currentUser.roles.length &&
 						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
+				//TODO : role user with ...
+				this.userRole = this.userRole.substr(0, this.userRole.indexOf(','));
+
 				this.userLogo = apiPaths.files.getFile.replace(
 					'{file_key}',
 					encodeURIComponent(currentUser.profile_picture),
