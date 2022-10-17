@@ -78,6 +78,10 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},
