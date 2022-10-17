@@ -246,6 +246,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -256,6 +260,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},
@@ -490,6 +498,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
@@ -498,6 +510,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: { hideTopLabel: true },
@@ -517,6 +533,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['internal_database'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 		] as DynamicInput[],
 	},

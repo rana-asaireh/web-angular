@@ -234,10 +234,10 @@ export class FiltersV2Service {
 	}
 
 	/* This function is used to hide sections and sections options based on website settings keys */
-	canShowSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput) {
+	canShowSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput): boolean {
 		if (Object.keys(websiteSettings).length) {
 			if (section.options?.length) {
-				const newOptions = section.options.filter(data => {
+				section.options = section.options.filter(data => {
 					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 						return websiteSettings?.[key];
 					});
@@ -246,7 +246,6 @@ export class FiltersV2Service {
 					}
 					return true;
 				});
-				section.options = newOptions;
 			}
 			if (Array.isArray(section.filterConfig?.dependsOnWebsiteSettingKeys)) {
 				const keys = section.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
