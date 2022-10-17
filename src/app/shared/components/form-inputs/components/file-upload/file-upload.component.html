@@ -66,10 +66,42 @@
 	>
 		<div *ngFor="let fileItem of uploader.files" class="drag-preview d-flex flex-row align-items-center">
 			<span class="doc-image border">
-				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
+				<svg
+					*ngIf="uploader.accept.includes('image')"
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					width="32"
+					height="32"
+				>
 					<path fill="none" d="M0 0h24v24H0z" />
 					<path
 						d="M5 11.1l2-2 5.5 5.5 3.5-3.5 3 3V5H5v6.1zm0 2.829V19h3.1l2.986-2.985L7 11.929l-2 2zM10.929 19H19v-2.071l-3-3L10.929 19zM4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm11.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"
+						fill="rgba(81,81,81,1)"
+					/>
+				</svg>
+				<svg
+					*ngIf="uploader.accept.includes('pdf')"
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					width="32"
+					height="32"
+				>
+					<path fill="none" d="M0 0h24v24H0z" />
+					<path
+						d="M12 16H8V8h4a4 4 0 1 1 0 8zm-2-6v4h2a2 2 0 1 0 0-4h-2zm5-6H5v16h14V8h-4V4zM3 2.992C3 2.444 3.447 2 3.999 2H16l5 5v13.993A1 1 0 0 1 20.007 22H3.993A1 1 0 0 1 3 21.008V2.992z"
+						fill="rgba(81,81,81,1)"
+					/>
+				</svg>
+				<svg
+					*ngIf="uploader.accept.includes('doc') || uploader.accept.includes('docx')"
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					width="32"
+					height="32"
+				>
+					<path fill="none" d="M0 0h24v24H0z" />
+					<path
+						d="M21 8v12.993A1 1 0 0 1 20.007 22H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8zm-2 1h-5V4H5v16h14V9zM8 7h3v2H8V7zm0 4h8v2H8v-2zm0 4h8v2H8v-2z"
 						fill="rgba(81,81,81,1)"
 					/>
 				</svg>
@@ -100,7 +132,7 @@
 			!input.config?.disableDeleteButton &&
 			!input.config?.disabled
 		"
-		class="action-buttons d-flex flex-row justify-content-between align-items-center"
+		class="action-buttons d-flex flex-row justify-content-center align-items-center"
 	>
 		<hyr-button type="btn-light" icon="ri-pencil-fill" (clicked)="showUploadFileDialog()"> </hyr-button>
 		<hyr-button type="btn-light" icon="ri-delete-bin-6-fill" (clicked)="removeFiles()"> </hyr-button>
@@ -149,7 +181,7 @@
 		[ngStyle]="{ background: input.config?.bg }"
 	>
 		<div class="with-button border d-flex flex-column align-items-center justify-content-center">
-			<i class="ri-user-3-line fs-45 file-upload"></i>
+			<i class="ri-image-line fs-30 file-upload"></i>
 			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image">{{
 				'others.upload' | translate
 			}}</span>
