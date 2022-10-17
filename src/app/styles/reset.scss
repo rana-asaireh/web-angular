@@ -61,6 +61,3 @@ body {
 :focus-visible {
 	outline: none !important;
 }
-.custom-control-input:checked ~ .custom-control-label::before {
-	background-color: var(--primary);
-}

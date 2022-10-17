@@ -1,12 +1,19 @@
 @import 'src/app/styles/variables.scss';
 
+.custom-control-label {
+	font-weight: 400;
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+	border-color: var(--primary);
+	background-color: var(--primary);
+}
+
 .custom-switch .custom-control-input:checked ~ .custom-control-label::after {
 	background-color: var(--primary);
-	transform: translateX(0.75rem);
 }
-.custom-control-input:checked ~ .custom-control-label::before {
+.switch.custom-control-input:checked ~ .switch.custom-control-label::before {
 	background-color: $white;
-	border-color: var(--primary);
 	left: calc(-2.25rem + -4px);
 }
 
@@ -21,16 +28,13 @@
 	height: calc(1rem - 5px);
 }
 
-.custom-control-label {
-	font-weight: 400;
-}
 .custom-control-input[disabled] ~ .custom-control-label,
 .custom-control-input:disabled ~ .custom-control-label {
 	color: $text-color;
 	opacity: 0.4;
 }
 
-.custom-control-input[disabled] ~ .custom-control-label::before,
-.custom-control-input:disabled ~ .custom-control-label::before {
+.switch.custom-control-input[disabled] ~ .switch.custom-control-label::before,
+.switch.custom-control-input:disabled ~ .switch.custom-control-label::before {
 	background-color: rgba($text-color, 0.1) !important;
 }

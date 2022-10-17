@@ -23,3 +23,7 @@
 .border-dashed {
 	border: $border-width dashed var(--border-color);
 }
+
+.border-0 {
+	outline: none;
+}

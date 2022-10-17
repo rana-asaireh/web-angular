@@ -1,5 +1,5 @@
 <div
-	class="input-group datepicker border single"
+	class="input-group datepicker date border single"
 	[ngClass]="[input.config?.datePickerSize || '']"
 	*ngIf="input.config?.dateType === 'single'"
 	[formGroup]="form"
@@ -47,7 +47,7 @@
 <!-- for wide datepicker -->
 <form
 	*ngIf="input.config?.dateType === 'range'"
-	class="row row-cols-sm-auto range"
+	class="row row-cols-sm-auto date range"
 	[ngClass]="[input.config?.datePickerSize || '']"
 >
 	<div class="col-12">

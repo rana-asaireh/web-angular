@@ -12,7 +12,7 @@
 				[value]="input['value']"
 				(change)="inputChanged()"
 			/>
-			<label class="custom-control-label fs-16" [for]="input['key']">
+			<label class="switch custom-control-label fs-16" [for]="input['key']">
 				{{ input['label'] | translate }}
 			</label>
 		</div>
@@ -79,7 +79,7 @@
 					[value]="checkBox['value']"
 					[checked]="selectedCheckboxes.includes(checkBox.value)"
 				/>
-				<label class="custom-control-label fs-16" [for]="checkBox['key']">
+				<label class="switch custom-control-label fs-16" [for]="checkBox['key']">
 					<ng-container
 						[ngTemplateOutlet]="checkboxLabel"
 						[ngTemplateOutletContext]="{ $implicit: checkBox }"

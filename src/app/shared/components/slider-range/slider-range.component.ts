@@ -61,7 +61,12 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 		// send toEqualsMax flag with the event, in case someone needs it
 		this.changed.emit({ from: this.from, to: this.to, toEqualsMax });
 	}
+
 	valueChanged(e: any): void {
-		console.log(e);
+		const slider = document.querySelector('#years_of_experience .right') as any; //TODO: must be dynamic selector instead of (#years_of_experience)
+		if (slider) {
+			console.log(e);
+			slider.style.right = '100px';
+		}
 	}
 }

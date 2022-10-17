@@ -10,7 +10,7 @@
 		onfocus="this.blur()"
 		(click)="showTimePicker()"
 	/>
-	<div id="timePicker" class="d-none shadow-lg border p-1">
+	<div *ngIf="show" id="timePicker" class="shadow-lg border p-1">
 		<ng-container [ngTemplateOutlet]="timePicker"> </ng-container>
 	</div>
 	<div class="input-group-append position-absolute">

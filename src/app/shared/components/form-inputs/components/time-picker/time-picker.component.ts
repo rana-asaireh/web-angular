@@ -13,6 +13,7 @@ export class TimePickerComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	time = '';
+	show = false;
 
 	constructor() {
 		const date = new Date();
@@ -51,12 +52,10 @@ export class TimePickerComponent implements OnInit {
 		this.time = this.timeModel.hour + ' : ' + this.timeModel.minute;
 	}
 
-	showTimePicker(): void {
-		document.getElementById('timePicker')?.classList.remove('d-none');
-		document.getElementById('timePicker')?.classList.add('d-block');
+	showTimePicker(): boolean {
+		return (this.show = true);
 	}
-	hideTimePicker(): void {
-		document.getElementById('timePicker')?.classList.remove('d-block');
-		document.getElementById('timePicker')?.classList.add('d-none');
+	hideTimePicker(): boolean {
+		return (this.show = false);
 	}
 }
