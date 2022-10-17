@@ -1,0 +1,10 @@
+<div class="offcanvas-header">
+	<h4 class="offcanvas-title">
+		{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
+	</h4>
+	<hyr-button curve="rounded-circle" (clicked)="offcanvasService.dismiss()" type="btn-light" icon="ri-close-line">
+	</hyr-button>
+</div>
+<div class="offcanvas-body">
+	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+</div>
