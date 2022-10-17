@@ -12,6 +12,8 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { COMPOSITE } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -65,10 +67,9 @@ export class RegistrationFormComponent implements OnInit {
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {
-				this.profileData = data;
 				this.activeStepNumber =
 					actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
-				this.getRegistrationFormStep(this.activeStepNumber);
+				this.getRegistrationFormStep(this.activeStepNumber, data);
 				// delay enable submit buttons until stabilize reg form data
 				setTimeout(() => {
 					this.isSubmitDisabled = false;
@@ -79,10 +80,18 @@ export class RegistrationFormComponent implements OnInit {
 		});
 	}
 
-	getRegistrationFormStep(activeStep: number = 1): any {
+	getRegistrationFormStep(activeStep: number = 1, data: Profile): any {
 		this.registrationFormService
 			.getRegistrationFormStep(activeStep + 1)
 			.subscribe((stepData: RegistrationFormStep) => {
+				stepData.sections.forEach((section: RegistrationFormSection) => {
+					section.fields.forEach((field: DynamicInput) => {
+						if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && field.multiple && data[field.key]) {
+							data[field.key] = data[field.key].map((option: DropdownItem) => option?._id || option);
+						}
+					});
+				});
+				this.profileData = data;
 				this.registrationFormStep = stepData;
 				this.stepsCount = stepData.steps_count;
 				this.registrationStepFormGroup.patchValue({ id: stepData._id });

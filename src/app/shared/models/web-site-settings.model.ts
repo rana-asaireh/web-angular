@@ -67,6 +67,7 @@ export interface WebsiteSettings {
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
 	enable_contract_type: boolean;
+	show_unconfirmed_candidates: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

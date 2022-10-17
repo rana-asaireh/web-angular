@@ -42,12 +42,17 @@
 						>
 							<span
 								*ngIf="
-									field.type === inputBuilderTypes.DROPDOWN_LIST ||
-									field.type === inputBuilderTypes.MULTIPLE_CHOICES ||
+									(field.type === inputBuilderTypes.DROPDOWN_LIST && !field.multiple) ||
 									field.type === inputBuilderTypes.SINGLE_CHOICES
 								"
 							>
 								{{ 'fields_list.' + profileData.custom_fields[field.key] | translate }}
+							</span>
+							<span *ngIf="field.type === inputBuilderTypes.MULTIPLE_CHOICES">
+								{{ profileData.custom_fields[field.key] }}
+							</span>
+							<span *ngIf="field.type === inputBuilderTypes.DROPDOWN_LIST && field.multiple">
+								{{ profileData.custom_fields[field.key] | joinArray: 'job_seeker':',' }}
 							</span>
 							<span
 								*ngIf="

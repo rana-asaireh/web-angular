@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
@@ -8,7 +8,7 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './checkbox.component.html',
 	styleUrls: ['./checkbox.component.scss'],
 })
-export class CheckboxComponent implements OnInit, OnChanges {
+export class CheckboxComponent implements OnChanges {
 	@Input() input: InputBase<boolean>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -32,8 +32,6 @@ export class CheckboxComponent implements OnInit, OnChanges {
 			config: {},
 		};
 	}
-
-	ngOnInit(): void {}
 
 	ngOnChanges(): void {
 		// preselect checkboxes for related checkboxes

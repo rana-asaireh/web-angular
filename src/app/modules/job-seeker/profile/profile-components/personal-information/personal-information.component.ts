@@ -54,6 +54,7 @@ export class PersonalInformationComponent extends ProfileBaseComponent implement
 		if (changes.fields) {
 			[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
 			this.schema = { ...this.schema };
+			this.translateFieldsValues();
 		}
 	}
 

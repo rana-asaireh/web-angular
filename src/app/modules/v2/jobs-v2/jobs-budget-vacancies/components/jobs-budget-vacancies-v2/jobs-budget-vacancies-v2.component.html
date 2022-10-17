@@ -6,6 +6,7 @@
 			[searchSchema]="budgetVacanciesSchema"
 			[isSearchInputVisible]="true"
 			(resetSearch)="reset($event)"
+			[websiteSettings]="websiteSettings"
 		></hyr-search-schema-builder>
 	</div>
 	<div class="col-md-12 col-lg-9">
@@ -57,8 +58,8 @@
 					[form]="postsFormGroup"
 					[type]="type"
 					[received]="received"
-					(editJobPostItem)="openJobPostSubmit(jobPost._id)"
-					(deleteJobPostItem)="deleteJobPostItem(jobPost._id)"
+					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+					(deleteJobPostItem)="deleteJobPostItem($event._id)"
 					(jobPostUpdated)="jobPostUpdated()"
 					(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 					[userOrgStructures]="userOrgStructures"
