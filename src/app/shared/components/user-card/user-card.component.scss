@@ -17,14 +17,16 @@
 }
 
 ::ng-deep {
-	.dropdown-item {
-		color: var(--text-color);
-		&:active {
+	.user-card-container {
+		.dropdown-item {
 			color: var(--text-color);
-			background-color: #f8f9fa;
-		}
-		&:focus {
-			outline: 0;
+			&:active {
+				color: var(--text-color);
+				background-color: #f8f9fa;
+			}
+			&:focus {
+				outline: 0;
+			}
 		}
 	}
 }
