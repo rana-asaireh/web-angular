@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Notification } from '@shared/models/notification.model';
-import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { ModalComponent } from '../modal/modal.component';
 @Component({
@@ -13,16 +12,10 @@ export class NotificationPanelComponent implements OnInit {
 	@Input() isNotificationPanelShown = false;
 	@Output() showNotificationPanelClicked = new EventEmitter();
 	notifications: Notification[] = [];
-	offcanvasSchema: OffcanvasWrapper = {};
 
-	constructor(
-		private notificationsService: NotificationsService,
-		private modalService: NgbModal,
-		public offcanvas: NgbOffcanvas,
-	) {}
+	constructor(private notificationsService: NotificationsService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
-		this.offcanvasSchema.title = 'others.notification';
 		this.loadNotifications();
 		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
 			this.notifications = notifications;

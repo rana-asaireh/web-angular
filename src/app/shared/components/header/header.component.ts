@@ -12,7 +12,7 @@ export class HeaderComponent implements OnInit {
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
 	unseenNotificationsCount = 0;
-	closeResult = '';
+
 	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}
 
 	ngOnInit(): void {

@@ -1,6 +1,5 @@
-import { Component, ContentChild, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
-import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 
 @Component({
 	selector: 'hyr-offcanvas-wrapper',
@@ -8,15 +7,10 @@ import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 	styleUrls: ['./offcanvas-wrapper.component.scss'],
 })
 export class OffcanvasWrapperComponent implements OnInit {
-	@Input() offcanvasSchema!: OffcanvasWrapper;
-	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	constructor(private offcanvasService: NgbOffcanvas) {}
 
-	constructor(public offcanvasService: NgbOffcanvas) {}
-
-	ngOnInit(): void {
-		this.offcanvasSchema = {
-			title: '',
-			isCloseButtonShown: true,
-		};
+	ngOnInit(): void {}
+	openEnd(content: TemplateRef<any>) {
+		this.offcanvasService.open(content, { position: 'end' });
 	}
 }

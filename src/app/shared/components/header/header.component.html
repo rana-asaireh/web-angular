@@ -20,7 +20,7 @@
 	</div>
 </nav>
 <hyr-notification-panel
-	*ngIf="isAuthenticated && !!isNotificationPanelShown"
+	*ngIf="isAuthenticated"
 	[isNotificationPanelShown]="isNotificationPanelShown"
 	(showNotificationPanelClicked)="isNotificationPanelShown = false"
 ></hyr-notification-panel>
