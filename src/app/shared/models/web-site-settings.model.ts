@@ -67,6 +67,7 @@ export interface WebsiteSettings {
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
 	number_of_vacancies: number;
+	edit_job_on_publish: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

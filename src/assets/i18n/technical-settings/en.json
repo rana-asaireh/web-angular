@@ -98,6 +98,8 @@
         "company_name":"Company Name",
         "company_website":"Company Website",
         "hide_salary_scale": "Hide salary scale for hiring manager",
-        "default_number_of_vacancies":"Default Number Of Vacancies"
+        "default_number_of_vacancies":"Default Number Of Vacancies",
+        "hide_salary_scale": "Hide salary scale for hiring manager",
+        "edit_job_on_publish": "Recruiter can edit job on publish"
     }
 }

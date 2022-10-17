@@ -93,6 +93,8 @@
         "company_name":"اسم الشركة",
         "company_website":"موقع الشركة الالكتروني",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
-        "default_number_of_vacancies":"العدد الافتراضي للوظائف الشاغرة"
+        "default_number_of_vacancies":"العدد الافتراضي للوظائف الشاغرة",
+        "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
+        "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر"
     }
 }
