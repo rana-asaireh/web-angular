@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-criteria-form',
@@ -57,7 +58,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			max: 100,
 		},
 	});
-	criteriaName: InputBase<string> = new TextBox({
+	criteriaName: InputBase<string> = new TextArea({
 		key: 'name',
 		label: 'settings.evaluation_form.criteria_name',
 		placeholder: 'settings.evaluation_form.criteria_name',
