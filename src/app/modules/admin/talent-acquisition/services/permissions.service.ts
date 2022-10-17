@@ -135,6 +135,11 @@ export class PermissionsService {
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST)
 			);
+		} else if (action === ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEWE_VALUATION_FORM) {
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEWE_VALUATION_FORM)
+			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
 				return (

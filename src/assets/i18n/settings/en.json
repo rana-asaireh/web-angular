@@ -684,7 +684,8 @@
         "exportableFields_list": "Exportable Fields List",
         "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
-        "jobApplication_share_with_agency":"Job Applications - Share with Agency"
+        "jobApplication_share_with_agency":"Job Applications - Share with Agency",
+        "jobPost_shared_applicants_view_evaluation_form":"Shared Applications - Show Evaluation Form"
     },
     "evaluation_form": {
         "select_category": "Select Category",

@@ -523,6 +523,8 @@
         "view_cv": "مشاهدة ملف CV",
         "view_profile":"مشاهدة الملف الشخصي",
         "moved_to_offer_date":" الوقت الذي تم فيه الانتقال الى مرحلة العرض الوظيفي ",
-        "generated_offer_date":"الوقت الذي تم فيه انشاء العرض الوظيفي"
+        "generated_offer_date":"الوقت الذي تم فيه انشاء العرض الوظيفي",
+        "show_evaluation_form":"عرض استمارة التقييم",
+        "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح "
     }
 }

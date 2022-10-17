@@ -19,6 +19,7 @@ import { TIME_ZONES } from '@shared/constants/general';
 	styleUrls: ['./interview-details.component.scss'],
 })
 export class InterviewDetailsComponent implements OnChanges {
+	@Input() stage?: string;
 	@Input() interview!: InterviewGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;

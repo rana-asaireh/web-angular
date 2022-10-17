@@ -269,6 +269,7 @@ export const ADMIN_ROLES = {
 	ASSESSMENTS_CREATE: 'assessments_create',
 	ASSESSMENTS_UPDATE: 'assessments_update',
 	ASSESSMENTS_DELETE: 'assessments_delete',
+	JOB_POST_SHARED_APPLICANTS_VIEWE_VALUATION_FORM: 'jobPost_shared_applicants_view_evaluation_form',
 };
 
 export const FIXED_ROLES = {
@@ -347,4 +348,5 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_INTERNAL_DATABASE: 'move_to_internal_database',
 	SHOW_JOB_DETAILS: 'show_job_details',
 	APPLY_APPLICANT: 'apply_applicant',
+	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
 };
