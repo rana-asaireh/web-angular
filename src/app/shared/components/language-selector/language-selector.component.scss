@@ -3,6 +3,10 @@
 		button {
 			min-width: 80px;
 			font-weight: bold;
+			border-color: #8080805e !important;
+			&:focus {
+				box-shadow: none;
+			}
 		}
 	}
 }

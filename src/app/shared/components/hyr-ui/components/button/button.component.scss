@@ -15,7 +15,6 @@
 	border-color: transparent;
 	padding: 0 !important;
 }
-
 .btn {
 	&:hover {
 		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
@@ -23,8 +22,51 @@
 }
 .btn-outline-primary {
 	&:hover,
-	&:active {
+	&:active,
+	&:focus,
+	:active:focus {
 		background-color: #ffffff !important;
 		color: var(--primary) !important;
 	}
+}
+.btn-outline-dark {
+	&:hover,
+	&:active,
+	&:focus,
+	&:active:focus {
+		background-color: #ffffff !important;
+		color: var(--gray-700) !important;
+	}
+}
+.btn-outline-success {
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		background-color: #ffffff !important;
+		color: var(--success) !important;
+	}
+}
+.btn-outline-danger {
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		background-color: #ffffff !important;
+		color: var(--danger) !important;
+	}
+}
+.btn-outline-warning {
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		background-color: #ffffff !important;
+		color: var(--warning) !important;
+	}
+}
+
+.btn-outline-dark:not(:disabled):not(.disabled):active:focus,
+.show > .btn-outline-dark.dropdown-toggle:focus {
+	box-shadow: none;
 }
