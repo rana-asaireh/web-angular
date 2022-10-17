@@ -279,7 +279,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				},
 				title: 'talent_acquisition.show_evaluation_form',
 				isAllowed: this.permissionsService.isAllowedAction(
-					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEWE_VALUATION_FORM,
+					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM,
 				),
 			},
 		];
