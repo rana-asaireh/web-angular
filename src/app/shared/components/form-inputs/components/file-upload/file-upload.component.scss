@@ -15,8 +15,8 @@
 .upload-btn-on-image {
 	font-size: 16px;
 	color: var(--primary);
-	font-weight: 500;
-	line-height: 20px;
+	font-weight: $font-weight-bold;
+	line-height: $line-height-base;
 }
 .file-name {
 	height: 15px !important;
@@ -31,12 +31,89 @@
 
 .remove-photo {
 	color: $danger-color;
-	line-height: 20px;
+	line-height: $line-height-base;
 	cursor: pointer;
 }
 
 .drag-preview {
 	width: 30% !important;
+}
+
+.drag-drop-icon {
+	position: relative;
+	min-width: 3rem;
+	min-height: 3rem;
+	background: rgba($primary, 0.1);
+	border-radius: 0.75rem;
+}
+
+.upload-icon {
+	font-size: 1.75rem;
+}
+
+.drag-drop-text {
+	line-height: $line-height-lg;
+	text-align: center;
+	color: $text-color;
+	&.drag-drop-title {
+		font-weight: $font-weight-bold;
+		font-size: 16px;
+	}
+	&.drag-drop-hint {
+		font-weight: $font-weight-normal;
+		font-size: 14px;
+		opacity: 0.5;
+	}
+}
+
+.doc-image {
+	border-radius: $border-radius-md;
+	padding: 6px;
+	display: flex;
+	justify-content: center;
+	width: fit-content;
+}
+
+.doc-image svg {
+	color: $heading-color;
+	opacity: 0.3;
+}
+
+.with-button {
+	min-width: 6.25rem;
+	min-height: 6.25rem;
+	border-radius: 0.75rem;
+	margin: 1rem;
+}
+
+.file-upload {
+	color: #b7b9c7;
+}
+/*reset and customize file uploader*/
+.uploader-wrapper {
+	height: initial;
+	max-width: auto;
+}
+
+.file-placeholder {
+	height: 120px;
+	width: 120px;
+	text-align: center;
+	text-transform: capitalize;
+}
+.progress {
+	width: 120px;
+	height: 8px;
+}
+.remove-btn {
+	position: absolute;
+	z-index: 2;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+}
+.material-icons {
+	font-size: inherit !important;
 }
 
 ::ng-deep {
@@ -96,87 +173,15 @@
 			}
 		}
 	}
-}
-
-.drag-drop-icon {
-	position: relative;
-	min-width: 3rem;
-	min-height: 3rem;
-	background: rgba($primary, 0.1);
-	border-radius: 0.75rem;
-}
-
-.upload-icon {
-	font-size: 1.75rem;
-}
-
-.drag-drop-text {
-	line-height: 24px;
-	text-align: center;
-	color: $gray-400;
-	&.drag-drop-title {
-		font-weight: 500;
-		font-size: 16px;
+	.other-preview-thumbnail {
+		width: 126px !important;
+		height: 126px !important;
+		&.pdf {
+			width: 126px !important;
+			height: 126px !important;
+		}
 	}
-	&.drag-drop-hint {
-		font-weight: 400;
-		font-size: 14px;
-		opacity: 0.5;
-	}
-}
-
-.doc-image {
-	border-radius: $border-radius-md;
-	padding: 6px;
-	display: flex;
-	justify-content: center;
-	width: fit-content;
-}
-
-.doc-image svg {
-	color: $heading-color;
-	opacity: 0.3;
-}
-
-.with-button {
-	min-width: 6.25rem;
-	min-height: 6.25rem;
-	border-radius: 0.75rem;
-	margin: 1rem;
-}
-
-.file-upload {
-	color: #b7b9c7;
-}
-/*reset and customize file uploader*/
-.uploader-wrapper {
-	height: initial;
-	max-width: auto;
-}
-
-.file-placeholder {
-	height: 120px;
-	width: 120px;
-	text-align: center;
-	text-transform: capitalize;
-}
-.progress {
-	width: 120px;
-	height: 8px;
-}
-.remove-btn {
-	position: absolute;
-	z-index: 2;
-	cursor: pointer;
-	top: 0;
-	left: 0;
-}
-.material-icons {
-	font-size: inherit !important;
-}
-
-::ng-deep {
-	.file-upload-component {
+	.lg-thumb {
 		.other-preview-thumbnail {
 			width: 126px !important;
 			height: 126px !important;
@@ -185,111 +190,77 @@
 				height: 126px !important;
 			}
 		}
-		.lg-thumb {
-			.other-preview-thumbnail {
-				width: 126px !important;
-				height: 126px !important;
-				&.pdf {
-					width: 126px !important;
-					height: 126px !important;
-				}
-			}
-		}
-		.file-preview-description {
-			display: none !important;
+	}
+	.file-preview-description {
+		display: none !important;
 
-			* {
-				font-size: inherit !important;
-			}
+		* {
+			font-size: inherit !important;
 		}
-		.single {
+	}
+	.single {
+		file-preview-item {
+			width: 100px !important;
+		}
+		.dropzoneTemplate {
+			width: fit-content;
+		}
+		.drag {
 			file-preview-item {
-				width: 100px !important;
-			}
-			.dropzoneTemplate {
-				width: fit-content;
-			}
-			.drag {
-				file-preview-item {
-					width: auto !important;
-				}
-			}
-			.file-preview-wrapper {
-				justify-content: center;
-			}
-			.with-button file-preview-container {
-				flex-direction: row !important;
-			}
-			.file-upload-percentage,
-			.file-preview-actions {
-				display: none !important;
-			}
-			.file-upload-error-wrapper {
-				background: none !important;
-			}
-			.img-preview-thumbnail {
-				height: 100px !important;
-				width: 100px !important;
-				display: flex;
-				overflow: hidden;
-				justify-content: center;
-				align-items: center;
-				border: 1px solid $border-color;
-				border-radius: 0.75rem;
-				img {
-					max-width: 100% !important;
-					max-height: 100% !important;
-				}
+				width: auto !important;
 			}
 		}
-		.file-upload-progress-bar-wrapper {
-			display: none;
+		.file-preview-wrapper {
+			justify-content: center;
 		}
-		.file-drop-wrapper {
-			padding-top: 5px !important;
+		.with-button file-preview-container {
+			flex-direction: row !important;
 		}
-		file-preview-container,
-		.file-drop-wrapper {
-			background: none !important;
-		}
-		file-preview-item,
-		file-drop {
-			padding: 0 !important;
-			margin-bottom: 4px !important;
-			border: none !important;
-			overflow: hidden;
-		}
+		.file-upload-percentage,
 		.file-preview-actions {
-			margin: 0 10px;
+			display: none !important;
 		}
-		#dropZone {
+		.file-upload-error-wrapper {
 			background: none !important;
-			border: none !important;
-			padding: 2px !important;
+		}
+		.img-preview-thumbnail {
+			height: 100px !important;
+			width: 100px !important;
+			display: flex;
+			overflow: hidden;
+			justify-content: center;
+			align-items: center;
+			border: 1px solid $border-color;
+			border-radius: 0.75rem;
+			img {
+				max-width: 100% !important;
+				max-height: 100% !important;
+			}
 		}
 	}
-}
-.file-upload-component {
-	min-width: 130px;
-}
-:host-context([dir='rtl']) {
-	.file-upload-component {
-		.remove-btn {
-			left: auto;
-		}
+	.file-upload-progress-bar-wrapper {
+		display: none;
 	}
-}
-
-.read-only {
-	::ng-deep {
-		.file-drop-wrapper {
-			pointer-events: none !important;
-		}
-		#dropZone {
-			pointer-events: none !important;
-		}
-		file-drop {
-			pointer-events: none !important;
-		}
+	.file-drop-wrapper {
+		padding-top: 5px !important;
+	}
+	file-preview-container,
+	.file-drop-wrapper {
+		background: none !important;
+	}
+	file-preview-item,
+	file-drop {
+		padding: 0 !important;
+		margin-bottom: 4px !important;
+		border: none !important;
+		overflow: hidden;
+	}
+	.file-preview-actions {
+		margin: 0 10px;
+	}
+	#dropZone {
+		background: none !important;
+		border: none !important;
+		padding: 2px !important;
 	}
 }

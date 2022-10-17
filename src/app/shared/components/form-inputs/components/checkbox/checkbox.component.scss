@@ -1,9 +1,5 @@
 @import 'src/app/styles/variables.scss';
 
-.custom-control-label {
-	font-weight: 400;
-}
-
 .custom-control-input:checked ~ .custom-control-label::before {
 	border-color: var(--primary);
 	background-color: var(--primary);
@@ -20,18 +16,12 @@
 .custom-switch .custom-control-label::before {
 	left: -2.25rem;
 	width: 2rem;
-	top: 0.23rem;
+	top: 0.11rem;
 }
 
 .custom-switch .custom-control-label::after {
 	width: calc(1rem - 5px);
 	height: calc(1rem - 5px);
-}
-
-.custom-control-input[disabled] ~ .custom-control-label,
-.custom-control-input:disabled ~ .custom-control-label {
-	color: $text-color;
-	opacity: 0.4;
 }
 
 .switch.custom-control-input[disabled] ~ .switch.custom-control-label::before,

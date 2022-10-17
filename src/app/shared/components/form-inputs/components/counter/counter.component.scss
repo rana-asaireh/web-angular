@@ -10,10 +10,6 @@
 .form-control:disabled {
 	background: transparent !important;
 }
-.input-group-text {
-	background-color: transparent !important;
-	border: 1px solid $gray-light !important;
-}
 .input-group-prepend .input-group-text {
 	border-radius: $border-radius-md 0 0 $border-radius-md !important;
 }

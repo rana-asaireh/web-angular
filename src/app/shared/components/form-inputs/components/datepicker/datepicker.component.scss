@@ -1,7 +1,6 @@
 @import 'src/app/styles/variables.scss';
 .input-group-append {
 	right: 0;
-	top: 0;
 	font-size: 18px;
 	color: $text-color;
 	width: 2rem;
@@ -14,10 +13,6 @@
 	padding: 0;
 }
 
-.form-control[readonly] {
-	background-color: $white !important;
-}
-
 ::ng-deep {
 	.date {
 		.dropdown-menu {
@@ -26,7 +21,7 @@
 		}
 		.btn-light:not(:disabled):not(.disabled):active {
 			color: $text-color;
-			line-height: 1.5rem !important;
+			line-height: $line-height-lg !important;
 		}
 		[ngbDatepickerDayView] {
 			font-size: 14px !important;
@@ -44,10 +39,10 @@
 		}
 		.ngb-dp-weekday {
 			font-size: 14px !important;
-			line-height: 24px !important;
+			line-height: $line-height-lg !important;
 			font-style: normal !important;
 			color: $white !important;
-			font-weight: 100 !important;
+			font-weight: $font-weight-lighter !important;
 			opacity: 0.5;
 		}
 		.ngb-dp-weekdays {
@@ -60,13 +55,13 @@
 			background-color: var(--primary) !important;
 			color: $white !important;
 			font-size: 14px !important;
-			line-height: 24px !important;
+			line-height: $line-height-lg !important;
 		}
 		ngb-datepicker-navigation-select > .form-select {
 			background-color: rgba($white, 0.1) !important;
 			border-radius: $border-radius-md;
 			color: $white;
-			font-weight: 100;
+			font-weight: $font-weight-lighter;
 			padding: 0 6px 0 6px !important;
 			border: 0 !important;
 		}
@@ -105,17 +100,16 @@
 		.btn:focus {
 			box-shadow: none;
 		}
+		.ngb-dp-month {
+			width: 100% !important;
+		}
 		.range ngb-datepicker {
 			width: 470px !important;
 			.ngb-dp-month {
 				width: 50% !important;
 			}
 		}
-		.single {
-			.ngb-dp-month {
-				width: 100% !important;
-			}
-		}
+
 		.ngb-dp-week {
 			justify-content: center;
 			align-items: center;
@@ -136,8 +130,8 @@
 		height: 2.5rem;
 		padding: 0.375rem;
 		font-size: 1rem;
-		font-weight: 400;
-		line-height: 1.5;
+		font-weight: $font-weight-normal;
+		line-height: $line-height-lg;
 		color: $text-color;
 		background-color: $white;
 		background-clip: padding-box;
@@ -148,14 +142,14 @@
 		height: calc(1.5em + 1rem + 2px);
 		padding: 0.5rem 1rem;
 		font-size: 1.125rem;
-		line-height: 1.5;
+		line-height: $line-height-lg;
 		border-radius: $border-radius-sm;
 	}
 	.datepicker-sm {
 		height: calc(1.5em + 0.5rem + 2px);
 		padding: 0.25rem 0.5rem;
 		font-size: 0.875rem;
-		line-height: 1.5;
+		line-height: $line-height-lg;
 		border-radius: $border-radius-sm;
 	}
 

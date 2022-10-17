@@ -110,7 +110,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
-		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',

@@ -67,7 +67,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngOnInit(): void {
 		this.input.config = {
-			fileUploadType: 'with-hovered-buttons',
+			fileUploadType: 'drag',
 			...this.input.config,
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
