@@ -3,13 +3,15 @@
 		<hyr-logo></hyr-logo>
 		<div class="d-flex">
 			<hyr-language-selector class="mx-4 d-sm-block d-none shadow-none"></hyr-language-selector>
-			<div class="d-inline-flex justify-content-end position-relative fs-22 mt-1" *ngIf="isAuthenticated">
-				<hyr-button
-					curve="rounded-circle"
-					icon="ri-notification-2-line"
-					type="btn-light"
-					(clicked)="NotificationPanelShown(!NotificationShown)"
-				></hyr-button>
+			<div class="d-inline-flex justify-content-end position-relative fs-22 mt-1 me-3" *ngIf="isAuthenticated">
+				<div class="notification-button">
+					<hyr-button
+						curve="rounded-circle"
+						icon="ri-notification-2-line"
+						type="btn-light"
+						(clicked)="NotificationPanelShown(!NotificationShown)"
+					></hyr-button>
+				</div>
 				<span
 					*ngIf="unseenNotificationsCount"
 					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
