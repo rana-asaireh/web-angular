@@ -1,6 +1,16 @@
 .notification-count {
 	min-width: 8px;
 	height: 8px;
-	right: 6px;
-	top: 5px;
+	right: 9px;
+	top: 8px;
+}
+::ng-deep {
+	.notification-button {
+		.rounded-circle {
+			width: 37px !important;
+			height: 37px !important;
+			background-color: #ecf0f4e1;
+			color: #000000;
+		}
+	}
 }
