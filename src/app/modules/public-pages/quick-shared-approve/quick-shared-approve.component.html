@@ -20,7 +20,7 @@
 		}}</span>
 		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
 			{{
-				'talent_acquisition.' + actionStatus.message
+				'talent_acquisition.' + actionStatus?.status
 					| translate: { by: actionStatus?.by?.first_name + ' ' + actionStatus?.by?.last_name }
 			}}
 		</span>
