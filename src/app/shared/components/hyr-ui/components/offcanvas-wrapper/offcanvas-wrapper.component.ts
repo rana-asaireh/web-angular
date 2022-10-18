@@ -1,16 +1,15 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
-import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
+import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 
 @Component({
 	selector: 'hyr-offcanvas-wrapper',
 	templateUrl: './offcanvas-wrapper.component.html',
 	styleUrls: ['./offcanvas-wrapper.component.scss'],
 })
-export class OffcanvasWrapperComponent implements OnInit {
-	constructor(private offcanvasService: NgbOffcanvas) {}
-
-	ngOnInit(): void {}
-	openEnd(content: TemplateRef<any>) {
-		this.offcanvasService.open(content, { position: 'end' });
-	}
+export class OffcanvasWrapperComponent {
+	@Input() offcanvasSchema!: OffcanvasWrapper;
+	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	@Output() offcanvasClicked = new EventEmitter<any>();
+	@Input() isCanvasOpen!: boolean;
+	constructor() {}
 }

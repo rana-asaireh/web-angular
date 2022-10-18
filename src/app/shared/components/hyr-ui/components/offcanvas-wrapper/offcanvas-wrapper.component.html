@@ -1,12 +1,15 @@
-<ng-template #content let-offcanvas>
-	<div class="offcanvas-header">
-		<h4 class="offcanvas-title">Offcanvas title</h4>
-		<button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
-	</div>
-	<div class="offcanvas-body">
-		<p>One fine body&hellip;</p>
-		<div class="text-end">
-			<button type="button" class="btn btn-outline-dark" (click)="offcanvas.close('Close click')">Close</button>
+<div class="offcanvas-container" (click)="offcanvasClicked.emit()" [ngClass]="isCanvasOpen ? 'open' : ''">
+	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isCanvasOpen ? 'open' : ''">
+		<div class="offcanvas-header p-3 d-flex justify-content-between">
+			<h5 class="offcanvas-title fs-18">
+				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
+			</h5>
+			<div class="offcanvas-close">
+				<hyr-button curve="rounded-circle" type="btn-light" icon="ri-close-line fs-24"></hyr-button>
+			</div>
 		</div>
-	</div>
-</ng-template>
+		<div class="offcanvas-body p-0">
+			<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+		</div>
+	</aside>
+</div>

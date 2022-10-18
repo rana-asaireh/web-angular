@@ -8,7 +8,7 @@
 					curve="rounded-circle"
 					icon="ri-notification-2-line"
 					type="btn-light"
-					(clicked)="isNotificationPanelShown = !isNotificationPanelShown"
+					(clicked)="NotificationPanelShown(!NotificationShown)"
 				></hyr-button>
 				<span
 					*ngIf="unseenNotificationsCount"
@@ -19,8 +19,3 @@
 		</div>
 	</div>
 </nav>
-<hyr-notification-panel
-	*ngIf="isAuthenticated"
-	[isNotificationPanelShown]="isNotificationPanelShown"
-	(showNotificationPanelClicked)="isNotificationPanelShown = false"
-></hyr-notification-panel>
