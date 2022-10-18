@@ -8,11 +8,11 @@
 	height: 40px;
 	text-align: center;
 	color: var(--primary);
-	background-color: #ecf0f4e1;
+	background-color: $background-color;
 }
 .drop {
 	box-shadow: none;
-	color: #000000;
+	color: $black;
 }
 .drop-menu {
 	margin-top: 20px !important;
@@ -24,7 +24,7 @@
 			color: var(--text-color);
 			&:active {
 				color: var(--text-color);
-				background-color: #f8f9fa;
+				background-color: var(--border);
 			}
 			&:focus {
 				outline: 0;

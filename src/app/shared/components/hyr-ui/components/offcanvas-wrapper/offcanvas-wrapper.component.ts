@@ -8,8 +8,9 @@ import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 })
 export class OffcanvasWrapperComponent {
 	@Input() offcanvasSchema!: OffcanvasWrapper;
-	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
-	@Output() offcanvasClicked = new EventEmitter<any>();
 	@Input() isCanvasOpen!: boolean;
+	@Output() offcanvasClicked = new EventEmitter<any>();
+	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+
 	constructor() {}
 }

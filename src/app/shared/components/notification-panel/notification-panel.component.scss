@@ -1,14 +1,16 @@
+@import 'src/app/styles/variables';
+
 ul {
 	li {
 		transition-timing-function: ease-in-out;
-		border-bottom: 1px solid #f1f1f1 !important;
+		border-bottom: 1px solid var(--border) !important;
 		&:hover {
-			background-color: #f9f9f9;
+			background-color: $background-color;
 		}
 	}
 }
 .bg-body-color {
-	background-color: #808d93 !important;
+	background-color: var(--text) !important;
 }
 .notification-seen {
 	opacity: 0.6;

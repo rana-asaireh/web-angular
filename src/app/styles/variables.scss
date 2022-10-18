@@ -17,6 +17,7 @@ $text-color: $gray-400;
 $border-color: #e5e5e5;
 $heading-color: $gray-700;
 $theme-colors: () !default;
+$background-color: #ecf0f4e1;
 
 $theme-colors: map-merge(
 	(
@@ -39,7 +40,6 @@ $box-shadow: 0rem 0.5rem 0.625rem rgba(179, 155, 210, 0.2);
 $box-shadow-lg: 0rem 1rem 2.5rem rgba(179, 155, 210, 0.2);
 
 //Borders
-$border-color: $gray;
 $border-width: 1px;
 
 //Fonts

@@ -12,7 +12,7 @@ export class HeaderComponent implements OnInit {
 	isNotificationPanelShown = false;
 	isAuthenticated = false;
 	unseenNotificationsCount = 0;
-	NotificationShown = false;
+	notificationShown = false;
 
 	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}
 
@@ -24,11 +24,6 @@ export class HeaderComponent implements OnInit {
 	notificationPanelShown(value: boolean): void {
 		this.isNotificationPanelShown = value;
 	}
-
-	// NotificationPanelShown(value: boolean): void {
-	//     this.NotificationShown = value;
-	//     this.isNotificationPanelShown.emit(value);
-	// }
 
 	loadNotificationsPermissions(): void {
 		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {

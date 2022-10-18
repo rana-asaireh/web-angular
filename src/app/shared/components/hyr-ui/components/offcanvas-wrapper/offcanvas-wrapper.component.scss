@@ -33,14 +33,11 @@ aside {
 }
 
 .offcanvas-header {
-	border-bottom: 1px solid #f1f1f1 !important;
+	border-bottom: 1px solid var(--border) !important;
 }
 
 ::ng-deep {
 	.offcanvas-close {
-		.btn:focus {
-			box-shadow: none;
-		}
 		.ri-close-line {
 			color: var(--primary);
 		}
