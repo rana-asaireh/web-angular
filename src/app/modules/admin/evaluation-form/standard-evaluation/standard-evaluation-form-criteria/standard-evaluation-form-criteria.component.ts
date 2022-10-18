@@ -95,9 +95,9 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	}
 
 	criterionValueUpdated(event: any): void {
-		if (this.isFreeQuestion) {
-			this.form.get(this.criterionName.key)?.setValidators(Validators.required);
-			this.form.get(this.criterionName.key)?.updateValueAndValidity();
+		if (this.isFreeQuestion && this.criterionName) {
+			this.form.get(this.criterionName?.key)?.setValidators(Validators.required);
+			this.form.get(this.criterionName?.key)?.updateValueAndValidity();
 		}
 		this.criterionValueChanged.emit({
 			criterion: this.criterion,

@@ -306,10 +306,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				formValue[category._id][category._id + 'Comments'] = category.comment || '';
 				category.criteria.forEach(criterion => {
 					formValue[category._id][criterion._id] = criterion.value;
-					formValue[category._id][criterion._id + 'skip'] =
-						this.websiteSettings.allow_skip_evaluation_question && !!this.currentEvaluation?.submitted
-							? !!criterion?.not_calculated
-							: false;
+					formValue[category._id][criterion._id + 'skip'] = this.websiteSettings
+						.allow_skip_evaluation_question
+						? !!criterion?.not_calculated
+						: false;
 				});
 			});
 			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, evaluationForm);
