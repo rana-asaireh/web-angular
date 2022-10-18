@@ -13,7 +13,7 @@
 	align-items: center;
 }
 .upload-btn-on-image {
-	font-size: 16px;
+	font-size: $font-size-base;
 	color: var(--primary);
 	font-weight: $font-weight-bold;
 	line-height: $line-height-base;
@@ -48,7 +48,7 @@
 }
 
 .upload-icon {
-	font-size: 1.75rem;
+	font-size: $font-size-xxl;
 }
 
 .drag-drop-text {
@@ -57,11 +57,11 @@
 	color: $text-color;
 	&.drag-drop-title {
 		font-weight: $font-weight-bold;
-		font-size: 16px;
+		font-size: $font-size-base;
 	}
 	&.drag-drop-hint {
 		font-weight: $font-weight-normal;
-		font-size: 14px;
+		font-size: $font-size-sm;
 		opacity: 0.5;
 	}
 }
@@ -69,8 +69,6 @@
 .doc-image {
 	border-radius: $border-radius-md;
 	padding: 6px;
-	display: flex;
-	justify-content: center;
 	width: fit-content;
 }
 
@@ -101,20 +99,6 @@
 	text-align: center;
 	text-transform: capitalize;
 }
-.progress {
-	width: 120px;
-	height: 8px;
-}
-.remove-btn {
-	position: absolute;
-	z-index: 2;
-	cursor: pointer;
-	top: 0;
-	left: 0;
-}
-.material-icons {
-	font-size: inherit !important;
-}
 
 ::ng-deep {
 	ngb-progressbar {
@@ -139,7 +123,6 @@
 	.action-buttons {
 		height: 100px;
 		width: 100px;
-		position: absolute;
 		top: 10% !important;
 		z-index: 10;
 		&:hover {
@@ -147,14 +130,13 @@
 		}
 	}
 	.upload-buttons {
-		position: absolute;
 		top: 28% !important;
 		left: 12% !important;
 	}
 	.action-buttons hyr-button .btn-light,
 	.btn-light:hover,
 	.btn-light:active {
-		font-size: 16px;
+		font-size: $font-size-base;
 		margin: 0 4px 0 4px;
 		width: 32px !important;
 		height: 32px !important;

@@ -51,7 +51,7 @@
 	[ngClass]="[input.config?.datePickerSize || '']"
 >
 	<div class="col-12">
-		<div class="dp-hidden position-absolute">
+		<div class="m-0 p-0 w-0 border-0 position-absolute">
 			<div class="input-group">
 				<input
 					name="datepicker"
@@ -98,7 +98,7 @@
 </form>
 
 <ng-template #datePickerButton let-date>
-	<div class="input-group-append top-0 d-flex justify-content-center align-items-center position-absolute">
+	<div class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute">
 		<span class="ri-calendar-line" (click)="date.toggle()"> </span>
 	</div>
 </ng-template>

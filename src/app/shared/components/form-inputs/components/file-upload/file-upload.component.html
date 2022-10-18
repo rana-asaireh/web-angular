@@ -65,7 +65,7 @@
 		class="files-preview d-flex flex-row"
 	>
 		<div *ngFor="let fileItem of uploader.files" class="drag-preview d-flex flex-row align-items-center">
-			<span class="doc-image border">
+			<span class="doc-image d-flex justify-content-centerorder">
 				<svg
 					*ngIf="uploader.accept.includes('image')"
 					xmlns="http://www.w3.org/2000/svg"
@@ -132,7 +132,7 @@
 			!input.config?.disableDeleteButton &&
 			!input.config?.disabled
 		"
-		class="action-buttons d-flex flex-row justify-content-center align-items-center"
+		class="action-buttons position-absoluted-flex flex-row justify-content-center align-items-center"
 	>
 		<hyr-button type="btn-light" icon="ri-pencil-fill" (clicked)="showUploadFileDialog()"> </hyr-button>
 		<hyr-button type="btn-light" icon="ri-delete-bin-6-fill" (clicked)="removeFiles()"> </hyr-button>
@@ -148,7 +148,7 @@
 			!input.config?.disableDeleteButton &&
 			!input.config?.disabled
 		"
-		class="upload-buttons d-flex flex-column justify-content-between"
+		class="upload-buttons position-absolute d-flex flex-column justify-content-between"
 	>
 		<hyr-button (clicked)="showUploadFileDialog()" type="btn-secondary" [label]="'others.change_photo' | translate">
 		</hyr-button>

@@ -1,12 +1,9 @@
-<div class="range-group d-flex justify-content-center">
-	<!-- <label class="d-flex align-items-center fs-12 text-white bg-primary primary-radius px-1 range-label"> -->
-	<span class="tooltip left">{{ from }}</span>
-	<span class="tooltip right">{{ to }}</span>
-	<span class="arrow-down"></span>
-	<!-- </label> -->
+<div class="range-group d-flex justify-content-center position-relative">
+	<span class="tooltip position-absolute left">{{ from }}</span>
+	<span class="tooltip position-absolute right">{{ to }}</span>
 	<label class="range-thumb">
 		<input
-			class="form-control-range"
+			class="form-control-range position-absolute border-0"
 			[value]="from"
 			[min]="min"
 			[max]="max"
@@ -19,7 +16,7 @@
 	</label>
 	<label>
 		<input
-			class="form-control-range"
+			class="form-control-range position-absolute border-0"
 			[value]="to"
 			[min]="min"
 			[max]="max"

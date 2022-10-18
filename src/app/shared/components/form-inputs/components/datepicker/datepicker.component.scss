@@ -1,16 +1,9 @@
 @import 'src/app/styles/variables.scss';
 .input-group-append {
 	right: 0;
-	font-size: 18px;
+	font-size: $font-size-md;
 	color: $text-color;
 	width: 2rem;
-	height: 100%;
-}
-.dp-hidden {
-	width: 0;
-	margin: 0;
-	border: none;
-	padding: 0;
 }
 
 ::ng-deep {
@@ -24,7 +17,7 @@
 			line-height: $line-height-lg !important;
 		}
 		[ngbDatepickerDayView] {
-			font-size: 14px !important;
+			font-size: $font-size-sm !important;
 		}
 		.ngb-dp-header {
 			background-color: var(--primary) !important;
@@ -38,7 +31,7 @@
 			margin: -1px;
 		}
 		.ngb-dp-weekday {
-			font-size: 14px !important;
+			font-size: $font-size-sm !important;
 			line-height: $line-height-lg !important;
 			font-style: normal !important;
 			color: $white !important;
@@ -54,7 +47,7 @@
 		.ngb-dp-month-name {
 			background-color: var(--primary) !important;
 			color: $white !important;
-			font-size: 14px !important;
+			font-size: $font-size-sm !important;
 			line-height: $line-height-lg !important;
 		}
 		ngb-datepicker-navigation-select > .form-select {
@@ -121,7 +114,7 @@
 			display: inline-block;
 			height: 2rem;
 			width: 2rem;
-			font-size: 14px;
+			font-size: $font-size-sm;
 			border-radius: $border-radius-sm;
 		}
 	}
@@ -129,7 +122,7 @@
 	.datepicker {
 		height: 2.5rem;
 		padding: 0.375rem;
-		font-size: 1rem;
+		font-size: $font-size-base;
 		font-weight: $font-weight-normal;
 		line-height: $line-height-lg;
 		color: $text-color;
@@ -141,14 +134,14 @@
 	.datepicker-lg {
 		height: calc(1.5em + 1rem + 2px);
 		padding: 0.5rem 1rem;
-		font-size: 1.125rem;
+		font-size: $font-size-md;
 		line-height: $line-height-lg;
 		border-radius: $border-radius-sm;
 	}
 	.datepicker-sm {
 		height: calc(1.5em + 0.5rem + 2px);
 		padding: 0.25rem 0.5rem;
-		font-size: 0.875rem;
+		font-size: $font-size-sm;
 		line-height: $line-height-lg;
 		border-radius: $border-radius-sm;
 	}
@@ -159,7 +152,7 @@
 	.custom-day.range,
 	.custom-day:hover {
 		background-color: var(--primary);
-		color: white;
+		color: $white;
 	}
 	.custom-day.faded {
 		background-color: rgba($primary, 0.1);

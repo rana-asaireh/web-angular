@@ -66,7 +66,7 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 		const slider = document.querySelector('#years_of_experience .right') as any; //TODO: must be dynamic selector instead of (#years_of_experience)
 		if (slider) {
 			console.log(e);
-			slider.style.right = '100px';
+			slider.style.right = '0.01%';
 		}
 	}
 }
