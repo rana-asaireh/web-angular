@@ -9,7 +9,7 @@
 						curve="rounded-circle"
 						icon="ri-notification-2-line"
 						type="btn-light"
-						(clicked)="NotificationPanelShown(!NotificationShown)"
+						(clicked)="notificationPanelShown(!NotificationShown)"
 					></hyr-button>
 				</div>
 				<span
@@ -20,4 +20,9 @@
 			<hyr-user-card class="ml-2" *ngIf="isAuthenticated"></hyr-user-card>
 		</div>
 	</div>
+	<hyr-notification-panel
+		*ngIf="isAuthenticated"
+		[isNotificationPanelShown]="isNotificationPanelShown"
+		(showNotificationPanelClicked)="isNotificationPanelShown = false"
+	></hyr-notification-panel>
 </nav>

@@ -1,10 +1,11 @@
 // Colors
 $white: #ffffff;
-$red: #ff6a6a;
-$gold: #f8ac30;
-$green: #57c22d;
-$blue: #2593fc;
-$primary: #7b61ff;
+$red: #fd6b6d;
+$gold: #f6ab40;
+$green: #5bc039;
+$blue: #2f96f9;
+$black: #000000;
+$primary: #7b67fb;
 $success: $green;
 $warning: $gold;
 $danger: $red;
@@ -13,6 +14,7 @@ $gray: #333333;
 $gray-400: #515151;
 $gray-700: #1f1f1f;
 $text-color: $gray-400;
+$border-color: #e5e5e5;
 $heading-color: $gray-700;
 $theme-colors: () !default;
 
@@ -24,6 +26,7 @@ $theme-colors: map-merge(
 		'danger': $danger,
 		'text': $text-color,
 		'heading': $heading-color,
+		'border': $border-color,
 		'links': $links,
 		'gray': $gray,
 	),
