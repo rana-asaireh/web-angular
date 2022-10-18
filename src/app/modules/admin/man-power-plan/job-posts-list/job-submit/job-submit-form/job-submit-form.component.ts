@@ -2547,7 +2547,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
-		const fieldValue = this.form.value[fieldName];
+		const fieldValue = this.form.getRawValue()?.[fieldName];
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {
