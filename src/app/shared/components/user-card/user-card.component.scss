@@ -4,13 +4,15 @@
 	min-height: 24px;
 }
 .user-image {
-	width: 38px;
-	height: 38px;
+	width: 40px;
+	height: 40px;
 	text-align: center;
+	color: var(--primary);
+	background-color: $light-bg;
 }
 .drop {
 	box-shadow: none;
-	color: #000000;
+	color: $black;
 }
 .drop-menu {
 	margin-top: 20px !important;
@@ -22,7 +24,7 @@
 			color: var(--text-color);
 			&:active {
 				color: var(--text-color);
-				background-color: #f8f9fa;
+				background-color: var(--border);
 			}
 			&:focus {
 				outline: 0;

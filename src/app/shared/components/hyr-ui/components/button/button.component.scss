@@ -19,6 +19,9 @@
 	&:hover {
 		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
 	}
+	&:focus {
+		box-shadow: none;
+	}
 }
 .btn-outline-primary {
 	&:hover,
@@ -29,6 +32,7 @@
 		color: var(--primary) !important;
 	}
 }
+
 .btn-outline-dark {
 	&:hover,
 	&:active,
