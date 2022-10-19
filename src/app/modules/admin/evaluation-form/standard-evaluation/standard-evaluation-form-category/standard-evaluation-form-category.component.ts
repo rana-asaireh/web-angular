@@ -162,7 +162,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
-		console.log(this.categoryInformation.criteria);
 		const totalCriteriaWeight = this.categoryInformation.criteria
 			.filter(
 				criteria =>
