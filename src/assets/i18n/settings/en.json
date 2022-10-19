@@ -248,7 +248,8 @@
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
         "hospitals": "Hospitals",
-        "email": "Email"
+        "email": "Email",
+        "contract_types":"Contract Types"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -684,7 +685,11 @@
         "exportableFields_list": "Exportable Fields List",
         "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
-        "jobApplication_share_with_agency":"Job Applications - Share with Agency"
+        "jobApplication_share_with_agency":"Job Applications - Share with Agency",
+        "contractType":"Contract Types",
+        "contractType_create":"Contract Types Create",
+        "contractType_update":"Contract Types Update",
+        "contractType_delete":"Contract Types Delete"
     },
     "evaluation_form": {
         "select_category": "Select Category",
