@@ -108,9 +108,13 @@ export class EvaluationFormsListComponent implements OnInit {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.delete_value_modal_text', {
-			value: name,
-		});
+		modal.componentInstance.body = this.translateService.instant(
+			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+
+			{
+				value: name,
+			},
+		);
 
 		modal.result
 			.then(result => {
