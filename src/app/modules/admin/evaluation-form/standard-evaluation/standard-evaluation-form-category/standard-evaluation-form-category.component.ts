@@ -86,7 +86,11 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
 		this.categoryInformation.criteria = (this.category.criteria as any[])
-			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.filter(
+				criterion =>
+					criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
+					(criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criterion.weight),
+			)
 			.map(criterion => {
 				return {
 					id: criterion._id,
@@ -158,6 +162,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
+		console.log(this.categoryInformation.criteria);
 		const totalCriteriaWeight = this.categoryInformation.criteria
 			.filter(
 				criteria =>
