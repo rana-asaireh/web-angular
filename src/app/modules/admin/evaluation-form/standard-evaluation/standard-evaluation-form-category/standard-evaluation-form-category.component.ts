@@ -100,6 +100,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 							: criterion.weight,
 					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
+					not_calculated: criterion.not_calculated,
 				};
 			});
 	}
