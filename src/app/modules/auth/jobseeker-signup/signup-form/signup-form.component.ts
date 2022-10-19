@@ -1,10 +1,25 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
+import {
+	ALPHA_REGEX,
+	NATIONAL_ID_REGEX,
+	PASSWORD_STRENGTH_REGEX,
+	REDIRECT_AFTER_TIME,
+} from '@shared/constants/general';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { RegistrationForm } from '@shared/models/registration-form.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { AuthService } from '../../auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -12,10 +27,10 @@ import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared
 	styleUrls: ['./signup-form.component.scss'],
 })
 export class SignupFormComponent implements OnInit {
-	@Input() isLoading = false;
-	@Input() errorMsg = '';
-	@Output() formSubmitted = new EventEmitter<any>();
-
+	errorMsg = '';
+	isLoading = false;
+	registrationFormId: string | null = '';
+	registrationFormData: RegistrationForm | undefined;
 	form: FormGroup = new FormGroup({});
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
@@ -59,6 +74,27 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		validation: { required: true, pattern: NATIONAL_ID_REGEX },
 	});
+	mobileNumber: InputBase<string> = new PhoneInput({
+		key: 'phone_number',
+		label: 'others.input.label.mobile',
+		type: 'phone-input',
+		value: '',
+		validation: {},
+	});
+	gender: InputBase<string> = new Dropdown({
+		key: 'gender',
+		value: '',
+		label: 'job_seeker.gender',
+		placeholder: 'job_seeker.select',
+	});
+	dateOfBirth: InputBase<string> = new Datepicker({
+		key: 'date_of_birth',
+		label: 'job_seeker.date_of_birth',
+		value: '',
+		type: 'date',
+		config: { dateType: 'single' },
+	});
+
 	formData = {};
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
@@ -67,9 +103,24 @@ export class SignupFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
+		private router: Router,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+		private route: ActivatedRoute,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.registrationFormId = this.route.snapshot.queryParamMap.get('id');
+
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		}
+
+		if (this.registrationFormId) {
+			this.getRegistrationFormMainData(this.registrationFormId);
+		}
 		// generate the signup form
 		this.form = this.inputsGenerator.generateFormGroup([
 			this.firstName,
@@ -88,7 +139,6 @@ export class SignupFormComponent implements OnInit {
 	// on submit signup form will send the data to signup page
 	onSubmit = () => {
 		this.formData = this.form.value;
-		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};
 
@@ -102,5 +152,42 @@ export class SignupFormComponent implements OnInit {
 			this.errorMsg = 'password_strength_validation';
 			this.weakPassword = true;
 		}
+	}
+	signupFormSubmitted = (loginData: any) => {
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: any) => {
+				loginData.token = token;
+				this.submitSignup(loginData);
+			});
+		});
+	};
+
+	submitSignup = (signupData: any) => {
+		this.isLoading = true;
+		if (this.registrationFormId) {
+			signupData.registration_form = this.registrationFormId;
+		}
+		this.authService.signupJobseeker(signupData).subscribe(
+			() => {
+				this.toastService.show(this.translationService.instant('signup.created_successfully'), {
+					classname: 'bg-success text-light',
+				});
+				// redirect to login after success
+				setTimeout(() => {
+					this.isLoading = false;
+					this.router.navigate(['/auth']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			error => {
+				this.isLoading = false;
+				this.errorMsg = error?.error?.message;
+			},
+		);
+	};
+
+	getRegistrationFormMainData(registrationFormId: string): void {
+		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
+			this.registrationFormData = data;
+		});
 	}
 }

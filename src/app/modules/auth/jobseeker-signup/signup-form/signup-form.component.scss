@@ -1,0 +1,25 @@
+@import 'src/app/styles/variables';
+
+::ng-deep {
+	.signup-btn {
+		button {
+			min-width: 100%;
+			min-height: 40px;
+		}
+	}
+}
+
+.div-container {
+	width: 194px;
+	height: 178px;
+	border-radius: 10px;
+	// $primary: var(--primary);
+	background-color: mix(white, $primary, 90%);
+	color: var($primary);
+	//background-color: $bg;
+	//background-color:var(--primary-100)
+}
+h3 {
+	color: var(--heading);
+	font-weight: 700;
+}
