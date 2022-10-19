@@ -46,7 +46,7 @@
 <ng-template #createNewFolderModal>
 	<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmitNewFolder()">
 		<ng-template #itemTemplate>
-			<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
+			<form [formGroup]="form">
 				<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
 			</form>
 			<ng-template #buttonsTemplate>

@@ -83,7 +83,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					key: this.getLevelControlName(level),
 					label: level.name,
 					config: {
-						isReadOnly: !!index,
+						isDisabled: !!index,
 						isSearchable: true,
 					},
 					options: level.units.map((unit, unitIndex) => {
@@ -114,7 +114,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				this.levels[index + 1] &&
 				this.form.controls[this.getLevelControlName(this.levels[index + 1])]
 			) {
-				(this.levelSchemas[index + 1].config || {}).isReadOnly = false;
+				(this.levelSchemas[index + 1].config || {}).isDisabled = false;
 			}
 		});
 
@@ -142,9 +142,9 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				this.form.controls[this.getLevelControlName(this.levels[index])]?.value &&
 				this.levelSchemas[index + 1].config
 			) {
-				(this.levelSchemas[index + 1].config || {}).isReadOnly = false;
+				(this.levelSchemas[index + 1].config || {}).isDisabled = false;
 			} else if (this.levelSchemas[index + 1].config) {
-				(this.levelSchemas[index + 1].config || {}).isReadOnly = true;
+				(this.levelSchemas[index + 1].config || {}).isDisabled = true;
 			}
 		}
 	}

@@ -22,6 +22,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 
 import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
+import { environment } from 'src/environments/environment';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -39,6 +40,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	isButtonDisabled = false;
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient);
+	environment = environment;
 
 	constructor(
 		public httpClient: HttpClient,
@@ -64,13 +66,16 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	ngOnInit(): void {
+		this.input.config = {
+			fileUploadType: 'drag',
+			...this.input.config,
+		};
 		this.adapter.persist = this.input?.config?.persist || false;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
 		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
-			console.log(this.input.value);
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					const files = [
@@ -87,7 +92,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		if (this.input.config?.isReadOnly) {
+		if (this.input.config?.isDisabled) {
 			const uploaderId = document.querySelector('#' + this.input.key) as any;
 			const uploadInput = uploaderId.querySelector('#fileInput') as any;
 			uploadInput.disabled = true;

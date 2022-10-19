@@ -74,7 +74,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		label: 'settings.stages_builder.officers',
 		options: [],
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			hideTopLabel: true,
 			isSearchable: true,
 			multiple: true,
@@ -85,7 +85,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		label: 'settings.stages_builder.officers',
 		options: [],
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			hideTopLabel: true,
 			isSearchable: true,
 			multiple: true,
@@ -674,7 +674,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		if (!!enabled) {
 			this.form?.controls?.incharge_officers?.enable();
 			if (this.inchargeOfficers.config) {
-				this.inchargeOfficers.config.isReadOnly = false;
+				this.inchargeOfficers.config.isDisabled = false;
 				this.inchargeOfficers.config.required = true;
 				this.form?.controls?.incharge_officers?.setValidators(Validators.required);
 			}
@@ -683,7 +683,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.form?.controls?.incharge_officers?.clearValidators();
 			this.form?.controls?.incharge_officers?.disable();
 			if (this.inchargeOfficers.config) {
-				this.inchargeOfficers.config.isReadOnly = true;
+				this.inchargeOfficers.config.isDisabled = true;
 				this.inchargeOfficers.config.required = false;
 			}
 			// refill lists if disabled
@@ -695,7 +695,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		if (!!enabled) {
 			this.form?.controls?.officer_approvers?.enable();
 			if (this.officerApprovers.config) {
-				this.officerApprovers.config.isReadOnly = false;
+				this.officerApprovers.config.isDisabled = false;
 				this.officerApprovers.config.required = true;
 				this.form?.controls?.officer_approvers?.setValidators(Validators.required);
 			}
@@ -704,7 +704,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.form?.controls?.officer_approvers?.clearValidators();
 			this.form?.controls?.officer_approvers?.disable();
 			if (this.officerApprovers.config) {
-				this.officerApprovers.config.isReadOnly = true;
+				this.officerApprovers.config.isDisabled = true;
 				this.officerApprovers.config.required = false;
 			}
 			// refill lists if disabled

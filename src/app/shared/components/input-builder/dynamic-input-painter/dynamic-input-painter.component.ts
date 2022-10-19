@@ -157,7 +157,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								: this.inputData?.answer?.toString()
 							: '',
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
 						radioListClasses:
@@ -182,7 +182,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					value: this.inputData.value ? this.inputData.value : false,
 					config: {
 						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-row' : 'flex-column',
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
 							return {
@@ -229,7 +229,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							placeholder: this.inputData.placeholder || '',
 							value: this.selectedCountry,
 							config: {
-								isReadOnly: this.disabled,
+								isDisabled: this.disabled,
 								isSearchable: true,
 							},
 							validation: {
@@ -245,7 +245,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					value: this.inputData?.config?.multiple || this.inputData.multiple ? this.inputData.answer : answer,
 					config: {
 						multiple: this.inputData.multiple,
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						isSearchable: true,
 						...this.inputData?.config,
 					},
@@ -277,7 +277,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							? this.inputData?.answer?.[0]
 							: this.inputData?.answer,
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						multiple: this.inputData.multiple,
 						isSearchable: true,
 						addTag: this.inputData.multiple,
@@ -313,7 +313,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					label: this.inputData.label,
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
@@ -334,7 +334,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label,
 					placeholder: this.inputData.placeholder || this.inputData.label,
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
 						...this.inputData?.config,
 					},
@@ -353,7 +353,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						acceptMultiplePhoneControl: this.acceptMultiplePhoneControl,
 						...this.inputData?.config,
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 					},
 					value: this.inputData.answer
 						? Array.isArray(this.inputData.answer?.[0])
@@ -373,7 +373,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					config: {
-						isReadOnly: this.disabled,
+						isDisabled: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
 						...this.inputData?.config,
 					},
@@ -474,7 +474,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		if (this.inputData) {
 			this.comment.value = this.inputData.comment;
 			if (this.comment.config) {
-				this.comment.config.isReadOnly = this.disabled;
+				this.comment.config.isDisabled = this.disabled;
 			}
 			this.formGroup.addControl(
 				this.inputData.label + '_comment',

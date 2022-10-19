@@ -48,7 +48,7 @@ export class StandardSurveyFormCriteriaComponent implements OnInit {
 			key: inputKey,
 			label: '',
 			config: {
-				isReadOnly: this.isPreview,
+				isDisabled: this.isPreview,
 				classes: 'w-100',
 				hideTopLabel: true,
 				isNgbRadio: this.themeVariables.isRadio,

@@ -31,7 +31,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 

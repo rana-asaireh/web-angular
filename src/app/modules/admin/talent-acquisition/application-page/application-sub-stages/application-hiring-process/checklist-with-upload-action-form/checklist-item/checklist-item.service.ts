@@ -19,7 +19,7 @@ export class ChecklistItemService {
 				config: {
 					accept: '*',
 					hideTopLabel: true,
-					asButton: true,
+					fileUploadType: 'with-button',
 					showPreviewContainer: false,
 				},
 			});

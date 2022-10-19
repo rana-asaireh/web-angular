@@ -40,7 +40,7 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			min: 1,
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 	applicantsNamesInputs: InputBase[] = [];

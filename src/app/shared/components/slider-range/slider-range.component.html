@@ -1,11 +1,9 @@
-<div class="range-group d-flex justify-content-center">
-	<label class="d-flex align-items-center fs-12 text-white bg-primary primary-radius px-1 range-label">
-		<span *ngIf="!showPlusOnMax || to !== max">{{ from }} : {{ to }}</span>
-		<span *ngIf="to === max && showPlusOnMax">{{ from }} : +{{ to }}</span>
-	</label>
-	<label>
+<div class="range-group d-flex justify-content-center position-relative">
+	<span class="tooltip position-absolute left">{{ from }}</span>
+	<span class="tooltip position-absolute right">{{ to }}</span>
+	<label class="range-thumb">
 		<input
-			class="range-input"
+			class="form-control-range position-absolute border-0"
 			[value]="from"
 			[min]="min"
 			[max]="max"
@@ -13,11 +11,12 @@
 			type="range"
 			[(ngModel)]="from"
 			(change)="sliderChanged()"
+			(input)="valueChanged($event)"
 		/>
 	</label>
 	<label>
 		<input
-			class="range-input"
+			class="form-control-range position-absolute border-0"
 			[value]="to"
 			[min]="min"
 			[max]="max"
@@ -25,6 +24,7 @@
 			type="range"
 			[(ngModel)]="to"
 			(change)="sliderChanged()"
+			(input)="valueChanged($event)"
 		/>
 	</label>
 </div>

@@ -1,66 +1,161 @@
-// @import 'src/app/styles/variables';
-// input[readonly] {
-// 	background-color: #fff;
-// 	height: 40px;
-// }
-// .calendar {
-// 	border: 1px solid #ccc;
-// }
+@import 'src/app/styles/variables.scss';
+.input-group-append {
+	right: 0;
+	font-size: $font-size-md;
+	color: $text-color;
+	width: 2rem;
+}
 
-// ::ng-deep {
-// 	.datepicker-container {
-// 		.dropdown-menu {
-// 			box-shadow: $card-box-shadow;
-// 		}
-// 		.ngb-dp-header {
-// 			background-color: var(--primary) !important;
-// 		}
-// 		.small {
-// 			background-color: var(--primary) !important;
-// 		}
-// 		.ngb-dp-weekday {
-// 			color: $white !important;
-// 		}
-// 		.btn-link {
-// 			color: $white !important;
-// 		}
-// 		.ngb-dp-month:first-child .ngb-dp-week {
-// 			padding-left: 0px !important;
-// 		}
-// 		.ngb-dp-month:last-child .ngb-dp-week {
-// 			padding-right: 0px !important;
-// 		}
-// 	}
-// 	ngb-datepicker {
-// 		width: -moz-fit-content;
-// 		width: fit-content;
-// 	}
-// }
+::ng-deep {
+	.date {
+		.dropdown-menu {
+			border-radius: $border-radius-lg !important;
+			box-shadow: $box-shadow-lg !important;
+		}
+		.btn-light:not(:disabled):not(.disabled):active {
+			color: $text-color;
+			line-height: $line-height-lg !important;
+		}
+		[ngbDatepickerDayView] {
+			font-size: $font-size-sm !important;
+		}
+		.ngb-dp-header {
+			background-color: var(--primary) !important;
+			color: $white;
+			padding: 1.2rem !important;
+			border-top-left-radius: $border-radius-lg !important;
+			border-top-right-radius: $border-radius-lg !important;
+		}
+		.ngb-dp-months,
+		.ngb-dp-header {
+			margin: -1px;
+		}
+		.ngb-dp-weekday {
+			font-size: $font-size-sm !important;
+			line-height: $line-height-lg !important;
+			font-style: normal !important;
+			color: $white !important;
+			font-weight: $font-weight-lighter !important;
+			opacity: 0.5;
+		}
+		.ngb-dp-weekdays {
+			background-color: var(--primary) !important;
+			padding: 0 0.813rem 0 0.813rem;
+			border-top: 0;
+			justify-content: center;
+		}
+		.ngb-dp-month-name {
+			background-color: var(--primary) !important;
+			color: $white !important;
+			font-size: $font-size-sm !important;
+			line-height: $line-height-lg !important;
+		}
+		ngb-datepicker-navigation-select > .form-select {
+			background-color: rgba($white, 0.1) !important;
+			border-radius: $border-radius-md;
+			color: $white;
+			font-weight: $font-weight-lighter;
+			padding: 0 6px 0 6px !important;
+			border: 0 !important;
+		}
+		.range .ngb-dp-navigation-select {
+			justify-content: center;
+			padding-left: 3rem;
+			padding-right: 3rem;
+		}
+		ngb-datepicker-navigation,
+		.ngb-dp-navigation-select {
+			justify-content: center;
+			gap: 0.5rem;
+		}
+		.ngb-dp-arrow {
+			background-color: rgba($heading-color, 0.1);
+			border-radius: $border-radius-md;
+			justify-content: center !important;
+			align-items: center !important;
+			padding: 0 !important;
+			flex: 0 !important;
+		}
+		.ngb-dp-arrow-btn {
+			border: 0 !important;
+			color: $white !important;
+			padding: 1rem !important;
+			margin: 0 !important;
+			&:focus {
+				outline-style: none !important;
+			}
+		}
+		.ngb-dp-navigation-chevron {
+			width: 0.5em !important;
+			height: 0.5em !important;
+			border-width: 0.1em 0.1em 0 0 !important;
+		}
+		.btn:focus {
+			box-shadow: none;
+		}
+		.ngb-dp-month {
+			width: 100% !important;
+		}
+		.range ngb-datepicker {
+			width: 470px !important;
+			.ngb-dp-month {
+				width: 50% !important;
+			}
+		}
 
-// .daypicker-container {
-// 	::ng-deep {
-// 		.ngb-dp-month-name,
-// 		.ngb-dp-header {
-// 			display: none;
-// 		}
-// 	}
+		.ngb-dp-week {
+			justify-content: center;
+			align-items: center;
+			padding: 0.375rem !important;
+		}
+		.custom-day {
+			text-align: center;
+			padding: 0.375rem 0.25rem;
+			display: inline-block;
+			height: 2rem;
+			width: 2rem;
+			font-size: $font-size-sm;
+			border-radius: $border-radius-sm;
+		}
+	}
 
-// 	.day {
-// 		text-align: center;
-// 		padding: 0.185rem 0.25rem;
-// 		display: inline-block;
-// 		height: 2rem;
-// 		width: 2rem;
+	.datepicker {
+		height: 2.5rem;
+		padding: 0.375rem;
+		font-size: $font-size-base;
+		font-weight: $font-weight-normal;
+		line-height: $line-height-lg;
+		color: $text-color;
+		background-color: $white;
+		background-clip: padding-box;
+		border-radius: $border-radius-sm;
+		transition: $border-color 0.15s ease-in-out, $box-shadow 0.15s ease-in-out;
+	}
+	.datepicker-lg {
+		height: calc(1.5em + 1rem + 2px);
+		padding: 0.5rem 1rem;
+		font-size: $font-size-md;
+		line-height: $line-height-lg;
+		border-radius: $border-radius-sm;
+	}
+	.datepicker-sm {
+		height: calc(1.5em + 0.5rem + 2px);
+		padding: 0.25rem 0.5rem;
+		font-size: $font-size-sm;
+		line-height: $line-height-lg;
+		border-radius: $border-radius-sm;
+	}
 
-// 		&.range,
-// 		&:hover {
-// 			background-color: $light-blue;
-// 			color: $headings-color;
-// 		}
-
-// 		&.selected {
-// 			background-color: var(--primary);
-// 			color: $white;
-// 		}
-// 	}
-// }
+	.custom-day.focused {
+		background-color: var(--primary);
+	}
+	.custom-day.range,
+	.custom-day:hover {
+		background-color: var(--primary);
+		color: $white;
+	}
+	.custom-day.faded {
+		background-color: rgba($primary, 0.1);
+		color: $text-color;
+	}
+}

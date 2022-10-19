@@ -12,6 +12,8 @@ export class TimePickerComponent implements OnInit {
 	@Input() input: InputBase<NgbTimeStruct>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	time = '';
+	show = false;
 
 	constructor() {
 		const date = new Date();
@@ -47,5 +49,13 @@ export class TimePickerComponent implements OnInit {
 
 	onTimeChange(date: any): void {
 		this.inputUpdated.emit({ date, input: this.input });
+		this.time = this.timeModel.hour + ' : ' + this.timeModel.minute;
+	}
+
+	showTimePicker(): boolean {
+		return (this.show = true);
+	}
+	hideTimePicker(): boolean {
+		return (this.show = false);
 	}
 }

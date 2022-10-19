@@ -41,7 +41,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			hideTopLabel: true,
 			min: 1,
 		},

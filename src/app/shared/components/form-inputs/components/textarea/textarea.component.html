@@ -1,6 +1,6 @@
-<div class="input-group" [formGroup]="form">
+<div [formGroup]="form">
 	<textarea
-		class="form-control"
+		class="form-control shadow-none"
 		[rows]="input?.config?.rows || 3"
 		[id]="input['key']"
 		[formControlName]="input['key']"
@@ -14,7 +14,7 @@
 				: (input['label'] | translate)
 		"
 		aria-label="textarea"
-		[readOnly]="input.config?.isReadOnly"
+		[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 		(ngModelChange)="onChange()"
 	>
 	</textarea>

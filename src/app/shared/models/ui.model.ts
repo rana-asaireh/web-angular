@@ -10,8 +10,19 @@ export type curve =
 	| 'rounded-0';
 
 // for inputs sizing
-export type textInputSize = 'form-control-sm' | 'form-control' | 'form-control-lg';
+export type textInputSize = 'form-control-sm' | 'form-control-lg';
 
-export type selectInputSize = 'form-select-sm' | 'form-select' | 'form-select-lg';
+// bootstrap select input
+export type selectInputSize = 'form-select-sm' | 'form-select-lg';
 
-export type inputGroupSize = 'input-group-sm' | 'input-group' | 'input-group-lg';
+// ng-select
+export type ngSelectInputSize = 'select-input-lg' | 'select-input-sm';
+
+export type inputGroupSize = 'input-group-sm' | 'input-group-lg';
+
+export type datePickerSize = 'datepicker-lg' | 'datepicker-sm';
+
+export type dateType = 'single' | 'range';
+
+//checkboxes and radio (inline) , form inputs inline
+export type direction = 'custom-control-inline' | 'form-inline' | 'flex-column' | 'flex-row';

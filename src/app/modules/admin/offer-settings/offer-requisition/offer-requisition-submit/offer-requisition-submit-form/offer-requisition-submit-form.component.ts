@@ -32,7 +32,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 
