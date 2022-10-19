@@ -112,10 +112,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 						},
 						() => {},
 						() => {
-							this.getJobQuestionGroupsList(
-								1,
-								form.deleted ? FilterStatusOptions.DELETED : FilterStatusOptions.ACTIVE,
-							);
+							this.getJobQuestionGroupsList(1, this.searchQuery);
 						},
 					);
 				}
