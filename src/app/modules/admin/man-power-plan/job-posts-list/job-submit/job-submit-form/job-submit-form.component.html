@@ -329,7 +329,7 @@
 					>
 					</hyr-job-post-field>
 					<hyr-dynamic-input-painter
-						*ngIf="targetedOrgStructureEnabled && form.value?.internalHiring === 'yes'"
+						*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
 						class="col-md"
 						[inputData]="targetedOrgStructures"
 						[formGroup]="form"
