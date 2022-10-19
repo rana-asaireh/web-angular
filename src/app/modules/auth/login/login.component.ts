@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -19,6 +19,12 @@ import {
 	MultiFactorAuthenticationModalComponent,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { FormGroup } from '@angular/forms';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -29,6 +35,36 @@ export class LoginComponent implements OnInit {
 	errorMsg = '';
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
+	@Output() formSubmitted = new EventEmitter<any>();
+	form: FormGroup = new FormGroup({});
+	email: InputBase<string> = new TextBox({
+		key: 'email',
+		type: 'email',
+		label: 'login.email',
+		placeholder: 'login.email_placeholder',
+		validation: { required: true },
+	});
+	password: InputBase<string> = new TextBox({
+		key: 'password',
+		label: 'login.password',
+		type: 'password',
+		placeholder: 'login.enter_your_password',
+		validation: { required: true, min: 5 },
+		config: { hideTopLabel: true },
+	});
+	rememberMe: InputBase<boolean> = new Checkbox({
+		value: true,
+		key: 'rememberMe',
+		label: 'login.remember_me',
+		config: { hideTopLabel: true },
+	});
+	formData: { email: string; password: string; token: string } = {
+		email: '',
+		password: '',
+		token: '',
+	};
+	websiteSettings: any = {};
+	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 
 	constructor(
 		private authService: AuthService,
@@ -37,7 +73,8 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
-
+		private inputsGenerator: InputsGeneratorService,
+		private websiteSettingService: WebsiteSettingsService,
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
@@ -47,6 +84,11 @@ export class LoginComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		// generate the login form
+		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
+		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
 		if (confirmationToken) {
@@ -77,10 +119,10 @@ export class LoginComponent implements OnInit {
 				this.loadFacebookScript(facebookProvider);
 			}
 
-			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
-			if (ssoProvider) {
-				this.initializeSSO(ssoProvider);
-			}
+			//const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
+			// if (ssoProvider) {
+			// 	this.initializeSSO(ssoProvider);
+			// }
 			this.loginProviders = data;
 		});
 	}
@@ -265,26 +307,62 @@ export class LoginComponent implements OnInit {
 		}
 		return false;
 	}
-	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
+	// openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
+	// 	const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
+	// 	model.componentInstance.qrCode = data?.userData?.qr_code;
+	// 	model.componentInstance.user = data?.userData?.user;
+	// 	model.componentInstance.action = actions.verifyMultiFactorAuthentication;
+	// 	this.isLoading = false;
+	// 	model.result.then(result => {
+	// 		if (result) {
+	// 			this.setUserData(data.userData, data.rememberMe);
+	// 			if (!data.userData.user.multi_factor_authentication_enabled) {
+	// 				this.currentUser.setMultiFactorAuthentication(true);
+	// 			}
+	// 		}
+
+	// 		return false;
+	// 	});
+	// 	return false;
+	// }
+	setUserData(data: any, rememberMe: boolean): void {
+		this.currentUser.setUserData(data, rememberMe);
+		this.onLoginPassed();
+	}
+
+	// on submit login form will send the data to login page
+	onSubmit = () => {
+		if (this.form.valid) {
+			this.formData = this.form.value;
+			this.formSubmitted.emit(this.formData);
+			this.isLoading = true;
+		}
+	};
+
+	openMfaModal(data: any): void {
 		const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
-		model.componentInstance.qrCode = data?.userData?.qr_code;
-		model.componentInstance.user = data?.userData?.user;
+		model.componentInstance.qrCode = data?.qrcode;
+		model.componentInstance.user = data?.user;
 		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
 		this.isLoading = false;
 		model.result.then(result => {
 			if (result) {
-				this.setUserData(data.userData, data.rememberMe);
-				if (!data.userData.user.multi_factor_authentication_enabled) {
-					this.currentUser.setMultiFactorAuthentication(true);
-				}
+				this.formSubmitted.emit(this.formData);
+				this.isLoading = true;
 			}
-
-			return false;
 		});
-		return false;
 	}
-	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUser.setUserData(data, rememberMe);
-		this.onLoginPassed();
+
+	loginByProvider(loginProvider: ServiceProvider): void {
+		if (this.isLoading) {
+			return;
+		}
+		if (loginProvider.name === LOGIN_PROVIDERS.FACEBOOK) {
+			this.facebookLoginSubmitted();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.LINKEDIN) {
+			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
+			this.authService.loginToSSO();
+		}
 	}
 }

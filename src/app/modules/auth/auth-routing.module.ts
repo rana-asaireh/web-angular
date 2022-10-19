@@ -4,13 +4,15 @@ import { LoginComponent } from './login/login.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.component';
+import { ResetSuccessComponent } from './components/reset-success/reset-success.component';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
 	{ path: 'sso', component: LoginComponent },
 	{ path: 'confirm/:confirmation-token', component: LoginComponent },
 	{ path: 'jobseeker/signup', component: JobseekerSignupComponent },
-	{ path: 'forget-password', component: ForgetPasswordComponent },
+	{ path: 'forget-password/:type', component: ForgetPasswordComponent },
+	{ path: 'reset-success/:type', component: ResetSuccessComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
 ];
 

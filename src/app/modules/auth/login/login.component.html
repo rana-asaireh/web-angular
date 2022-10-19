@@ -1,21 +1,85 @@
-<div class="login-container d-flex justify-content-center align-items-md-center">
-	<div class="col-md-5 col-xl-4 p-4 mt-2 mt-md-0 bg-white primary-radius light-shadow">
-		<h3 class="text-center mb-4 mt-2">{{ 'login.sign_in' | translate }}</h3>
-		<hyr-login-form
-			(formSubmitted)="loginFormSubmitted($event)"
-			(facebookLoginSubmitted)="facebookLoginSubmitted()"
-			[isLoading]="isLoading"
-			[errorMsg]="errorMsg"
-			[loginProviders]="loginProviders"
-			id="login-form"
-		>
-		</hyr-login-form>
-		<div class="fs-12 text-center">
+<div class="row justify-content-center px-md-4 py-md-5">
+	<div class="col-sm-12 col-md-8 p-2 p-sm-5">
+		<hyr-auth-info-section>
+			<ng-template #infoSectionTemplate>
+				<h1 class="font-weight-bolder fs-48">Hi!</h1>
+				<h1 class="font-weight-bolder fs-48">Welcome back to <span class="text-primary">HYRRD!</span></h1>
+				<span class="fs-18 mt-3"
+					>If you don’t have an account, you can <span class="text-primary">Register here!</span></span
+				>
+			</ng-template>
+		</hyr-auth-info-section>
+	</div>
+	<div class="external-pages-form col-sm-12 col-md-4 p-2 p-sm-5">
+		<form class="w-100" (ngSubmit)="onSubmit()" [formGroup]="form">
+			<div class="my-3">
+				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
+			</div>
+			<div class="mt-4">
+				<div class="d-flex justify-content-between mb-2">
+					<span>{{ 'login.password' | translate }} <sup class="fs-14 text-danger">*</sup></span>
+					<a routerLink="/auth/forget-password/password" id="forget-password">
+						<span>{{ 'login.forget_password' | translate }}</span>
+					</a>
+				</div>
+
+				<hyr-form-input [input]="password" [form]="form" id="password"></hyr-form-input>
+			</div>
+			<div class="d-flex flex-row justify-content-between align-items-center mt-3 mb-4">
+				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
+				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="d-flex flex-column">
+					<span>{{ 'login.reset_multi_factor_code' | translate }}</span>
+				</a>
+			</div>
+			<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+			<hyr-button
+				(clicked)="onSubmit()"
+				label="login.sign_in"
+				id="submit-btn"
+				class="submit-btn"
+				[loading]="isLoading"
+				[disabled]="!form.valid || isLoading"
+			></hyr-button>
+
+			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">
+				<span class="py-0 px-3 bg-white">
+					{{ 'login.or_continue_with' | translate }}
+				</span>
+			</div>
+
+			<div
+				class="login-divider w-100"
+				attr.data-label="{{ 'others.or' | translate }}"
+				*ngIf="loginProviders.length"
+			></div>
+			<div class="social-buttons d-flex justify-content-between mt-5" *ngIf="loginProviders.length">
+				<button
+					*ngFor="let loginProvider of loginProviders"
+					[ngClass]="[
+						'btn border social-login-btn d-flex align-items-center justify-content-center w-100 ' +
+							loginProvider.name
+					]"
+					(click)="loginByProvider(loginProvider)"
+					type="button"
+				>
+					<img
+						*ngIf="loginProvider.name !== LOGIN_PROVIDERS.SSO"
+						[src]="'/assets/images/login/' + loginProvider.name + '.svg'"
+					/>
+					<!-- <span>{{ 'login.continue_with_' + loginProvider.name | translate }}</span> -->
+				</button>
+			</div>
+			<!-- <div class="text-center mb-4 font-weight-bold mt-4">
+				<span>{{ 'login.dont_have_account' | translate }}</span>
+				<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'login.sign_up' | translate }}</a>
+			</div> -->
+		</form>
+		<!-- <div class="fs-12 text-center">
 			{{ 'login.recaptcha_branding' | translate }}
 			<a target="blank" href="https://policies.google.com/privacy">{{ 'login.privacy_policy' | translate }}</a>
 			{{ 'login.and' | translate }}
 			<a target="blank" href="https://policies.google.com/terms">{{ 'login.terms_of_service' | translate }}</a>
 			{{ 'login.apply' | translate }}.
-		</div>
+		</div> -->
 	</div>
 </div>

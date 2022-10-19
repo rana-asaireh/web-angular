@@ -1,6 +1,9 @@
 {
     "login": {
         "email": "بريد إلكتروني",
+        "email_placeholder": "you@example.com",
+        "or_continue_with": "أو أكمل مع",
+        "go_home": "تسجيل الدخول",
         "password": "كلمة المرور",
         "enter_your_email": "أدخل بريدك الإلكتروني",
         "enter_your_password": "أدخل كلمة المرور",

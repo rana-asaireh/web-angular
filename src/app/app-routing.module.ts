@@ -15,6 +15,12 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
+import { ResetSuccessComponent } from './modules/auth/components/reset-success/reset-success.component';
+//import { ResetPasswordComponent } from './modules/auth/reset-password/reset-password.component';
+//import { ForgetPasswordComponent } from './modules/auth/forget-password/forget-password.component';
+//import { AuthLayoutComponent } from './layout/public-pages-layout/auth-layout/auth-layout/auth-layout.component';
+//import { AuthInfoSectionComponent } from './modules/auth/components/auth-info-section/auth-info-section.component';
+//import { LoginComponent } from './modules/auth/login/login.component';
 
 const routes: Routes = [
 	{
@@ -192,6 +198,11 @@ const routes: Routes = [
 				loadChildren: () => import('./modules/public-pages/public-pages.module').then(m => m.PublicPagesModule),
 			},
 		],
+	},
+	// for testing
+	{
+		path: 'auth-info-section',
+		component: ResetSuccessComponent,
 	},
 	{
 		path: 'system-admin',

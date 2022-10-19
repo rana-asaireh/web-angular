@@ -26,6 +26,7 @@ body {
 	border: $border-width solid $border-color !important;
 	border-radius: $border-radius-md !important;
 	color: $text-color;
+	height: 2.5rem !important;
 }
 .form-control::placeholder {
 	color: $heading-color !important;
@@ -72,4 +73,11 @@ body {
 .custom-control-input:disabled ~ .custom-control-label {
 	color: $text-color;
 	opacity: 0.4;
+}
+
+// for external pages(login, reset, ...etc.)
+@media screen and (min-width: 768px) {
+	.external-pages-form {
+		padding-right: 3rem !important;
+	}
 }

@@ -1,14 +1,33 @@
-// @import 'src/app/styles/variables';
-// .login-container {
-// 	height: calc(100% - #{$header-height});
-// 	> div {
-// 		min-width: 300px;
-// 		max-width: 400px;
-// 	}
-// }
-// @media (max-height: 790px) {
-// 	.login-container {
-// 		height: 100%;
-// 		margin-top: 5px;
-// 	}
-// }
+@import 'src/app/styles/variables';
+
+::ng-deep {
+	.submit-btn {
+		::ng-deep {
+			.btn {
+				width: 100% !important;
+				height: 3rem !important;
+				background-color: var(--primary) !important;
+				border-color: var(--primary) !important;
+			}
+		}
+	}
+}
+
+.line-with-text {
+	line-height: 0.1rem;
+	border-color: $desabled-color;
+	margin: 10px 0 20px;
+	span {
+		color: #b6cdcb;
+	}
+}
+
+.social-buttons {
+	column-gap: 1rem;
+}
+
+.social-login-btn {
+	height: 3rem;
+	background-color: var(--primary);
+	border-radius: $border-radius-lg;
+}

@@ -6,6 +6,7 @@
 		<div *ngIf="input.config?.isSwitch">
 			<div class="custom-control custom-switch">
 				<input
+					ngbButton
 					type="checkbox"
 					[disabled]="input.config?.isDisabled || form.disabled"
 					class="switch custom-control-input"
@@ -13,7 +14,7 @@
 					[value]="input['value']"
 					(change)="inputChanged()"
 				/>
-				<label class="switch custom-control-label fs-16" [for]="input['key']">
+				<label ngbButtonLabel class="switch custom-control-label fs-16" [for]="input['key']">
 					{{ input['label'] | translate }}
 				</label>
 			</div>
@@ -37,6 +38,59 @@
 		</div>
 	</div>
 </div>
+
+<!-- <div *ngIf="!fGroupName && !input.config?.values">
+	<div
+		[ngClass]="input.config?.isCheckboxButton ? 'btn-group btn-group-toggle' : 'form-check form-switch'"
+		[formGroup]="form"
+	>
+		<label
+			ngbButtonLabel
+			class="mb-0"
+			[ngClass]="[
+				form.controls[this.input.key]?.value ? 'checked' : '',
+				input.config?.isCard ? 'is-card lg border primary-radius' : '',
+				input.config?.additionalClasses ? input.config?.additionalClasses : '',
+				input.config?.icon || input.config?.withImage
+					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
+					: '',
+				input.config?.isSwitch ? 'switch-checkbox switch p-0' : '',
+				input.config?.isCheckboxButton ? 'btn-outline-primary' : 'container-checkbox',
+				input.config?.filterStyle ? 'w-100 justify-content-between px-0 py-1 flex-row' : ''
+			]"
+		>
+		
+		<!-- related to remember me btn in login page
+			<span
+				class="fs-14 label mt-1 mx-1"
+				[ngClass]="
+					input.config?.isCard
+						? 'px-4 ' + input.config?.labelClasses
+						: input.config?.noSpacing
+						? 'px-2 m-0'
+						: 'px-2 ' + input.config?.labelClasses
+				"
+			>
+				{{ (input.config?.placeHolder | translate) || (input['label'] | translate) }}
+			</span>
+			<input
+				type="checkbox"
+				ngbButton
+				[formControlName]="input['key']"
+				[id]="input['key']"
+				[value]="input['value']"
+				[ngClass]="input.config?.classes"
+				(change)="inputChanged()"
+			/>
+			<span
+				[ngClass]="[
+					input.config?.isSwitch ? 'slider' : 'checkmark position-absolute ml-n2',
+					input.config?.switchSize ? input.config?.switchSize : ''
+				]"
+			></span>
+		</label>
+	</div>
+</div> -->
 
 <!--For nested form groups-->
 <div *ngIf="fGroupName">

@@ -1,0 +1,22 @@
+<div class="row justify-content-start px-md-4 py-md-5">
+	<div class="col-sm-12 col-md-8 p-2 p-sm-5">
+		<hyr-auth-info-section>
+			<ng-template #infoSectionTemplate>
+				<i class="ri-checkbox-circle-line mb-3 text-success"></i>
+				<h1 class="font-weight-bolder fs-48">
+					Check your email for resetting your <span class="text-primary">{{ successMsg }}.</span>
+				</h1>
+				<span class="fs-18 mt-3"
+					>An email has been sent to <span class="text-primary">you@example.com</span> with instructions for
+					resetting your {{ successMsg }}.</span
+				>
+				<hyr-button
+					type="btn-primary"
+					label="login.go_home"
+					class="go-home-btn mt-5"
+					(clicked)="navigateToAuthPage()"
+				></hyr-button>
+			</ng-template>
+		</hyr-auth-info-section>
+	</div>
+</div>

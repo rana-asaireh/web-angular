@@ -1,6 +1,9 @@
 {
 "login": {
-    "email": "Email",
+    "email": "Email Address",
+    "email_placeholder": "you@example.com",
+    "or_continue_with": "or continu with",
+    "go_home": "Go Home",
     "password": "Password",
     "enter_your_email": "Enter Your Email",
     "enter_your_password": "Enter Your Password",

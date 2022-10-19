@@ -1,0 +1,17 @@
+@import 'src/app/styles/variables.scss';
+
+.text-success {
+	font-size: 70px;
+}
+
+::ng-deep {
+	.go-home-btn {
+		.btn {
+			width: 10.875rem !important;
+			height: 3rem !important;
+			background-color: var(--primary) !important;
+			border-color: var(--primary) !important;
+			border-radius: $border-radius-lg !important;
+		}
+	}
+}
