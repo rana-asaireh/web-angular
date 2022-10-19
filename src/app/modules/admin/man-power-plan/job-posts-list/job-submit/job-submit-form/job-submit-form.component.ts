@@ -92,6 +92,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
+	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -1384,6 +1385,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
+		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
+			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];
+			this.formInitialValue.jobseeker_registration_form = (this.formInitialValue
+				?.jobseeker_registration_form as Array<RegistrationForm>).map(registrationForm => registrationForm._id);
+		}
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
 		}
@@ -1442,7 +1448,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
 				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
 			}
-
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
@@ -1514,6 +1519,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				monthlySalaryRange.children = [];
 				monthlySalaryRange.visibilityField = 'false';
 			}
+		}
+		// in case if the value is outside of dropdown values scope
+		if (this.formInitialValue?.jobseeker_registration_form && this.registrationFormsData) {
+			this.registrationFormsDropdown = {
+				...this.registrationFormsDropdown,
+				config: {
+					...this.registrationFormsDropdown?.config,
+					currentOption: this.registrationFormsData.map(registrationForm => {
+						return {
+							id: -1,
+							key: registrationForm._id,
+							value: registrationForm.name,
+						};
+					}),
+				},
+			};
 		}
 	}
 
