@@ -565,6 +565,15 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	uncheckNotifyCandidateCheckBox: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'technical_settings.uncheck_notify_candidate_checkbox',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -709,6 +718,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
+			formValue.notify_candidate = websiteSettings.notify_candidate;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -891,6 +901,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
+				notify_candidate: this.formGroup.value.notify_candidate,
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
 				...(!!this.formGroup.value.number_of_vacancies && {
