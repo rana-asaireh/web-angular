@@ -1,15 +1,15 @@
 <nav class="shadow-sm p-2">
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<hyr-logo></hyr-logo>
-		<div class="d-flex">
+		<div class="d-flex align-items-center">
 			<hyr-language-selector class="mx-4 d-sm-block d-none shadow-none"></hyr-language-selector>
-			<div class="d-inline-flex justify-content-end position-relative fs-22 mt-1 me-3" *ngIf="isAuthenticated">
+			<div class="d-inline-flex justify-content-end position-relative fs-22" *ngIf="isAuthenticated">
 				<div class="notification-button">
 					<hyr-button
 						curve="rounded-circle"
 						icon="ri-notification-2-line"
 						type="btn-light"
-						(clicked)="notificationPanelShown(!notificationShown)"
+						(clicked)="notificationPanelShown(!isNotificationPanelShown)"
 					></hyr-button>
 				</div>
 				<span

@@ -5,11 +5,11 @@ ul {
 		transition-timing-function: ease-in-out;
 		border-bottom: 1px solid var(--border) !important;
 		&:hover {
-			background-color: $background-color;
+			background-color: $light-bg;
 		}
 	}
 }
-.bg-body-color {
+.gray-dot {
 	background-color: var(--text) !important;
 }
 .notification-seen {

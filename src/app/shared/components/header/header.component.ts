@@ -12,7 +12,6 @@ export class HeaderComponent implements OnInit {
 	isNotificationPanelShown = false;
 	isAuthenticated = false;
 	unseenNotificationsCount = 0;
-	notificationShown = false;
 
 	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}
 
