@@ -4,7 +4,7 @@
 		<hyr-button
 			classes="btn-primary px-4"
 			type="button"
-			(clicked)="navigateToJobDetailsPage()"
+			[routerLink]="'/admin/man-power-plan/job-details/' + jobPost._id"
 			label="talent_acquisition.view_job_details"
 		></hyr-button>
 	</div>

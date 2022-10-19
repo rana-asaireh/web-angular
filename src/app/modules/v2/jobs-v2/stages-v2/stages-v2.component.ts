@@ -530,7 +530,7 @@ export class StagesV2Component implements OnInit {
 			.then(interviewData => {
 				this.doBulkInterview({
 					interview_details: interviewData,
-					applications: this.selectedApplicantsIdsForBulkInterview,
+					applications: this.selectedApplicantsIds,
 				});
 			})
 			.catch(() => {});
