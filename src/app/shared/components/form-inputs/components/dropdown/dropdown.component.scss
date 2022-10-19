@@ -3,7 +3,7 @@
 .select-input {
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 0.75rem + 2px) !important;
+			height: calc(1.5em + 0.75rem + 2px);
 		}
 	}
 }

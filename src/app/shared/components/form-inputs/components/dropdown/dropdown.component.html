@@ -41,10 +41,11 @@
 			<ng-template #searchBox ng-header-tmp>
 				<div class="input-group" [formGroup]="form">
 					<input
-						[formControlName]="input['key']"
+						[formControl]="searchBar"
 						[placeholder]="'others.search' | translate"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
+						(ngModelChange)="searched({ term: $event })"
 					/>
 					<div
 						class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"
@@ -153,11 +154,11 @@
 			<ng-template #searchBox ng-header-tmp>
 				<div class="input-group" [formGroup]="form">
 					<input
-						[formControlName]="input['key']"
-						(search)="searched($event)"
+						[formControl]="searchBar"
 						[placeholder]="'others.search' | translate"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
+						(ngModelChange)="searched({ term: $event })"
 					/>
 					<div
 						class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"
@@ -230,8 +231,8 @@
 		<ng-template #searchBox ng-header-tmp>
 			<div class="input-group" [formGroup]="form">
 				<input
-					[formControlName]="input['key']"
-					(search)="searched($event)"
+					[formControl]="searchBar"
+					(ngModelChange)="searched({ term: $event })"
 					[placeholder]="'others.search' | translate"
 					class="search-box form-control shadow-none position-relative"
 					type="text"
