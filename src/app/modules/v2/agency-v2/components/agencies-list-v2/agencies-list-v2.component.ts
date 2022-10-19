@@ -92,6 +92,11 @@ export class AgenciesListV2Component implements OnInit {
 				this.agenciesList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.searchLoading = false;
+				this.filtersV2Service.setPagination(
+					this.filtersV2Service.pagination?.page,
+					data?.hits?.total?.value,
+					this.filtersV2Service.pagination.pageSize,
+				);
 			});
 	}
 

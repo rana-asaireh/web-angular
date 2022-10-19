@@ -303,6 +303,7 @@
         "targeted_org_structures": "Targeted organization structure",
         "both":"Both",
         "save_and_publish_job": "Save and publish job",
-        "job_post_published_successfully!": "Job post was published successfully!"
+        "job_post_published_successfully!": "Job post was published successfully!",
+        "contract_type":"Contract Type"
     }
 }

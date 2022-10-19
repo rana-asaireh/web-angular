@@ -92,9 +92,10 @@
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
         "company_website":"موقع الشركة الالكتروني",
-        "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "default_number_of_vacancies":"العدد الافتراضي للوظائف الشاغرة",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
-        "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر"
+        "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
+        "enable_visibility_of_contract_type": "تفعيل نوع العقد"
+
     }
 }

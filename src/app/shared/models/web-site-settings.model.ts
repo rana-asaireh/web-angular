@@ -68,6 +68,8 @@ export interface WebsiteSettings {
 	show_org_structure_unit: boolean;
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
+	enable_contract_type: boolean;
+	show_unconfirmed_candidates: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
