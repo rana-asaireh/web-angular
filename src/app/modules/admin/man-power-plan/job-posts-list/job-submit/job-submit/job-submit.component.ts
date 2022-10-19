@@ -144,7 +144,7 @@ export class JobSubmitComponent implements OnInit {
 			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
-			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'talent_acquisition.save'),
+			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job'),
 				(reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel'),
 				reasonModal.result.then((data: { comment: string }) => {
 					this.submitJobForm({ comment: data.comment });

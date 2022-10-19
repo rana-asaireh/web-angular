@@ -404,6 +404,11 @@
 					<hyr-job-requisition-form
 						[formGroup]="form"
 						[initialValue]="formInitialValue"
+						[disabled]="
+							currentUserService.isHiringManager() &&
+							!currentUserService.isSuperAdmin() &&
+							!this.websiteSettings?.edit_job_on_request
+						"
 					></hyr-job-requisition-form>
 				</div>
 			</div>

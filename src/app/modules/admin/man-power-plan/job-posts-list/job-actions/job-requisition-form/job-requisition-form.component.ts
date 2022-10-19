@@ -15,6 +15,7 @@ import { REQUISITION_TYPES } from '@shared/constants/jobs';
 export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() initialValue: any;
+	@Input() disabled = false;
 	requisitionType = new Radio({
 		key: 'requisition_type',
 		label: 'man_power_plan.',
@@ -41,7 +42,6 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			min: 1,
-			isReadOnly: true,
 		},
 	});
 	applicantsNamesInputs: InputBase[] = [];
@@ -57,6 +57,15 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.disabled) {
+			if (this.disabled) {
+				this.formGroup.disable();
+				if (this.numberOfApplicants?.config) {
+					this.numberOfApplicants.config.isReadOnly = true;
+				}
+			}
+		}
+
 		if (
 			changes?.initialValue?.currentValue &&
 			this.initialValue.requisition_type === REQUISITION_TYPES.REPLACEMENT
