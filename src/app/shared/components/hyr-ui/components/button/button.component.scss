@@ -22,6 +22,11 @@
 	&:focus {
 		box-shadow: none;
 	}
+	&:disabled {
+		color: var(--text);
+		background-color: var(--primary-100);
+		border-color: var(--primary-100);
+	}
 }
 .btn-outline-primary {
 	&:hover,
@@ -73,4 +78,49 @@
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .show > .btn-outline-dark.dropdown-toggle:focus {
 	box-shadow: none;
+}
+
+//btn-sizes
+.btn-sm {
+	height: 1.7rem;
+	padding: 0.438rem 1rem;
+	font-size: 0.6rem;
+}
+
+.btn-md {
+	height: 2.2rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.75rem;
+}
+.btn-lg {
+	height: 2.7rem;
+	padding: 0.75rem 1rem;
+	font-size: 1rem;
+}
+
+//btn-type
+.btn-primary {
+	color: #ffffff;
+	background-color: var(--primary);
+	border-color: var(--primary);
+}
+.btn-secondary {
+	color: var(--primary);
+	background-color: var(--primary-100);
+	border-color: var(--primary-100);
+}
+.btn-danger {
+	color: #ffffff;
+	background-color: var(--danger);
+	border-color: var(--danger);
+}
+.btn-success {
+	color: #ffffff;
+	background-color: var(--success);
+	border-color: var(--success);
+}
+.btn-warning {
+	color: #ffffff;
+	background-color: var(--warning);
+	border-color: var(--warning);
 }

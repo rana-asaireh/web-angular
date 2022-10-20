@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { Notification } from '@shared/models/notification.model';
@@ -9,8 +9,9 @@ import { Notification } from '@shared/models/notification.model';
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	isNotificationPanelShown = false;
+	@Input() isFlat = false;
 	isAuthenticated = false;
+	isNotificationPanelShown = false;
 	unseenNotificationsCount = 0;
 
 	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}

@@ -132,7 +132,6 @@ export class AuthService {
 		try {
 			this.msalAuthChannel = new BroadcastChannel('msal');
 		} catch (error) {
-			console.log(error);
 			return new Observable(subscribe => {
 				subscribe.error(error);
 			});

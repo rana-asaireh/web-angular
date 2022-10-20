@@ -2,6 +2,12 @@
 .bg-transparent {
 	background-color: transparent;
 }
+.bg-primary {
+	background-color: var(--primary);
+}
+.bg-primary-100 {
+	background-color: var(--primary-100);
+}
 
 .bg-light {
 	background-color: $light-bg;

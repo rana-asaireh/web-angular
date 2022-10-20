@@ -10,8 +10,7 @@ import { ForgetPasswordComponent } from './forget-password/forget-password.compo
 import { ForgetPasswordFormComponent } from './forget-password/forget-password-form/forget-password-form.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ResetPasswordFormComponent } from './reset-password/reset-password-form/reset-password-form.component';
-import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.component';
-import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.component';
+import { SignupFormComponent } from './signup/signup-form/signup-form.component';
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { MultiFactorAuthenticationModalComponent } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
@@ -24,7 +23,6 @@ import { MultiFactorAuthenticationModalComponent } from '@shared/components/mult
 		ForgetPasswordFormComponent,
 		ResetPasswordComponent,
 		ResetPasswordFormComponent,
-		JobseekerSignupComponent,
 		SignupFormComponent,
 		MultiFactorAuthenticationModalComponent,
 	],

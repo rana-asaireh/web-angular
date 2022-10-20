@@ -1,0 +1,191 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import {
+	ALPHA_REGEX,
+	NATIONAL_ID_REGEX,
+	PASSWORD_STRENGTH_REGEX,
+	REDIRECT_AFTER_TIME,
+} from '@shared/constants/general';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { RegistrationForm } from '@shared/models/registration-form.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { AuthService } from '../../auth.service';
+import { environment } from 'src/environments/environment';
+
+@Component({
+	selector: 'hyr-signup-form',
+	templateUrl: './signup-form.component.html',
+	styleUrls: ['./signup-form.component.scss'],
+})
+export class SignupFormComponent implements OnInit {
+	errorMsg = '';
+	isLoading = false;
+	registrationFormId: string | null = '';
+	registrationFormData: RegistrationForm | undefined;
+	form: FormGroup = new FormGroup({});
+	firstName: InputBase<string> = new TextBox({
+		key: 'first_name',
+		type: 'text',
+		label: 'signup.first_name',
+		placeholder: 'signup.first_name_placeholder',
+		validation: { required: true, pattern: ALPHA_REGEX },
+	});
+	lastName: InputBase<string> = new TextBox({
+		key: 'last_name',
+		type: 'text',
+		label: 'signup.last_name',
+		placeholder: 'signup.last_name_placeholder',
+		validation: { required: true, pattern: ALPHA_REGEX },
+	});
+	email: InputBase<string> = new TextBox({
+		key: 'email',
+		type: 'email',
+		label: 'signup.email',
+		placeholder: 'signup.email_placeholder',
+		validation: { required: true },
+	});
+	password: InputBase<string> = new TextBox({
+		key: 'password',
+		label: 'signup.password',
+		type: 'password',
+		placeholder: 'signup.password_placeholder',
+		validation: { required: true, min: 8 },
+	});
+	confirmPassword: InputBase<string> = new TextBox({
+		key: 'password_confirmation',
+		label: 'signup.confirm_password',
+		placeholder: 'signup.confirm_password_placeholder',
+		type: 'password',
+		validation: { required: true, min: 8, shouldMatch: 'password' },
+	});
+	nationalId: InputBase<string> = new TextBox({
+		key: 'national_id',
+		label: 'signup.national_id',
+		placeholder: 'signup.national_id_placeholder',
+		type: 'text',
+		validation: { required: true, pattern: NATIONAL_ID_REGEX },
+	});
+	mobileNumber: InputBase<string> = new PhoneInput({
+		key: 'phone_number',
+		label: 'others.input.label.mobile',
+		type: 'phone-input',
+	});
+	gender: InputBase<string> = new Dropdown({
+		key: 'gender',
+		value: '',
+		label: 'job_seeker.gender',
+		placeholder: 'job_seeker.select',
+	});
+	dateOfBirth: InputBase<string> = new Datepicker({
+		key: 'date_of_birth',
+		label: 'job_seeker.date_of_birth',
+		value: '',
+		type: 'date',
+		config: { dateType: 'single' },
+	});
+
+	formData = {};
+	showNationalIdInput = false;
+	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
+	weakPassword = true;
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
+		private router: Router,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+		private route: ActivatedRoute,
+		public currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		this.registrationFormId = this.route.snapshot.queryParamMap.get('id');
+
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		}
+
+		if (this.registrationFormId) {
+			this.getRegistrationFormMainData(this.registrationFormId);
+		}
+		// generate the signup form
+		this.form = this.inputsGenerator.generateFormGroup([
+			this.firstName,
+			this.lastName,
+			this.email,
+			this.password,
+			this.confirmPassword,
+		]);
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+			this.showNationalIdInput = !!websiteSettings.show_national_id;
+			if (this.showNationalIdInput) {
+				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
+			}
+		});
+	}
+	// on submit signup form will send the data to signup page
+	onSubmit = () => {
+		this.formData = this.form.value;
+		this.isLoading = true;
+	};
+
+	checkPasswordStrength(event: any): void {
+		if (this.passwordStrengthRegex.test(event.control.value)) {
+			// strong password
+			this.errorMsg = '';
+			this.weakPassword = false;
+		} else {
+			// weak password
+			this.errorMsg = 'password_strength_validation';
+			this.weakPassword = true;
+		}
+	}
+	signupFormSubmitted = (signupData: any) => {
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: any) => {
+				signupData.token = token;
+				this.submitSignup(signupData);
+			});
+		});
+	};
+
+	submitSignup = (signupData: any) => {
+		this.isLoading = true;
+		if (this.registrationFormId) {
+			signupData.registration_form = this.registrationFormId;
+		}
+		this.authService.signupJobseeker(signupData).subscribe(
+			() => {
+				this.toastService.show(this.translationService.instant('signup.created_successfully'), {
+					classname: 'bg-success text-light',
+				});
+				// redirect to login after success
+				setTimeout(() => {
+					this.isLoading = false;
+					this.router.navigate(['/auth']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			error => {
+				this.isLoading = false;
+				this.errorMsg = error?.error?.message;
+			},
+		);
+	};
+
+	getRegistrationFormMainData(registrationFormId: string): void {
+		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
+			this.registrationFormData = data;
+		});
+	}
+}

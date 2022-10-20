@@ -3,7 +3,7 @@
 .select-input {
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 0.75rem + 2px);
+			height: calc(1.5em + 0.75rem + 4px) !important;
 		}
 	}
 }
@@ -14,7 +14,7 @@
 	line-height: $line-height-lg;
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 1rem + 2px) !important;
+			height: calc(1.5em + 1rem + 6px) !important;
 		}
 		.ng-dropdown-panel {
 			border-radius: $border-radius-lg !important;
