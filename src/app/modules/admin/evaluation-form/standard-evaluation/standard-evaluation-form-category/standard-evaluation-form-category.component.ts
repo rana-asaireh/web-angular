@@ -103,6 +103,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					not_calculated: criterion.not_calculated,
 				};
 			});
+		this.calculateCategoryScore();
 	}
 	criterionValueChanged(event: { criterion: Criterion; value: number; not_calculated: boolean }): void {
 		if (event.criterion.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
