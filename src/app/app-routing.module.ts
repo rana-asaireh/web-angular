@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthenticatedGuard } from './guards/authenticated.guard';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
-import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
 import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
@@ -15,11 +14,12 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
+import { AuthLayoutComponent } from './layout/public-pages-layout/auth-layout/auth-layout.component';
 
 const routes: Routes = [
 	{
 		path: 'auth',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{

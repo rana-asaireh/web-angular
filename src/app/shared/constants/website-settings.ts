@@ -3,6 +3,7 @@ export const COLORS = {
 	secondary: '--secondary',
 	headings: '--headings',
 	bodyColor: '--body-color',
+	primary100: '--primary-100',
 };
 export const LANGUAGE = {
 	AR: 'ar',

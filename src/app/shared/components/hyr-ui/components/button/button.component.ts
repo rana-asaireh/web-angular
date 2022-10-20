@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { buttonType } from '@shared/models/button.model';
+import { buttonSize, buttonType } from '@shared/models/button.model';
 import { curve } from '@shared/models/ui.model';
 
 @Component({
@@ -11,7 +11,8 @@ export class ButtonComponent implements OnInit {
 	@Input() label = '';
 	@Input() disabled = false;
 	@Input() loading = false;
-	@Input() size = '';
+	@Input() block = false;
+	@Input() size: buttonSize = 'btn-md';
 	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
 	@Input() curve: curve = 'rounded';

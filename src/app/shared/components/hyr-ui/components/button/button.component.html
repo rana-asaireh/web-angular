@@ -1,19 +1,17 @@
-<div class="d-flex">
-	<button
-		type="button"
-		class="d-flex align-items-center justify-content-center btn"
-		(click)="onClick($event)"
-		[ngClass]="[type, curve]"
-		[disabled]="disabled"
-	>
-		<hyr-primary-spinner
-			*ngIf="loading"
-			class="d-flex align-items-center justify-content-center mr-1"
-			size="spinner-xs"
-		></hyr-primary-spinner>
-		<i *ngIf="icon" [ngClass]="[icon]"></i>
-		<span *ngIf="label">
-			{{ label | translate }}
-		</span>
-	</button>
-</div>
+<button
+	type="button"
+	class="d-flex align-items-center justify-content-center btn"
+	(click)="onClick($event)"
+	[ngClass]="[type, curve, size, block ? 'w-100' : '']"
+	[disabled]="disabled"
+>
+	<hyr-primary-spinner
+		*ngIf="loading"
+		class="d-flex align-items-center justify-content-center mr-1"
+		size="spinner-xs"
+	></hyr-primary-spinner>
+	<i *ngIf="icon" [ngClass]="[icon]"></i>
+	<span *ngIf="label">
+		{{ label | translate }}
+	</span>
+</button>

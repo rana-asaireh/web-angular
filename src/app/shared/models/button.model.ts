@@ -16,3 +16,4 @@ export type buttonType =
 	| 'btn-outline-info'
 	| 'btn-outline-light'
 	| 'btn-outline-dark';
+export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg';

@@ -78,8 +78,6 @@ export class SignupFormComponent implements OnInit {
 		key: 'phone_number',
 		label: 'others.input.label.mobile',
 		type: 'phone-input',
-		value: '',
-		validation: {},
 	});
 	gender: InputBase<string> = new Dropdown({
 		key: 'gender',
@@ -153,11 +151,11 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = true;
 		}
 	}
-	signupFormSubmitted = (loginData: any) => {
+	signupFormSubmitted = (signupData: any) => {
 		grecaptcha.enterprise.ready(() => {
 			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: any) => {
-				loginData.token = token;
-				this.submitSignup(loginData);
+				signupData.token = token;
+				this.submitSignup(signupData);
 			});
 		});
 	};
