@@ -8,6 +8,7 @@
 <div *ngIf="formGroup.getRawValue()?.requisition_type === REQUISITION_TYPES.REPLACEMENT">
 	<div class="mt-2">
 		<hyr-form-input
+			*ngIf="!disabled"
 			[input]="numberOfApplicants"
 			[form]="formGroup"
 			(increment)="addApplicant()"

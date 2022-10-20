@@ -42,6 +42,7 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			min: 1,
+			isReadOnly: true,
 		},
 	});
 	applicantsNamesInputs: InputBase[] = [];
@@ -60,9 +61,6 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 		if (changes.disabled) {
 			if (this.disabled) {
 				this.formGroup.disable();
-				if (this.numberOfApplicants?.config) {
-					this.numberOfApplicants.config.isReadOnly = true;
-				}
 			}
 		}
 
