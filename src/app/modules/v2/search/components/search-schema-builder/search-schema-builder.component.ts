@@ -127,7 +127,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		return {
-			label: bucket.value.buckets[0].key,
+			label: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
@@ -164,6 +164,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
+
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,

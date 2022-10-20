@@ -1,5 +1,5 @@
-<nav class="shadow-sm p-2">
-	<div class="d-flex justify-content-between align-items-center w-100">
+<nav class="p-2" [ngClass]="[isFlat ? '' : 'shadow-sm']">
+	<div class="d-flex justify-content-between align-items-center w-100" [ngClass]="[isFlat ? 'container-md' : '']">
 		<hyr-logo></hyr-logo>
 		<div class="d-flex align-items-center">
 			<hyr-language-selector class="mx-4 d-sm-block d-none shadow-none"></hyr-language-selector>

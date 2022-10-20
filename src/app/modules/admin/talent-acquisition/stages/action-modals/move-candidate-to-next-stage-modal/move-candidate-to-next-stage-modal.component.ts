@@ -15,6 +15,7 @@ import { DownloadProfileService } from '../../../services/download-profile.servi
 import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -32,17 +33,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
-
-	notifyCandidate: DynamicInput = {
-		key: 'notify_candidate',
-		label: 'talent_acquisition.notify_candidate',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: true,
-
-		config: {
-			hideTopLabel: true,
-		},
-	};
 	modalSchema: ModalWrapper = {
 		title: this.modalHeader,
 		submitLabel: 'others.yes',
@@ -50,7 +40,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		isCloseButtonShown: false,
 	};
 
+	notifyCandidate: DynamicInput | undefined;
 	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -69,6 +61,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		}
 		this.getModalData();
 		this.getEmailTemplate();
+		this.getWebsiteSettings();
 	}
 
 	getEmailTemplate(): void {
@@ -158,5 +151,19 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 					this.isLoading = false;
 				},
 			);
+	}
+	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
+		this.notifyCandidate = {
+			key: 'notify_candidate',
+			label: 'talent_acquisition.notify_candidate',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: notifyCandidateValue,
+		};
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.initNotifyCandidateInput(!data.notify_candidate);
+		});
 	}
 }

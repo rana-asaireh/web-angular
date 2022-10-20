@@ -14,7 +14,7 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
-import { AuthLayoutComponent } from './layout/public-pages-layout/auth-layout/auth-layout/auth-layout.component';
+import { AuthLayoutComponent } from './layout/public-pages-layout/auth-layout/auth-layout.component';
 
 const routes: Routes = [
 	{

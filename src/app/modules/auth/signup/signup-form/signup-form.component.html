@@ -1,0 +1,71 @@
+<div class="container py-sm-5" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
+	<div class="d-flex align-items-center justify-content-between py-md-5">
+		<div class="d-none d-md-block col-md-4 pt-5">
+			<div class="d-flex justify-content-center align-items-center signup-icon-container bg-primary-100">
+				<!-- TODO: ICON -->
+				<span class="icon-graduation-cap1"></span>
+			</div>
+			<h3 class="fs-32 pt-5 heading-color opacity-25">{{ 'registration.fill_in_your_details' | translate }}</h3>
+			<p class="fs-18 text-color">{{ 'registration.sign_up_to_activate_your_account' | translate }}</p>
+		</div>
+		<form (ngSubmit)="onSubmit()" [formGroup]="form" class="col-xs-12 col-md-8 py-5 px-0">
+			<div class="row">
+				<div class="col-xs-12 col-md-6 mb-3">
+					<hyr-form-input [input]="firstName" [form]="form" id="firstName"></hyr-form-input>
+				</div>
+				<div class="col-xs-12 col-md-6 mb-3">
+					<hyr-form-input [input]="lastName" [form]="form" id="lastName"></hyr-form-input>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-12 col-md-6 mb-3">
+					<hyr-form-input [input]="email" [form]="form" id="email"></hyr-form-input>
+				</div>
+				<div class="col-xs-12 col-md-6 mb-3" *ngIf="showNationalIdInput">
+					<hyr-form-input [input]="nationalId" [form]="form" id="nationalId"></hyr-form-input>
+				</div>
+			</div>
+			<!-- TODO: BACKEND -->
+			<!-- <div class="row">
+					<div class="col-xs-12 col-md-6 mb-3">
+						<hyr-form-input [input]="mobileNumber" [form]="form" id="phone_number"></hyr-form-input>
+					</div>
+					<div class="col-xs-12 col-md-6 mb-3">
+						<hyr-form-input [form]="form" [input]="gender" id="gender"></hyr-form-input>
+					</div>
+				</div> -->
+			<!-- <div class="row">
+					<div class="col-xs-12 col-md-6 mb-3">
+						<hyr-form-input [form]="form" [input]="dateOfBirth" id="birthday"></hyr-form-input>
+					</div>
+					<div class="col-xs-12 col-md-6 mb-3">
+						<hyr-form-input [form]="form" [input]="upload"  id="uploadFile"></hyr-form-input>
+					</div>
+				</div> -->
+			<div class="row">
+				<div class="col-xs-12 col-md-6 mb-3">
+					<hyr-form-input
+						[input]="password"
+						[form]="form"
+						id="password"
+						(textBoxBlur)="checkPasswordStrength($event)"
+					></hyr-form-input>
+				</div>
+				<div class="col-xs-12 col-md-6 mb-3">
+					<hyr-form-input [input]="confirmPassword" [form]="form" id="confirmPassword"></hyr-form-input>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-12 col-lg-6 col-xl-3 mb-3 signup-btn">
+					<hyr-button
+						label="signup.signup"
+						id="submit-btn"
+						[loading]="isLoading"
+						[disabled]="!form.valid || isLoading || weakPassword"
+						[block]="true"
+					></hyr-button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

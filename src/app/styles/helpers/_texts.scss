@@ -1,3 +1,10 @@
+@import '../variables.scss';
+.heading-color {
+	color: var(--heading) !important;
+}
+.text-color {
+	color: var(--text) !important;
+}
 .text-primary {
 	color: var(--primary) !important;
 }

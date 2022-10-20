@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -30,7 +30,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	searchChanged: Subject<string> = new Subject<string>();
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
-
+	searchBar: FormControl = new FormControl('');
 	constructor(private skillService: SkillsService) {
 		this.input = {
 			value: '',
@@ -92,6 +92,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	opened(id: string): void {
+		this.searchBar.setValue('');
 		this.dropdownOpened.emit({ id, input: this.input });
 	}
 

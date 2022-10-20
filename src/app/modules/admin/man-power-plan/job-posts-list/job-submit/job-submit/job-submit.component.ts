@@ -4,14 +4,14 @@ import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 import { OrgStructureUnitsService } from '../../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
-import { combineLatest } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { HiringManager, JobPost, UnitApprover, JobPostGETModel } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -25,6 +25,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -53,6 +54,7 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
+	isPublish = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -67,6 +69,7 @@ export class JobSubmitComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
+		private modalService: NgbModal,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -109,6 +112,9 @@ export class JobSubmitComponent implements OnInit {
 							}
 							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
 								(websiteSettings: WebsiteSettings) => {
+									this.isPublish =
+										this.activatedRoute?.snapshot?.queryParams?.publish === 'true' &&
+										websiteSettings.edit_job_on_publish;
 									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 										response,
 										websiteSettings,
@@ -186,7 +192,13 @@ export class JobSubmitComponent implements OnInit {
 				if (this.isFullDetails) {
 					this.fillExtraFieldsValuesFromForm();
 					if (this.id && !this.isCopy) {
-						this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+						if (this.isPublish) {
+							this.openConfirmationModal('man_power_plan.publish_job_post_confirmation').subscribe(() => {
+								this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+							});
+						} else {
+							this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+						}
 					} else {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
@@ -330,14 +342,26 @@ export class JobSubmitComponent implements OnInit {
 					});
 
 					setTimeout(() => {
-						scrollTo({ top: 0 });
+						this.router.navigate(['/admin/man-power-plan']);
+					}, REDIRECT_AFTER_TIME);
+				});
+			} else if (this.isPublish) {
+				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.PUBLISH_JOB).subscribe(_ => {
+					resolve({});
+					this.toastService.show(
+						this.translateService.instant('man_power_plan.job_post_published_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+
+					setTimeout(() => {
 						this.router.navigate(['/admin/man-power-plan']);
 					}, REDIRECT_AFTER_TIME);
 				});
 			} else {
 				resolve({});
 				setTimeout(() => {
-					scrollTo({ top: 0 });
 					this.router.navigate(['/admin/man-power-plan']);
 				}, REDIRECT_AFTER_TIME);
 			}
@@ -416,5 +440,19 @@ export class JobSubmitComponent implements OnInit {
 
 	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
 		this.orgStructureList = orgStructureList;
+	}
+
+	openConfirmationModal(title: string): Observable<void> {
+		return new Observable(subscribe => {
+			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			modalReference.componentInstance.body = this.translateService.instant(title);
+			modalReference.result
+				.then(() => {
+					subscribe.next();
+				})
+				.catch(() => {
+					subscribe.error();
+				});
+		});
 	}
 }

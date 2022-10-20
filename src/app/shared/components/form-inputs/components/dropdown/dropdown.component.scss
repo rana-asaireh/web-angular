@@ -3,7 +3,7 @@
 .select-input {
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 0.75rem + 2px) !important;
+			height: calc(1.5em + 0.75rem + 4px) !important;
 		}
 	}
 }
@@ -14,7 +14,7 @@
 	line-height: $line-height-lg;
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 1rem + 2px) !important;
+			height: calc(1.5em + 1rem + 6px) !important;
 		}
 		.ng-dropdown-panel {
 			border-radius: $border-radius-lg !important;
@@ -47,67 +47,69 @@
 }
 
 ::ng-deep {
-	.text-wrap {
-		font-size: $font-size-base;
-		font-weight: $font-weight-normal;
-	}
-	.ng-dropdown-header {
-		padding: 0.625rem !important;
-		border-bottom: 0 !important;
-	}
-	.ng-placeholder {
-		color: $text-color !important;
-		opacity: 0.4;
-	}
-	.ng-select-container {
-		border: $border-width solid $border-color !important;
-		border-radius: $border-radius-md !important;
-	}
-	.ng-dropdown-panel {
-		margin-top: 0.25rem !important;
-		border: $border-width solid $border-color !important;
-		border-radius: $border-radius-md !important;
-		box-shadow: $box-shadow-lg !important;
-		padding: 3px 0 3px 0 !important;
-	}
-	.scroll-host {
-		overflow-y: hidden !important;
-	}
-	.ng-option.ng-option-selected {
-		background-color: rgba($desabled-color, 0.19) !important;
-		font-size: $font-size-base !important;
-		line-height: $line-height-base !important;
-	}
-	.ng-option-marked {
-		background-color: rgba($desabled-color, 0.19) !important;
-	}
-	.ng-clear {
-		font-weight: $font-weight-normal !important;
-		margin-right: 8px !important;
-	}
+	.select-input {
+		.text-wrap {
+			font-size: $font-size-base;
+			font-weight: $font-weight-normal;
+		}
+		.ng-dropdown-header {
+			padding: 0.625rem !important;
+			border-bottom: 0 !important;
+		}
+		.ng-placeholder {
+			color: $text-color !important;
+			opacity: 0.4;
+		}
+		.ng-select-container {
+			border: $border-width solid $border-color !important;
+			border-radius: $border-radius-md !important;
+		}
+		.ng-dropdown-panel {
+			margin-top: 0.25rem !important;
+			border: $border-width solid $border-color !important;
+			border-radius: $border-radius-md !important;
+			box-shadow: $box-shadow-lg !important;
+			padding: 3px 0 3px 0 !important;
+		}
+		.scroll-host {
+			overflow-y: hidden !important;
+		}
+		.ng-option.ng-option-selected {
+			background-color: rgba($desabled-color, 0.19) !important;
+			font-size: $font-size-base !important;
+			line-height: $line-height-base !important;
+		}
+		.ng-option-marked {
+			background-color: rgba($desabled-color, 0.19) !important;
+		}
+		.ng-clear {
+			font-weight: $font-weight-normal !important;
+			margin-right: 8px !important;
+		}
 
-	//tag style
-	.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
-		background: rgba(123, 97, 255, 0.1);
-		border-radius: $border-radius-sm !important;
-		color: var(--primary);
-	}
-	.ng-select.ng-select-multiple .ng-select-container .ng-value-container .text-wrap {
-		font-weight: $font-weight-normal;
-		font-size: $font-size-xs;
-		line-height: 9px;
-		color: var(--primary);
-	}
-	.ng-value-icon {
-		border-right: 0 !important;
-		color: var(--primary);
-	}
-	.ng-clear-wrapper {
-		width: 25px !important;
-		color: $heading-color !important;
-		font-weight: $font-weight-bold !important;
-		display: flex !important;
-		justify-content: center !important;
-		align-items: center !important;
+		//tag style
+		.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+			background: rgba(123, 97, 255, 0.1);
+			border-radius: $border-radius-sm !important;
+			color: var(--primary);
+		}
+		.ng-select.ng-select-multiple .ng-select-container .ng-value-container .text-wrap {
+			font-weight: $font-weight-normal;
+			font-size: $font-size-xs;
+			line-height: 9px;
+			color: var(--primary);
+		}
+		.ng-value-icon {
+			border-right: 0 !important;
+			color: var(--primary);
+		}
+		.ng-clear-wrapper {
+			width: 25px !important;
+			color: $heading-color !important;
+			font-weight: $font-weight-bold !important;
+			display: flex !important;
+			justify-content: center !important;
+			align-items: center !important;
+		}
 	}
 }

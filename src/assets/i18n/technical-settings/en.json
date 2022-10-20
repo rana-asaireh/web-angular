@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "uncheck_notify_candidate_checkbox" : "Uncheck notify candidate checkbox",
         "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
         "offer_letters_settings" : "Offer Letters Settings",
         "prevent_salary_range_in_offer_latters" : "Prevent out of range salaries",
@@ -97,6 +98,9 @@
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "company_name":"Company Name",
         "company_website":"Company Website",
-        "hide_salary_scale": "Hide salary scale for hiring manager"
+        "hide_salary_scale": "Hide salary scale for hiring manager",
+        "default_number_of_vacancies":"Default Number Of Vacancies",
+        "edit_job_on_publish": "Recruiter can edit job on publish",
+        "enable_visibility_of_contract_type": "Enable Contract Type"
     }
 }

@@ -41,10 +41,11 @@
 			<ng-template #searchBox ng-header-tmp>
 				<div class="input-group" [formGroup]="form">
 					<input
-						[formControlName]="input['key']"
+						[formControl]="searchBar"
 						[placeholder]="'others.search' | translate"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
+						(ngModelChange)="searched({ term: $event })"
 					/>
 					<div
 						class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"
@@ -153,11 +154,11 @@
 			<ng-template #searchBox ng-header-tmp>
 				<div class="input-group" [formGroup]="form">
 					<input
-						[formControlName]="input['key']"
-						(search)="searched($event)"
+						[formControl]="searchBar"
 						[placeholder]="'others.search' | translate"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
+						(ngModelChange)="searched({ term: $event })"
 					/>
 					<div
 						class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"
@@ -183,82 +184,6 @@
 			</ng-template>
 		</ng-select>
 	</div>
-</div>
-
-<!-- for options with image -->
-<div class="input-group" *ngIf="input?.config?.withImage">
-	<ng-select
-		#select
-		class="select-input w-100"
-		[ngClass]="[
-			input.config?.ngSelectInputSize || '',
-			field?.invalid && (field?.dirty || field?.touched)
-				? 'is-invalid'
-				: field?.valid && field?.touched
-				? 'is-valid'
-				: ''
-		]"
-		bindLabel="value"
-		bindValue="key"
-		[items]="input.options || []"
-		[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
-		[multiple]="input?.config?.multiple"
-		[clearable]="input?.config?.canClearAll !== false"
-		[placeholder]="
-			input['placeholder']
-				? input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
-					: (input['placeholder'] | translate)
-				: input?.config?.translationsPrefix
-				? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-				: (input['label'] | translate)
-		"
-		[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
-		[selectableGroup]="true"
-		[searchable]="input?.config?.isSearchable"
-		[readonly]="input?.config?.isDisabled"
-		[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
-		[addTag]="input?.config?.addTag"
-		(change)="changed($event)"
-		(search)="searched($event)"
-		(remove)="removed($event)"
-		(clear)="cleared($event)"
-		(open)="opened($event)"
-		(add)="addTag.emit($event)"
-		[markFirst]="!input?.config?.addTag"
-	>
-		<ng-template #searchBox ng-header-tmp>
-			<div class="input-group" [formGroup]="form">
-				<input
-					[formControlName]="input['key']"
-					(search)="searched($event)"
-					[placeholder]="'others.search' | translate"
-					class="search-box form-control shadow-none position-relative"
-					type="text"
-				/>
-				<div
-					class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"
-				>
-					<span>
-						<i class="ri-search-2-line"></i>
-					</span>
-				</div>
-			</div>
-		</ng-template>
-		<ng-option
-			*ngFor="let option of input.options"
-			[value]="option.key"
-			[disabled]="
-				option.disabled ||
-				(input.config?.allOption?._id &&
-					input.config?.multiple &&
-					form?.value[input.key]?.includes(input.config?.allOption?._id))
-			"
-		>
-			<ng-container [ngTemplateOutlet]="ngSelectOptionLabel" [ngTemplateOutletContext]="{ $implicit: option }">
-			</ng-container>
-		</ng-option>
-	</ng-select>
 </div>
 
 <ng-template #ngSelectOptionLabel let-option>

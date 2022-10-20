@@ -1,14 +1,11 @@
 @import 'src/app/styles/variables.scss';
 
 .form-control {
-	border-radius: 0 !important;
-	border-left: 0 !important;
-	border-right: 0 !important;
-	text-align: center !important;
+	//TODO:: to be updated to var*/
 	color: rgba($text-color, 0.4);
-}
-.form-control:disabled {
-	background: transparent !important;
+	&:disabled {
+		background: transparent !important;
+	}
 }
 .input-group-prepend .input-group-text {
 	border-radius: $border-radius-md 0 0 $border-radius-md !important;

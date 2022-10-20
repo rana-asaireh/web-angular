@@ -1,5 +1,7 @@
 {
     "others": {
+        "save_for_later" : "حفظ لوقت لاحق",
+        "submit_form" : "إرسال النموذج",
         "save_changes": "حفظ التغييرات",
         "change_photo": "تغيير الصورة",
         "remove_photo": "حذف الصورة",

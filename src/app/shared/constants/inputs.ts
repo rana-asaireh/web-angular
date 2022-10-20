@@ -129,6 +129,7 @@ export enum DROPDOWN_VALUES {
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
+	CONTRACT_TYPES = 'contract_type',
 }
 
 export const REMINDERS_LIST = [
