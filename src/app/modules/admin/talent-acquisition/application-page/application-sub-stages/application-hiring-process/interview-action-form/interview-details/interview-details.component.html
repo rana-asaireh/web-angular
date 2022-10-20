@@ -2,18 +2,23 @@
 	<label
 		class="col-sm-6 col-xl-4"
 		[ngClass]="{
-			'mb-4': (interview && interview.slots && interview.slots.length > 1) || false
+			'mb-4':
+				(interview &&
+					interview.slots &&
+					interview.slots.length > 1 &&
+					!interview?.details?.response?.accepted) ||
+				false
 		}"
 	>
 		{{ 'talent_acquisition.interview_date_and_time' | translate }}:
 	</label>
 	<hyr-button
-		*ngIf="interview.slots.length > 1"
+		*ngIf="!interview?.details?.response?.accepted && interview.slots.length > 1"
 		(clicked)="openTimeDetailsForInterview(interview)"
 		label="talent_acquisition.open_interview_date_time"
 	></hyr-button>
-	<div class="col-sm-6 mb-2" *ngIf="interview.slots.length === 1">
-		{{ interview.slots[0].time | localizedDate: 'd MMM, y  h:mm a':'GMT' + timeZoneOffset }}
+	<div class="col-sm-6 mb-2" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
+		{{ interview.details.time | localizedDate: 'd MMM, y  h:mm a':'GMT' + timeZoneOffset }}
 	</div>
 </div>
 <div class="row">

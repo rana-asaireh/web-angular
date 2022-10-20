@@ -1,3 +1,8 @@
+@import '../variables.scss';
 .bg-transparent {
 	background-color: transparent;
+}
+
+.bg-light {
+	background-color: $light-bg;
 }

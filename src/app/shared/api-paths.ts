@@ -282,6 +282,14 @@ export const apiPaths = {
 				delete: environment.apiPath + '/hospitals/{id}?type={type}',
 				update: environment.apiPath + '/hospitals/{id}?type={type}',
 			},
+			contract_types: {
+				list: environment.apiPath + '/contract-types?type={type}',
+				get: environment.apiPath + '/contract-types/{id}?type={type}',
+				find: environment.apiPath + '/contract-types?type={type}',
+				create: environment.apiPath + '/contract-types?type={type}',
+				delete: environment.apiPath + '/contract-types/{id}?type={type}',
+				update: environment.apiPath + '/contract-types/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -430,7 +438,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
-			getPublicSharedOffer: environment.apiPath + '/job-offer/{id}',
+			getPublicSharedAction: environment.apiPath + '/public-action/{id}',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',

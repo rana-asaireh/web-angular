@@ -41,6 +41,7 @@ export class JobPostFieldService {
 		'assessmentTestForCandidates',
 		'jobQuestionsGroups',
 		'salaryCurrency',
+		'contract_type',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [

@@ -9,6 +9,8 @@
         "only": "Only",
         "files_max_size": "files with max size of 15 MB",
         "confirmation": "Confirmation",
+        "save_for_later" : "Save for later",
+        "submit_form" : "Submit form",
         "at": "at",
         "take_action_on_interview": "Accept / Reject interview",
         "accept": "Accept",
@@ -113,6 +115,7 @@
         "or": "Or",
         "advanced_filter": "Advanced Filter",
         "present": "Present",
-        "all_documents":"All documents"
+        "all_documents":"All documents",
+        "notification" :"Notification"
     }
 }

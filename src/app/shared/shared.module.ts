@@ -101,6 +101,7 @@ import { PrimaryCardWrapperComponent } from './components/hyr-ui/components/prim
 import { PaginationComponent } from './components/hyr-ui/components/pagination/pagination.component';
 import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
+import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
 
 const components = [
 	PrimarySpinnerComponent,
@@ -189,6 +190,7 @@ const components = [
 	FormTopSectionComponent,
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
+	OffcanvasWrapperComponent,
 ];
 
 @NgModule({

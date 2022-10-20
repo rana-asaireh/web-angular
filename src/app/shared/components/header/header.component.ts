@@ -9,8 +9,8 @@ import { Notification } from '@shared/models/notification.model';
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	isAuthenticated = false;
 	isNotificationPanelShown = false;
+	isAuthenticated = false;
 	unseenNotificationsCount = 0;
 
 	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}
@@ -18,6 +18,10 @@ export class HeaderComponent implements OnInit {
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
 		this.loadNotificationsPermissions();
+	}
+
+	notificationPanelShown(value: boolean): void {
+		this.isNotificationPanelShown = value;
 	}
 
 	loadNotificationsPermissions(): void {

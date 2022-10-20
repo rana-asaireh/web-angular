@@ -193,6 +193,7 @@ export interface Applicant {
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
+	approver?: JobSeeker;
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;

@@ -13,6 +13,7 @@ import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -104,22 +105,14 @@ export class BulkFeedbackModalComponent implements OnInit {
 		],
 	};
 
-	notifyCandidate: DynamicInput = {
-		key: 'notify_candidate',
-		label: 'talent_acquisition.notify_candidate',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: true,
-
-		config: {
-			hideTopLabel: true,
-		},
-	};
+	notifyCandidate: DynamicInput | undefined;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
+		private webSiteSettingsServise: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -127,6 +120,24 @@ export class BulkFeedbackModalComponent implements OnInit {
 		this.getDestinationStages();
 		this.ref.detectChanges();
 		this.selectionCriteriaChanged();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.webSiteSettingsServise.websiteSettingsObservable$.subscribe(settings => {
+			this.initNotifyCandidateInput(!settings.notify_candidate);
+		});
+	}
+	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
+		this.notifyCandidate = {
+			key: 'notify_candidate',
+			label: 'talent_acquisition.notify_candidate',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: notifyCandidateValue,
+			config: {
+				hideTopLabel: true,
+			},
+		};
 	}
 
 	// get destination stages to move to
