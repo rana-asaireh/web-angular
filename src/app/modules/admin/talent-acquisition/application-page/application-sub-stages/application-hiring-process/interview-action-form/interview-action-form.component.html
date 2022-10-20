@@ -77,12 +77,15 @@
 				{{ 'talent_acquisition.number_of_selected_interviewees' | translate }} {{ selectedInterviewees }}
 			</p>
 		</div>
-		<div class="row" [ngClass]="{ 'col-12': activeInterview, 'col-md-6': !activeInterview }">
+		<div
+			class="row"
+			[ngClass]="{ 'col-12': interviewsHistory.length > 1, 'col-md-6': interviewsHistory.length <= 1 }"
+		>
 			<hyr-form-input
 				[input]="interviewersDropdown"
 				[form]="interviewForm"
 				class="mb-3 w-100 px-0"
-				[ngClass]="{ 'col-12': !activeInterview, 'col-sm-6': activeInterview }"
+				[ngClass]="{ 'col-12': interviewsHistory.length <= 1, 'col-sm-6': interviewsHistory.length > 1 }"
 				(dropdownCleared)="interviewersDropdownCleared()"
 				(dropDownSearch)="interviewersDropdownSearched($event)"
 				(dropdownChanged)="interviewersDropdownChanged()"

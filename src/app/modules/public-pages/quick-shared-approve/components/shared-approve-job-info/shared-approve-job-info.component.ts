@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { Router } from '@angular/router';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
@@ -11,11 +10,7 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 export class SharedApproveJobInfoComponent {
 	@Input() jobPost!: JobPostGETModel;
 
-	constructor(private router: Router, private translateFieldService: TranslateFieldService) {}
-
-	navigateToJobDetailsPage(): void {
-		this.router.navigate([`/admin/man-power-plan/job-details/${this.jobPost._id}`]);
-	}
+	constructor(private translateFieldService: TranslateFieldService) {}
 
 	getFieldTranslation(item: any): string {
 		return this.translateFieldService.translateField(item, 'name');

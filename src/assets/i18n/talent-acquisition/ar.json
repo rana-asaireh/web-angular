@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "interview_has_been_canceled" : "تم إلغاء المقابلة",
+        "interview_invitation":"دعوة للمقابلة",
+        "interview_has_been_rescheduled" : "تم إعادة جدولة المقابلة",
+        "interview_has_been_rejected" : "تم رفض المقابلة من قبل {{by}}",
+        "interview_has_been_accepted" : "تم قبول المقابلة من قبل {{by}}",
         "offer_letters_settings" : "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
         "view_approvers" : "عرض المعتمدين",

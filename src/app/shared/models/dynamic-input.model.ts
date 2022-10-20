@@ -7,6 +7,7 @@ export interface DynamicInput {
 	_id?: string;
 	placeholder?: string;
 	key: string;
+	dataSource?: string; // for use it in filling filter options from api
 	label: string;
 	type: string;
 	options?: Option[];
@@ -34,6 +35,8 @@ export interface DynamicInput {
 	searchable?: boolean;
 	custom_field_path?: string;
 	is_hospital?: boolean;
+	isShowMore?: boolean;
+	filterConfig?: FilterConfig;
 }
 
 export interface DynamicInputConfigs {
@@ -75,6 +78,8 @@ export interface DynamicInputConfigs {
 	custom_hint_variable?: any;
 	icon?: string;
 	is_birth_date?: boolean;
+	cachedOptions?: Option[];
+	disableAddTag?: boolean;
 }
 
 export interface Validations {
@@ -97,6 +102,8 @@ export interface Option {
 	disabled?: boolean;
 	with_comment?: boolean;
 	with_checkbox?: boolean;
+	secondary_label?: string | number;
+	filterConfig?: FilterConfig;
 }
 
 export interface Dependency {
@@ -113,4 +120,21 @@ export interface SearchEvent {
 		term: string;
 	};
 	input: InputBase;
+}
+
+export interface FilterConfig {
+	/* Hide filter sections or options using website setting keys for example
+	Performance measurement takes two fields to show the section so we pass in
+	['internal_database','performance_measurement_enabled']
+	if both values are true the section will appear on the filter
+	if one of them is false section will be hidden from the filter.*/
+	dependsOnWebsiteSettingKeys?: string[];
+	/* Important this property is used to make the filter check
+	dependsOnWebsiteSettingsKeys property on the filter
+	if not passed as true the filter will not check for
+	website settings value and will always show the section/options
+	*/
+	checkForWebsiteSettingKeys?: boolean;
+	min?: number;
+	max?: number;
 }

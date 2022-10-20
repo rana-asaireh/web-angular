@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "interview_invitation" : "Interview Invitation",
+        "interview_has_been_canceled" : "Interview has been canceled",  
+        "interview_has_been_rescheduled" : "Interview has been rescheduled",
+        "interview_has_been_rejected" : "Interview has been rejected by {{by}}",
+        "interview_has_been_accepted" : "Interview has been accepted by {{by}}",
         "the_salary_is_out_of_the_salary_scale" :"The salary is out of the salary scale range",
         "view_approvers" : "View Approvers",
         "evaluation_results" : "Evaluation Results",

@@ -4,12 +4,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { JobsComponent } from './jobs.component';
-import { AllJobsComponent } from './all-jobs/all-jobs.component';
 import { JobListItemComponent } from './job-list-item/job-list-item.component';
 import { SharedModule } from '@shared/shared.module';
 import { JobDetailsComponent } from './job-details/job-details.component';
 import { NgbCollapseModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
-import { MyJobsComponent } from './my-jobs/my-jobs.component';
 import { MyJobItemComponent } from './my-jobs/my-job-item/my-job-item.component';
 import { MyJobsStatisticsComponent } from './my-jobs/my-jobs-statistics/my-jobs-statistics.component';
 import { MyJobSelectedStageComponent } from './my-jobs/my-job-selected-stage/my-job-selected-stage.component';
@@ -27,10 +25,8 @@ import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage
 @NgModule({
 	declarations: [
 		JobsComponent,
-		AllJobsComponent,
 		JobListItemComponent,
 		JobDetailsComponent,
-		MyJobsComponent,
 		MyJobItemComponent,
 		MyJobsStatisticsComponent,
 		MyJobSelectedStageComponent,
@@ -54,6 +50,6 @@ import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage
 		TalentAcquisitionModule,
 		AnalyticsModule,
 	],
-	exports: [JobListItemComponent, AllJobsComponent],
+	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent],
 })
 export class JobsModule {}
