@@ -32,7 +32,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		key: 'numberOfQuestions',
 		label: '',
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 			min: 1,
 		},
 		value: 1,

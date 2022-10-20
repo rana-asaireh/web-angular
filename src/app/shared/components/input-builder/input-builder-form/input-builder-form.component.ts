@@ -329,7 +329,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			config: {
 				hideTopLabel: true,
 				rows: 1,
-				isReadOnly: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
+				isDisabled: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
 			},
 		});
 

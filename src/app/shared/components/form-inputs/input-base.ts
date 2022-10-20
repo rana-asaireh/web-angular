@@ -1,4 +1,13 @@
-import { inputGroupSize, selectInputSize, textInputSize } from '@shared/models/ui.model';
+import { fileUpload } from '@shared/models/file-upload.model';
+import {
+	datePickerSize,
+	dateType,
+	direction,
+	inputGroupSize,
+	ngSelectInputSize,
+	selectInputSize,
+	textInputSize,
+} from '@shared/models/ui.model';
 
 export interface FormInputConfig<T> {
 	value?: T;
@@ -16,8 +25,14 @@ export interface FormInputConfig<T> {
 	custom_hint_variable?: any;
 	textInputSize?: textInputSize;
 	selectInputSize?: selectInputSize;
+	ngSelectInputSize?: ngSelectInputSize;
 	inputGroupSize?: inputGroupSize;
+	datePickerSize?: datePickerSize;
 	isDisabled?: boolean;
+	direction?: direction;
+	fileUploadType?: fileUpload;
+	isSwitch?: boolean;
+	dateType?: dateType;
 }
 
 export class InputBase<T = {}> {

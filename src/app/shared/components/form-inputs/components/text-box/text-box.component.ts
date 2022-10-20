@@ -211,4 +211,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		this.form.controls[this.input.key]?.setValue(event.item);
 		this.onChange();
 	}
+
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }

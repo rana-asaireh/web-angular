@@ -200,7 +200,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				can_assign_recruiter: this.unit?.can_assign_recruiter,
 			});
 			if (this.level?.config) {
-				this.level.config.isReadOnly = true;
+				this.level.config.isDisabled = true;
 			}
 			this.onLevelChanged({ id: this.unit?.level });
 		}

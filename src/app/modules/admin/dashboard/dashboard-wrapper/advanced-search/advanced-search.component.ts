@@ -44,7 +44,7 @@ export class AdvancedSearchComponent implements OnInit {
 		label: 'dashboard.by_user',
 		config: {
 			isSearchable: true,
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	country: InputBase<string> = new Dropdown({
@@ -134,7 +134,7 @@ export class AdvancedSearchComponent implements OnInit {
 			this.orgStructure,
 		]);
 		if (this.byUser.config) {
-			this.byUser.config.isReadOnly =
+			this.byUser.config.isDisabled =
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
 				!this.currentUserService.isSuperAdmin() &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL);

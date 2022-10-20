@@ -25,7 +25,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 			required: true,
 		},
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 

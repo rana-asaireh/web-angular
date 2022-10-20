@@ -49,7 +49,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 		config: {
-			isReadOnly: true,
+			isDisabled: true,
 		},
 	});
 

@@ -88,7 +88,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	routingDocInput = new Dropdown({
@@ -97,7 +97,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	salaryToBeOffer = new TextBox({
@@ -118,7 +118,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		key: 'benefitsInput',
 		label: '',
 		config: {
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	showYearlyBenefits = new Checkbox({
@@ -130,7 +130,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
-			isReadOnly: false,
+			isDisabled: false,
 		},
 	});
 	generateInCandidateCurrency: DynamicInput = {

@@ -3,6 +3,7 @@
 	[class.ng-appearance-outline]="appearance === 'outline'"
 	[class.ng-has-value]="hasValue"
 	class="ng-select-container"
+	[class.fit-height-content]="multiple"
 >
 	<div class="ng-value-container">
 		<div class="ng-placeholder">{{ placeholder }}</div>
@@ -14,8 +15,8 @@
 				*ngFor="let item of selectedItems; trackBy: trackByOption"
 			>
 				<ng-template #defaultLabelTemplate>
-					<span class="ng-value-icon left" (click)="unselect(item)" aria-hidden="true">×</span>
 					<span class="ng-value-label" [ngItemLabel]="checkValue(item.label)" [escape]="escapeHTML"></span>
+					<span class="ng-value-icon left" (click)="unselect(item)" aria-hidden="true">×</span>
 				</ng-template>
 
 				<ng-template
@@ -69,10 +70,10 @@
 	</ng-container>
 
 	<span class="ng-clear-wrapper" *ngIf="canShowClear(selectedItems)" title="{{ clearAllText }}">
-		<span class="ng-clear" aria-hidden="true">×</span>
+		<span class="ng-clear fs-24" aria-hidden="true">×</span>
 	</span>
-	<span class="ng-arrow-wrapper">
-		<span class="ng-arrow"></span>
+	<span class="ng-arrow-wrapper fs-24 d-flex justify-content-center align-items-center">
+		<span class="ri-arrow-down-s-line"></span>
 	</span>
 </div>
 
