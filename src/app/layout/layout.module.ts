@@ -23,6 +23,6 @@ import { AuthLayoutComponent } from './public-pages-layout/auth-layout/auth-layo
 		UserSettingsLayoutComponent,
 		AuthLayoutComponent,
 	],
-	imports: [CommonModule, RouterModule, AuthModule, SharedModule],
+	imports: [CommonModule, RouterModule, SharedModule],
 })
 export class LayoutModule {}
