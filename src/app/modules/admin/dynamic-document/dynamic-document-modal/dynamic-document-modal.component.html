@@ -3,8 +3,8 @@
 		<div class="w-100 p-1" id="dynamic-document" [innerHTML]="dynamicDocument?.content || '' | safeHtml"></div>
 
 		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="saveDocument()" *ngIf="!readOnly" label="others.save"></hyr-button>
-			<hyr-button (clicked)="saveDocument(true)" *ngIf="!readOnly" label="others.submit_pdf"></hyr-button>
+			<hyr-button (clicked)="saveDocument()" *ngIf="!readOnly" label="others.save_for_later"></hyr-button>
+			<hyr-button (clicked)="saveDocument(true)" *ngIf="!readOnly" label="others.submit_form"></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

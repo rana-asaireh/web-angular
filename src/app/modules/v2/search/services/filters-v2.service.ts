@@ -60,6 +60,10 @@ export class FiltersV2Service {
 						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					) {
 						field.options = this.getElasticFieldOptions({ elasticData: searchData, field });
+						field.config = {
+							...field.config,
+							disableAddTag: true,
+						};
 					}
 
 					if (
@@ -80,6 +84,15 @@ export class FiltersV2Service {
 							};
 						}
 					}
+					if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+						field.config = {
+							...field.config,
+							min: +(field.validations?.min ?? SLIDER_INITIAL_VALUES.MIN),
+							max: +(field.validations?.max ?? SLIDER_INITIAL_VALUES.MAX),
+						};
+					} else {
+						delete field.validations;
+					}
 				});
 				return searchableFields;
 			}),
@@ -87,7 +100,7 @@ export class FiltersV2Service {
 	}
 
 	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
-		if (!data.elasticData.aggregations) {
+		if (!data.elasticData.aggregations?.[data.field.key]?.buckets) {
 			return [];
 		}
 		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {

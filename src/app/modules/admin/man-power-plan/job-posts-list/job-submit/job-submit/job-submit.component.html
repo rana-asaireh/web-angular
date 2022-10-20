@@ -36,7 +36,13 @@
 	<hyr-button
 		*ngIf="!isCopy"
 		(clicked)="submitJobForm()"
-		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
+		[label]="
+			requestJob
+				? 'man_power_plan.save_and_request_job'
+				: isPublish
+				? 'man_power_plan.save_and_publish_job'
+				: 'man_power_plan.save_job'
+		"
 		[loading]="loading"
 		[disabled]="loading"
 	>

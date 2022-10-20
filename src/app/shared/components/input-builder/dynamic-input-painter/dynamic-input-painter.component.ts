@@ -280,7 +280,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						multiple: this.inputData.multiple,
 						isSearchable: true,
-						addTag: this.inputData.multiple,
+						addTag: this.inputData.multiple && !this.inputData.config?.disableAddTag,
 						customTagHint: this.inputData.multiple ? 'others.press_enter_to_add' : '',
 						canClearAll: this.inputData.multiple ? false : true,
 						...this.inputData?.config,

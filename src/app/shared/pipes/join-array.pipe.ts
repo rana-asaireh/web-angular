@@ -6,9 +6,9 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class JoinArrayPipe implements PipeTransform {
 	constructor() {}
 
-	transform(data: any[]): string {
+	transform(data: any[], key = 'job_post', seperator = ' | '): string {
 		if (data?.length) {
-			return data.map(item => item.job_post).join(' | ');
+			return data.map(item => item[key]).join(seperator);
 		}
 		return '';
 	}

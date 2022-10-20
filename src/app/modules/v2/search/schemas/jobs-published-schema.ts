@@ -67,6 +67,22 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'contract_type',
+				label: 'contract_type',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
+					checkForWebsiteSettingKeys: true,
+				},
+			},
 		] as DynamicInput[],
 	},
 	{
