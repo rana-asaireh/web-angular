@@ -4,27 +4,29 @@
 	border-color: var(--primary);
 	background-color: var(--primary);
 }
-
-.custom-switch .custom-control-input:checked ~ .custom-control-label::after {
-	background-color: var(--primary);
-}
-.switch.custom-control-input:checked ~ .switch.custom-control-label::before {
-	background-color: $white;
-	left: calc(-2.25rem + -4px);
-}
-
-.custom-switch .custom-control-label::before {
-	left: -2.25rem;
-	width: 2rem;
-	top: 0.11rem;
-}
-
-.custom-switch .custom-control-label::after {
-	width: calc(1rem - 5px);
-	height: calc(1rem - 5px);
-}
-
-.switch.custom-control-input[disabled] ~ .switch.custom-control-label::before,
-.switch.custom-control-input:disabled ~ .switch.custom-control-label::before {
-	background-color: rgba($text-color, 0.1) !important;
+.custom-switch {
+	.custom-control-input:checked ~ .custom-control-label::after {
+		background-color: var(--primary);
+	}
+	.custom-control-label {
+		&::before {
+			left: -2.25rem;
+			width: 2rem;
+			top: 0.11rem;
+		}
+		&::after {
+			width: calc(1rem - 5px);
+			height: calc(1rem - 5px);
+		}
+	}
+	.switch {
+		&.custom-control-input[disabled] ~ .switch.custom-control-label::before,
+		&.custom-control-input:disabled ~ .switch.custom-control-label::before {
+			background-color: rgba($text-color, 0.1) !important;
+		}
+		&.custom-control-input:checked ~ .switch.custom-control-label::before {
+			background-color: $white;
+			left: calc(-2.25rem + -4px);
+		}
+	}
 }

@@ -1,7 +1,7 @@
 @import './variables.scss';
 
 body {
-	color: $text-color;
+	color: var(--text-color);
 }
 
 //make long dialogs scroll work

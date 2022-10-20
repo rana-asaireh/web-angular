@@ -3,36 +3,22 @@
 		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 		[formGroup]="form"
 	>
-		<div *ngIf="input.config?.isSwitch">
-			<div class="custom-control custom-switch">
-				<input
-					type="checkbox"
-					[disabled]="input.config?.isDisabled || form.disabled"
-					class="switch custom-control-input"
-					[id]="input['key']"
-					[value]="input['value']"
-					(change)="inputChanged()"
-				/>
-				<label class="switch custom-control-label fs-16" [for]="input['key']">
-					{{ input['label'] | translate }}
-				</label>
-			</div>
-		</div>
-		<div *ngIf="!input.config?.isSwitch" class="custom-control custom-checkbox">
+		<div class="custom-control" [ngClass]="input.config?.isSwitch ? 'custom-switch' : ''">
 			<input
-				class="custom-control-input"
 				type="checkbox"
-				ngbButton
-				[formControlName]="input['key']"
+				[disabled]="input.config?.isDisabled || form.disabled"
+				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+				class="custom-control-input"
 				[id]="input['key']"
 				[value]="input['value']"
 				(change)="inputChanged()"
-				[disabled]="input.config?.isDisabled || form.disabled"
 			/>
-			<label class="custom-control-label fs-16" [for]="input['key']" ngbButtonLabel>
-				<span>
-					{{ (input.config?.placeHolder | translate) || (input['label'] | translate) }}
-				</span>
+			<label
+				class="custom-control-label fs-16"
+				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+				[for]="input['key']"
+			>
+				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
 			</label>
 		</div>
 	</div>
@@ -40,95 +26,73 @@
 
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
-	<div [formGroup]="form">
-		<div class="custom-control custom-checkbox">
-			<input
-				class="custom-control-input"
-				type="checkbox"
-				[formControlName]="controlName"
-				[id]="input['key']"
-				(change)="inputChanged()"
-				[value]="input['value']"
-			/>
-			<label class="custom-control-label fs-16" [for]="input['key']">
-				<i>
-					{{ input.config?.icon }}
-				</i>
-				<span class="text-truncate">
-					{{ input['label'] | translate }}
-				</span>
-			</label>
-		</div>
+	<div class="custom-control custom-checkbox" [formGroup]="form">
+		<input
+			class="custom-control-input"
+			type="checkbox"
+			[formControlName]="controlName"
+			[id]="input['key']"
+			(change)="inputChanged()"
+			[value]="input['value']"
+		/>
+		<label class="custom-control-label fs-16" [for]="input['key']">
+			<i>
+				{{ input.config?.icon }}
+			</i>
+			<span class="text-truncate">
+				{{ input['label'] | translate }}
+			</span>
+		</label>
 	</div>
 </div>
 
 <!--for group pf related set of checkboxes -->
-<div *ngIf="input.config?.values && input.config?.values.length">
+<div
+	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+	[formGroup]="form"
+	*ngIf="input.config?.values && input.config?.values.length"
+>
+	<!-- Default switch -->
 	<div
-		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
-		[formGroup]="form"
+		class="custom-control"
+		[ngClass]="input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox'"
+		*ngFor="let checkBox of input.config?.values"
 	>
-		<!-- Default switch -->
-		<div *ngIf="input.config?.isSwitch">
-			<div class="custom-control custom-switch" *ngFor="let checkBox of input.config?.values">
-				<input
-					type="checkbox"
-					class="switch custom-control-input"
-					[disabled]="input.config?.isDisabled || form.disabled"
-					(change)="onCheckboxChange($event)"
-					[name]="checkBox['key']"
-					[id]="checkBox['key']"
-					[value]="checkBox['value']"
-					[checked]="selectedCheckboxes.includes(checkBox.value)"
-				/>
-				<label class="switch custom-control-label fs-16" [for]="checkBox['key']">
-					<ng-container
-						[ngTemplateOutlet]="checkboxLabel"
-						[ngTemplateOutletContext]="{ $implicit: checkBox }"
-					>
-					</ng-container>
-				</label>
-			</div>
-		</div>
-		<div *ngIf="!input.config?.isSwitch">
-			<div class="custom-control custom-checkbox" *ngFor="let checkBox of input.config?.values">
-				<input
-					class="custom-control-input"
-					[disabled]="input.config?.isDisabled || form.disabled"
-					(change)="onCheckboxChange($event)"
-					type="checkbox"
-					[name]="checkBox['key']"
-					[id]="checkBox['key']"
-					[value]="checkBox['value']"
-					[checked]="selectedCheckboxes.includes(checkBox.value)"
-				/>
-				<label class="custom-control-label fs-16" [for]="checkBox['key']">
-					<ng-container
-						[ngTemplateOutlet]="checkboxLabel"
-						[ngTemplateOutletContext]="{ $implicit: checkBox }"
-					>
-					</ng-container>
-				</label>
-			</div>
-		</div>
+		<input
+			type="checkbox"
+			class="custom-control-input"
+			[disabled]="input.config?.isDisabled || form.disabled"
+			(change)="onCheckboxChange($event)"
+			[name]="checkBox['key']"
+			[id]="checkBox['key']"
+			[value]="checkBox['value']"
+			[checked]="selectedCheckboxes.includes(checkBox.value)"
+			[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+		/>
+		<label
+			class="custom-control-label fs-16"
+			[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+			[for]="checkBox['key']"
+		>
+			<ng-container [ngTemplateOutlet]="checkboxLabel" [ngTemplateOutletContext]="{ $implicit: checkBox }">
+			</ng-container>
+		</label>
 	</div>
 </div>
 
 <ng-template #checkboxLabel let-checkBox>
-	<span>
-		<span *ngIf="input?.config?.translationsPrefix">
-			{{
-				(checkBox.label
-					? input?.config?.translationsPrefix + '.' + checkBox.label
-					: input?.config?.translationsPrefix + '.' + checkBox.value
-				) | translate
-			}}
-		</span>
-		<span *ngIf="!input?.config?.translationsPrefix">
-			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
-		</span>
-		<span *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
-			({{ checkBox.secondary_label | translate }})
-		</span>
+	<span *ngIf="input?.config?.translationsPrefix">
+		{{
+			(checkBox.label
+				? input?.config?.translationsPrefix + '.' + checkBox.label
+				: input?.config?.translationsPrefix + '.' + checkBox.value
+			) | translate
+		}}
+	</span>
+	<span *ngIf="!input?.config?.translationsPrefix">
+		{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
+	</span>
+	<span *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
+		({{ checkBox.secondary_label | translate }})
 	</span>
 </ng-template>
