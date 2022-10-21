@@ -52,5 +52,6 @@ export class ThemeService {
 		document.documentElement.style.setProperty(COLORS.headings, themeData.heading_color);
 		document.documentElement.style.setProperty(COLORS.bodyColor, themeData.text_color);
 		document.documentElement.style.setProperty(COLORS.primary100, this.setColor(themeData.primary_color, 0.1));
+		document.documentElement.style.setProperty(COLORS.primary300, this.setColor(themeData.primary_color, 0.3));
 	}
 }

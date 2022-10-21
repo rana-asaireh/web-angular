@@ -1,4 +1,24 @@
 @import 'src/app/styles/variables';
+
+.btn {
+	&:hover:not(.disabled) {
+		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
+	}
+	&:focus {
+		box-shadow: none;
+	}
+	&:disabled {
+		color: var(--text);
+		background-color: var(--primary-100);
+		border-color: var(--primary-100);
+	}
+	&:active:not(.disabled) {
+		-moz-transform: scale(0.97);
+		-webkit-transform: scale(0.97);
+		-o-transform: scale(0.97);
+	}
+}
+
 .rounded-circle {
 	width: 32px;
 	height: 32px;
@@ -15,19 +35,7 @@
 	border-color: transparent;
 	padding: 0 !important;
 }
-.btn {
-	&:hover {
-		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
-	}
-	&:focus {
-		box-shadow: none;
-	}
-	&:disabled {
-		color: var(--text);
-		background-color: var(--primary-100);
-		border-color: var(--primary-100);
-	}
-}
+
 .btn-outline-primary {
 	&:hover,
 	&:active,
@@ -90,7 +98,6 @@
 .btn-md {
 	height: 2.2rem;
 	padding: 0.625rem 1rem;
-	font-size: 0.75rem;
 }
 .btn-lg {
 	height: 2.7rem;
@@ -103,11 +110,25 @@
 	color: #ffffff;
 	background-color: var(--primary);
 	border-color: var(--primary);
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		color: var(--primary);
+		background-color: var(--primary);
+	}
 }
 .btn-secondary {
 	color: var(--primary);
-	background-color: var(--primary-100);
-	border-color: var(--primary-100);
+	background-color: var(--primary-300);
+	border: none;
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		color: var(--primary);
+		background-color: var(--primary-300);
+	}
 }
 .btn-danger {
 	color: #ffffff;
