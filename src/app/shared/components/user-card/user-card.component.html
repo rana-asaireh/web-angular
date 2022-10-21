@@ -21,14 +21,14 @@
 
 	<div class="d-inline-block" ngbDropdown>
 		<button class="btn btn-link mr-2 drop" id="dropdownManual" ngbDropdownToggle></button>
-		<div class="p-2 drop-menu" ngbDropdownMenu aria-labelledby="dropdownManual">
+		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="dropdownManual">
 			<button
 				ngbDropdownItem
 				class="d-flex flex-row align-items-center px-0"
 				*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 				[routerLink]="currentUserService.getUserDefaultPage()"
 			>
-				<i class="ri-briefcase-4-fill fs-16 px-2"></i>
+				<i class="ri-home-3-line fs-16 px-2"></i>
 				<span class="fs-16 px-2">{{ 'others.to_the_system' | translate }}</span>
 			</button>
 			<button
@@ -48,11 +48,11 @@
 				"
 				routerLink="/user-settings/change-password"
 			>
-				<i class="ri-briefcase-4-fill fs-16 px-2"></i>
+				<i class="ri-settings-4-line fs-16 px-2"></i>
 				<span class="fs-16 text-body px-2">{{ 'others.settings' | translate }}</span>
 			</button>
 			<button ngbDropdownItem class="fs-16 d-flex flex-row align-items-center px-0" (click)="logout()">
-				<i class="ri-briefcase-4-fill px-2"></i>
+				<i class="ri-logout-circle-line px-2"></i>
 				<span class="fs-16 text-body px-2">{{ 'others.sign_out' | translate }}</span>
 			</button>
 		</div>

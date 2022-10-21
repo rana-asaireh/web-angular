@@ -4,6 +4,10 @@ body {
 	color: var(--text-color);
 }
 
+.page-body-content {
+	margin-top: 85px;
+}
+
 //make long dialogs scroll work
 .modal-dialog-centered.modal-dialog-scrollable {
 	flex-direction: row !important;
@@ -33,7 +37,7 @@ body {
 	opacity: 0.4 !important;
 }
 .form-control:disabled {
-	background: rgba($desabled-color, 0.19) !important;
+	background: rgba($light-bg2, 0.19) !important;
 }
 .form-control-lg {
 	border-radius: $border-radius-lg !important;

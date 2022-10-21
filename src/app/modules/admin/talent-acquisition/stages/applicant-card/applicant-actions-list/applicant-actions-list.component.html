@@ -4,6 +4,7 @@
 			*ngIf="item.isAllowed"
 			[icon]="item.icon"
 			[disabled]="!item.isAllowed"
+			type="btn-secondary"
 			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
 			[ngbTooltip]="item.title | translate"
 		></hyr-button>
