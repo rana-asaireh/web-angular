@@ -1,4 +1,4 @@
-<div class="row justify-content-center px-md-4 py-md-5">
+<div class="row justify-content-center py-md-5">
 	<div class="col-sm-12 col-md-7 p-2 p-sm-5">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
@@ -12,7 +12,7 @@
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
-	<div class="external-pages-form col-sm-12 col-md-5 p-2 p-sm-5">
+	<div class="col-sm-12 col-md-5 px-3 py-5">
 		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" [formGroup]="form">
 			<div class="mt-4">
 				<span>{{ 'reset_multi_factor_authentication.new_code' | translate }}</span>

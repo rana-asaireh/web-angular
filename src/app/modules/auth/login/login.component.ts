@@ -119,10 +119,10 @@ export class LoginComponent implements OnInit {
 				this.loadFacebookScript(facebookProvider);
 			}
 
-			//const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
-			// if (ssoProvider) {
-			// 	this.initializeSSO(ssoProvider);
-			// }
+			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
+			if (ssoProvider) {
+				this.initializeSSO(ssoProvider);
+			}
 			this.loginProviders = data;
 		});
 	}

@@ -78,10 +78,3 @@ body {
 	color: $text-color;
 	opacity: 0.4;
 }
-
-// for external pages(login, reset, ...etc.)
-@media screen and (min-width: 768px) {
-	.external-pages-form {
-		padding-right: 3rem !important;
-	}
-}
