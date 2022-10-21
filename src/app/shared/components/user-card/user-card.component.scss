@@ -15,7 +15,8 @@
 	color: $black;
 }
 .drop-menu {
-	margin-top: 20px !important;
+	margin-top: 25px !important;
+	min-width: 200px;
 }
 
 ::ng-deep {

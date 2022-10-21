@@ -20,9 +20,10 @@ $border-color: #e5e5e5;
 $heading-color: $gray-700;
 $danger-color: $red;
 $success-color: $green;
-$desabled-color: rgb(206, 211, 234);
-$transparent: transparent;
 $light-bg: #ecf0f4e1;
+$light-bg2: rgb(206, 211, 234);
+$transparent: transparent;
+
 $theme-colors: () !default;
 
 $theme-colors: map-merge(
