@@ -222,3 +222,6 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'Residant Visa - Non Transferable',
 	CITIZEN: 'Citizen',
 };
+export const INPUT_STYLE_TYPES = {
+	FILTER_STYLE: 'Filter Style',
+};

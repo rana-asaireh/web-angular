@@ -28,16 +28,22 @@
 		</hyr-stages-list>
 	</div>
 
-	<div class="col-lg-3">
-		<hyr-search-schema-builder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="jobsStagesSchema"
-			[isSearchInputVisible]="isSearchInputVisible"
-			(resetSearch)="searchReset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
-	</div>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="jobsStagesSchema"
+				[isSearchInputVisible]="isSearchInputVisible"
+				(resetSearch)="searchReset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
 
 	<div *ngIf="!applicantsList" class="col-lg-9">
 		<hyr-spinner></hyr-spinner>
@@ -45,6 +51,22 @@
 
 	<div class="col-lg-9" *ngIf="applicantsList">
 		<div class="mb-3">
+			<div class="d-flex">
+				<hyr-search-input
+					[formGroup]="searchInputFormGroup"
+					[inputSchema]="inputSchema"
+					[inputValue]="searchInputValue"
+					(submitSearch)="searchSubmit($event)"
+					(resetSearch)="searchReset($event)"
+				></hyr-search-input>
+				<hyr-button
+					label="fields_list.filter"
+					icon="ri-filter-line"
+					(clicked)="isFilterShown = true"
+					class="align-self-end"
+				>
+				</hyr-button>
+			</div>
 			<hyr-applicants-top-bar
 				[isLoading]="isLoading"
 				[jobId]="jobId"

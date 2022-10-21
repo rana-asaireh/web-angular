@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { EXTENDED_INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_STYLE_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -10,13 +10,17 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 	templateUrl: './filters-v2.component.html',
 	styleUrls: ['./filters-v2.component.scss'],
 })
-export class FiltersV2Component {
+export class FiltersV2Component implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 
 	constructor(private filtersV2Service: FiltersV2Service) {}
-
+	ngOnInit() {
+		if (this.searchData.config) {
+			this.searchData.config.inputStyle = INPUT_STYLE_TYPES.FILTER_STYLE;
+		}
+	}
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
 		this.filtersV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });

@@ -1,14 +1,19 @@
-<div class="offcanvas-container" (click)="offcanvasClicked.emit()" [ngClass]="isCanvasOpen ? 'open' : ''">
+<div class="offcanvas-container" (click)="clicked($event)" [ngClass]="isCanvasOpen ? 'open' : ''">
 	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isCanvasOpen ? 'open' : ''">
 		<div class="offcanvas-header p-3 d-flex justify-content-between">
 			<h5 class="fs-18">
 				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
 			</h5>
 			<div class="offcanvas-close">
-				<hyr-button curve="rounded-circle" type="btn-light" icon="ri-close-line fs-24"></hyr-button>
+				<hyr-button
+					curve="rounded-circle"
+					type="btn-light"
+					icon="ri-close-line fs-24"
+					(clicked)="offcanvasClicked.emit()"
+				></hyr-button>
 			</div>
 		</div>
-		<div class="p-0 overflow-auto">
+		<div class="p-4 overflow-auto">
 			<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 		</div>
 	</aside>

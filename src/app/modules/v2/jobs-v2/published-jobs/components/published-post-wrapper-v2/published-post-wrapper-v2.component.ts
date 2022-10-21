@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -13,6 +13,8 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-published-post-wrapper-v2',
@@ -27,6 +29,25 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	jobsPublishedSchema = jobsPublishedSchema;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
+	inputSchema: InputBase = {
+		value: '',
+		controlType: CONTROLLER_TYPES.TEXTBOX,
+		key: JOB_POST_GENERAL.TERM,
+		label: '',
+		placeholder: 'fields_list.search',
+		validation: {},
+		type: '',
+		options: [],
+		config: {},
+	};
+
+	searchInputFormGroup = new FormGroup({
+		term: new FormControl(''),
+	});
+
+	searchInputValue = '';
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -98,5 +119,12 @@ export class PublishedPostWrapperV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	searchSubmit(event: FormGroup): void {
+		if (!this.searchInputValue || this.searchInputValue === '') {
+			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
+		}
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 }

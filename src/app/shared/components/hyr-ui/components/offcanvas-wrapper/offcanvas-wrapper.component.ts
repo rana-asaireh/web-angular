@@ -13,4 +13,9 @@ export class OffcanvasWrapperComponent {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 
 	constructor() {}
+	clicked($event: MouseEvent) {
+		if (($event.target as HTMLElement)?.classList.contains('offcanvas-container')) {
+			this.offcanvasClicked.emit();
+		}
+	}
 }

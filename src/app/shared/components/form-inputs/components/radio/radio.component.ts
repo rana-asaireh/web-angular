@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
+import { INPUT_STYLE_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-radio',
@@ -15,7 +16,7 @@ export class RadioComponent implements OnChanges {
 	@Input() controlName: any;
 	// this is used to make sure we always get a unique id for the radio buttons
 	id = Date.now();
-
+	inputStylesTypes = INPUT_STYLE_TYPES;
 	constructor() {
 		this.input = {
 			value: '',

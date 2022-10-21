@@ -27,6 +27,8 @@ export class AllJobsV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	allJobsSchema = allJobsSchema;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,

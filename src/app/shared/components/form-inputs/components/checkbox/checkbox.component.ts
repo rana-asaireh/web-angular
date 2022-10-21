@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
-
+import { INPUT_STYLE_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-checkbox',
 	templateUrl: './checkbox.component.html',
@@ -17,6 +17,7 @@ export class CheckboxComponent implements OnChanges {
 	imageLoadError = false;
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
+	inputStylesTypes = INPUT_STYLE_TYPES;
 	encodeURIComponent = encodeURIComponent;
 
 	constructor() {

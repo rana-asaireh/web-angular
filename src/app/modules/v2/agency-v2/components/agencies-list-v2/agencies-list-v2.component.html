@@ -1,14 +1,21 @@
 <div class="row mx-n1">
-	<div class="col-md-4 col-lg-3 p-1">
-		<hyr-search-schema-builder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="agenciesSchema"
-			[isSearchInputVisible]="true"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
-	</div>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="agenciesSchema"
+				[isSearchInputVisible]="true"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+
 	<div class="col-md-8 col-lg-9 p-1">
 		<div class="d-md-flex justify-content-between border-bottom py-2">
 			<h6 class="py-2 mb-3 font-weight-bold">{{ 'agency.all_agencies' | translate }}</h6>
@@ -22,6 +29,13 @@
 					[hideInputSearch]="true"
 				></hyr-search-bar>
 				<hyr-button label="agency.add_new_agency" (clicked)="showAddNewAgencyModal()" *ngIf="canCreate">
+				</hyr-button>
+				<hyr-button
+					label="fields_list.filter"
+					icon="ri-filter-line"
+					(clicked)="isFilterShown = true"
+					class="ml-1"
+				>
 				</hyr-button>
 			</div>
 		</div>
