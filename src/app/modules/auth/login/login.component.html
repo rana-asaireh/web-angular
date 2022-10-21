@@ -2,10 +2,16 @@
 	<div class="col-sm-12 col-md-7 p-2 p-sm-5">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
-				<h1 class="font-weight-bolder fs-48">Hi!</h1>
-				<h1 class="font-weight-bolder fs-48">Welcome back to <span class="text-primary">HYRRD!</span></h1>
+				<h1 class="font-weight-bolder fs-48">{{ 'login.hi' | translate }}</h1>
+				<h1 class="font-weight-bolder fs-48">
+					{{ 'login.welcome_bake' | translate }}
+					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
+				</h1>
 				<span class="fs-18 mt-3"
-					>If you don’t have an account, you can <span class="text-primary">Register here!</span></span
+					>{{ 'login.login_note' | translate }}
+					<span routerLink="/auth/signup" class="text-primary cursor-pointer">{{
+						'login.register_here' | translate
+					}}</span></span
 				>
 			</ng-template>
 		</hyr-auth-info-section>
@@ -18,7 +24,7 @@
 			<div class="mt-4">
 				<div class="d-flex justify-content-between mb-2">
 					<span>{{ 'login.password' | translate }} <sup class="fs-14 text-danger">*</sup></span>
-					<a routerLink="/auth/forget-password/password" id="forget-password">
+					<a routerLink="/auth/forget-password/password" id="forget-password" class="text-decoration-primary">
 						<span class="fs-16 text-primary">{{ 'login.forget_password' | translate }}</span>
 					</a>
 				</div>
@@ -27,7 +33,7 @@
 			</div>
 			<div class="d-flex flex-row justify-content-between align-items-center mt-3 mb-4">
 				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="d-flex flex-column">
+				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-primary">
 					<span class="fs-16 text-primary">{{ 'login.reset_multi_factor_code' | translate }}</span>
 				</a>
 			</div>
@@ -46,12 +52,6 @@
 					{{ 'login.or_continue_with' | translate }}
 				</span>
 			</div>
-
-			<div
-				class="login-divider w-100"
-				attr.data-label="{{ 'others.or' | translate }}"
-				*ngIf="loginProviders.length"
-			></div>
 			<div class="social-buttons d-flex justify-content-between mt-5" *ngIf="loginProviders.length">
 				<button
 					*ngFor="let loginProvider of loginProviders"

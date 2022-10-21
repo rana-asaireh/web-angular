@@ -28,6 +28,7 @@ export class ForgetPasswordComponent implements OnInit {
 		emailType: '',
 		email: '',
 	};
+	PASSWORD = EXTERNAL_PAGES_CONSTANTS.PASSWORD;
 	forgetWhat = '';
 
 	constructor(
@@ -68,7 +69,6 @@ export class ForgetPasswordComponent implements OnInit {
 		this.isLoading = true;
 		this.formSubmittedSuccessfully = false;
 		this.errorMsg = '';
-
 		this.authService.forgetPassword({ email, token, emailType }).subscribe(
 			() => {
 				this.isLoading = false;

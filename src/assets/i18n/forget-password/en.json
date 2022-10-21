@@ -1,5 +1,11 @@
 {
     "forget_password": {
+        "dont_worry": "Don’t worry, it happens.",
+        "reset_your": "Reset your",
+        "password": "password",
+        "mfa": "multi-factor",
+        "here": "here",
+        "forget_pass_note": "Please enter the address associated with your account.",
         "forget_password": "Forget Password",
         "your_email": "Your Email",
         "email_sent_to_you": "An Email has been sent to you to reset your password.",

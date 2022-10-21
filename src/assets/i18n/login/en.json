@@ -1,5 +1,10 @@
 {
 "login": {
+    "hi": "Hi!",
+    "welcome_bake": "Welcome back to",
+    "hyrdd": "HYRRD!",
+    "login_note": "If you don’t have an account, you can",
+    "register_here": "Register here!",
     "email": "Email Address",
     "email_placeholder": "you@example.com",
     "or_continue_with": "or continu with",

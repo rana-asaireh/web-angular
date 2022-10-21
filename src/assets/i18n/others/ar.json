@@ -1,5 +1,9 @@
 {
     "others": {
+        "check_your_email": "افحص بريدك لإعادة تعيين",
+        "sent_email": "هناك بريد تم إرساله",
+        "email_example": "you@example.com",
+        "instructions": "مع التعليمات لإعادة تعيين",
         "save_for_later" : "حفظ لوقت لاحق",
         "submit_form" : "إرسال النموذج",
         "save_changes": "حفظ التغييرات",

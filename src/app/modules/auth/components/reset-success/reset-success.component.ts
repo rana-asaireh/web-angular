@@ -9,6 +9,7 @@ import { EXTERNAL_PAGES_CONSTANTS } from '@shared/constants/general';
 })
 export class ResetSuccessComponent implements OnInit {
 	successMsg = '';
+	PASSWORD = EXTERNAL_PAGES_CONSTANTS.PASSWORD;
 
 	constructor(private route: ActivatedRoute, private router: Router) {}
 

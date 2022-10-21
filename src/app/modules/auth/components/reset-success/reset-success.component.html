@@ -4,12 +4,24 @@
 			<ng-template #infoSectionTemplate>
 				<i class="ri-checkbox-circle-line mb-3 text-success"></i>
 				<h1 class="font-weight-bolder fs-48">
-					Check your email for resetting your <span class="text-primary">{{ successMsg }}.</span>
+					{{ 'others.check_your_email' }}
+					<span class="text-primary">
+						{{
+							successMsg === PASSWORD
+								? ('forget_password.password' | translate)
+								: ('forget_password.mfa' | translate)
+						}}.
+					</span>
 				</h1>
 				<span class="fs-18 mt-3"
-					>An email has been sent to <span class="text-primary">you@example.com</span> with instructions for
-					resetting your {{ successMsg }}.</span
-				>
+					>{{ 'others.sent_email' }} <span class="text-primary">{{ 'others.email_example' }}</span>
+					{{ 'others.instructions' }}
+					{{
+						successMsg === PASSWORD
+							? ('forget_password.password' | translate)
+							: ('forget_password.mfa' | translate)
+					}}.
+				</span>
 				<hyr-button
 					type="btn-primary"
 					label="login.go_home"

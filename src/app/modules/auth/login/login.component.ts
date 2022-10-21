@@ -334,7 +334,7 @@ export class LoginComponent implements OnInit {
 	onSubmit = () => {
 		if (this.form.valid) {
 			this.formData = this.form.value;
-			this.formSubmitted.emit(this.formData);
+			this.loginFormSubmitted(this.formData);
 			this.isLoading = true;
 		}
 	};

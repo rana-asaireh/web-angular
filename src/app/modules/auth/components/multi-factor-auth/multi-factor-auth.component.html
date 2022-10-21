@@ -3,11 +3,47 @@
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<h1 class="font-weight-bolder fs-48">
-					Create a new <span class="text-primary">multi-factor code.</span>
+					{{ 'reset_multi_factor_authentication.creat_a_new' | translate }}
+					<span class="text-primary">{{
+						'reset_multi_factor_authentication.multi_factor_code' | translate
+					}}</span>
 				</h1>
-				<span class="fs-18 mt-3"> Your code must be different from previous used codes.</span>
+				<span class="fs-18 mt-3">{{ 'reset_multi_factor_authentication.mfa_code_note' | translate }}</span>
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
-	<div class="col-sm-12 col-md-5"></div>
+	<div class="external-pages-form col-sm-12 col-md-5 p-2 p-sm-5">
+		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" [formGroup]="form">
+			<div class="mt-4">
+				<span>{{ 'reset_multi_factor_authentication.new_code' | translate }}</span>
+				<div class="mfa-inputs d-flex justify-content-between mt-2">
+					<hyr-dynamic-input-painter
+						*ngFor="let mfaInput of mfaNums.controls; let i = index"
+						formArrayName="mfaInputs"
+						[inputData]="mfaNum"
+						[formGroup]="$any(mfaInput)"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<div class="my-4">
+				<span>{{ 'reset_multi_factor_authentication.confirm_code' | translate }}</span>
+				<div class="mfa-inputs d-flex justify-content-between mt-2">
+					<hyr-dynamic-input-painter
+						*ngFor="let mfaInput of confirmMfaInputs.controls; let i = index"
+						formArrayName="confirmMfaInputs"
+						[inputData]="mfaNum"
+						[formGroup]="$any(mfaInput)"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<hyr-button
+				(clicked)="onSubmit()"
+				label="reset_multi_factor_authentication.reset_mfa_submit_label"
+				id="submit-btn"
+				class="submit-btn"
+				[loading]="isLoading"
+				[disabled]="!form.valid || isLoading || isCodeNotMatched"
+			></hyr-button>
+		</form>
+	</div>
 </div>

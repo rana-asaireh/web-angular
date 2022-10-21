@@ -5,6 +5,7 @@ import { ForgetPasswordComponent } from './forget-password/forget-password.compo
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { SignupFormComponent } from './signup/signup-form/signup-form.component';
 import { ResetSuccessComponent } from './components/reset-success/reset-success.component';
+import { MultiFactorAuthComponent } from './components/multi-factor-auth/multi-factor-auth.component';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
@@ -15,6 +16,7 @@ const routes: Routes = [
 	{ path: 'signup', component: SignupFormComponent },
 	{ path: 'forget-password', component: ForgetPasswordComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
+	{ path: 'reset-mfa', component: MultiFactorAuthComponent }, //TODO: match with backend path (reset-mfa/:id/:token)
 ];
 
 @NgModule({
