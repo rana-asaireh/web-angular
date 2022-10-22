@@ -1,5 +1,9 @@
 {
 "login": {
+    "check_your_email": "Check your email for resetting your",
+    "sent_email": "An email has been sent to",
+    "email_example": "you@example.com",
+    "instructions": "with instructions for resetting your",
     "hi": "Hi!",
     "welcome_bake": "Welcome back to",
     "hyrdd": "HYRRD!",

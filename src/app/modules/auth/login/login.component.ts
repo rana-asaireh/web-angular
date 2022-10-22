@@ -307,24 +307,7 @@ export class LoginComponent implements OnInit {
 		}
 		return false;
 	}
-	// openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
-	// 	const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
-	// 	model.componentInstance.qrCode = data?.userData?.qr_code;
-	// 	model.componentInstance.user = data?.userData?.user;
-	// 	model.componentInstance.action = actions.verifyMultiFactorAuthentication;
-	// 	this.isLoading = false;
-	// 	model.result.then(result => {
-	// 		if (result) {
-	// 			this.setUserData(data.userData, data.rememberMe);
-	// 			if (!data.userData.user.multi_factor_authentication_enabled) {
-	// 				this.currentUser.setMultiFactorAuthentication(true);
-	// 			}
-	// 		}
 
-	// 		return false;
-	// 	});
-	// 	return false;
-	// }
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUser.setUserData(data, rememberMe);
 		this.onLoginPassed();

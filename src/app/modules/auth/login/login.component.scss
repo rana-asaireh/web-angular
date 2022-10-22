@@ -1,26 +1,11 @@
 @import 'src/app/styles/variables';
 
-::ng-deep {
-	.submit-btn {
-		::ng-deep {
-			.btn {
-				width: 100% !important;
-				height: 3rem !important;
-				background-color: var(--primary) !important;
-				border-color: var(--primary) !important;
-				color: $white !important;
-				font-size: $font-size-base !important;
-			}
-		}
-	}
-}
-
 .line-with-text {
 	line-height: 0.1rem;
 	border-color: $light-bg2;
 	margin: 10px 0 20px;
 	span {
-		color: #b6cdcb;
+		color: $half-dark;
 	}
 }
 

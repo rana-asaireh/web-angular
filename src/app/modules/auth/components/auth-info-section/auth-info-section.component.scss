@@ -3,13 +3,13 @@
 .auth-info-section {
 	background-image: url('/assets/images/login/bg-login.png');
 	background-repeat: no-repeat;
-	height: 300px;
+	min-height: 300px;
 }
 
 ::ng-deep {
 	.auth-info-section {
 		h1 {
-			color: $heading-color;
+			color: var(--heading);
 		}
 	}
 }

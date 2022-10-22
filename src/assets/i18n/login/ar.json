@@ -1,5 +1,9 @@
 {
     "login": {
+        "check_your_email": "افحص بريدك لإعادة تعيين",
+        "sent_email": "هناك بريد تم إرساله",
+        "email_example": "you@example.com",
+        "instructions": "مع التعليمات لإعادة تعيين",
         "hi": "مرحبا!",
         "welcome_bake": "مرحبا بك بالعودة إلى",
         "hyrdd": "HYRRD",

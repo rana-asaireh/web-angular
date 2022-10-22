@@ -10,7 +10,7 @@ import { PublicPagesLayoutComponent } from './public-pages-layout/public-pages-l
 import { LandingPageLayoutComponent } from './landing-page-layout/landing-page-layout.component';
 import { TechnicalSettingsLayoutComponent } from './technical-settings-layout/technical-settings-layout.component';
 import { UserSettingsLayoutComponent } from './user-settings-layout/user-settings-layout.component';
-import { AuthLayoutComponent } from './public-pages-layout/auth-layout/auth-layout.component';
+import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
 @NgModule({
 	declarations: [
 		AdminLayoutComponent,

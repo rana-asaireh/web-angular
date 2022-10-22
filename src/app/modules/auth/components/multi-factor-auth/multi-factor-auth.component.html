@@ -1,5 +1,5 @@
-<div class="row justify-content-center py-md-5">
-	<div class="col-sm-12 col-md-7 p-2 p-sm-5">
+<div class="d-flex flex-wrap justify-content-between align-items-center">
+	<div class="col-md-7 p-2">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<h1 class="font-weight-bolder fs-48">
@@ -12,7 +12,7 @@
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
-	<div class="col-sm-12 col-md-5 px-3 py-4">
+	<div class="col-md-5 py-3 px-0">
 		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" [formGroup]="form">
 			<div class="mt-4">
 				<span>{{ 'reset_multi_factor_authentication.new_code' | translate }}</span>
@@ -43,6 +43,8 @@
 				class="submit-btn"
 				[loading]="isLoading"
 				[disabled]="!form.valid || isLoading || isCodeNotMatched"
+				size="btn-lg"
+				[block]="true"
 			></hyr-button>
 		</form>
 	</div>

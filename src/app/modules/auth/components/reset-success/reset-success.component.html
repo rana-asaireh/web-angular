@@ -1,10 +1,10 @@
-<div class="row justify-content-start py-md-5">
-	<div class="col-sm-12 col-md-8 p-2 p-sm-5">
+<div class="d-flex flex-wrap justify-content-start align-items-center">
+	<div class="col-md-8 p-2">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<i class="ri-checkbox-circle-line mb-3 text-success"></i>
 				<h1 class="font-weight-bolder fs-48">
-					{{ 'others.check_your_email' }}
+					{{ 'login.check_your_email' | translate }}
 					<span class="text-primary">
 						{{
 							successMsg === PASSWORD
@@ -14,8 +14,9 @@
 					</span>
 				</h1>
 				<span class="fs-18 mt-3"
-					>{{ 'others.sent_email' }} <span class="text-primary">{{ 'others.email_example' }}</span>
-					{{ 'others.instructions' }}
+					>{{ 'login.sent_email' | translate }}
+					<span class="text-primary">{{ 'login.email_example' | translate }}</span>
+					{{ 'login.instructions' | translate }}
 					{{
 						successMsg === PASSWORD
 							? ('forget_password.password' | translate)
@@ -27,6 +28,7 @@
 					label="login.go_home"
 					class="go-home-btn mt-5"
 					(clicked)="navigateToAuthPage()"
+					size="btn-lg"
 				></hyr-button>
 			</ng-template>
 		</hyr-auth-info-section>

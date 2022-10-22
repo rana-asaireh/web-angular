@@ -1,5 +1,5 @@
-<div class="row justify-content-between pt-5 pt-lg-0">
-	<div class="col-sm-12 col-md-7 p-2 p-sm-5">
+<div class="d-flex flex-wrap justify-content-between align-items-center">
+	<div class="col-md-7 p-2">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<h1 class="font-weight-bolder fs-48">{{ 'login.hi' | translate }}</h1>
@@ -16,12 +16,12 @@
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
-	<div class="col-sm-12 col-md-5 py-5 px-3">
+	<div class="col-md-5 py-5 px-0">
 		<form class="w-100" (ngSubmit)="onSubmit()" [formGroup]="form">
-			<div class="my-3">
+			<div class="mb-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
 			</div>
-			<div class="mt-4">
+			<div class="mb-4">
 				<div class="d-flex justify-content-between mb-2">
 					<span>{{ 'login.password' | translate }} <sup class="fs-14 text-danger">*</sup></span>
 					<a routerLink="/auth/forget-password/password" id="forget-password" class="text-decoration-primary">
@@ -31,24 +31,26 @@
 
 				<hyr-form-input [input]="password" [form]="form" id="password"></hyr-form-input>
 			</div>
-			<div class="d-flex flex-row justify-content-between align-items-center mt-3 mb-4">
+			<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
 				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
 				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-primary">
 					<span class="fs-16 text-primary">{{ 'login.reset_multi_factor_code' | translate }}</span>
 				</a>
 			</div>
-			<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+			<span class="text-danger fs-11" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
 			<hyr-button
 				(clicked)="onSubmit()"
 				label="login.sign_in"
 				id="submit-btn"
 				class="submit-btn"
+				size="btn-lg"
+				[block]="true"
 				[loading]="isLoading"
 				[disabled]="!form.valid || isLoading"
 			></hyr-button>
 
 			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">
-				<span class="py-0 px-3 bg-white">
+				<span class="px-3 bg-white">
 					{{ 'login.or_continue_with' | translate }}
 				</span>
 			</div>

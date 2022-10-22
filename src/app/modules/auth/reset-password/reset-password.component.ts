@@ -24,7 +24,6 @@ export class ResetPasswordComponent implements OnInit {
 	userId: string | null = '';
 	token: string | null = '';
 	actionType: string | null = '';
-	isMultiFactorAuthenticationUpdated = false;
 	form: FormGroup = new FormGroup({});
 	password: InputBase<string> = new TextBox({
 		key: 'password',

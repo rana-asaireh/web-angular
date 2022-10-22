@@ -5,7 +5,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
 import { AuthService } from '../../auth.service';
-
 @Component({
 	selector: 'hyr-multi-factor-auth',
 	templateUrl: './multi-factor-auth.component.html',
@@ -17,7 +16,6 @@ export class MultiFactorAuthComponent implements OnInit {
 	isCodeNotMatched = false;
 	userId: string | null = '';
 	token: string | null = '';
-
 	mfaNum: DynamicInput = {
 		key: 'mfaNum',
 		label: '',
@@ -39,8 +37,8 @@ export class MultiFactorAuthComponent implements OnInit {
 		// this.token = this.activatedRoute.snapshot.paramMap.get('token');
 		this.authService
 			.resetMultiFactorAuthentication({
-				userId: this.userId,
-				token: this.token,
+				userId: this.userId || '',
+				token: this.token || '',
 			})
 			.subscribe((_: { qr_code: string; user: User }) => {
 				//TODO: this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
@@ -58,6 +56,13 @@ export class MultiFactorAuthComponent implements OnInit {
 				}),
 			),
 		});
+	}
+
+	get mfaNums(): FormArray {
+		return this.form.get('mfaInputs') as FormArray;
+	}
+	get confirmMfaInputs(): FormArray {
+		return this.form.get('confirmMfaInputs') as FormArray;
 	}
 
 	onSubmit(): void {
@@ -87,16 +92,5 @@ export class MultiFactorAuthComponent implements OnInit {
 					},
 				);
 		}
-	}
-
-	get mfaNums(): FormArray {
-		return this.form.get('mfaInputs') as FormArray;
-	}
-	get confirmMfaInputs(): FormArray {
-		return this.form.get('confirmMfaInputs') as FormArray;
-	}
-
-	mfAFormGroup(index: number): FormGroup {
-		return this?.mfaNums?.controls?.[index] as FormGroup;
 	}
 }
