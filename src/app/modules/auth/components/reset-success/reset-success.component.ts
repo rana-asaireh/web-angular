@@ -9,21 +9,11 @@ export class ResetSuccessComponent implements OnInit {
 	@Input() successMsg = '';
 	@Input() successNote = '';
 	@Input() isEmailSent = true;
+	@Input() email = '';
 
 	constructor(private router: Router) {}
 
-	ngOnInit(): void {
-		// const type = this.route.snapshot.paramMap.get('type');
-		// if (type === EXTERNAL_PAGES_CONSTANTS.PASSWORD) {
-		// 	this.successMsg = EXTERNAL_PAGES_CONSTANTS.PASSWORD;
-		// } else if (type === EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR) {
-		// 	this.successMsg = EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR;
-		// } else if (type === EXTERNAL_PAGES_CONSTANTS.PASSWORD_RESETTED) {
-		// 	this.successMsg = EXTERNAL_PAGES_CONSTANTS.PASSWORD_RESETTED;
-		// } else if (type === EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR_RESETTED) {
-		// 	this.successMsg = EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR_RESETTED;
-		// }
-	}
+	ngOnInit(): void {}
 
 	navigateToAuthPage(): void {
 		this.router.navigateByUrl('/auth');
