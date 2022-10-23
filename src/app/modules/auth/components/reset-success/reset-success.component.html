@@ -4,7 +4,7 @@
 			<ng-template #infoSectionTemplate>
 				<i class="ri-checkbox-circle-line mb-3 text-success"></i>
 				<ng-container *ngIf="isEmailSent" [ngTemplateOutlet]="emailTemplate"></ng-container>
-				<ng-container *ngIf="!isEmailSent" [ngTemplateOutlet]="emailTemplate"></ng-container>
+				<ng-container *ngIf="!isEmailSent" [ngTemplateOutlet]="resetTemplate"></ng-container>
 				<hyr-button
 					type="btn-primary"
 					label="login.go_home"
