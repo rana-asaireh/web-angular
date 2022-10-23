@@ -16,6 +16,7 @@ import { CAUSED_BY } from '@shared/constants/stages';
 })
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage?: string;
+	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	emailTemplate: EmailTemplate = {
 		_id: '',
@@ -87,6 +88,13 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			[this.causedBy.key]: CAUSED_BY.APPLICANT,
 		});
 		this.getEmailTemplate();
+		this.checkNotifyCandidateValue();
+	}
+
+	checkNotifyCandidateValue() {
+		if (this.notifyCandidateWebsiteSettings) {
+			this.notifyCandidate = { ...this.notifyCandidate, value: false };
+		}
 	}
 
 	getEmailTemplate(): void {
