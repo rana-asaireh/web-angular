@@ -267,10 +267,10 @@ export class CurrentUserService {
 					return '/job-seeker/profile';
 				} else {
 					if (this.getRegistrationForm()) {
-						return this.showDynamicRegistrationForm() ? '/job-seeker' : '/job-seeker/complete-registration';
+						return this.showDynamicRegistrationForm() ? '/job-seeker' : '/auth/complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
-						return '/job-seeker/registration-forms-list';
+						return '/auth/registration-forms-list';
 					}
 				}
 			case USER_TYPES.AGENCY:

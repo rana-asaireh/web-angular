@@ -66,6 +66,7 @@
 					[loading]="isLoading"
 					[disabled]="!form.valid || isLoading || weakPassword"
 					[block]="true"
+					(clicked)="signupFormSubmitted(form.value)"
 				></hyr-button>
 			</div>
 		</div>
