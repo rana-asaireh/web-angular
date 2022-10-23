@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
@@ -30,7 +31,12 @@ export class MultiFactorAuthComponent implements OnInit {
 		},
 	};
 	qrCode!: string;
-	constructor(private fb: FormBuilder, private authService: AuthService, private activatedRoute: ActivatedRoute) {}
+	constructor(
+		private fb: FormBuilder,
+		private authService: AuthService,
+		private activatedRoute: ActivatedRoute,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		// TODO: To take from path header pack from backend
@@ -74,7 +80,9 @@ export class MultiFactorAuthComponent implements OnInit {
 		for (let i = 0; i < mfaInputs.length; i++) {
 			if (mfaInputs[i].mfaNum !== confirmMfaInputs[i].mfaNum) {
 				this.isCodeNotMatched = true;
-				return;
+				this.toastService.show('reset_multi_factor_authentication.mfa_not_matched', {
+					classname: 'bg-danger text-light',
+				});
 			}
 			mfaCode += mfaInputs[i].mfaNum;
 		}

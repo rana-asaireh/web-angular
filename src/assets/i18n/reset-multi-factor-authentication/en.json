@@ -1,5 +1,6 @@
 {
     "reset_multi_factor_authentication":{
+        "mfa_not_matched": "Your entered code not matched",
         "new_code": "New Code",
         "confirm_code": "Confirm Code",
         "reset_mfa_submit_label": "Reset Multi-factor Code",
