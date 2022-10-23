@@ -88,13 +88,13 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			[this.causedBy.key]: CAUSED_BY.APPLICANT,
 		});
 		this.getEmailTemplate();
-		this.checkNotifyCandidateValue();
+		if (this.notifyCandidateWebsiteSettings) {
+			this.changeNotifyCandidateValue();
+		}
 	}
 
-	checkNotifyCandidateValue() {
-		if (this.notifyCandidateWebsiteSettings) {
-			this.notifyCandidate = { ...this.notifyCandidate, value: false };
-		}
+	changeNotifyCandidateValue() {
+		this.notifyCandidate = { ...this.notifyCandidate, value: false };
 	}
 
 	getEmailTemplate(): void {
