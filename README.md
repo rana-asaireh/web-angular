@@ -1,4 +1,4 @@
-# Master-web
+# Master-web 
 
 ## Git and Branching
 
@@ -25,7 +25,7 @@
 
 ┃ ┃ ┣ 📂page-not-found-layout
 
-┃ ┃ ┗ 📂unauthenticated-layout
+┃ ┃ ┗ 📂unauthenticated-layout 
 
 ┃ ┣ 📂modules
 
