@@ -14,6 +14,9 @@
 	</div>
 	<div class="col-md-5 py-3 px-0">
 		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" [formGroup]="form">
+			<div class="d-flex align-items-center justify-content-center">
+				<img [src]="qrCode" />
+			</div>
 			<div class="mt-4">
 				<span>{{ 'reset_multi_factor_authentication.new_code' | translate }}</span>
 				<div class="mfa-inputs d-flex justify-content-between mt-2">

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
@@ -28,20 +28,25 @@ export class MultiFactorAuthComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-
-	constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {}
+	qrCode!: string;
+	constructor(
+		private fb: FormBuilder,
+		private authService: AuthService,
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
+	) {}
 
 	ngOnInit(): void {
 		// TODO: To take from path header pack from backend
-		// this.userId = this.activatedRoute.snapshot.paramMap.get('id');
-		// this.token = this.activatedRoute.snapshot.paramMap.get('token');
+		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
+		this.token = this.activatedRoute.snapshot.paramMap.get('token');
 		this.authService
 			.resetMultiFactorAuthentication({
 				userId: this.userId || '',
 				token: this.token || '',
 			})
-			.subscribe((_: { qr_code: string; user: User }) => {
-				//TODO: this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
+			.subscribe((response: { qr_code: string; user: User }) => {
+				this.qrCode = response.qr_code;
 			});
 
 		this.form = this.fb.group({
@@ -85,7 +90,7 @@ export class MultiFactorAuthComponent implements OnInit {
 				.subscribe(
 					() => {
 						this.isLoading = false;
-						this.router.navigateByUrl('/reset-success/mfa');
+						this.router.navigateByUrl('/auth/reset-success/mfa');
 					},
 					() => {
 						this.isLoading = false;

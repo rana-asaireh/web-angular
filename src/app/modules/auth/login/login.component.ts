@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -35,7 +35,6 @@ export class LoginComponent implements OnInit {
 	errorMsg = '';
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
-	@Output() formSubmitted = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -324,13 +323,13 @@ export class LoginComponent implements OnInit {
 
 	openMfaModal(data: any): void {
 		const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
-		model.componentInstance.qrCode = data?.qrcode;
-		model.componentInstance.user = data?.user;
+		model.componentInstance.qrCode = data?.userData?.qrcode;
+		model.componentInstance.user = data?.userData?.user;
 		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
 		this.isLoading = false;
 		model.result.then(result => {
 			if (result) {
-				this.formSubmitted.emit(this.formData);
+				this.setUserData(data.userData, data.rememberMe);
 				this.isLoading = true;
 			}
 		});
