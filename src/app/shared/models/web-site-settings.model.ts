@@ -71,6 +71,8 @@ export interface WebsiteSettings {
 	edit_job_on_publish: boolean;
 	enable_contract_type: boolean;
 	show_unconfirmed_candidates: boolean;
+	comment_on_request_job: boolean;
+	edit_job_on_request: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
