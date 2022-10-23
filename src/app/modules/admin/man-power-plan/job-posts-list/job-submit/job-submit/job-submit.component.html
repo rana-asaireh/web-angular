@@ -44,7 +44,13 @@
 		type="button"
 		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="submitJobForm()"
-		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
+		[label]="
+			requestJob
+				? 'man_power_plan.save_and_request_job'
+				: isPublish
+				? 'man_power_plan.save_and_publish_job'
+				: 'man_power_plan.save_job'
+		"
 		[loading]="loading"
 		[disabled]="loading"
 	>

@@ -20,7 +20,7 @@ export interface Approvers {
 }
 
 export interface actionStatus {
-	message: string;
+	status: string;
 	by: User;
 	reason: string;
 }
