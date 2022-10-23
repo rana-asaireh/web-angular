@@ -96,7 +96,9 @@
         "default_number_of_vacancies":"العدد الافتراضي للوظائف الشاغرة",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
-        "enable_visibility_of_contract_type": "تفعيل نوع العقد"
-
+        "enable_visibility_of_contract_type": "تفعيل نوع العقد",
+        "hiring_manager_settings":"اعدادات مدير التوظيف",
+        "edit_job_on_request":"تفعيل تعديل الوظيفة عند الطلب",
+        "comment_on_request_job":"تفعيل التعليق على الوظيفة عند الطلب "
     }
 }
