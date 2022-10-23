@@ -1,28 +1,10 @@
-<div class="d-flex flex-wrap justify-content-start align-items-center">
+<div class="d-flex flex-wrap justify-content-start align-items-center auth-page">
 	<div class="col-md-8 p-2">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<i class="ri-checkbox-circle-line mb-3 text-success"></i>
-				<h1 class="font-weight-bolder fs-48">
-					{{ 'login.check_your_email' | translate }}
-					<span class="text-primary">
-						{{
-							successMsg === PASSWORD
-								? ('forget_password.password' | translate)
-								: ('forget_password.mfa' | translate)
-						}}.
-					</span>
-				</h1>
-				<span class="fs-18 mt-3"
-					>{{ 'login.sent_email' | translate }}
-					<span class="text-primary">{{ 'login.email_example' | translate }}</span>
-					{{ 'login.instructions' | translate }}
-					{{
-						successMsg === PASSWORD
-							? ('forget_password.password' | translate)
-							: ('forget_password.mfa' | translate)
-					}}.
-				</span>
+				<ng-container *ngIf="isEmailSent" [ngTemplateOutlet]="emailTemplate"></ng-container>
+				<ng-container *ngIf="!isEmailSent" [ngTemplateOutlet]="emailTemplate"></ng-container>
 				<hyr-button
 					type="btn-primary"
 					label="login.go_home"
@@ -34,3 +16,25 @@
 		</hyr-auth-info-section>
 	</div>
 </div>
+
+<ng-template #emailTemplate>
+	<h1 class="font-weight-bolder fs-48">
+		{{ 'login.check_your_email' | translate }}
+		<span class="text-primary"> {{ successMsg | translate }}. </span>
+	</h1>
+	<span class="fs-18 mt-3"
+		>{{ 'login.sent_email' | translate }}
+		<span class="text-primary">{{ 'login.email_example' | translate }}</span>
+		{{ 'login.instructions' | translate }}
+		{{ successNote | translate }}.
+	</span>
+</ng-template>
+
+<ng-template #resetTemplate>
+	<h1 class="font-weight-bolder fs-48">
+		{{ successMsg | translate }}
+	</h1>
+	<span class="fs-18 mt-3">
+		{{ successNote | translate }}
+	</span>
+</ng-template>

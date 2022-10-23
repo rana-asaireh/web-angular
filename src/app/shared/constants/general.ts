@@ -148,5 +148,7 @@ export enum JOB_OFFER_LINK_TYPES {
 
 export enum EXTERNAL_PAGES_CONSTANTS {
 	PASSWORD = 'password',
-	MULTIFACTOR = 'multi-factor code',
+	PASSWORD_RESETTED = 'password-resetted',
+	MULTIFACTOR = 'mfa',
+	MULTIFACTOR_RESETTED = 'mfa-resetted',
 }

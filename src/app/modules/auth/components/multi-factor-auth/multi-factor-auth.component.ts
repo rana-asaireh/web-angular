@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
@@ -14,6 +14,7 @@ export class MultiFactorAuthComponent implements OnInit {
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
 	isCodeNotMatched = false;
+	isMfaUpdated = false;
 	userId: string | null = '';
 	token: string | null = '';
 	mfaNum: DynamicInput = {
@@ -29,12 +30,7 @@ export class MultiFactorAuthComponent implements OnInit {
 		},
 	};
 	qrCode!: string;
-	constructor(
-		private fb: FormBuilder,
-		private authService: AuthService,
-		private router: Router,
-		private activatedRoute: ActivatedRoute,
-	) {}
+	constructor(private fb: FormBuilder, private authService: AuthService, private activatedRoute: ActivatedRoute) {}
 
 	ngOnInit(): void {
 		// TODO: To take from path header pack from backend
@@ -90,7 +86,7 @@ export class MultiFactorAuthComponent implements OnInit {
 				.subscribe(
 					() => {
 						this.isLoading = false;
-						this.router.navigateByUrl('/auth/reset-success/mfa');
+						this.isMfaUpdated = true;
 					},
 					() => {
 						this.isLoading = false;
