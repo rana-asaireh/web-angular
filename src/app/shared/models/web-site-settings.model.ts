@@ -62,6 +62,7 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
