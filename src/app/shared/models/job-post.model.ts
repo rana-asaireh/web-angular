@@ -357,3 +357,8 @@ export interface JobPosts {
 	hasPrevPage?: boolean;
 	hasNextPage?: boolean;
 }
+
+export interface ExcelUnit {
+	unit_id: string;
+	admins: string[];
+}

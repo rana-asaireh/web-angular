@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ExcelUnit } from '@shared/models/job-post.model';
 import * as Excel from 'exceljs';
 
 @Injectable({
@@ -29,7 +30,7 @@ export class JobPostImportService {
 		// remove units hearders, + 1 for first heard for counts
 		headers.splice(orgStructureColIndex + 1, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
-		const orgUnits = values
+		const orgUnitsData = values
 			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
 			.filter(item => item);
 		const benefitColIndex = headers.findIndex(col => ['Benefits', 'الفوائد'].includes(col));
@@ -45,8 +46,6 @@ export class JobPostImportService {
 			orgStructure,
 			// here will show orgUnits...
 			recruiters,
-			approvers,
-			hiringManagers,
 			budgeted,
 			numberOfVacancies,
 			jobType,
@@ -89,9 +88,11 @@ export class JobPostImportService {
 			// if you want to add new field, must be added before firstExtraFieldValue
 			...extraValues
 		] = values;
-
-		const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
-		const formatedHiring = hiringManagers && this.getUnitsAdmin(orgUnits, hiringManagers);
+		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
+			orgUnitsData,
+		);
+		// const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
+		// const formatedHiring = hiringManagers && this.getUnitsAdmin(orgUnits, hiringManagers);
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -112,15 +113,15 @@ export class JobPostImportService {
 			basic_details: {
 				title,
 				org_structure: orgStructure,
-				org_structure_units: orgUnits,
+				org_structure_units: orgStructureUnits,
 				recruiters: recruiters
 					? recruiters
 							?.split(',')
 							?.map((recruiter: string) => recruiter?.trim())
 							?.filter(item => item)
 					: undefined,
-				approvers: formatedApprovers || undefined,
-				hiring_managers: formatedHiring || undefined,
+				approvers: approversOrgStructureUnits || undefined,
+				hiring_managers: hiringManagersOrgStructureUnits || undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
@@ -188,15 +189,33 @@ export class JobPostImportService {
 		};
 	}
 
-	getUnitsAdmin(units: string[], admins: string): any[] {
-		return units.map(unit => {
-			return {
-				unit_id: unit,
-				admins: admins
-					?.split(',')
-					?.map(item => item.trim())
-					.filter(item => item),
-			};
-		});
+	getUnitsAdmin(unit: string, admins: string): ExcelUnit {
+		return {
+			unit_id: unit,
+			admins: admins
+				?.split(',')
+				?.map(item => item.trim())
+				.filter(item => item),
+		};
+	}
+	fillUnitsData(
+		data: string[],
+	): {
+		orgStructureUnits: string[];
+		approversOrgStructureUnits: ExcelUnit[];
+		hiringManagersOrgStructureUnits: ExcelUnit[];
+	} {
+		const orgStructureUnits: string[] = [];
+		const approversOrgStructureUnits: ExcelUnit[] = [];
+		const hiringManagersOrgStructureUnits: ExcelUnit[] = [];
+		for (let i = 0; i <= data.length - 3; i += 3) {
+			orgStructureUnits.push(data[i]);
+			approversOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 1]));
+			hiringManagersOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 2]));
+		}
+		console.log(orgStructureUnits);
+		console.log(approversOrgStructureUnits);
+		console.log(hiringManagersOrgStructureUnits);
+		return { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits };
 	}
 }
