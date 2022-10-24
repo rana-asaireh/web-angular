@@ -11,6 +11,7 @@
 		color: var(--text);
 		background-color: var(--primary-100);
 		border-color: var(--primary-100);
+		cursor: not-allowed;
 	}
 	&:active:not(.disabled) {
 		-moz-transform: scale(0.97);
