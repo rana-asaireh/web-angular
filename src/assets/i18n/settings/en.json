@@ -1181,7 +1181,22 @@
         "cc_stakeholders_on_reject": "CC Stakeholders on reject",
         "on_site_candidate_signature": "on-site candidate signature",
         "allowed_joining_days": "Allowed Joining Dates",
-        "is_hospital": "Is Hospital"
+        "is_hospital": "Is Hospital",
+        "templates": {
+            "header": "Stage Templates",
+            "create": "Create new template",
+            "update": "Update Template",
+            "template_created_msg": "New template was created succesfully!",
+            "template_updated_msg": "Template was updated succesfully!",
+            "delete_template_confirmation_title": "Delete template",
+            "delete_template_confirmation_body": "Are you sure you want to delete this template?",
+            "template_delete_successfully": "Template Deleted Successfully",
+            "restore_template_confirmation_title": "Restore template",
+            "restore_template_confirmation_body": "Are you sure you want to restore this template?",
+            "template_restore_successfully": "Template Restored Successfully",
+            "ar_name": "Template name in Arabic",
+            "en_name": "Template name in English"
+        }
     },
     "job_questions": {
         "questionnaire": "Questionnaire",

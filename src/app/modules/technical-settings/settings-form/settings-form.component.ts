@@ -404,6 +404,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	stageTemplatesEnabled: DynamicInput = {
+		key: 'stage_templates_enabled',
+		label: 'technical_settings.stage_templates_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	canSeeAllUploadedDocuments = new Checkbox({
 		key: 'show_candidate_document',
@@ -739,6 +750,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
+			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
@@ -933,6 +945,7 @@ export class SettingsFormComponent implements OnInit {
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
+				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score,
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
