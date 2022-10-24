@@ -37,6 +37,7 @@ $theme-colors: map-merge(
 		'border': $border-color,
 		'links': $links,
 		'gray': $gray,
+		'dark': $gray-700,
 	),
 	$theme-colors
 );

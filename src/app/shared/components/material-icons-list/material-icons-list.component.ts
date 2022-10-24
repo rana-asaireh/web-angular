@@ -8,6 +8,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class MaterialIconsListComponent {
 	@Input() selectedIcon: string | undefined = '';
 	@Output() iconSelected = new EventEmitter<string>();
+	//*TODO: ADD MORE ICONS
 	iconsList = ['ri-home-2-line'];
 
 	constructor() {}

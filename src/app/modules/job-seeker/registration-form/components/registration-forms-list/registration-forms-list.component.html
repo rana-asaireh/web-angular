@@ -1,15 +1,15 @@
 <div
-	class="d-flex flex-column py-5"
+	class="d-flex flex-column justify-content-center h-100 pt-5"
 	*ngIf="
 		((isUserLoggedIn && router.url === '/auth/registration-forms-list') || !isUserLoggedIn) &&
 		registrationFormList?.length
 	"
 >
-	<h4 class="text-left my-4">{{ title | translate }}</h4>
-	<div class="row d-flex flex-wrap">
+	<h4 class="text-left my-4 font-weight-bolder">{{ title | translate }}</h4>
+	<div class="row">
 		<div
 			*ngFor="let form of registrationFormList"
-			class="d-flex flex-column justify-content-center align-items-center form-card col-sm-4 col-md-3"
+			class="d-flex flex-column col-sm-4 col-md-3 justify-content-center align-items-center form-card py-3"
 			[ngStyle]="{
 				'background-image': form.is_background
 					? 'url(' + apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(form.image)) + ')'
@@ -18,7 +18,7 @@
 			[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
 			(click)="registrationFormClicked(router.url, form, !navigatebybutton)"
 		>
-			<hyr-primary-card-wrapper class="py-3 px-sm-0">
+			<hyr-primary-card-wrapper>
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column align-items-center justify-content-center text-color">
 						<div *ngIf="form.image || form.icon">
