@@ -7,6 +7,8 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +19,7 @@ export class InterviewService {
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private authService: AuthService,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
@@ -72,5 +75,48 @@ export class InterviewService {
 				})
 				.catch(() => {});
 		});
+	}
+
+	sendZoomRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+		return new Observable(subscribe =>
+			this.authService.zoomAuth(websiteSettings.zoom_settings.required_fields.client_id).subscribe(
+				code => {
+					this.authService.sendZoomCodeAuth(code).subscribe(
+						(result: {
+							data: {
+								access_token: string;
+								token_type: string;
+								expires_in: number;
+								scope: string;
+							};
+						}) => {
+							subscribe.next(result.data.access_token);
+						},
+					);
+				},
+				error => {
+					this.toastService.show(this.translateService.instant(error), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			),
+		);
+	}
+
+	sendMsRequest(websiteSettings: WebsiteSettings): Observable<{ accessToken: string } | undefined> {
+		return new Observable(subscribe =>
+			this.authService.microsoftAuth(websiteSettings.msteams_settings.required_fields?.client_id).subscribe(
+				(response: { accessToken: string }) => {
+					subscribe.next(response);
+				},
+				error => {
+					this.toastService.show(error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			),
+		);
 	}
 }
