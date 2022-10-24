@@ -766,6 +766,13 @@ export class TalentAcquisitionService {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportApplications, { params });
 	}
 
+	shareInterviewWithApprovers(id: string): Observable<InterviewGETModel> {
+		return this.http.put<InterviewGETModel>(
+			apiPaths.admin.talentAcquisition.shareInterviewWithApprovers.replace('{id}', id),
+			{},
+		);
+	}
+
 	acceptRejectInterview(
 		id: string,
 		data: { status: number; reason: string; approver?: string },

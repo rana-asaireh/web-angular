@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -106,6 +106,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	assessmentForm: FormGroup = new FormGroup({});
 	activeAssessment?: AssessmentSubmission;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
+	canShareInterview = false;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -301,6 +303,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewsHistory = responseData.docs;
 					if (responseData.docs[0]?.active) {
 						this.activeInterview = responseData.docs[0];
+						if (
+							!this.websiteSettings.interview_evaluation_approval_enabled ||
+							!this.activeInterview?.approvers?.length
+						) {
+							this.canShareInterview = false;
+						} else {
+							this.canShareInterview = this.isAllEvaluationsFilled();
+						}
 						this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
 							this.evaluationResults = data;
 						});
@@ -330,7 +340,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					.replace('{next_stage}', this.unsuccessfulStage?.name),
 				{
 					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
 			this.closeModal();
@@ -720,7 +729,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
-			if (this.websiteSettings.interview_evaluation_approval_enabled && this.activeInterview?.approvers?.length) {
+			if (
+				this.websiteSettings.interview_evaluation_approval_enabled &&
+				this.activeInterview?.shared_with_approvers &&
+				this.activeInterview?.approvers?.length
+			) {
 				return !!(
 					this.activeInterview &&
 					this.evaluationResults &&
@@ -729,7 +742,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					)
 				);
 			} else {
-				return !!(this.activeInterview && this.evaluationResults);
+				return !!this.activeInterview && this.isAllEvaluationsFilled();
 			}
 		}
 		return false;
@@ -883,5 +896,35 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			hour: new Date().getHours(),
 			minute: new Date().getMinutes(),
 		});
+	}
+
+	shareWithApprovers(): void {
+		if (this.activeInterview?._id && this.activeInterview?.approvers?.length) {
+			this.talentAcquisitionService.shareInterviewWithApprovers(this.activeInterview?._id).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.interview_shared_with_approvers'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.refreshApplicant.emit({});
+			});
+		}
+	}
+
+	isAllEvaluationsFilled(): boolean {
+		if (this.activeInterview?.evaluation?.length && this.activeInterview?.interviewers?.length) {
+			return (
+				this.activeInterview?.evaluation.filter(
+					(evaluation: Evaluation) =>
+						evaluation.submitted &&
+						this.activeInterview?.interviewers.some(
+							interviewer => interviewer.interviewer._id === evaluation.by?._id,
+						),
+				).length >= this.activeInterview?.interviewers?.length
+			);
+		}
+		return false;
 	}
 }
