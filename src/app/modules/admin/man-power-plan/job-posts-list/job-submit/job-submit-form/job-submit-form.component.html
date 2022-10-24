@@ -499,13 +499,20 @@
 		</div>
 		<div class="d-flex flex-column flex-md-row flex-wrap mt-2">
 			<ng-container *ngFor="let field of selectionCriteria">
-				<hyr-job-post-field
-					*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
-					[formGroup]="form"
-					[field]="field"
-					[ngClass]="field.classes || field.groupClasses || ''"
+				<ng-container
+					*ngIf="
+						field.key !== 'criteriaAgeGroup' ||
+						(field.key === 'criteriaAgeGroup' && form.get('age_group')?.value)
+					"
 				>
-				</hyr-job-post-field>
+					<hyr-job-post-field
+						*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
+						[formGroup]="form"
+						[field]="field"
+						[ngClass]="field.classes || field.groupClasses || ''"
+					>
+					</hyr-job-post-field>
+				</ng-container>
 			</ng-container>
 		</div>
 	</div>

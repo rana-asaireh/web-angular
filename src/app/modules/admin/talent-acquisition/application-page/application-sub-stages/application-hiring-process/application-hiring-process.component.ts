@@ -562,9 +562,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			) {
 				this.interviewService
 					.sendZoomRequest(this.websiteSettings)
-					.subscribe((access_token: string | undefined) => {
-						if (access_token) {
-							formValue.access_token = access_token;
+					.subscribe((accessToken: string | undefined) => {
+						if (accessToken) {
+							formValue.access_token = accessToken;
 							this.submitInviteInterview(formValue);
 						}
 					});
@@ -760,6 +760,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
+		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
 		modalReference.result.then(
 			(rejectionReason: {
 				reason?: string;
