@@ -14,7 +14,6 @@ import { AuthService } from '../../auth.service';
 export class MultiFactorAuthComponent implements OnInit {
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
-	isCodeNotMatched = false;
 	isMfaUpdated = false;
 	userId: string | null = '';
 	token: string | null = '';
@@ -74,12 +73,13 @@ export class MultiFactorAuthComponent implements OnInit {
 
 	onSubmit(): void {
 		let mfaCode = '';
+		let isCodeNotMatched = false;
 		const mfaInputs = this.mfaNums.getRawValue();
 		const confirmMfaInputs = this.confirmMfaInputs.getRawValue();
 
 		for (let i = 0; i < mfaInputs.length; i++) {
 			if (mfaInputs[i].mfaNum !== confirmMfaInputs[i].mfaNum) {
-				this.isCodeNotMatched = true;
+				isCodeNotMatched = true;
 				this.toastService.show('reset_multi_factor_authentication.mfa_not_matched', {
 					classname: 'bg-danger text-light',
 				});
@@ -89,7 +89,7 @@ export class MultiFactorAuthComponent implements OnInit {
 		}
 
 		// sent request to reset mfa
-		if (!this.isCodeNotMatched) {
+		if (!isCodeNotMatched) {
 			this.authService
 				.verifyCode({ formGroup: { multi_factor_authentication_code: mfaCode }, user_id: this.userId || '' })
 				.subscribe(
