@@ -101,6 +101,7 @@
         "hide_salary_scale": "Hide salary scale for hiring manager",
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
-        "enable_visibility_of_contract_type": "Enable Contract Type"
+        "enable_visibility_of_contract_type": "Enable Contract Type",
+        "stage_templates_enabled": "Stage Templates Enabled"
     }
 }

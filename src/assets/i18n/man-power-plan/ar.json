@@ -246,7 +246,7 @@
         "save_and_publish_job": "حفظ ونشر الوظيفة",
         "job_post_published_successfully!": "تم نشر الوظيفة بنجاح!",
         "both":"كلاهما",
-        "contract_type":"نوع العقد"
-
+        "contract_type":"نوع العقد",
+        "stage_template": "قالب المراحل"
     }
 }
