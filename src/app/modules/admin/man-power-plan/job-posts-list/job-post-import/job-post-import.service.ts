@@ -198,6 +198,7 @@ export class JobPostImportService {
 				.filter(item => item),
 		};
 	}
+
 	fillUnitsData(
 		data: string[],
 	): {
@@ -209,13 +210,16 @@ export class JobPostImportService {
 		const approversOrgStructureUnits: ExcelUnit[] = [];
 		const hiringManagersOrgStructureUnits: ExcelUnit[] = [];
 		for (let i = 0; i <= data.length - 3; i += 3) {
-			orgStructureUnits.push(data[i]);
-			approversOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 1]));
-			hiringManagersOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 2]));
+			if (data[i]) {
+				orgStructureUnits.push(data[i]);
+				if (data[i + 1]) {
+					approversOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 1]));
+				}
+				if (data[i + 2]) {
+					hiringManagersOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 2]));
+				}
+			}
 		}
-		console.log(orgStructureUnits);
-		console.log(approversOrgStructureUnits);
-		console.log(hiringManagersOrgStructureUnits);
 		return { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits };
 	}
 }
