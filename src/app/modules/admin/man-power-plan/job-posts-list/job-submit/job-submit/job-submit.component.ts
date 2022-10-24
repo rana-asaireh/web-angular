@@ -26,6 +26,7 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/gene
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -54,6 +55,8 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
+	hiringManagerComment?: string;
+	hideSaveButton = false;
 	isPublish = false;
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -115,6 +118,7 @@ export class JobSubmitComponent implements OnInit {
 									this.isPublish =
 										this.activatedRoute?.snapshot?.queryParams?.publish === 'true' &&
 										websiteSettings.edit_job_on_publish;
+									this.websiteSettings = websiteSettings;
 									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 										response,
 										websiteSettings,
@@ -134,12 +138,28 @@ export class JobSubmitComponent implements OnInit {
 								},
 							);
 						});
+					this.hiringManagerComment = response.comment;
 				});
 			}
 		});
 	}
 
-	submitJobForm(): void {
+	checkForCommentAndSubmitJobForm(): void {
+		if (this.websiteSettings?.comment_on_request_job && !this.hiringManagerComment && this.requestJob) {
+			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
+			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
+			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
+			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job'),
+				(reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel'),
+				reasonModal.result.then((data: { comment: string }) => {
+					this.submitJobForm({ comment: data.comment });
+				});
+		} else {
+			this.submitJobForm();
+		}
+	}
+
+	submitJobForm(extraData?: { comment: string }): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
@@ -151,6 +171,7 @@ export class JobSubmitComponent implements OnInit {
 				return;
 			}
 			const formData = this.form.getRawValue();
+			extraData?.comment ? (formData.comment = extraData.comment) : '';
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
@@ -312,7 +333,7 @@ export class JobSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.doExtraActions().then(() => {
+					this.doExtraActions({ comment: formData.comment }).then(() => {
 						this.activeModal.close();
 					});
 				},
@@ -334,22 +355,24 @@ export class JobSubmitComponent implements OnInit {
 		});
 	}
 
-	doExtraActions(): Promise<any> {
+	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {
 		return new Promise(resolve => {
 			// here we need to check if there is additional actions to be done, like approving
 			if (this.requestJob) {
 				// request job approval
-				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB).subscribe(_ => {
-					resolve({});
-					this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+				this.jobPostListService
+					.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB, { comment: passedDataFromForm?.comment })
+					.subscribe(_ => {
+						resolve({});
+						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 
-					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
-					}, REDIRECT_AFTER_TIME);
-				});
+						setTimeout(() => {
+							this.router.navigate(['/admin/man-power-plan']);
+						}, REDIRECT_AFTER_TIME);
+					});
 			} else if (this.isPublish) {
 				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.PUBLISH_JOB).subscribe(_ => {
 					resolve({});
@@ -446,6 +469,14 @@ export class JobSubmitComponent implements OnInit {
 
 	updateOrgStructureList(orgStructureList: OrgStructure[]): void {
 		this.orgStructureList = orgStructureList;
+	}
+
+	formDisabled($event: { value: boolean }): void {
+		if (this.requestJob) {
+			this.hideSaveButton = false;
+		} else {
+			this.hideSaveButton = $event.value;
+		}
 	}
 
 	openConfirmationModal(title: string): Observable<void> {
