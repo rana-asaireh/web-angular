@@ -51,7 +51,7 @@ export class RegistrationFormsListComponent implements OnInit {
 
 		// from landing page redirect to sign up form
 		if (url === '/') {
-			this.router.navigate(['./auth/jobseeker/signup'], {
+			this.router.navigate(['./auth/signup'], {
 				queryParams: {
 					id: form._id,
 				},
@@ -64,14 +64,8 @@ export class RegistrationFormsListComponent implements OnInit {
 					_id: form._id,
 					dynamic_registration_form: form.dynamic_registration_form,
 				};
-
 				localStorage.setItem('user', JSON.stringify(userData));
-
-				this.router.navigate(['/job-seeker'], {
-					queryParams: {
-						id: form._id,
-					},
-				});
+				this.router.navigate(['/auth/job-seeker']);
 			});
 		}
 	}

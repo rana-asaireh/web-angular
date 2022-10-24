@@ -22,7 +22,7 @@ const routes: Routes = [
 		canActivate: [IsRegistrationCompletedGuard],
 	},
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
-	{ path: 'registration-form', component: RegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
+	{ path: 'job-seeker', component: RegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
 ];
 
 @NgModule({
