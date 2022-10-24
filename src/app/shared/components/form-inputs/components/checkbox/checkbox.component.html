@@ -80,6 +80,7 @@
 	</div>
 </div>
 
+<!-- Filter Style -->
 <div
 	*ngIf="
 		input.config?.values &&
@@ -126,11 +127,13 @@
 						[value]="checkBox['value']"
 						[checked]="selectedCheckboxes.includes(checkBox.value)"
 					/>
-					<ng-container
-						[ngTemplateOutlet]="checkboxLabel"
-						[ngTemplateOutletContext]="{ $implicit: checkBox }"
-					>
-					</ng-container>
+					<label [for]="checkBox['key']">
+						<ng-container
+							[ngTemplateOutlet]="checkboxLabel"
+							[ngTemplateOutletContext]="{ $implicit: checkBox }"
+						>
+						</ng-container>
+					</label>
 					<label class="custom-control-label fs-16 float-right" [for]="checkBox['key']"> </label>
 				</div>
 			</ng-container>

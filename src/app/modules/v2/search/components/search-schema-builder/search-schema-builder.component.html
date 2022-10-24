@@ -43,4 +43,12 @@
 			</ng-container>
 		</div>
 	</form>
+	<hyr-button
+		label="others.reset"
+		(clicked)="reset(formGroup)"
+		[block]="true"
+		size="btn-lg"
+		icon="ri-restart-line"
+		*ngIf="canShowResetButton"
+	></hyr-button>
 </div>

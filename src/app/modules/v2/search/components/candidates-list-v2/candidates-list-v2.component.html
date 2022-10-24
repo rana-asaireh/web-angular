@@ -5,11 +5,10 @@
 			{{ title | translate }}
 		</span>
 		<hyr-search-input
-			[formGroup]="searchInputFormGroup"
-			[inputSchema]="inputSchema"
-			[inputValue]="searchInputValue"
-			(submitSearch)="searchSubmit($event)"
+			[canShowFilter]="true"
+			[canShowsearch]="true"
 			(resetSearch)="reset($event)"
+			(filterClicked)="isFilterShown = true"
 		></hyr-search-input>
 		<div *ngIf="candidates" class="text-headings mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>
@@ -19,17 +18,22 @@
 	<hr />
 	<!-- Search page content -->
 	<div class="row">
-		<div class="col-12 col-lg-3 pl-3">
-			<hyr-search-schema-builder
-				#candidateSearchFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="candidateSearchSchema"
-				[isSearchInputVisible]="false"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</div>
-
+		<hyr-offcanvas-wrapper
+			[offcanvasSchema]="offcanvasSchema"
+			(offcanvasClicked)="isFilterShown = false"
+			[isCanvasOpen]="isFilterShown"
+		>
+			<ng-template #itemTemplate>
+				<hyr-search-schema-builder
+					#candidateSearchFilterBuilder
+					[searchData]="searchData"
+					[withDynamicFilter]="withDynamicFilter"
+					[searchSchema]="candidateSearchSchema"
+					[websiteSettings]="websiteSettings"
+					(resetSearch)="reset($event)"
+				></hyr-search-schema-builder>
+			</ng-template>
+		</hyr-offcanvas-wrapper>
 		<div class="col-12 col-lg-9">
 			<ng-container *ngIf="candidates?.docs?.length">
 				<hyr-candidate-card

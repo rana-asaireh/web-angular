@@ -48,7 +48,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	withDynamicFilter = false;
 	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
 	type = JOBS_TABS.BUDGETED_VACANCIES;
-
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,

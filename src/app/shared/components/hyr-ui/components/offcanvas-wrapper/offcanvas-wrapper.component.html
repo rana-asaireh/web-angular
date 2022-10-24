@@ -1,7 +1,7 @@
 <div class="offcanvas-container" (click)="clicked($event)" [ngClass]="isCanvasOpen ? 'open' : ''">
 	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isCanvasOpen ? 'open' : ''">
-		<div class="offcanvas-header p-3 d-flex justify-content-between">
-			<h5 class="fs-18">
+		<div class="offcanvas-header p-3 d-flex justify-content-between align-items-center">
+			<h5 class="fs-18 m-0">
 				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
 			</h5>
 			<div class="offcanvas-close">

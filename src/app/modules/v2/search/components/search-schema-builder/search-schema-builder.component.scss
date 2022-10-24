@@ -8,4 +8,9 @@
 	height: 3.063rem !important;
 	width: 20.75rem !important;
 	border-radius: 0.375rem !important;
+	text-align: left;
+}
+
+button:focus {
+	outline: 0px !important;
 }

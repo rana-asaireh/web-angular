@@ -9,7 +9,6 @@
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="agenciesSchema"
-				[isSearchInputVisible]="true"
 				(resetSearch)="reset($event)"
 				[websiteSettings]="websiteSettings"
 			></hyr-search-schema-builder>
@@ -18,6 +17,12 @@
 
 	<div class="col-md-8 col-lg-9 p-1">
 		<div class="d-md-flex justify-content-between border-bottom py-2">
+			<hyr-search-input
+				[canShowFilter]="true"
+				[canShowsearch]="true"
+				(filterClicked)="isFilterShown = true"
+				(resetSearch)="reset($event)"
+			></hyr-search-input>
 			<h6 class="py-2 mb-3 font-weight-bold">{{ 'agency.all_agencies' | translate }}</h6>
 			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 				<hyr-search-bar
@@ -29,13 +34,6 @@
 					[hideInputSearch]="true"
 				></hyr-search-bar>
 				<hyr-button label="agency.add_new_agency" (clicked)="showAddNewAgencyModal()" *ngIf="canCreate">
-				</hyr-button>
-				<hyr-button
-					label="fields_list.filter"
-					icon="ri-filter-line"
-					(clicked)="isFilterShown = true"
-					class="ml-1"
-				>
 				</hyr-button>
 			</div>
 		</div>

@@ -10,17 +10,16 @@
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="jobsInterviewsSchema"
 				[websiteSettings]="websiteSettings"
+				[canShowResetButton]="true"
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
 	<div class="col-md-8 col-lg-9">
-		<hyr-button
-			label="fields_list.filter"
-			icon="ri-filter-line"
-			(clicked)="isFilterShown = true"
-			class="align-self-end"
-		>
-		</hyr-button>
+		<hyr-search-input
+			[canShowFilter]="true"
+			[canShowsearch]="false"
+			(filterClicked)="isFilterShown = true"
+		></hyr-search-input>
 		<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		</div>

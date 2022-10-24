@@ -1,5 +1,19 @@
-<form [formGroup]="formGroup" class="d-flex align-items-end">
-	<hyr-form-input [input]="inputSchema" [form]="formGroup" class="w-100"></hyr-form-input>
-	<hyr-button type="btn-outline-primary" (clicked)="submitSearch.emit(formGroup)" icon="ri-search-line"> </hyr-button>
-	<hyr-button type="btn-outline-primary" (clicked)="resetSearch.emit(formGroup)" icon="ri-restart-line"> </hyr-button>
+<form [formGroup]="searchInputFormGroup" class="d-flex align-items-end">
+	<ng-container *ngIf="canShowsearch">
+		<hyr-form-input [input]="inputSchema" [form]="searchInputFormGroup" class="w-100"></hyr-form-input>
+		<hyr-button (clicked)="searchSubmit(searchInputFormGroup)" size="btn-lg" icon="ri-search-line" class="mx-1">
+		</hyr-button>
+		<hyr-button (clicked)="resetSearch.emit(searchInputFormGroup)" size="btn-lg" icon="ri-restart-line">
+		</hyr-button>
+	</ng-container>
+	<hyr-button
+		label="fields_list.filter"
+		icon="ri-filter-line"
+		(clicked)="filterClicked.emit()"
+		size="btn-lg"
+		type="btn-secondary"
+		class="align-self-end ml-3"
+		*ngIf="canShowFilter"
+	>
+	</hyr-button>
 </form>

@@ -9,7 +9,6 @@
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="jobsPublishedSchema"
-				[isSearchInputVisible]="true"
 				(resetSearch)="reset($event)"
 				[websiteSettings]="websiteSettings"
 			></hyr-search-schema-builder>
@@ -20,19 +19,11 @@
 			<span class="text-headings mr-1">{{ postCount }}</span>
 			<span class="text-headings opacity-3">{{ 'man_power_plan.vacancies' | translate }}</span>
 			<hyr-search-input
-				[formGroup]="searchInputFormGroup"
-				[inputSchema]="inputSchema"
-				[inputValue]="searchInputValue"
-				(submitSearch)="searchSubmit($event)"
 				(resetSearch)="reset($event)"
+				[canShowFilter]="true"
+				[canShowsearch]="true"
+				(filterClicked)="isFilterShown = true"
 			></hyr-search-input>
-			<hyr-button
-				label="fields_list.filter"
-				icon="ri-filter-line"
-				(clicked)="isFilterShown = true"
-				class="align-self-end ml-1"
-			>
-			</hyr-button>
 		</div>
 		<div class="w-100">
 			<hyr-no-results-found

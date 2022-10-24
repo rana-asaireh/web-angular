@@ -1,12 +1,11 @@
 <div class="row mx-n1">
 	<div class="col-lg-9 pt-4" *ngIf="applicantsList">
-		<hyr-button
-			label="fields_list.filter"
-			icon="ri-filter-line"
-			(clicked)="isFilterShown = true"
-			class="align-self-end"
-		>
-		</hyr-button>
+		<hyr-search-input
+			[canShowFilter]="true"
+			[canShowsearch]="true"
+			(filterClicked)="isFilterShown = true"
+			(resetSearch)="reset($event)"
+		></hyr-search-input>
 		<hyr-offcanvas-wrapper
 			[offcanvasSchema]="offcanvasSchema"
 			(offcanvasClicked)="isFilterShown = false"
@@ -17,7 +16,6 @@
 					[searchData]="searchData"
 					[withDynamicFilter]="withDynamicFilter"
 					[searchSchema]="sharedApplicantsSchema"
-					[isSearchInputVisible]="true"
 					(resetSearch)="reset($event)"
 					[websiteSettings]="websiteSettings"
 				></hyr-search-schema-builder>

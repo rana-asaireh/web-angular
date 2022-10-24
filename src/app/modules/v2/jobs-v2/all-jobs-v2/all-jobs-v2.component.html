@@ -9,15 +9,19 @@
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="allJobsSchema"
-				[isSearchInputVisible]="true"
 				(resetSearch)="reset($event)"
 				[websiteSettings]="webSiteSettings"
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
 	<div class="col-md-8 col-lg-9">
+		<hyr-search-input
+			[canShowFilter]="true"
+			[canShowsearch]="true"
+			(filterClicked)="isFilterShown = true"
+			(resetSearch)="reset($event)"
+		></hyr-search-input>
 		<div class="row pl-3 py-2">
-			<hyr-button label="fields_list.filter" icon="ri-filter-line" (clicked)="isFilterShown = true"> </hyr-button>
 			<h6 class="ml-3 align-self-end">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		</div>
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">

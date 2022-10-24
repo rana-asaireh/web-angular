@@ -38,9 +38,9 @@
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="jobsStagesSchema"
-				[isSearchInputVisible]="isSearchInputVisible"
 				(resetSearch)="searchReset($event)"
 				[websiteSettings]="websiteSettings"
+				[canShowResetButton]="!isSearchInputVisible"
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
@@ -53,19 +53,11 @@
 		<div class="mb-3">
 			<div class="d-flex">
 				<hyr-search-input
-					[formGroup]="searchInputFormGroup"
-					[inputSchema]="inputSchema"
-					[inputValue]="searchInputValue"
-					(submitSearch)="searchSubmit($event)"
 					(resetSearch)="searchReset($event)"
+					[canShowFilter]="true"
+					[canShowsearch]="isSearchInputVisible"
+					(filterClicked)="isFilterShown = true"
 				></hyr-search-input>
-				<hyr-button
-					label="fields_list.filter"
-					icon="ri-filter-line"
-					(clicked)="isFilterShown = true"
-					class="align-self-end"
-				>
-				</hyr-button>
 			</div>
 			<hyr-applicants-top-bar
 				[isLoading]="isLoading"

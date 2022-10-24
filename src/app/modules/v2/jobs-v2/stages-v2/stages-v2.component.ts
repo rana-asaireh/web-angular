@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
@@ -21,14 +21,13 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
-import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -105,23 +104,6 @@ export class StagesV2Component implements OnInit {
 	lang!: string;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
-	inputSchema: InputBase = {
-		value: '',
-		controlType: CONTROLLER_TYPES.TEXTBOX,
-		key: JOB_POST_GENERAL.TERM,
-		label: '',
-		placeholder: 'fields_list.search',
-		validation: {},
-		type: '',
-		options: [],
-		config: {},
-	};
-
-	searchInputFormGroup = new FormGroup({
-		term: new FormControl(''),
-	});
-
-	searchInputValue = '';
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -451,6 +433,7 @@ export class StagesV2Component implements OnInit {
 	}
 
 	searchReset(event: FormGroup): void {
+		console.log(event);
 		this.filtersV2Service.resetFilters(event);
 		this.reset();
 	}
@@ -623,12 +606,5 @@ export class StagesV2Component implements OnInit {
 		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
 			this.reset();
 		});
-	}
-
-	searchSubmit(event: FormGroup): void {
-		if (!this.searchInputValue || this.searchInputValue === '') {
-			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
-		}
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 }

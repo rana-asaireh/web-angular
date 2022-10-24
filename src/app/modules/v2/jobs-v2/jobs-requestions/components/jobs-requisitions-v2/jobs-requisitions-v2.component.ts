@@ -56,6 +56,8 @@ export class JobsRequisitionsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsRequestionsSchema = jobsRequisitionsSchema;
 	type = JOBS_TABS.JOB_REQUISITIONS;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

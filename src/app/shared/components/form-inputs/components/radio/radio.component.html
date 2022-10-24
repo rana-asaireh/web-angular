@@ -91,15 +91,17 @@
 			(change)="inputChanged(radio.value)"
 			[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
 		/>
-		<ng-container class="fs-14">
-			<span *ngIf="input?.config?.translationsPrefix">
-				{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
-			</span>
-			<span *ngIf="!input?.config?.translationsPrefix">
-				{{ input.label + radio.label | translate }}
-			</span>
-			<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
-		</ng-container>
+		<label [for]="radio.key">
+			<ng-container class="fs-14">
+				<span *ngIf="input?.config?.translationsPrefix">
+					{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
+				</span>
+				<span *ngIf="!input?.config?.translationsPrefix">
+					{{ input.label + radio.label | translate }}
+				</span>
+				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
+			</ng-container>
+		</label>
 		<label
 			class="custom-control-label float-right"
 			[ngClass]="input?.config?.isDisabled ? '' : 'clickable'"
