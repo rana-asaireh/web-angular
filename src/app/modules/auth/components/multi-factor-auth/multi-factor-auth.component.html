@@ -23,6 +23,7 @@
 					<hyr-dynamic-input-painter
 						*ngFor="let mfaInput of mfaNums.controls; let i = index"
 						formArrayName="mfaInputs"
+						class="mfa-input"
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
 					></hyr-dynamic-input-painter>
@@ -34,6 +35,7 @@
 					<hyr-dynamic-input-painter
 						*ngFor="let mfaInput of confirmMfaInputs.controls; let i = index"
 						formArrayName="confirmMfaInputs"
+						class="mfa-input"
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
 					></hyr-dynamic-input-painter>
@@ -45,7 +47,7 @@
 				id="submit-btn"
 				class="submit-btn"
 				[loading]="isLoading"
-				[disabled]="!form.valid || isLoading || isCodeNotMatched"
+				[disabled]="!form.valid || isLoading"
 				size="btn-lg"
 				[block]="true"
 			></hyr-button>

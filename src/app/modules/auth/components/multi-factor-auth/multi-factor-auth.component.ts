@@ -83,6 +83,7 @@ export class MultiFactorAuthComponent implements OnInit {
 				this.toastService.show('reset_multi_factor_authentication.mfa_not_matched', {
 					classname: 'bg-danger text-light',
 				});
+				return;
 			}
 			mfaCode += mfaInputs[i].mfaNum;
 		}

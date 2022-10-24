@@ -16,7 +16,7 @@ const routes: Routes = [
 	{ path: 'signup', component: SignupFormComponent },
 	{ path: 'forget-password', component: ForgetPasswordComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
-	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent }, //TODO: match with backend path (reset-mfa/:id/:token)
+	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent },
 ];
 
 @NgModule({
