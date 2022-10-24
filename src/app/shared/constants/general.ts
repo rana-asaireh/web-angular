@@ -93,6 +93,7 @@ export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+
 export const WILD_REGEX = /.*/;
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
+	SHARE_OFFER: 'share-offer',
 };
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
