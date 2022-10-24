@@ -117,6 +117,11 @@
 	&:not(:disabled):not(.disabled):active:focus {
 		box-shadow: none;
 	}
+	&:active:disabled {
+		color: var(--text);
+		background-color: var(--primary-100);
+		border-color: var(--primary-100);
+	}
 }
 .btn-secondary,
 .btn-secondary:active,
