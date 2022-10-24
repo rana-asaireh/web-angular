@@ -692,6 +692,8 @@
         "contractType_delete":"Contract Types Delete"
     },
     "evaluation_form": {
+        "skip" : "Skip",
+        "this_question_was_not_included" : "This question was not included in the calculation of the total score",
         "select_category": "Select Category",
         "add_new": "Add New",
         "excellent": "Excellent",

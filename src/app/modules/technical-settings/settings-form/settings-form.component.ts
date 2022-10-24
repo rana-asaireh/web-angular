@@ -609,6 +609,18 @@ export class SettingsFormComponent implements OnInit {
 			max: 50,
 		},
 	};
+	allowSkipEvaluationQuestion: DynamicInput = {
+		key: 'allow_skip_evaluation_question',
+		label: 'technical_settings.enable_skip_evaluation_question',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -756,6 +768,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
@@ -963,6 +976,7 @@ export class SettingsFormComponent implements OnInit {
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
+				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -69,6 +69,7 @@ export interface WebsiteSettings {
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
+	allow_skip_evaluation_question: boolean;
 	notify_candidate: boolean;
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;

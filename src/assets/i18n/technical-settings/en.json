@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",
         "uncheck_notify_candidate_checkbox" : "Uncheck notify candidate checkbox",
         "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
         "offer_letters_settings" : "Offer Letters Settings",

@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_skip_evaluation_question" : "تفعيل القدرة على تخطي سؤال التقييم",
         "uncheck_notify_candidate_checkbox" : "إلغاء تحديد مربع الاختيار إعلام المرشح",
         "enable_visibility_of_organization_structure_units" : "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings" : "إعدادات خطابات العرض",
