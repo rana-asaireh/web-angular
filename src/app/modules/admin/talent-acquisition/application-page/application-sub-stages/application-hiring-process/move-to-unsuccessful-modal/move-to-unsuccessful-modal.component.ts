@@ -17,6 +17,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage?: string;
+	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
 	modalSchema: ModalWrapper = {
@@ -93,6 +94,13 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			[this.causedBy.key]: CAUSED_BY.APPLICANT,
 		});
 		this.getEmailTemplate();
+		if (this.notifyCandidateWebsiteSettings) {
+			this.changeNotifyCandidateValue();
+		}
+	}
+
+	changeNotifyCandidateValue(): void {
+		this.notifyCandidate = { ...this.notifyCandidate, value: false };
 	}
 
 	getEmailTemplate(): void {

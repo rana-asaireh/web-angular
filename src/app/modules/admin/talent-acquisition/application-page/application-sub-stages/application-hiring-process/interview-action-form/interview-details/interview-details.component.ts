@@ -7,7 +7,7 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
-import { listToHtmlTable } from '@shared/utilities/interview-utils';
+import { getClickableLink, listToHtmlTable } from '@shared/utilities/interview-utils';
 import { isObjectId } from '@shared/utilities/object';
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
@@ -29,7 +29,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
-
+	interviewLink?: string;
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
@@ -51,6 +51,7 @@ export class InterviewDetailsComponent implements OnChanges {
 			) {
 				this.loadLocation(this.interview.details.address._id);
 			}
+			this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 		}
 	}
 

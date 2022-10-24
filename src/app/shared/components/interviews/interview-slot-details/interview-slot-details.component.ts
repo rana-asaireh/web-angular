@@ -9,9 +9,8 @@ import { LocationGetModel } from '@shared/models/locations.model';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
-import { listToHtmlTable } from '@shared/utilities/interview-utils';
+import { listToHtmlTable, getClickableLink } from '@shared/utilities/interview-utils';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
-
 @Component({
 	selector: 'hyr-interview-slot-details',
 	templateUrl: './interview-slot-details.component.html',
@@ -31,6 +30,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	interviewTimeString = '';
 	interviewerList = '';
 	dateTimeDetailsForInterviewModalReference: any = '';
+	interviewLink?: string;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -77,6 +77,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 				this.interviewLocation = this.activeInterview.details.address;
 			}
 		}
+		this.interviewLink = getClickableLink(this.activeInterview.details.online_meetings[0].link);
 	}
 
 	getInterviewTimeString(interview?: InterviewSlotGET): string {
