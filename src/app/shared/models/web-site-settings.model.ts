@@ -73,6 +73,7 @@ export interface WebsiteSettings {
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;
 	edit_job_on_request: boolean;
+	national_id_length: number;
 }
 
 export interface WebsiteSettingsDefaultValues {

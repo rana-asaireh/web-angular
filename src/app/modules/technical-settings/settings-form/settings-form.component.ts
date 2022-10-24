@@ -601,6 +601,19 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	NationalIdLength: DynamicInput = {
+		key: 'national_id_length',
+		label: 'technical_settings.national_id_length',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			isFloat: true,
+			min: 1,
+			max: 50,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -749,6 +762,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
+			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
+			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -938,6 +953,9 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
+				...(!!this.formGroup.value.national_id_length && {
+					national_id_length: this.formGroup.value.national_id_length,
+				}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
