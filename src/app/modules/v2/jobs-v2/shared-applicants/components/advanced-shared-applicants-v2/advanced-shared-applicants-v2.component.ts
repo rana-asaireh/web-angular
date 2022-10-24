@@ -27,6 +27,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
 	sharedApplicantsSchema = sharedApplicantsSchema;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -47,6 +48,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
 	}
 

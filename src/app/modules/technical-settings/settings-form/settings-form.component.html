@@ -84,9 +84,24 @@
 				[formGroup]="formGroup"
 				class="w-100 d-flex mb-3"
 			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="companyDomain" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="companyName" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="companyWebsite" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="companyDomain"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="companyName"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
+					[inputData]="companyWebsite"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<h6 class="my-2 fs-16">{{ 'technical_settings.interviews' | translate }}:</h6>
 		<div class="row p-2">
@@ -97,6 +112,10 @@
 						[inputData]="interviewEvaluationApprovalEnabled"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
+				</div>
+				<div class="my-3 d-flex">
+					<hyr-dynamic-input-painter [inputData]="canFillEvaluationBeforeTime" [formGroup]="formGroup">
+					</hyr-dynamic-input-painter>
 				</div>
 				<div class="my-3">
 					<hyr-form-input
@@ -120,8 +139,14 @@
 		</div>
 		<div class="my-3">
 			<h6 class="fs-16">{{ 'technical_settings.sign_up' | translate }}:</h6>
-			<div>
+			<div class="d-flex flex-column">
 				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
+				<hyr-dynamic-input-painter
+					*ngIf="formGroup.value.show_national_id"
+					[inputData]="NationalIdLength"
+					[formGroup]="formGroup"
+					class="w-25 h-25"
+				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
@@ -138,6 +163,10 @@
 			></hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
 				[inputData]="recruiterCanAcceptInterview"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				[inputData]="uncheckNotifyCandidateCheckBox"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 		</div>
@@ -164,11 +193,33 @@
 				[inputData]="targetedOrgStructureEnabled"
 			></hyr-dynamic-input-painter>
 		</div>
+		<div class="d-flex my-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="stageTemplatesEnabled"
+			></hyr-dynamic-input-painter>
+		</div>
 		<div class="d-flex w-100 my-3">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="enableVisibilityOfOrganizationStructure"
 			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex w-100">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="enableVisibilityOfContractType"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex w-100 my-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="defaultNumberOfVacancies"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex my-3">
+			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="editJobOnPublish">
+			</hyr-dynamic-input-painter>
 		</div>
 		<div class="my-3">
 			<hyr-form-input [input]="hiddenFields" [form]="formGroup"></hyr-form-input>
@@ -197,25 +248,11 @@
 		</div>
 		<hr />
 		<div class="my-3">
-			<h6 class="fs-16">
-				{{ 'technical_settings.microsoft_teams.title' | translate }}
-			</h6>
-			<div class="row">
-				<div class="col-md-12 d-flex justify-content-start mb-2">
-					<hyr-dynamic-input-painter
-						[inputData]="msTeamsEnabled"
-						[formGroup]="formGroup"
-						(checkboxUpdated)="msTeamsEnabledChanged($event.event.control.value)"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div class="col-md-6">
-					<hyr-dynamic-input-painter [inputData]="msTeamsApiLink" [formGroup]="formGroup">
-					</hyr-dynamic-input-painter>
-				</div>
-				<div class="col-md-6">
-					<hyr-dynamic-input-painter [inputData]="msTeamsClientId" [formGroup]="formGroup">
-					</hyr-dynamic-input-painter>
-				</div>
+			<hyr-ms-teams-settings [formGroup]="formGroup" [websiteSettings]="websiteSettings"></hyr-ms-teams-settings>
+
+			<div class="my-3">
+				<hr class="w-100" />
+				<hyr-zoom-settings [formGroup]="formGroup" [websiteSettings]="websiteSettings"></hyr-zoom-settings>
 			</div>
 			<hr class="w-100" />
 			<h6>
@@ -298,6 +335,23 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
+		<hr />
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.hiring_manager_settings' | translate }}
+			</h6>
+			<div class="d-flex flex-column align-items-baseline">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enableEditJobRequestForHiringManager"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enableCommentOnJobRequestForHiringManager"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+
 		<div class="border-top">
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter

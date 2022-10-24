@@ -74,7 +74,7 @@ export const myJobsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
+				config: { min: 0, max: 50, hideTopLabel: true },
 				key: 'years_of_experience',
 				label: 'year_of_experience',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,

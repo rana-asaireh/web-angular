@@ -62,11 +62,22 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	stage_templates_enabled: boolean;
+	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
+	zoom_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
 	allow_skip_evaluation_question: boolean;
+	notify_candidate: boolean;
+	number_of_vacancies: number;
+	edit_job_on_publish: boolean;
+	enable_contract_type: boolean;
+	show_unconfirmed_candidates: boolean;
+	comment_on_request_job: boolean;
+	edit_job_on_request: boolean;
+	national_id_length: number;
 }
 
 export interface WebsiteSettingsDefaultValues {

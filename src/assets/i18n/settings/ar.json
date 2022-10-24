@@ -241,7 +241,8 @@
         "specialties-levels": "مستويات التخصصات",
         "rejection_reasons": "أسباب الرفض",
         "hospitals": "المستشفيات",
-        "email": "الإيميل"
+        "email": "الإيميل",
+        "contract_types":"نوع العقود"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -674,7 +675,11 @@
         "exportableFields": "حقول قابلة للتصدير",
         "exportableFields_list": "قائمة الحقول قابلة للتصدير",
         "exportableFields_create": "انشاء الحقول قابلة للتصدير",
-        "exportableFields_update": "تحديث الحقول قابلة للتصدير"
+        "exportableFields_update": "تحديث الحقول قابلة للتصدير",
+        "contractType":"نوع العقود",
+        "contractType_create":"انشاء نوع العقود",
+        "contractType_update":"تحديث نوع العقود",
+        "contractType_delete":" حذف نوع العقود"
     },
     "survey": {
         "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1142,7 +1147,22 @@
         "cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
         "on_site_candidate_signature": "توقيع المرشح في الموقع",
         "allowed_joining_days": "تواريخ الانضمام المسموحة",
-        "is_hospital": "هل هو مستشفى؟"
+        "is_hospital": "هل هو مستشفى؟",
+        "templates": {
+            "header": "قوالب المراحل",
+            "create": "انشاء قال جديد",
+            "update": "تعديل القالب",
+            "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
+            "template_updated_msg": "تم تعديل القالب بنجاح",
+            "delete_template_confirmation_title": "حذف القالب",
+            "delete_template_confirmation_body": "هل أنت متأكد أنك تريد حذف القالب؟",
+            "template_delete_successfully": "تم حذف القالب بنجاح",
+            "restore_template_confirmation_title": "استعادة القالب",
+            "restore_template_confirmation_body": "هل أنت متأكد انك تريد استعادة القالب؟",
+            "template_restore_successfully": "تم إستعادة القالب بنجاح",
+            "ar_name": "اسم القالب بالعربية",
+            "en_name": "اسم القالب بالانجليزية"
+        }
     },
     "job_questions": {
         "questionnaire": "أسئلة الوظيفة",

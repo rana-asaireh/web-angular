@@ -32,12 +32,7 @@
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
 					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
-					<span
-						*ngIf="
-							comment.comment === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.UPLOADED_DOCUMENT;
-							else elseBlock
-						"
-					>
+					<span *ngIf="comment.comment === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.UPLOADED_DOCUMENT">
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
 						<a
 							class="font-italic opacity-4 text-primary cursor-pointer"
@@ -47,6 +42,15 @@
 							{{ comment.reason }}
 						</a>
 					</span>
+					<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER; else elseBlock">
+						<span class="font-italic text-primary opacity-4"
+							>"{{ comment.comment.slice(0, comment.comment.lastIndexOf('offer')) }}</span
+						>
+						<span class="font-italic opacity-4"
+							>{{ comment.comment.slice(comment.comment.lastIndexOf('offer')) }}"
+						</span>
+					</span>
+
 					<ng-template #elseBlock>
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
 						<span class="font-italic opacity-4" *ngIf="comment.caused_by">

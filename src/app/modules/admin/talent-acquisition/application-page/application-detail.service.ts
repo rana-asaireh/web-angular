@@ -77,8 +77,8 @@ export class ApplicationDetailService {
 			);
 	}
 
-	getSharedOfferDetails(id: string): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.getPublicSharedOffer.replace('{id}', id));
+	getSharedActionDetails(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.getPublicSharedAction.replace('{id}', id));
 	}
 
 	/**

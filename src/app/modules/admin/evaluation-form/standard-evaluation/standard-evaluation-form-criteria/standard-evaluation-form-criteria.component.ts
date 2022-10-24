@@ -1,7 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
@@ -9,6 +8,7 @@ import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -73,7 +73,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	}
 
 	addCriterionNameToForm(): void {
-		this.criterionName = new TextBox({
+		this.criterionName = new TextArea({
 			key: 'display_name',
 			label: '',
 			validation: {

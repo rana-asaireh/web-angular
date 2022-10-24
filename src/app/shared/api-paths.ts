@@ -25,6 +25,7 @@ export const apiPaths = {
 		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
 		resetMultiFactorAuthentication:
 			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
+		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 	},
 	admin: {
 		users: {
@@ -282,6 +283,14 @@ export const apiPaths = {
 				delete: environment.apiPath + '/hospitals/{id}?type={type}',
 				update: environment.apiPath + '/hospitals/{id}?type={type}',
 			},
+			contract_types: {
+				list: environment.apiPath + '/contract-types?type={type}',
+				get: environment.apiPath + '/contract-types/{id}?type={type}',
+				find: environment.apiPath + '/contract-types?type={type}',
+				create: environment.apiPath + '/contract-types?type={type}',
+				delete: environment.apiPath + '/contract-types/{id}?type={type}',
+				update: environment.apiPath + '/contract-types/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -430,7 +439,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
-			getPublicSharedOffer: environment.apiPath + '/job-offer/{id}',
+			getPublicSharedAction: environment.apiPath + '/public-action/{id}',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
@@ -438,6 +447,7 @@ export const apiPaths = {
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
 			acceptRejectInterview: `${environment.apiPath}/interviews/{id}/accept-reject`,
+			shareInterviewWithApprovers: `${environment.apiPath}/interviews/{id}/share-with-approvers`,
 			shareOfferWithApprovers: environment.apiPath + '/job-offer/{id}/share-with-approvers',
 			shareOfferWithCandidate: environment.apiPath + '/job-offer/{id}/share-with-candidate',
 			getApplicationOffersHistory: environment.apiPath + '/job-offer/{id}/history',
@@ -507,6 +517,13 @@ export const apiPaths = {
 			deleteCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			getActions: environment.apiPath + '/application-stages/actions',
+			templates: {
+				list: `${environment.apiPath}/stage-templates`,
+				findById: `${environment.apiPath}/stage-templates/{id}`,
+				create: `${environment.apiPath}/stage-templates`,
+				update: `${environment.apiPath}/stage-templates/{id}`,
+				delete: `${environment.apiPath}/stage-templates/{id}`,
+			},
 		},
 		dictionary: {
 			getAll: `${environment.apiPath}/dictionary/`,
@@ -694,6 +711,7 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,

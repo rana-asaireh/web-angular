@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -10,17 +10,19 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
 	templateUrl: './search-schema-builder.component.html',
 	styleUrls: ['./search-schema-builder.component.scss'],
 })
-export class SearchSchemaBuilderComponent implements OnChanges {
+export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
 	@Input() isSearchInputVisible = false;
 	@Input() withDynamicFilter = false;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {
@@ -55,11 +57,16 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
+
 		this.expandedPanelsIds = [];
 
 		if (this.searchData) {
 			this.formatFilter();
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.filtersV2Service.pagination.page = 1;
 	}
 
 	formatFilter(): void {
@@ -120,7 +127,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		return {
-			label: bucket.value.buckets[0].key,
+			label: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
@@ -157,6 +164,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
+
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
