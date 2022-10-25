@@ -124,10 +124,6 @@ export class StagesV2Component implements OnInit {
 			}
 		});
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.route.queryParams.subscribe(_ => {
-			this.getApplicantsList(this.jobId, '', this.filtersV2Service.pagination.page);
-		});
-
 		this.getWebsiteSettings();
 	}
 
