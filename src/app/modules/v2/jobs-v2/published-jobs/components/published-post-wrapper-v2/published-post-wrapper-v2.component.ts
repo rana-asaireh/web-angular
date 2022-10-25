@@ -27,7 +27,8 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	jobsPublishedSchema = jobsPublishedSchema;
-
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,

@@ -12,7 +12,7 @@
         "completed": "مكتمل",
         "schedualed": "مجدول",
         "show_more": "المزيد",
-        "show_less": "أقل",
+        "show_less": "... عرض اقل",
         "search": "ابحث",
         "budget_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "jobs_requisitions": "طلبات العمل",
@@ -224,6 +224,8 @@
         "Document": "المستند",
         "minimum_age_is":"العمر المسموح هو",
         "Preferred Currency": "العملة المفضلة",
-        "contract_type":"نوع العقد"
-    }
+        "contract_type":"نوع العقد",
+        "show_all":"... عرض الكل",
+        "filter":"تصنيف"
+}
 }

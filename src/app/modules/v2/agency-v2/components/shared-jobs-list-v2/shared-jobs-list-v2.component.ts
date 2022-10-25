@@ -29,7 +29,8 @@ export class SharedJobsListV2Component implements OnInit {
 	withDynamicFilter = false;
 	agencySharedJobsSchema = agencySharedJobsSchema;
 	websiteSettings!: WebsiteSettings;
-
+	offcanvasSchema = { title: 'others.side_filter' };
+	isFilterShown = false;
 	constructor(
 		private agencyService: AgencyService,
 		public currentUserService: CurrentUserService,

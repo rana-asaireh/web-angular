@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
-
 @Component({
 	selector: 'hyr-checkbox',
 	templateUrl: './checkbox.component.html',

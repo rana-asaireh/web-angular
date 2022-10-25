@@ -116,6 +116,7 @@
         "advanced_filter": "Advanced Filter",
         "present": "Present",
         "all_documents":"All documents",
-        "notification" :"Notification"
+        "notification" :"Notification",
+        "side_filter":"Side Filter"
     }
 }

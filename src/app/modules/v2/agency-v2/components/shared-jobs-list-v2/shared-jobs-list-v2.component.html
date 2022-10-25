@@ -1,14 +1,26 @@
 <div class="row my-3">
-	<div class="col-md-3 h-100">
-		<hyr-search-schema-builder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="agencySharedJobsSchema"
-			[isSearchInputVisible]="true"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
-	</div>
+	<hyr-search-input
+		[canShowFilter]="true"
+		[canShowSearch]="false"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+	></hyr-search-input>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="agencySharedJobsSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+				[canShowResetButton]="true"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
 	<div class="col-md-9">
 		<div class="d-flex justify-content-end" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
 			<hyr-button

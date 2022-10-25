@@ -20,9 +20,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
-	@Input() isSearchInputVisible = false;
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() canShowResetButton = false;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {

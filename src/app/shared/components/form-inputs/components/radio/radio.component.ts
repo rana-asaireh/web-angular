@@ -15,7 +15,6 @@ export class RadioComponent implements OnChanges {
 	@Input() controlName: any;
 	// this is used to make sure we always get a unique id for the radio buttons
 	id = Date.now();
-
 	constructor() {
 		this.input = {
 			value: '',

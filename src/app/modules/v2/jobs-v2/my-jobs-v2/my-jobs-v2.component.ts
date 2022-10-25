@@ -28,6 +28,8 @@ export class MyJobsV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	myJobsSchema = myJobsSchema;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 
 	constructor(
 		private jobsService: JobsService,

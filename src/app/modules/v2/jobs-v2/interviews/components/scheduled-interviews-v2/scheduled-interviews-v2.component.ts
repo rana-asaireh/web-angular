@@ -22,7 +22,8 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsInterviewsSchema = jobsInterviewsSchema;
 	websiteSettings!: WebsiteSettings;
-
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,

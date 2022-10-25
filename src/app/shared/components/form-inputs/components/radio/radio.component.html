@@ -17,7 +17,11 @@
 			>*</span
 		>
 	</label>
-	<div class="custom-control custom-radio" *ngFor="let radio of input?.config?.values; index as i">
+	<div
+		class="custom-control custom-radio"
+		[class.custom-control-filter]="input.config?.filterStyle"
+		*ngFor="let radio of input?.config?.values; index as i"
+	>
 		<ngb-progressbar
 			height="10px"
 			[value]="getProgressBarValue(radio)"
@@ -36,6 +40,7 @@
 		/>
 		<label
 			class="custom-control-label"
+			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="input?.config?.isDisabled ? '' : 'clickable'"
 			[for]="radio.key"
 			*ngIf="radio.label !== '' || radio.imageSrc"

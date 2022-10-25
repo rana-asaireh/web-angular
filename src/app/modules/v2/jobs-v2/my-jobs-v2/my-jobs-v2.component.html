@@ -1,18 +1,29 @@
 <div class="mb-3">
+	<hyr-search-input
+		[canShowFilter]="true"
+		[canShowSearch]="true"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+	></hyr-search-input>
 	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
 </div>
 <div class="mx-1">
 	<div class="d-flex flex-column flex-md-row">
-		<div class="col-md-4 col-lg-3">
-			<hyr-search-schema-builder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="myJobsSchema"
-				[isSearchInputVisible]="true"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</div>
+		<hyr-offcanvas-wrapper
+			[offcanvasSchema]="offcanvasSchema"
+			(offcanvasClicked)="isFilterShown = false"
+			[isCanvasOpen]="isFilterShown"
+		>
+			<ng-template #itemTemplate>
+				<hyr-search-schema-builder
+					[searchData]="searchData"
+					[withDynamicFilter]="withDynamicFilter"
+					[searchSchema]="myJobsSchema"
+					(resetSearch)="reset($event)"
+					[websiteSettings]="websiteSettings"
+				></hyr-search-schema-builder>
+			</ng-template>
+		</hyr-offcanvas-wrapper>
 		<div class="col-md-8 col-lg-9">
 			<hyr-no-results-found
 				[noResultsFound]="!myJobsList.totalDocs"

@@ -11,7 +11,7 @@
 		size="spinner-xs"
 	></hyr-primary-spinner>
 	<i *ngIf="icon" [ngClass]="[icon]"></i>
-	<span *ngIf="label">
+	<span *ngIf="label" [ngClass]="{ 'ml-1': icon }">
 		{{ label | translate }}
 	</span>
 </button>
