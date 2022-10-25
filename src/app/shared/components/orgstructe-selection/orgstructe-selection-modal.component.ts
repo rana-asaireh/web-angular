@@ -2,6 +2,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { SearchEvent } from '@shared/models/dynamic-input.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
@@ -30,7 +31,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isLoading = true;
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
+		this.orgStructureService.getCurrentUserOrgStructures({ populate: false }).subscribe((data: OrgStructure[]) => {
 			this.orgStructDropdown = new Dropdown({
 				key: 'orgStructDropdown',
 				label: 'man_power_plan.org_structure',
@@ -61,6 +62,20 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 
 	orgStructureChange(event: any): void {
 		this.selectedOrgStructId = event?.id || '';
+	}
+
+	orgStructureSearch($event: SearchEvent): void {
+		this.orgStructureService
+			.getCurrentUserOrgStructures({ search: $event?.data?.term || '', populate: false })
+			.subscribe((orgStructures: OrgStructure[]) => {
+				$event.input.options = orgStructures.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			});
 	}
 
 	submitForm(): void {

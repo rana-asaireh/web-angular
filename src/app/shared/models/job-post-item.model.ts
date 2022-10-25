@@ -105,6 +105,19 @@ export interface JobPost {
 	questionnaire: any;
 	current_approvers: string[];
 	scoring_criteria_clone: SortingCriteriaModel[];
+	comment: {
+		_id: string;
+		by: {
+			first_name: string;
+			full_name: string;
+			last_name: string;
+			middle_name: string;
+			type: string;
+			_id: string;
+		};
+		body: string;
+		at: Date;
+	};
 }
 
 export interface EditJobPostEvent {

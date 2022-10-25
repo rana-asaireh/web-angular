@@ -21,9 +21,11 @@
 	[jobExtraFields]="jobExtraFields"
 	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 	(updateOrgStructureList)="updateOrgStructureList($event)"
+	(isFormDisabled)="formDisabled($event)"
 ></hyr-job-submit-form>
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"
+	*ngIf="!hideSaveButton"
 >
 	<hyr-button
 		type="btn-outline-primary"
@@ -34,8 +36,9 @@
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
-		*ngIf="!isCopy"
 		(clicked)="submitJobForm()"
+		*ngIf="!isCopy && !hideSaveButton"
+		(clicked)="checkForCommentAndSubmitJobForm()"
 		[label]="
 			requestJob
 				? 'man_power_plan.save_and_request_job'

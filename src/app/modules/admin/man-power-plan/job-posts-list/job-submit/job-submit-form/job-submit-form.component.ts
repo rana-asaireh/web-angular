@@ -92,6 +92,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
+	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -1014,7 +1015,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
@@ -1109,6 +1110,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						},
 				  })
 				: '';
+			this.websiteSettings = websiteSettings;
 		});
 	}
 
@@ -1380,6 +1382,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (
+			this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.websiteSettings?.edit_job_on_request
+		) {
+			this.form?.disable();
+			this.isFormDisabled.emit({ value: true });
+		}
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
@@ -1774,6 +1784,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
+					if (
+						this.currentUserService.isHiringManager() &&
+						!this.currentUserService.isSuperAdmin() &&
+						!this.websiteSettings?.edit_job_on_request
+					) {
+						this.form?.disable();
+					}
 					subscriber.next();
 				});
 			} else {
@@ -2577,7 +2594,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
-		const fieldValue = this.form.value[fieldName];
+		const fieldValue = this.form.getRawValue()?.[fieldName];
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {

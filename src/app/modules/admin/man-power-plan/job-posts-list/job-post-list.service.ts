@@ -233,7 +233,7 @@ export class JobPostListService {
 	performAction(
 		id: string,
 		action: string,
-		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string },
+		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
 		params?: { send_email: string },
 	): Observable<any> {
 		let body = {};

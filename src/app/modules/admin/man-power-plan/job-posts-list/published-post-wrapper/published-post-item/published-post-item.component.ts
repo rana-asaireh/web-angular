@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChanges, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost, Status } from '@shared/models/job-post-item.model';
+import { JobAction, JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -87,6 +87,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.canShareJob();
+		this.canCopyJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 		this.canSeeApplications =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -350,6 +351,17 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		// make open jobs equal 1 when open job
 		if (this.numberOfDaysOpen === 0) {
 			this.numberOfDaysOpen = 1;
+		}
+	}
+	canCopyJob(): void {
+		if (
+			this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.websiteSettings?.edit_job_on_request
+		) {
+			this.actions = this.actions.filter((action: JobAction) => {
+				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
+			});
 		}
 	}
 }
