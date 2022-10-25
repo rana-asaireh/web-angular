@@ -107,9 +107,10 @@
 >
 	<!-- Default switch -->
 	<div
-		class="custom-control"
+		class="custom-control custom-control-filter"
 		[ngClass]="input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox'"
 		*ngFor="let checkBox of input.config?.values"
+		[class.custom-control-filter]="input.config?.filterStyle"
 	>
 		<input
 			type="checkbox"
@@ -124,6 +125,7 @@
 		/>
 		<label
 			class="custom-control-label fs-16"
+			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="input.config?.isSwitch ? 'switch' : ''"
 			[for]="checkBox['key']"
 		>
@@ -134,18 +136,20 @@
 </div>
 
 <ng-template #checkboxLabel let-checkBox>
-	<span *ngIf="input?.config?.translationsPrefix">
-		{{
-			(checkBox.label
-				? input?.config?.translationsPrefix + '.' + checkBox.label
-				: input?.config?.translationsPrefix + '.' + checkBox.value
-			) | translate
-		}}
-	</span>
-	<span *ngIf="!input?.config?.translationsPrefix">
-		{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
-	</span>
-	<span *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
-		({{ checkBox.secondary_label | translate }})
+	<span class="fs-14">
+		<span *ngIf="input?.config?.translationsPrefix">
+			{{
+				(checkBox.label
+					? input?.config?.translationsPrefix + '.' + checkBox.label
+					: input?.config?.translationsPrefix + '.' + checkBox.value
+				) | translate
+			}}
+		</span>
+		<span *ngIf="!input?.config?.translationsPrefix">
+			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
+		</span>
+		<span *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
+			({{ checkBox.secondary_label | translate }})
+		</span>
 	</span>
 </ng-template>

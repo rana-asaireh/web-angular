@@ -312,6 +312,23 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
+		<hr />
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.hiring_manager_settings' | translate }}
+			</h6>
+			<div class="d-flex flex-column align-items-baseline">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enableEditJobRequestForHiringManager"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enableCommentOnJobRequestForHiringManager"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+
 		<div class="border-top">
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter

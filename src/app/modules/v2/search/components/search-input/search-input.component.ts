@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-search-input',
@@ -9,25 +11,37 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 	styleUrls: ['./search-input.component.scss'],
 })
 export class SearchInputComponent implements OnChanges {
-	@Input() inputSchema: InputBase = {
+	inputSchema: InputBase = {
 		value: '',
-		controlType: '',
-		key: '',
+		controlType: CONTROLLER_TYPES.TEXTBOX,
+		key: JOB_POST_GENERAL.TERM,
 		label: '',
-		placeholder: '',
+		placeholder: 'fields_list.search',
 		validation: {},
 		type: '',
 		options: [],
-		config: {},
+		config: {
+			textInputSize: 'form-control-lg',
+		},
 	};
-	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() inputValue = '';
+	searchInputFormGroup = new FormGroup({
+		term: new FormControl(''),
+	});
+	searchInputValue = '';
+	@Input() canShowSearch = false;
+	@Input() canShowFilter = false;
 	@Output() resetSearch = new EventEmitter();
-	@Output() submitSearch = new EventEmitter();
+	@Output() filterClicked = new EventEmitter();
 
-	constructor() {}
+	constructor(private filtersV2Service: FiltersV2Service) {}
 
 	ngOnChanges(): void {
-		this.formGroup.get(JOB_POST_GENERAL.TERM)?.patchValue(this.inputValue);
+		this.searchInputFormGroup.get(JOB_POST_GENERAL.TERM)?.patchValue(this.filtersV2Service.setSearchInputValue());
+	}
+	searchSubmit(event: FormGroup): void {
+		if (!this.searchInputValue || this.searchInputValue === '') {
+			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
+		}
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 }

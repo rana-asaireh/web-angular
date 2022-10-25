@@ -91,7 +91,9 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
 			// stageToview = current stage after move application to next/previous stage
-			this.stageToView = data.current_stage.stage;
+			this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+				return stage._id === this.application?.current_stage.stage._id;
+			});
 			this.loadProfile(data.jobseeker._id);
 			this.loadJobPost(data.job_post._id);
 		});

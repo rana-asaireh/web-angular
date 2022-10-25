@@ -1,24 +1,27 @@
-<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
-	<span *ngIf="input?.config?.translationsPrefix">
-		{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
-	</span>
-	<span *ngIf="!input?.config?.translationsPrefix">
-		{{ input?.config?.mainRadioLabel | translate }}
-	</span>
-	<span
-		*ngIf="input?.validation?.required"
-		[ngbTooltip]="'validation.is_required' | translate"
-		class="text-danger fs-13"
-		>*</span
-	>
-</label>
 <div
-	class="d-flex align-items-center"
 	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 	[formGroup]="form"
 	*ngIf="!input.config?.isNgbRadio"
 >
-	<div class="custom-control custom-radio mr-3" *ngFor="let radio of input?.config?.values; index as i">
+	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
+		<span *ngIf="input?.config?.translationsPrefix">
+			{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
+		</span>
+		<span *ngIf="!input?.config?.translationsPrefix">
+			{{ input?.config?.mainRadioLabel | translate }}
+		</span>
+		<span
+			*ngIf="input?.validation?.required"
+			[ngbTooltip]="'validation.is_required' | translate"
+			class="text-danger fs-13"
+			>*</span
+		>
+	</label>
+	<div
+		class="custom-control custom-radio"
+		[class.custom-control-filter]="input.config?.filterStyle"
+		*ngFor="let radio of input?.config?.values; index as i"
+	>
 		<ngb-progressbar
 			height="10px"
 			[value]="getProgressBarValue(radio)"
@@ -37,6 +40,7 @@
 		/>
 		<label
 			class="custom-control-label"
+			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="input?.config?.isDisabled ? '' : 'clickable'"
 			[for]="radio.key"
 			*ngIf="radio.label !== '' || radio.imageSrc"

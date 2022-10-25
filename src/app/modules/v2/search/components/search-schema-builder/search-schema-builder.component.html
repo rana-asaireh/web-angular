@@ -1,14 +1,4 @@
-<div class="bg-white border">
-	<div *ngIf="isSearchInputVisible" class="p-2">
-		<hyr-search-input
-			(submitSearch)="searchSubmit($event)"
-			(resetSearch)="reset($event)"
-			[formGroup]="searchInputFormGroup"
-			[inputSchema]="inputSchema"
-			[inputValue]="searchInputValue"
-		></hyr-search-input>
-	</div>
-
+<div class="bg-white">
 	<form [formGroup]="formGroup">
 		<div *ngFor="let filter of searchSchema">
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
@@ -23,31 +13,42 @@
 					<ngb-panel [id]="section.key">
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
-								class="bg-white text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"
+								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
 								ngbPanelToggle
 							>
 								{{ 'fields_list.' + section.label | translate }}
-								<span class="material-icons" *ngIf="!opened"> add </span>
-								<span class="material-icons" *ngIf="opened"> remove </span>
+								<span class="material-icons" *ngIf="!opened"> <i class="ri-add-line"></i> </span>
+								<span class="material-icons" *ngIf="opened"><i class="ri-subtract-line"></i> </span>
 							</button>
 						</ng-template>
 						<ng-template ngbPanelContent>
 							<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
-							<hyr-button
+							<p
 								*ngIf="
 									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
 									section.type === INPUTS_TYPE_MULTIPLE_CHOICES
 								"
 								[id]="section.key"
-								(clicked)="showMoreHandler(section, filter)"
-								[label]="
-									section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'
-								"
-							></hyr-button>
+								(click)="showMoreHandler(section, filter)"
+								class="text-primary cursor-pointer"
+							>
+								{{
+									(section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_all')
+										| translate
+								}}
+							</p>
 						</ng-template>
 					</ngb-panel>
 				</ngb-accordion>
 			</ng-container>
 		</div>
 	</form>
+	<hyr-button
+		label="others.reset"
+		(clicked)="reset(formGroup)"
+		[block]="true"
+		size="btn-lg"
+		icon="ri-restart-line"
+		*ngIf="canShowResetButton"
+	></hyr-button>
 </div>

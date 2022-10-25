@@ -29,6 +29,7 @@ import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { InfoSectionCard } from '@shared/models/info-section-card.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -47,6 +48,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
 	@Output() selectedUpdated = new EventEmitter<any>();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
+	cardInfoSchema!: InfoSectionCard;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status!: Status;
@@ -72,6 +74,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	canAssignRecruiter = true;
 	isAssignRecruiterEnabled = false;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
+	document = document;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -96,10 +99,13 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			}
 		}
 	}
-
 	ngOnInit(): void {
 		this.init();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.cardInfoSchema = {
+			label: 'man_power_plan.number_of_vacancies',
+			value: this.jobPost.basic_details.number_of_vacancies,
+		};
 	}
 
 	canOpenAssignRecruitersModal(action: { key: string }): void {

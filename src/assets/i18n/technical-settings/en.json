@@ -99,6 +99,9 @@
         "company_name":"Company Name",
         "company_website":"Company Website",
         "hide_salary_scale": "Hide salary scale for hiring manager",
+        "hiring_manager_settings":"Hiring Manager Settings",
+        "edit_job_on_request":"Enable Edit Job Request",
+        "comment_on_request_job":"Enable Comment On Job Request",
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
         "enable_visibility_of_contract_type": "Enable Contract Type"

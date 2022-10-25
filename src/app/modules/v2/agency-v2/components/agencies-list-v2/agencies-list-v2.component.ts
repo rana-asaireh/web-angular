@@ -38,6 +38,8 @@ export class AgenciesListV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	agenciesSchema = agenciesSchema;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 
 	constructor(
 		private translateService: TranslateService,

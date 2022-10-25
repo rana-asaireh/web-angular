@@ -35,11 +35,13 @@ import { JobPostSelectionComponent } from './job-posts-list/job-post-item-wrappe
 import { JobRequisitionFormComponent } from './job-posts-list/job-actions/job-requisition-form/job-requisition-form.component';
 import { AddRecruiterModalComponent } from './job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { InfoSectionCardComponent } from './job-posts-list/job-post-item/info-section-card/info-section-card.component';
 
 const components = [
 	JobPostFieldComponent,
 	JobPostItemComponent,
 	InfoSectionComponent,
+	InfoSectionCardComponent,
 	JobPostDetailsComponent,
 	JobPostApproversComponent,
 	JobPostStatusComponent,

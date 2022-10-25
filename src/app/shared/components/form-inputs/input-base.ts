@@ -8,7 +8,6 @@ import {
 	selectInputSize,
 	textInputSize,
 } from '@shared/models/ui.model';
-
 export interface FormInputConfig<T> {
 	value?: T;
 	key: string;
@@ -33,6 +32,7 @@ export interface FormInputConfig<T> {
 	fileUploadType?: fileUpload;
 	isSwitch?: boolean;
 	dateType?: dateType;
+	filterStyle?: boolean;
 }
 
 export class InputBase<T = {}> {

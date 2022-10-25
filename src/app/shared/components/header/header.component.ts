@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { Notification } from '@shared/models/notification.model';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-header',
@@ -14,10 +15,17 @@ export class HeaderComponent implements OnInit {
 	isNotificationPanelShown = false;
 	unseenNotificationsCount = 0;
 
-	constructor(private currentUserService: CurrentUserService, private notificationsService: NotificationsService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private notificationsService: NotificationsService,
+		public router: Router,
+	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		this.router.events.subscribe(() => {
+			this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		});
 		this.loadNotificationsPermissions();
 	}
 

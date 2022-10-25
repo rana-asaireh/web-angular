@@ -1,14 +1,13 @@
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
@@ -18,7 +17,7 @@ import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-sc
 	templateUrl: './candidates-list-v2.component.html',
 	styleUrls: ['./candidates-list-v2.component.scss'],
 })
-export class CandidatesListV2Component implements OnInit, OnChanges {
+export class CandidatesListV2Component implements OnInit {
 	@Input() candidates!: JobSeekers | undefined;
 	@Input() title = '';
 	@Input() withDynamicFilter = true;
@@ -29,22 +28,8 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
-
-	inputSchema: InputBase = {
-		value: '',
-		controlType: CONTROLLER_TYPES.TEXTBOX,
-		key: JOB_POST_GENERAL.TERM,
-		label: '',
-		placeholder: 'fields_list.search',
-		validation: {},
-		type: '',
-		options: [],
-		config: {},
-	};
-	searchInputFormGroup = new FormGroup({
-		term: new FormControl(''),
-	});
-	searchInputValue = '';
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
 		label: '',
@@ -78,17 +63,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 			this.websiteSettings = settings;
 		});
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
-	}
-
-	ngOnChanges(): void {
-		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
-	}
-
-	searchSubmit(event: FormGroup): void {
-		if (!this.searchInputValue || this.searchInputValue === '') {
-			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
-		}
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
 	}
 
 	reset(event: FormGroup): void {

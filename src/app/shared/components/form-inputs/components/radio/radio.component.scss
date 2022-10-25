@@ -2,3 +2,13 @@
 	border-color: var(--primary);
 	background-color: var(--primary);
 }
+.custom-control-filter {
+	padding-left: 0px !important;
+	padding-bottom: 1rem;
+}
+.custom-control-label-filter::before {
+	left: 19.6rem !important;
+}
+.custom-control-label-filter::after {
+	left: 19.6rem !important;
+}
