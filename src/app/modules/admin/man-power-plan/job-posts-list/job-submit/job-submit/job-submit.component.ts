@@ -79,10 +79,12 @@ export class JobSubmitComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
+		this.jobPostSubmitService.isCreate = this.activatedRoute?.snapshot.routeConfig?.path === 'add-vacancy';
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
 				this.activatedRoute.queryParams.subscribe(queryStrings => {
+					this.jobPostSubmitService.isEditOnBudgetedVacancies = queryStrings.requestJob === 'false';
 					this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
 				});
 			}
