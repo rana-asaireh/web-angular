@@ -555,6 +555,7 @@
         "approved_by": "Approved by",
         "can_approve": "Can Approve",
         "show_evaluation_form":"Show Evaluation Form",
-        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate"
+        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate",
+        "view_uploaded_documents": "View Uploaded Documents"
     }
 }

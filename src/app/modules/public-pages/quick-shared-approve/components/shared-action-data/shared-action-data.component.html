@@ -9,7 +9,12 @@
 			class="col-lg-8 border-bottom pb-3 mb-3 pr-1"
 			*ngIf="actionType !== pageActions.JOB_REQUISITION_ACTION && actionType !== pageActions.INTERVIEW_ACTION"
 		>
-			<hyr-shared-approve-user-info [jobSeeker]="jobSeeker"></hyr-shared-approve-user-info>
+			<hyr-shared-approve-user-info
+				[jobSeeker]="jobSeeker"
+				[application]="jobItem"
+				[interviews]="interviews"
+				[documents]="documents"
+			></hyr-shared-approve-user-info>
 		</div>
 		<div class="col-lg-4" *ngIf="actionType === pageActions.OFFER_ACTION">
 			<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>

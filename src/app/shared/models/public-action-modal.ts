@@ -1,4 +1,4 @@
-import { Applicant, InterviewSlotGET } from './applicant';
+import { Applicant, ApplicantDocument, InterviewSlotGET } from './applicant';
 import { HireOfferModel } from './hiring-offer.model';
 import { InterviewGETModel } from './interview.model';
 import { Admin, JobPostGETModel } from './job-post.model';
@@ -13,6 +13,8 @@ export interface PublicAction {
 	job_post: JobPostGETModel;
 	interview?: InterviewGETModel;
 	interview_slot?: InterviewSlotGET;
+	interviews?: InterviewGETModel[];
+	documents?: ApplicantDocument[];
 }
 export interface Approvers {
 	apprverName: string;
