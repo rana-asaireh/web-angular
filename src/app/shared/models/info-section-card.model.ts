@@ -1,4 +1,4 @@
-import { textColor } from './text-color.model';
+import { textColor } from './ui.model';
 
 export interface InfoSectionCard {
 	label: string;

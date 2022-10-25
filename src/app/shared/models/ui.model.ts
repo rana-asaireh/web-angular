@@ -21,3 +21,5 @@ export type dateType = 'single' | 'range';
 
 // checkboxes and radio (inline) , form inputs inline
 export type direction = 'custom-control-inline' | 'form-inline' | 'flex-column' | 'flex-row';
+
+export type textColor = 'text-primary' | 'text-success' | 'text-warning' | 'text-danger' | 'text-dark' | 'text-color';

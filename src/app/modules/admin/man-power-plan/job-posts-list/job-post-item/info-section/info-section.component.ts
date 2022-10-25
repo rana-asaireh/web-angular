@@ -48,7 +48,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
 	@Output() selectedUpdated = new EventEmitter<any>();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-	cardSchema!: InfoSectionCard;
+	cardInfoSchema!: InfoSectionCard;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status!: Status;
@@ -102,7 +102,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.init();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.cardSchema = {
+		this.cardInfoSchema = {
 			label: 'man_power_plan.number_of_vacancies',
 			value: this.jobPost.basic_details.number_of_vacancies,
 		};

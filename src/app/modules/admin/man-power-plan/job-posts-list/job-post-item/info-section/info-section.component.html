@@ -69,7 +69,7 @@
 
 	<div class="col-9 d-flex flex-column flex-md-column-reverse">
 		<div class="d-md-flex justify-content-md-end row flex-nowrap m-3">
-			<hyr-info-section-card [infoCardSchema]="cardSchema" *ngIf="cardSchema"></hyr-info-section-card>
+			<hyr-info-section-card [cardInfoSchema]="cardInfoSchema" *ngIf="cardInfoSchema"></hyr-info-section-card>
 			<div
 				*ngIf="
 					jobPost.extra_details?.expected_monthly_salary_to ||

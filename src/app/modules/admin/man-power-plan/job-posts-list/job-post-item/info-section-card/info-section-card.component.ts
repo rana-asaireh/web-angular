@@ -7,7 +7,7 @@ import { InfoSectionCard } from '@shared/models/info-section-card.model';
 	styleUrls: ['./info-section-card.component.scss'],
 })
 export class InfoSectionCardComponent implements OnInit {
-	@Input() infoCardSchema: InfoSectionCard = {
+	@Input() cardInfoSchema: InfoSectionCard = {
 		label: '',
 		value: 0,
 		valueColor: 'text-dark',
@@ -18,11 +18,11 @@ export class InfoSectionCardComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
-		this.infoCardSchema = {
+		this.cardInfoSchema = {
 			valueColor: 'text-dark',
 			bgColor: 'bg-primary-100',
 			labelColor: 'text-color',
-			...this.infoCardSchema,
+			...this.cardInfoSchema,
 		};
 	}
 }
