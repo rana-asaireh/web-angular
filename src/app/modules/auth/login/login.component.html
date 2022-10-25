@@ -16,8 +16,8 @@
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
-	<div class="col-md-5 py-5 px-0">
-		<form class="w-100" (ngSubmit)="onSubmit()" [formGroup]="form">
+	<div class="col-md-4 px-0">
+		<form class="w-100" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" [formGroup]="form">
 			<div class="mb-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
 			</div>
