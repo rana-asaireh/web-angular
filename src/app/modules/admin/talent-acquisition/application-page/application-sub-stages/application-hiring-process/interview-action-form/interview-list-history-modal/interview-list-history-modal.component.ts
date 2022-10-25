@@ -53,4 +53,9 @@ export class InterviewListHistoryModalComponent {
 			() => {},
 		);
 	}
+	getStageName(interview: InterviewGETModel): string | undefined {
+		return this.application?.stages?.find(stage => {
+			return stage.stage._id === interview.stage;
+		})?.stage?.name;
+	}
 }
