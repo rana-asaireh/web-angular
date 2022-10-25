@@ -5,7 +5,7 @@
 	<div class="d-none d-md-block col-md-4 px-0">
 		<div class="d-flex justify-content-center align-items-center signup-icon-container bg-primary-100">
 			<!-- TODO: ICON -->
-			<span class="icon-graduation-cap1"></span>
+			<span class="icon-graduation-cap1 fs-59"></span>
 		</div>
 		<h3 class="fs-32 pt-4 heading-color opacity-25">{{ 'registration.fill_in_your_details' | translate }}</h3>
 		<p class="fs-18 text-color">{{ 'registration.sign_up_to_activate_your_account' | translate }}</p>
@@ -66,6 +66,7 @@
 					[loading]="isLoading"
 					[disabled]="!form.valid || isLoading || weakPassword"
 					[block]="true"
+					(clicked)="signupFormSubmitted(form.value)"
 				></hyr-button>
 			</div>
 		</div>

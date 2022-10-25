@@ -11,6 +11,7 @@
 		color: var(--text);
 		background-color: var(--primary-100);
 		border-color: var(--primary-100);
+		cursor: not-allowed;
 	}
 	&:active:not(.disabled) {
 		-moz-transform: scale(0.97);
@@ -36,58 +37,57 @@
 	padding: 0 !important;
 }
 
-.btn-outline-primary {
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		background-color: #ffffff !important;
-		color: var(--primary) !important;
-	}
-}
+$types: primary, success, danger, warning, dark;
 
-.btn-outline-dark {
-	&:hover,
-	&:active,
-	&:focus,
-	&:active:focus {
-		background-color: #ffffff !important;
-		color: var(--gray-700) !important;
+@each $type in $types {
+	.btn-outline-#{$type} {
+		color: var(--#{$type}) !important;
+		&:hover,
+		&:active,
+		&:focus,
+		:active:focus {
+			background-color: #ffffff !important;
+			color: var(--#{$type}) !important;
+		}
 	}
 }
-.btn-outline-success {
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		background-color: #ffffff !important;
-		color: var(--success) !important;
-	}
-}
-.btn-outline-danger {
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		background-color: #ffffff !important;
-		color: var(--danger) !important;
-	}
-}
-.btn-outline-warning {
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		background-color: #ffffff !important;
-		color: var(--warning) !important;
-	}
-}
-
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .show > .btn-outline-dark.dropdown-toggle:focus {
 	box-shadow: none;
 }
 
+@each $type in $types {
+	.btn-#{$type},
+	.btn-#{$type}:active,
+	.btn-#{$type}:active:focus,
+	.btn-#{$type}:not(:disabled):not(.disabled):active {
+		color: #ffffff;
+		background-color: var(--#{$type});
+		border-color: var(--#{$type});
+		&:not(:disabled):not(.disabled):active:focus {
+			box-shadow: none;
+		}
+	}
+}
+
+.btn-primary {
+	&:active:disabled {
+		color: var(--text);
+		background-color: var(--primary-100);
+		border-color: var(--primary-100);
+	}
+}
+.btn-secondary,
+.btn-secondary:active,
+.btn-secondary:active:focus,
+.btn-secondary:not(:disabled):not(.disabled):active {
+	color: var(--primary);
+	background-color: var(--primary-100);
+	border-color: var(--primary-100);
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+}
 //btn-sizes
 .btn-sm {
 	height: 1.7rem;
@@ -103,45 +103,4 @@
 	height: 2.7rem;
 	padding: 0.75rem 1rem;
 	font-size: 1rem;
-}
-
-//btn-type
-.btn-primary {
-	color: #ffffff;
-	background-color: var(--primary);
-	border-color: var(--primary);
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		color: var(--primary);
-		background-color: var(--primary);
-	}
-}
-.btn-secondary {
-	color: var(--primary);
-	background-color: var(--primary-300);
-	border: none;
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		color: var(--primary);
-		background-color: var(--primary-300);
-	}
-}
-.btn-danger {
-	color: #ffffff;
-	background-color: var(--danger);
-	border-color: var(--danger);
-}
-.btn-success {
-	color: #ffffff;
-	background-color: var(--success);
-	border-color: var(--success);
-}
-.btn-warning {
-	color: #ffffff;
-	background-color: var(--warning);
-	border-color: var(--warning);
 }
