@@ -145,3 +145,8 @@ export enum JOB_OFFER_LINK_TYPES {
 	SHARE_WITH_APPROVERS = 'Share With Approvers',
 	SHARE_WITH_CANDIDATE = 'Share With Candidate',
 }
+
+export enum EXTERNAL_PAGES_CONSTANTS {
+	PASSWORD = 'password',
+	MULTIFACTOR = 'multi-factor code',
+}

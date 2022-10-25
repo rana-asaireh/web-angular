@@ -22,6 +22,7 @@ $danger-color: $red;
 $success-color: $green;
 $light-bg: #ecf0f4e1;
 $light-bg2: rgb(206, 211, 234);
+$half-dark: #b6cdcb; //TODO: to talk about this color
 $transparent: transparent;
 
 $theme-colors: () !default;
@@ -48,7 +49,7 @@ $box-shadow: 0rem 0.5rem 0.625rem rgba(179, 155, 210, 0.2);
 $box-shadow-lg: 0rem 1rem 2.5rem rgba(179, 155, 210, 0.2);
 
 //Borders
-$border-color: $gray-light;
+$border-color: $border-color;
 $border-width: 1px;
 $border-radius-xl: 1rem;
 $border-radius-lg: 0.5rem;

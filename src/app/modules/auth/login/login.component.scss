@@ -1,14 +1,20 @@
-// @import 'src/app/styles/variables';
-// .login-container {
-// 	height: calc(100% - #{$header-height});
-// 	> div {
-// 		min-width: 300px;
-// 		max-width: 400px;
-// 	}
-// }
-// @media (max-height: 790px) {
-// 	.login-container {
-// 		height: 100%;
-// 		margin-top: 5px;
-// 	}
-// }
+@import 'src/app/styles/variables';
+
+.line-with-text {
+	line-height: 0.1rem;
+	border-color: $light-bg2;
+	margin: 10px 0 20px;
+	span {
+		color: $half-dark;
+	}
+}
+
+.social-buttons {
+	column-gap: 1rem;
+}
+
+.social-login-btn {
+	height: 3rem;
+	background-color: var(--primary);
+	border-radius: $border-radius-lg;
+}

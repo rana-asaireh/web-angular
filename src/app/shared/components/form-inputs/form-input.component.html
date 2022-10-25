@@ -7,10 +7,11 @@
 			{{ input['label'] | translate }}
 		</span>
 		<span *ngIf="input['subLabel']">({{ input['subLabel'] | translate }})</span>
-		<span
+		<sup
 			*ngIf="input && input.validation && input.validation.required && input.label"
 			[ngbTooltip]="'validation.is_required' | translate"
-			>*</span
+			class="text-danger fs-11"
+			>*</sup
 		>
 		<div *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}

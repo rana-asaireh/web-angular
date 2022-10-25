@@ -27,7 +27,7 @@ body {
 }
 
 .form-control {
-	border: $border-width solid $gray-light !important;
+	border: $border-width solid $border-color !important;
 	border-radius: $border-radius-md !important;
 	color: $text-color;
 	height: 2.5rem !important;

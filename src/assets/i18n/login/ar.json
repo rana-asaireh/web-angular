@@ -1,6 +1,18 @@
 {
     "login": {
+        "check_your_email": "افحص بريدك لإعادة تعيين",
+        "sent_email": "هناك بريد تم إرساله",
+        "email_example": "you@example.com",
+        "instructions": "مع التعليمات لإعادة تعيين",
+        "hi": "مرحبا!",
+        "welcome_bake": "مرحبا بك بالعودة إلى",
+        "hyrdd": "HYRRD",
+        "login_note": "إذا كنت لا تمتلك حساب تستطيع",
+        "register_here": "التسجيل من هنا!",
         "email": "بريد إلكتروني",
+        "email_placeholder": "you@example.com",
+        "or_continue_with": "أو أكمل مع",
+        "go_home": "تسجيل الدخول",
         "password": "كلمة المرور",
         "enter_your_email": "أدخل بريدك الإلكتروني",
         "enter_your_password": "أدخل كلمة المرور",
@@ -21,10 +33,10 @@
         "continue_with_linkedin": "الإستمرار عن طريق لنكدان",
         "continue_with_sso": "الإستمرار عن طريق الSSO",
         "no_email_found_please_enter_your_email": "لم يتم العثور على ايميل، يرجى ادخال ايميل",
-        "mfa_header":"مصادقة متعددة العوامل",
-        "scan_qr_Code":"QR امسح رمز",
-        "enter_code":"QR  أدخل رمز",
-        "mfa_label":"رمز المصادقة",
+        "mfa_header": "مصادقة متعددة العوامل",
+        "scan_qr_Code": "QR امسح رمز",
+        "enter_code": "QR  أدخل رمز",
+        "mfa_label": "رمز المصادقة",
         "reset_multi_factor_code": "إعادة ضبط رمز المصادقة المتعددة"
     }
 }

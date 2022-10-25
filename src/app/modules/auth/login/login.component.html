@@ -1,21 +1,76 @@
-<div class="login-container d-flex justify-content-center align-items-md-center">
-	<div class="col-md-5 col-xl-4 p-4 mt-2 mt-md-0 bg-white primary-radius light-shadow">
-		<h3 class="text-center mb-4 mt-2">{{ 'login.sign_in' | translate }}</h3>
-		<hyr-login-form
-			(formSubmitted)="loginFormSubmitted($event)"
-			(facebookLoginSubmitted)="facebookLoginSubmitted()"
-			[isLoading]="isLoading"
-			[errorMsg]="errorMsg"
-			[loginProviders]="loginProviders"
-			id="login-form"
-		>
-		</hyr-login-form>
-		<div class="fs-12 text-center">
-			{{ 'login.recaptcha_branding' | translate }}
-			<a target="blank" href="https://policies.google.com/privacy">{{ 'login.privacy_policy' | translate }}</a>
-			{{ 'login.and' | translate }}
-			<a target="blank" href="https://policies.google.com/terms">{{ 'login.terms_of_service' | translate }}</a>
-			{{ 'login.apply' | translate }}.
-		</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center auth-page">
+	<div class="col-md-6 p-2">
+		<hyr-auth-info-section>
+			<ng-template #infoSectionTemplate>
+				<h1 class="font-weight-bolder fs-48">{{ 'login.hi' | translate }}</h1>
+				<h1 class="font-weight-bolder fs-48">
+					{{ 'login.welcome_bake' | translate }}
+					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
+				</h1>
+				<span class="fs-18 mt-3"
+					>{{ 'login.login_note' | translate }}
+					<span routerLink="/auth/signup" class="text-primary cursor-pointer">{{
+						'login.register_here' | translate
+					}}</span></span
+				>
+			</ng-template>
+		</hyr-auth-info-section>
+	</div>
+	<div class="col-md-4 px-0">
+		<form class="w-100" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" [formGroup]="form">
+			<div class="mb-3">
+				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
+			</div>
+			<div class="mb-4">
+				<div class="d-flex justify-content-between mb-2">
+					<span>{{ 'login.password' | translate }} <sup class="fs-14 text-danger">*</sup></span>
+					<a routerLink="/auth/forget-password/password" id="forget-password" class="text-decoration-none">
+						<span class="fs-16 text-primary">{{ 'login.forget_password' | translate }}</span>
+					</a>
+				</div>
+
+				<hyr-form-input [input]="password" [form]="form" id="password"></hyr-form-input>
+			</div>
+			<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
+				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
+				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-none">
+					<span class="fs-16 text-primary">{{ 'login.reset_multi_factor_code' | translate }}</span>
+				</a>
+			</div>
+			<span class="text-danger fs-11" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+			<hyr-button
+				(clicked)="onSubmit()"
+				label="login.sign_in"
+				id="submit-btn"
+				class="submit-btn"
+				size="btn-lg"
+				[block]="true"
+				[loading]="isLoading"
+				[disabled]="!form.valid || isLoading"
+			></hyr-button>
+
+			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">
+				<span class="px-3 bg-white">
+					{{ 'login.or_continue_with' | translate }}
+				</span>
+			</div>
+			<div class="social-buttons d-flex justify-content-between mt-5" *ngIf="loginProviders.length">
+				<button
+					*ngFor="let loginProvider of loginProviders"
+					[ngClass]="[
+						'btn border social-login-btn d-flex align-items-center justify-content-center w-100 ' +
+							loginProvider.name
+					]"
+					(click)="loginByProvider(loginProvider)"
+					type="button"
+				>
+					<img
+						*ngIf="loginProvider.name !== LOGIN_PROVIDERS.SSO"
+						[src]="'/assets/images/login/' + loginProvider.name + '.svg'"
+					/>
+				</button>
+			</div>
+			<!--TODO: handle our buttn to get children and change this code using hyr-button instead of button -->
+		</form>
 	</div>
 </div>
