@@ -58,7 +58,7 @@ import { CurrenciesService } from '@shared/services/currencies/currencies.servic
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
-import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
@@ -996,7 +996,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructureEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
-
+	isDisabled = false;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -1111,6 +1111,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						},
 				  })
 				: '';
+			this.isDisabled =
+				this.currentUserService.isHiringManager() &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.currentUserService.isRecruiter() &&
+				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) &&
+				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+				!this.websiteSettings?.edit_job_on_request;
 			this.websiteSettings = websiteSettings;
 		});
 	}
@@ -1383,11 +1390,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (
-			this.currentUserService.isHiringManager() &&
-			!this.currentUserService.isSuperAdmin() &&
-			!this.websiteSettings?.edit_job_on_request
-		) {
+		if (this.isDisabled) {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
 		}
@@ -1785,11 +1788,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
-					if (
-						this.currentUserService.isHiringManager() &&
-						!this.currentUserService.isSuperAdmin() &&
-						!this.websiteSettings?.edit_job_on_request
-					) {
+					if (this.isDisabled) {
 						this.form?.disable();
 					}
 					subscriber.next();
