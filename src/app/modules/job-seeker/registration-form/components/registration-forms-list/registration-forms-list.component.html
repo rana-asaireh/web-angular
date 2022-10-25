@@ -9,7 +9,7 @@
 	<div class="row">
 		<div
 			*ngFor="let form of registrationFormList"
-			class="d-flex flex-column col-sm-4 col-md-3 justify-content-center align-items-center form-card py-3"
+			class="d-flex flex-column col-sm-4 col-md-3 justify-content-center align-items-center form-card py-2"
 			[ngStyle]="{
 				'background-image': form.is_background
 					? 'url(' + apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(form.image)) + ')'
@@ -18,9 +18,11 @@
 			[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
 			(click)="registrationFormClicked(router.url, form, !navigatebybutton)"
 		>
-			<hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper class="w-100">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-column align-items-center justify-content-center text-color">
+					<div
+						class="d-flex flex-column align-items-center justify-content-center text-color registration-card-body"
+					>
 						<div *ngIf="form.image || form.icon">
 							<img
 								[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(form.image))"

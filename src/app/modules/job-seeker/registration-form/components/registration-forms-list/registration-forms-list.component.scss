@@ -7,17 +7,7 @@ img {
 	max-height: 50px;
 	max-width: 100px;
 }
-::ng-deep {
-	.form-card {
-		hyr-primary-card-wrapper {
-			height: 100%;
-			width: 100%;
-			div {
-				height: 100%;
-			}
-			.card-body {
-				min-height: 150px;
-			}
-		}
-	}
+
+.registration-card-body {
+	min-height: 100px;
 }
