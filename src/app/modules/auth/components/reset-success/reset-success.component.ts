@@ -1,27 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { EXTERNAL_PAGES_CONSTANTS } from '@shared/constants/general';
-
+import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-reset-success',
 	templateUrl: './reset-success.component.html',
 	styleUrls: ['./reset-success.component.scss'],
 })
 export class ResetSuccessComponent implements OnInit {
-	successMsg = '';
-	PASSWORD = EXTERNAL_PAGES_CONSTANTS.PASSWORD;
+	@Input() successMsg = '';
+	@Input() successNote = '';
+	@Input() isEmailSent = true;
+	@Input() email = '';
 
-	constructor(private route: ActivatedRoute, private router: Router) {}
+	constructor(private router: Router) {}
 
-	ngOnInit(): void {
-		const type = this.route.snapshot.paramMap.get('type');
-
-		if (type === EXTERNAL_PAGES_CONSTANTS.PASSWORD) {
-			this.successMsg = EXTERNAL_PAGES_CONSTANTS.PASSWORD;
-		} else if (type === EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR) {
-			this.successMsg = EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR;
-		}
-	}
+	ngOnInit(): void {}
 
 	navigateToAuthPage(): void {
 		this.router.navigateByUrl('/auth');

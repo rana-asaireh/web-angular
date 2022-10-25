@@ -3,3 +3,11 @@
 .mfa-inputs {
 	column-gap: 1rem;
 }
+
+.mfa-input {
+	::ng-deep {
+		input {
+			text-align: center !important;
+		}
+	}
+}

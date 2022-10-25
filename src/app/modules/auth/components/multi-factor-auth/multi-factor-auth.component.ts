@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 @Component({
 	selector: 'hyr-multi-factor-auth',
@@ -13,7 +14,7 @@ import { AuthService } from '../../auth.service';
 export class MultiFactorAuthComponent implements OnInit {
 	isLoading = false;
 	form: FormGroup = new FormGroup({});
-	isCodeNotMatched = false;
+	isMfaUpdated = false;
 	userId: string | null = '';
 	token: string | null = '';
 	mfaNum: DynamicInput = {
@@ -28,20 +29,25 @@ export class MultiFactorAuthComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-
-	constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {}
+	qrCode!: string;
+	constructor(
+		private fb: FormBuilder,
+		private authService: AuthService,
+		private activatedRoute: ActivatedRoute,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		// TODO: To take from path header pack from backend
-		// this.userId = this.activatedRoute.snapshot.paramMap.get('id');
-		// this.token = this.activatedRoute.snapshot.paramMap.get('token');
+		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
+		this.token = this.activatedRoute.snapshot.paramMap.get('token');
 		this.authService
 			.resetMultiFactorAuthentication({
 				userId: this.userId || '',
 				token: this.token || '',
 			})
-			.subscribe((_: { qr_code: string; user: User }) => {
-				//TODO: this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
+			.subscribe((response: { qr_code: string; user: User }) => {
+				this.qrCode = response.qr_code;
 			});
 
 		this.form = this.fb.group({
@@ -67,25 +73,29 @@ export class MultiFactorAuthComponent implements OnInit {
 
 	onSubmit(): void {
 		let mfaCode = '';
+		let isCodeNotMatched = false;
 		const mfaInputs = this.mfaNums.getRawValue();
 		const confirmMfaInputs = this.confirmMfaInputs.getRawValue();
 
 		for (let i = 0; i < mfaInputs.length; i++) {
 			if (mfaInputs[i].mfaNum !== confirmMfaInputs[i].mfaNum) {
-				this.isCodeNotMatched = true;
+				isCodeNotMatched = true;
+				this.toastService.show('reset_multi_factor_authentication.mfa_not_matched', {
+					classname: 'bg-danger text-light',
+				});
 				return;
 			}
 			mfaCode += mfaInputs[i].mfaNum;
 		}
 
 		// sent request to reset mfa
-		if (!this.isCodeNotMatched) {
+		if (!isCodeNotMatched) {
 			this.authService
 				.verifyCode({ formGroup: { multi_factor_authentication_code: mfaCode }, user_id: this.userId || '' })
 				.subscribe(
 					() => {
 						this.isLoading = false;
-						this.router.navigateByUrl('/reset-success/mfa');
+						this.isMfaUpdated = true;
 					},
 					() => {
 						this.isLoading = false;

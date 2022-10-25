@@ -1,5 +1,6 @@
 {
     "reset_multi_factor_authentication":{
+        "mfa_not_matched": "الكود غير متطابق",
         "new_code": "كود جديد",
         "confirm_code": "تأكيد الكود",
         "reset_mfa_submit_label": "تغيير المعامل الثنائي",

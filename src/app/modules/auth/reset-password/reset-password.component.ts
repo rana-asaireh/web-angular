@@ -1,12 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { User } from '@shared/models/user.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import {
-	actions,
-	MultiFactorAuthenticationModalComponent,
-} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+import { ActivatedRoute } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -42,9 +36,7 @@ export class ResetPasswordComponent implements OnInit {
 	constructor(
 		private authService: AuthService,
 		private activatedRoute: ActivatedRoute,
-		private modalService: NgbModal,
 		private inputsGenerator: InputsGeneratorService,
-		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -53,27 +45,6 @@ export class ResetPasswordComponent implements OnInit {
 		// Get user id, token from the link
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
-		this.actionType = this.activatedRoute.snapshot.queryParamMap.get('type');
-		if (this.actionType === 'resetMultiFactorAuthentication') {
-			this.authService
-				.resetMultiFactorAuthentication({
-					userId: this.userId,
-					token: this.token,
-				})
-				.subscribe((data: { qr_code: string; user: User }) => {
-					this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
-				});
-		}
-	}
-
-	openMultiFactorAuthenticationModal(data: { qr_code: string; user: User }, action: actions): void {
-		const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
-		model.componentInstance.qrCode = data?.qr_code;
-		model.componentInstance.user = data?.user;
-		model.componentInstance.action = action;
-		model.result.then(() => {
-			this.router.navigateByUrl('/reset-success/mfa');
-		});
 	}
 
 	submitResetPassword = (passwordData: any) => {
@@ -90,7 +61,7 @@ export class ResetPasswordComponent implements OnInit {
 			})
 			.subscribe(
 				() => {
-					this.router.navigateByUrl('/reset-success/password');
+					this.isPasswordUpdated = true;
 					this.isLoading = false;
 				},
 				error => {
