@@ -1,4 +1,4 @@
-<div *ngIf="!fGroupName && !input.config?.values && input.config?.inputStyle === undefined">
+<div *ngIf="!fGroupName && !input.config?.values">
 	<div
 		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 		[formGroup]="form"
@@ -25,7 +25,7 @@
 </div>
 
 <!--For nested form groups-->
-<div *ngIf="fGroupName && input.config?.inputStyle === undefined">
+<div *ngIf="fGroupName">
 	<div class="custom-control custom-checkbox" [formGroup]="form">
 		<input
 			class="custom-control-input"
@@ -50,13 +50,14 @@
 <div
 	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 	[formGroup]="form"
-	*ngIf="input.config?.values && input.config?.values.length && input.config?.inputStyle === undefined"
+	*ngIf="input.config?.values && input.config?.values.length"
 >
 	<!-- Default switch -->
 	<div
-		class="custom-control"
+		class="custom-control custom-control-filter"
 		[ngClass]="input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox'"
 		*ngFor="let checkBox of input.config?.values"
+		[class.custom-control-filter]="input.config?.filterStyle"
 	>
 		<input
 			type="checkbox"
@@ -71,73 +72,13 @@
 		/>
 		<label
 			class="custom-control-label fs-16"
+			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="input.config?.isSwitch ? 'switch' : ''"
 			[for]="checkBox['key']"
 		>
 			<ng-container [ngTemplateOutlet]="checkboxLabel" [ngTemplateOutletContext]="{ $implicit: checkBox }">
 			</ng-container>
 		</label>
-	</div>
-</div>
-
-<!-- Filter Style -->
-<div
-	*ngIf="
-		input.config?.values &&
-		input.config?.values.length &&
-		input.config?.inputStyle === inputStylesTypes.FILTER_STYLE
-	"
->
-	<div
-		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
-		[formGroup]="form"
-	>
-		<!-- Default switch -->
-		<div *ngIf="input.config?.isSwitch">
-			<div class="custom-control custom-switch" *ngFor="let checkBox of input.config?.values">
-				<input
-					type="checkbox"
-					class="switch custom-control-input"
-					[disabled]="input.config?.isDisabled || form.disabled"
-					(change)="onCheckboxChange($event)"
-					[name]="checkBox['key']"
-					[id]="checkBox['key']"
-					[value]="checkBox['value']"
-					[checked]="selectedCheckboxes.includes(checkBox.value)"
-				/>
-				<label class="switch custom-control-label fs-16" [for]="checkBox['key']">
-					<ng-container
-						[ngTemplateOutlet]="checkboxLabel"
-						[ngTemplateOutletContext]="{ $implicit: checkBox }"
-					>
-					</ng-container>
-				</label>
-			</div>
-		</div>
-		<div *ngIf="!input.config?.isSwitch">
-			<ng-container *ngFor="let checkBox of input.config?.values">
-				<div class="custom-control custom-checkbox custom-control-filter">
-					<input
-						class="custom-control-input"
-						[disabled]="input.config?.isDisabled || form.disabled"
-						(change)="onCheckboxChange($event)"
-						type="checkbox"
-						[name]="checkBox['key']"
-						[id]="checkBox['key']"
-						[value]="checkBox['value']"
-						[checked]="selectedCheckboxes.includes(checkBox.value)"
-					/>
-					<label [for]="checkBox['key']">
-						<ng-container
-							[ngTemplateOutlet]="checkboxLabel"
-							[ngTemplateOutletContext]="{ $implicit: checkBox }"
-						>
-						</ng-container>
-					</label>
-					<label class="custom-control-label fs-16 float-right" [for]="checkBox['key']"> </label>
-				</div>
-			</ng-container>
-		</div>
 	</div>
 </div>
 

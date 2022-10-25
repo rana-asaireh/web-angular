@@ -1,61 +1,7 @@
 <div
 	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 	[formGroup]="form"
-	*ngIf="!input.config?.isNgbRadio && input.config?.inputStyle === undefined"
->
-	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
-		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
-		</span>
-		<span *ngIf="!input?.config?.translationsPrefix">
-			{{ input?.config?.mainRadioLabel | translate }}
-		</span>
-		<span
-			*ngIf="input?.validation?.required"
-			[ngbTooltip]="'validation.is_required' | translate"
-			class="text-danger fs-13"
-			>*</span
-		>
-	</label>
-	<div class="custom-control custom-radio" *ngFor="let radio of input?.config?.values; index as i">
-		<ngb-progressbar
-			height="10px"
-			[value]="getProgressBarValue(radio)"
-			class="mb-1 ml-n4 bar"
-			*ngIf="input.config?.with_bar"
-		></ngb-progressbar>
-		<input
-			class="custom-control-input"
-			type="radio"
-			[id]="radio.key"
-			[formControlName]="input.key"
-			[value]="radio.value"
-			aria-label="radio"
-			(change)="inputChanged(radio.value)"
-			[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
-		/>
-		<label
-			class="custom-control-label"
-			[ngClass]="input?.config?.isDisabled ? '' : 'clickable'"
-			[for]="radio.key"
-			*ngIf="radio.label !== '' || radio.imageSrc"
-		>
-			<span *ngIf="input?.config?.translationsPrefix">
-				{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
-			</span>
-			<span *ngIf="!input?.config?.translationsPrefix">
-				{{ input.label + radio.label | translate }}
-			</span>
-			<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
-		</label>
-	</div>
-</div>
-
-<!-- radio filter style -->
-<div
-	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
-	[formGroup]="form"
-	*ngIf="!input.config?.isNgbRadio && input.config?.inputStyle === inputStylesTypes.FILTER_STYLE"
+	*ngIf="!input.config?.isNgbRadio"
 >
 	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
@@ -72,7 +18,8 @@
 		>
 	</label>
 	<div
-		class="custom-control custom-radio custom-control-filter"
+		class="custom-control custom-radio"
+		[class.custom-control-filter]="input.config?.filterStyle"
 		*ngFor="let radio of input?.config?.values; index as i"
 	>
 		<ngb-progressbar
@@ -91,23 +38,20 @@
 			(change)="inputChanged(radio.value)"
 			[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
 		/>
-		<label [for]="radio.key">
-			<ng-container class="fs-14">
-				<span *ngIf="input?.config?.translationsPrefix">
-					{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
-				</span>
-				<span *ngIf="!input?.config?.translationsPrefix">
-					{{ input.label + radio.label | translate }}
-				</span>
-				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
-			</ng-container>
-		</label>
 		<label
-			class="custom-control-label float-right"
+			class="custom-control-label"
+			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="input?.config?.isDisabled ? '' : 'clickable'"
 			[for]="radio.key"
 			*ngIf="radio.label !== '' || radio.imageSrc"
 		>
+			<span *ngIf="input?.config?.translationsPrefix">
+				{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
+			</span>
+			<span *ngIf="!input?.config?.translationsPrefix">
+				{{ input.label + radio.label | translate }}
+			</span>
+			<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
 		</label>
 	</div>
 </div>
@@ -116,7 +60,7 @@
 <div
 	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 	[formGroup]="form"
-	*ngIf="input.config?.isNgbRadio && input.config?.inputStyle === undefined"
+	*ngIf="input.config?.isNgbRadio"
 >
 	<div class="btn-group" ngbRadioGroup [formControlName]="input.key" [ngClass]="input.config?.classes">
 		<div ngbButtonLabel class="custom-control custom-radio" *ngFor="let radio of input?.config?.values; index as i">

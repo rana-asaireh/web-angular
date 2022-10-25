@@ -28,7 +28,7 @@ export class SearchInputComponent implements OnChanges {
 		term: new FormControl(''),
 	});
 	searchInputValue = '';
-	@Input() canShowsearch = false;
+	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();

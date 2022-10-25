@@ -433,7 +433,6 @@ export class StagesV2Component implements OnInit {
 	}
 
 	searchReset(event: FormGroup): void {
-		console.log(event);
 		this.filtersV2Service.resetFilters(event);
 		this.reset();
 	}

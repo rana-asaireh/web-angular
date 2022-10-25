@@ -32,7 +32,7 @@ export interface FormInputConfig<T> {
 	fileUploadType?: fileUpload;
 	isSwitch?: boolean;
 	dateType?: dateType;
-	inputStyle?: string;
+	filterStyle?: boolean;
 }
 
 export class InputBase<T = {}> {

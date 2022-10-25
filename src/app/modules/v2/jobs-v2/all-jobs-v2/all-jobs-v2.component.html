@@ -17,11 +17,11 @@
 	<div class="col-md-8 col-lg-9">
 		<hyr-search-input
 			[canShowFilter]="true"
-			[canShowsearch]="true"
+			[canShowSearch]="true"
 			(filterClicked)="isFilterShown = true"
 			(resetSearch)="reset($event)"
 		></hyr-search-input>
-		<div class="row pl-3 py-2">
+		<div class="d-flex flex-wrap pl-3 py-2">
 			<h6 class="ml-3 align-self-end">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		</div>
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
