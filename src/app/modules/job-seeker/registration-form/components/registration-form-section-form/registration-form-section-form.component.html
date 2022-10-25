@@ -1,20 +1,19 @@
-<h5 class="text-capitalize" *ngIf="showMainTitles">
+<!-- <h5 class="text-capitalize" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
-</h5>
-<div class="row">
+</h5> -->
+<div class="d-flex flex-wrap">
 	<div
-		class="mb-2 form-control-md"
 		[ngClass]="{
-			'col-md-6 col-lg-4 px-0': !field.children?.length,
+			'col-md-6 px-0': !field.children?.length,
 			'd-contents': field.flat_field,
-			'col-12': field.children?.length && !field.flat_field,
+			'col-12 px-0': field.children?.length && !field.flat_field,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
 				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
-		<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
+		<div class="pb-3" *ngIf="!field.children?.length && !field.isHidden">
 			<!-- single fields input -->
 			<hyr-dynamic-input-painter
 				*ngIf="sectionField(sectionIndex, fieldIndex)"
@@ -44,7 +43,7 @@
 					[ngClass]="{
 						'd-none': isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
 					}"
-					class="col-md-6 col-lg-4 p-3"
+					class="col-md-6 p-3"
 					*ngFor="let subField of field.children; let subIndex = index"
 					[formGroup]="
 						subFieldGroup(
@@ -83,50 +82,53 @@
 		<div
 			*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
 			[ngClass]="{
-				'bg-white p-3 my-3 primary-border': showCompositeWrapper && !field.flat_field && field.multiple,
+				'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
 				'col-12 mt-md-3': field.flat_field
 			}"
 		>
-			<h5 class="text-capitalize fs-17 mb-3" *ngIf="showMainTitles && !field.flat_field">
+			<h5 class="text-capitalize fs-16 mb-3" *ngIf="showMainTitles && !field.flat_field">
 				{{ 'fields_list.' + field.label | translate }}
 			</h5>
 			<!-- composite fields groups -->
 			<div
 				class="d-flex"
+				[ngClass]="{
+					'bg-light p-3 mb-3': !field.isCard
+				}"
 				*ngFor="
 					let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
 					let mainCompositeFieldIndex = index
 				"
 			>
-				<div class="d-flex justify-content-center position-relative" *ngIf="field.multiple">
+				<!-- <div class="d-flex justify-content-center position-relative" *ngIf="field.multiple">
 					<div class="fields-line-link position-absolute"></div>
 					<label
 						class="d-flex justify-content-center align-items-center align-self-start z-index-1 primary-border rounded-circle px-2 bg-light-blue"
 					>
 						{{ mainCompositeFieldIndex + 1 }}
 					</label>
-				</div>
+				</div> -->
 				<!-- composite group fields input -->
 				<div
-					class="d-flex flex-wrap justify-content-between w-100 px-0"
+					class="d-flex flex-wrap justify-content-between w-100"
 					[ngClass]="{
-						'primary-radius primary-border py-3': showCompositeWrapper && !field.flat_field,
-						'mb-2 ml-2': !field.flat_field
+						'py-3': showCompositeWrapper && !field.flat_field,
+						'mb-2': !field.flat_field
 					}"
 				>
 					<div
-						class="d-flex flex-wrap"
+						class="d-flex flex-wrap align-items-center"
 						[ngClass]="{
 							'px-0': showCompositeWrapper && !field.flat_field,
-							'col-md-11': !field.flat_field,
+							'col-md-12': !field.flat_field,
 							'flex-grow-1': field.flat_field
 						}"
 					>
 						<div
-							class="mb-3 form-control-md"
+							class="mb-3"
 							[ngClass]="{
 								'w-100': field.flat_field,
-								'col-md-6 col-lg-4': !field.flat_field,
+								'col-md-6': !field.flat_field,
 								'd-none':
 									isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
 							}"
@@ -135,7 +137,8 @@
 							<ng-container
 								*ngIf="
 									!isCompositeFieldHidden(mainCompositeField.value, subField.key) &&
-									!subField.isHidden
+									!subField.isHidden &&
+									!field.isCard
 								"
 							>
 								<hyr-dynamic-input-painter
@@ -175,38 +178,43 @@
 								></hyr-dynamic-input-painter>
 							</ng-container>
 						</div>
-					</div>
-					<div class="d-flex justify-content-end">
-						<hyr-button
-							type="btn-outline-primary"
-							icon="delete"
-							(clicked)="
-								deleteCompositeField(
-									field,
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex,
-									field.key
-								)
+						<hyr-registration-multi-field-option
+							(dropDownChanged)="
+								dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)
 							"
-							*ngIf="
-								field.multiple &&
-								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
-							"
-						></hyr-button>
+							class="mb-4"
+							[field]="field"
+							*ngIf="field?.isCard"
+						>
+						</hyr-registration-multi-field-option>
 					</div>
+					<!-- <div class="d-flex justify-content-end"> -->
+					<a
+						class="text-danger cursor-pointer px-3"
+						(click)="
+							deleteCompositeField(field, sectionIndex, fieldIndex, mainCompositeFieldIndex, field.key)
+						"
+						*ngIf="
+							field.multiple &&
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
+						"
+						>{{ 'others.delete_composite_field' | translate }}</a
+					>
+					<!-- </div> -->
 				</div>
 			</div>
-			<hyr-button
-				[label]="
-					subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
-						? 'others.add_more'
-						: 'others.add'
-				"
-				(clicked)="addMoreFields(sectionIndex, fieldIndex, field.key)"
+			<a
+				class="text-primary cursor-pointer"
+				(click)="addMoreFields(sectionIndex, fieldIndex, field.key)"
 				*ngIf="field.multiple"
-			></hyr-button>
+			>
+				{{
+					subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
+						? ('others.add_more' | translate) + ' ' + ('fields_list.' + field.label | translate)
+						: ('others.add' | translate)
+				}}</a
+			>
 		</div>
 	</div>
 </div>

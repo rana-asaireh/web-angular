@@ -1,15 +1,47 @@
-// @import 'src/app/styles/variables';
+.active-step {
+	border-color: var(--primary);
+	span {
+		background-color: var(--primary);
+	}
+}
+.active-line {
+	border-color: var(--primary) !important;
+}
+.step-num {
+	padding: 0.8rem 1.15rem;
+	background-color: var(--primary-100);
+}
 
-// a {
-// 	width: 40px;
-// 	height: 40px;
-// 	border: 2px solid #fff;
+.step:last-child {
+	.line {
+		display: none;
+	}
+}
 
-// 	&:hover {
-// 		color: var(--primary);
-// 	}
-// }
+.line {
+	height: 86%;
+	border-color: var(--primary-100);
+	z-index: -1;
+}
 
-// .active-step {
-// 	border: 2px solid var(--primary);
-// }
+@media only screen and (min-width: 768px) {
+	.line {
+		left: 29px;
+		top: 57px;
+		width: 1px;
+	}
+}
+
+@media only screen and (max-width: 768px) {
+	//TODO: add breakPoints from variables
+	.step {
+		padding: 0 1.25rem;
+	}
+	.line {
+		left: calc(100% - 100px);
+		top: 28px;
+		width: calc(100% - 55px);
+		border-right: 0 !important;
+		border-top: 1px solid var(--primary-100);
+	}
+}

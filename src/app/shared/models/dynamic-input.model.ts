@@ -37,6 +37,7 @@ export interface DynamicInput {
 	is_hospital?: boolean;
 	isShowMore?: boolean;
 	filterConfig?: FilterConfig;
+	isCard?: boolean;
 }
 
 export interface DynamicInputConfigs {

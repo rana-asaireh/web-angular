@@ -1,11 +1,18 @@
-// @import 'src/app/styles/variables';
+@import 'src/app/styles/variables';
 
-// .section-title {
-// 	background-color: #e7f0ff;
-// }
-
-// .fields-line-link {
-// 	width: 1px;
-// 	border: 1px dashed var(--body);
-// 	height: 100%;
-// }
+.prev-btn {
+	::ng-deep {
+		.btn {
+			color: var(--primary) !important;
+			border-color: var(--primary) !important;
+			min-width: 6.25rem;
+		}
+	}
+}
+.next-btn {
+	::ng-deep {
+		.btn {
+			min-width: 6.25rem;
+		}
+	}
+}

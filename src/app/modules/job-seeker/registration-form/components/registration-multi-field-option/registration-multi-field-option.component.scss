@@ -1,0 +1,33 @@
+@import 'src/app/styles/variables.scss';
+
+.field-option {
+	border: 0.5px solid $white;
+	min-width: 270px;
+	min-height: 3rem;
+}
+
+.field-actions {
+	column-gap: 0.25rem;
+}
+
+.field-cancel {
+	::ng-deep {
+		.btn {
+			padding: 0 !important;
+			background: rgba(255, 106, 106, 0.2) !important;
+			color: $danger-color;
+			border-style: none;
+			height: 18px;
+			width: 18px;
+		}
+	}
+}
+
+.option-btn {
+	&:active {
+		background-color: var(--primary);
+	}
+	&:focus {
+		outline: none;
+	}
+}

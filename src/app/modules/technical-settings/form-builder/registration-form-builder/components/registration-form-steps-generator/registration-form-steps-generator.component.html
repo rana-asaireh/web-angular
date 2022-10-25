@@ -1,17 +1,47 @@
-<div class="d-flex flex-row flex-wrap mx-n1">
-	<a
-		class="d-flex align-items-center justify-content-center mx-1 bg-light-blue rounded-circle font-weight-bold mb-1"
-		[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber === index }"
+<div class="d-flex flex-md-column">
+	<div
+		class="step d-flex flex-column flex-grow-1 text-center align-items-start mb-md-5 position-relative"
 		*ngFor="let step of stepsNumberArray; let index = index"
-		(click)="stepClicked.emit({ stepNumber: index })"
 	>
-		{{ index + 1 }}
-	</a>
+		<a
+			class="d-flex align-items-center justify-content-center border rounded-circle font-weight-bold p-1"
+			[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber >= index }"
+			(click)="stepClicked.emit({ stepNumber: index })"
+		>
+			<span class="step-num border rounded-circle text-white">{{ index + 1 }}</span>
+		</a>
+		<div
+			[ngClass]="{ 'active-line': activeStepNumber > index }"
+			id="line"
+			class="line position-absolute border-right"
+		></div>
+	</div>
+
 	<a
-		class="d-flex align-items-center justify-content-center cursor-pointer mx-1 bg-light-blue rounded-circle font-weight-bold mb-1"
+		class="d-flex align-items-center justify-content-center cursor-pointer border rounded-circle font-weight-bold p-1"
 		(click)="addNewStep()"
 		*ngIf="canAdd"
 	>
-		<i class="material-icons fs-30">add</i>
+		<i class="ri-add-line fs-30"></i>
 	</a>
 </div>
+
+<!-- <ul>
+	<li
+		*ngFor="let step of stepsNumberArray; let index = index"
+		[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber === index }"
+		(click)="stepClicked.emit({ stepNumber: index })"
+	>
+	</li>
+</ul> -->
+
+<!-- [ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber === index }"
+			(click)="stepClicked.emit({ stepNumber: index })"
+
+			<a
+		class="d-flex align-items-center justify-content-center cursor-pointer border rounded-circle font-weight-bold p-1"
+		(click)="addNewStep()"
+		*ngIf="canAdd"
+	>
+		<i class="ri-add-line fs-30"></i>
+	</a> -->

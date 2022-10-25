@@ -1,5 +1,6 @@
 {
     "others": {
+        "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
         "change_photo": "Change Photo",
         "remove_photo": "Remove Photo",

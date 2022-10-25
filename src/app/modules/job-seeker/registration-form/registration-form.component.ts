@@ -90,7 +90,12 @@ export class RegistrationFormComponent implements OnInit {
 							data[field.key] = data[field.key].map((option: DropdownItem) => option?._id || option);
 						}
 					});
+					if (section.title === 'Skills ' && section.fields?.[0].children?.[1].type) {
+						section.fields[0].children[1].type = 'dropdown_list';
+						section.fields[0].isCard = true;
+					}
 				});
+
 				this.profileData = data;
 				this.registrationFormStep = stepData;
 				this.stepsCount = stepData.steps_count;

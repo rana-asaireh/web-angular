@@ -1,0 +1,59 @@
+<div class="field-option d-flex align-items-center justify-content-between rounded bg-white shadow py-2 px-3">
+	<ng-container [ngTemplateOutlet]="fieldMenu"> </ng-container>
+	<div class="field-actions d-flex justify-content-between align-items-center">
+		<ng-container [ngTemplateOutlet]="optionsMenu"> </ng-container>
+		<hyr-button
+			class="field-cancel"
+			curve="rounded-circle"
+			size="btn-sm"
+			icon="ri-close-line fs-14"
+			(clicked)="cancelOption.emit()"
+		></hyr-button>
+	</div>
+</div>
+
+<ng-template #optionsMenu>
+	<div ngbDropdown class="d-inline-block">
+		<button
+			type="button"
+			class="btn btn-sm btn-outline-primary bg-transparent text-secondary shadow-none border-0"
+			id="dropdownBasic1"
+			ngbDropdownToggle
+		>
+			{{ selectedOption ? (selectedOption.option | translate) : '' }}
+		</button>
+		<div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+			<button
+				class="option-btn"
+				*ngFor="let option of field.children?.[1]?.options"
+				(click)="setSelectedOption(option)"
+				ngbDropdownItem
+			>
+				{{ option.option | translate }}
+			</button>
+		</div>
+	</div>
+</ng-template>
+
+<ng-template #fieldMenu>
+	<div ngbDropdown class="d-inline-block">
+		<button
+			type="button"
+			class="btn btn-sm btn-outline-primary bg-transparent text-primary shadow-none border-0"
+			id="dropdownBasic1"
+			ngbDropdownToggle
+		>
+			{{ selectedField ? (selectedField.option | translate) : '' }}
+		</button>
+		<div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+			<button
+				class="option-btn"
+				*ngFor="let option of field.children?.[0]?.options"
+				ngbDropdownItem
+				(click)="setSelectedField(option, $event)"
+			>
+				{{ option.option | translate }}
+			</button>
+		</div>
+	</div>
+</ng-template>
