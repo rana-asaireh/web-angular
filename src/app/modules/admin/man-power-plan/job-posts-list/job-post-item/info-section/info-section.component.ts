@@ -29,7 +29,6 @@ import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -242,18 +241,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
 			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
-			if (
-				this.websiteSettings.edit_job_on_publish &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE))
-			) {
-				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
-					queryParams: { publish: true },
-				});
-			} else {
-				this.openConfirmation(action);
-			}
+			this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
+				queryParams: { publish: true },
+			});
 		} else {
 			this.openConfirmation(action);
 		}

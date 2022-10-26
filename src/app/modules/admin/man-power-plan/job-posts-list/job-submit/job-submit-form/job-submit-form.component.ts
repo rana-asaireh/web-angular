@@ -58,7 +58,7 @@ import { CurrenciesService } from '@shared/services/currencies/currencies.servic
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
-import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
@@ -69,6 +69,7 @@ import {
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -93,6 +94,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
+	isPublish = false;
+	canEdit = true;
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -998,6 +1001,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	enableVisibiltyBoxOrgStructureUnits = false;
 
 	constructor(
+		private route: ActivatedRoute,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
@@ -1024,6 +1028,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.isPublish = !!this.route?.snapshot?.queryParams?.publish;
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -1391,6 +1396,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
 		}
+
+		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
+			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
+			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
+				this.form?.disable();
+				this.canEdit = false;
+			} else {
+				// Basic will be disabled if  full details is not filled
+				this.form?.get('job_code')?.disable();
+				this.form?.get('job_template')?.disable();
+				this.form?.get('orgStructure')?.disable();
+				this.form?.get('recruiters')?.disable();
+				this.form?.get('numberOfVacancies')?.disable();
+				this.form?.get('budgeted')?.disable();
+				this.canEdit = true;
+			}
+		}
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
@@ -1525,6 +1547,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				monthlySalaryRange.visibilityField = 'false';
 			}
 		}
+	}
+	checkIfCantEditBeforePublish(): boolean {
+		return (
+			this.currentUserService.isRecruiter() &&
+			!this.currentUserService.isSuperAdmin() &&
+			this.isPublish &&
+			!this.websiteSettings.edit_job_on_publish &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+		);
 	}
 
 	assignOrgStructure(): void {
@@ -1791,6 +1822,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						!this.websiteSettings?.edit_job_on_request
 					) {
 						this.form?.disable();
+					}
+					if (this.checkIfCantEditBeforePublish()) {
+						this.form?.get('orgStructureLevelApprovers')?.disable();
+						this.form?.get('orgStructureLevelHiringManagers')?.disable();
+						this.form?.get('orgStructureVisibilityLevels')?.disable();
+						this.form?.get('orgStructureLevels')?.disable();
+						this.form?.get('recruiters')?.disable();
 					}
 					subscriber.next();
 				});

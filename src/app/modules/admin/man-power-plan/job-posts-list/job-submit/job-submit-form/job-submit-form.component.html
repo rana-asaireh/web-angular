@@ -405,9 +405,10 @@
 						[formGroup]="form"
 						[initialValue]="formInitialValue"
 						[disabled]="
-							currentUserService.isHiringManager() &&
-							!currentUserService.isSuperAdmin() &&
-							!this.websiteSettings?.edit_job_on_request
+							(currentUserService.isHiringManager() &&
+								!currentUserService.isSuperAdmin() &&
+								!this.websiteSettings?.edit_job_on_request) ||
+							(isPublish && !canEdit)
 						"
 					></hyr-job-requisition-form>
 				</div>
@@ -426,9 +427,10 @@
 				<div class="col-12 p-3">
 					<hyr-editor
 						[isDisabled]="
-							currentUserService.isHiringManager() &&
-							!currentUserService.isSuperAdmin() &&
-							!this.websiteSettings?.edit_job_on_request
+							(currentUserService.isHiringManager() &&
+								!currentUserService.isSuperAdmin() &&
+								!this.websiteSettings?.edit_job_on_request) ||
+							(isPublish && !canEdit)
 						"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
@@ -449,9 +451,10 @@
 				<div class="col-12 p-3">
 					<hyr-editor
 						[isDisabled]="
-							currentUserService.isHiringManager() &&
-							!currentUserService.isSuperAdmin() &&
-							!this.websiteSettings?.edit_job_on_request
+							(currentUserService.isHiringManager() &&
+								!currentUserService.isSuperAdmin() &&
+								!this.websiteSettings?.edit_job_on_request) ||
+							(isPublish && !canEdit)
 						"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"
@@ -523,9 +526,10 @@
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
 			[disabled]="
-				currentUserService.isHiringManager() &&
-				!currentUserService.isSuperAdmin() &&
-				!this.websiteSettings?.edit_job_on_request
+				(currentUserService.isHiringManager() &&
+					!currentUserService.isSuperAdmin() &&
+					!this.websiteSettings?.edit_job_on_request) ||
+				(isPublish && !canEdit)
 			"
 		></hyr-job-post-nomination-form>
 	</div>
