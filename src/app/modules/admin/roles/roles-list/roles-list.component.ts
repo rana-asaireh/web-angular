@@ -24,7 +24,7 @@ export class RolesListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
-		status: '',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
@@ -32,7 +32,6 @@ export class RolesListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	noResultsFound = false;
 
 	constructor(
 		private rolesService: RolesService,
@@ -43,7 +42,7 @@ export class RolesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.rolesService.get({}).subscribe(
+		this.rolesService.get({ status: this.searchQuery.status }).subscribe(
 			roles => {
 				this.loaded = true;
 				this.roles.docs = roles.docs.map((role: Item) => {
@@ -56,7 +55,6 @@ export class RolesListComponent implements OnInit {
 										?.name || role.name,
 						  };
 				});
-				this.noResultsFound = !this.roles.docs.length;
 				this.setPagination(1, roles.totalDocs, roles.limit);
 			},
 			() => {
@@ -87,7 +85,6 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.roles = res;
-			this.noResultsFound = !this.roles.docs.length;
 			this.loading = false;
 		});
 	}
@@ -128,10 +125,12 @@ export class RolesListComponent implements OnInit {
 							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
-							this.rolesService.get({ page: 1 }).subscribe((res: Roles) => {
-								this.setPagination(1, res.totalDocs, res.limit);
-								this.roles = res;
-							});
+							this.rolesService
+								.get({ page: 1, status: this.searchQuery.status })
+								.subscribe((res: Roles) => {
+									this.setPagination(1, res.totalDocs, res.limit);
+									this.roles = res;
+								});
 							this.loading = false;
 						},
 					);
