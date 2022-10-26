@@ -15,7 +15,7 @@ export class ButtonComponent implements OnInit {
 	@Input() size: buttonSize = 'btn-md';
 	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
-	@Input() curve!: curve;
+	@Input() curve: curve = 'rounded';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}
