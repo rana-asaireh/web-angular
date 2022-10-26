@@ -92,6 +92,8 @@ export class RegistrationFormComponent implements OnInit {
 					});
 					if (section.title === 'Skills ' && section.fields?.[0].children?.[1].type) {
 						section.fields[0].children[1].type = 'dropdown_list';
+						section.fields[0].children[1].config = { hideTopLabel: true, enum: true };
+						section.fields[0].children[0].config = { hideTopLabel: true };
 						section.fields[0].isCard = true;
 					}
 				});

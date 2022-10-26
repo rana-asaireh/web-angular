@@ -1,0 +1,12 @@
+@import 'src/app/styles/variables.scss';
+
+::ng-deep {
+	.delete-btn {
+		.ri-close-line {
+			color: $danger-color;
+		}
+		.btn {
+			background-color: rgba($danger-color, 0.4);
+		}
+	}
+}

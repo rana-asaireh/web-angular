@@ -1,33 +1,54 @@
 @import 'src/app/styles/variables.scss';
 
-.field-option {
-	border: 0.5px solid $white;
-	min-width: 270px;
-	min-height: 3rem;
+.field-actions {
+	column-gap: 0.4rem;
 }
 
-.field-actions {
-	column-gap: 0.25rem;
+::ng-deep {
+	.field-option {
+		border: 0.5px solid $white;
+		min-width: 270px;
+		min-height: 3rem;
+
+		.ng-select-container {
+			border: 0 !important;
+			&:hover {
+				box-shadow: none !important;
+			}
+		}
+		.ng-clear-wrapper {
+			display: none !important;
+		}
+		.ng-arrow-wrapper {
+			font-size: 1rem !important;
+		}
+		ng-dropdown-panel {
+			min-width: 200px !important;
+		}
+		.ng-value {
+			::ng-deep {
+				.text-wrap {
+					font-size: 14px !important;
+					color: var(--primary) !important;
+				}
+			}
+		}
+		.ng-placeholder {
+			color: var(--heading);
+			opacity: 0.8;
+		}
+	}
 }
 
 .field-cancel {
 	::ng-deep {
 		.btn {
 			padding: 0 !important;
-			background: rgba(255, 106, 106, 0.2) !important;
+			background: rgba($danger-color, 0.2) !important;
 			color: $danger-color;
 			border-style: none;
 			height: 18px;
 			width: 18px;
 		}
-	}
-}
-
-.option-btn {
-	&:active {
-		background-color: var(--primary);
-	}
-	&:focus {
-		outline: none;
 	}
 }

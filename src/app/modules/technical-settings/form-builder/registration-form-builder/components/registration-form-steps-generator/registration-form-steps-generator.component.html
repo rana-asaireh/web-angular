@@ -8,7 +8,7 @@
 			[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber >= index }"
 			(click)="stepClicked.emit({ stepNumber: index })"
 		>
-			<span class="step-num border rounded-circle text-white">{{ index + 1 }}</span>
+			<span class="step-num bg-primary-300 border rounded-circle text-primary">{{ index + 1 }}</span>
 		</a>
 		<div
 			[ngClass]="{ 'active-line': activeStepNumber > index }"

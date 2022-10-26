@@ -1,7 +1,10 @@
+@import 'src/app/styles/variables.scss';
+
 .active-step {
-	border-color: var(--primary);
+	border-color: var(--primary) !important;
 	span {
 		background-color: var(--primary);
+		color: $white !important;
 	}
 }
 .active-line {
@@ -9,7 +12,6 @@
 }
 .step-num {
 	padding: 0.8rem 1.15rem;
-	background-color: var(--primary-100);
 }
 
 .step:last-child {
@@ -20,16 +22,11 @@
 
 .line {
 	height: 86%;
-	border-color: var(--primary-100);
+	border-color: var(--primary-300);
 	z-index: -1;
-}
-
-@media only screen and (min-width: 768px) {
-	.line {
-		left: 29px;
-		top: 57px;
-		width: 1px;
-	}
+	left: 29px;
+	top: 57px;
+	width: 1px;
 }
 
 @media only screen and (max-width: 768px) {
@@ -38,10 +35,6 @@
 		padding: 0 1.25rem;
 	}
 	.line {
-		left: calc(100% - 100px);
-		top: 28px;
-		width: calc(100% - 55px);
-		border-right: 0 !important;
-		border-top: 1px solid var(--primary-100);
+		display: none;
 	}
 }
