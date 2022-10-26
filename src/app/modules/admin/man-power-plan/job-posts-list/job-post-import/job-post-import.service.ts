@@ -30,9 +30,7 @@ export class JobPostImportService {
 		// remove units hearders, + 1 for first heard for counts
 		headers.splice(orgStructureColIndex + 1, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
-		const orgUnitsData = values
-			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
-			.filter(item => item);
+		const orgUnitsData = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		const benefitColIndex = headers.findIndex(col => ['Benefits', 'الفوائد'].includes(col));
 		// salary scale Structure
 		const startDateColIndex = headers.findIndex(col => ['Start date', 'تاريخ بدء الوظيفة '].includes(col));
