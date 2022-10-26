@@ -137,6 +137,7 @@ export class StagesV2Component implements OnInit {
 
 	onPageLoadConfig(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.urlParams = this.route.snapshot.queryParams;
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			const newSelectedPageInUrl = +(params.get('selected-page') || this.filtersV2Service.pagination.page || '1');
@@ -225,7 +226,7 @@ export class StagesV2Component implements OnInit {
 				roles: [FIXED_ROLES.recruiter.key],
 			});
 		}
-		this.updateURL(oldStage !== stage);
+		this.updateURL(oldStage !== stage, this.urlParams);
 		// loading applications will happen in queryParamMap watcher
 	}
 
@@ -234,9 +235,9 @@ export class StagesV2Component implements OnInit {
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams: {
+				...params,
 				'selected-stage': this.activeStage._id,
 				'selected-page': isNewStage ? 1 : this.filtersV2Service.pagination.page,
-				...params,
 			},
 		});
 	}
@@ -247,10 +248,6 @@ export class StagesV2Component implements OnInit {
 		page: number = 1,
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			params.lang = this.currentUserService.getCurrentLanguage();
-		}
-
 		this.searchQuery = {
 			page: page || this.filtersV2Service.pagination.page || 1,
 			limit: this.applicationsLimits,
@@ -281,7 +278,7 @@ export class StagesV2Component implements OnInit {
 				this.filtersV2Service.setPagination(
 					this.filtersV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.applicationsLimits,
 				);
 			});
 		if (this.interviewStage) {
@@ -302,7 +299,7 @@ export class StagesV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.filtersV2Service.changePage(page);
-		this.updateURL();
+		this.updateURL(false, this.urlParams);
 	}
 
 	cvUploaded(formData: any): void {
