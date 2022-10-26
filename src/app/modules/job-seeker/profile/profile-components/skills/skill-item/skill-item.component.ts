@@ -1,5 +1,7 @@
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Component, Input, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-skill-item',
@@ -12,9 +14,13 @@ export class SkillItemComponent implements OnInit {
 	total = [100, 100, 100];
 	rate = 'expert';
 	@Input() height = '6px';
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR && this.field?.skill) {
+			this.field.skill.job_seeker = this.field.skill.translations?.AR?.job_seeker;
+			this.field.skill.job_post = this.field.skill.translations?.AR?.job_post;
+		}
 		switch (this.field?.level) {
 			case 'beginner':
 				this.total.fill(0);

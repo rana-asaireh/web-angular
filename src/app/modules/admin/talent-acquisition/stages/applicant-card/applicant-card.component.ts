@@ -13,8 +13,6 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { ProfileSkill } from '@shared/models/profile.model';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -73,16 +71,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage._id) {
 			this.hasPendingInterview = true;
 		}
-		if (this.currentLanguage.toLowerCase() === LANGUAGE.AR) {
-			this.translateSkills();
-		}
-	}
-
-	translateSkills() {
-		this.applicantData?.jobseeker?.skills.forEach((oneSkill: ProfileSkill) => {
-			const skill = oneSkill?.skill;
-			skill.job_seeker = skill?.translations?.AR?.job_seeker;
-		});
 	}
 
 	canAddtags(): boolean {
