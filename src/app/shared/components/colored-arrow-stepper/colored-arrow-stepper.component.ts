@@ -18,6 +18,6 @@ export class ColoredArrowStepperComponent implements OnInit {
 		} else if (this.steps[index].status === 'rejected') {
 			return 'bg-danger';
 		}
-		return '';
+		return 'bg-primary-300';
 	}
 }

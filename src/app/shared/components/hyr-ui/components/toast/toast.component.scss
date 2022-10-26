@@ -7,6 +7,13 @@
 	.toast-body {
 		padding: 0 !important;
 	}
+	.toast-content {
+		hyr-button {
+			.btn-md {
+				height: 24px !important;
+			}
+		}
+	}
 }
 
 .toast {
