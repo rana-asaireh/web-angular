@@ -248,10 +248,6 @@ export class StagesV2Component implements OnInit {
 		page: number = 1,
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			params.lang = this.currentUserService.getCurrentLanguage();
-		}
-
 		this.searchQuery = {
 			page: page || this.filtersV2Service.pagination.page || 1,
 			limit: this.applicationsLimits,
