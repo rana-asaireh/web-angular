@@ -17,9 +17,8 @@ export class SkillItemComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR && this.field?.skill) {
-			this.field.skill.job_seeker = this.field.skill.translations?.AR?.job_seeker;
-			this.field.skill.job_post = this.field.skill.translations?.AR?.job_post;
+		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+			this.translateSkills();
 		}
 		switch (this.field?.level) {
 			case 'beginner':
@@ -32,6 +31,13 @@ export class SkillItemComponent implements OnInit {
 			case 'expert':
 				this.total.fill(100);
 				break;
+		}
+	}
+
+	translateSkills(): void {
+		if (this.field?.skill) {
+			this.field.skill.job_seeker = this.field.skill.translations?.AR?.job_seeker;
+			this.field.skill.job_post = this.field.skill.translations?.AR?.job_post;
 		}
 	}
 }
