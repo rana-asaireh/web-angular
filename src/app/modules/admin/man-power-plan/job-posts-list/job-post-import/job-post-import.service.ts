@@ -17,7 +17,7 @@ export class JobPostImportService {
 			if (typeof cell.value === 'object') {
 				let value: any = cell.value;
 				value = value?.richText?.map((item: any) => item.text)?.join(',') || value?.toString();
-				values.push(value);
+				values.push(value || '');
 			} else {
 				values.push(cell?.value?.toString() || '');
 			}
