@@ -1,14 +1,6 @@
 @import 'src/app/styles/variables';
 
-.prev-btn {
-	::ng-deep {
-		.btn {
-			color: var(--primary) !important;
-			border-color: var(--primary) !important;
-			min-width: 6.25rem;
-		}
-	}
-}
+.prev-btn,
 .next-btn {
 	::ng-deep {
 		.btn {
