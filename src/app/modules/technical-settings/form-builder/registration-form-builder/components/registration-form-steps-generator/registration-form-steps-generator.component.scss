@@ -33,6 +33,12 @@
 	width: 1px;
 }
 
+:host-context([dir='rtl']) {
+	.line {
+		right: 29px;
+	}
+}
+
 @media only screen and (max-width: 768px) {
 	//TODO: add breakPoints from variables
 	.step {

@@ -4,6 +4,12 @@
 	font-size: $font-size-md;
 	color: $text-color;
 	width: 2rem;
+	:host-context([dir='rtl']) {
+		.input-group-append {
+			left: 0;
+			right: inherit !important;
+		}
+	}
 }
 
 ::ng-deep {

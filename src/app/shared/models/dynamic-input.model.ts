@@ -82,6 +82,7 @@ export interface DynamicInputConfigs {
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
 	filterStyle?: boolean;
+	isFlat?: boolean;
 }
 
 export interface Validations {

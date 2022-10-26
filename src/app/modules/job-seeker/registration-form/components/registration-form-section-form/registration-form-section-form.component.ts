@@ -41,6 +41,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() websiteSettings: any;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	fieldsCount = 0;
+
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -85,7 +87,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	renderStepSectionsForm(): void {
 		let sectionFieldsGroup: FormGroup[] = [];
-
 		// loop on sections fields schema to generate the form
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
 			// if no value for field and there is default value for sector then init the field with the default
@@ -579,6 +580,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		if (fieldSchema) {
 			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
 		}
+
+		this.fieldsCount = fieldControl.controls.length;
 	}
 
 	deleteCompositeField(
@@ -599,6 +602,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				fieldControl.removeAt(mainCompositeFieldIndex);
+				this.fieldsCount = fieldControl.controls.length;
 			},
 			() => {},
 		);

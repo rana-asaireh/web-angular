@@ -94,11 +94,11 @@
 				{{ 'fields_list.' + field.label | translate }}
 			</h5>
 			<!-- composite fields groups -->
-			<div [ngClass]="{ 'd-flex flex-wrap': field.isCard }">
+			<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
 				<div
 					[ngClass]="{
-						'bg-light p-3 mb-3 d-flex flex-wrap': !field.isCard,
-						'col-md-4 align-items-center justify-content-between shadow px-0': field.isCard
+						'bg-light p-3 my-3 d-flex flex-wrap': !field.isCard,
+						'col-sm-6 col-md-5 mb-3 align-items-center justify-content-between shadow px-0': field.isCard
 					}"
 					*ngFor="
 						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
@@ -106,13 +106,16 @@
 					"
 				>
 					<div
-						[ngClass]="{ 'w-100 align-items-center justify-content-end': !field.isCard }"
+						[ngClass]="{
+							'd-flex w-100 align-items-center justify-content-end': !field.isCard,
+							'position-absolute delete-btn-position': field.isCard
+						}"
 						class="delete-btn px-3"
 					>
 						<hyr-button
 							curve="rounded-circle-sm"
 							type="btn-light"
-							icon="ri-close-line fs-24"
+							icon="ri-close-line"
 							(click)="
 								deleteCompositeField(
 									field,
@@ -130,25 +133,28 @@
 						></hyr-button>
 					</div>
 					<div
-						class="d-flex flex-wrap justify-content-between w-100"
+						class="d-flex flex-wrap w-100"
 						[ngClass]="{
 							'py-3': showCompositeWrapper && !field.flat_field && !field.isCard,
 							'mb-2': !field.flat_field
 						}"
 					>
 						<div
-							class="d-flex flex-wrap align-items-center"
+							class="d-flex align-items-center"
 							[ngClass]="{
+								'flex-wrap': !field.isCard,
 								'px-0': showCompositeWrapper && !field.flat_field,
 								'col-md-12': !field.flat_field && !field.isCard,
-								'flex-grow-1': field.flat_field
+								'flex-grow-1': field.flat_field,
+								'card-max-width': field.isCard && fieldsCount > 1,
+								'w-100': field.isCard && fieldsCount < 2
 							}"
 						>
 							<div
-								class="mb-3"
 								[ngClass]="{
 									'w-100': field.flat_field,
 									'col-md-6': !field.flat_field,
+									'mb-3': !field.isCard,
 									'd-none':
 										isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
 										subField.isHidden
@@ -206,98 +212,6 @@
 									></hyr-dynamic-input-painter>
 								</ng-container>
 							</div>
-							<!-- for custom composit field -->
-							<!-- <hyr-registration-multi-field-option
-								(deleteField)="
-									deleteCompositeField(
-										field,
-										sectionIndex,
-										fieldIndex,
-										mainCompositeFieldIndex,
-										field.key
-									)
-								"
-								*ngIf="field.isCard"
-							>
-								<ng-template #fieldTemplate>
-									<hyr-dynamic-input-painter
-										[formGroup]="
-										subFieldGroup(
-											sectionIndex,
-											fieldIndex,
-											mainCompositeFieldIndex,
-											field.key ? field.key : '',
-											field.children?.[0]?.key || ''
-										)
-									"
-										[inputData]="
-										generateSubFieldInput(
-											sectionIndex,
-											fieldIndex,
-											field.children?.[0]!,
-											field.key,
-											field.children?.[0]?.key || '',
-											mainCompositeFieldIndex
-										)
-									"
-										[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
-										[selectedCountry]="
-											getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
-										"
-										translationsPrefix="fields_list"
-										[renderCountryWithCity]="false"
-										[keyReference]="field.children?.[0]?.keyReference"
-										(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
-										(dropDownChanged)="
-											dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)
-										"
-										(dateChanged)="
-											dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, 0)
-										"
-										(uploadStarted)="uploadStarted.emit()"
-										(uploadEnded)="uploadEnded.emit()"
-									></hyr-dynamic-input-painter>
-								</ng-template>
-								<ng-template #levelsTemplate>
-									<hyr-dynamic-input-painter
-										[formGroup]="
-										subFieldGroup(
-											sectionIndex,
-											fieldIndex,
-											mainCompositeFieldIndex,
-											field.key ? field.key : '',
-											field.children?.[1]?.key || ''
-										)
-									"
-										[inputData]="
-										generateSubFieldInput(
-											sectionIndex,
-											fieldIndex,
-											field.children?.[1]!,
-											field.key,
-											field.children?.[1]?.key || '',
-											mainCompositeFieldIndex
-										)
-									"
-										[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
-										[selectedCountry]="
-											getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
-										"
-										translationsPrefix="fields_list"
-										[renderCountryWithCity]="false"
-										[keyReference]="field.children?.[1]?.keyReference"
-										(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
-										(dropDownChanged)="
-											dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)
-										"
-										(dateChanged)="
-											dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, 1)
-										"
-										(uploadStarted)="uploadStarted.emit()"
-										(uploadEnded)="uploadEnded.emit()"
-									></hyr-dynamic-input-painter>
-								</ng-template>
-							</hyr-registration-multi-field-option> -->
 						</div>
 					</div>
 				</div>
