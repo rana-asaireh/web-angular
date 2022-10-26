@@ -282,7 +282,7 @@ export class StagesV2Component implements OnInit {
 				this.filtersV2Service.setPagination(
 					this.filtersV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.applicationsLimits,
 				);
 			});
 		if (this.interviewStage) {
