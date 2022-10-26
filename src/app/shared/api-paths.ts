@@ -382,7 +382,7 @@ export const apiPaths = {
 			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 		},
-		emailTemplates: {
+		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
 			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
@@ -738,5 +738,9 @@ export const apiPaths = {
 	},
 	integrations: {
 		bayanati: `${environment.apiPath}/integrations/bayanati`,
+	},
+	notifications: {
+		getAll: `${environment.apiPath}/notifications`,
+		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
 	},
 };

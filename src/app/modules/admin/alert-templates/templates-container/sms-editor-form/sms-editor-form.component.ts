@@ -17,13 +17,7 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
-	@Input() smsData: SmsTemplate = {
-		_id: '',
-		name: '',
-		email_variables: [],
-		sms_content: '',
-		sms_enabled: false,
-	};
+	@Input() smsData?: SmsTemplate;
 	@Output() formSubmitted = new EventEmitter<any>();
 	canUpdate = false;
 	smsTemplateVariables: string[] = [];
@@ -83,16 +77,17 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.sms_content?.patchValue(this.smsData.sms_content);
-		this.formGroup.controls.sms_enabled?.patchValue(this.smsData.sms_enabled || false);
-		this.smsTemplateVariables = this.smsData.email_variables.map((variable: string) => {
-			return '${' + variable + '}';
-		});
+		this.formGroup.controls.sms_content?.patchValue(this.smsData?.sms_content);
+		this.formGroup.controls.sms_enabled?.patchValue(this.smsData?.sms_enabled || false);
+		this.smsTemplateVariables =
+			this.smsData?.email_variables.map((variable: string) => {
+				return '${' + variable + '}';
+			}) || [];
 	}
 
 	onSubmit(): void {
 		this.formSubmitted.emit({
-			_id: this.smsData._id,
+			_id: this.smsData?._id,
 			sms_content: this.formGroup.controls.sms_content.value,
 			sms_enabled: this.formGroup.controls.sms_enabled.value,
 		});

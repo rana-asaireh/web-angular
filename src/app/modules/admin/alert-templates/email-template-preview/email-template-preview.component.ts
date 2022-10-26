@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplate } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-email-template-preview',
@@ -8,7 +8,7 @@ import { EmailTemplate } from '@shared/models/templates';
 })
 export class EmailTemplatePreviewComponent implements OnInit {
 	@Output() exitPreviewClicked = new EventEmitter<any>();
-	@Input() emailTemplateItemDetails: EmailTemplate = {
+	@Input() emailTemplateItemDetails: AlertTemplate = {
 		_id: '',
 		content: '',
 		name: '',
