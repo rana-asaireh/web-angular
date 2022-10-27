@@ -25,10 +25,10 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 
 	initApproverArr(): void {
 		this.approvers = [];
-		this.jobPost.basic_details?.approvers?.forEach(approver => {
+		this.jobPost?.basic_details?.approvers?.forEach(approver => {
 			this.approvers.push({ status: this.getStatus(approver) });
 		});
-		this.jobPost.basic_details?.final_approvers?.forEach(approver => {
+		this.jobPost?.basic_details?.final_approvers?.forEach(approver => {
 			this.approvers.push({ status: this.getStatus(approver) });
 		});
 	}
