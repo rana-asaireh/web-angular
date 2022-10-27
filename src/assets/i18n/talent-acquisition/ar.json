@@ -530,6 +530,7 @@
         "moved_to_offer_date":" الوقت الذي تم فيه الانتقال الى مرحلة العرض الوظيفي ",
         "generated_offer_date":"الوقت الذي تم فيه انشاء العرض الوظيفي",
         "approved_by": "تمت الموافقة من",
-        "can_approve": "يستطيع الموافقة"
+        "can_approve": "يستطيع الموافقة",
+        "view_profile_and_take_action": "عرض الملف وتنفيذ الاجراء"
     }
 }

@@ -6,3 +6,9 @@ export interface JobAction {
 	permission: string[];
 	roles: string[];
 }
+
+export interface Button {
+	label: string;
+	classes?: string;
+	action: () => {};
+}

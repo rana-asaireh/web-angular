@@ -7,12 +7,19 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tag } from '@shared/models/tag.model';
 import { ThemeService } from '../../settings/theme/theme.service';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DownloadProfileService {
-	constructor(private http: HttpClient, private translate: TranslateService, private themeService: ThemeService) {}
+	constructor(
+		private http: HttpClient,
+		private translate: TranslateService,
+		private themeService: ThemeService,
+		private modalService: NgbModal,
+	) {}
 
 	getLanguages(jobSeeker: JobSeeker): string {
 		const currentLang = this.translate.currentLang.toUpperCase();
@@ -230,7 +237,7 @@ export class DownloadProfileService {
 <head>
     <title>${jobSeeker.full_name}</title>
     <style>
-        body {
+        body.download-profile-body {
             margin: 35px;
         }
         .d-block {
@@ -309,7 +316,7 @@ display: block;
         .d-inline-block {
          display: inline-block;
         }
-        .d-none {
+        .download-profile .d-none {
          display: none!important;
         }
         * {
@@ -323,8 +330,8 @@ display: block;
 
     </style>
 </head>
-<body class="${translate.currentLang}">
-    <div class="d-block flex-column w-100">
+<body class="${translate.currentLang} download-profile-body">
+    <div class="d-block flex-column w-100 download-profile">
         <img src="${logo}" alt="profile-pic" style="max-width: 150px; max-height: 150px;margin-bottom: 15px">
         <div class="align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
 			'--primary',
@@ -497,5 +504,32 @@ display: block;
 
 	downloadProfile(profileTemplete: string): Observable<any> {
 		return this.http.post(`${apiPaths.jobSeeker.downloadProfilePdf}`, { html_profile: profileTemplete });
+	}
+
+	viewProfileWithActions(profile: JobSeeker): Observable<{ modalReference: NgbModalRef; accept: boolean }> {
+		return new Observable(subscribe => {
+			this.generatePdfTemplate(profile).subscribe((body: string) => {
+				const modalReference = this.modalService.open(ModalComponent, {
+					size: 'xl',
+				});
+				modalReference.componentInstance.body = `<div class='text-left'>${body}</div>`;
+				modalReference.componentInstance.actions = [
+					{
+						label: 'talent_acquisition.reject',
+						classes: 'btn-outline-danger px-2',
+						action: () => {
+							subscribe.next({ modalReference, accept: false });
+						},
+					},
+					{
+						label: 'talent_acquisition.accept',
+						classes: 'btn-outline-success px-2',
+						action: () => {
+							subscribe.next({ modalReference, accept: true });
+						},
+					},
+				];
+			});
+		});
 	}
 }

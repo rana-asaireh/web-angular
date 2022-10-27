@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Button } from '@shared/models/job-action';
 
 export enum MODAL_TYPES {
 	CONFIRMATION,
@@ -20,6 +21,7 @@ export class ModalComponent implements OnInit {
 	@Input() type: MODAL_TYPES = MODAL_TYPES.CONFIRMATION;
 	@Input() inputs: DynamicInput[] = [];
 	@Input() submitLabel?: string;
+	@Input() buttons?: Button[];
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
 

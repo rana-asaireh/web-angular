@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Applicant } from '@shared/models/applicant';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
@@ -17,6 +17,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -27,7 +29,6 @@ export class SharedApplicationItemComponent implements OnInit {
 	@Input() application: Applicant | null = null;
 	@Input() evaluationFormLayoutContent = '';
 	@Output() applicationUpdated = new EventEmitter<any>();
-	@ViewChild('reasonModal') reasonModal: any;
 	websiteSettings: WebsiteSettings | undefined;
 	isActionButtonsShown: boolean | undefined;
 	modalConfigInput = {
@@ -58,6 +59,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		public translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private downloadProfileService: DownloadProfileService,
 	) {}
 
 	ngOnInit(): void {
@@ -138,36 +140,32 @@ export class SharedApplicationItemComponent implements OnInit {
 		return fullNamePipe.transform(this.application?.by?.find(admin => admin._id === hiringMgrId));
 	}
 
-	openAcceptRejectModal(accept: boolean): void {
-		let modalReference;
-		if (accept) {
-			// this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
-			this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
-			modalReference = this.modalService.open(AcceptProfileModalComponent);
-			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
-			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-		} else {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
-			this.modalConfigInput.validation.required = true;
-			this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
-			modalReference = this.modalService.open(this.reasonModal);
-		}
-		modalReference.result.then(
-			(result: any) => {
+	openAcceptRejectModal(accept: boolean): Observable<void> {
+		return new Observable<void>(subscribe => {
+			let modalReference: NgbModalRef;
+			if (accept) {
+				// this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
+				this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
+				modalReference = this.modalService.open(AcceptProfileModalComponent);
+				this.modalConfigInput.validation.required = this.isApproveReasonRequired;
+				modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+			} else {
+				this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
+				this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
+				this.modalConfigInput.validation.required = true;
+				modalReference = this.modalService.open(ReasonInputModalComponent);
+				modalReference.componentInstance.config = this.modalConfigInput;
+				this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
+			}
+			modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
+				subscribe.next();
 				// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
 				this.modalConfirmed(result);
-			},
-			() => {},
-		);
-	}
-
-	closeModal(): void {
-		this.modalService.dismissAll();
+			});
+		});
 	}
 
 	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string }): void {
-		this.closeModal();
 		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.application) {
 			// accept
 			this.talentAcquisitionService
@@ -207,5 +205,17 @@ export class SharedApplicationItemComponent implements OnInit {
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
 		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
 		modalReference.componentInstance.applicant = this.applicant;
+	}
+
+	openCandidateProfileForAccept(jobseeker: JobSeeker): void {
+		this.talentAcquisitionService.getApplicantProfile(jobseeker._id || '').subscribe((profile: any) => {
+			this.downloadProfileService
+				.viewProfileWithActions(profile)
+				.subscribe((result: { modalReference: NgbModalRef; accept: boolean }) => {
+					this.openAcceptRejectModal(result.accept).subscribe(() => {
+						result.modalReference.dismiss();
+					});
+				});
+		});
 	}
 }

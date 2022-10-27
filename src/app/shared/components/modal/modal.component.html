@@ -22,7 +22,13 @@
 	>
 	</hyr-button>
 	<hyr-button
-		*ngIf="type === modalTypes.CONFIRMATION"
+		*ngFor="let button of buttons"
+		[label]="button.label"
+		[classes]="button.classes || ''"
+		(clicked)="button.action()"
+	></hyr-button>
+	<hyr-button
+		*ngIf="type === modalTypes.CONFIRMATION && !buttons?.length"
 		type="button"
 		classes="btn-primary px-4"
 		(clicked)="modal.close(true)"
@@ -30,7 +36,7 @@
 	>
 	</hyr-button>
 	<hyr-button
-		*ngIf="type === modalTypes.FORM"
+		*ngIf="type === modalTypes.FORM && !buttons?.length"
 		type="button"
 		classes="btn-primary px-4"
 		(clicked)="submitForm()"
