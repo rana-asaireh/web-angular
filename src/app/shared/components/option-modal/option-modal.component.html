@@ -1,0 +1,9 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div *ngFor="let action of actions">
+			{{ action.label | translate }}
+		</div>
+		test
+	</ng-template>
+</hyr-modal-wrapper>
+{{ actions | json }}

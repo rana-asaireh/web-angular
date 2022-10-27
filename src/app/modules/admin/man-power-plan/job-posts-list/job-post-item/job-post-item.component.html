@@ -1,20 +1,4 @@
 <div class="bg-white light-shadow primary-radius my-md-2">
-	<div class="page-head border-bottom p-2 justify-content-end" *ngIf="type === 'budgeted_vacancies'">
-		<div class="d-flex" *ngIf="type === 'budgeted_vacancies'">
-			<hyr-button
-				type="btn-outline-primary"
-				icon="delete"
-				(clicked)="deleteJobPostItem.emit(jobPost)"
-				*ngIf="canDelete"
-			></hyr-button>
-			<hyr-button
-				type="btn-outline-primary"
-				icon="edit"
-				(clicked)="editJobPostItem.emit({ jobPost: jobPost })"
-				*ngIf="canUpdate"
-			></hyr-button>
-		</div>
-	</div>
 	<div class="p-3">
 		<hyr-info-section
 			[jobPost]="jobPost"

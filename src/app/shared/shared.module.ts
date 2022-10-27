@@ -102,6 +102,7 @@ import { PaginationComponent } from './components/hyr-ui/components/pagination/p
 import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
+import { OptionModalComponent } from './components/option-modal/option-modal.component';
 
 const components = [
 	PrimarySpinnerComponent,
@@ -191,6 +192,7 @@ const components = [
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
 	OffcanvasWrapperComponent,
+	OptionModalComponent,
 ];
 
 @NgModule({
