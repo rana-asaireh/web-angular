@@ -1,6 +1,6 @@
 <div class="row flex-nowrap text-headings bg-white d-md-flex justify-content-between fs-14 p-0">
 	<div class="col-3 mr-3">
-		<h6 class="text-headings opacity-4 font-weight-normal">
+		<!-- <h6 class="text-headings opacity-4 font-weight-normal">
 			<hyr-form-input
 				*ngIf="received && jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING"
 				(checkboxUpdated)="checkboxUpdated()"
@@ -9,10 +9,10 @@
 			>
 			</hyr-form-input>
 			{{ '#' + jobPost.job_post_number }}
-		</h6>
-		<h6 class="text-headings fs-16 text-truncate" [ngbTooltip]="jobPost.basic_details.title">
+		</h6> -->
+		<!-- <h6 class="text-headings fs-16 text-truncate" [ngbTooltip]="jobPost.basic_details.title">
 			{{ jobPost.basic_details.title }}
-		</h6>
+		</h6> -->
 		<div class="text-headings fs-14">
 			{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 		</div>

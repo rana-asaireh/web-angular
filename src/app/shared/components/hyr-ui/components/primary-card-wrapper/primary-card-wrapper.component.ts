@@ -1,4 +1,4 @@
-import { Component, ContentChild, TemplateRef } from '@angular/core';
+import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
 
 @Component({
 	selector: 'hyr-primary-card-wrapper',
@@ -7,5 +7,8 @@ import { Component, ContentChild, TemplateRef } from '@angular/core';
 })
 export class PrimaryCardWrapperComponent {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	@ContentChild('headerTemplate') headerTemplateRef!: TemplateRef<any>;
+	@Input() title = '';
+	@Input() jobCode = '';
 	constructor() {}
 }

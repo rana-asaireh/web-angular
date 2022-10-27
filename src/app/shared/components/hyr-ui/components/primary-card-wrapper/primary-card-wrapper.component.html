@@ -1,5 +1,11 @@
 <div class="rounded-lg shadow-lg bg-white">
 	<div class="card-body p-4">
+		<div class="border-bottom d-flex justify-content-between header align-items-center">
+			<div>
+				<span>{{ jobCode }}:</span> <span class="text-primary">{{ title }}</span>
+			</div>
+			<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
+		</div>
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 </div>

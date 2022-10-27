@@ -22,6 +22,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { OptionModalComponent } from '@shared/components/option-modal/option-modal.component';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -260,5 +261,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		if (!event) {
 			this.selectedJobs = [];
 		}
+	}
+	openModal(): void {
+		const modal = this.modalService.open(OptionModalComponent);
+		modal.componentInstance.type = this.type;
 	}
 }

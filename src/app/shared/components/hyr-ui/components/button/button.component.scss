@@ -1,6 +1,8 @@
 @import 'src/app/styles/variables';
 
 .btn {
+	font-size: inherit;
+
 	&:hover:not(.disabled) {
 		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
 	}
@@ -89,18 +91,14 @@ $types: primary, success, danger, warning, dark;
 	}
 }
 //btn-sizes
+// TODO: to inhance later
 .btn-sm {
 	height: 1.7rem;
-	padding: 0.438rem 1rem;
-	font-size: 0.6rem;
 }
 
 .btn-md {
 	height: 2.2rem;
-	padding: 0.625rem 1rem;
 }
 .btn-lg {
 	height: 2.7rem;
-	padding: 0.75rem 1rem;
-	font-size: 1rem;
 }
