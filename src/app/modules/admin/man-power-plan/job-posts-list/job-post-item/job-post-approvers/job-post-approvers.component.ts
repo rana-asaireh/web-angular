@@ -16,9 +16,7 @@ export class JobPostApproversComponent implements OnInit {
 
 	constructor(public translateService: TranslateService) {}
 
-	ngOnInit(): void {
-		console.log(this.jobPost);
-	}
+	ngOnInit(): void {}
 
 	getStatusColor(status: string): string {
 		if (status === JOB_STATUS.REQUESTED_APPROVED) {

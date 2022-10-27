@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
+import { JobApproversModalComponent } from './job-approvers-modal/job-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-job-post-item',
@@ -24,7 +26,7 @@ export class JobPostItemComponent implements OnInit {
 	@Output() jobPostSelectionUpdated = new EventEmitter<any>();
 	showApproversComponent = true;
 	public detailsCollapsed = true;
-	constructor(private jobPostListService: JobPostListService) {}
+	constructor(private jobPostListService: JobPostListService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.showOrHideApprovers();
@@ -58,5 +60,11 @@ export class JobPostItemComponent implements OnInit {
 			return;
 		}
 		this.loadJobPost(id);
+	}
+
+	openApproversModal(): void {
+		const modalReference = this.modalService.open(JobApproversModalComponent, { centered: true });
+		modalReference.componentInstance.jobPost = this.jobPost;
+		modalReference.componentInstance.showApproversComponent = true;
 	}
 }
