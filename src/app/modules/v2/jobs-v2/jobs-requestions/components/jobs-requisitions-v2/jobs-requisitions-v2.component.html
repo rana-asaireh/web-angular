@@ -14,6 +14,23 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
+
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="canvasSchema"
+		(offcanvasClicked)="isDetailsOpen = false"
+		[isCanvasOpen]="isDetailsOpen"
+		size="canvas-md"
+		[isFooterShown]="true"
+	>
+		<ng-template #itemTemplate>
+			<hyr-job-post-details
+				*ngIf="selectedJobPost"
+				[jobPost]="selectedJobPost"
+				[userOrgStructures]="userOrgStructures"
+			></hyr-job-post-details>
+		</ng-template>
+		<ng-template #footerTemplate> </ng-template>
+	</hyr-offcanvas-wrapper>
 	<div class="col-md-12 col-lg-9">
 		<div class="d-xl-flex justify-content-xl-between align-items-xl-center mt-3 mt-m-0 mb-2">
 			<div class="w-100 d-md-flex align-items-md-center">
@@ -61,21 +78,23 @@
 				label="man_power_plan.no_results_found"
 			>
 			</hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostList.docs">
-				<hyr-job-post-item
-					[jobPost]="jobPost"
-					[form]="postsFormGroup"
-					[type]="type"
-					[received]="received"
-					(editJobPostItem)="openJobPostSubmit(jobPost._id)"
-					(deleteJobPostItem)="deleteJobPostItem(jobPost._id)"
-					(jobPostUpdated)="jobPostUpdated()"
-					(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
-					[userOrgStructures]="userOrgStructures"
-					[websiteSettings]="websiteSettings"
-					[canUpdate]="canUpdate"
-					[canDelete]="canDelete"
-				></hyr-job-post-item>
+			<div *ngFor="let jobPost of jobPostList.docs; let index = index">
+				<div (click)="openDetails(index)">
+					<hyr-job-post-item
+						[jobPost]="jobPost"
+						[form]="postsFormGroup"
+						[type]="type"
+						[received]="received"
+						(editJobPostItem)="openJobPostSubmit(jobPost._id)"
+						(deleteJobPostItem)="deleteJobPostItem(jobPost._id)"
+						(jobPostUpdated)="jobPostUpdated()"
+						(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
+						[userOrgStructures]="userOrgStructures"
+						[websiteSettings]="websiteSettings"
+						[canUpdate]="canUpdate"
+						[canDelete]="canDelete"
+					></hyr-job-post-item>
+				</div>
 			</div>
 			<hyr-pagination
 				*ngIf="jobPostList && jobPostList.totalPages > 1"

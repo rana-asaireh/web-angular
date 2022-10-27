@@ -27,41 +27,5 @@
 			[websiteSettings]="websiteSettings"
 			(editJobPostItem)="editJobPostItem.emit($event)"
 		></hyr-info-section>
-		<span class="text-primary cursor-pointer" (click)="detailsCollapsed = !detailsCollapsed">
-			{{ 'man_power_plan.details' | translate }}
-		</span>
-		<div #collapse="ngbCollapse" [(ngbCollapse)]="detailsCollapsed" class="w-100">
-			<hr />
-			<div class="row mx-n2">
-				<div class="col-xl-4 border-right px-2">
-					<hyr-job-post-details [jobPost]="jobPost" [userOrgStructures]="userOrgStructures">
-					</hyr-job-post-details>
-				</div>
-				<div
-					class="col-xl-4 border-right px-2 d-flex flex-column"
-					*ngIf="showApproversComponent || jobPost.basic_details?.final_approvers?.length"
-				>
-					<div class="w-100" *ngIf="showApproversComponent">
-						<div class="page-head p-3 fs-14">{{ 'man_power_plan.approvers' | translate }}</div>
-						<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
-					</div>
-
-					<div class="w-100 my-2" *ngIf="jobPost.basic_details?.final_approvers?.length">
-						<div class="page-head p-3 fs-14">{{ 'man_power_plan.extra_approvers' | translate }}</div>
-						<div class="p-3">
-							<hyr-job-post-approvers
-								[approvers]="jobPost.basic_details.final_approvers"
-							></hyr-job-post-approvers>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-4 px-2 mt-2 mt-xl-0 pt-2 pt-xl-0">
-					<div class="my-3">
-						<div class="opacity-4">{{ 'man_power_plan.no_of_vacancies_remaining' | translate }}</div>
-						<div class="font-weight-bold">{{ jobPost.basic_details.number_of_vacancies }}</div>
-					</div>
-				</div>
-			</div>
-		</div>
 	</div>
 </div>

@@ -14,3 +14,6 @@
 .bg-light {
 	background-color: $light-bg;
 }
+.bg-success-100 {
+	background-color: mix(white, $success-color, 90);
+}

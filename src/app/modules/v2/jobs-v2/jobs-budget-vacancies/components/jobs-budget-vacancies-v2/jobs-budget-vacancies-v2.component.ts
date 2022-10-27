@@ -29,6 +29,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
 export class JobsBudgetVacanciesV2Component implements OnInit {
+	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -50,6 +51,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
+	canvasSchema = { title: 'man_power_plan.details' };
+	selectedJobPost!: JobPost;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
@@ -260,5 +263,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		if (!event) {
 			this.selectedJobs = [];
 		}
+	}
+	openDetails(index: number): void {
+		this.selectedJobPost = this.jobPostList.docs[index];
+		this.isDetailsOpen = true;
 	}
 }

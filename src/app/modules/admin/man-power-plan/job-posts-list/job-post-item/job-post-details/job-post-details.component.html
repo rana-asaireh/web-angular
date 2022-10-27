@@ -1,36 +1,121 @@
-<div class="text-headings fs-14 h-100">
-	<h6 class="mb-3 fs-16">{{ 'man_power_plan.details' | translate }}</h6>
-	<div *ngFor="let level of levels">
-		<div class="row" *ngIf="level.unitsStr">
-			<span class="col-sm-6 text-headings text-capitalize fs-14">{{ level.name }}</span>
-			<span class="col-sm-6 text-body fs-14">{{ level.unitsStr }}</span>
+<div class="d-flex justify-content-end status">
+	<hyr-job-post-pretty-status
+		[status]="status"
+		[reason]="this.jobPost?.latest_status?.reason"
+	></hyr-job-post-pretty-status>
+</div>
+
+<div class="d-flex flex-column">
+	<div class="text-color fs-14">{{ '#' + jobPost.job_post_number }}</div>
+	<div class="font-weight-bolder fs-24" [ngbTooltip]="jobPost.basic_details.title">
+		{{ jobPost.basic_details.title }}
+	</div>
+	<div class="line my-2"></div>
+	<div class="py-2" *ngIf="jobPost.created_at">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16">
+			{{ 'man_power_plan.date_created' | translate }}
+		</span>
+		<div class="d-flex fs-14">
+			<span class="text-color"
+				>{{ jobPost.created_at | localizedDate: 'd MMMM, y' }} {{ 'others.by' | translate }} &nbsp;
+			</span>
+			<span class="text-primary"> {{ jobPost.created_by.full_name }}</span>
 		</div>
 	</div>
+	<div class="py-2 fs-14">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16">
+			{{ 'man_power_plan.date_requested' | translate }}
+		</span>
+		<div class="text-color" *ngIf="jobPost.requisition_date; else notRequested">
+			{{ jobPost.publishing_date | localizedDate: 'd MMMM, y' }}
+		</div>
+		<ng-template #notRequested
+			><div class="text-danger mt-1">{{ 'man_power_plan.job_not_requested' | translate }}</div>
+		</ng-template>
+	</div>
+	<div class="py-2 fs-14">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16">
+			{{ 'man_power_plan.date_published' | translate }}
+		</span>
+		<div class="text-color" *ngIf="jobPost.publishing_date; else notPublished">
+			{{ jobPost.publishing_date | localizedDate: 'd MMMM, y' }}
+		</div>
+		<ng-template #notPublished
+			><div class="text-danger mt-1">{{ 'man_power_plan.job_not_published' | translate }}</div>
+		</ng-template>
+	</div>
+	<div *ngIf="jobPost.created_at || jobPost.basic_details.title" class="border-bottom p-2"></div>
+	<!-- <div class="text-capitalize text-heading font-weight-bolder fs-16 pt-4">
+		{{ 'man_power_plan.org_structure_levels' | translate }}
+	</div> -->
+	<!-- TODO: Org structure -->
+	<div class="text-capitalize text-heading font-weight-bolder fs-16 pb-1 pt-3">
+		{{ 'man_power_plan.org_structure' | translate }}
+	</div>
 
-	<div class="row">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
-			'man_power_plan.date_created' | translate
-		}}</span>
-		<span class="col-sm-6 text-body fs-14">:{{ jobPost.created_at | localizedDate: 'd MMMM, y' }}</span>
+	<div class="text-color text-capitalize fs-14 pb-2">
+		{{ jobPost?.basic_details?.org_structure?.name }}
 	</div>
-	<div class="row" *ngIf="jobPost.requisition_date">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
-			'man_power_plan.date_requested' | translate
-		}}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14"
-			>:{{ jobPost.requisition_date | localizedDate: 'd MMMM, y' }}</span
+
+	<div
+		*ngIf="jobPost?.basic_details?.org_structure_units?.length"
+		class="text-capitalize text-heading font-weight-bolder fs-16 py-1"
+	>
+		{{ 'man_power_plan.org_structure_units' | translate }}
+	</div>
+	<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
+		<span
+			class="text-color text-capitalize fs-14 pb-2"
+			*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 		>
+			{{
+				unit.translations &&
+					unit.translations[currentUserLanguage] &&
+					unit.translations[currentUserLanguage].name
+			}}
+			<span *ngIf="!last">,</span>
+		</span>
 	</div>
-	<div class="row" *ngIf="jobPost.publishing_date">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
-			'man_power_plan.date_published' | translate
+	<div
+		*ngIf="jobPost?.basic_details?.org_structure?.name || jobPost?.basic_details?.org_structure_units?.length"
+		class="border-bottom p-2"
+	></div>
+
+	<div class="py-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
+		<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
+			'man_power_plan.recruiters' | translate
 		}}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14"
-			>:{{ jobPost.publishing_date | localizedDate: 'd MMMM, y' }}</span
+		<div class="d-flex py-1">
+			<div
+				class="name-container py-1 px-2 bg-primary-100 fs-16 text-capitalize mr-1"
+				*ngFor="let recruiter of jobPost?.basic_details?.recruiters"
+			>
+				{{ recruiter.first_name }} {{ recruiter.last_name }}
+			</div>
+		</div>
+	</div>
+	<div class="py-2">
+		<div
+			*ngIf="jobPost?.basic_details?.hiring_managers?.length"
+			class="text-capitalize text-heading font-weight-bolder fs-16 py-1"
 		>
+			{{ 'man_power_plan.hiring_managers' | translate }}:
+		</div>
+		<div class="py-1">
+			<span *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+				<span class="d-inline" *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
+					<span
+						class="name-container bg-success-100 py-1 px-2 fs-16 text-capitalize mr-1"
+						*ngFor="let admin of hiring_manager?.admins"
+					>
+						{{ admin.first_name }} {{ admin.last_name }}
+					</span>
+				</span>
+			</span>
+		</div>
 	</div>
-	<div class="row" *ngIf="jobPost.closing_date">
-		<span class="col-sm-6 text-headings text-capitalize fs-14">{{ 'man_power_plan.date_closed' | translate }}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14">:{{ jobPost.closing_date | localizedDate: 'd MMMM, y' }}</span>
-	</div>
+	<div
+		*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
+		class="border-bottom p-2"
+	></div>
 </div>
