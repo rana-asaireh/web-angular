@@ -56,13 +56,15 @@ export class AcceptProfileModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.initializeTimeZone();
 		this.initialComment();
 	}
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
+			if (this.websiteSettings.suggest_interview_date) {
+				this.initializeTimeZone();
+			}
 		});
 	}
 	initializeTimeZone(): void {
