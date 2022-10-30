@@ -26,6 +26,8 @@
 			<span class="font-weight-bold">{{ 'man_power_plan.requisition_type' | translate }}</span>
 			<span>{{ 'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate }}</span>
 		</div>
+
+		<hyr-org-structure-info [jobPost]="jobPost"></hyr-org-structure-info>
 	</div>
 
 	<div class="col-sm-5 col-md-4 justify-content-end">
@@ -34,7 +36,6 @@
 			<hyr-job-post-pretty-status
 				class="d-md-flex justify-content-md-start"
 				[status]="status"
-				[reason]="this.jobPost?.latest_status?.reason"
 			></hyr-job-post-pretty-status>
 			<span class="text-primary cursor-pointer" (click)="openApproversModal()">
 				{{ 'man_power_plan.details' | translate }}
