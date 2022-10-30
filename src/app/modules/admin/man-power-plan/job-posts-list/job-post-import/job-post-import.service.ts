@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ExcelUnit } from '@shared/models/job-post.model';
+import { ExcelOrgStructureAdminsUnit } from '@shared/models/job-post.model';
 import * as Excel from 'exceljs';
 
 @Injectable({
@@ -89,8 +89,6 @@ export class JobPostImportService {
 		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
 			orgUnitsData,
 		);
-		// const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
-		// const formatedHiring = hiringManagers && this.getUnitsAdmin(orgUnits, hiringManagers);
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -187,7 +185,7 @@ export class JobPostImportService {
 		};
 	}
 
-	getUnitsAdmin(unit: string, admins: string): ExcelUnit {
+	getUnitsAdmin(unit: string, admins: string): ExcelOrgStructureAdminsUnit {
 		return {
 			unit_id: unit,
 			admins: admins
@@ -201,12 +199,17 @@ export class JobPostImportService {
 		data: string[],
 	): {
 		orgStructureUnits: string[];
-		approversOrgStructureUnits: ExcelUnit[];
-		hiringManagersOrgStructureUnits: ExcelUnit[];
+		approversOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
+		hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
 	} {
 		const orgStructureUnits: string[] = [];
-		const approversOrgStructureUnits: ExcelUnit[] = [];
-		const hiringManagersOrgStructureUnits: ExcelUnit[] = [];
+		const approversOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
+		const hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
+
+		/* this is a function to filter orgStructureUnits data into arrays ,'
+				index of i is OrgStructureUnit
+				index of i+1 is the Approvers for i OrgStructureUnit
+				index of i+2 is the HiringManagers for i OrgStructureUnit */
 		for (let i = 0; i <= data.length - 3; i += 3) {
 			if (data[i]) {
 				orgStructureUnits.push(data[i]);
