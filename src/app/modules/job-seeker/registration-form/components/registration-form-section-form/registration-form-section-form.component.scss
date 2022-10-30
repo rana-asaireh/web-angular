@@ -8,6 +8,10 @@
 		.btn {
 			background-color: rgba($danger-color, 0.4);
 			height: 24px !important;
+			&:hover,
+			:focus {
+				background-color: rgba($danger-color, 0.4);
+			}
 		}
 	}
 }

@@ -35,6 +35,12 @@
 	color: #ffffff;
 	border-color: transparent;
 	padding: 0 !important;
+	&:hover,
+	:focus {
+		width: 24px !important;
+		height: 24px !important;
+		border-radius: 50% !important;
+	}
 }
 
 $types: primary, success, danger, warning, dark;

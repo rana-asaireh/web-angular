@@ -1,16 +1,20 @@
 <div class="d-flex flex-wrap">
 	<div
 		[ngClass]="{
-			'col-md-6 px-0': !field.children?.length,
+			'col-md-6': !field.children?.length,
 			'd-contents': field.flat_field,
-			'col-12 px-0': field.children?.length && !field.flat_field,
+			'col-12': field.children?.length && !field.flat_field,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
 				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
-		<div class="pb-3" *ngIf="!field.children?.length && !field.isHidden">
+		<div
+			class="pb-3"
+			[ngClass]="{ 'px-4': field.type === 'multiple_choices' }"
+			*ngIf="!field.children?.length && !field.isHidden"
+		>
 			<!-- single fields input -->
 			<hyr-dynamic-input-painter
 				*ngIf="sectionField(sectionIndex, fieldIndex)"
@@ -135,8 +139,7 @@
 					<div
 						class="d-flex flex-wrap w-100"
 						[ngClass]="{
-							'py-3': showCompositeWrapper && !field.flat_field && !field.isCard,
-							'mb-2': !field.flat_field
+							'py-3': showCompositeWrapper && !field.flat_field && !field.isCard
 						}"
 					>
 						<div
