@@ -11,5 +11,6 @@ div {
 
 .status {
 	right: 30px;
-	position: fixed;
+	position: sticky;
+	top: 0;
 }
