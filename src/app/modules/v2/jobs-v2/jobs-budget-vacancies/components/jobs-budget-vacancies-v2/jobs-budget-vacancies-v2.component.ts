@@ -31,6 +31,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
 export class JobsBudgetVacanciesV2Component implements OnInit {
+	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -52,6 +53,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
+	canvasSchema = { title: 'man_power_plan.details' };
+	selectedJobPost!: JobPost;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
@@ -268,5 +271,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		modal.componentInstance.type = this.type;
 		modal.componentInstance.received = this.received;
 		modal.componentInstance.jobPost = jobPost;
+	}
+	openDetails(index: number): void {
+		this.selectedJobPost = this.jobPostList.docs[index];
+		this.isDetailsOpen = true;
 	}
 }

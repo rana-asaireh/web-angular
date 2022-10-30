@@ -1,5 +1,6 @@
 import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
+import { canvasSize } from '@shared/models/ui.model';
 
 @Component({
 	selector: 'hyr-offcanvas-wrapper',
@@ -9,8 +10,11 @@ import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 export class OffcanvasWrapperComponent {
 	@Input() offcanvasSchema!: OffcanvasWrapper;
 	@Input() isCanvasOpen!: boolean;
+	@Input() size: canvasSize = 'canvas-sm';
+	@Input() isFooterShown = false;
 	@Output() offcanvasClicked = new EventEmitter<any>();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	@ContentChild('footerTemplate') footerTemplateRef!: TemplateRef<any>;
 
 	constructor() {}
 

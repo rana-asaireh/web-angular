@@ -26,10 +26,6 @@ aside {
 	transition: width 0.5s;
 	transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
 	z-index: 1000;
-	&.open {
-		transform: none;
-		width: 400px;
-	}
 }
 
 .offcanvas-header {
@@ -42,4 +38,21 @@ aside {
 			color: var(--primary);
 		}
 	}
+}
+
+.offcanvas-footer {
+	bottom: 0;
+	position: sticky;
+}
+.canvas-sm {
+	width: 25rem;
+	transform: none;
+}
+.canvas-md {
+	width: 55rem;
+	transform: none;
+}
+.canvas-lg {
+	width: 100%;
+	transform: none;
 }

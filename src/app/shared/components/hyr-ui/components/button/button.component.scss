@@ -44,12 +44,15 @@ $types: primary, success, danger, warning, dark;
 @each $type in $types {
 	.btn-outline-#{$type} {
 		color: var(--#{$type}) !important;
+		background-color: #ffffff !important;
+		border-color: var(--#{$type});
 		&:hover,
 		&:active,
 		&:focus,
 		:active:focus {
 			background-color: #ffffff !important;
 			color: var(--#{$type}) !important;
+			border-color: var(--#{$type});
 		}
 	}
 }

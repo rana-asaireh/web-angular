@@ -8,7 +8,12 @@
 .bg-primary-100 {
 	background-color: var(--primary-100);
 }
-
+.bg-primary-300 {
+	background-color: var(--primary-300);
+}
 .bg-light {
 	background-color: $light-bg;
+}
+.bg-success-100 {
+	background-color: mix(white, $success-color, 90);
 }

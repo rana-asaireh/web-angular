@@ -30,6 +30,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
 export class JobsRequisitionsV2Component implements OnInit {
+	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -60,7 +61,8 @@ export class JobsRequisitionsV2Component implements OnInit {
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
-
+	canvasSchema = { title: 'man_power_plan.details' };
+	selectedJobPost!: JobPost;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -323,5 +325,9 @@ export class JobsRequisitionsV2Component implements OnInit {
 		modal.componentInstance.received = this.received;
 		modal.componentInstance.jobPost = jobPost;
 		modal.componentInstance.status;
+	}
+	openDetails(index: number): void {
+		this.selectedJobPost = this.jobPostList.docs[index];
+		this.isDetailsOpen = true;
 	}
 }
