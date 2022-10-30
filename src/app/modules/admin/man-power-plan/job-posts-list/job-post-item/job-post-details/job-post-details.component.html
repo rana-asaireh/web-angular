@@ -45,6 +45,41 @@
 		</ng-template>
 	</div>
 	<div *ngIf="jobPost.created_at || jobPost.basic_details.title" class="border-bottom p-2"></div>
+	<!-- <div class="text-capitalize text-heading font-weight-bolder fs-16 pt-4">
+		{{ 'man_power_plan.org_structure_levels' | translate }}
+	</div> -->
+	<!-- TODO: Org structure -->
+	<div class="text-capitalize text-heading font-weight-bolder fs-16 pb-1 pt-3">
+		{{ 'man_power_plan.org_structure' | translate }}
+	</div>
+
+	<div class="text-color text-capitalize fs-14 pb-2">
+		{{ jobPost?.basic_details?.org_structure?.name }}
+	</div>
+
+	<div
+		*ngIf="jobPost?.basic_details?.org_structure_units?.length"
+		class="text-capitalize text-heading font-weight-bolder fs-16 py-1"
+	>
+		{{ 'man_power_plan.org_structure_units' | translate }}
+	</div>
+	<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
+		<span
+			class="text-color text-capitalize fs-14 pb-2"
+			*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
+		>
+			{{
+				unit.translations &&
+					unit.translations[currentUserLanguage] &&
+					unit.translations[currentUserLanguage].name
+			}}
+			<span *ngIf="!last">,</span>
+		</span>
+	</div>
+	<div
+		*ngIf="jobPost?.basic_details?.org_structure?.name || jobPost?.basic_details?.org_structure_units?.length"
+		class="border-bottom p-2"
+	></div>
 
 	<hyr-org-structure-info [jobPost]="jobPost"></hyr-org-structure-info>
 </div>
