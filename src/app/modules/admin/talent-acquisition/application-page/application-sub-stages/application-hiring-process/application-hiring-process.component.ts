@@ -197,10 +197,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
-		const currentStageOrder = this.application.current_stage.stage.order;
+		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
-			if (this.stageToView.order < currentStageOrder) {
+			if (this.stageToView.order < currentStage.order && this.stageToView._id !== currentStage._id) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
 			} else {
