@@ -158,7 +158,7 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
 			class="my-1"
 		>
-			{{ input.label | translate }} {{ 'validation.should_more_than' | translate }} {{ input.validation?.min }}
+			{{ input.label | translate }} {{ 'validation.should_be_at_least' | translate }} {{ input.validation?.min }}
 		</div>
 		<div
 			*ngIf="
