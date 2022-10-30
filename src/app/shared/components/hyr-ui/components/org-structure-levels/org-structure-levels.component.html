@@ -6,24 +6,16 @@
 		<hyr-button (clicked)="scrollToLeft()" icon="ri-arrow-left-s-line" type="btn-light"> </hyr-button>
 	</div>
 
-	<div class="org-levels d-flex px-5">
+	<div class="org-levels d-flex" [ngClass]="{ 'px-5': !showMainScrollArrows }">
 		<div
+			[ngClass]="{ 'last-level': index === levels.length - 1, 'border-left-0': index !== 0 }"
 			class="org-level d-flex align-items-center justify-content-start position-relative border rounded bg-white"
+			*ngFor="let level of levels; let index = index"
 		>
-			<span class="py-3 px-4 fs-18 font-weight-bolder">1</span>
+			<span class="py-3 px-4 fs-18 font-weight-bolder">{{ index + 1 }}</span>
 			<div class="d-flex flex-column py-2">
 				<span class="fs-10 text-color">level</span>
-				<span class="fs-12 font-weight-bold">level title</span>
-			</div>
-			<span class="triangle position-absolute"></span>
-		</div>
-		<div
-			class="last-level org-level d-flex align-items-center justify-content-start position-relative bg-white border rounded border-left-0"
-		>
-			<span class="py-3 px-4 fs-18 font-weight-bolder">2</span>
-			<div class="d-flex flex-column py-2">
-				<span class="fs-10 text-color">level</span>
-				<span class="fs-12 font-weight-bold">level title</span>
+				<span class="fs-12 font-weight-bold">{{ level.name }}</span>
 			</div>
 			<span class="triangle position-absolute"></span>
 		</div>

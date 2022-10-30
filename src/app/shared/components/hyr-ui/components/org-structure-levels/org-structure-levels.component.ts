@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-org-structure-levels',
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./org-structure-levels.component.scss'],
 })
 export class OrgStructureLevelsComponent implements OnInit {
+	@Input() levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
 	SCROLL_STEP = 35;
 	showMainScrollArrows = true;
 	showMainRightScrollArrows = false;

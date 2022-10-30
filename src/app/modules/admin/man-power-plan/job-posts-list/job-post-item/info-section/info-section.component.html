@@ -1,5 +1,5 @@
 <div class="d-flex bg-white justify-content-between">
-	<div class="col-sm-7 col-md-8">
+	<div class="col-sm-4 col-md-5">
 		<div class="d-flex flex-column fs-16 mb-3">
 			<span class="text-primary font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
 			<span class="heading-color">{{ jobPost?.basic_details?.org_structure?.name }}</span>
@@ -30,7 +30,7 @@
 		<hyr-org-structure-info [jobPost]="jobPost"></hyr-org-structure-info>
 	</div>
 
-	<div class="col-sm-5 col-md-4 justify-content-end">
+	<div class="col-sm-8 col-md-7 justify-content-end">
 		<div class="d-flex flex-column justify-content-end align-items-end mb-3 mt-2">
 			<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
 			<hyr-job-post-pretty-status

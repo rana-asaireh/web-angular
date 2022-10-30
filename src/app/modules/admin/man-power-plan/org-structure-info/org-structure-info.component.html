@@ -1,3 +1,7 @@
+<div
+	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
+	class="border-bottom p-2"
+></div>
 <div class="py-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
 	<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
 		'man_power_plan.recruiters' | translate
@@ -11,7 +15,7 @@
 		</div>
 	</div>
 </div>
-<div class="py-2">
+<div>
 	<div
 		*ngIf="jobPost?.basic_details?.hiring_managers?.length"
 		class="text-capitalize text-heading font-weight-bolder fs-16 py-1"
@@ -31,7 +35,3 @@
 		</span>
 	</div>
 </div>
-<div
-	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
-	class="border-bottom p-2"
-></div>
