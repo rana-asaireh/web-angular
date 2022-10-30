@@ -47,7 +47,9 @@
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
 				<hyr-button
 					*ngIf="canCreate"
+					icon="ri-add-circle-fill"
 					label="man_power_plan.add_new_job"
+					class="mx-2"
 					(clicked)="addBudgetedVacancies()"
 				></hyr-button>
 			</div>
@@ -110,7 +112,6 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</div>
-
 			<hyr-pagination
 				*ngIf="jobPostList && jobPostList.totalPages > 1"
 				(valueChange)="changePage($event)"

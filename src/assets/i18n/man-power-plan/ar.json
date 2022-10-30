@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "approval_cycle": "دائرة المعتمدين",
         "no_job_selected": "لا يوجد وظائف مختارة",
         "add_recruiters_to_this_job": "إضافة مسؤولين توظيف لهذه الوظيفة",
         "generate_report": "اصدار تقرير",

@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "requisition_status":"Requisition Status",
         "major": "Major",
         "candidate_name": "Candidate Name",
         "gpa": "GPA",

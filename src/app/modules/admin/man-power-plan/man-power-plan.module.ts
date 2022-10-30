@@ -36,8 +36,13 @@ import { JobRequisitionFormComponent } from './job-posts-list/job-actions/job-re
 import { AddRecruiterModalComponent } from './job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InfoSectionCardComponent } from './job-posts-list/job-post-item/info-section-card/info-section-card.component';
+import { OrgStructureInfoComponent } from './org-structure-info/org-structure-info.component';
+import { JobApproversSectionComponent } from './job-posts-list/job-post-item/job-approvers-section/job-approvers-section.component';
+import { JobApproversModalComponent } from './job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
 
 const components = [
+	JobApproversModalComponent,
+	JobApproversSectionComponent,
 	JobPostFieldComponent,
 	JobPostItemComponent,
 	InfoSectionComponent,
@@ -69,6 +74,7 @@ const components = [
 	JobRequisitionFormComponent,
 	AddRecruiterModalComponent,
 	AcceptProfileModalComponent,
+	OrgStructureInfoComponent,
 ];
 
 @NgModule({

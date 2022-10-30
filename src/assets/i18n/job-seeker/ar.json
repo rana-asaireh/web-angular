@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "requisition_status":"حالة الطلب",
         "view_job_details_button": "تفاصيل الوظيفة",
         "interview_details": "تفاصيل المقابلة",
         "contact_details": "معلومات التواصل",

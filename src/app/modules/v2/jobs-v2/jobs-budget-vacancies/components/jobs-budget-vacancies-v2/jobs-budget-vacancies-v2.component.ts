@@ -282,6 +282,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 			}
 		});
 	}
+
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;

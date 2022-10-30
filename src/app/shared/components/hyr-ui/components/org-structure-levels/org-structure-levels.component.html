@@ -1,0 +1,30 @@
+<div class="d-flex align-items-center overflow-x-auto smooth-scroll hidden-scroll" id="main-nav">
+	<div
+		class="position-absolute arrow-container mx-2 fs-14 left-arrow"
+		*ngIf="showMainScrollArrows && showMainLeftScrollArrows"
+	>
+		<hyr-button (clicked)="scrollToLeft()" icon="ri-arrow-left-s-line" type="btn-light"> </hyr-button>
+	</div>
+
+	<div class="org-levels d-flex" [ngClass]="{ 'px-5': !showMainScrollArrows }">
+		<div
+			[ngClass]="{ 'last-level': index === levels.length - 1, 'border-left-0': index !== 0 }"
+			class="org-level d-flex align-items-center justify-content-start position-relative border rounded bg-white"
+			*ngFor="let level of levels; let index = index"
+		>
+			<span class="py-3 px-4 fs-18 font-weight-bolder">{{ index + 1 }}</span>
+			<div class="d-flex flex-column py-2">
+				<span class="fs-10 text-color">level</span>
+				<span class="fs-12 font-weight-bold">{{ level.name }}</span>
+			</div>
+			<span class="triangle position-absolute"></span>
+		</div>
+	</div>
+
+	<div
+		class="position-absolute arrow-container mx-2 fs-14 right-arrow"
+		*ngIf="showMainScrollArrows && showMainRightScrollArrows"
+	>
+		<hyr-button (clicked)="scrollToRight()" icon="ri-arrow-right-s-line" type="btn-light"> </hyr-button>
+	</div>
+</div>

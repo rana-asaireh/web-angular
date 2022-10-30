@@ -45,10 +45,12 @@
 		</ng-template>
 	</div>
 	<div *ngIf="jobPost.created_at || jobPost.basic_details.title" class="border-bottom p-2"></div>
-	<!-- <div class="text-capitalize text-heading font-weight-bolder fs-16 pt-4">
+	<div class="text-capitalize text-heading font-weight-bolder fs-16 pt-4">
 		{{ 'man_power_plan.org_structure_levels' | translate }}
-	</div> -->
-	<!-- TODO: Org structure -->
+	</div>
+
+	<hyr-org-structure-levels [levels]="levels" class="mt-3"></hyr-org-structure-levels>
+
 	<div class="text-capitalize text-heading font-weight-bolder fs-16 pb-1 pt-3">
 		{{ 'man_power_plan.org_structure' | translate }}
 	</div>
@@ -76,46 +78,13 @@
 			<span *ngIf="!last">,</span>
 		</span>
 	</div>
+
+	<hyr-org-structure-info [jobPost]="jobPost"></hyr-org-structure-info>
+
 	<div
 		*ngIf="jobPost?.basic_details?.org_structure?.name || jobPost?.basic_details?.org_structure_units?.length"
 		class="border-bottom p-2"
 	></div>
 
-	<div class="py-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
-		<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
-			'man_power_plan.recruiters' | translate
-		}}</span>
-		<div class="d-flex py-1">
-			<div
-				class="name-container py-1 px-2 bg-primary-100 fs-16 text-capitalize mr-1"
-				*ngFor="let recruiter of jobPost?.basic_details?.recruiters"
-			>
-				{{ recruiter.first_name }} {{ recruiter.last_name }}
-			</div>
-		</div>
-	</div>
-	<div class="py-2">
-		<div
-			*ngIf="jobPost?.basic_details?.hiring_managers?.length"
-			class="text-capitalize text-heading font-weight-bolder fs-16 py-1"
-		>
-			{{ 'man_power_plan.hiring_managers' | translate }}:
-		</div>
-		<div class="py-1">
-			<span *ngIf="jobPost?.basic_details?.hiring_managers?.length">
-				<span class="d-inline" *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
-					<span
-						class="name-container bg-success-100 py-1 px-2 fs-16 text-capitalize mr-1"
-						*ngFor="let admin of hiring_manager?.admins"
-					>
-						{{ admin.first_name }} {{ admin.last_name }}
-					</span>
-				</span>
-			</span>
-		</div>
-	</div>
-	<div
-		*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
-		class="border-bottom p-2"
-	></div>
+	<hyr-job-approvers-section [showApproversComponent]="true" [jobPost]="jobPost"></hyr-job-approvers-section>
 </div>

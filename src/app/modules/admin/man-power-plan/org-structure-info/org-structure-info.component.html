@@ -1,0 +1,37 @@
+<div
+	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
+	class="border-bottom p-2"
+></div>
+<div class="py-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
+	<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
+		'man_power_plan.recruiters' | translate
+	}}</span>
+	<div class="d-flex py-1">
+		<div
+			class="name-container py-1 px-2 bg-primary-100 fs-16 text-capitalize mr-1"
+			*ngFor="let recruiter of jobPost?.basic_details?.recruiters"
+		>
+			{{ recruiter.first_name }} {{ recruiter.last_name }}
+		</div>
+	</div>
+</div>
+<div>
+	<div
+		*ngIf="jobPost?.basic_details?.hiring_managers?.length"
+		class="text-capitalize text-heading font-weight-bolder fs-16 py-1"
+	>
+		{{ 'man_power_plan.hiring_managers' | translate }}:
+	</div>
+	<div class="py-1">
+		<span *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+			<span class="d-inline" *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
+				<span
+					class="name-container bg-success-100 py-1 px-2 fs-16 text-capitalize mr-1"
+					*ngFor="let admin of hiring_manager?.admins"
+				>
+					{{ admin.first_name }} {{ admin.last_name }}
+				</span>
+			</span>
+		</span>
+	</div>
+</div>

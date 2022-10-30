@@ -2,8 +2,13 @@
 	<hyr-button
 		type="btn-outline-primary"
 		label="man_power_plan.download_template"
-		icon="file_download"
+		icon="ri-download-line"
 		(clicked)="downloadBulkJobPostTemplate()"
+		class="mx-2"
 	></hyr-button>
-	<hyr-button label="man_power_plan.import_jobs" (clicked)="openJobPostImportModal()"></hyr-button>
+	<hyr-button
+		icon="ri-upload-line"
+		label="man_power_plan.import_jobs"
+		(clicked)="openJobPostImportModal()"
+	></hyr-button>
 </div>

@@ -30,6 +30,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 // import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
+import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -83,9 +84,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		// private translate: TranslateService,
 		private inputsGenerator: InputsGeneratorService,
 		// private agencyService: AgencyService,
-		private currentUserService: CurrentUserService,
-	) // private orgStructureUnitsService: OrgStructureUnitsService,
-	{}
+		private currentUserService: CurrentUserService, // private orgStructureUnitsService: OrgStructureUnitsService,
+	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
@@ -134,7 +134,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
-		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
 		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
@@ -179,12 +178,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.selectedUpdated.emit(this.jobPost._id);
 	}
 
-	canShareJob(): void {
-		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
-			shareOption => shareOption === false,
-		);
-		if (allShareOptionsOff) {
-			this.actions = this.jobPostListService.canShareJob(this.actions);
-		}
+	openApproversModal(): void {
+		const modalReference = this.modalService.open(JobApproversModalComponent, { centered: true });
+		modalReference.componentInstance.jobPost = this.jobPost;
+		modalReference.componentInstance.showApproversComponent = true;
 	}
 }

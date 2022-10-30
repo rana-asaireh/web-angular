@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "approval_cycle": "Approval Cycle",
         "job_name":"Job Name",
         "org_structure_unit": "Org structure unit",
         "job_org_str_name": "Job Org structure name",
