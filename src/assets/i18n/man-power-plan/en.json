@@ -137,6 +137,7 @@
         "job_types": "Job Types",
         "admins": "Admins",
         "job_not_published": "Job Not Published",
+        "job_not_requested": "Job Not Requested",
         "job_not_opened": "Job Not Opened",
         "add_full_details": "Add Full Details",
         "by_users": "By Users",
@@ -246,7 +247,7 @@
         "shortlisted_applications": "Shortlisted Applications",
         "job_post_number": "Job Post Number",
         "applicants_count": "Applicants Count",
-        "requisition_date": "Requisition Date",
+        "requisition_date": "Date Requested",
         "publishing_date": "Publishing Date",
         "closing_date": "Closing Date",
         "shared_with": "Shared With",
@@ -307,6 +308,7 @@
         "by":"by?",
         "save_and_publish_job": "Save and publish job",
         "job_post_published_successfully!": "Job post was published successfully!",
-        "contract_type":"Contract Type"
+        "contract_type":"Contract Type",
+        "approval_cycle":"Approval Cycle"
     }
 }

@@ -14,7 +14,23 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
-	<div class="col-md-12">
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="canvasSchema"
+		(offcanvasClicked)="isDetailsOpen = false"
+		[isCanvasOpen]="isDetailsOpen"
+		size="canvas-md"
+		[isFooterShown]="true"
+	>
+		<ng-template #itemTemplate>
+			<hyr-job-post-details
+				*ngIf="selectedJobPost"
+				[jobPost]="selectedJobPost"
+				[userOrgStructures]="userOrgStructures"
+			></hyr-job-post-details>
+		</ng-template>
+		<ng-template #footerTemplate> </ng-template>
+	</hyr-offcanvas-wrapper>
+	<div class="col-md-12 col-lg-9">
 		<div class="d-xl-flex justify-content-xl-between align-items-xl-center mt-3 mt-m-0 mb-2">
 			<div class="w-100 d-md-flex align-items-md-center">
 				<div class="d-md-flex justify-content-md-center align-items-md-center mr-md-1 mt-1 mt-md-0">
