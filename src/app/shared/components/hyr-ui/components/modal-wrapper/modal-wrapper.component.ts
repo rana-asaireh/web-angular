@@ -17,7 +17,6 @@ export class ModalWrapperComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			title: 'others.confirmation',
 			submitLabel: 'others.save_changes',
 			size: '',
 			type: 'submit',

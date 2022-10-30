@@ -103,6 +103,7 @@ import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
 import { OptionModalComponent } from './components/option-modal/option-modal.component';
+import { ExpiryDateModalComponent } from './components/expiry-date-modal/expiry-date-modal.component';
 
 const components = [
 	PrimarySpinnerComponent,
@@ -196,7 +197,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, ExpiryDateModalComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

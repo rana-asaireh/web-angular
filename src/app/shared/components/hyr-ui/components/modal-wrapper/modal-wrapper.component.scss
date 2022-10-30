@@ -1,7 +1,10 @@
-.modal-header,
-.modal-body {
+.modal-header {
 	padding: 1.5rem;
 }
+.modal-body {
+	padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
 .modal-footer {
 	border-radius: 1rem;
 }

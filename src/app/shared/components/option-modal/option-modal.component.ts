@@ -33,7 +33,6 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class OptionModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
-		title: 'options',
 		type: 'info',
 	};
 	@Input() actions: any[] = [];
@@ -92,11 +91,13 @@ export class OptionModalComponent implements OnInit {
 	}
 
 	canShareJob(): void {
-		const allShareOptionsOff = Object.values(this.websiteSettings?.social_media).every(
-			shareOption => shareOption === false,
-		);
-		if (allShareOptionsOff) {
-			this.actions = this.jobPostListService.canShareJob(this.actions);
+		if (this.websiteSettings) {
+			const allShareOptionsOff = Object.values(this.websiteSettings?.social_media).every(
+				shareOption => shareOption === false,
+			);
+			if (allShareOptionsOff) {
+				this.actions = this.jobPostListService.canShareJob(this.actions);
+			}
 		}
 	}
 	getStatus(): void {
@@ -106,7 +107,7 @@ export class OptionModalComponent implements OnInit {
 		}
 	}
 	jobRequisitionsSentShowDetails(): void {
-		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
+		this.activeModal.close({ action: 'openModal', jobPost: this.jobPost });
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {
@@ -168,15 +169,17 @@ export class OptionModalComponent implements OnInit {
 		}
 		this.jobPostListService.performAction(this.jobPost._id, action, body, params).subscribe(res => {
 			this.jobPost = res;
+			console.log(action);
 			if (
 				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
 			) {
-				this.jobPostUpdated.emit();
+				this.activeModal.close({ action: 'update' });
 			} else {
-				this.jobPostUpdated.emit(res._id);
+				this.activeModal.close({ action: 'update' });
 			}
+
 			this.init();
 			this.toastService.show(this.translate.instant('man_power_plan.success'), {
 				classname: 'bg-success text-light',
@@ -202,10 +205,10 @@ export class OptionModalComponent implements OnInit {
 		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
 			() => {
-				this.jobPostUpdated.emit();
+				this.activeModal.close({ action: 'update' });
 			},
 			() => {
-				this.jobPostUpdated.emit();
+				this.activeModal.close({ action: 'update' });
 			},
 		);
 	}
@@ -304,9 +307,10 @@ export class OptionModalComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
-			this.editJobPostItem.emit({
+			this.activeModal.close({
 				jobPost: this.jobPost,
 				requestJob: true,
+				action: 'editJob',
 			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			this.openReasonForRejectionModal();
@@ -347,7 +351,6 @@ export class OptionModalComponent implements OnInit {
 		} else {
 			this.openConfirmation(action);
 		}
-		this.activeModal.close();
 	}
 	canOpenAssignRecruitersModal(action: { key: string }): void {
 		if (this.approvers.length) {

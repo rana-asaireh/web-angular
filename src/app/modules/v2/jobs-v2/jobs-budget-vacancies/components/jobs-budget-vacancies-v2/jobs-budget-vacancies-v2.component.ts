@@ -271,9 +271,19 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		modal.componentInstance.type = this.type;
 		modal.componentInstance.received = this.received;
 		modal.componentInstance.jobPost = jobPost;
+		modal.componentInstance.websiteSettings = this.websiteSettings;
+		modal.result.then((result: { action: string; jobPost: JobPost; requestJob: boolean }) => {
+			if (result.action === 'update') {
+				this.jobPostUpdated();
+			} else if (result.action === 'editJob') {
+				this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+			} else if (result?.action === 'openModal' && result.jobPost) {
+				this.openDetails(result.jobPost);
+			}
+		});
 	}
-	openDetails(index: number): void {
-		this.selectedJobPost = this.jobPostList.docs[index];
+	openDetails(jobPost: JobPost): void {
+		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;
 	}
 }

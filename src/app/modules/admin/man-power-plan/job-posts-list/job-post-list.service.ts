@@ -44,12 +44,14 @@ export class JobPostListService {
 			},
 			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
+			icon: 'ri-send-plane-2-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
 			label: 'man_power_plan.request_again',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
+			icon: 'ri-send-plane-2-fill',
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
@@ -118,6 +120,7 @@ export class JobPostListService {
 			label: 'man_power_plan.publish_job',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+			icon: 'ri-newspaper-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
@@ -135,6 +138,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.approve_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+			icon: 'ri-check-double-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
@@ -142,6 +146,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'ri-eject-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
