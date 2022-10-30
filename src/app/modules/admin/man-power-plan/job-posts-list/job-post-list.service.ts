@@ -30,7 +30,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			permission: [ADMIN_ROLES.JOB_POST_REPORT],
 			confirmationLabel: 'man_power_plan.generate_report',
-			icon: 'assignment',
+			icon: 'ri-file-list-line',
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
@@ -58,7 +58,7 @@ export class JobPostListService {
 			label: 'man_power_plan.share_with_agency',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.share_with_agency',
-			icon: 'ios_share',
+			icon: 'ri-share-forward-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
@@ -66,20 +66,20 @@ export class JobPostListService {
 			roles: [],
 			permission: ADMIN_ROLES.JOB_POST_SHARE,
 			confirmationLabel: 'man_power_plan.share',
-			icon: 'share',
+			icon: 'ri-share-box-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key],
-			icon: 'visibility',
+			icon: 'ri-eye-fill',
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
 			label: 'man_power_plan.export_applications',
 			roles: [FIXED_ROLES.recruiter.key],
-			icon: 'file_download',
+			icon: 'ri-download-line	',
 			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT,
 		},
 		{
@@ -87,7 +87,7 @@ export class JobPostListService {
 			label: 'man_power_plan.put_on_hold',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
-			icon: 'block',
+			icon: 'ri-cloud-off-fill',
 			permission: ADMIN_ROLES.JOB_POST_ON_HOLD,
 		},
 		{
@@ -95,7 +95,7 @@ export class JobPostListService {
 			label: 'man_power_plan.cancel_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
-			icon: 'remove',
+			icon: 'ri-spam-3-line',
 			permission: ADMIN_ROLES.JOB_POST_CANCEL,
 		},
 		{
@@ -103,7 +103,7 @@ export class JobPostListService {
 			label: 'man_power_plan.close_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
-			icon: 'close',
+			icon: 'ri-close-line',
 			permission: ADMIN_ROLES.JOB_POST_CLOSE,
 		},
 		{
@@ -111,6 +111,7 @@ export class JobPostListService {
 			label: 'man_power_plan.open_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
+			icon: 'ri-shut-down-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
@@ -123,7 +124,7 @@ export class JobPostListService {
 			label: 'man_power_plan.copy_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.copy_job',
-			icon: 'content_copy',
+			icon: 'ri-file-copy-line',
 		},
 	];
 

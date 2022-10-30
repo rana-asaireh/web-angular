@@ -22,6 +22,8 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { OptionModalComponent } from '@shared/components/option-modal/option-modal.component';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -314,5 +316,12 @@ export class JobsRequisitionsV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+	openModal(jobPost: JobPostGETModel): void {
+		const modal = this.modalService.open(OptionModalComponent);
+		modal.componentInstance.type = this.type;
+		modal.componentInstance.received = this.received;
+		modal.componentInstance.jobPost = jobPost;
+		modal.componentInstance.status;
 	}
 }

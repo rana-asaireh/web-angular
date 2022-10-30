@@ -23,6 +23,7 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { OptionModalComponent } from '@shared/components/option-modal/option-modal.component';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -262,8 +263,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 			this.selectedJobs = [];
 		}
 	}
-	openModal(): void {
+	openModal(jobPost: JobPostGETModel): void {
 		const modal = this.modalService.open(OptionModalComponent);
 		modal.componentInstance.type = this.type;
+		modal.componentInstance.received = this.received;
+		modal.componentInstance.jobPost = jobPost;
 	}
 }

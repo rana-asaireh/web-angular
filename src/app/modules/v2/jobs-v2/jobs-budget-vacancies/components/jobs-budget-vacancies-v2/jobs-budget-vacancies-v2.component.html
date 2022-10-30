@@ -61,31 +61,19 @@
 				label="man_power_plan.no_budgeted_vacancies_found"
 			>
 			</hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostList.docs">
+			<div *ngFor="let jobPost of jobPostList.docs" class="my-3">
 				<hyr-primary-card-wrapper
 					[title]="jobPost.basic_details.title"
 					[jobCode]="'#' + jobPost.job_post_number"
 				>
 					<ng-template #headerTemplate>
-						<div class="p-2 justify-content-end">
-							<div class="d-flex gap flex-row-reverse">
-								<hyr-button
-									type="btn-outline-danger"
-									icon="ri-delete-bin-line"
-									*ngIf="canDelete"
-								></hyr-button>
-								<hyr-button
-									type="btn-outline-primary"
-									icon="ri-pencil-line"
-									*ngIf="canUpdate"
-								></hyr-button>
-								<hyr-button
-									icon="ri-more-2-line"
-									type="btn-outline-primary"
-									(clicked)="openModal()"
-								></hyr-button>
-							</div>
-						</div>
+						<hyr-button type="btn-outline-danger" icon="ri-delete-bin-line" *ngIf="canDelete"></hyr-button>
+						<hyr-button type="btn-outline-primary" icon="ri-pencil-line" *ngIf="canUpdate"></hyr-button>
+						<hyr-button
+							icon="ri-more-2-line"
+							type="btn-outline-primary"
+							(clicked)="openModal(jobPost)"
+						></hyr-button>
 					</ng-template>
 					<ng-template #itemTemplate>
 						<hyr-job-post-item
