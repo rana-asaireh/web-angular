@@ -1,5 +1,9 @@
-<div class="h-100 text-headings fs-14 wrapper">
-	<hyr-job-post-status class="d-md-flex justify-content-md-start" [jobPost]="jobPost"></hyr-job-post-status>
+<div class="h-100 wrapper">
+	<hyr-job-post-status
+		class="d-md-flex justify-content-md-start"
+		[isModal]="true"
+		[jobPost]="jobPost"
+	></hyr-job-post-status>
 	<div
 		*ngFor="let approver of approvers; let i = index"
 		class="d-flex justify-content-between align-items-center flex-wrap"
@@ -17,19 +21,5 @@
 			</div>
 			<hr />
 		</div>
-
-		<!-- <div *ngIf="approver.status" class="d-flex flex-wrap justify-content-end">
-			<span class="text-capitalize" [class]="getStatusColor(approver.status.status.name)">{{
-				displayApproverStatus(approver.status.status.name)
-			}}</span>
-			<small
-				*ngIf="approver.status.reason"
-				class="text-headings opacity-4"
-				[ngbTooltip]="approver.status.reason"
-				placement="bottom"
-			>
-				- {{ 'man_power_plan.reason_for_rejection' | translate }}
-			</small>
-		</div> -->
 	</div>
 </div>

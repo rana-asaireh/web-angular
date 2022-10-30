@@ -30,6 +30,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
+import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -429,5 +430,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(): void {
 		this.selectedUpdated.emit(this.jobPost._id);
+	}
+
+	openApproversModal(): void {
+		const modalReference = this.modalService.open(JobApproversModalComponent, { centered: true });
+		modalReference.componentInstance.jobPost = this.jobPost;
+		modalReference.componentInstance.showApproversComponent = true;
 	}
 }

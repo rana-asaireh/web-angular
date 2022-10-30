@@ -10,6 +10,7 @@ import { JOB_STATUS } from '@shared/constants/jobs';
 export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() hideTopLabel = false;
+	@Input() isModal = false;
 	approvers: any[] = [];
 	constructor() {}
 

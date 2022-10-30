@@ -103,8 +103,10 @@ import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
 import { OptionModalComponent } from './components/option-modal/option-modal.component';
+import { OrgStructureLevelsComponent } from './components/hyr-ui/components/org-structure-levels/org-structure-levels.component';
 
 const components = [
+	OrgStructureLevelsComponent,
 	PrimarySpinnerComponent,
 	PrimaryCardWrapperComponent,
 	ModalWrapperComponent,
