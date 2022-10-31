@@ -55,10 +55,11 @@
 								else elseBlock
 							"
 						>
-							<!-- added text primary color for offer name only -->
+							<!-- added text primary color for offer name only 
+								(-23) is the character index after offer name since the coming comment is fixed -->
 							<span class="font-italic text-primary opacity-4">"{{ comment.comment.slice(0, -23) }}</span>
 							<span class="font-italic opacity-4">{{ comment.comment.slice(-23) }}" </span>
-							<span class="font-italic opacity-4 d-block" *ngIf="comment.reason">
+							<p class="font-italic opacity-4" *ngIf="comment.reason">
 								<ng-container
 									*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER"
 								>
@@ -69,7 +70,7 @@
 								>
 									{{ 'talent_acquisition.reject_reason' | translate }}: "{{ comment.reason }}"
 								</ng-container>
-							</span>
+							</p>
 						</span>
 					</ng-template>
 

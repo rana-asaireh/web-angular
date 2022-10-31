@@ -554,6 +554,6 @@
         "generated_offer_date":"Generated Offer Date",
         "approved_by": "Approved by",
         "can_approve": "Can Approve",
-        "accept_reason" : "Accept Reason"
+        "accept_reason" : "Acceptance Reason"
     }
 }
