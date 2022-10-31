@@ -115,9 +115,7 @@ export class JobSubmitComponent implements OnInit {
 							}
 							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
 								(websiteSettings: WebsiteSettings) => {
-									this.isPublish =
-										this.activatedRoute?.snapshot?.queryParams?.publish === 'true' &&
-										websiteSettings.edit_job_on_publish;
+									this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 									this.websiteSettings = websiteSettings;
 									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 										response,
