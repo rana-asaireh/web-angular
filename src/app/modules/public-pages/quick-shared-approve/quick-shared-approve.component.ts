@@ -79,7 +79,6 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	setupPageData(id: string): void {
 		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
-			console.log(data);
 			if (data) {
 				if (data?.job_application) {
 					this.application = data.job_application;
@@ -291,6 +290,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				status: 1,
 				offerId: this.offer?._id,
 				...(acceptOfferData && { ...acceptOfferData }),
+				candidateId: this.approver._id,
 			})
 			.subscribe(() => {
 				this.toastService.show(
@@ -300,6 +300,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+				this.setupPageData(this.actionToken);
 			});
 	}
 
@@ -309,6 +310,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				status: 0,
 				reason,
 				offerId: this.offer?._id,
+				candidateId: this.approver._id,
 			})
 			.subscribe(() => {
 				this.toastService.show(
@@ -318,6 +320,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+				this.setupPageData(this.actionToken);
 			});
 	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
@@ -336,39 +339,43 @@ export class QuickSharedApproveComponent implements OnInit {
 			this.showPublicAction = false;
 		});
 	}
-	// openRejectModal(): void {
-	// 	this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
-	// 	this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
-	// 	this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
-	// 	this.modalConfigInput.validation.required = true;
-	// 	const modalReference = this.modalService.open(this.reasonModal);
-	// 	modalReference.result.then(
-	// 		() => {},
-	// 		() => {},
-	// 	);
-	// }
 
-	// openAcceptOfferModal(offerId: string): void {
-	// 	this.applicationDetailService
-	// 		.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
-	// 		.subscribe(data => {
-	// 			const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-	// 			modal.componentInstance.isSignatureRequired = data.signature;
-	// 			modal.componentInstance.isJoiningDateRequired = data.joining_date;
-	// 			if (data.joining_date) {
-	// 				modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
-	// 			}
+	openRejectModal(): void {
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.enableNotifyCandidate = false;
+		modalReference.componentInstance.config = this.modalConfigInput;
+		modalReference.result.then(
+			data => {
+				this.rejectOfferForJobSeeker(data?.comment);
+			},
+			() => {},
+		);
+	}
 
-	// 			modal.result.then(
-	// 				result => {
-	// 					if (result) {
-	// 						this.acceptOffer(result);
-	// 					}
-	// 				},
-	// 				() => {},
-	// 			);
-	// 		});
-	// }
+	openAcceptOfferModal(offerId: string): void {
+		this.applicationDetailService
+			.requiredApproveOfferFields({
+				offerId,
+				query: `signature=true&joining_date=true&approverId=${this.approver._id}`,
+			})
+			.subscribe(data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				if (data.joining_date) {
+					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
+				}
+
+				modal.result.then(
+					result => {
+						if (result) {
+							this.acceptOfferForJobSeeker(result);
+						}
+					},
+					() => {},
+				);
+			});
+	}
 
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
@@ -384,6 +391,12 @@ export class QuickSharedApproveComponent implements OnInit {
 				this.openJobRequisitionActionModal(action);
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION:
+				if (action) {
+					this.openAcceptOfferModal(this.offer._id);
+				} else {
+					this.openRejectModal();
+				}
+				break;
 		}
 	}
 }

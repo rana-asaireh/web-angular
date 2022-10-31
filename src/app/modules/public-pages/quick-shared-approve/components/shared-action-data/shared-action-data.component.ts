@@ -30,10 +30,12 @@ export class SharedActionDataComponent implements OnInit {
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
+	showCandidateDetails = true;
 
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.showCandidateDetails = this.canShowCandidateDetails();
 		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			this.setPageDetails();
 		});
@@ -41,6 +43,14 @@ export class SharedActionDataComponent implements OnInit {
 
 	actionClickedEvent(): void {
 		this.actionClicked.emit();
+	}
+
+	canShowCandidateDetails(): boolean {
+		return (
+			this.actionType !== this.pageActions.JOB_REQUISITION_ACTION &&
+			this.actionType !== this.pageActions.INTERVIEW_ACTION &&
+			this.actionType !== this.pageActions.CANDIDATE_OFFER_ACTION
+		);
 	}
 
 	setPageDetails(): void {
