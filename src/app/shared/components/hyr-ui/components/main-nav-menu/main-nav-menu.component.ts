@@ -22,7 +22,6 @@ export class MainNavMenuComponent implements OnInit {
 	subNavMouseleaveTimer!: NodeJS.Timeout;
 	documentObj = document;
 	userTypes = USER_TYPES;
-	isSideBarOpen = true;
 
 	constructor(
 		private leftNavService: LeftNavService,
@@ -77,11 +76,17 @@ export class MainNavMenuComponent implements OnInit {
 	handleMenuToggle(): void {
 		const sidebarToggle = document.querySelector('.toggle');
 		const sidebarActive = document.querySelector('.sidebar');
-		this.isSideBarOpen = !this.isSideBarOpen;
 
 		sidebarToggle?.addEventListener('click', function () {
 			sidebarActive?.classList.toggle('close');
 		});
+	}
+
+	onToggleClick(): void {
+		const mainContent = document?.getElementById('main-content');
+		if (mainContent) {
+			mainContent.style.transition = 'all ease 2.5s';
+		}
 	}
 
 	getLeftNavSections(
