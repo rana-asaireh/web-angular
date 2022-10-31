@@ -25,9 +25,10 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 export class QuickSharedApproveComponent implements OnInit {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
-		OFFER_ACTION: 'offer-action',
+		APPROVER_OFFER_ACTION: 'approver-offer-action',
 		JOB_REQUISITION_ACTION: 'job-requisition-action',
 		INTERVIEW_ACTION: 'interview-action',
+		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -78,6 +79,7 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	setupPageData(id: string): void {
 		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
+			console.log(data);
 			if (data) {
 				if (data?.job_application) {
 					this.application = data.job_application;
@@ -231,7 +233,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				commentRequired: !action,
 				confirmButtonLabel: 'talent_acquisition.save',
 			},
-			[this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION]: {
+			[this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION]: {
 				title: action ? 'talent_acquisition.accept_offer' : 'talent_acquisition.reject_offer',
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
@@ -239,6 +241,11 @@ export class QuickSharedApproveComponent implements OnInit {
 			[this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION]: {
 				title: action ? 'talent_acquisition.accept' : 'talent_acquisition.reject',
 				confirmButtonLabel: action ? 'talent_acquisition.approve_the_job' : 'talent_acquisition.reject',
+				commentRequired: !action,
+			},
+			[this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION]: {
+				title: 'talent_acquisition.reject_offer',
+				confirmButtonLabel: 'talent_acquisition.reject_reason',
 				commentRequired: !action,
 			},
 		};
@@ -274,6 +281,45 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 	}
 
+	acceptOfferForJobSeeker(acceptOfferData: {
+		pad_signature?: string;
+		signature_image?: string;
+		reason?: string;
+	}): void {
+		this.applicationDetailService
+			.offerActionForSeeker({
+				status: 1,
+				offerId: this.offer?._id,
+				...(acceptOfferData && { ...acceptOfferData }),
+			})
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			});
+	}
+
+	rejectOfferForJobSeeker(reason: any): void {
+		this.applicationDetailService
+			.offerActionForSeeker({
+				status: 0,
+				reason,
+				offerId: this.offer?._id,
+			})
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			});
+	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
 		const actionToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
 		const bodyInfo: { approverId: string; reason?: string } = {
@@ -290,6 +336,39 @@ export class QuickSharedApproveComponent implements OnInit {
 			this.showPublicAction = false;
 		});
 	}
+	// openRejectModal(): void {
+	// 	this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
+	// 	this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+	// 	this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+	// 	this.modalConfigInput.validation.required = true;
+	// 	const modalReference = this.modalService.open(this.reasonModal);
+	// 	modalReference.result.then(
+	// 		() => {},
+	// 		() => {},
+	// 	);
+	// }
+
+	// openAcceptOfferModal(offerId: string): void {
+	// 	this.applicationDetailService
+	// 		.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
+	// 		.subscribe(data => {
+	// 			const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+	// 			modal.componentInstance.isSignatureRequired = data.signature;
+	// 			modal.componentInstance.isJoiningDateRequired = data.joining_date;
+	// 			if (data.joining_date) {
+	// 				modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
+	// 			}
+
+	// 			modal.result.then(
+	// 				result => {
+	// 					if (result) {
+	// 						this.acceptOffer(result);
+	// 					}
+	// 				},
+	// 				() => {},
+	// 			);
+	// 		});
+	// }
 
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
@@ -298,12 +377,13 @@ export class QuickSharedApproveComponent implements OnInit {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.openProfileActionModal(action);
 				break;
-			case this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION:
+			case this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION:
 				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION:
 				this.openJobRequisitionActionModal(action);
 				break;
+			case this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION:
 		}
 	}
 }

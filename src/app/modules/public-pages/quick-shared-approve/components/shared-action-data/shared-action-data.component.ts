@@ -22,9 +22,10 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
-		OFFER_ACTION: string;
+		APPROVER_OFFER_ACTION: string;
 		JOB_REQUISITION_ACTION: string;
 		INTERVIEW_ACTION: string;
+		CANDIDATE_OFFER_ACTION: string;
 	};
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	pageTitle = '';
@@ -47,7 +48,7 @@ export class SharedActionDataComponent implements OnInit {
 			[this.pageActions.PROFILE_ACTION]: {
 				title: this.translateService.instant('talent_acquisition.profile_approval'),
 			},
-			[this.pageActions.OFFER_ACTION]: {
+			[this.pageActions.APPROVER_OFFER_ACTION]: {
 				title: this.translateService.instant('talent_acquisition.offer_approval'),
 			},
 			[this.pageActions.INTERVIEW_ACTION]: {
