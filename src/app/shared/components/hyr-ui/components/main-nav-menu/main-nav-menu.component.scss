@@ -1,0 +1,126 @@
+.slider {
+	transform: translateX(0%);
+	-webkit-transform: translateX(0%);
+	width: 350px;
+}
+
+.slide-out,
+.slide-in {
+	animation: slide-out 0.5s forwards;
+	-webkit-animation: slide-out 0.5s forwards;
+}
+
+@keyframes slide-out {
+	0% {
+		transform: translateX(-10%);
+	}
+	100% {
+		transform: translateX(0%);
+	}
+}
+
+@-webkit-keyframes slide-out {
+	0% {
+		-webkit-transform: translateX(-10%);
+	}
+	100% {
+		-webkit-transform: translateX(0%);
+	}
+}
+@keyframes slide-in {
+	0% {
+		transform: translateX(110%);
+	}
+	100% {
+		transform: translateX(-100%);
+	}
+}
+
+@-webkit-keyframes slide-in {
+	0% {
+		-webkit-transform: translateX(110%);
+	}
+	100% {
+		-webkit-transform: translateX(-100%);
+	}
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+	position: relative;
+	top: 20%;
+	left: 0;
+	height: 100%;
+	width: 250px;
+	padding: 10px 14px;
+	transition: 0.5s;
+	z-index: 150;
+}
+.sidebar ul {
+	padding-inline-start: 0 !important;
+}
+.sidebar.close {
+	width: 90px;
+}
+
+/* ===== Reusable code - Here ===== */
+.sidebar li {
+	height: 50px;
+	list-style: none;
+	display: flex;
+	align-items: center;
+	margin-top: 10px;
+}
+
+/* =========================== */
+
+.sidebar .toggle {
+	right: -5%;
+	top: 11%;
+	transform: translateY(-50%) rotate(180deg);
+	height: 25px;
+	width: 25px;
+	transition: 0.5s;
+}
+
+.sidebar.close .toggle {
+	transform: translateY(-50%) rotate(0deg);
+}
+
+.sidebar li a {
+	list-style: none;
+	height: 100%;
+	column-gap: 14px;
+	color: var(--heading);
+	opacity: 0.5;
+	display: flex;
+	align-items: center;
+	height: 100%;
+	width: 100%;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: 0.5s;
+}
+
+.sidebar li a:hover {
+	background-color: var(--primary-color);
+}
+.sidebar li a:hover .icon,
+.sidebar li a:hover .text {
+	color: var(--sidebar-color);
+}
+body.dark .sidebar li a:hover .icon,
+body.dark .sidebar li a:hover .text {
+	color: var(--text-color);
+}
+
+.sidebar .menu-bar {
+	height: calc(100% - 55px);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	overflow-y: scroll;
+}
+.menu-bar::-webkit-scrollbar {
+	display: none;
+}

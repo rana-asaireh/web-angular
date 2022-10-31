@@ -36,3 +36,18 @@
 // .material-icons {
 // 	color: var(--secondary);
 // }
+
+.sub-item {
+	color: var(--heading);
+	opacity: 0.5;
+}
+
+.active-link,
+.active-child,
+.active-child:hover {
+	color: var(--primary);
+}
+
+.children {
+	color: black;
+}

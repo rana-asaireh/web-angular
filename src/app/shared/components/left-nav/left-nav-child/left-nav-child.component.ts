@@ -9,7 +9,10 @@ import { LeftNavChild, LeftNavItem } from '@shared/models/left-nav.model';
 })
 export class LeftNavChildComponent implements OnInit {
 	@Input() section: LeftNavItem | LeftNavChild | null = null;
+	@Input() isSubChild = false;
 	@Output() clicked = new EventEmitter();
+	activeChild: LeftNavItem | LeftNavChild | null = null;
+
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
@@ -19,6 +22,7 @@ export class LeftNavChildComponent implements OnInit {
 	}
 	toggleChild($event: MouseEvent, child: LeftNavChild): void {
 		$event.stopPropagation();
+		this.activeChild = child;
 		if (child.children && child.children.length) {
 			$event.preventDefault();
 			child.expanded = !child.expanded;

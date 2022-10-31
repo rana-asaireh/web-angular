@@ -22,6 +22,7 @@ export class LeftNavComponent implements OnInit {
 	subNavMouseleaveTimer!: NodeJS.Timeout;
 	documentObj = document;
 	userTypes = USER_TYPES;
+	isSideBarOpen = true;
 
 	constructor(
 		private leftNavService: LeftNavService,
@@ -32,6 +33,7 @@ export class LeftNavComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.handleMenuToggle();
 		// get leftNavSections first so that the user is not blocked from navigation
 		this.getLeftNavSections([]);
 		// check if loading dictionary categories is needed
@@ -50,10 +52,10 @@ export class LeftNavComponent implements OnInit {
 				if (newActiveSection) {
 					this.activeSection = newActiveSection;
 				}
-				setTimeout(() => {
-					// collapse after navigation
-					this.isMenuCollapsed = true;
-				});
+				// setTimeout(() => {
+				// 	// collapse after navigation
+				// 	this.isMenuCollapsed = true;
+				// });
 			}
 		});
 		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
@@ -69,6 +71,16 @@ export class LeftNavComponent implements OnInit {
 		this.userType = this.currentUserService.getUserType();
 		this.leftNavService.displayLeftNav$.subscribe((showLeftSideBar: boolean) => {
 			this.showLeftSideBar = showLeftSideBar;
+		});
+	}
+
+	handleMenuToggle(): void {
+		const sidebarToggle = document.querySelector('.sidebar-toggle');
+		const sidebarActive = document.querySelector('.left-nav');
+		this.isSideBarOpen = !this.isSideBarOpen;
+
+		sidebarToggle?.addEventListener('click', function () {
+			sidebarActive?.classList.toggle('active');
 		});
 	}
 
@@ -113,9 +125,9 @@ export class LeftNavComponent implements OnInit {
 	activateSection(section: any): void {
 		if (section.children.length) {
 			this.isMenuCollapsed = !this.isMenuCollapsed;
-			if (!this.isMenuCollapsed) {
-				clearTimeout(this.subNavMouseleaveTimer);
-			}
+			// if (!this.isMenuCollapsed) {
+			// 	clearTimeout(this.subNavMouseleaveTimer);
+			// }
 		} else {
 			this.isMenuCollapsed = true;
 		}
@@ -125,15 +137,5 @@ export class LeftNavComponent implements OnInit {
 
 	logout(): void {
 		this.currentUserService.logoutAndRedirect();
-	}
-
-	subNavMouseleave(): void {
-		this.subNavMouseleaveTimer = setTimeout(() => {
-			this.isMenuCollapsed = true;
-		}, 1000);
-	}
-
-	subNavMouseEnter(): void {
-		clearTimeout(this.subNavMouseleaveTimer);
 	}
 }

@@ -32,7 +32,7 @@ export class LeftNavService {
 				section: 'dashboard',
 				title: 'dashboard.dashboard',
 				id: '1',
-				icon: '<span class="material-icons">insert_chart_outlined</span>',
+				icon: 'ri-dashboard-3-fill',
 				children: [],
 				link: '/admin/dashboard',
 				userType: USER_TYPES.ADMIN,
@@ -44,8 +44,71 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '2',
-				icon: '<span class="material-icons">business_center</span>',
-				children: [],
+				icon: 'ri-briefcase-4-fill',
+				children: [
+					{
+						title: 'fields_list.budget_vacancies',
+						link: '/admin/man-power-plan/budget-vacancies',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+					},
+					{
+						title: 'fields_list.jobs_requisitions',
+						link: '/admin/man-power-plan/jobs-requisitions',
+						hasPermission:
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+					},
+					{
+						title: 'fields_list.published_jobs',
+						link: '/admin/man-power-plan/published-jobs',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+					},
+					{
+						title: 'fields_list.interviews',
+						link: '/admin/man-power-plan/interviews',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+							this.currentUserService.isSuperAdmin(),
+					},
+					{
+						title: 'fields_list.shared_profiles',
+						link: '/admin/man-power-plan/shared-profiles',
+						hasPermission:
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+								this.currentUserService.getUserData().user.can_receive_applicant) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+					},
+					{
+						title: 'fields_list.shared_offers',
+						link: '/admin/man-power-plan/shared-offers',
+						hasPermission:
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+								this.currentUserService.getUserData().user.can_receive_applicant) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+					},
+					{
+						title: 'fields_list.shared_applicants',
+						link: '/admin/man-power-plan/shared-applicants',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+							this.currentUserService.isSuperAdmin(),
+					},
+				],
 				link: '/admin/man-power-plan',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
@@ -90,7 +153,7 @@ export class LeftNavService {
 				section: 'folders',
 				title: 'talent_acquisition.folders',
 				id: '6',
-				icon: '<span class="material-icons">folder</span>',
+				icon: 'ri-folder-3-fill',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -100,7 +163,7 @@ export class LeftNavService {
 				section: 'agency',
 				title: 'agency.agencies',
 				id: '7',
-				icon: '<span class="material-icons">business</span>',
+				icon: 'ri-building-2-fill',
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
@@ -110,7 +173,7 @@ export class LeftNavService {
 				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
-				icon: '<span class="icomoon-candidates"></span>',
+				icon: 'ri-user-2-fill',
 				children: [],
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
@@ -122,7 +185,7 @@ export class LeftNavService {
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
-				icon: '<span class="material-icons">settings</span>',
+				icon: 'ri-settings-fill',
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
@@ -343,11 +406,6 @@ export class LeftNavService {
 										title: 'settings.dropdown_values.hospitals',
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,
-									},
-									{
-										title: 'settings.dropdown_values.contract_types',
-										link: '/admin/dropdown-values/job-post/contract-types',
-										hasPermission: websiteSettings.enable_contract_type,
 									},
 								],
 							},

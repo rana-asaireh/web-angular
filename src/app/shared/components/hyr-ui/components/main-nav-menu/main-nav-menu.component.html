@@ -1,0 +1,55 @@
+<div class="d-flex">
+	<nav class="sidebar border-top border-right">
+		<i
+			class="ri-arrow-right-s-line toggle position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer d-flex align-items-center justify-content-center"
+		></i>
+		<div class="menu-bar">
+			<div class="menu">
+				<ul ngbNav #nav="ngbNav" class="d-flex flex-column">
+					<ng-container *ngFor="let section of leftNavSections; index as i">
+						<li
+							[ngbNavItem]="section.id"
+							*ngIf="section.icon && section.userType === userType && section.hasPermission"
+							(click)="activateSection(section)"
+							class="nav-link cursor-pointer"
+						>
+							<a
+								ngbNavLink
+								[routerLink]="section.children && section.children.length ? null : section.link"
+							>
+								<i
+									class="fs-24"
+									[ngClass]="section.icon ? section.icon : ''"
+									[ngbTooltip]="section.title || '' | translate"
+								></i>
+								<span class="font-weight-bold fs-18">{{ section.title || '' | translate }}</span>
+							</a>
+							<ng-template ngbNavContent>
+								<hyr-left-nav-child
+									[section]="section"
+									*ngIf="section && section.children && section.children.length"
+								></hyr-left-nav-child>
+							</ng-template>
+						</li>
+					</ng-container>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div
+		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
+		class="overflow-y-auto slider border rounded mx-3"
+		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
+	>
+		<div
+			[ngClass]="{
+				'd-none': ![userTypes.SYSTEM, userTypes.ADMIN].includes(userType),
+				expanded: !isMenuCollapsed,
+				hasChildren: activeSection && activeSection.children && activeSection.children.length
+			}"
+		>
+			<div [ngbNavOutlet]="nav"></div>
+		</div>
+	</div>
+</div>
