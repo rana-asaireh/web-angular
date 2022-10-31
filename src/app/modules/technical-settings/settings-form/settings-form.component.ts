@@ -600,6 +600,15 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	mustViewProfileBeforeAction: DynamicInput = {
+		key: 'must_view_profile_before_action',
+		label: 'technical_settings.must_view_profile_before_action',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -747,6 +756,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.notify_candidate = websiteSettings.notify_candidate;
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
+			formValue.must_view_profile_before_action = websiteSettings.must_view_profile_before_action;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -936,6 +946,7 @@ export class SettingsFormComponent implements OnInit {
 					number_of_vacancies: this.formGroup.value.number_of_vacancies,
 				}),
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
+				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {

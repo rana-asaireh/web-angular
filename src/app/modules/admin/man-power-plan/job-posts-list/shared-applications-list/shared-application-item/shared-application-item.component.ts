@@ -140,7 +140,11 @@ export class SharedApplicationItemComponent implements OnInit {
 		return fullNamePipe.transform(this.application?.by?.find(admin => admin._id === hiringMgrId));
 	}
 
-	openAcceptRejectModal(accept: boolean): Observable<void> {
+	openAcceptRejectModal(accept: boolean): void {
+		this.openAcceptRejectModalObservable(accept).subscribe(() => {});
+	}
+
+	openAcceptRejectModalObservable(accept: boolean): Observable<void> {
 		return new Observable<void>(subscribe => {
 			let modalReference: NgbModalRef;
 			if (accept) {
@@ -212,7 +216,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			this.downloadProfileService
 				.viewProfileWithActions(profile)
 				.subscribe((result: { modalReference: NgbModalRef; accept: boolean }) => {
-					this.openAcceptRejectModal(result.accept).subscribe(() => {
+					this.openAcceptRejectModalObservable(result.accept).subscribe(() => {
 						result.modalReference.dismiss();
 					});
 				});

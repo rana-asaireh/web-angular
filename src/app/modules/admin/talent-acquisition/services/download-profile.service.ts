@@ -513,7 +513,7 @@ display: block;
 					size: 'xl',
 				});
 				modalReference.componentInstance.body = `<div class='text-left'>${body}</div>`;
-				modalReference.componentInstance.actions = [
+				modalReference.componentInstance.buttons = [
 					{
 						label: 'talent_acquisition.reject',
 						classes: 'btn-outline-danger px-2',

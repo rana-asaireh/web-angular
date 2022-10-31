@@ -19,6 +19,8 @@ import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { DownloadProfileService } from '../../admin/talent-acquisition/services/download-profile.service';
 import { Observable } from 'rxjs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -56,6 +58,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			max: 255,
 		},
 	};
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -66,16 +69,24 @@ export class QuickSharedApproveComponent implements OnInit {
 		private applicationDetailService: ApplicationDetailService,
 		private translateService: TranslateService,
 		private downloadProfileService: DownloadProfileService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.setVariablesFromRouter();
+		this.loadWebsiteSettings();
 	}
 
 	setVariablesFromRouter(): void {
 		this.route.queryParams.subscribe(params => {
 			this.actionToken = params.action;
 			this.setupPageData(params.action);
+		});
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
 		});
 	}
 
@@ -302,6 +313,9 @@ export class QuickSharedApproveComponent implements OnInit {
 		this.initActionModal(actionType, action);
 
 		switch (actionType) {
+			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
+				this.openProfileActionModal(action).subscribe(() => {});
+				break;
 			case this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION:
 				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;

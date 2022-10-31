@@ -27,7 +27,11 @@
 	</div>
 	<div
 		class="col-lg-8 d-flex justify-content-end mt-5"
-		*ngIf="showPublicAction && actionType === PUBLIC_PAGE_ACTIONS.PROFILE_ACTION"
+		*ngIf="
+			showPublicAction &&
+			actionType === PUBLIC_PAGE_ACTIONS.PROFILE_ACTION &&
+			websiteSettings.must_view_profile_before_action
+		"
 	>
 		<hyr-button
 			type="button"
@@ -42,7 +46,7 @@
 		*ngIf="
 			showPublicAction &&
 			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
-			actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION
+			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action)
 		"
 	>
 		<hyr-button
