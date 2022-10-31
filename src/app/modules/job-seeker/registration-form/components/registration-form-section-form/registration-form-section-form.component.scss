@@ -6,12 +6,7 @@
 			color: $danger-color;
 		}
 		.btn {
-			background-color: rgba($danger-color, 0.4);
-			height: 24px !important;
-			&:hover,
-			:focus {
-				background-color: rgba($danger-color, 0.4);
-			}
+			border-style: none;
 		}
 	}
 }
@@ -28,10 +23,14 @@
 	}
 }
 
-.card-max-width {
+.card-inputs-body {
 	width: 86%;
 }
 
 .gabs {
 	column-gap: 2rem;
+}
+
+.composite-section {
+	border-radius: $border-radius-md;
 }

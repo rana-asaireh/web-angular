@@ -435,8 +435,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			!Number.isNaN(subFieldControlValue?.[subFieldKey]?.year)
 		) {
 			subfield.answer = subFieldControlValue?.[subFieldKey];
-		} else if (subfield.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES && subfield?.config) {
-			subfield.config.vertical = false;
 		}
 
 		if (subFieldControlValue?.max || subFieldControlValue?.min) {

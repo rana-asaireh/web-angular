@@ -1,3 +1,6 @@
+<h5 class="text-capitalize fs-16 px-3" *ngIf="showMainTitles">
+	{{ 'fields_list.' + registrationSection.title | translate }}
+</h5>
 <div class="d-flex flex-wrap">
 	<div
 		[ngClass]="{
@@ -100,9 +103,10 @@
 			<!-- composite fields groups -->
 			<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
 				<div
+					class="composite-section"
 					[ngClass]="{
 						'bg-light p-3 my-3 d-flex flex-wrap': !field.isCard,
-						'col-sm-6 col-md-5 mb-3 align-items-center justify-content-between shadow px-0': field.isCard
+						'col-sm-6 col-md-5 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
 					}"
 					*ngFor="
 						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
@@ -118,7 +122,7 @@
 					>
 						<hyr-button
 							curve="rounded-circle-sm"
-							type="btn-light"
+							type="btn-danger-light"
 							icon="ri-close-line"
 							(click)="
 								deleteCompositeField(
@@ -149,7 +153,7 @@
 								'px-0': showCompositeWrapper && !field.flat_field,
 								'col-md-12': !field.flat_field && !field.isCard,
 								'flex-grow-1': field.flat_field,
-								'card-max-width': field.isCard && fieldsCount > 1,
+								'card-inputs-body': field.isCard && fieldsCount > 1,
 								'w-100': field.isCard && fieldsCount < 2
 							}"
 						>

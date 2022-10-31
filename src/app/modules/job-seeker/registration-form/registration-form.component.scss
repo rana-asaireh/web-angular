@@ -1,7 +1,4 @@
-@import 'src/app/styles/variables';
-
-.prev-btn,
-.next-btn {
+.move-btn {
 	::ng-deep {
 		.btn {
 			min-width: 6.25rem;

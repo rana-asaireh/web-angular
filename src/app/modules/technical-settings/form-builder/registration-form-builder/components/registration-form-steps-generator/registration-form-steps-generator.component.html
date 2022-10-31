@@ -1,19 +1,21 @@
-<div class="d-flex flex-md-column justify-content-end">
+<div class="stepper d-flex flex-md-column justify-content-end">
 	<div
-		class="step d-flex flex-column text-center align-items-start mb-md-5 position-relative"
+		class="step d-flex flex-column align-items-start text-center px-2 px-md-0 mb-md-5 position-relative"
 		*ngFor="let step of stepsNumberArray; let index = index"
 	>
 		<a
 			class="d-flex align-items-center justify-content-center border rounded-circle font-weight-bold p-1"
-			[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber >= index }"
+			[ngClass]="{ 'cursor-pointer': isClickable, 'active-step border-primary': activeStepNumber >= index }"
 			(click)="stepClicked.emit({ stepNumber: index })"
 		>
 			<span class="step-num bg-primary-300 border rounded-circle text-primary">{{ index + 1 }}</span>
 		</a>
 		<div
-			[ngClass]="{ 'active-line': activeStepNumber > index }"
-			id="line"
-			class="line position-absolute border-right"
+			class="line position-absolute d-none border-right"
+			[ngClass]="{
+				'active-line border-primary': activeStepNumber > index,
+				'd-md-block': index !== stepsNumberArray.length - 1
+			}"
 		></div>
 	</div>
 

@@ -9,7 +9,7 @@
 				[activeStepNumber]="activeStepNumber"
 			></hyr-registration-form-steps-generator>
 		</div>
-		<div class="col-md-9 align-items-start">
+		<div class="col-md-9">
 			<div *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
 				<hyr-registration-form-section-form
 					[registrationSection]="section"
@@ -25,7 +25,7 @@
 			</div>
 			<div class="d-flex border-top pt-3">
 				<hyr-button
-					class="prev-btn"
+					class="move-btn"
 					size="btn-lg"
 					type="btn-outline-primary"
 					(clicked)="back()"
@@ -34,7 +34,7 @@
 					*ngIf="activeStepNumber"
 				></hyr-button>
 				<hyr-button
-					class="px-2 next-btn"
+					class="px-2 move-btn"
 					size="btn-lg"
 					(clicked)="submit()"
 					[disabled]="isSubmitDisabled"

@@ -78,7 +78,9 @@ $types: primary, success, danger, warning, dark;
 		}
 	}
 }
-
+.btn-danger-light {
+	background-color: $danger-color-light !important;
+}
 .btn-primary {
 	&:active:disabled {
 		color: var(--text);
@@ -112,4 +114,8 @@ $types: primary, success, danger, warning, dark;
 	height: 2.7rem;
 	padding: 0.75rem 1rem;
 	font-size: 1rem;
+}
+.rounded-circle-sm.btn-md {
+	height: 24px;
+	width: 24px;
 }
