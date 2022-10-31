@@ -7,7 +7,7 @@ export interface JobAction {
 	roles: string[];
 }
 
-export interface Button {
+export interface ModalButton {
 	label: string;
 	classes?: string;
 	action: () => {};

@@ -7,8 +7,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tag } from '@shared/models/tag.model';
 import { ThemeService } from '../../settings/theme/theme.service';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ViewProfileAndTakeActionModalComponent } from '@shared/components/view-profile-and-take-action-modal/view-profile-and-take-action-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -508,28 +508,26 @@ display: block;
 
 	viewProfileWithActions(profile: JobSeeker): Observable<{ modalReference: NgbModalRef; accept: boolean }> {
 		return new Observable(subscribe => {
-			this.generatePdfTemplate(profile).subscribe((body: string) => {
-				const modalReference = this.modalService.open(ModalComponent, {
-					size: 'xl',
-				});
-				modalReference.componentInstance.body = `<div class='text-left'>${body}</div>`;
-				modalReference.componentInstance.buttons = [
-					{
-						label: 'talent_acquisition.reject',
-						classes: 'btn-outline-danger px-2',
-						action: () => {
-							subscribe.next({ modalReference, accept: false });
-						},
-					},
-					{
-						label: 'talent_acquisition.accept',
-						classes: 'btn-outline-success px-2',
-						action: () => {
-							subscribe.next({ modalReference, accept: true });
-						},
-					},
-				];
+			const modalReference = this.modalService.open(ViewProfileAndTakeActionModalComponent, {
+				size: 'xl',
 			});
+			modalReference.componentInstance.profile = profile;
+			modalReference.componentInstance.buttons = [
+				{
+					label: 'talent_acquisition.reject',
+					classes: 'btn-outline-danger px-2',
+					action: () => {
+						subscribe.next({ modalReference, accept: false });
+					},
+				},
+				{
+					label: 'talent_acquisition.accept',
+					classes: 'btn-outline-success px-2',
+					action: () => {
+						subscribe.next({ modalReference, accept: true });
+					},
+				},
+			];
 		});
 	}
 }
