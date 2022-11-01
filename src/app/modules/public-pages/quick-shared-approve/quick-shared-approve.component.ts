@@ -25,7 +25,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 export class QuickSharedApproveComponent implements OnInit {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
-		APPROVER_OFFER_ACTION: 'approver-offer-action',
+		APPROVER_OFFER_ACTION: 'offer-action',
 		JOB_REQUISITION_ACTION: 'job-requisition-action',
 		INTERVIEW_ACTION: 'interview-action',
 		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
