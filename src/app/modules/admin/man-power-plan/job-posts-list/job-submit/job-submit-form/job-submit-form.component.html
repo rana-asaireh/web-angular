@@ -404,12 +404,7 @@
 					<hyr-job-requisition-form
 						[formGroup]="form"
 						[initialValue]="formInitialValue"
-						[disabled]="
-							(currentUserService.isHiringManager() &&
-								!currentUserService.isSuperAdmin() &&
-								!this.websiteSettings?.edit_job_on_request) ||
-							(isPublish && !canEdit)
-						"
+						[disabled]="isDisabled || (isPublish && !canEdit)"
 					></hyr-job-requisition-form>
 				</div>
 			</div>
@@ -426,12 +421,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
-						[isDisabled]="
-							(currentUserService.isHiringManager() &&
-								!currentUserService.isSuperAdmin() &&
-								!this.websiteSettings?.edit_job_on_request) ||
-							(isPublish && !canEdit)
-						"
+						[isDisabled]="isDisabled || (isPublish && !canEdit)"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
 					></hyr-editor>
@@ -450,12 +440,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
-						[isDisabled]="
-							(currentUserService.isHiringManager() &&
-								!currentUserService.isSuperAdmin() &&
-								!this.websiteSettings?.edit_job_on_request) ||
-							(isPublish && !canEdit)
-						"
+						[isDisabled]="isDisabled || (isPublish && !canEdit)"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"
 					></hyr-editor>
@@ -525,12 +510,7 @@
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
-			[disabled]="
-				(currentUserService.isHiringManager() &&
-					!currentUserService.isSuperAdmin() &&
-					!this.websiteSettings?.edit_job_on_request) ||
-				(isPublish && !canEdit)
-			"
+			[disabled]="isDisabled || (isPublish && !canEdit)"
 		></hyr-job-post-nomination-form>
 	</div>
 	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">

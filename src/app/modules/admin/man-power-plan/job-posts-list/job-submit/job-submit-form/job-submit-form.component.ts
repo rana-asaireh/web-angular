@@ -206,6 +206,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
+	isDisabled = false;
 	// fields that will have visibility option on job seeker side
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
@@ -1117,6 +1118,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				  })
 				: '';
 			this.websiteSettings = websiteSettings;
+			this.isDisabled =
+				this.currentUserService.isHiringManager() &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.websiteSettings?.edit_job_on_request &&
+				!this.jobPostSubmitService.isCreate &&
+				!this.jobPostSubmitService.isEditOnBudgetedVacancies;
 		});
 	}
 
@@ -1388,11 +1395,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (
-			this.currentUserService.isHiringManager() &&
-			!this.currentUserService.isSuperAdmin() &&
-			!this.websiteSettings?.edit_job_on_request
-		) {
+		if (this.isDisabled) {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
 		}
@@ -1816,11 +1819,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
-					if (
-						this.currentUserService.isHiringManager() &&
-						!this.currentUserService.isSuperAdmin() &&
-						!this.websiteSettings?.edit_job_on_request
-					) {
+					if (this.isDisabled) {
 						this.form?.disable();
 					}
 					if (this.checkIfCantEditBeforePublish()) {
