@@ -167,6 +167,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{ value: true, label: '.yes' },
 				{ value: false, label: '.no' },
 			],
+			classes: 'flex-grow-0',
 		},
 		validation: { required: true },
 	});
