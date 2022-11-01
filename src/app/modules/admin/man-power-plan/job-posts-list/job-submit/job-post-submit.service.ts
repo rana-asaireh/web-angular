@@ -31,6 +31,8 @@ export class JobPostSubmitService {
 	canEditApprovers = false;
 	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
+	isCreate = false;
+	isEditOnBudgetedVacancies = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
