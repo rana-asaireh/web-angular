@@ -4,6 +4,8 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-general-information-modal',
@@ -22,6 +24,8 @@ export class GeneralInformationModalComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		public localStorageService: LocalStorageService,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,7 +46,19 @@ export class GeneralInformationModalComponent implements OnInit {
 					},
 				};
 				this.profileService.submitGeneralInformation(data).subscribe(
-					() => {
+					updatedData => {
+						const userData = this.currentUserService.getUserData();
+						this.localStorageService.setLocalStorageItem(
+							'user',
+							JSON.stringify({
+								token: userData.token,
+								user: {
+									...userData.user,
+									profile_picture: updatedData.profile_picture,
+								},
+							}),
+						);
+
 						this.toastService.show('job_seeker.personal_information_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
