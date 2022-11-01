@@ -83,7 +83,7 @@ export class JobSubmitComponent implements OnInit {
 			this.id = params.get('id') as string;
 			if (this.id) {
 				this.activatedRoute.queryParams.subscribe(queryStrings => {
-					this.jobPostSubmitService.isEditOnBudgetedVacancies = queryStrings.requestJob === 'false';
+					this.jobPostSubmitService.isEditOnBudgetedVacancies = queryStrings.requestJob !== undefined;
 					this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
 				});
 			} else {

@@ -95,7 +95,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
 	isPublish = false;
-	canEdit = true;
+	canEditOnPublish = true;
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -1122,8 +1122,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.currentUserService.isHiringManager() &&
 				!this.currentUserService.isSuperAdmin() &&
 				!this.websiteSettings?.edit_job_on_request &&
-				!this.jobPostSubmitService.isCreate &&
-				!this.jobPostSubmitService.isEditOnBudgetedVacancies;
+				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+				this.jobPostSubmitService.isEditOnBudgetedVacancies;
 		});
 	}
 
@@ -1404,7 +1404,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
 			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
 				this.form?.disable();
-				this.canEdit = false;
+				this.canEditOnPublish = false;
 			} else {
 				// Basic will be disabled if  full details is not filled
 				this.form?.get('job_code')?.disable();
@@ -1413,7 +1413,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form?.get('recruiters')?.disable();
 				this.form?.get('numberOfVacancies')?.disable();
 				this.form?.get('budgeted')?.disable();
-				this.canEdit = true;
+				this.canEditOnPublish = true;
 			}
 		}
 		if (this.form.controls.internalHiring) {
