@@ -1,12 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
 import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { ApplicationDocumentsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-shared-approve-user-info',
 	templateUrl: './shared-approve-user-info.component.html',
@@ -24,9 +21,7 @@ export class SharedApproveUserInfoComponent implements OnInit {
 	constructor(
 		private router: Router,
 		private interviewService: InterviewService,
-		private modalService: NgbModal,
-		private toastService: ToastService,
-		private translateService: TranslateService,
+		private talentAcquistionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -48,17 +43,6 @@ export class SharedApproveUserInfoComponent implements OnInit {
 	}
 
 	viewUploadedDocuments(): void {
-		if (this.documents?.length) {
-			const modal = this.modalService.open(ApplicationDocumentsModalComponent);
-			modal.componentInstance.documents = this.documents;
-			modal.result.then(() => {}).catch(() => {});
-		} else {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
-				{
-					classname: 'bg-danger text-light',
-				},
-			);
-		}
+		this.talentAcquistionService.openApplicantDocumentsService(this.documents || []);
 	}
 }
