@@ -1,3 +1,5 @@
+@import 'src/app/styles/variables.scss';
+
 .slider {
 	transform: translateX(0%);
 	-webkit-transform: translateX(0%);
@@ -47,10 +49,7 @@
 
 /* ===== Sidebar ===== */
 .sidebar {
-	position: relative;
-	height: 100%;
-	width: 250px;
-	padding: 10px 14px;
+	width: 300px;
 	transition: 0.5s;
 	z-index: 150;
 }
@@ -59,72 +58,51 @@
 }
 .sidebar.close {
 	width: 84px;
+	opacity: 1;
 	transition: all 1s ease;
+	li a:hover,
+	.active {
+		width: 52px !important;
+	}
 }
-
-/* ===== Reusable code - Here ===== */
+.close:not(:disabled):not(.disabled):hover {
+	opacity: 0.9 !important;
+}
 .sidebar li {
-	height: 50px;
-	list-style: none;
-	display: flex;
-	align-items: center;
-	margin-top: 10px;
+	height: 3rem;
 }
-
-/* =========================== */
 
 .sidebar .toggle {
-	right: -5%;
+	right: -6%;
 	top: 45px;
 	transform: translateY(-50%) rotate(180deg);
-	height: 25px;
-	width: 25px;
+	height: 38px;
+	width: 38px;
 	transition: 0.5s;
 }
 
 .sidebar.close .toggle {
 	transform: translateY(-50%) rotate(0deg);
-	right: -15%;
+	right: -16%;
 }
 
 .sidebar li a {
-	list-style: none;
-	height: 100%;
 	column-gap: 14px;
 	color: var(--heading);
 	opacity: 0.5;
-	display: flex;
-	align-items: center;
-	height: 100%;
-	width: 100%;
-	border-radius: 6px;
-	text-decoration: none;
-	transition: 0.5s;
+	&:hover,
+	&.active {
+		background-color: var(--primary-300);
+		border-radius: $border-radius-md;
+	}
 }
-
-.sidebar li a:hover {
-	background-color: var(--primary-color);
-}
-.sidebar li a:hover .icon,
-.sidebar li a:hover .text {
-	color: var(--sidebar-color);
-}
-body.dark .sidebar li a:hover .icon,
-body.dark .sidebar li a:hover .text {
-	color: var(--text-color);
+.nav-link {
+	padding: 1rem !important;
 }
 
 .sidebar .menu-bar {
-	height: calc(100% - 55px);
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
 	overflow-y: scroll;
 }
 .menu-bar::-webkit-scrollbar {
 	display: none;
-}
-
-.nav-link {
-	padding: 0.5rem !important;
 }

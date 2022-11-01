@@ -85,7 +85,7 @@ export class MainNavMenuComponent implements OnInit {
 	onToggleClick(): void {
 		const mainContent = document?.getElementById('main-content');
 		if (mainContent) {
-			mainContent.style.transition = 'all ease 2.5s';
+			mainContent.style.marginLeft = '0px';
 		}
 	}
 
