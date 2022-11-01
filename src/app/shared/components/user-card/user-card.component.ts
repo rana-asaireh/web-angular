@@ -42,7 +42,7 @@ export class UserCardComponent implements OnInit {
 					'{file_key}',
 					encodeURIComponent(currentUser.profile_picture),
 				);
-				if (currentUser.profile_picture !== '' && this.userLogoLoadingError) {
+				if (currentUser?.profile_picture !== '' && this.userLogoLoadingError) {
 					this.userLogoLoadingError = false;
 				}
 			}
