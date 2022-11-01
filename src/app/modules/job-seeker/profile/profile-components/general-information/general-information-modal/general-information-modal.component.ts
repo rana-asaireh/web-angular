@@ -3,7 +3,6 @@ import { ProfileService } from '../../../services/profile.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
@@ -47,26 +46,21 @@ export class GeneralInformationModalComponent implements OnInit {
 				this.profileService.submitGeneralInformation(data).subscribe(
 					updatedData => {
 						const userData = this.currentUserService.getUserData();
-						userData.user.full_name = updatedData.full_name;
-						userData.user.first_name = updatedData.first_name;
-						userData.user.middle_name = updatedData.middle_name;
-						userData.user.last_name = updatedData.last_name;
 						this.localStorageService.setLocalStorageItem(
 							'user',
 							JSON.stringify({
 								token: userData.token,
 								user: {
 									...userData.user,
-									full_name: userData.user.full_name,
-									first_name: userData.user.first_name,
-									middle_name: userData.user.middle_name,
-									last_name: userData.user.last_name,
+									full_name: updatedData.full_name,
+									first_name: updatedData.first_name,
+									middle_name: updatedData.middle_name,
+									last_name: updatedData.last_name,
 								},
 							}),
 						);
 						this.toastService.show('job_seeker.personal_information_update_success', {
 							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.modal.close(true);
 					},
