@@ -1,4 +1,4 @@
-<h5 class="text-capitalize fs-16 px-3" *ngIf="showMainTitles">
+<h5 class="text-capitalize fs-16 px-3 mt-3" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="d-flex flex-wrap">
@@ -121,7 +121,8 @@
 						class="delete-btn px-3"
 					>
 						<hyr-button
-							curve="rounded-circle-sm"
+							[curve]="true"
+							size="btn-sm"
 							type="btn-danger-light"
 							icon="ri-close-line"
 							(click)="
@@ -153,8 +154,14 @@
 								'px-0': showCompositeWrapper && !field.flat_field,
 								'col-md-12': !field.flat_field && !field.isCard,
 								'flex-grow-1': field.flat_field,
-								'card-inputs-body': field.isCard && fieldsCount > 1,
-								'w-100': field.isCard && fieldsCount < 2
+								'card-inputs-body':
+									field.isCard &&
+									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1,
+								'w-100':
+									field.isCard &&
+									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length < 2
 							}"
 						>
 							<div

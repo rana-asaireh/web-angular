@@ -41,7 +41,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() websiteSettings: any;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
-	fieldsCount = 0;
 
 	constructor(
 		public modalService: NgbModal,
@@ -578,8 +577,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		if (fieldSchema) {
 			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
 		}
-
-		this.fieldsCount = fieldControl.controls.length;
 	}
 
 	deleteCompositeField(
@@ -600,7 +597,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				fieldControl.removeAt(mainCompositeFieldIndex);
-				this.fieldsCount = fieldControl.controls.length;
 			},
 			() => {},
 		);

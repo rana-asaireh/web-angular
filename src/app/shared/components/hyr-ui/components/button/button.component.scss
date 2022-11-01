@@ -18,6 +18,21 @@
 		-webkit-transform: scale(0.97);
 		-o-transform: scale(0.97);
 	}
+	&.curve {
+		border-radius: 50%;
+		&.btn-sm {
+			padding: 0.5rem;
+			font-size: 0.8rem;
+		}
+		&.btn-md {
+			padding: 1rem 0.6rem;
+			font-size: 1.25rem;
+		}
+		&.btn-lg {
+			padding: 1rem 0.7rem;
+			font-size: 1.5rem;
+		}
+	}
 }
 
 .rounded-circle {
@@ -27,21 +42,21 @@
 }
 
 /* TODO:: to be enhanced later  */
-.rounded-circle-sm {
-	border-radius: 50%;
-	width: 24px;
-	height: 24px;
-	background: rgba(0, 0, 0, 0.2);
-	color: #ffffff;
-	border-color: transparent;
-	padding: 0 !important;
-	&:hover,
-	:focus {
-		width: 24px !important;
-		height: 24px !important;
-		border-radius: 50% !important;
-	}
-}
+// .rounded-circle-sm {
+// 	border-radius: 50%;
+// 	width: 24px;
+// 	height: 24px;
+// 	background: rgba(0, 0, 0, 0.2);
+// 	color: #ffffff;
+// 	border-color: transparent;
+// 	padding: 0 !important;
+// 	&:hover,
+// 	:focus {
+// 		width: 24px !important;
+// 		height: 24px !important;
+// 		border-radius: 50% !important;
+// 	}
+// }
 
 $types: primary, success, danger, warning, dark;
 
@@ -115,7 +130,7 @@ $types: primary, success, danger, warning, dark;
 	padding: 0.75rem 1rem;
 	font-size: 1rem;
 }
-.rounded-circle-sm.btn-md {
-	height: 24px;
-	width: 24px;
-}
+// .rounded-circle-sm.btn-md {
+// 	height: 24px;
+// 	width: 24px;
+// }

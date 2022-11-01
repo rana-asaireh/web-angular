@@ -88,8 +88,8 @@
 		}
 
 		//tag style
-		.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
-			background: rgba(123, 97, 255, 0.1);
+		&.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+			background: var(--primary-100);
 			border-radius: $border-radius-sm !important;
 			color: var(--primary);
 		}

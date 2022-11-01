@@ -3,7 +3,7 @@
 	background-color: transparent;
 }
 .bg-primary {
-	background-color: var(--primary);
+	background-color: var(--primary) !important;
 }
 .bg-primary-100 {
 	background-color: var(--primary-100);

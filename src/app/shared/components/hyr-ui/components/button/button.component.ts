@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { buttonSize, buttonType } from '@shared/models/button.model';
-import { curve } from '@shared/models/ui.model';
+//import { curve } from '@shared/models/ui.model';
 
 @Component({
 	selector: 'hyr-button',
@@ -15,7 +15,7 @@ export class ButtonComponent implements OnInit {
 	@Input() size: buttonSize = 'btn-md';
 	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
-	@Input() curve: curve = 'rounded';
+	@Input() curve = false;
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

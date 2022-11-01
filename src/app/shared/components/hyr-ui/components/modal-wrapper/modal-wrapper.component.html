@@ -3,7 +3,7 @@
 		{{ modalSchema.title ? (modalSchema.title | translate) : ('others.confirmation' | translate) }}
 	</h5>
 	<hyr-button
-		curve="rounded-circle"
+		[curve]="true"
 		(clicked)="activeModal.dismiss(false)"
 		type="btn-light"
 		icon="ri-close-line"

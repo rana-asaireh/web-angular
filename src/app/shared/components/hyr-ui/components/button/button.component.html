@@ -2,7 +2,7 @@
 	type="button"
 	class="d-flex align-items-center justify-content-center btn"
 	(click)="onClick($event)"
-	[ngClass]="[type, curve, size, block ? 'w-100' : '', disabled ? 'disabled' : '']"
+	[ngClass]="[type, size, block ? 'w-100' : '', disabled ? 'disabled' : '', curve ? 'curve' : '']"
 	[disabled]="disabled"
 >
 	<hyr-primary-spinner

@@ -1,12 +1,6 @@
 @import 'src/app/styles/variables.scss';
 
 .stepper {
-	.active-step {
-		span {
-			background-color: var(--primary);
-			color: $white !important;
-		}
-	}
 	.step-num {
 		padding: 0.8rem 1.15rem;
 	}
