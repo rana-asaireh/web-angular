@@ -12,3 +12,21 @@
 .visibility-input-container {
 	min-height: 12px;
 }
+
+::ng-deep .budget-radio {
+	hyr-form-input {
+		div {
+			div {
+				hyr-radio {
+					div {
+						div {
+							div {
+								flex-grow: 0 !important;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
