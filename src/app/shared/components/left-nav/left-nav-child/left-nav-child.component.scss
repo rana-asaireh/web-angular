@@ -45,9 +45,10 @@
 .active-link,
 .active-child,
 .active-child:hover {
-	color: var(--primary);
+	color: var(--primary) !important;
+	opacity: 1 !important;
 }
 
 .children {
-	color: black;
+	color: var(--heading);
 }

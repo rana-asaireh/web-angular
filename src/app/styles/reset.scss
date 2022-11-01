@@ -2,10 +2,11 @@
 
 body {
 	color: var(--text-color);
+	background-color: $gray-100;
 }
 
 .page-body-content {
-	margin-top: 85px;
+	margin-top: 77px;
 }
 
 //make long dialogs scroll work

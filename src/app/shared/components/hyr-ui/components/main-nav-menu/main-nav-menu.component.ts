@@ -22,6 +22,7 @@ export class MainNavMenuComponent implements OnInit {
 	subNavMouseleaveTimer!: NodeJS.Timeout;
 	documentObj = document;
 	userTypes = USER_TYPES;
+	isMenuToggleButtonShown = false;
 
 	constructor(
 		private leftNavService: LeftNavService,
@@ -82,10 +83,17 @@ export class MainNavMenuComponent implements OnInit {
 		});
 	}
 
+	sibeBarOnMouseEnter(): void {
+		this.isMenuToggleButtonShown = true;
+	}
+	sibeBarOnMouseOut(): void {
+		this.isMenuToggleButtonShown = false;
+	}
+
 	onToggleClick(): void {
 		const mainContent = document?.getElementById('main-content');
 		if (mainContent) {
-			mainContent.style.marginLeft = '0px';
+			mainContent.style.marginLeft = '0';
 		}
 	}
 
@@ -100,6 +108,9 @@ export class MainNavMenuComponent implements OnInit {
 			const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
 			if (activeSection) {
 				this.activeSection = activeSection;
+				if (activeSection.children.length) {
+					this.isMenuCollapsed = false;
+				}
 			}
 		});
 	}
@@ -130,9 +141,14 @@ export class MainNavMenuComponent implements OnInit {
 	activateSection(section: any): void {
 		if (section.children.length) {
 			this.isMenuCollapsed = !this.isMenuCollapsed;
-			// if (!this.isMenuCollapsed) {
-			// 	clearTimeout(this.subNavMouseleaveTimer);
-			// }
+			const mainContent = document?.getElementById('main-content');
+			if (mainContent && !this.isMenuCollapsed) {
+				mainContent.style.paddingLeft = '0';
+				mainContent.style.paddingRight = '0';
+			} else if (mainContent && this.isMenuCollapsed) {
+				mainContent.style.paddingLeft = '15px';
+				mainContent.style.paddingRight = '15px';
+			}
 		} else {
 			this.isMenuCollapsed = true;
 		}
