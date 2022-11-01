@@ -78,6 +78,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
