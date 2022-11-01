@@ -52,10 +52,6 @@ export class MainNavMenuComponent implements OnInit {
 				if (newActiveSection) {
 					this.activeSection = newActiveSection;
 				}
-				// setTimeout(() => {
-				// 	// collapse after navigation
-				// 	this.isMenuCollapsed = true;
-				// });
 			}
 		});
 		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
