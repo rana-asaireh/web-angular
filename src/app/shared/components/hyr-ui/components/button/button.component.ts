@@ -1,7 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { buttonSize, buttonType } from '@shared/models/button.model';
-//import { curve } from '@shared/models/ui.model';
-
 @Component({
 	selector: 'hyr-button',
 	templateUrl: './button.component.html',
