@@ -33,14 +33,14 @@ export class ListComponent implements OnInit {
 		list: '',
 		update: '',
 	};
-	newItemindex: number | undefined;
-	objectToSave!: Item;
 	@Input() title = '';
 	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
 	@Input() extraFields?: DynamicInput[];
 	dndEffectAllowed: EffectAllowed = 'move';
+	newItemindex: number | undefined;
+	objectToSave!: Item;
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
