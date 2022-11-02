@@ -37,9 +37,7 @@ export class JobPostSubmitService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
-	) {
-		this.initPermissions();
-	}
+	) {}
 
 	initPermissions(): void {
 		this.canEditHiringManagers =
