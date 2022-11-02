@@ -39,7 +39,7 @@ export class ListComponent implements OnInit {
 	@Input() showLettersFilter = false;
 	@Input() extraFields?: DynamicInput[];
 	dndEffectAllowed: EffectAllowed = 'move';
-	newItemindex: number | undefined;
+	newItemIndex: number | undefined;
 	objectToSave!: Item;
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
@@ -363,12 +363,12 @@ export class ListComponent implements OnInit {
 
 	onDrop(event: DndDropEvent, list?: Item[]): void {
 		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
-			this.newItemindex = event.index;
-			if (typeof this.newItemindex === 'undefined') {
-				this.newItemindex = list.length;
+			this.newItemIndex = event.index;
+			if (typeof this.newItemIndex === 'undefined') {
+				this.newItemIndex = list.length;
 			}
 
-			list.splice(this.newItemindex, 0, event.data);
+			list.splice(this.newItemIndex, 0, event.data);
 		}
 	}
 
@@ -379,8 +379,8 @@ export class ListComponent implements OnInit {
 			const oldItemIndex = list.indexOf(item);
 			list.splice(oldItemIndex, 1);
 
-			if (typeof this.newItemindex === 'undefined') {
-				this.newItemindex = list.length;
+			if (typeof this.newItemIndex === 'undefined') {
+				this.newItemIndex = list.length;
 			}
 			console.log(item);
 			// handled ordering with it's special cases
@@ -388,11 +388,11 @@ export class ListComponent implements OnInit {
 				...item,
 				name: item[this.type],
 				order:
-					this.newItemindex > oldItemIndex
-						? this.newItemindex
-						: oldItemIndex - this.newItemindex === 1
+					this.newItemIndex > oldItemIndex
+						? this.newItemIndex
+						: oldItemIndex - this.newItemIndex === 1
 						? oldItemIndex
-						: this.newItemindex + 1,
+						: this.newItemIndex + 1,
 			};
 
 			this.listService.updateItem(this.apiPathsObject, item._id, this.type, this.objectToSave).subscribe(
