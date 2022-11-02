@@ -68,7 +68,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.getProfileImage();
 		this.socialLinks();
 	}
 	openModal(): void {
@@ -82,7 +81,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 			});
 		} else {
-			this.profileImage = false;
+			this.profileImage = null;
 		}
 	}
 	getCv(): void {
