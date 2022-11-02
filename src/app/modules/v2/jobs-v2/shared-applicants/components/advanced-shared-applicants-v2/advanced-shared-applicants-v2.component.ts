@@ -56,7 +56,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}
-
 		this.searchQuery = {
 			page: page || 1,
 			shared_with_officers: true,
@@ -69,7 +68,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.filtersV2Service.setPagination(
-				this.applicantsList.page,
+				this.filtersV2Service.pagination?.page,
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
 			);
