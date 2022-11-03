@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "candidate_information": "معلومات المرشح",
+        "job_information" : "معلومات الوظيفة",
+        "view_candidate_details" : "عرض تفاصيل المرشح",
+        "profile_approval" :   "طلب الموافقة على الملف الشخصي",
+        "offer_approval" : "طلب الموافقة على العرض",
         "interview_has_been_canceled" : "تم إلغاء المقابلة",
         "interview_invitation":"دعوة للمقابلة",
         "interview_has_been_rescheduled" : "تم إعادة جدولة المقابلة",
