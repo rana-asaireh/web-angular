@@ -159,6 +159,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			label: 'talent_acquisition.notify_candidate',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			value: notifyCandidateValue,
+			config: {
+				hideTopLabel: true,
+			},
 		};
 	}
 
