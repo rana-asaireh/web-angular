@@ -21,7 +21,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
 	defaultCurrency = '';
-	searchQuery: { page?: number; shared_with_officers?: boolean } = {};
+	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [JOB_POST_GENERAL.SHOW_PROFILE, JOB_POST_GENERAL.SHOW_JOB_DETAILS];
 	searchData!: ElasticResponse;
@@ -59,6 +59,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 		this.searchQuery = {
 			page: page || 1,
+			sort: 'application_date:-1',
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
 			...params,
