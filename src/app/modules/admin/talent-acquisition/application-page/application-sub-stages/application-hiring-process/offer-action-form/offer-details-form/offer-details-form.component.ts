@@ -52,7 +52,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
