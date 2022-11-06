@@ -98,7 +98,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		if (this.application) {
 			// get the items that are in the current stage
 			this.shared = this.application.shared.filter(sharedItem => {
-				return sharedItem.stage === this.application?.current_stage.stage._id;
+				return sharedItem.stage === this.application?.current_stage.stage;
 			});
 			if (this.shared.length === 2) {
 				// if shared has 2 items show the second one => the second one has the hiring manager's action
