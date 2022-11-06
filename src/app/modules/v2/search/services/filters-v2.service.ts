@@ -261,9 +261,6 @@ export class FiltersV2Service {
 	}
 
 	checkEmptyRoutes(): boolean {
-		if (Object.keys(this.route.snapshot.queryParams).length) {
-			return true;
-		}
-		return false;
+		return !!Object.keys(this.route.snapshot.queryParams).length;
 	}
 }
