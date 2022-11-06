@@ -28,7 +28,7 @@
 			(actionClicked)="actionClickedEvent()"
 		></hyr-job-interview-stage>
 	</div>
-	<div class="col-lg-8 px-0">
+	<div class="col-lg-8 px-0" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
 		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
 	</div>
 </div>
