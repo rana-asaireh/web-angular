@@ -143,10 +143,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 
 	hideNotifyCandidate(): boolean {
 		if (this.nextStage?.actions?.length) {
-			if (this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW) {
-				return true;
-			}
-			if (this.nextStage?.name === STAGE_ACTIONS.JUNK) {
+			if (
+				this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
+				this.nextStage?.name === STAGE_ACTIONS.JUNK
+			) {
 				return true;
 			}
 		}
@@ -155,14 +155,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 
 	stageChanged(event: { id: string; input: InputBase<string> }): void {
 		//hide or show Notify Candidate checkbox depending of the chosen stage
-		if (
+		this.showNotifyCandidateInput = !!(
 			(this.nextStage && event.id === this.nextStage._id && !this.hideNotifyCandidate()) ||
 			event.id !== this.nextStage._id
-		) {
-			this.showNotifyCandidateInput = true;
-		} else {
-			this.showNotifyCandidateInput = false;
-		}
+		);
 	}
 
 	// get destination stages to move to
