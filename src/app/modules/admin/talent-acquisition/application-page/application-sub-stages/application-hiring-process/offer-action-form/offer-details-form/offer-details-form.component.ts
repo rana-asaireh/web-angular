@@ -407,6 +407,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;
 					this.offerBenefitsModal.result
 						.then(result => {
+							this.isOfferEditModeActive = true;
 							this.assignBenefits(result);
 						})
 						.catch(() => {});
