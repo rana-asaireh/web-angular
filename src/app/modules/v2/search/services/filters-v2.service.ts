@@ -259,4 +259,11 @@ export class FiltersV2Service {
 		}
 		return true;
 	}
+
+	checkEmptyRoutes(): boolean {
+		if (Object.keys(this.route.snapshot.queryParams).length) {
+			return true;
+		}
+		return false;
+	}
 }
