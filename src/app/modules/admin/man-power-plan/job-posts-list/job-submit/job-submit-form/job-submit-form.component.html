@@ -519,7 +519,11 @@
 		</div>
 		<div class="col-md-6 col-lg-3 mb-2" *ngFor="let field of jobExtraFields">
 			<div class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card">
-				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="field"></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="form"
+					[inputData]="field"
+					[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 	</div>
