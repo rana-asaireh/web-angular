@@ -15,7 +15,6 @@ import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-la
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
-import { OrgStructureLevelsComponent } from './shared/components/hyr-ui/components/org-structure-levels/org-structure-levels.component';
 
 const routes: Routes = [
 	{
@@ -183,10 +182,6 @@ const routes: Routes = [
 		children: [
 			{ path: '', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
 		],
-	},
-	{
-		path: 'test',
-		component: OrgStructureLevelsComponent,
 	},
 	{
 		path: 'jobs',
