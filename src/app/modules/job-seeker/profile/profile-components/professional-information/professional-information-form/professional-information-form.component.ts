@@ -214,7 +214,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.educationLevels,
-				{ name: searchQuery?.data?.term, sort: 'order:asc' },
+				{ name: searchQuery?.data?.term },
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
