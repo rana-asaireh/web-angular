@@ -112,6 +112,7 @@
         "notice_period": "Notice Period",
         "professional_information_update_success": "professional information updated successfully",
         "personal_information_update_success": "personal information updated successfully",
+        "general_information_update_success": "general information updated successfully",
         "residency_id": "Residency Id",
         "address": "address",
         "cv": "cv",
