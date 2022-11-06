@@ -71,9 +71,6 @@
 			box-shadow: $box-shadow-lg !important;
 			padding: 3px 0 3px 0 !important;
 		}
-		.scroll-host {
-			overflow-y: hidden !important;
-		}
 		.ng-option.ng-option-selected {
 			background-color: rgba($light-bg2, 0.19) !important;
 			font-size: $font-size-base !important;
@@ -143,5 +140,11 @@
 			color: var(--heading);
 			opacity: 0.8;
 		}
+	}
+}
+:host-context([dir='rtl']) {
+	.input-group-append {
+		right: inherit !important;
+		left: 0 !important;
 	}
 }

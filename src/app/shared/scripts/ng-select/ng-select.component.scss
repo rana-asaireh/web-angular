@@ -306,3 +306,7 @@
 .fit-height-content {
 	height: fit-content !important;
 }
+
+.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-placeholder {
+	top: inherit !important;
+}

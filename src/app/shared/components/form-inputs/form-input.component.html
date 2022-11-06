@@ -1,4 +1,4 @@
-<div class="form-inputs-container" *ngIf="input">
+<div class="form-inputs-container text-left" *ngIf="input">
 	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}

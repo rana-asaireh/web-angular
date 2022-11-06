@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
 import { extractCookieValue } from '@shared/utilities/cookies';
+import { NgbModalConfig } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-root',
@@ -18,6 +19,7 @@ export class AppComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
 		private phoneInputService: PhoneInputService,
+		private modalConfig: NgbModalConfig,
 	) {}
 
 	ngOnInit(): void {
@@ -25,6 +27,7 @@ export class AppComponent implements OnInit {
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
 		this.checkCountryCodeFromCookies();
+		this.loadModalDefaultConfig();
 	}
 
 	readLanguageFromUrl(): void {
@@ -67,5 +70,9 @@ export class AppComponent implements OnInit {
 				document.cookie = `countryCode=${result.country};expires=${expiryDate.toUTCString()};path=/`;
 			});
 		}
+	}
+
+	loadModalDefaultConfig(): void {
+		this.modalConfig.centered = true;
 	}
 }

@@ -9,6 +9,12 @@
 			border-style: none;
 		}
 	}
+	.composite-section {
+		border-radius: $border-radius-md;
+		.ng-select-container {
+			border: 0px !important;
+		}
+	}
 }
 
 .delete-btn-position {
@@ -29,8 +35,4 @@
 
 .gabs {
 	column-gap: 2rem;
-}
-
-.composite-section {
-	border-radius: $border-radius-md;
 }

@@ -12,3 +12,13 @@
 .custom-control-label-filter::after {
 	left: 19.6rem !important;
 }
+:host-context([dir='rtl']) {
+	.custom-control-label::before {
+		left: inherit;
+		right: -1.5rem;
+	}
+	.custom-control-label::after {
+		left: inherit;
+		right: -1.5rem;
+	}
+}

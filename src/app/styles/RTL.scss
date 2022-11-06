@@ -1,0 +1,30 @@
+@use "sass:map";
+@import './../../app/styles/variables.scss';
+
+[dir='rtl'] {
+	.text-left {
+		text-align: right !important;
+	}
+
+	$breakPoints: sm, md, lg, xl, xxl;
+	@each $breakPoint in $breakPoints {
+		@for $index from 0 to 5 {
+			.pr-#{$breakPoint}-#{$index},
+			.pr-#{$index} {
+				padding-left: map-get($spacers, $index) !important;
+			}
+			.pl-#{$breakPoint}-#{$index},
+			.pl-#{$index} {
+				padding-right: map-get($spacers, $index) !important;
+			}
+			.mr-#{$breakPoint}-#{$index},
+			.mr-#{$index} {
+				margin-left: map-get($spacers, $index) !important;
+			}
+			.ml-#{$breakPoint}-#{$index},
+			.ml-#{$index} {
+				margin-right: map-get($spacers, $index) !important;
+			}
+		}
+	}
+}

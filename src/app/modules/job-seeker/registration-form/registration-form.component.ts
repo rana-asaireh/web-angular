@@ -89,14 +89,22 @@ export class RegistrationFormComponent implements OnInit {
 						if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && field.multiple && data[field.key]) {
 							data[field.key] = data[field.key].map((option: DropdownItem) => option?._id || option);
 						}
+						// console.log(field)
+						if (field?.label === 'Skills' && field?.children) {
+							field.children[1].type = 'dropdown_list';
+							field.children[1].config = { hideTopLabel: true, enum: true, isFlat: true };
+							field.children[0].config = { hideTopLabel: true, isFlat: true };
+							field.isCard = true;
+						}
 					});
 					// TODO: enhancements and connect with backend
-					if (section.title === 'Skills ' && section.fields?.[0].children?.[1].type) {
-						section.fields[0].children[1].type = 'dropdown_list';
-						section.fields[0].children[1].config = { hideTopLabel: true, enum: true, isFlat: true };
-						section.fields[0].children[0].config = { hideTopLabel: true, isFlat: true };
-						section.fields[0].isCard = true;
-					}
+					// console.log(section)
+					// if (section.title === 'Skills ' && section.fields?.[0].children?.[1].type) {
+					// 	section.fields[0].children[1].type = 'dropdown_list';
+					// 	section.fields[0].children[1].config = { hideTopLabel: true, enum: true,isFlat:true };
+					// 	section.fields[0].children[0].config = { hideTopLabel: true,isFlat:true };
+					// 	section.fields[0].isCard = true;
+					// }
 				});
 
 				this.profileData = data;
@@ -180,7 +188,7 @@ export class RegistrationFormComponent implements OnInit {
 
 	onViewAllJobsClick(): void {
 		if (this.sectionsFormArray?.dirty) {
-			const modal = this.modalService.open(ModalComponent, { centered: true });
+			const modal = this.modalService.open(ModalComponent);
 			modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
 			modal.result.then(
 				() => {
