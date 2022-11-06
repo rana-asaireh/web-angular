@@ -6,7 +6,7 @@
 		<hyr-button (clicked)="scrollToLeft()" icon="ri-arrow-left-s-line" type="btn-light"> </hyr-button>
 	</div>
 
-	<div class="org-levels d-flex" [ngClass]="{ 'px-5': !showMainScrollArrows }">
+	<div class="org-levels d-flex">
 		<div
 			[ngClass]="{ 'last-level': index === levels.length - 1, 'border-left-0': index !== 0 }"
 			class="org-level d-flex align-items-center justify-content-start position-relative border rounded bg-white"

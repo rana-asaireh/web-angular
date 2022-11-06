@@ -309,6 +309,13 @@
         "save_and_publish_job": "Save and publish job",
         "job_post_published_successfully!": "Job post was published successfully!",
         "contract_type":"Contract Type",
-        "approval_cycle":"Approval Cycle"
+        "view_details":"View Details",
+        "delete":"Delete",
+        "edit_vacancy":"Edit Vacancy",
+        "not_requested":"Not requested",
+        "approval":"Approval",
+        "no_of_total_budgeted_vacancies":"No. of Total Budgeted Vacancies",
+        "vacancies_filled":"Vacancies Filled",
+        "vacancies_still_open":"Vacancies Still Open"
     }
 }

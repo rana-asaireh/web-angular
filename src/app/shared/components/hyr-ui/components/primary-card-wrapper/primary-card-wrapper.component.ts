@@ -10,5 +10,6 @@ export class PrimaryCardWrapperComponent {
 	@ContentChild('headerTemplate') headerTemplateRef!: TemplateRef<any>;
 	@Input() title = '';
 	@Input() jobCode = '';
+	@Input() withPadding = false;
 	constructor() {}
 }

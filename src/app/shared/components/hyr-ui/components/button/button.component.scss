@@ -1,5 +1,5 @@
+@use "sass:map";
 @import 'src/app/styles/variables';
-
 .btn {
 	font-size: inherit;
 
@@ -56,6 +56,20 @@ $types: primary, success, danger, warning, dark;
 		}
 	}
 }
+
+.btn-outline-dark {
+	color: var(--dark) !important;
+	background-color: #ffffff !important;
+	border-color: #8080805e;
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		background-color: #ffffff !important;
+		color: var(--dark) !important;
+		border-color: var(--dark);
+	}
+}
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .show > .btn-outline-dark.dropdown-toggle:focus {
 	box-shadow: none;
@@ -104,4 +118,39 @@ $types: primary, success, danger, warning, dark;
 }
 .btn-lg {
 	height: 2.7rem;
+}
+
+.xs-sm {
+	@media (min-width: $xs) and (max-width: $sm) {
+		display: none;
+	}
+}
+
+.sm-md {
+	@media (min-width: $sm) and (max-width: $md) {
+		display: none;
+	}
+}
+
+.md-lg {
+	@media (min-width: $md) and (max-width: $lg) {
+		display: none;
+	}
+}
+
+.lg-xl {
+	@media (min-width: $lg) and (max-width: $xl) {
+		display: none;
+	}
+}
+
+.xl-xxl {
+	@media (min-width: $xl) and (max-width: $xxl) {
+		display: none;
+	}
+}
+.xxl {
+	@media (min-width: $xxl) {
+		display: none;
+	}
 }

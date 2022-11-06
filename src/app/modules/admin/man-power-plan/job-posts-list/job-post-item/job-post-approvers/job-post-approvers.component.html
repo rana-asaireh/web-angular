@@ -1,8 +1,9 @@
 <div class="h-100 wrapper">
 	<hyr-job-post-status
 		class="d-md-flex justify-content-md-start"
-		[isModal]="true"
+		[isModal]="isModal"
 		[jobPost]="jobPost"
+		*ngIf="showStepper"
 	></hyr-job-post-status>
 	<div
 		*ngFor="let approver of approvers; let i = index"
@@ -19,7 +20,7 @@
 				}}</span>
 				on {{ approver.status.at | localizedDate: 'd MMMM y, h:mm a' }}
 			</div>
-			<hr />
+			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>
 	</div>
 </div>

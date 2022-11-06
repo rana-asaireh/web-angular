@@ -1,0 +1,8 @@
+@for $i from 1 to 5 {
+	.gap-#{$i} {
+		gap: calc($i * 0.5) + rem !important;
+	}
+	.row-gap-#{$i} {
+		row-gap: calc($i * 0.5) + rem !important;
+	}
+}

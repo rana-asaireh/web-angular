@@ -1,50 +1,136 @@
-<div class="d-flex bg-white justify-content-between">
-	<div class="col-sm-4 col-md-5">
-		<div class="d-flex flex-column fs-16 mb-3">
-			<span class="text-primary font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
-			<span class="heading-color">{{ jobPost?.basic_details?.org_structure?.name }}</span>
-		</div>
-		<div
-			class="d-flex flex-column heading-color fs-16 mb-3"
-			*ngIf="jobPost?.basic_details?.org_structure_units?.length"
-		>
-			<span class="font-weight-bold">{{ 'man_power_plan.units' | translate }}</span>
-			<div class="d-flex">
-				<span *ngFor="let unit of jobPost?.basic_details?.org_structure_units; let index = index">
-					{{
-						(unit.translations &&
-							unit.translations[currentUserLanguage] &&
-							unit.translations[currentUserLanguage].name) ||
-							unit.name
-					}}
-					<span *ngIf="index !== jobPost?.basic_details?.org_structure_units?.length! - 1">,</span>
-				</span>
-			</div>
-		</div>
-
+<div class="d-flex bg-white justify-content-between flex-wrap">
+	<div class="col-sm-4">
 		<div class="d-flex flex-column heading-color fs-16 mb-3" *ngIf="jobPost?.basic_details?.requisition_type">
 			<span class="font-weight-bold">{{ 'man_power_plan.requisition_type' | translate }}</span>
 			<span>{{ 'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate }}</span>
 		</div>
 
-		<hyr-org-structure-info [jobPost]="jobPost"></hyr-org-structure-info>
+		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
 	</div>
 
-	<div class="col-sm-8 col-md-7 justify-content-end">
+	<div class="col-sm-8 col-md-8 justify-content-end">
 		<div class="d-flex flex-column justify-content-end align-items-end mb-3 mt-2">
 			<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
-			<hyr-job-post-pretty-status
-				class="d-md-flex justify-content-md-start"
-				[status]="status"
-			></hyr-job-post-pretty-status>
-			<span class="text-primary cursor-pointer" (click)="openApproversModal()">
-				{{ 'man_power_plan.details' | translate }}
+			<span class="text-danger" *ngIf="!status; else pending">
+				{{ 'man_power_plan.not_requested' | translate }}
 			</span>
-			<hyr-info-section-card
-				class="mt-3"
-				[cardInfoSchema]="cardInfoSchema"
-				*ngIf="cardInfoSchema"
-			></hyr-info-section-card>
+			<ng-template #pending>
+				<div class="d-flex" *ngIf="status.name === JOB_STATUS.REQUESTED_PENDING; else onHold">
+					<hyr-job-post-pretty-status [status]="status" [showLeftLabel]="false"></hyr-job-post-pretty-status>
+					<span
+						class="text-primary ml-1"
+						*ngFor="let approver of jobPost.current_approvers; let index = index"
+						>{{ approver.full_name }}'s<span *ngIf="index !== jobPost.current_approvers.length - 1"
+							>,</span
+						></span
+					>
+					<span class="ml-1">{{ 'man_power_plan.approval' | translate }}</span>
+				</div>
+			</ng-template>
+			<ng-template #onHold>
+				<div
+					class="d-flex"
+					*ngIf="
+						status.name === JOB_STATUS.REQUESTED_ON_HOLD || status.name === JOB_STATUS.PUBLISHED_ON_HOLD;
+						else rejected
+					"
+				>
+					<span class="mr-1">{{ 'talent_acquisition.put' | translate }}</span>
+					<span class="mr-1"
+						><hyr-job-post-pretty-status
+							[status]="status"
+							[showLeftLabel]="false"
+						></hyr-job-post-pretty-status
+					></span>
+					<span> {{ 'talent_acquisition.by' | translate }}</span>
+					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
+				</div>
+			</ng-template>
+
+			<ng-template #rejected>
+				<div class="d-flex" *ngIf="status.name === JOB_STATUS.REQUESTED_REJECTED; else cancelled">
+					<span class="mr-1"
+						><hyr-job-post-pretty-status
+							[status]="status"
+							[showLeftLabel]="false"
+						></hyr-job-post-pretty-status
+					></span>
+					<span> {{ 'talent_acquisition.by' | translate }}</span>
+					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
+					<span class="ml-1"
+						>{{ 'talent_acquisition.on' | translate }}
+						{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+					>
+					<span class="ml-1"
+						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | date: 'h:mm a' }}</span
+					>
+				</div>
+			</ng-template>
+			<ng-template #cancelled>
+				<div
+					class="d-flex"
+					*ngIf="
+						status.name === JOB_STATUS.REQUESTED_CANCELLED ||
+							status.name === JOB_STATUS.PUBLISHED_CANCELLED;
+						else expired
+					"
+				>
+					<span class="mr-1"
+						><hyr-job-post-pretty-status
+							[status]="status"
+							[showLeftLabel]="false"
+						></hyr-job-post-pretty-status
+					></span>
+					<span> {{ 'talent_acquisition.by' | translate }}</span>
+					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
+					<span class="ml-1"
+						>{{ 'talent_acquisition.on' | translate }}
+						{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+					>
+					<span class="ml-1"
+						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | date: 'h:mm a' }}</span
+					>
+				</div>
+			</ng-template>
+			<ng-template #expired>
+				<div class="d-flex flex-column" *ngIf="status.name === JOB_STATUS.PUBLISHED_EXPIRED; else approved">
+					<ng-container *ngFor="let status of jobPost.status_history">
+						<div class="d-flex align-self-end">
+							<span
+								><hyr-job-post-pretty-status
+									[status]="status.status"
+									[showLeftLabel]="false"
+								></hyr-job-post-pretty-status>
+							</span>
+							<span class="ml-1"
+								>{{ 'talent_acquisition.on' | translate }}
+								{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+							>
+						</div>
+					</ng-container>
+				</div>
+			</ng-template>
+
+			<ng-template #approved>
+				<span class="text-success mr-1">{{ 'talent_acquisition.approved' | translate }}</span>
+			</ng-template>
+			<span class="cursor-pointer mb-2 view-details" (click)="openApproversModal($event)">
+				{{ 'man_power_plan.view_details' | translate }}
+			</span>
+			<div class="mt-2 flex-wrap d-flex gap-1 justify-content-end info-section-container">
+				<hyr-info-section-card
+					[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
+					*ngIf="numberOfVacanciesCardInfoSchema"
+				></hyr-info-section-card>
+				<hyr-info-section-card
+					[cardInfoSchema]="numberOfVacanciesStillOpen"
+					*ngIf="numberOfVacanciesStillOpen"
+				></hyr-info-section-card>
+				<hyr-info-section-card
+					[cardInfoSchema]="numberOfClosedVacanciesCardInfoSchema"
+					*ngIf="numberOfClosedVacanciesCardInfoSchema"
+				></hyr-info-section-card>
+			</div>
 		</div>
 	</div>
 </div>

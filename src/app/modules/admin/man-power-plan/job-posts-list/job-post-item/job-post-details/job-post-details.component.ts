@@ -19,11 +19,13 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 	constructor(public translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.getStatus();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.jobPost) {
+			this.getStatus();
+		}
 		if (changes.userOrgStructures && this.jobPost.basic_details.org_structure) {
 			const jobPostOrgStructure = this.userOrgStructures.find(
 				org => this.jobPost.basic_details.org_structure._id === org._id,

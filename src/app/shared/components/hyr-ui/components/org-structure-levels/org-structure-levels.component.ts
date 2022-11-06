@@ -7,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class OrgStructureLevelsComponent implements OnInit {
 	@Input() levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
-	SCROLL_STEP = 35;
+	SCROLL_STEP = 38;
 	showMainScrollArrows = true;
 	showMainRightScrollArrows = false;
 	showMainLeftScrollArrows = false;
@@ -57,5 +57,30 @@ export class OrgStructureLevelsComponent implements OnInit {
 	scrollToLeft(): void {
 		const element = document.getElementById('main-nav') as any;
 		element.scrollLeft -= this.SCROLL_STEP;
+	}
+
+	findOverflows(): boolean {
+		const element = document.getElementById('main-nav') as any;
+		return element.scrollWidth > element.offsetWidth;
+	}
+	canScroll(el: any, scrollAxis: any) {
+		if (0 === el[scrollAxis]) {
+			el[scrollAxis] = 1;
+			if (1 === el[scrollAxis]) {
+				el[scrollAxis] = 0;
+				return true;
+			}
+		} else {
+			return true;
+		}
+		return false;
+	}
+
+	isScrollableX(el: any) {
+		return (
+			el.scrollWidth > el.clientWidth &&
+			this.canScroll(el, 'scrollLeft') &&
+			'hidden' !== getComputedStyle(el).overflowX
+		);
 	}
 }

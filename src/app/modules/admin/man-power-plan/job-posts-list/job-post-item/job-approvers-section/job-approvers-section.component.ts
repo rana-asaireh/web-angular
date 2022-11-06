@@ -9,6 +9,8 @@ import { JobPost } from '@shared/models/job-post-item.model';
 export class JobApproversSectionComponent {
 	@Input() jobPost!: JobPost;
 	@Input() showApproversComponent = false;
-
+	@Input() showExtraApprovers = true;
+	@Input() isModal = false;
+	@Input() hideTopLabel = false;
 	constructor() {}
 }

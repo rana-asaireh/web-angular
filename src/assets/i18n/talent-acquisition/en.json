@@ -553,6 +553,9 @@
         "moved_to_offer_date":"Moved To Offer Stage Date",
         "generated_offer_date":"Generated Offer Date",
         "approved_by": "Approved by",
-        "can_approve": "Can Approve"
+        "can_approve": "Can Approve",
+        "put":"Put",
+        "on_hold":"On hold",
+        "cancelled":"Cancelled"
     }
 }

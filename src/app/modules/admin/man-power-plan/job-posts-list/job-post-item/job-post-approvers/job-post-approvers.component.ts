@@ -13,7 +13,8 @@ import { Approver } from '@shared/models/approver.model';
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: Approver[] | undefined;
 	@Input() jobPost!: JobPost;
-
+	@Input() isModal = false;
+	@Input() showStepper = true;
 	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}

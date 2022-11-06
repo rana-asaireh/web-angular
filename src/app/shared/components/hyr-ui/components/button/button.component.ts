@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { buttonSize, buttonType } from '@shared/models/button.model';
 import { curve } from '@shared/models/ui.model';
 
@@ -7,7 +7,7 @@ import { curve } from '@shared/models/ui.model';
 	templateUrl: './button.component.html',
 	styleUrls: ['./button.component.scss'],
 })
-export class ButtonComponent implements OnInit {
+export class ButtonComponent {
 	@Input() label = '';
 	@Input() disabled = false;
 	@Input() loading = false;
@@ -16,6 +16,7 @@ export class ButtonComponent implements OnInit {
 	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
 	@Input() curve: curve = 'rounded';
+	@Input() showLabelOn = '';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}
@@ -23,6 +24,4 @@ export class ButtonComponent implements OnInit {
 	onClick = (event: any) => {
 		this.clicked.emit(event);
 	};
-
-	ngOnInit(): void {}
 }

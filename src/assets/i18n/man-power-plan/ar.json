@@ -251,8 +251,13 @@
         "comment":"تعليق",
         "by":"من قبل؟",
         "job_not_requested":"الوظيفة غير مطلوبة",
-        "approval_cycle":"دورة الموافقة"
-
-
+        "view_details":"مشاهدة التفاصيل",
+        "delete":"حذف",
+        "edit_vacancy":"تعديل الشاغر الوظيفي",
+        "not_requested":"غير مطلوب",
+        "approval":"موافقة",
+        "no_of_total_budgeted_vacancies":"عدد الوظائف الشاغرة في الميزانية",
+        "vacancies_filled":"تم شغل الوظائف الشاغرة",
+        "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة"
     }
 }

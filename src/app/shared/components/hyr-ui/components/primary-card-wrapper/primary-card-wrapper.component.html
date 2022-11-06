@@ -1,13 +1,13 @@
 <div class="rounded-lg shadow-lg bg-white">
-	<div class="border-bottom d-flex justify-content-between px-3 py-2 align-items-center">
+	<div class="border-bottom d-flex justify-content-between p-3 align-items-center">
 		<div>
-			<span>{{ jobCode }}:</span> <span class="text-primary ml-1">{{ title }}</span>
+			<span>{{ jobCode }}:</span> <span class="text-primary ml-1 fs-17 font-weight-bolder">{{ title }}</span>
 		</div>
-		<div class="d-flex gap flex-row-reverse">
+		<div class="d-flex gap-1 flex-row-reverse align-items-end flex-wrap">
 			<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
 		</div>
 	</div>
-	<div class="card-body p-4">
+	<div [ngClass]="{ 'card-body p-4': withPadding }">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 </div>

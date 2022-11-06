@@ -9,6 +9,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 })
 export class OrgStructureInfoComponent implements OnInit {
 	@Input() jobPost!: JobPost;
+	@Input() lang = '';
 	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}

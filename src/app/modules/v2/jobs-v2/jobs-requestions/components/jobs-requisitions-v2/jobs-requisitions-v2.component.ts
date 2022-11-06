@@ -45,7 +45,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
 		label: 'requisition_type',
-		config: { translationsPrefix: 'man_power_plan' },
+		config: { translationsPrefix: 'man_power_plan', hideTopLabel: true },
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
 			{ id: 1, key: 'received', value: 'received' },
@@ -156,6 +156,9 @@ export class JobsRequisitionsV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			config: {
+				hideTopLabel: true,
+			},
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -325,19 +328,26 @@ export class JobsRequisitionsV2Component implements OnInit {
 		modal.componentInstance.received = this.received;
 		modal.componentInstance.jobPost = jobPost;
 		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.result.then((result: { action: string; jobPost?: JobPost; requestJob?: boolean }) => {
-			console.log(result);
-			if (result?.action === 'update') {
-				this.jobPostUpdated();
-			} else if (result?.action === 'editJob' && result.jobPost) {
-				this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-			} else if (result?.action === 'openModal' && result.jobPost) {
-				this.openDetails(result.jobPost);
-			}
-		});
+		modal.result
+			.then((result: { action: string; jobPost?: JobPost; requestJob?: boolean }) => {
+				if (result?.action === 'update') {
+					this.jobPostUpdated();
+				} else if (result?.action === 'editJob' && result.jobPost) {
+					this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+				} else if (result?.action === 'openModal' && result.jobPost) {
+					this.openDetails(result.jobPost);
+				}
+			})
+			.catch(_ => {
+				{
+				}
+			});
 	}
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;
+	}
+	log(statusmz: any): any[] {
+		return this.jobPostListService.getJobMainActionButton(statusmz);
 	}
 }

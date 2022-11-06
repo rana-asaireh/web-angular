@@ -45,6 +45,7 @@ export class JobPostListService {
 			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 			icon: 'ri-send-plane-2-fill',
+			isMenuButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
@@ -52,6 +53,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
 			icon: 'ri-send-plane-2-fill',
+			isMenuButton: true,
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
@@ -121,6 +123,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 			icon: 'ri-newspaper-line',
+			isMenuButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
@@ -159,7 +162,7 @@ export class JobPostListService {
 			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
-			icon: 'visibility',
+			icon: 'ri-eye-fill',
 		},
 	];
 
@@ -488,12 +491,12 @@ export class JobPostListService {
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
 	isJobPostRejected(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
 	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {
@@ -593,5 +596,8 @@ export class JobPostListService {
 
 	getJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getJobTitles, { params });
+	}
+	getJobMainActionButton(status: string): any {
+		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMenuButton);
 	}
 }

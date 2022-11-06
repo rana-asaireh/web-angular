@@ -1,8 +1,8 @@
 <button
 	type="button"
-	class="d-flex align-items-center justify-content-center btn"
 	(click)="onClick($event)"
 	[ngClass]="[type, curve, size, block ? 'w-100' : '', disabled ? 'disabled' : '']"
+	class="d-flex align-items-center justify-content-center btn"
 	[disabled]="disabled"
 >
 	<hyr-primary-spinner
@@ -10,8 +10,8 @@
 		class="d-flex align-items-center justify-content-center mr-1"
 		size="spinner-xs"
 	></hyr-primary-spinner>
-	<i *ngIf="icon" [ngClass]="[icon]"></i>
-	<span *ngIf="label" [ngClass]="{ 'ml-1': icon }">
-		{{ label | translate }}
+	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="type === 'btn-outline-dark'"></i>
+	<span *ngIf="label">
+		<span [ngClass]="showLabelOn">{{ label | translate }}</span>
 	</span>
 </button>

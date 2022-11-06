@@ -13,10 +13,10 @@
 				></hyr-button>
 			</div>
 		</div>
-		<div class="p-4 overflow-auto">
+		<div class="p-4 overflow-auto" *ngIf="isCanvasOpen">
 			<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 		</div>
-		<div *ngIf="isFooterShown" class="offcanvas-footer p-3 bg-light">
+		<div *ngIf="isFooterShown && isCanvasOpen" class="offcanvas-footer p-3 bg-light">
 			<ng-container [ngTemplateOutlet]="footerTemplateRef"></ng-container>
 		</div>
 	</aside>

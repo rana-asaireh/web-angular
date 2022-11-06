@@ -127,6 +127,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			config: {
+				hideTopLabel: true,
+			},
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -286,5 +289,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;
+	}
+
+	log(statusmz: any): any[] {
+		return this.jobPostListService.getJobMainActionButton(statusmz);
 	}
 }

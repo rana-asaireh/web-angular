@@ -1,4 +1,16 @@
+@import '../../../../../../../app/styles/variables.scss';
 .fixed-rectangle {
 	min-width: 200px;
 	min-height: 70px;
+}
+.view-details {
+	color: $blue;
+}
+
+.info-section-container {
+	hyr-info-section-card {
+		@media (max-width: $sm) {
+			width: 100% !important;
+		}
+	}
 }
