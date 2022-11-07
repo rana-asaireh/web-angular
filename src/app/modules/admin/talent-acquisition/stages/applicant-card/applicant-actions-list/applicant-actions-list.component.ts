@@ -27,6 +27,9 @@ import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ApplicantAction } from '@shared/models/applicant-action';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewListHistoryModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -46,6 +49,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private downloadProfileService: DownloadProfileService,
+		private talentAcquistionService: TalentAcquisitionService,
+		private proccessFilterService: ProcessFiltersService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -264,6 +269,18 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				},
 				title: 'candidate_search.show_job_details',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+				icon: 'grading',
+				type: 'custom',
+				action: () => {
+					this.openEvaluationFormsModal();
+				},
+				title: 'talent_acquisition.show_evaluation_form',
+				isAllowed: this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM,
+				),
 			},
 		];
 
@@ -687,5 +704,34 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.rejectCandidate(reason);
 			})
 			.catch(() => {});
+	}
+
+	openEvaluationFormsModal(): void {
+		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
+			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
+				.docs as InterviewGETModel[];
+			if (interviews.length) {
+				const activeInterview = interviews.find(interivew => interivew.active);
+
+				const modal = this.modalService.open(InterviewListHistoryModalComponent, {
+					centered: true,
+					size: 'xl',
+					scrollable: true,
+					windowClass: 'modal-dialog-scrollable',
+				});
+				modal.componentInstance.application = this.applicantData;
+				modal.componentInstance.jobPost = this.applicantData.job_post;
+				modal.componentInstance.interviewers = activeInterview?.interviewers;
+				modal.componentInstance.evaluationResults = activeInterview?.evaluation;
+				modal.componentInstance.interviewsHistory = interviews;
+			} else {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
+					{
+						classname: 'bg-danger text-light',
+					},
+				);
+			}
+		});
 	}
 }

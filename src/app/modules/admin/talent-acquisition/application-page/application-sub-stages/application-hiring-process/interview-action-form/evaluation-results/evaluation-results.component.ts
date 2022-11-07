@@ -44,7 +44,8 @@ export class EvaluationResultsComponent implements OnInit {
 		this.canViewEvaluation =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM);
 		this.loadWebsiteSetting();
 		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();

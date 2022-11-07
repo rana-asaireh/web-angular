@@ -557,6 +557,9 @@
         "generated_offer_date":"Generated Offer Date",
         "interview_shared_with_approvers": "The interview has been shared with approvers successfully!",
         "approved_by": "Approved by",
-        "can_approve": "Can Approve"
+        "can_approve": "Can Approve",
+        "generated_offer_date":"Generated Offer Date",
+        "show_evaluation_form":"Show Evaluation Form",
+        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate"
     }
 }
