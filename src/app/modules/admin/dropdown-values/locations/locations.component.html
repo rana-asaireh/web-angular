@@ -23,6 +23,7 @@
 			[deleted]="location.deleted"
 			(delete)="deleteLocation(location)"
 			(edit)="openAddNewLocationModal(location)"
+			[canRestore]="canDelete && location.deleted"
 			[canDelete]="canDelete"
 			[canEdit]="canEdit && !location.deleted"
 		></hyr-list-card>
