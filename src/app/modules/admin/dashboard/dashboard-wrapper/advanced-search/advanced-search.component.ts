@@ -222,10 +222,7 @@ export class AdvancedSearchComponent implements OnInit {
 				const schema = new Dropdown({
 					key: this.getLevelControlName('org_structure_units', level),
 					label: level.name,
-					// only the first level is required
-					validation: {
-						required: index === 0,
-					},
+
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
 						index === 0
