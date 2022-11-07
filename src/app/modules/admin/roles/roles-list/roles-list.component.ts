@@ -1,9 +1,7 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Item } from '@shared/models/dropdown-values.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -11,7 +9,8 @@ import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-roles-list',
@@ -24,15 +23,12 @@ export class RolesListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
-		status: '',
+		status: FilterStatusOptions.ACTIVE,
 	};
-	alertMessage = '';
-	alertType = ALERT_TYPES.SUCCESS;
 	loaded = false;
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	noResultsFound = false;
 
 	constructor(
 		private rolesService: RolesService,
@@ -40,10 +36,11 @@ export class RolesListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
-		this.rolesService.get({}).subscribe(
+		this.rolesService.get({ status: this.searchQuery.status }).subscribe(
 			roles => {
 				this.loaded = true;
 				this.roles.docs = roles.docs.map((role: Item) => {
@@ -56,7 +53,6 @@ export class RolesListComponent implements OnInit {
 										?.name || role.name,
 						  };
 				});
-				this.noResultsFound = !this.roles.docs.length;
 				this.setPagination(1, roles.totalDocs, roles.limit);
 			},
 			() => {
@@ -87,7 +83,6 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.roles = res;
-			this.noResultsFound = !this.roles.docs.length;
 			this.loading = false;
 		});
 	}
@@ -104,7 +99,7 @@ export class RolesListComponent implements OnInit {
 	}
 	deleteModal(role: Role): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
+		const alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
 		modal.componentInstance.body = this.translateService.instant(alertText, {
 			role: role.name,
 		});
@@ -115,23 +110,24 @@ export class RolesListComponent implements OnInit {
 					this.loading = true;
 					this.rolesService.delete(role).subscribe(
 						() => {
-							alertText = role.deleted
-								? 'settings.admin.roles.restored_success_body'
-								: 'settings.admin.roles.deleted_success_body';
-							this.alertMessage = this.translateService.instant(alertText, {
-								role: role.name,
-							});
-						},
-						(error: HttpErrorResponse) => {
-							this.loading = false;
-							this.alertType = ALERT_TYPES.ERROR;
-							this.alertMessage = error.error?.errors[0]?.msg;
+							this.toastService.show(
+								this.translateService.instant(
+									role.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: role.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
 						},
 						() => {
-							this.rolesService.get({ page: 1 }).subscribe((res: Roles) => {
-								this.setPagination(1, res.totalDocs, res.limit);
-								this.roles = res;
-							});
+							this.loading = false;
+						},
+						() => {
+							this.rolesService
+								.get({ page: 1, status: this.searchQuery.status })
+								.subscribe((res: Roles) => {
+									this.setPagination(1, res.totalDocs, res.limit);
+									this.roles = res;
+								});
 							this.loading = false;
 						},
 					);

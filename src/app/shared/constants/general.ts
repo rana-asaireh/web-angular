@@ -110,6 +110,17 @@ export const EXPORTABLE_FIELD_TYPE = {
 	JOB_POST: 'job-post',
 	JOB_APPLICATION: 'job-application',
 };
+export const JOB_POST_GENERAL = {
+	ORG_STRUCT_DROPDOWN: 'orgStructDropdown',
+	CREATED_AT: 'created_at:-1',
+	PUBLISHED: 'published',
+	SHOW_PROFILE: 'show_profile',
+	SHOW_JOB_DETAILS: 'show_job_details',
+	SORT_APPLICATION_BY: 'sort_applicants_by',
+	TERM: 'term',
+	SENT: 'sent',
+	RECEIVED: 'received',
+};
 export const OFFER_STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,

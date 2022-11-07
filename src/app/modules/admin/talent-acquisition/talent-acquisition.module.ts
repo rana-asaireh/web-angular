@@ -1,11 +1,9 @@
 import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
-import { CandidatesListComponent } from './candidate-search/candidates-list/candidates-list.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.module';
-import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
 import { SharedModule } from '@shared/shared.module';
 import { NgbButtonsModule, NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -26,7 +24,6 @@ import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal
 import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-modal/add-to-folder-modal.component';
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
 import { NgbCollapseModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
-import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
 import { FoldersComponent } from './folders/folders.component';
 import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-candidates.component';
 import { CandidateCardComponent } from './suggested-candidates/candidate-card/candidate-card.component';
@@ -55,11 +52,9 @@ import { BoardingActionFormComponent } from './application-page/application-sub-
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
 import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
-import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
 import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
 import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
-import { CandidateSearchComponent } from './candidate-search/candidate-search.component';
 import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
 import { ChecklistCategoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-category/checklist-category.component';
 import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
@@ -93,8 +88,9 @@ import { InterviewListHistoryModalComponent } from './application-page/applicati
 import { InterviewDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-details/interview-details.component';
 import { EvaluationResultsModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 import { EvaluationApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
+import { InterviewSlotDetailsWithActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-slot-details-with-action/interview-slot-details-with-action.component';
+import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
 const declarations = [
-	StagesComponent,
 	StagesListComponent,
 	ApplicationPageComponent,
 	ApplicationStagesComponent,
@@ -112,7 +108,6 @@ const declarations = [
 	TagsModalComponent,
 	AddToFolderModalComponent,
 	ShortToJobModalComponent,
-	TalentAcquisitionFiltersComponent,
 	SuggestedCandidatesComponent,
 	CandidateCardComponent,
 	JobApplicantLookingStatusComponent,
@@ -144,14 +139,11 @@ const declarations = [
 	SharedActionComponent,
 	CandidateCardComponent,
 	ApplyToJobModalComponent,
-	FoldersDetailsComponent,
 	SharedOfferActionsListComponent,
 	OffersListHistoryComponent,
 	ShareOfferModalComponent,
 	EvaluationResultsComponent,
-	CandidatesListComponent,
 	CandidateProfileComponent,
-	CandidateSearchComponent,
 	ChecklistItemComponent,
 	ChecklistCategoryComponent,
 	ChecklistModalComponent,
@@ -185,6 +177,8 @@ const declarations = [
 		InterviewDetailsComponent,
 		EvaluationResultsModalComponent,
 		EvaluationApproversModalComponent,
+		InterviewSlotDetailsWithActionComponent,
+		InterviewActionBehalfOfCandidateComponent,
 	],
 	imports: [
 		CommonModule,

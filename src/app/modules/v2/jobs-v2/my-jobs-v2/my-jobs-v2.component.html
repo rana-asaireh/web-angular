@@ -1,0 +1,37 @@
+<div class="mb-3">
+	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
+</div>
+<div class="mx-1">
+	<div class="d-flex flex-column flex-md-row">
+		<div class="col-md-4 col-lg-3">
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="myJobsSchema"
+				[isSearchInputVisible]="true"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</div>
+		<div class="col-md-8 col-lg-9">
+			<hyr-no-results-found
+				[noResultsFound]="!myJobsList.totalDocs"
+				wraperClasses="min-vh-100"
+			></hyr-no-results-found>
+			<hyr-my-job-item
+				[jobItem]="jobItem"
+				*ngFor="let jobItem of myJobsList.docs"
+				(offerUpdated)="loadMyJobs(filtersV2Service.pagination.page)"
+			></hyr-my-job-item>
+			<hyr-pagination
+				*ngIf="myJobsList && myJobsList.totalPages > 1"
+				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+				(valueChange)="changePage($event)"
+				[page]="filtersV2Service.pagination.page"
+				[collectionSize]="filtersV2Service.pagination.collectionSize"
+				[pageSize]="filtersV2Service.pagination.pageSize"
+				[maxSize]="5"
+			></hyr-pagination>
+		</div>
+	</div>
+</div>

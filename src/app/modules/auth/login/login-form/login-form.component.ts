@@ -37,7 +37,7 @@ export class LoginFormComponent implements OnInit {
 		key: 'password',
 		label: 'login.password',
 		type: 'password',
-		validation: { required: true, min: 5 },
+		validation: { required: true, min: 8 },
 	});
 	rememberMe: InputBase<boolean> = new Checkbox({
 		value: true,

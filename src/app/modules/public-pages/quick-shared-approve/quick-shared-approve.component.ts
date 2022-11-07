@@ -7,8 +7,8 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { PublicAction } from '@shared/models/public-action-modal';
-import { Applicant, JobSeeker } from '@shared/models/applicant';
+import { actionStatus, PublicAction } from '@shared/models/public-action-modal';
+import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -16,6 +16,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { InterviewGETModel } from '@shared/models/interview.model';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -26,13 +27,17 @@ export class QuickSharedApproveComponent implements OnInit {
 		PROFILE_ACTION: 'profile-action',
 		OFFER_ACTION: 'offer-action',
 		JOB_REQUISITION_ACTION: 'job-requisition-action',
+		INTERVIEW_ACTION: 'interview-action',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
 	offer!: HireOfferModel;
 	jobPost!: JobPostGETModel;
-	approver!: Admin;
-	pageInformationReady = false;
+	approver!: Admin | JobSeeker;
+	interview!: InterviewGETModel;
+	interviewSlot!: InterviewSlotGET;
+	actionStatus!: actionStatus;
+	showPublicAction = false;
 	actionType = '';
 	actionToken = '';
 	isApproveReasonRequired = false;
@@ -72,7 +77,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	setupPageData(id: string): void {
-		this.applicationDetailService.getSharedOfferDetails(id).subscribe((data: PublicAction) => {
+		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
 			if (data) {
 				if (data?.job_application) {
 					this.application = data.job_application;
@@ -81,10 +86,18 @@ export class QuickSharedApproveComponent implements OnInit {
 				} else if (data?.job_post) {
 					this.jobPost = data.job_post;
 				}
+				if (data?.interview) {
+					this.interview = data?.interview;
+				} else if (data?.interview_slot) {
+					this.interviewSlot = data?.interview_slot;
+				}
+				if (data?.action_status) {
+					this.actionStatus = data.action_status;
+				}
 				this.offer = data?.offer;
 				this.approver = data?.approver;
 				this.actionType = data?.action;
-				this.pageInformationReady = true;
+				this.showPublicAction = !!!data.action_status;
 			}
 		});
 	}
@@ -107,7 +120,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.pageInformationReady = false;
+				this.showPublicAction = false;
 			});
 	}
 
@@ -127,7 +140,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.pageInformationReady = false;
+				this.showPublicAction = false;
 			});
 	}
 
@@ -158,7 +171,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.pageInformationReady = false;
+							this.showPublicAction = false;
 						});
 				} else {
 					this.talentAcquisitionService
@@ -171,7 +184,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.pageInformationReady = false;
+							this.showPublicAction = false;
 						});
 				}
 			},
@@ -274,7 +287,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.pageInformationReady = false;
+			this.showPublicAction = false;
 		});
 	}
 

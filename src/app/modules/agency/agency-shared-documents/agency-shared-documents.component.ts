@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -11,6 +11,7 @@ import { AgencyService } from '../services/agency.service';
 import { AgencyDocumentModalComponent } from './agency-document-modal/agency-document-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-agency-shared-documents',
@@ -18,7 +19,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 	styleUrls: ['./agency-shared-documents.component.scss'],
 })
 export class AgencySharedDocumentsComponent implements OnInit {
-	@Input() agencyId = '';
+	agencyId = '';
 	documents: AgencyDocument[] = [];
 	canCreate = false;
 	canUpdate = false;
@@ -30,11 +31,13 @@ export class AgencySharedDocumentsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.initRoles();
+		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.loadDocuments();
+		this.initRoles();
 	}
 
 	initRoles(): void {

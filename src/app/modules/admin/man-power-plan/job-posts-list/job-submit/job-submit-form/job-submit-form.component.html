@@ -61,7 +61,7 @@
 				<div class="my-1 col-md-3">
 					<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
 				</div>
-				<div class="d-flex my-1 col-md-3">
+				<div class="d-flex col-md-3">
 					<hyr-form-input [input]="budgeted" [form]="form"> </hyr-form-input>
 				</div>
 			</div>
@@ -329,7 +329,7 @@
 					>
 					</hyr-job-post-field>
 					<hyr-dynamic-input-painter
-						*ngIf="targetedOrgStructureEnabled && form.value?.internalHiring === 'yes'"
+						*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
 						class="col-md"
 						[inputData]="targetedOrgStructures"
 						[formGroup]="form"
@@ -404,6 +404,7 @@
 					<hyr-job-requisition-form
 						[formGroup]="form"
 						[initialValue]="formInitialValue"
+						[disabled]="isDisabled"
 					></hyr-job-requisition-form>
 				</div>
 			</div>
@@ -420,6 +421,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
+						[isDisabled]="isDisabled"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
 					></hyr-editor>
@@ -438,6 +440,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
+						[isDisabled]="isDisabled"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"
 					></hyr-editor>
@@ -484,13 +487,20 @@
 		</div>
 		<div class="d-flex flex-column flex-md-row flex-wrap mt-2">
 			<ng-container *ngFor="let field of selectionCriteria">
-				<hyr-job-post-field
-					*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
-					[formGroup]="form"
-					[field]="field"
-					[ngClass]="field.classes || field.groupClasses || ''"
+				<ng-container
+					*ngIf="
+						field.key !== 'criteriaAgeGroup' ||
+						(field.key === 'criteriaAgeGroup' && form.get('age_group')?.value)
+					"
 				>
-				</hyr-job-post-field>
+					<hyr-job-post-field
+						*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
+						[formGroup]="form"
+						[field]="field"
+						[ngClass]="field.classes || field.groupClasses || ''"
+					>
+					</hyr-job-post-field>
+				</ng-container>
 			</ng-container>
 		</div>
 	</div>
@@ -500,6 +510,7 @@
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
+			[disabled]="isDisabled"
 		></hyr-job-post-nomination-form>
 	</div>
 	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">

@@ -1,5 +1,6 @@
 export interface ElasticResponse {
 	aggregations: Aggregations[];
+	all_aggregations?: Aggregations[];
 	hits: Hits;
 }
 

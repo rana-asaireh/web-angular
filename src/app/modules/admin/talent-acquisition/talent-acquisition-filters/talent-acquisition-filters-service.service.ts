@@ -1,4 +1,4 @@
-import { RegistrationForm } from './../../../../shared/models/registration-form.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';

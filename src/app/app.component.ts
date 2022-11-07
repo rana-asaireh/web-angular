@@ -5,7 +5,6 @@ import { environment } from 'src/environments/environment';
 import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
-import { extractCookieValue } from '@shared/utilities/cookies';
 
 @Component({
 	selector: 'hyr-root',
@@ -59,12 +58,10 @@ export class AppComponent implements OnInit {
 	}
 
 	checkCountryCodeFromCookies(): void {
-		const value = extractCookieValue('countryCode', 1);
+		const value = localStorage.getItem('countryCode');
 		if (!value) {
 			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
-				const expiryDate = new Date();
-				expiryDate.setMonth(expiryDate.getMonth() + 1);
-				document.cookie = `countryCode=${result.country};expires=${expiryDate.toUTCString()};path=/`;
+				localStorage.setItem('countryCode', result.country);
 			});
 		}
 	}

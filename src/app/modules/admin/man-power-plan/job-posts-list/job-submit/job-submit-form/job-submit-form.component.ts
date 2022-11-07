@@ -92,6 +92,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
+	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -150,7 +151,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.number_of_vacancies',
 		validation: {
 			required: true,
-			min: 0,
+			min: 1,
 		},
 		config: {
 			inputClasses: 'mb-3',
@@ -160,12 +161,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
 		value: false,
-		label: '',
+		label: 'man_power_plan.budgeted',
 		config: {
 			values: [
-				{ value: true, label: 'man_power_plan.budgeted' },
-				{ value: false, label: 'man_power_plan.not_budgeted' },
+				{ value: true, label: '.yes' },
+				{ value: false, label: '.no' },
 			],
+			classes: 'flex-grow-0',
 		},
 		validation: { required: true },
 	});
@@ -202,6 +204,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
+	isDisabled = false;
 	// fields that will have visibility option on job seeker side
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
@@ -868,6 +871,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructureLevelsObj: any = {};
 	stageList!: Stage[];
 	registrationForms: RegistrationForm[] = [];
+	contractTypesInfo!: { contractTypeList: List; term: string };
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -984,6 +988,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
 			this.loadJobQuestionGroups();
 		},
+		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
+			this.loadContractTypes(1, false);
+		},
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
@@ -1011,7 +1018,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
@@ -1068,12 +1075,51 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.loadWebsiteSettings();
 	}
 
-	loadWebsiteSettings(): void {
+	loadWebsiteSettings(): any {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.hideSalaryScale = websiteSettings.hide_salary_scale;
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
+			websiteSettings.enable_contract_type
+				? this.extraDetailsFields.push({
+						classes: 'col-md-6 mb-3',
+						key: 'contract_type',
+						label: 'contract_type',
+						// its important to define options here so the field take it when you edit on it
+						options: [],
+						dropDownSearch: (event: any, field: JobPostField) => {
+							field.lastRequestedPage = 0;
+							this.loadContractTypes(1, false, event.data.term);
+						},
+						dropdownScrolledToEnd: (field: JobPostField) => {
+							if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
+								return;
+							}
+							if (this.contractTypesInfo.contractTypeList.nextPage) {
+								field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
+								this.loadContractTypes(
+									this.contractTypesInfo.contractTypeList.nextPage,
+									true,
+									this.contractTypesInfo.term,
+								);
+							}
+						},
+						lastRequestedPage: 0,
+						lastScroll: 0,
+						validation: {
+							required: true,
+						},
+				  })
+				: '';
+			this.websiteSettings = websiteSettings;
+			this.isDisabled =
+				this.currentUserService.isHiringManager() &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.websiteSettings?.edit_job_on_request &&
+				!this.jobPostSubmitService.isCreate &&
+				!this.jobPostSubmitService.isEditOnBudgetedVacancies;
 		});
 	}
 
@@ -1345,6 +1391,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.isDisabled) {
+			this.form?.disable();
+			this.isFormDisabled.emit({ value: true });
+		}
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
@@ -1739,6 +1789,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
+					if (this.isDisabled) {
+						this.form?.disable();
+					}
 					subscriber.next();
 				});
 			} else {
@@ -2336,7 +2389,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	loadSkills(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
-			.getList(apiPaths.admin.dropdownValues.skills, { name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getList(
+				apiPaths.admin.dropdownValues.skills,
+				{ name: term, page, sort: term ? '_score:desc' : '' },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.skillsInfo = { skillsList: response as any, term: term || '' };
 				this.populateDropdownValues(response, 'skills', keepOldValues);
@@ -2464,13 +2521,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadContractTypes(page: number, keepOldValues: boolean, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.contract_types,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.contractTypesInfo = { contractTypeList: response as any, term: term || '' };
+				this.populateDropdownValues(response, 'contract_type', keepOldValues);
+			});
+	}
+
 	get benefitsFormGroup(): FormGroup {
 		return this.form.controls.benefitsFormGroup as FormGroup;
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
 		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
-
 		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
@@ -2526,7 +2595,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
-		const fieldValue = this.form.value[fieldName];
+		const fieldValue = this.form.getRawValue()?.[fieldName];
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {

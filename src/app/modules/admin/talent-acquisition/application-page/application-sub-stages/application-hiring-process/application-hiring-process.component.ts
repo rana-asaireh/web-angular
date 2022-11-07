@@ -145,17 +145,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView = currentStage;
 			}
 			this.canShowAddSurveysButton();
-			if (this.application?.interview_slot) {
-				const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
-					? (this.application.interview_slot as Slot)?._id
-					: (this.application.interview_slot as string);
-				this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
-					if (!data.docs?.length) {
-						return;
-					}
-					this.interviewSlot = data.docs[0] as InterviewSlotGET;
-				});
-			}
+
 			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
@@ -164,6 +154,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
+		}
+	}
+
+	getInterviewSlotDetails(): void {
+		if (this.application?.interview_slot) {
+			const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
+				? (this.application.interview_slot as Slot)?._id
+				: (this.application.interview_slot as string);
+			this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
+				if (!data.docs?.length) {
+					return;
+				}
+				this.interviewSlot = data.docs[0] as InterviewSlotGET;
+			});
+		} else {
+			this.hasActiveInterview = false;
 		}
 	}
 
@@ -191,10 +197,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
-		const currentStageOrder = this.application.current_stage.stage.order;
+		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
-			if (this.stageToView.order < currentStageOrder) {
+			if (this.stageToView.order < currentStage.order && this.stageToView._id !== currentStage._id) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
 			} else {
@@ -234,6 +240,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)
 			) {
 				this.isInterviewActionVisible = true;
+				this.getInterviewSlotDetails();
 				// load the active interview and its evaluation results
 				this.loadActiveInterviewAndEvaluationResults(
 					this.application._id,
@@ -292,14 +299,21 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					.responseData;
 				if (responseData.docs.length) {
 					this.interviewsHistory = responseData.docs;
-					this.activeInterview = responseData.docs[0];
-					this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
-						this.evaluationResults = data;
-					});
+					if (responseData.docs[0]?.active) {
+						this.activeInterview = responseData.docs[0];
+						this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
+							this.evaluationResults = data;
+						});
+					} else {
+						this.activeInterview = undefined;
+						this.evaluationResults = [];
+					}
 				} else {
+					this.interviewsHistory = [];
+					this.activeInterview = undefined;
 					this.evaluationResults = [];
 				}
-				this.interviewActionFromEditMode = !responseData.docs.length;
+				this.interviewActionFromEditMode = !responseData?.docs?.length || !responseData?.docs[0]?.active;
 			});
 	}
 
@@ -512,11 +526,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	enableInterviewEditMode(): void {
-		this.application.interview_slot = undefined;
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
 		this.selectedDates = {};
+		this.hasActiveInterview = false;
 	}
 
 	inviteToInterview(): void {
@@ -732,6 +746,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
+		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
 		modalReference.result.then(
 			(rejectionReason: {
 				reason?: string;
@@ -858,6 +873,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 	resetInterviewToDefault(): void {
+		if (this.interviewForm.get('evaluationForms')) {
+			this.interviewForm.removeControl('evaluationForms');
+		}
 		this.interviewForm.reset();
 		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
