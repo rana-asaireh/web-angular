@@ -62,7 +62,7 @@ export class SocialButtonsContentComponent implements OnInit {
 		}
 		this.isLoading = true;
 		this.jobPostListService
-			.shareJobViaEmail({ email: this.form.controls.email.value, jobId: this.jobPostId })
+			.shareJobViaEmail({ email: (this.form.controls.email.value as string).trim(), jobId: this.jobPostId })
 			.subscribe(
 				() => {
 					this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
