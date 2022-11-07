@@ -78,12 +78,14 @@ export class OrgStructureService {
 	 * delete org structure
 	 * @return Observable
 	 */
-	delete(id: string): Observable<any> {
-		return this.http.delete(apiPaths.admin.orgStructure.delete.replace('{id}', id as string)).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	delete(Org: OrgStructure): Observable<any> {
+		return this.http
+			.delete(`${apiPaths.admin.orgStructure.delete.replace('{id}', Org._id as string)}?_restore=${Org.deleted}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {

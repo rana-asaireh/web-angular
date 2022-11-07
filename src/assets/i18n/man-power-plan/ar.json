@@ -243,6 +243,11 @@
         "additional": "إضافي",
         "requisition_type": "نوع الطلب",
         "additional_information": "معلومة اضافية",
-        "both":"كلاهما"
+        "save_and_publish_job": "حفظ ونشر الوظيفة",
+        "job_post_published_successfully!": "تم نشر الوظيفة بنجاح!",
+        "both":"كلاهما",
+        "contract_type":"نوع العقد",
+        "comment":"تعليق",
+        "by":"من قبل؟"
     }
 }

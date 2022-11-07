@@ -329,9 +329,17 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		);
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
-				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
-				this.interview?.interviewers?.length;
+				this.interview.evaluation.filter(
+					evaluation =>
+						evaluation.submitted &&
+						this.isInterviewerSubmittedEvalution(this.interview.interviewers, evaluation),
+				).length >= this.interview?.interviewers?.length;
 		}
+	}
+
+	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
+		const evaluerId = evaluation.by._id;
+		return !!interviewers.filter(interviewer => interviewer.interviewer._id === evaluerId).length;
 	}
 
 	redirectToJobDetails(): void {

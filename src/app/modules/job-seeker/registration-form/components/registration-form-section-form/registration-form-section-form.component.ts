@@ -3,7 +3,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -117,13 +117,25 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			}
 
 			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
-				field.config = {
-					...field.config,
-					currentOption: {
-						key: this.profileData[field.key]?._id,
-						value: this.profileData[field.key]?.job_seeker,
-					},
-				};
+				if (field.multiple) {
+					field.config = {
+						...field.config,
+						currentOption: this.profileData[field.key]?.map((item: Option) => {
+							return {
+								key: item._id,
+								value: item.option,
+							};
+						}),
+					};
+				} else {
+					field.config = {
+						...field.config,
+						currentOption: {
+							key: this.profileData[field.key]?._id,
+							value: this.profileData[field.key]?.job_seeker,
+						},
+					};
+				}
 			}
 
 			if (field.children?.length) {

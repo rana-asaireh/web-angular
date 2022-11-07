@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "uncheck_notify_candidate_checkbox" : "إلغاء تحديد مربع الاختيار إعلام المرشح",
         "enable_visibility_of_organization_structure_units" : "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings" : "إعدادات خطابات العرض",
         "prevent_salary_range_in_offer_latters" : "منع الراتب خارج نطاق الرواتب",
@@ -92,6 +93,12 @@
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
         "company_website":"موقع الشركة الالكتروني",
-        "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف"
+        "default_number_of_vacancies":"العدد الافتراضي للوظائف الشاغرة",
+        "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
+        "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
+        "enable_visibility_of_contract_type": "تفعيل نوع العقد",
+        "hiring_manager_settings":"اعدادات مدير التوظيف",
+        "edit_job_on_request":"تفعيل تعديل الوظيفة عند الطلب",
+        "comment_on_request_job":"تفعيل التعليق على الوظيفة عند الطلب "
     }
 }

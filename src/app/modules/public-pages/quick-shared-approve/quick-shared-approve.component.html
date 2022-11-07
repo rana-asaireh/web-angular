@@ -2,22 +2,36 @@
 	<div *ngIf="invalidStage">
 		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
 	</div>
-	<div *ngIf="pageInformationReady && !invalidStage">
+	<div *ngIf="showPublicAction && !invalidStage">
 		<hyr-shared-action-data
-			*ngIf="pageInformationReady"
+			*ngIf="showPublicAction"
 			[actionType]="actionType"
 			[jobSeeker]="jobSeeker"
 			[offer]="offer"
 			[jobPost]="jobPost"
+			[approver]="approver"
+			[jobItem]="application"
+			[interview]="interview"
+			[interviewSlot]="interviewSlot"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
+			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!pageInformationReady && !invalidStage">
-		<span class="w-100 text-center fs-20">{{
+	<div *ngIf="!showPublicAction && !invalidStage">
+		<span *ngIf="!actionStatus" class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
+		<span *ngIf="actionStatus" class="w-100 text-center fs-20">
+			{{
+				'talent_acquisition.' + actionStatus?.status
+					| translate: { by: actionStatus?.by?.first_name + ' ' + actionStatus?.by?.last_name }
+			}}
+		</span>
 	</div>
-	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady && !invalidStage">
+	<div
+		class="col-lg-8 d-flex justify-content-end mt-5"
+		*ngIf="showPublicAction && actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION && !invalidStage"
+	>
 		<hyr-button
 			type="button"
 			classes="btn-outline-danger px-3 mr-2"

@@ -31,6 +31,8 @@ export class JobPostSubmitService {
 	canEditApprovers = false;
 	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
+	isCreate = false;
+	isEditOnBudgetedVacancies = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -205,6 +207,7 @@ export class JobPostSubmitService {
 				}),
 				...(formData.certificates && { certifications: formData.certificates }),
 				...(formData.age_group && { age_group: formData.age_group }),
+				...(formData.contract_type && { contract_type: formData.contract_type }),
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -234,7 +237,7 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
-				age_group: !!formData.criteriaAgeGroup,
+				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
@@ -341,6 +344,8 @@ export class JobPostSubmitService {
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
+					contract_type: jobPost.extra_details.contract_type?._id,
+					contract_typeItem: jobPost.extra_details.contract_type,
 			  }
 			: null;
 		const preferable = jobPost.preferable
