@@ -1123,7 +1123,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.isSuperAdmin() &&
 				!this.websiteSettings?.edit_job_on_request &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-				this.jobPostSubmitService.isEditOnBudgetedVacancies;
+				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish);
 		});
 	}
 

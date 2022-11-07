@@ -421,7 +421,7 @@ export class JobSubmitComponent implements OnInit {
 			return;
 		}
 		const fields: JobExtraFieldInput[] = [];
-		const formInputValue: any = this.form.value;
+		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
 			let controlInputValues = formInputValue?.[field.label];
