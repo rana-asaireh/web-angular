@@ -24,6 +24,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
@@ -55,7 +56,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	getEvaluationFormsList(): void {
-		this.evaluationForms.getAll({}).subscribe(
+		this.evaluationForms.getAll({ status: this.searchQuery.status }).subscribe(
 			(forms: EvaluationForms) => {
 				this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
@@ -98,10 +99,12 @@ export class EvaluationFormsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.evaluationForms.getAll({ page: event, name: this.searchQuery.name }).subscribe((res: EvaluationForms) => {
-			this.forms = res;
-			this.loading = false;
-		});
+		this.evaluationForms
+			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
+			.subscribe((res: EvaluationForms) => {
+				this.forms = res;
+				this.loading = false;
+			});
 	}
 
 	deleteModal(form: EvaluationForm): void {
