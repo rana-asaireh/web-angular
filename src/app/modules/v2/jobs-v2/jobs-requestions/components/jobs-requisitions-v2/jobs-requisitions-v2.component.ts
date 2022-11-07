@@ -22,7 +22,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
-import { OptionModalComponent } from '@shared/components/option-modal/option-modal.component';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
@@ -323,7 +323,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		);
 	}
 	openModal(jobPost: JobPostGETModel): void {
-		const modal = this.modalService.open(OptionModalComponent);
+		const modal = this.modalService.open(JobActionsComponent);
 		modal.componentInstance.type = this.type;
 		modal.componentInstance.received = this.received;
 		modal.componentInstance.jobPost = jobPost;
@@ -346,8 +346,5 @@ export class JobsRequisitionsV2Component implements OnInit {
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;
-	}
-	log(statusmz: any): any[] {
-		return this.jobPostListService.getJobMainActionButton(statusmz);
 	}
 }

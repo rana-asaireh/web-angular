@@ -40,11 +40,12 @@
 	>
 		{{ 'man_power_plan.hiring_managers' | translate }}:
 	</div>
-	<div class="py-2">
-		<span class="d-flex hiring-manager-container flex-wrap" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
-			<span class="d-inline" *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
+	<!-- ::TODO convert it to a component -->
+	<div class="py-2" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+		<span class="d-flex hiring-manager-container flex-wrap">
+			<span *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
 				<span
-					class="name-container bg-success-100 py-1 px-2 fs-16 text-capitalize mr-1"
+					class="name-container bg-success-100 fs-16 text-capitalize py-1 px-2 mr-1"
 					*ngFor="let admin of hiring_manager?.admins"
 				>
 					{{ admin.first_name }} {{ admin.last_name }}

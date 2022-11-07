@@ -8,8 +8,6 @@ import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
 export class PrimaryCardWrapperComponent {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	@ContentChild('headerTemplate') headerTemplateRef!: TemplateRef<any>;
-	@Input() title = '';
-	@Input() jobCode = '';
-	@Input() withPadding = false;
+	@Input() withPadding = true;
 	constructor() {}
 }

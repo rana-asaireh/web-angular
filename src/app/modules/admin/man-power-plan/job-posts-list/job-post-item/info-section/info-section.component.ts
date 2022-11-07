@@ -89,6 +89,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 					: this.jobPost.basic_details.number_of_vacancies - this.jobPost?.closed_vacancies,
 			valueColor: 'text-success',
 		};
+		this.getStatus();
 	}
 
 	formatRecruiterStr(): void {
@@ -135,5 +136,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(JobApproversModalComponent, { centered: true });
 		modalReference.componentInstance.jobPost = this.jobPost;
 		modalReference.componentInstance.showApproversComponent = true;
+	}
+	getStatus(): void {
+		const status_history = this.jobPost.status_history;
+		if (status_history?.length) {
+			this.status = status_history[status_history.length - 1].status;
+		}
 	}
 }

@@ -2,12 +2,7 @@
 <div *ngIf="statusTextArr.length === 2" class="mb-2 font-weight-bold text-center" [class.d-flex]="showInRow">
 	<span *ngIf="showLeftLabel">{{ statusTextArr[0] }} </span><span *ngIf="showInRow && showLeftLabel">:</span>
 	<div [class]="statusClass" [class.ml-1]="showInRow">{{ statusTextArr[1] }}</div>
-	<span
-		class="ml-2 cursor-pointer text-primary font-weight-bold"
-		placement="bottom"
-		(click)="openReasonModal()"
-		*ngIf="reason"
-	>
+	<span class="ml-2 cursor-pointer text-primary font-weight-bold" (click)="openReasonModal()" *ngIf="reason">
 		({{ 'talent_acquisition.reason?' | translate }})
 	</span>
 </div>

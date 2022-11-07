@@ -42,17 +42,21 @@ aside {
 
 .offcanvas-footer {
 	bottom: 0;
-	position: sticky;
+	right: 0;
+}
+
+.transform-none {
+	transform: none;
 }
 .canvas-sm {
 	width: 25rem;
-	transform: none;
+	@extend .transform-none;
 }
 .canvas-md {
 	width: 55rem;
-	transform: none;
+	@extend .transform-none;
 }
 .canvas-lg {
 	width: 100%;
-	transform: none;
+	@extend .transform-none;
 }

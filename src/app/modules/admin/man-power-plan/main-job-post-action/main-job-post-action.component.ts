@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
-import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -21,8 +21,16 @@ export class MainJobPostActionComponent implements OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
-	mainActions?: any[];
-	status?: any = undefined;
+	mainActions?: {
+		key: string;
+		label: string;
+		roles?: Function | string[];
+		permission: string[];
+		confirmationLabel: string;
+		icon: string;
+		isMainActionButton: boolean;
+	}[];
+	status?: Status;
 	constructor(
 		private jobListService: JobPostListService,
 		private modalService: NgbModal,
@@ -35,7 +43,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.jobPost.currentValue) {
 			this.getStatus();
-			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name);
+			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '');
 		}
 	}
 
@@ -65,7 +73,7 @@ export class MainJobPostActionComponent implements OnChanges {
 
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
-			this.editJobPostItem.emit({
+			return this.editJobPostItem.emit({
 				jobPost: this.jobPost,
 				requestJob: true,
 			});
@@ -79,12 +87,10 @@ export class MainJobPostActionComponent implements OnChanges {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },
 				});
-			} else {
-				this.openConfirmation(action);
+				return;
 			}
-		} else {
-			this.openConfirmation(action);
 		}
+		this.openConfirmation(action);
 	}
 
 	openConfirmation(action: any): void {

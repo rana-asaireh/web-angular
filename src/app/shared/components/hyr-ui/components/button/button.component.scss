@@ -58,18 +58,9 @@ $types: primary, success, danger, warning, dark;
 }
 
 .btn-outline-dark {
-	color: var(--dark) !important;
-	background-color: #ffffff !important;
-	border-color: #8080805e;
-	&:hover,
-	&:active,
-	&:focus,
-	:active:focus {
-		background-color: #ffffff !important;
-		color: var(--dark) !important;
-		border-color: var(--dark);
-	}
+	border-color: $gray-300 !important ;
 }
+
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .show > .btn-outline-dark.dropdown-toggle:focus {
 	box-shadow: none;
@@ -120,37 +111,32 @@ $types: primary, success, danger, warning, dark;
 	height: 2.7rem;
 }
 
-.xs-sm {
+.xs-sm-d-none {
 	@media (min-width: $xs) and (max-width: $sm) {
 		display: none;
 	}
 }
 
-.sm-md {
+.sm-md-d-none {
 	@media (min-width: $sm) and (max-width: $md) {
 		display: none;
 	}
 }
 
-.md-lg {
+.md-lg-d-none {
 	@media (min-width: $md) and (max-width: $lg) {
 		display: none;
 	}
 }
 
-.lg-xl {
+.lg-xl-d-none {
 	@media (min-width: $lg) and (max-width: $xl) {
 		display: none;
 	}
 }
 
-.xl-xxl {
+.xl-xxl-d-none {
 	@media (min-width: $xl) and (max-width: $xxl) {
-		display: none;
-	}
-}
-.xxl {
-	@media (min-width: $xxl) {
 		display: none;
 	}
 }

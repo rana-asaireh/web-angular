@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OptionModalComponent } from './option-modal.component';
+import { secondaryStepperComponent } from './secondary-stepper.component';
 
-describe('OptionModalComponent', () => {
-	let component: OptionModalComponent;
-	let fixture: ComponentFixture<OptionModalComponent>;
+describe('secondaryStepperComponent', () => {
+	let component: secondaryStepperComponent;
+	let fixture: ComponentFixture<secondaryStepperComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [OptionModalComponent],
+			declarations: [secondaryStepperComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(OptionModalComponent);
+		fixture = TestBed.createComponent(secondaryStepperComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

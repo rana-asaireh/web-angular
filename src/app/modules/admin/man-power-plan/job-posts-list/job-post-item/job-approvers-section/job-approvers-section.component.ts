@@ -12,5 +12,6 @@ export class JobApproversSectionComponent {
 	@Input() showExtraApprovers = true;
 	@Input() isModal = false;
 	@Input() hideTopLabel = false;
+
 	constructor() {}
 }

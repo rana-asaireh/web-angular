@@ -22,7 +22,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
-import { OptionModalComponent } from '@shared/components/option-modal/option-modal.component';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
@@ -270,7 +270,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		}
 	}
 	openModal(jobPost: JobPostGETModel): void {
-		const modal = this.modalService.open(OptionModalComponent);
+		const modal = this.modalService.open(JobActionsComponent);
 		modal.componentInstance.type = this.type;
 		modal.componentInstance.received = this.received;
 		modal.componentInstance.jobPost = jobPost;
@@ -289,9 +289,5 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;
-	}
-
-	log(statusmz: any): any[] {
-		return this.jobPostListService.getJobMainActionButton(statusmz);
 	}
 }

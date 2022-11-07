@@ -10,8 +10,8 @@
 		class="d-flex align-items-center justify-content-center mr-1"
 		size="spinner-xs"
 	></hyr-primary-spinner>
-	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="type === 'btn-outline-dark'"></i>
+	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="isIconBold"></i>
 	<span *ngIf="label">
-		<span [ngClass]="showLabelOn">{{ label | translate }}</span>
+		<span [ngClass]="hideLabelOn" [class.ml-1]="icon">{{ label | translate }}</span>
 	</span>
 </button>

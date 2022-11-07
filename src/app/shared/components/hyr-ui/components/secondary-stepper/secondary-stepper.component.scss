@@ -1,6 +1,6 @@
 @import 'src/app/styles/variables.scss';
 
-.org-level {
+.steps {
 	width: 172px;
 	height: 63px;
 }
@@ -18,7 +18,7 @@
 	z-index: 10;
 }
 
-.last-level {
+.last-step {
 	.triangle {
 		display: none;
 	}

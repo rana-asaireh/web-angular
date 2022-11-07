@@ -6,7 +6,6 @@ import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
-import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -21,20 +20,17 @@ import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-p
 import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { ShareToAgencyModalComponent } from 'src/app/modules/agency/share-to-agency-modal/share-to-agency-modal.component';
-import { Datepicker } from '../form-inputs/components/datepicker/datepicker';
-import { ModalComponent } from '../modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
-import { ExpiryDateModalComponent } from '../expiry-date-modal/expiry-date-modal.component';
 import { formatDate } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
+import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/expiry-date-modal.component';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 @Component({
-	selector: 'hyr-option-modal',
-	templateUrl: './option-modal.component.html',
-	styleUrls: ['./option-modal.component.scss'],
+	selector: 'hyr-job-actions',
+	templateUrl: './job-actions.component.html',
+	styleUrls: ['./job-actions.component.scss'],
 })
-export class OptionModalComponent implements OnInit {
-	modalSchema: ModalWrapper = {
-		type: 'info',
-	};
+export class JobActionsComponent implements OnInit {
 	@Input() actions: any[] = [];
 	@Input() type = '';
 	@Input() jobPost!: JobPostGETModel;
@@ -219,11 +215,11 @@ export class OptionModalComponent implements OnInit {
 		this.modalService
 			.open(ExpiryDateModalComponent, { ariaLabelledBy: 'modal-basic-title', centered: true })
 			.result.then(
-				result => {
-					const value = result;
+				(result: { data: { expiryDate: { year: number; month: number; day: number } } }) => {
+					const value = result.data.expiryDate;
 					const date = new Date(value.year, value.month - 1, value.day);
 					const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
-					this.actOnJob('re_open_job', formattedDate);
+					this.actOnJob(JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB, formattedDate);
 				},
 				() => {},
 			);
@@ -266,6 +262,7 @@ export class OptionModalComponent implements OnInit {
 	}
 
 	performAction(action: { key: string }): void {
+		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
 			this.jobRequisitionsSentShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {

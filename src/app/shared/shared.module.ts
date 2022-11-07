@@ -102,12 +102,12 @@ import { PaginationComponent } from './components/hyr-ui/components/pagination/p
 import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
-import { OptionModalComponent } from './components/option-modal/option-modal.component';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { ExpiryDateModalComponent } from './components/expiry-date-modal/expiry-date-modal.component';
-import { OrgStructureLevelsComponent } from './components/hyr-ui/components/org-structure-levels/org-structure-levels.component';
-
+import { secondaryStepperComponent } from './components/hyr-ui/components/secondary-stepper/secondary-stepper.component';
+import { ActionsSheetModalComponent } from './components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 const components = [
-	OrgStructureLevelsComponent,
+	secondaryStepperComponent,
 	PrimarySpinnerComponent,
 	PrimaryCardWrapperComponent,
 	ModalWrapperComponent,
@@ -195,8 +195,9 @@ const components = [
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
 	OffcanvasWrapperComponent,
-	OptionModalComponent,
+	JobActionsComponent,
 	ExpiryDateModalComponent,
+	ActionsSheetModalComponent,
 ];
 
 @NgModule({

@@ -18,7 +18,7 @@
 <div class="modal-body">
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
-<div class="modal-footer bg-light px-4 bg-body" *ngIf="modalSchema.type !== 'info'">
+<div class="modal-footer bg-light px-4 bg-body border-0" *ngIf="modalSchema.type !== 'info'">
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button
 		*ngIf="!!modalSchema.isCloseButtonShown"

@@ -45,7 +45,7 @@ export class JobPostListService {
 			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 			icon: 'ri-send-plane-2-fill',
-			isMenuButton: true,
+			isMainActionButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
@@ -53,7 +53,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
 			icon: 'ri-send-plane-2-fill',
-			isMenuButton: true,
+			isMainActionButton: true,
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
@@ -123,7 +123,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 			icon: 'ri-newspaper-line',
-			isMenuButton: true,
+			isMainActionButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
@@ -598,6 +598,6 @@ export class JobPostListService {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getJobTitles, { params });
 	}
 	getJobMainActionButton(status: string): any {
-		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMenuButton);
+		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMainActionButton);
 	}
 }

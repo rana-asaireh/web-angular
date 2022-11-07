@@ -62,7 +62,7 @@
 			></hyr-search-input>
 		</div>
 		<div
-			class="d-flex flex-column flex-lg-row col-12 col-lg-7 justify-content-lg-end align-self-end align-items-lg-end flex-wrap gap"
+			class="d-flex flex-column flex-lg-row col-12 col-lg-7 justify-content-lg-end align-self-end align-items-lg-end flex-wrap gap-1"
 		>
 			<div class="my-2 my-lg-0 org_structure">
 				<hyr-form-input
@@ -73,7 +73,7 @@
 				>
 				</hyr-form-input>
 			</div>
-			<div class="mx-0 mx-lg-1">
+			<div>
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
 			</div>
 			<div class="mt-2">
@@ -109,35 +109,44 @@
 	>
 	</hyr-no-results-found>
 	<div *ngFor="let jobPost of jobPostList.docs" class="my-2 card-alignment">
-		<hyr-primary-card-wrapper [title]="jobPost.basic_details.title" [jobCode]="'#' + jobPost.job_post_number">
+		<hyr-primary-card-wrapper>
 			<ng-template #headerTemplate>
-				<hyr-button
-					type="btn-outline-danger"
-					icon="ri-delete-bin-line"
-					(clicked)="deleteJobPostItem(jobPost._id)"
-					*ngIf="canDelete"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					icon="ri-pencil-fill"
-					(clicked)="openJobPostSubmit(jobPost._id, false)"
-					type="btn-outline-dark"
-					*ngIf="canUpdate"
-				></hyr-button>
-				<hyr-button
-					icon="ri-more-2-fill"
-					type="btn-outline-primary"
-					type="btn-outline-dark"
-					(clicked)="openModal(jobPost)"
-				>
-				</hyr-button>
-				<hyr-main-job-post-action
-					[jobPost]="jobPost"
-					[websiteSettings]="websiteSettings"
-					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
-					(jobPostUpdated)="jobPostUpdated()"
-				></hyr-main-job-post-action>
-				<hyr-job-post-pretty-status [status]="jobPost?.latest_status?.status"></hyr-job-post-pretty-status>
+				<div>
+					<span>#{{ jobPost.job_post_number }}:</span>
+					<span class="text-primary ml-1 fs-17 font-weight-bolder">{{ jobPost.basic_details.title }}</span>
+				</div>
+				<div class="d-flex gap-1 flex-row-reverse align-items-end flex-wrap">
+					<hyr-button
+						type="btn-outline-danger"
+						icon="ri-delete-bin-line"
+						(clicked)="deleteJobPostItem(jobPost._id)"
+						*ngIf="canDelete"
+					></hyr-button>
+					<hyr-button
+						icon="ri-pencil-fill"
+						(clicked)="openJobPostSubmit(jobPost._id, false)"
+						type="btn-outline-dark"
+						[isIconBold]="true"
+						*ngIf="canUpdate"
+					></hyr-button>
+					<hyr-button
+						icon="ri-more-2-fill"
+						type="btn-outline-dark"
+						[isIconBold]="true"
+						(clicked)="openModal(jobPost)"
+					>
+					</hyr-button>
+					<hyr-main-job-post-action
+						[jobPost]="jobPost"
+						[websiteSettings]="websiteSettings"
+						(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
+						(jobPostUpdated)="jobPostUpdated()"
+					></hyr-main-job-post-action>
+					<hyr-job-post-pretty-status
+						[status]="jobPost?.latest_status?.status"
+						[showInRow]="true"
+					></hyr-job-post-pretty-status>
+				</div>
 			</ng-template>
 			<ng-template #itemTemplate>
 				<div class="cursor-pointer" (click)="openDetails(jobPost)">

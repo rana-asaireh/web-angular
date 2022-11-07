@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { JobPost } from '@shared/models/job-post-item.model';
 
@@ -7,10 +7,9 @@ import { JobPost } from '@shared/models/job-post-item.model';
 	templateUrl: './org-structure-info.component.html',
 	styleUrls: ['./org-structure-info.component.scss'],
 })
-export class OrgStructureInfoComponent implements OnInit {
+export class OrgStructureInfoComponent {
 	@Input() jobPost!: JobPost;
 	@Input() lang = '';
-	constructor(public translateService: TranslateService) {}
 
-	ngOnInit(): void {}
+	constructor(public translateService: TranslateService) {}
 }

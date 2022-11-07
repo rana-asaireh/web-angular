@@ -1,12 +1,11 @@
 <div class="d-flex mt-2 mt-xl-0 row-gap-1 gap-1 w-100" *ngIf="canImport">
 	<hyr-button
-		type="btn-outline-primary"
 		label="man_power_plan.download_template"
 		icon="ri-download-line"
 		(clicked)="downloadBulkJobPostTemplate()"
 		size="btn-lg"
 		type="btn-secondary"
-		showLabelOn="lg-xl xl-xxl"
+		hideLabelOn="lg-xl-d-none xl-xxl-d-none"
 	></hyr-button>
 	<hyr-button
 		icon="ri-upload-line"
@@ -14,6 +13,6 @@
 		(clicked)="openJobPostImportModal()"
 		size="btn-lg"
 		type="btn-secondary"
-		showLabelOn="lg-xl xl-xxl"
+		hideLabelOn="lg-xl-d-none xl-xxl-d-none"
 	></hyr-button>
 </div>

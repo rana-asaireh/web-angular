@@ -15,6 +15,7 @@ export class JobPostApproversComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() isModal = false;
 	@Input() showStepper = true;
+
 	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}

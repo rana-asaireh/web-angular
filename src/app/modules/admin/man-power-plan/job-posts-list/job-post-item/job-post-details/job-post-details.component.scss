@@ -1,9 +1,8 @@
-div {
-	.line {
-		height: 5px;
-		width: 120px;
-		background-color: black;
-	}
+@import '../../../../../../../app/styles//variables.scss';
+.title-separator {
+	height: 5px;
+	width: 120px;
+	background-color: $black;
 }
 
 .status {

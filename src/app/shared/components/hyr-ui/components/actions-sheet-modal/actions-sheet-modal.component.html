@@ -2,10 +2,10 @@
 	<ng-template #itemTemplate>
 		<div
 			class="d-flex align-items-center cursor-pointer p-3"
-			*ngFor="let action of actions"
-			(click)="performAction(action)"
+			*ngFor="let action of actionsList"
+			(click)="actionClicked.emit({action})"
 		>
-			<i [ngClass]="[action.icon??'']" class="mr-3 fs-18"></i
+			<i [ngClass]="[action.icon]" class="mr-3 fs-18"></i
 			><span class="fs-20">{{ action.label | translate }}</span>
 		</div>
 	</ng-template>
