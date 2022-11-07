@@ -138,6 +138,7 @@ export class FiltersV2Service {
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
+			filter.keyReference = Math.random();
 		}
 	}
 
