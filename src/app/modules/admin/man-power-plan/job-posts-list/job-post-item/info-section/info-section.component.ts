@@ -132,9 +132,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				We just need Details action (button).
 			*/
 			if (
-				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE ||
-				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_CANCELLED ||
-				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_EXPIRED
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE ||
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_CANCELLED ||
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_EXPIRED
 			) {
 				this.actions = this.actions.filter(action => {
 					return action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS;

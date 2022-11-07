@@ -1429,5 +1429,10 @@
         "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
         "list_of_variables": "قائمةالمتغيرات",
         "dynamic_document": "مستند ديناميكي"
-    }
-}}
+    },
+"delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
+"restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
+"delete_value_success": "تم حذف {{value}} بنجاح",
+"restore_value_success": "تمت استعادة {{value}} بنجاح"
+}
+}
