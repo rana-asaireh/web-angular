@@ -19,7 +19,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 	styleUrls: ['./evaluation-forms-list.component.scss'],
 })
 export class EvaluationFormsListComponent implements OnInit {
-	forms: EvaluationForms = { docs: [], totalDocs: 0, limit: 0 };
+	forms: EvaluationForms | any = { docs: [], totalDocs: 0, limit: 0 };
 	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
