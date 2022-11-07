@@ -600,6 +600,9 @@ export class StagesV2Component implements OnInit {
 			stage: this.activeStage._id,
 		};
 		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
+			this.toastService.show('talent_acquisition.interview_created_successfully', {
+				classname: 'bg-success text-light',
+			});
 			this.reset();
 		});
 	}

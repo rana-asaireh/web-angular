@@ -553,6 +553,7 @@
         "moved_to_offer_date":"Moved To Offer Stage Date",
         "generated_offer_date":"Generated Offer Date",
         "approved_by": "Approved by",
-        "can_approve": "Can Approve"
+        "can_approve": "Can Approve",
+        "interview_created_successfully": "Interview created successfully"
     }
 }

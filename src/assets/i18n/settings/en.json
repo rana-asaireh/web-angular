@@ -1467,5 +1467,9 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
-    }
+    },
+    "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
+    "restore_value_success": "{{value}} was restored successfully",
+    "delete_value_modal_text": "are you sure you want to delete {{value}}?",
+    "delete_value_success": "{{value}} was deleted successfully"
 }}

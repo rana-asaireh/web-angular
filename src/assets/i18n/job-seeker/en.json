@@ -34,6 +34,7 @@
         "start_date": "Start Date",
         "end_date": "End Date",
         "currently_working": "Currently Working",
+        "default": "Default",
         "role_and_responsibilities": "Roles and Responsibilities",
         "select": "Select",
         "add_new": "Add New",
