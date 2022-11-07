@@ -161,12 +161,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
 		value: false,
-		label: '',
+		label: 'man_power_plan.budgeted',
 		config: {
 			values: [
-				{ value: true, label: 'man_power_plan.budgeted' },
-				{ value: false, label: 'man_power_plan.not_budgeted' },
+				{ value: true, label: '.yes' },
+				{ value: false, label: '.no' },
 			],
+			classes: 'flex-grow-0',
 		},
 		validation: { required: true },
 	});

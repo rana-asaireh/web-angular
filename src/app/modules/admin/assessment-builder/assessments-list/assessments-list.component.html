@@ -24,10 +24,11 @@
 			[label]="assessment.name"
 			[id]="assessment._id"
 			[deleted]="!!assessment.deleted"
+			[canRestore]="canDelete"
 			[canDelete]="canDelete"
 			[canEdit]="canEdit && !assessment.deleted"
 			(edit)="updateAssessment(assessment)"
-			(delete)="deleteAssessment(assessment)"
+			(delete)="deleteAssessment(assessment, !!assessment.deleted)"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!assessmentList || !assessmentList.docs.length"></hyr-no-results-found>
