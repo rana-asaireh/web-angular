@@ -22,3 +22,12 @@
 		right: -1.5rem;
 	}
 }
+.bar {
+	max-width: 150px;
+	min-width: 100px;
+}
+::ng-deep {
+	.progress-bar {
+		background-color: var(--primary) !important;
+	}
+}

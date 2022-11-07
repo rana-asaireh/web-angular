@@ -89,7 +89,7 @@ export class RegistrationFormComponent implements OnInit {
 						if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && field.multiple && data[field.key]) {
 							data[field.key] = data[field.key].map((option: DropdownItem) => option?._id || option);
 						}
-						// console.log(field)
+						// TODO: enhancements and connect with backend
 						if (field?.label === 'Skills' && field?.children) {
 							field.children[1].type = 'dropdown_list';
 							field.children[1].config = { hideTopLabel: true, enum: true, isFlat: true };
@@ -97,14 +97,6 @@ export class RegistrationFormComponent implements OnInit {
 							field.isCard = true;
 						}
 					});
-					// TODO: enhancements and connect with backend
-					// console.log(section)
-					// if (section.title === 'Skills ' && section.fields?.[0].children?.[1].type) {
-					// 	section.fields[0].children[1].type = 'dropdown_list';
-					// 	section.fields[0].children[1].config = { hideTopLabel: true, enum: true,isFlat:true };
-					// 	section.fields[0].children[0].config = { hideTopLabel: true,isFlat:true };
-					// 	section.fields[0].isCard = true;
-					// }
 				});
 
 				this.profileData = data;

@@ -22,18 +22,13 @@
 		border-radius: 50%;
 		&.btn-sm {
 			width: 1.7rem;
-			// padding: 0.5rem;
 			font-size: 0.8rem;
 		}
 		&.btn-md {
 			width: 2.2rem;
-			// height: 30px;
-			// width: 30px;
-			// padding: 1rem 0.6rem;
 			font-size: 1.25rem;
 		}
 		&.btn-lg {
-			// padding: 1rem 0.7rem;
 			width: 2.7rem;
 			font-size: 1.5rem;
 		}
@@ -99,16 +94,13 @@ $types: primary, success, danger, warning, dark;
 //btn-sizes
 .btn-sm {
 	height: 1.7rem;
-	// padding: 0.438rem 1rem;
 	font-size: 0.6rem;
 }
 
 .btn-md {
 	height: 2.2rem;
-	// padding: 0.625rem 1rem;
 }
 .btn-lg {
 	height: 2.7rem;
-	// padding: 0.75rem 1rem;
 	font-size: 1rem;
 }
