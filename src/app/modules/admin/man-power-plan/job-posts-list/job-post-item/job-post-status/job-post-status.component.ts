@@ -10,6 +10,7 @@ import { JOB_STATUS } from '@shared/constants/jobs';
 export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() hideTopLabel = false;
+	@Input() isModal = false;
 	approvers: any[] = [];
 	constructor() {}
 
@@ -25,10 +26,10 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 
 	initApproverArr(): void {
 		this.approvers = [];
-		this.jobPost.basic_details?.approvers?.forEach(approver => {
+		this.jobPost?.basic_details?.approvers?.forEach(approver => {
 			this.approvers.push({ status: this.getStatus(approver) });
 		});
-		this.jobPost.basic_details?.final_approvers?.forEach(approver => {
+		this.jobPost?.basic_details?.final_approvers?.forEach(approver => {
 			this.approvers.push({ status: this.getStatus(approver) });
 		});
 	}

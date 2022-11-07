@@ -1,6 +1,9 @@
 @import 'src/app/styles/variables.scss';
 
 .select-input {
+	height: calc(1.5em + 1rem + 0px);
+	font-size: $font-size-md;
+	line-height: $line-height-lg;
 	::ng-deep {
 		.ng-select-container {
 			height: calc(1.5em + 0.75rem + 4px) !important;

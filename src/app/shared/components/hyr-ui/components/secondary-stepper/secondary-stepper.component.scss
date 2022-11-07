@@ -1,0 +1,31 @@
+@import 'src/app/styles/variables.scss';
+
+.steps {
+	width: 172px;
+	height: 63px;
+}
+
+.triangle {
+	// using clip-path
+	height: 18px;
+	width: 18px;
+	background-color: inherit;
+	border: inherit;
+	right: -5%;
+	clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
+	transform: rotate(-45deg);
+	border-radius: 0;
+	z-index: 10;
+}
+
+.last-step {
+	.triangle {
+		display: none;
+	}
+}
+.left-arrow {
+	z-index: 11;
+}
+.right-arrow {
+	right: 0%;
+}

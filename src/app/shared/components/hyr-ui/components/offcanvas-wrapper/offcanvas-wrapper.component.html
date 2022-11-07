@@ -1,5 +1,5 @@
 <div class="offcanvas-container" (click)="clicked($event)" [ngClass]="isCanvasOpen ? 'open' : ''">
-	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isCanvasOpen ? 'open' : ''">
+	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isCanvasOpen ? size : ''">
 		<div class="offcanvas-header p-3 d-flex justify-content-between align-items-center">
 			<h5 class="fs-18 m-0">
 				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
@@ -13,8 +13,15 @@
 				></hyr-button>
 			</div>
 		</div>
-		<div class="p-4 overflow-auto">
+		<div class="p-4 overflow-auto" *ngIf="isCanvasOpen">
 			<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+		</div>
+		<div
+			*ngIf="isFooterShown && isCanvasOpen"
+			class="offcanvas-footer p-3 bg-light position-fixed"
+			[ngClass]="size"
+		>
+			<ng-container [ngTemplateOutlet]="footerTemplateRef"></ng-container>
 		</div>
 	</aside>
 </div>

@@ -1,0 +1,12 @@
+@import '../../../../../../../app/styles//variables.scss';
+.title-separator {
+	height: 5px;
+	width: 120px;
+	background-color: $black;
+}
+
+.status {
+	right: 30px;
+	position: sticky;
+	top: 0;
+}

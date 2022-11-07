@@ -1,6 +1,8 @@
+@use "sass:map";
 @import 'src/app/styles/variables';
-
 .btn {
+	font-size: inherit;
+
 	&:hover:not(.disabled) {
 		box-shadow: 0 9px 30.5px 1.5px rgb(0 0 0 / 7%);
 	}
@@ -54,6 +56,11 @@ $types: primary, success, danger, warning, dark;
 		}
 	}
 }
+
+.btn-outline-dark {
+	border-color: $gray-300 !important ;
+}
+
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .show > .btn-outline-dark.dropdown-toggle:focus {
 	box-shadow: none;
@@ -92,18 +99,44 @@ $types: primary, success, danger, warning, dark;
 	}
 }
 //btn-sizes
+// TODO: to inhance later
 .btn-sm {
 	height: 1.7rem;
-	padding: 0.438rem 1rem;
-	font-size: 0.6rem;
 }
 
 .btn-md {
 	height: 2.2rem;
-	padding: 0.625rem 1rem;
 }
 .btn-lg {
 	height: 2.7rem;
-	padding: 0.75rem 1rem;
-	font-size: 1rem;
+}
+
+.xs-sm-d-none {
+	@media (min-width: $xs) and (max-width: $sm) {
+		display: none;
+	}
+}
+
+.sm-md-d-none {
+	@media (min-width: $sm) and (max-width: $md) {
+		display: none;
+	}
+}
+
+.md-lg-d-none {
+	@media (min-width: $md) and (max-width: $lg) {
+		display: none;
+	}
+}
+
+.lg-xl-d-none {
+	@media (min-width: $lg) and (max-width: $xl) {
+		display: none;
+	}
+}
+
+.xl-xxl-d-none {
+	@media (min-width: $xl) and (max-width: $xxl) {
+		display: none;
+	}
 }

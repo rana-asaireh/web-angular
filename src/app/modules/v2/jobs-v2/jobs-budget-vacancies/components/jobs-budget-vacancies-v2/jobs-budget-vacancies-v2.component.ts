@@ -22,6 +22,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -29,6 +31,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
 export class JobsBudgetVacanciesV2Component implements OnInit {
+	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -50,6 +53,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
+	canvasSchema = { title: 'man_power_plan.details' };
+	selectedJobPost!: JobPost;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
@@ -122,6 +127,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			config: {
+				hideTopLabel: true,
+			},
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -260,5 +268,26 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		if (!event) {
 			this.selectedJobs = [];
 		}
+	}
+	openModal(jobPost: JobPostGETModel): void {
+		const modal = this.modalService.open(JobActionsComponent);
+		modal.componentInstance.type = this.type;
+		modal.componentInstance.received = this.received;
+		modal.componentInstance.jobPost = jobPost;
+		modal.componentInstance.websiteSettings = this.websiteSettings;
+		modal.result.then((result: { action: string; jobPost: JobPost; requestJob: boolean }) => {
+			if (result.action === 'update') {
+				this.jobPostUpdated();
+			} else if (result.action === 'editJob') {
+				this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+			} else if (result?.action === 'openModal' && result.jobPost) {
+				this.openDetails(result.jobPost);
+			}
+		});
+	}
+
+	openDetails(jobPost: JobPost): void {
+		this.selectedJobPost = jobPost;
+		this.isDetailsOpen = true;
 	}
 }

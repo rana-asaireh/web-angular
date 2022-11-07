@@ -117,6 +117,7 @@
         "present": "Present",
         "all_documents":"All documents",
         "notification" :"Notification",
-        "side_filter":"Side Filter"
+        "side_filter":"Side Filter",
+        "by":"by"
     }
 }

@@ -1,7 +1,3 @@
-<div class="d-flex flex-wrap">
-	<ngb-progressbar
-		class="mr-1 mb-1"
-		*ngFor="let step of steps; index as i"
-		[class]="getClassName(i)"
-	></ngb-progressbar>
+<div class="d-flex flex-wrap gap-1">
+	<ngb-progressbar class="mb-1" *ngFor="let step of steps; index as i" [class]="getClassName(i)"></ngb-progressbar>
 </div>

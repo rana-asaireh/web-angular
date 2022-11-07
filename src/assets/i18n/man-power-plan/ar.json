@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "approval_cycle": "دائرة المعتمدين",
         "no_job_selected": "لا يوجد وظائف مختارة",
         "add_recruiters_to_this_job": "إضافة مسؤولين توظيف لهذه الوظيفة",
         "generate_report": "اصدار تقرير",
@@ -248,6 +249,15 @@
         "both":"كلاهما",
         "contract_type":"نوع العقد",
         "comment":"تعليق",
-        "by":"من قبل؟"
+        "by":"من قبل؟",
+        "job_not_requested":"الوظيفة غير مطلوبة",
+        "view_details":"مشاهدة التفاصيل",
+        "delete":"حذف",
+        "edit_vacancy":"تعديل الشاغر الوظيفي",
+        "not_requested":"غير مطلوب",
+        "approval":"موافقة",
+        "no_of_total_budgeted_vacancies":"عدد الوظائف الشاغرة في الميزانية",
+        "vacancies_filled":"تم شغل الوظائف الشاغرة",
+        "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة"
     }
 }

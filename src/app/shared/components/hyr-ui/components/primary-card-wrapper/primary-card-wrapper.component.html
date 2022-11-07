@@ -1,5 +1,8 @@
 <div class="rounded-lg shadow-lg bg-white">
-	<div class="card-body p-4">
+	<div class="border-bottom d-flex justify-content-between p-3 align-items-center">
+		<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
+	</div>
+	<div [ngClass]="{ 'card-body p-4': withPadding }">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 </div>
