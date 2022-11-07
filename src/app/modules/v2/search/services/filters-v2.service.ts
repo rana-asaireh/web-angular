@@ -33,18 +33,21 @@ export class FiltersV2Service {
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
-		return this.http.get(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
-			map((searchableFields: any) => {
+		return this.http.get<DynamicInput[]>(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
+			map((searchableFields: DynamicInput[]) => {
+				const fields: DynamicInput[] = [];
 				// duplicate date field if its date range
-				searchableFields.forEach((field: DynamicInput, index: number) => {
+				searchableFields.forEach((field: DynamicInput) => {
 					field.answer = [];
+					fields.push(field);
 					if (
 						field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
 						!field.key.endsWith('-to') &&
 						!field.key.endsWith('-from')
 					) {
-						searchableFields.splice(index + 1, 0, {
+						fields.push({
 							...field,
+							answer: [],
 							key: `${field.key}-to`,
 							type: INPUT_BUILDER_TYPES.DATE,
 						});
@@ -53,7 +56,7 @@ export class FiltersV2Service {
 					}
 				});
 
-				searchableFields.forEach((field: DynamicInput) => {
+				fields.forEach((field: DynamicInput) => {
 					if (
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
@@ -94,7 +97,7 @@ export class FiltersV2Service {
 						delete field.validations;
 					}
 				});
-				return searchableFields;
+				return fields;
 			}),
 		);
 	}
@@ -138,6 +141,7 @@ export class FiltersV2Service {
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
+			filter.keyReference = Math.random();
 		}
 	}
 

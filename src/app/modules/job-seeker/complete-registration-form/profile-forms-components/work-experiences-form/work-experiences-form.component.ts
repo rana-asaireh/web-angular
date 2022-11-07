@@ -343,9 +343,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		} catch (e) {}
 	}
 
-	defaultUpdated(event: any, index: number): void {
+	defaultUpdated(index: number): void {
 		// force default to set true on click, it can be tunred into false only by selecting another one
-		event.control.patchValue('true');
 		this.workExperiencesForms.controls.forEach((item: AbstractControl, controlIndex: number) => {
 			if (index !== controlIndex) {
 				item.get('default')?.patchValue(false);
