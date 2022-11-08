@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "offer_has_been_canceled" : "تم الغاء العرض",
+        "thank_you_for_submitting_your_feedback" : "شكرا لك على تقديم تعليقاتك",
         "interview_has_been_canceled" : "تم إلغاء المقابلة",
         "interview_invitation":"دعوة للمقابلة",
         "interview_has_been_rescheduled" : "تم إعادة جدولة المقابلة",

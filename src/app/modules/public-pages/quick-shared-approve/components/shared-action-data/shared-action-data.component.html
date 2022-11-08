@@ -5,18 +5,15 @@
 		</h2>
 	</div>
 	<div class="bg-white row mt-4">
-		<div
-			class="col-lg-8 border-bottom pb-3 mb-3 pr-1"
-			*ngIf="actionType !== pageActions.JOB_REQUISITION_ACTION && actionType !== pageActions.INTERVIEW_ACTION"
-		>
+		<div class="col-lg-8 border-bottom pb-3 mb-3 pr-1" *ngIf="showCandidateDetails">
 			<hyr-shared-approve-user-info [jobSeeker]="jobSeeker"></hyr-shared-approve-user-info>
 		</div>
-		<div class="col-lg-4" *ngIf="actionType === pageActions.OFFER_ACTION">
+		<div class="col-lg-4" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
 			<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
 		</div>
 	</div>
 	<div class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8">
-		<hyr-shared-approve-job-info [jobPost]="jobPost"></hyr-shared-approve-job-info>
+		<hyr-shared-approve-job-info [approver]="approver" [jobPost]="jobPost"></hyr-shared-approve-job-info>
 	</div>
 	<div
 		class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8"
@@ -31,7 +28,10 @@
 			(actionClicked)="actionClickedEvent()"
 		></hyr-job-interview-stage>
 	</div>
-	<div class="col-lg-8 px-0" *ngIf="actionType === pageActions.OFFER_ACTION">
+	<div
+		class="col-lg-8 px-0"
+		*ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION"
+	>
 		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
 	</div>
 </div>
