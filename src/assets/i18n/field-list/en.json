@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "no_data": "There is no data",
         "performance_measurement_from": "Performance Measurement From",
         "performance_measurement_to": "Performance Measurement To",
         "profile_pic": "Profile Picture",

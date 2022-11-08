@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "no_data": "لا يوجد نتائج",
         "performance_measurement_from": "مقياس الأداء من",
         "performance_measurement_to": "مقياس الأداء إلى",
         "profile_pic": "الصورة الشخصية",
