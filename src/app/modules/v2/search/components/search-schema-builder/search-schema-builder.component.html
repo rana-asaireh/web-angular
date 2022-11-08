@@ -33,12 +33,6 @@
 						</ng-template>
 						<ng-template ngbPanelContent>
 							<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
-							<span
-								class="no-result-msg d-flex justify-content-center"
-								*ngIf="!section?.options?.length && section.type === INPUTS_TYPE_MULTIPLE_CHOICES"
-							>
-								{{ 'fields_list.no_data' | translate }}
-							</span>
 							<hyr-button
 								*ngIf="
 									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&

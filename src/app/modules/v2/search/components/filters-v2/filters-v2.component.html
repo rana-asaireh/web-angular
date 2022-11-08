@@ -1,4 +1,7 @@
 <div class="card-body">
+	<span class="text-left" *ngIf="!searchData?.options?.length && searchData.type === INPUTS_TYPE_MULTIPLE_CHOICES">
+		{{ 'fields_list.no_data' | translate }}
+	</span>
 	<hyr-dynamic-input-painter
 		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER"
 		[formGroup]="formGroup"
