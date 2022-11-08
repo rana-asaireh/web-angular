@@ -22,17 +22,20 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
-		OFFER_ACTION: string;
+		APPROVER_OFFER_ACTION: string;
 		JOB_REQUISITION_ACTION: string;
 		INTERVIEW_ACTION: string;
+		CANDIDATE_OFFER_ACTION: string;
 	};
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
+	showCandidateDetails = true;
 
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.showCandidateDetails = this.canShowCandidateDetails();
 		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			this.setPageDetails();
 		});
@@ -42,12 +45,20 @@ export class SharedActionDataComponent implements OnInit {
 		this.actionClicked.emit();
 	}
 
+	canShowCandidateDetails(): boolean {
+		return (
+			this.actionType !== this.pageActions.JOB_REQUISITION_ACTION &&
+			this.actionType !== this.pageActions.INTERVIEW_ACTION &&
+			this.actionType !== this.pageActions.CANDIDATE_OFFER_ACTION
+		);
+	}
+
 	setPageDetails(): void {
 		this.actionModalInit = {
 			[this.pageActions.PROFILE_ACTION]: {
 				title: this.translateService.instant('talent_acquisition.profile_approval'),
 			},
-			[this.pageActions.OFFER_ACTION]: {
+			[this.pageActions.APPROVER_OFFER_ACTION]: {
 				title: this.translateService.instant('talent_acquisition.offer_approval'),
 			},
 			[this.pageActions.INTERVIEW_ACTION]: {

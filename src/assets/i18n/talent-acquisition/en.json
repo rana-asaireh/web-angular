@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "offer_has_been_canceled" : "Offer has been canceled",
+        "thank_you_for_submitting_your_feedback" : "Thank you for submitting your feedback",
         "interview_invitation" : "Interview Invitation",
         "interview_has_been_canceled" : "Interview has been canceled",  
         "interview_has_been_rescheduled" : "Interview has been rescheduled",
