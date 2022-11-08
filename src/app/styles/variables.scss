@@ -12,7 +12,9 @@ $danger: $red;
 $links: $blue;
 $gray: #333333;
 $gray-light: #e5e5e5;
+$gray-100: #fcfbfd;
 $gray-200: #ecf0f4e1;
+$gray-300: #8080805e;
 $gray-400: #515151;
 $gray-700: #1f1f1f;
 $text-color: $gray-400;
@@ -62,8 +64,10 @@ $font-family-base: 'Roboto';
 
 //z-index
 $zindex-modal: 1055;
+$zindex-offCanvas: 1038;
 
 //breakpoints
+
 $grid-breakpoints: (
 	xs: 0,
 	sm: 576px,
@@ -72,6 +76,13 @@ $grid-breakpoints: (
 	xl: 1200px,
 	xxl: 1400px,
 );
+
+$xs: 0;
+$sm: 576px;
+$md: 768px;
+$lg: 992px;
+$xl: 1200px;
+$xxl: 1400px;
 
 //line heights
 $line-height-base: 1.25;

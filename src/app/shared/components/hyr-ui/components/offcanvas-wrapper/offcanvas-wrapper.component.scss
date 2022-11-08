@@ -14,7 +14,7 @@
 		left: 0;
 		bottom: 0;
 		width: 100%;
-		z-index: 1300;
+		z-index: $zindex-offCanvas;
 	}
 }
 
@@ -26,10 +26,6 @@ aside {
 	transition: width 0.5s;
 	transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
 	z-index: 1000;
-	&.open {
-		transform: none;
-		width: 400px;
-	}
 }
 
 .offcanvas-header {
@@ -42,4 +38,25 @@ aside {
 			color: var(--primary);
 		}
 	}
+}
+
+.offcanvas-footer {
+	bottom: 0;
+	right: 0;
+}
+
+.transform-none {
+	transform: none;
+}
+.canvas-sm {
+	width: 25rem;
+	@extend .transform-none;
+}
+.canvas-md {
+	width: 55rem;
+	@extend .transform-none;
+}
+.canvas-lg {
+	width: 100%;
+	@extend .transform-none;
 }

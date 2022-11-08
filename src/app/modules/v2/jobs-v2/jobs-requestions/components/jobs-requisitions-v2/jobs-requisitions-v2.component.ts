@@ -22,12 +22,15 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
 export class JobsRequisitionsV2Component implements OnInit {
+	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -42,7 +45,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
 		label: 'requisition_type',
-		config: { translationsPrefix: 'man_power_plan' },
+		config: { translationsPrefix: 'man_power_plan', hideTopLabel: true },
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
 			{ id: 1, key: 'received', value: 'received' },
@@ -58,7 +61,8 @@ export class JobsRequisitionsV2Component implements OnInit {
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
-
+	canvasSchema = { title: 'man_power_plan.details' };
+	selectedJobPost!: JobPost;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -152,6 +156,9 @@ export class JobsRequisitionsV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			config: {
+				hideTopLabel: true,
+			},
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -314,5 +321,30 @@ export class JobsRequisitionsV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+	openModal(jobPost: JobPostGETModel): void {
+		const modal = this.modalService.open(JobActionsComponent);
+		modal.componentInstance.type = this.type;
+		modal.componentInstance.received = this.received;
+		modal.componentInstance.jobPost = jobPost;
+		modal.componentInstance.websiteSettings = this.websiteSettings;
+		modal.result
+			.then((result: { action: string; jobPost?: JobPost; requestJob?: boolean }) => {
+				if (result?.action === 'update') {
+					this.jobPostUpdated();
+				} else if (result?.action === 'editJob' && result.jobPost) {
+					this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+				} else if (result?.action === 'openModal' && result.jobPost) {
+					this.openDetails(result.jobPost);
+				}
+			})
+			.catch(_ => {
+				{
+				}
+			});
+	}
+	openDetails(jobPost: JobPost): void {
+		this.selectedJobPost = jobPost;
+		this.isDetailsOpen = true;
 	}
 }

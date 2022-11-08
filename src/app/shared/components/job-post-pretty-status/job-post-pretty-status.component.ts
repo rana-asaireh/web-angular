@@ -1,6 +1,8 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ModalComponent } from '../modal/modal.component';
 
 @Component({
 	selector: 'hyr-job-post-pretty-status',
@@ -10,10 +12,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() status!: Status;
 	@Input() reason?: string;
+	@Input() showInRow = false;
+	@Input() showLeftLabel = true;
 	statusTextArr: string[] = [];
 	statusClass = '';
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.setJobStatusText();
@@ -47,5 +51,13 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 		} else {
 			this.statusClass = 'text-headings opacity-3';
 		}
+	}
+
+	openReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.body = this.reason;
 	}
 }

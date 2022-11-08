@@ -1,8 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { Approver } from '@shared/models/approver.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JOB_STATUS } from '@shared/constants/jobs';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { Approver } from '@shared/models/approver.model';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -11,6 +12,9 @@ import { JOB_STATUS } from '@shared/constants/jobs';
 })
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: Approver[] | undefined;
+	@Input() jobPost!: JobPost;
+	@Input() isModal = false;
+	@Input() showStepper = true;
 
 	constructor(public translateService: TranslateService) {}
 

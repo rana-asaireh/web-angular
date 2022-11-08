@@ -30,7 +30,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			permission: [ADMIN_ROLES.JOB_POST_REPORT],
 			confirmationLabel: 'man_power_plan.generate_report',
-			icon: 'assignment',
+			icon: 'ri-file-list-line',
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
@@ -44,12 +44,16 @@ export class JobPostListService {
 			},
 			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
+			icon: 'ri-send-plane-2-fill',
+			isMainActionButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
 			label: 'man_power_plan.request_again',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
+			icon: 'ri-send-plane-2-fill',
+			isMainActionButton: true,
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
@@ -58,7 +62,7 @@ export class JobPostListService {
 			label: 'man_power_plan.share_with_agency',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.share_with_agency',
-			icon: 'ios_share',
+			icon: 'ri-share-forward-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
@@ -66,20 +70,20 @@ export class JobPostListService {
 			roles: [],
 			permission: ADMIN_ROLES.JOB_POST_SHARE,
 			confirmationLabel: 'man_power_plan.share',
-			icon: 'share',
+			icon: 'ri-share-box-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key],
-			icon: 'visibility',
+			icon: 'ri-eye-fill',
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
 			label: 'man_power_plan.export_applications',
 			roles: [FIXED_ROLES.recruiter.key],
-			icon: 'file_download',
+			icon: 'ri-download-line	',
 			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT,
 		},
 		{
@@ -87,7 +91,7 @@ export class JobPostListService {
 			label: 'man_power_plan.put_on_hold',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
-			icon: 'block',
+			icon: 'ri-cloud-off-fill',
 			permission: ADMIN_ROLES.JOB_POST_ON_HOLD,
 		},
 		{
@@ -95,7 +99,7 @@ export class JobPostListService {
 			label: 'man_power_plan.cancel_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
-			icon: 'remove',
+			icon: 'ri-spam-3-line',
 			permission: ADMIN_ROLES.JOB_POST_CANCEL,
 		},
 		{
@@ -103,7 +107,7 @@ export class JobPostListService {
 			label: 'man_power_plan.close_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
-			icon: 'close',
+			icon: 'ri-close-line',
 			permission: ADMIN_ROLES.JOB_POST_CLOSE,
 		},
 		{
@@ -111,19 +115,22 @@ export class JobPostListService {
 			label: 'man_power_plan.open_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
+			icon: 'ri-shut-down-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 			label: 'man_power_plan.publish_job',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+			icon: 'ri-newspaper-line',
+			isMainActionButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
 			label: 'man_power_plan.copy_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.copy_job',
-			icon: 'content_copy',
+			icon: 'ri-file-copy-line',
 		},
 	];
 
@@ -134,6 +141,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.approve_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+			icon: 'ri-check-double-line',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
@@ -141,6 +149,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'ri-eject-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
@@ -153,7 +162,7 @@ export class JobPostListService {
 			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
-			icon: 'visibility',
+			icon: 'ri-eye-fill',
 		},
 	];
 
@@ -482,12 +491,12 @@ export class JobPostListService {
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
 	isJobPostRejected(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
 	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {
@@ -587,5 +596,8 @@ export class JobPostListService {
 
 	getJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getJobTitles, { params });
+	}
+	getJobMainActionButton(status: string): any {
+		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMainActionButton);
 	}
 }

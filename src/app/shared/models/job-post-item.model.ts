@@ -103,7 +103,12 @@ export interface JobPost {
 	closed_vacancies: number;
 	last_stage?: Stage;
 	questionnaire: any;
-	current_approvers: string[];
+	current_approvers: {
+		_id: string;
+		first_name: string;
+		full_name: string;
+		last_name: string;
+	}[];
 	scoring_criteria_clone: SortingCriteriaModel[];
 	comment: {
 		_id: string;

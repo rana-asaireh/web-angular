@@ -63,7 +63,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	ngOnInit(): void {
 		//for testing between(single and range)
 		this.input.config = {
-			dateType: 'range',
+			dateType: 'single',
 			...this.input.config,
 		};
 		if (this.input.config && this.input.config.defaultEmpty) {
