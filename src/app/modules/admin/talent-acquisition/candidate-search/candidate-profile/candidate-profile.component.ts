@@ -71,6 +71,11 @@ export class CandidateProfileComponent implements OnInit {
 	}
 
 	addTags(event: any): void {
+		if (event.tags.length && !event.tags[0].label) {
+			event.tags = event.tags.map((tag: string) => {
+				return { label: tag };
+			});
+		}
 		const tags = this.tagsService.concatenateTags(event, this.profile);
 		this.profile.tags = [...tags];
 		this.submitTags(tags, this.profile._id);
@@ -84,6 +89,7 @@ export class CandidateProfileComponent implements OnInit {
 			});
 			this.closeModal();
 		});
+		window.location.reload();
 	}
 
 	closeModal(): void {

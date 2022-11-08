@@ -5,7 +5,7 @@
 </div>
 <div class="modal-body">
 	<form [formGroup]="formGroup">
-		<hyr-form-input [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
+		<hyr-form-input *ngIf="tags" [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
 	</form>
 </div>
 <div class="modal-footer d-flex justify-content-center">

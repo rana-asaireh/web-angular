@@ -1,7 +1,7 @@
 import { FormControl, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
-import { JobSeekers } from '@shared/models/applicant';
+import { JobSeeker, JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -10,8 +10,11 @@ import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constan
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -70,6 +73,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		public filtersV2Service: FiltersV2Service,
+		private tagsService: TagsService,
+		private candidateSearchService: CandidateSearchService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -103,5 +109,24 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		}
 		this.numberOfSelectedCards = selectedNumber;
 		this.cardLimitUpdated.emit(selectedNumber);
+	}
+
+	addTags(event: any, candidate: JobSeeker): void {
+		if (event.tags.length && !event.tags[0].label) {
+			event.tags = event.tags.map((tag: string) => {
+				return { label: tag };
+			});
+		}
+		const tags = this.tagsService.concatenateTags(event, candidate);
+		this.submitTags(tags, candidate._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 }
