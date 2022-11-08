@@ -48,7 +48,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	label = 'settings.admin.forms.create';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
-	salaryScaleLevels: ScaleLevel[] | undefined;
+	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsSchemas: Dropdown[] = [];
 
 	title: InputBase<string> = new TextBox({
