@@ -1,3 +1,5 @@
+import { Translation } from './translations.model';
+
 export interface EvaluationForms {
 	docs: EvaluationForm[];
 	totalDocs: number;
@@ -7,6 +9,7 @@ export interface EvaluationForm {
 	_id: string;
 	name: string;
 	deleted?: boolean;
+	translations: Translation;
 }
 
 export interface Criterion {
