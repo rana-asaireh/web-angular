@@ -19,6 +19,9 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Location } from '@angular/common';
+import { ApplicationDetailService } from '../../application-page/application-detail.service';
+import { Admin } from '@shared/models/job-post.model';
+import { PublicAction } from '@shared/models/public-action-modal';
 
 @Component({
 	selector: 'hyr-candidate-profile',
@@ -41,6 +44,7 @@ export class CandidateProfileComponent implements OnInit {
 	];
 	applicationId?: string;
 	action?: string;
+	approver?: Admin;
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
@@ -53,6 +57,7 @@ export class CandidateProfileComponent implements OnInit {
 		private profileService: ProfileService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private location: Location,
+		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,12 +67,21 @@ export class CandidateProfileComponent implements OnInit {
 		if (id) {
 			this.loadCandidateData(id);
 		}
+		if (this.action) {
+			this.loadActionDetails();
+		}
 		this.loadWebsiteSettings();
 	}
 
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
+		});
+	}
+
+	loadActionDetails(): void {
+		this.applicationDetailService.getSharedActionDetails(this.action || '').subscribe((data: PublicAction) => {
+			this.approver = data.approver;
 		});
 	}
 
@@ -197,7 +211,12 @@ export class CandidateProfileComponent implements OnInit {
 		if (accept && this.applicationId) {
 			// accept
 			this.talentAcquisitionService
-				.acceptApplicant(this.applicationId, event.comment, { dates: event.dates, timezone: event.timezone })
+				.acceptApplicant(
+					this.applicationId,
+					event.comment,
+					{ dates: event.dates, timezone: event.timezone },
+					this.approver?._id,
+				)
 				.subscribe(() => {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',
@@ -206,12 +225,14 @@ export class CandidateProfileComponent implements OnInit {
 				});
 		} else if (this.applicationId) {
 			// reject
-			this.talentAcquisitionService.rejectApplicant(this.applicationId, event.comment).subscribe(() => {
-				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
-					classname: 'bg-success text-light',
+			this.talentAcquisitionService
+				.rejectApplicant(this.applicationId, event.comment, this.approver?._id)
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
+						classname: 'bg-success text-light',
+					});
+					this.location.back();
 				});
-				this.location.back();
-			});
 		}
 	}
 }
