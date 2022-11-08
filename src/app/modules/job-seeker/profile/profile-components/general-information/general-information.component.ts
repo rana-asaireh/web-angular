@@ -58,11 +58,12 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		employee_id: { existed: false, type: 'text' },
 	};
 	currentWorkExperience: WorkExperience | undefined;
+	listCurrentWorkExperience: WorkExperience[] | undefined;
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	ngOnChanges(): void {
-		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.default);
+		this.getCurrentWork();
 	}
 
 	ngOnInit(): void {
@@ -73,7 +74,25 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');
 	}
-
+	getCurrentWork() {
+		if (this.fields?.work_experiences) {
+			this.listCurrentWorkExperience = [...this.fields.work_experiences];
+			this.listCurrentWorkExperience?.sort((itemA: any, itemB: any) => {
+				const firstItem: any = new Date(itemA.start_date);
+				const secondItem: any = new Date(itemB.start_date);
+				return secondItem - firstItem;
+			});
+			this.currentWorkExperience = this.listCurrentWorkExperience?.find((item: any) => item.default);
+			if (this.currentWorkExperience === undefined) {
+				this.currentWorkExperience = this.listCurrentWorkExperience?.find(
+					(item: any) => item.currently_working,
+				);
+				if (this.currentWorkExperience === undefined) {
+					this.currentWorkExperience = this.listCurrentWorkExperience?.[0];
+				}
+			}
+		}
+	}
 	getProfileImage(): void {
 		if (this.fields?.profile_picture) {
 			this.filesService.getFile(this.fields?.profile_picture).subscribe(res => {
