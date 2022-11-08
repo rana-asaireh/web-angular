@@ -98,7 +98,6 @@ import { AddCategoryFormComponent } from '@shared/components/survey-components/s
 import { InterviewSlotDetailsComponent } from '@shared/components/interviews/interview-slot-details/interview-slot-details.component';
 import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
-import { ViewProfileAndTakeActionModalComponent } from './components/view-profile-and-take-action-modal/view-profile-and-take-action-modal.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -184,7 +183,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, AddCategoryFormComponent, ViewProfileAndTakeActionModalComponent],
+	declarations: [components, AddCategoryFormComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

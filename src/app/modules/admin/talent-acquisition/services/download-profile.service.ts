@@ -7,19 +7,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { Tag } from '@shared/models/tag.model';
 import { ThemeService } from '../../settings/theme/theme.service';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ViewProfileAndTakeActionModalComponent } from '@shared/components/view-profile-and-take-action-modal/view-profile-and-take-action-modal.component';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DownloadProfileService {
-	constructor(
-		private http: HttpClient,
-		private translate: TranslateService,
-		private themeService: ThemeService,
-		private modalService: NgbModal,
-	) {}
+	constructor(private http: HttpClient, private translate: TranslateService, private themeService: ThemeService) {}
 
 	getLanguages(jobSeeker: JobSeeker): string {
 		const currentLang = this.translate.currentLang.toUpperCase();
@@ -504,30 +497,5 @@ display: block;
 
 	downloadProfile(profileTemplete: string): Observable<any> {
 		return this.http.post(`${apiPaths.jobSeeker.downloadProfilePdf}`, { html_profile: profileTemplete });
-	}
-
-	viewProfileWithActions(profile: JobSeeker): Observable<{ modalReference: NgbModalRef; accept: boolean }> {
-		return new Observable(subscribe => {
-			const modalReference = this.modalService.open(ViewProfileAndTakeActionModalComponent, {
-				size: 'xl',
-			});
-			modalReference.componentInstance.profile = profile;
-			modalReference.componentInstance.buttons = [
-				{
-					label: 'talent_acquisition.reject',
-					classes: 'btn-outline-danger px-2',
-					action: () => {
-						subscribe.next({ modalReference, accept: false });
-					},
-				},
-				{
-					label: 'talent_acquisition.accept',
-					classes: 'btn-outline-success px-2',
-					action: () => {
-						subscribe.next({ modalReference, accept: true });
-					},
-				},
-			];
-		});
 	}
 }
