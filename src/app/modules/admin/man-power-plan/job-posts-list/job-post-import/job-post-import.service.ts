@@ -116,8 +116,8 @@ export class JobPostImportService {
 							?.map((recruiter: string) => recruiter?.trim())
 							?.filter(item => item)
 					: undefined,
-				approvers: approversOrgStructureUnits || undefined,
-				hiring_managers: hiringManagersOrgStructureUnits || undefined,
+				approvers: approversOrgStructureUnits.length ? approversOrgStructureUnits : undefined,
+				hiring_managers: hiringManagersOrgStructureUnits.length ? hiringManagersOrgStructureUnits : undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
