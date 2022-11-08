@@ -17,8 +17,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
-import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -59,7 +59,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		public translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private downloadProfileService: DownloadProfileService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -141,31 +141,23 @@ export class SharedApplicationItemComponent implements OnInit {
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
-		this.openAcceptRejectModalObservable(accept).subscribe(() => {});
-	}
-
-	openAcceptRejectModalObservable(accept: boolean): Observable<void> {
-		return new Observable<void>(subscribe => {
-			let modalReference: NgbModalRef;
-			if (accept) {
-				// this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
-				this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
-				modalReference = this.modalService.open(AcceptProfileModalComponent);
-				this.modalConfigInput.validation.required = this.isApproveReasonRequired;
-				modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-			} else {
-				this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
-				this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
-				this.modalConfigInput.validation.required = true;
-				modalReference = this.modalService.open(ReasonInputModalComponent);
-				modalReference.componentInstance.config = this.modalConfigInput;
-				this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
-			}
-			modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
-				subscribe.next();
-				// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
-				this.modalConfirmed(result);
-			});
+		let modalReference: NgbModalRef;
+		if (accept) {
+			this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
+			modalReference = this.modalService.open(AcceptProfileModalComponent);
+			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
+			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+		} else {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
+			this.modalConfigInput.validation.required = true;
+			modalReference = this.modalService.open(ReasonInputModalComponent);
+			modalReference.componentInstance.config = this.modalConfigInput;
+			this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
+		}
+		modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
+			// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
+			this.modalConfirmed(result);
 		});
 	}
 
@@ -212,14 +204,10 @@ export class SharedApplicationItemComponent implements OnInit {
 	}
 
 	openCandidateProfileForAccept(jobseeker: JobSeeker): void {
-		this.talentAcquisitionService.getApplicantProfile(jobseeker._id || '').subscribe((profile: any) => {
-			this.downloadProfileService
-				.viewProfileWithActions(profile)
-				.subscribe((result: { modalReference: NgbModalRef; accept: boolean }) => {
-					this.openAcceptRejectModalObservable(result.accept).subscribe(() => {
-						result.modalReference.dismiss();
-					});
-				});
+		this.router.navigate([`/admin/talent-acquisition/candidate-search/profile/${jobseeker._id}`], {
+			queryParams: {
+				application: this.application?._id,
+			},
 		});
 	}
 }

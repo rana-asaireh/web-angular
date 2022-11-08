@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -17,7 +17,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { DownloadProfileService } from '../../admin/talent-acquisition/services/download-profile.service';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -68,8 +67,8 @@ export class QuickSharedApproveComponent implements OnInit {
 		private toastService: ToastService,
 		private applicationDetailService: ApplicationDetailService,
 		private translateService: TranslateService,
-		private downloadProfileService: DownloadProfileService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -326,13 +325,11 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	viewProfileAndTakeAction(): void {
-		this.downloadProfileService
-			.viewProfileWithActions(this.jobSeeker)
-			.subscribe((result: { modalReference: NgbModalRef; accept: boolean }) => {
-				this.initActionModal(this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION, result.accept);
-				this.openProfileActionModal(result.accept).subscribe(() => {
-					result.modalReference.dismiss();
-				});
-			});
+		this.router.navigate([`/jobs/jobseeker/${this.jobSeeker?._id}`], {
+			queryParams: {
+				application: this.application?._id,
+				action: this.actionToken,
+			},
+		});
 	}
 }
