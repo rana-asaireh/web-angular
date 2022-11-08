@@ -1,7 +1,7 @@
 {
     "talent_acquisition": {
         "interview_invitation" : "Interview Invitation",
-        "interview_has_been_canceled" : "Interview has been canceled",  
+        "interview_has_been_canceled" : "Interview has been canceled",
         "interview_has_been_rescheduled" : "Interview has been rescheduled",
         "interview_has_been_rejected" : "Interview has been rejected by {{by}}",
         "interview_has_been_accepted" : "Interview has been accepted by {{by}}",
@@ -554,6 +554,7 @@
         "generated_offer_date":"Generated Offer Date",
         "approved_by": "Approved by",
         "can_approve": "Can Approve",
-        "interview_created_successfully": "Interview created successfully"
+        "interview_created_successfully": "Interview created successfully",
+        "accept_reason" : "Acceptance Reason"
     }
 }
