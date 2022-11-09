@@ -23,6 +23,7 @@
         "job_information":"Job Information",
         "approval_status": "Approval Status",
         "your_feedback_already_submitted": "Thank you for submitting your feedback",
+        "you_cant_submit_feedback_now": "You can't submit your feedback now",
         "accept_candidate_profile": "Accept candidate profile",
         "reject_candidate_profile": "Reject candidate profile",
         "candidate_name": "Candidate Name",
