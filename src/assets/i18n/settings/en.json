@@ -689,7 +689,10 @@
         "contractType":"Contract Types",
         "contractType_create":"Contract Types Create",
         "contractType_update":"Contract Types Update",
-        "contractType_delete":"Contract Types Delete"
+        "contractType_delete":"Contract Types Delete",
+        "jobPost_shared_applicants_view_evaluation_form":"Shared Applications - Show Evaluation Form",
+        "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
+        "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents"
     },
     "evaluation_form": {
         "select_category": "Select Category",

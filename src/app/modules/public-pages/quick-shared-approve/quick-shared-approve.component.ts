@@ -7,8 +7,8 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { actionStatus, PublicAction } from '@shared/models/public-action-modal';
-import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
+import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
+import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -40,7 +40,9 @@ export class QuickSharedApproveComponent implements OnInit {
 	approver!: Admin | JobSeeker;
 	interview!: InterviewGETModel;
 	interviewSlot!: InterviewSlotGET;
-	actionStatus!: actionStatus;
+	actionStatus!: ActionStatus;
+	interviews?: InterviewGETModel[];
+	documents?: ApplicantDocument[];
 	showPublicAction = false;
 	actionType = '';
 	actionToken = '';
@@ -104,6 +106,8 @@ export class QuickSharedApproveComponent implements OnInit {
 						this.application = data.job_application;
 						this.jobSeeker = data?.job_application?.jobseeker;
 						this.jobPost = data?.job_application?.job_post;
+						this.interviews = data.interviews;
+						this.documents = data.documents;
 					} else if (data?.job_post) {
 						this.jobPost = data.job_post;
 					}

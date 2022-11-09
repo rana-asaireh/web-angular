@@ -559,6 +559,9 @@
         "can_approve": "Can Approve",
         "interview_created_successfully": "Interview created successfully",
         "accept_reason" : "Acceptance Reason",
-        "view_profile_and_take_action": "View profile & take action"
+        "view_profile_and_take_action": "View profile & take action",
+        "show_evaluation_form":"Show Evaluation Form",
+        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate",
+        "view_uploaded_documents": "View Uploaded Documents"
     }
 }

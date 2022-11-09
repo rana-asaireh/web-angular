@@ -7,6 +7,9 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewListHistoryModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
+import { Applicant } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -72,5 +75,30 @@ export class InterviewService {
 				})
 				.catch(() => {});
 		});
+	}
+
+	openEvaluationFormsModal(application: Applicant, interviews?: InterviewGETModel[]): void {
+		if (interviews?.length) {
+			const activeInterview = interviews.find(interivew => interivew.active);
+
+			const modal = this.modalService.open(InterviewListHistoryModalComponent, {
+				centered: true,
+				size: 'xl',
+				scrollable: true,
+				windowClass: 'modal-dialog-scrollable',
+			});
+			modal.componentInstance.application = application;
+			modal.componentInstance.jobPost = application.job_post;
+			modal.componentInstance.interviewers = activeInterview?.interviewers;
+			modal.componentInstance.evaluationResults = activeInterview?.evaluation;
+			modal.componentInstance.interviewsHistory = interviews;
+		} else {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
+				{
+					classname: 'bg-danger text-light',
+				},
+			);
+		}
 	}
 }

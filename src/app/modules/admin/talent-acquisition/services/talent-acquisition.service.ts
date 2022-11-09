@@ -28,6 +28,9 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -53,6 +56,8 @@ export class TalentAcquisitionService {
 		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
+		private modalService: NgbModal,
+		private toastService: ToastService,
 	) {}
 
 	/**
@@ -776,5 +781,20 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),
 			data,
 		);
+	}
+
+	openApplicantDocumentsService(documents: ApplicantDocument[]): void {
+		if (documents?.length) {
+			const modal = this.modalService.open(ApplicationDocumentsModalComponent);
+			modal.componentInstance.documents = documents;
+			modal.result.then(() => {}).catch(() => {});
+		} else {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
+				{
+					classname: 'bg-danger text-light',
+				},
+			);
+		}
 	}
 }
