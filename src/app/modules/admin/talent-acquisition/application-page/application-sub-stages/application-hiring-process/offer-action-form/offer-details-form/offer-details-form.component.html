@@ -124,7 +124,7 @@
 				>
 				</hyr-button>
 				<hyr-button
-					*ngIf="!isOfferEditModeActive && editableMode"
+					*ngIf="isOfferEditModeActive && editableMode"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
 					classes="btn-outline-primary mt-2 px-3 w-100"
@@ -142,7 +142,7 @@
 					[disabled]="isGenerateNewOfferDisabled"
 				>
 				</hyr-button>
-				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
+				<label class="text-warning fs-13 my-2" *ngIf="isOfferEditModeActive">
 					{{
 						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
 							| translate
