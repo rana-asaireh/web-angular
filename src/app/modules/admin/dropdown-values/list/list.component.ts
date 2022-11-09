@@ -338,8 +338,11 @@ export class ListComponent implements OnInit {
 								);
 
 								//for show first page when delete last element on page 2
-								if (this.pagination.collectionSize - 1 === this.pagination.pageSize) {
-									this.pagination.page = 1;
+								if (
+									this.pagination.collectionSize ===
+									this.pagination.pageSize * this.pagination.page - 9
+								) {
+									this.pagination.page = this.pagination.page - 1;
 								}
 								this.loadItems();
 							},
