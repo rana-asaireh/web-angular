@@ -10,7 +10,8 @@
 		<div class="d-flex justify-content-center align-items-center fs-16">{{ toast.toastMessage | translate }}</div>
 		<hyr-button
 			class="ml-3"
-			curve="rounded-circle-sm"
+			[curve]="true"
+			size="btn-sm"
 			(clicked)="toastService.remove(toast)"
 			type="btn-light"
 			icon="ri-close-line"

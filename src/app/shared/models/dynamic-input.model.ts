@@ -37,6 +37,7 @@ export interface DynamicInput {
 	is_hospital?: boolean;
 	isShowMore?: boolean;
 	filterConfig?: FilterConfig;
+	isCard?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -81,6 +82,7 @@ export interface DynamicInputConfigs {
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
 	filterStyle?: boolean;
+	isFlat?: boolean;
 }
 
 export interface Validations {

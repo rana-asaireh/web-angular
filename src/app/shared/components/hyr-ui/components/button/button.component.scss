@@ -20,23 +20,21 @@
 		-webkit-transform: scale(0.97);
 		-o-transform: scale(0.97);
 	}
-}
-
-.rounded-circle {
-	width: 32px;
-	height: 32px;
-	font-size: inherit;
-}
-
-/* TODO:: to be enhanced later  */
-.rounded-circle-sm {
-	border-radius: 50%;
-	width: 24px;
-	height: 24px;
-	background: rgba(0, 0, 0, 0.2);
-	color: #ffffff;
-	border-color: transparent;
-	padding: 0 !important;
+	&.curve {
+		border-radius: 50%;
+		&.btn-sm {
+			width: 1.7rem;
+			font-size: 0.8rem;
+		}
+		&.btn-md {
+			width: 2.2rem;
+			font-size: 1.25rem;
+		}
+		&.btn-lg {
+			width: 2.7rem;
+			font-size: 1.5rem;
+		}
+	}
 }
 
 $types: primary, success, danger, warning, dark;
@@ -79,7 +77,9 @@ $types: primary, success, danger, warning, dark;
 		}
 	}
 }
-
+.btn-danger-light {
+	background-color: $danger-color-light !important;
+}
 .btn-primary {
 	&:active:disabled {
 		color: var(--text);
@@ -102,6 +102,7 @@ $types: primary, success, danger, warning, dark;
 // TODO: to inhance later
 .btn-sm {
 	height: 1.7rem;
+	font-size: 0.6rem;
 }
 
 .btn-md {

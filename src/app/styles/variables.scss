@@ -21,6 +21,7 @@ $text-color: $gray-400;
 $border-color: #e5e5e5;
 $heading-color: $gray-700;
 $danger-color: $red;
+$danger-color-light: rgba($red, 0.4);
 $success-color: $green;
 $light-bg: #ecf0f4e1;
 $light-bg2: rgb(206, 211, 234);
@@ -43,6 +44,28 @@ $theme-colors: map-merge(
 		'dark': $gray-700,
 	),
 	$theme-colors
+);
+
+$spacer: 1rem !default;
+$spacers: () !default;
+$spacers: map-merge(
+	(
+		0: 0,
+		1: (
+			$spacer * 0.25,
+		),
+		2: (
+			$spacer * 0.5,
+		),
+		3: $spacer,
+		4: (
+			$spacer * 1.5,
+		),
+		5: (
+			$spacer * 3,
+		),
+	),
+	$spacers
 );
 
 //Shadows

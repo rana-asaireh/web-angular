@@ -1,5 +1,6 @@
 {
     "others": {
+        "delete_composite_field": "حذف",
         "save_for_later" : "حفظ لوقت لاحق",
         "submit_form" : "إرسال النموذج",
         "save_changes": "حفظ التغييرات",
@@ -9,7 +10,7 @@
         "browse": "تصفَح",
         "your_files": "ملفاتك",
         "only": "فقط",
-        "files_max_size": "ملفات بأقصى حجم لحد 15 ميجابايت",
+        "files_max_size": "ملفات بأقصى حجم لحد",
         "confirmation": "تأكيد",
         "at": "في",
         "take_action_on_interview": "قبول / رفض المقابلة",

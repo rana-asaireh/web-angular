@@ -3,6 +3,7 @@ export type buttonType =
 	| 'btn-secondary'
 	| 'btn-success'
 	| 'btn-danger'
+	| 'btn-danger-light'
 	| 'btn-warning'
 	| 'btn-info'
 	| 'btn-light'

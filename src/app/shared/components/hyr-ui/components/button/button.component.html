@@ -1,8 +1,7 @@
 <button
 	type="button"
 	(click)="onClick($event)"
-	[ngClass]="[type, curve, size, block ? 'w-100' : '', disabled ? 'disabled' : '']"
-	class="d-flex align-items-center justify-content-center btn"
+	[ngClass]="[type, size, block ? 'w-100' : '', disabled ? 'disabled' : '', curve ? 'curve' : '']"
 	[disabled]="disabled"
 >
 	<hyr-primary-spinner

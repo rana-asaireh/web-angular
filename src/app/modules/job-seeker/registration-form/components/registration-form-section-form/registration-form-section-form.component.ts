@@ -41,6 +41,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() websiteSettings: any;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -85,7 +86,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	renderStepSectionsForm(): void {
 		let sectionFieldsGroup: FormGroup[] = [];
-
 		// loop on sections fields schema to generate the form
 		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
 			// if no value for field and there is default value for sector then init the field with the default

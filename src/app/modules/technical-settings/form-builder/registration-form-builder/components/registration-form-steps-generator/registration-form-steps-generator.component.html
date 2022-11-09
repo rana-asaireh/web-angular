@@ -1,17 +1,29 @@
-<div class="d-flex flex-row flex-wrap mx-n1">
-	<a
-		class="d-flex align-items-center justify-content-center mx-1 bg-light-blue rounded-circle font-weight-bold mb-1"
-		[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber === index }"
+<div class="stepper d-flex flex-md-column justify-content-end">
+	<div
+		class="step d-flex flex-column align-items-start text-center px-2 px-md-0 mb-md-5 position-relative"
 		*ngFor="let step of stepsNumberArray; let index = index"
-		(click)="stepClicked.emit({ stepNumber: index })"
 	>
-		{{ index + 1 }}
-	</a>
-	<a
-		class="d-flex align-items-center justify-content-center cursor-pointer mx-1 bg-light-blue rounded-circle font-weight-bold mb-1"
-		(click)="addNewStep()"
-		*ngIf="canAdd"
-	>
-		<i class="material-icons fs-30">add</i>
+		<a
+			class="d-flex align-items-center justify-content-center border rounded-circle font-weight-bold p-1"
+			[ngClass]="{ 'cursor-pointer': isClickable, 'active-step border-primary': activeStepNumber >= index }"
+			(click)="stepClicked.emit({ stepNumber: index })"
+		>
+			<span
+				[ngClass]="activeStepNumber >= index ? 'text-white bg-primary' : 'text-primary  bg-primary-300'"
+				class="step-num border rounded-circle"
+				>{{ index + 1 }}</span
+			>
+		</a>
+		<div
+			class="line position-absolute d-none border-right"
+			[ngClass]="{
+				'active-line border-primary': activeStepNumber > index,
+				'd-md-block': index !== stepsNumberArray.length - 1
+			}"
+		></div>
+	</div>
+
+	<a class="d-flex align-items-start cursor-pointer font-weight-bold" (click)="addNewStep()" *ngIf="canAdd">
+		<span class="add-step ri-add-line fs-18 border rounded-circle text-primary"></span>
 	</a>
 </div>

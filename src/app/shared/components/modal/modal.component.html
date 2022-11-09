@@ -10,13 +10,4 @@
 			</hyr-dynamic-input-painter>
 		</form>
 	</ng-template>
-
-	<ng-template #buttonsTemplate>
-		<hyr-button
-			*ngIf="type === modalTypes.CONFIRMATION"
-			(clicked)="modal.close(true)"
-			[label]="'others.close' | translate"
-		>
-		</hyr-button>
-	</ng-template>
 </hyr-modal-wrapper>

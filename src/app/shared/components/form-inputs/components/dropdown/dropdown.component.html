@@ -7,7 +7,7 @@
 			#select
 			[class.d-block]="input.options?.length || isLoaderHidden"
 			class="select-input w-100 d-none"
-			[ngClass]="[input.config?.ngSelectInputSize || '']"
+			[ngClass]="[input.config?.ngSelectInputSize || '', input.config?.isFlat ? 'is-flat' : '']"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
