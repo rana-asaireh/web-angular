@@ -153,11 +153,11 @@ export class JobSubmitComponent implements OnInit {
 			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
-			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job'),
-				(reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel'),
-				reasonModal.result.then((data: { comment: string }) => {
-					this.submitJobForm({ comment: data.comment });
-				});
+			reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job';
+			reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel';
+			reasonModal.result.then((data: { comment: string }) => {
+				this.submitJobForm({ comment: data.comment });
+			});
 		} else {
 			this.submitJobForm();
 		}
@@ -175,7 +175,9 @@ export class JobSubmitComponent implements OnInit {
 				return;
 			}
 			const formData = this.form.getRawValue();
-			extraData?.comment ? (formData.comment = extraData.comment) : '';
+			if (extraData?.comment) {
+				formData.comment = extraData.comment;
+			}
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});

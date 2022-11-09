@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",
         "uncheck_notify_candidate_checkbox" : "Uncheck notify candidate checkbox",
         "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
         "offer_letters_settings" : "Offer Letters Settings",
@@ -96,8 +97,13 @@
         "evaluation_form_score":"Evaluation Form Score",
         "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
+        "can_fill_evaluation_before_time": "Can fill evaluation before interview time",
         "company_name":"Company Name",
         "company_website":"Company Website",
+        "zoom_api_link":"Zoom Api Link",
+        "zoom_client_id":"Zoom Client Id",
+        "zoom_secret_id":"Zoom Secret Id",
+        "zoom_enabled":"Enabled",
         "hide_salary_scale": "Hide salary scale for hiring manager",
         "hiring_manager_settings":"Hiring Manager Settings",
         "edit_job_on_request":"Enable Edit Job Request",
@@ -105,6 +111,7 @@
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
         "enable_visibility_of_contract_type": "Enable Contract Type",
+        "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled"
     }
 }

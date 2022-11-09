@@ -37,7 +37,7 @@ export interface ApproversData extends WithFullName {
 	approver: Admin;
 }
 
-//when there is more than one Approver
+// when there is more than one Approver
 export interface Approvers extends Omit<Approver, 'approver'> {
 	approver: Admin[];
 }

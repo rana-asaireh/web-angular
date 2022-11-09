@@ -57,6 +57,7 @@
 			type="button"
 			classes="btn-outline-primary mx-1"
 			label="settings.evaluation_form.cancel"
+			[disabled]="disableWhenSubmitting"
 			(clicked)="modal.dismiss()"
 		>
 		</hyr-button>
@@ -64,6 +65,7 @@
 			type="button"
 			classes="btn-primary mx-1"
 			label="settings.evaluation_form.submit"
+			[disabled]="disableWhenSubmitting"
 			(clicked)="submitEvaluationForm(true)"
 		>
 		</hyr-button>
@@ -71,6 +73,7 @@
 			type="button"
 			classes="btn-primary mx-1"
 			label="settings.evaluation_form.save_as_draft"
+			[disabled]="disableWhenSubmitting"
 			(clicked)="submitEvaluationForm(false)"
 		>
 		</hyr-button>

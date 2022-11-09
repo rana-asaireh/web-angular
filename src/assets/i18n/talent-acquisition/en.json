@@ -1,7 +1,10 @@
 {
     "talent_acquisition": {
+        "thank_you_for_submitting_your_feedback" : "Thank you for submitting your feedback",
+        "this_job_was_accepted_by" : "This job was accepted by {{by}}",
+        "this_job_was_rejected_by" : "This job was rejected by {{by}}",
         "interview_invitation" : "Interview Invitation",
-        "interview_has_been_canceled" : "Interview has been canceled",  
+        "interview_has_been_canceled" : "Interview has been canceled",
         "interview_has_been_rescheduled" : "Interview has been rescheduled",
         "interview_has_been_rejected" : "Interview has been rejected by {{by}}",
         "interview_has_been_accepted" : "Interview has been accepted by {{by}}",
@@ -553,8 +556,11 @@
         "view_profile":"View Profile",
         "moved_to_offer_date":"Moved To Offer Stage Date",
         "generated_offer_date":"Generated Offer Date",
+        "interview_shared_with_approvers": "The interview has been shared with approvers successfully!",
         "approved_by": "Approved by",
         "can_approve": "Can Approve",
-        "interview_created_successfully": "Interview created successfully"
+        "interview_created_successfully": "Interview created successfully",
+        "show_evaluation_form":"Show Evaluation Form",
+        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate"
     }
 }

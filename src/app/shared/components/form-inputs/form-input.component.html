@@ -139,7 +139,10 @@
 			class="my-1"
 		>
 			{{ input?.key?.split('_')?.join(' ') || '' }}
-			{{ 'validation.should_be_valid_syntax' | translate }}
+			{{
+				input.config?.custom_error_msg || 'validation.should_be_valid_syntax'
+					| translate: { value: input.config?.custom_error_variable }
+			}}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
