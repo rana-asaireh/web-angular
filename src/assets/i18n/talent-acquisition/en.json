@@ -558,6 +558,7 @@
         "approved_by": "Approved by",
         "can_approve": "Can Approve",
         "interview_created_successfully": "Interview created successfully",
-        "accept_reason" : "Acceptance Reason"
+        "accept_reason" : "Acceptance Reason",
+        "view_profile_and_take_action": "View profile & take action"
     }
 }

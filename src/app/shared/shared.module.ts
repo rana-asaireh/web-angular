@@ -180,10 +180,11 @@ const components = [
 	EvaluationRecommendationComponent,
 	SelectCategoryComponent,
 	FormTopSectionComponent,
+	AddCategoryFormComponent,
 ];
 
 @NgModule({
-	declarations: [components, AddCategoryFormComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

@@ -535,8 +535,8 @@
         "you_cant_submit_feedback_now": "لا يمكنك الرد الان",
         "approved_by": "تمت الموافقة من",
         "can_approve": "يستطيع الموافقة",
+        "view_profile_and_take_action": "عرض الملف وتنفيذ الاجراء",
         "interview_created_successfully": "تم إنشاء المقابلة بنجاح",
         "accept_reason" : "سبب الموافقة"
-
     }
 }
