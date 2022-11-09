@@ -165,6 +165,7 @@ export interface JobOffer {
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
 	active_offer: boolean;
+	stage: string;
 }
 
 export interface Applicant {
