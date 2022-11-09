@@ -13,6 +13,8 @@
 			[jobItem]="application"
 			[interview]="interview"
 			[interviewSlot]="interviewSlot"
+			[interviews]="interviews"
+			[documents]="documents"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
@@ -30,7 +32,28 @@
 	</div>
 	<div
 		class="col-lg-8 d-flex justify-content-end mt-5"
-		*ngIf="showPublicAction && actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION && !invalidStage"
+		*ngIf="
+			showPublicAction &&
+			actionType === PUBLIC_PAGE_ACTIONS.PROFILE_ACTION &&
+			websiteSettings.must_view_profile_before_action
+		"
+	>
+		<hyr-button
+			type="button"
+			label="talent_acquisition.view_profile_and_take_action"
+			classes="btn-outline-primary"
+			(click)="viewProfileAndTakeAction()"
+		>
+		</hyr-button>
+	</div>
+	<div
+		class="col-lg-8 d-flex justify-content-end mt-5"
+		*ngIf="
+			showPublicAction &&
+			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
+			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
+			!invalidStage
+		"
 	>
 		<hyr-button
 			type="button"

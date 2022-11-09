@@ -3,6 +3,7 @@
         "thank_you_for_submitting_your_feedback" : "Thank you for submitting your feedback",
         "this_job_was_accepted_by" : "This job was accepted by {{by}}",
         "this_job_was_rejected_by" : "This job was rejected by {{by}}",
+        "offer_has_been_canceled" : "Offer has been canceled",
         "interview_invitation" : "Interview Invitation",
         "interview_has_been_canceled" : "Interview has been canceled",
         "interview_has_been_rescheduled" : "Interview has been rescheduled",
@@ -561,6 +562,9 @@
         "can_approve": "Can Approve",
         "interview_created_successfully": "Interview created successfully",
         "show_evaluation_form":"Show Evaluation Form",
-        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate"
+        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate",
+        "accept_reason" : "Acceptance Reason",
+        "view_profile_and_take_action": "View profile & take action",
+        "view_uploaded_documents": "View Uploaded Documents"
     }
 }

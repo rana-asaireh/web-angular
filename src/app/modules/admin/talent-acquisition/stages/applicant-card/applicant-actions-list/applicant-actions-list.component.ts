@@ -29,7 +29,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { InterviewListHistoryModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
+import { InterviewService } from '../../../services/interview.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -51,6 +51,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private downloadProfileService: DownloadProfileService,
 		private talentAcquistionService: TalentAcquisitionService,
 		private proccessFilterService: ProcessFiltersService,
+		private interviewService: InterviewService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -634,7 +635,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
 		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
 			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
-				console.log('download => ', data);
 				downloadFile(
 					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
 					data.file_key,
@@ -710,28 +710,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
 			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
 				.docs as InterviewGETModel[];
-			if (interviews.length) {
-				const activeInterview = interviews.find(interivew => interivew.active);
-
-				const modal = this.modalService.open(InterviewListHistoryModalComponent, {
-					centered: true,
-					size: 'xl',
-					scrollable: true,
-					windowClass: 'modal-dialog-scrollable',
-				});
-				modal.componentInstance.application = this.applicantData;
-				modal.componentInstance.jobPost = this.applicantData.job_post;
-				modal.componentInstance.interviewers = activeInterview?.interviewers;
-				modal.componentInstance.evaluationResults = activeInterview?.evaluation;
-				modal.componentInstance.interviewsHistory = interviews;
-			} else {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
-					{
-						classname: 'bg-danger text-light',
-					},
-				);
-			}
+			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
 		});
 	}
 }

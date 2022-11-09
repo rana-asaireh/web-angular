@@ -1,6 +1,4 @@
-import { formatDate } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ApplicantDocument } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -21,7 +19,6 @@ export class ApplicationDocumentsComponent implements OnInit {
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
-		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,31 +50,8 @@ export class ApplicationDocumentsComponent implements OnInit {
 		});
 	}
 
-	downloadFile(document: ApplicantDocument): void {
-		downloadFileUsingUrl(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)),
-			document.file,
-		);
-	}
-
 	downloadAllFiles(): void {
 		const files = this.documents.map(document => 'files=' + encodeURIComponent(document.file)).join('&');
 		downloadFileUsingUrl(apiPaths.files.getFiles + '?' + files, 'Documents.zip');
-	}
-
-	renderLabel(document: ApplicantDocument): string {
-		return `<div class='fs-16 text-headings'>
-      				${document.name}
-    			</div>
-				<div >
-    				<div class=' fs-12 text-body '>
-      					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
-						${document.created_by.name} (${document.roles})
-    				</div>
-    				<div class=' fs-12  date-label text-body'>
-    					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>
-						${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
-    				</div>
-				</div>`;
 	}
 }

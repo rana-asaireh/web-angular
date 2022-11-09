@@ -13,6 +13,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
@@ -38,10 +39,12 @@ export class EvaluationResultsComponent implements OnInit {
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		public translateService: TranslateService,
 		private websiteSettingService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.canViewEvaluation =
+			this.router.url?.includes('jobs/shared-profile-action?action') ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
