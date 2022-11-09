@@ -55,7 +55,11 @@
 						>
 							<h5
 								class="text-warning fs-16 my-3"
-								*ngIf="showPercentageTotalWarningMessage && index === 0"
+								*ngIf="
+									showPercentageTotalWarningMessage &&
+									index === 0 &&
+									SALARY_BENEFITS_TYPES[benefitTypeTab] === 'percentage'
+								"
 							>
 								{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 							</h5>
