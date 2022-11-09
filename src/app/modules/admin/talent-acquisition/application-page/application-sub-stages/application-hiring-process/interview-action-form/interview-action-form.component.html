@@ -61,6 +61,7 @@
 			class="bg-body py-3"
 		>
 			<hyr-evaluation-approvers
+				*ngIf="activeInterview?.shared_with_approvers"
 				[editableMode]="editableMode"
 				[activeInterview]="activeInterview"
 				(refreshApplicant)="refreshApplicant.emit()"
@@ -360,7 +361,7 @@
 				</div>
 				<div class="mt-3">
 					<hyr-dynamic-input-painter
-						*ngIf="msteamsIntegrationEnabled()"
+						*ngIf="msteamsIntegrationEnabled() || zoomIntegrationEnabled()"
 						[inputData]="meetingLinkSource"
 						[formGroup]="interviewForm"
 						(checkboxUpdated)="meetingTypeUpdated()"

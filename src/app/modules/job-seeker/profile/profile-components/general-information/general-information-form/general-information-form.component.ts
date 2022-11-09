@@ -32,6 +32,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		key: 'cv',
 		label: '',
 		value: '',
+		validation: { required: true },
 		config: {
 			hideTopLabel: true,
 			accept: '.pdf,.doc,.docx',

@@ -11,7 +11,9 @@ import { StageActionCategoryFormComponent } from './stage-form/stage-action-cate
 import { StageChecklistItemFormComponent } from './stage-form/stage-checklist-item-form/stage-checklist-item-form.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistItemCriteriaSectionComponent } from './stage-form/checklist-item-criteria-section/checklist-item-criteria-section.component';
-
+import { StagesTemplatesListComponent } from './stages-templates/stages-templates-list/stages-templates-list.component';
+import { StagesTemplatesFormComponent } from './stages-templates/stages-templates-form/stages-templates-form.component';
+import { StagesBuilderComponent } from './stages-builder/stages-builder.component';
 @NgModule({
 	declarations: [
 		StagesBuilderListComponent,
@@ -19,6 +21,9 @@ import { ChecklistItemCriteriaSectionComponent } from './stage-form/checklist-it
 		StageActionCategoryFormComponent,
 		StageChecklistItemFormComponent,
 		ChecklistItemCriteriaSectionComponent,
+		StagesTemplatesListComponent,
+		StagesTemplatesFormComponent,
+		StagesBuilderComponent,
 	],
 	imports: [
 		CommonModule,

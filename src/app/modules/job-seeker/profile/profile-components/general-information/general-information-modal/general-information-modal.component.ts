@@ -3,6 +3,8 @@ import { ProfileService } from '../../../services/profile.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-general-information-modal',
@@ -15,12 +17,13 @@ export class GeneralInformationModalComponent implements OnInit {
 	public formGroup: FormGroup = new FormGroup({});
 	visualInformationFields = [];
 	socials: any[] = [];
-
 	constructor(
 		public modal: NgbActiveModal,
 		private ref: ChangeDetectorRef,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		public currentUserService: CurrentUserService,
+		public localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,8 +44,23 @@ export class GeneralInformationModalComponent implements OnInit {
 					},
 				};
 				this.profileService.submitGeneralInformation(data).subscribe(
-					() => {
-						this.toastService.show('job_seeker.personal_information_update_success', {
+					updatedData => {
+						const userData = this.currentUserService.getUserData();
+						this.localStorageService.setLocalStorageItem(
+							'user',
+							JSON.stringify({
+								token: userData.token,
+								user: {
+									...userData.user,
+									full_name: updatedData.full_name,
+									first_name: updatedData.first_name,
+									middle_name: updatedData.middle_name,
+									last_name: updatedData.last_name,
+									profile_picture: updatedData.profile_picture,
+								},
+							}),
+						);
+						this.toastService.show('job_seeker.general_information_update_success', {
 							classname: 'bg-success text-light',
 						});
 						this.modal.close(true);

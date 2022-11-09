@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
@@ -7,8 +7,8 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { actionStatus, PublicAction } from '@shared/models/public-action-modal';
-import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
+import { ActionStatus, PublicAction } from '@shared/models/public-action-modal';
+import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -17,6 +17,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { Observable } from 'rxjs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -25,9 +28,10 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 export class QuickSharedApproveComponent implements OnInit {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
-		OFFER_ACTION: 'offer-action',
+		APPROVER_OFFER_ACTION: 'offer-action',
 		JOB_REQUISITION_ACTION: 'job-requisition-action',
 		INTERVIEW_ACTION: 'interview-action',
+		CANDIDATE_OFFER_ACTION: 'candidate-offer-action',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -36,7 +40,9 @@ export class QuickSharedApproveComponent implements OnInit {
 	approver!: Admin | JobSeeker;
 	interview!: InterviewGETModel;
 	interviewSlot!: InterviewSlotGET;
-	actionStatus!: actionStatus;
+	actionStatus!: ActionStatus;
+	interviews?: InterviewGETModel[];
+	documents?: ApplicantDocument[];
 	showPublicAction = false;
 	actionType = '';
 	actionToken = '';
@@ -54,6 +60,8 @@ export class QuickSharedApproveComponent implements OnInit {
 			max: 255,
 		},
 	};
+	invalidStage = false;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -63,10 +71,13 @@ export class QuickSharedApproveComponent implements OnInit {
 		private toastService: ToastService,
 		private applicationDetailService: ApplicationDetailService,
 		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.setVariablesFromRouter();
+		this.loadWebsiteSettings();
 	}
 
 	setVariablesFromRouter(): void {
@@ -76,28 +87,44 @@ export class QuickSharedApproveComponent implements OnInit {
 		});
 	}
 
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
+		});
+	}
+
 	setupPageData(id: string): void {
 		this.applicationDetailService.getSharedActionDetails(id).subscribe((data: PublicAction) => {
 			if (data) {
-				if (data?.job_application) {
-					this.application = data.job_application;
-					this.jobSeeker = data?.job_application?.jobseeker;
-					this.jobPost = data?.job_application?.job_post;
-				} else if (data?.job_post) {
-					this.jobPost = data.job_post;
+				if (
+					data.action === this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION &&
+					data.offer?.stage !== data.job_application?.current_stage?.stage?._id
+				) {
+					this.invalidStage = true;
+				} else {
+					if (data?.job_application) {
+						this.application = data.job_application;
+						this.jobSeeker = data?.job_application?.jobseeker;
+						this.jobPost = data?.job_application?.job_post;
+						this.interviews = data.interviews;
+						this.documents = data.documents;
+					} else if (data?.job_post) {
+						this.jobPost = data.job_post;
+					}
+					if (data?.interview) {
+						this.interview = data?.interview;
+					} else if (data?.interview_slot) {
+						this.interviewSlot = data?.interview_slot;
+					}
+					if (data?.action_status) {
+						this.actionStatus = data.action_status;
+					}
+
+					this.offer = data?.offer;
+					this.approver = data?.approver;
+					this.actionType = data?.action;
+					this.showPublicAction = !!!data.action_status;
 				}
-				if (data?.interview) {
-					this.interview = data?.interview;
-				} else if (data?.interview_slot) {
-					this.interviewSlot = data?.interview_slot;
-				}
-				if (data?.action_status) {
-					this.actionStatus = data.action_status;
-				}
-				this.offer = data?.offer;
-				this.approver = data?.approver;
-				this.actionType = data?.action;
-				this.showPublicAction = !!!data.action_status;
 			}
 		});
 	}
@@ -142,50 +169,54 @@ export class QuickSharedApproveComponent implements OnInit {
 			});
 	}
 
-	openProfileActionModal(action: boolean): void {
-		let modalReference;
-		if (action) {
-			modalReference = this.modalService.open(AcceptProfileModalComponent, { centered: true });
-		} else {
-			modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
-		}
-		modalReference.componentInstance.config = this.modalConfigInput;
-		modalReference.componentInstance.enableNotifyCandidate = false;
-		modalReference.result.then(
-			(data: { comment: string; dates?: Date[]; timezone?: string }) => {
-				if (action) {
-					this.talentAcquisitionService
-						.acceptApplicant(
-							this.application._id,
-							data.comment,
-							{ dates: data.dates, timezone: data.timezone },
-							this.approver._id,
-						)
-						.subscribe(() => {
-							this.toastService.show(
-								this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
-							this.showPublicAction = false;
-						});
-				} else {
-					this.talentAcquisitionService
-						.rejectApplicant(this.application._id, data.comment, this.approver._id)
-						.subscribe(() => {
-							this.toastService.show(
-								this.translateService.instant('talent_acquisition.profile_rejected_successfully'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
-							this.showPublicAction = false;
-						});
-				}
-			},
-			() => {},
-		);
+	openProfileActionModal(action: boolean): Observable<void> {
+		return new Observable<void>(subscribe => {
+			let modalReference;
+			if (action) {
+				modalReference = this.modalService.open(AcceptProfileModalComponent);
+			} else {
+				modalReference = this.modalService.open(ReasonInputModalComponent);
+			}
+			modalReference.componentInstance.config = this.modalConfigInput;
+			modalReference.componentInstance.enableNotifyCandidate = false;
+			modalReference.result.then(
+				(data: { comment: string; dates?: Date[]; timezone?: string }) => {
+					if (action) {
+						this.talentAcquisitionService
+							.acceptApplicant(
+								this.application._id,
+								data.comment,
+								{ dates: data.dates, timezone: data.timezone },
+								this.approver._id,
+							)
+							.subscribe(() => {
+								this.toastService.show(
+									this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
+									{
+										classname: 'bg-success text-light',
+									},
+								);
+								this.showPublicAction = false;
+								subscribe.next();
+							});
+					} else {
+						this.talentAcquisitionService
+							.rejectApplicant(this.application._id, data.comment, this.approver._id)
+							.subscribe(() => {
+								this.toastService.show(
+									this.translateService.instant('talent_acquisition.profile_rejected_successfully'),
+									{
+										classname: 'bg-success text-light',
+									},
+								);
+								this.showPublicAction = false;
+								subscribe.next();
+							});
+					}
+				},
+				() => {},
+			);
+		});
 	}
 
 	openOfferActionModal(offerActionData: { offerId: string; action: boolean }): void {
@@ -227,7 +258,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				commentRequired: !action,
 				confirmButtonLabel: 'talent_acquisition.save',
 			},
-			[this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION]: {
+			[this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION]: {
 				title: action ? 'talent_acquisition.accept_offer' : 'talent_acquisition.reject_offer',
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
@@ -235,6 +266,11 @@ export class QuickSharedApproveComponent implements OnInit {
 			[this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION]: {
 				title: action ? 'talent_acquisition.accept' : 'talent_acquisition.reject',
 				confirmButtonLabel: action ? 'talent_acquisition.approve_the_job' : 'talent_acquisition.reject',
+				commentRequired: !action,
+			},
+			[this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION]: {
+				title: 'talent_acquisition.reject_offer',
+				confirmButtonLabel: 'talent_acquisition.reject_reason',
 				commentRequired: !action,
 			},
 		};
@@ -273,6 +309,47 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 	}
 
+	acceptOfferForJobSeeker(acceptOfferData: {
+		pad_signature?: string;
+		signature_image?: string;
+		reason?: string;
+	}): void {
+		this.applicationDetailService
+			.offerActionForSeeker({
+				status: 1,
+				offerId: this.offer?._id,
+				...(acceptOfferData && { ...acceptOfferData }),
+				candidateId: this.approver._id,
+			})
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.setupPageData(this.actionToken);
+			});
+	}
+
+	rejectOfferForJobSeeker(reason: any): void {
+		this.applicationDetailService
+			.offerActionForSeeker({
+				status: 0,
+				reason,
+				offerId: this.offer?._id,
+				candidateId: this.approver._id,
+			})
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.setupPageData(this.actionToken);
+			});
+	}
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
 		const actionToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
 		const bodyInfo: { approverId: string; reason?: string } = {
@@ -289,19 +366,72 @@ export class QuickSharedApproveComponent implements OnInit {
 		});
 	}
 
+	openRejectModal(): void {
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.enableNotifyCandidate = false;
+		modalReference.componentInstance.config = this.modalConfigInput;
+		modalReference.result.then(
+			data => {
+				this.rejectOfferForJobSeeker(data?.comment);
+			},
+			() => {},
+		);
+	}
+
+	openAcceptOfferModal(offerId: string): void {
+		this.applicationDetailService
+			.requiredApproveOfferFields({
+				offerId,
+				query: `signature=true&joining_date=true&approverId=${this.approver._id}`,
+			})
+			.subscribe(data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				if (data.joining_date) {
+					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
+				}
+
+				modal.result.then(
+					result => {
+						if (result) {
+							this.acceptOfferForJobSeeker(result);
+						}
+					},
+					() => {},
+				);
+			});
+	}
+
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
 
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
-				this.openProfileActionModal(action);
+				this.openProfileActionModal(action).subscribe(() => {});
 				break;
-			case this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION:
+			case this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION:
 				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION:
 				this.openJobRequisitionActionModal(action);
 				break;
+			case this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION:
+				if (action) {
+					this.openAcceptOfferModal(this.offer._id);
+				} else {
+					this.openRejectModal();
+				}
+				break;
 		}
+	}
+
+	viewProfileAndTakeAction(): void {
+		this.router.navigate([`/jobs/jobseeker/${this.jobSeeker?._id}`], {
+			queryParams: {
+				application: this.application?._id,
+				action: this.actionToken,
+			},
+		});
 	}
 }

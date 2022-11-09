@@ -5,7 +5,12 @@
 	</div>
 	<div class="card-body row pb-0 fs-14">
 		<ng-container *ngFor="let field of schema | fieldsFilter">
-			<ng-container *ngIf="!websiteSettingsService.isHiddenField(field.key)">
+			<ng-container
+				*ngIf="
+					(field.key !== 'country_of_issue' || fields.driving_license) &&
+					!websiteSettingsService.isHiddenField(field.key)
+				"
+			>
 				<div
 					class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3"
 					*ngIf="

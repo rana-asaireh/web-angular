@@ -1,7 +1,11 @@
 {
     "talent_acquisition": {
+        "thank_you_for_submitting_your_feedback" : "Thank you for submitting your feedback",
+        "this_job_was_accepted_by" : "This job was accepted by {{by}}",
+        "this_job_was_rejected_by" : "This job was rejected by {{by}}",
+        "offer_has_been_canceled" : "Offer has been canceled",
         "interview_invitation" : "Interview Invitation",
-        "interview_has_been_canceled" : "Interview has been canceled",  
+        "interview_has_been_canceled" : "Interview has been canceled",
         "interview_has_been_rescheduled" : "Interview has been rescheduled",
         "interview_has_been_rejected" : "Interview has been rejected by {{by}}",
         "interview_has_been_accepted" : "Interview has been accepted by {{by}}",
@@ -21,6 +25,7 @@
         "job_information":"Job Information",
         "approval_status": "Approval Status",
         "your_feedback_already_submitted": "Thank you for submitting your feedback",
+        "you_cant_submit_feedback_now": "You can't submit your feedback now",
         "accept_candidate_profile": "Accept candidate profile",
         "reject_candidate_profile": "Reject candidate profile",
         "candidate_name": "Candidate Name",
@@ -552,10 +557,17 @@
         "view_profile":"View Profile",
         "moved_to_offer_date":"Moved To Offer Stage Date",
         "generated_offer_date":"Generated Offer Date",
+        "interview_shared_with_approvers": "The interview has been shared with approvers successfully!",
         "approved_by": "Approved by",
         "can_approve": "Can Approve",
         "put":"Put",
         "on_hold":"On hold",
-        "cancelled":"Cancelled"
+        "cancelled":"Cancelled",
+        "interview_created_successfully": "Interview created successfully",
+        "show_evaluation_form":"Show Evaluation Form",
+        "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate",
+        "accept_reason" : "Acceptance Reason",
+        "view_profile_and_take_action": "View profile & take action",
+        "view_uploaded_documents": "View Uploaded Documents"
     }
 }

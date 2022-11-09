@@ -25,6 +25,7 @@ export const apiPaths = {
 		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
 		resetMultiFactorAuthentication:
 			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
+		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 	},
 	admin: {
 		users: {
@@ -446,6 +447,7 @@ export const apiPaths = {
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
 			acceptRejectInterview: `${environment.apiPath}/interviews/{id}/accept-reject`,
+			shareInterviewWithApprovers: `${environment.apiPath}/interviews/{id}/share-with-approvers`,
 			shareOfferWithApprovers: environment.apiPath + '/job-offer/{id}/share-with-approvers',
 			shareOfferWithCandidate: environment.apiPath + '/job-offer/{id}/share-with-candidate',
 			getApplicationOffersHistory: environment.apiPath + '/job-offer/{id}/history',
@@ -515,6 +517,13 @@ export const apiPaths = {
 			deleteCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			getActions: environment.apiPath + '/application-stages/actions',
+			templates: {
+				list: `${environment.apiPath}/stage-templates`,
+				findById: `${environment.apiPath}/stage-templates/{id}`,
+				create: `${environment.apiPath}/stage-templates`,
+				update: `${environment.apiPath}/stage-templates/{id}`,
+				delete: `${environment.apiPath}/stage-templates/{id}`,
+			},
 		},
 		dictionary: {
 			getAll: `${environment.apiPath}/dictionary/`,
@@ -702,6 +711,7 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,

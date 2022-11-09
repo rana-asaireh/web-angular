@@ -26,8 +26,8 @@
         "no_budgeted_vacancies_found": "No Budgeted Vacancies Found",
         "salary_scale_levels": "Salary Scale Levels",
         "created_successfully": "Created Successfully",
-        "budgeted.yes": "yes",
-        "budgeted.no": "no",
+        "budgeted.yes": "Yes",
+        "budgeted.no": "No",
         "not_budgeted": "Not Budgeted",
         "show_full_form_details": "Show Full Form Details",
         "org_structure_levels": "Org Structure Levels",
@@ -316,6 +316,7 @@
         "approval":"Approval",
         "no_of_total_budgeted_vacancies":"No. of Total Budgeted Vacancies",
         "vacancies_filled":"Vacancies Filled",
-        "vacancies_still_open":"Vacancies Still Open"
+        "vacancies_still_open":"Vacancies Still Open",
+        "stage_template": "Stage Template"
     }
 }

@@ -21,6 +21,10 @@
 		{{ interview.details.time | localizedDate: 'd MMM, y  h:mm a':'GMT' + timeZoneOffset }}
 	</div>
 </div>
+<div class="row" *ngIf="stage">
+	<label class="col-sm-6 col-xl-4"> {{ 'talent_acquisition.at_stage' | translate }}: </label>
+	<p class="col-sm-6 mb-2">{{ stage }}</p>
+</div>
 <div class="row">
 	<label class="col-sm-6 col-xl-4" *ngIf="interview.interviewers">
 		{{ 'talent_acquisition.interviewers' | translate }}:

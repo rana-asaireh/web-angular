@@ -7,6 +7,11 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from './talent-acquisition.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewListHistoryModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
+import { Applicant } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +22,7 @@ export class InterviewService {
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private authService: AuthService,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
@@ -71,5 +77,71 @@ export class InterviewService {
 				})
 				.catch(() => {});
 		});
+	}
+
+	sendZoomRequest(websiteSettings: WebsiteSettings): Observable<string | undefined> {
+		return new Observable(subscribe =>
+			this.authService.zoomAuth(websiteSettings.zoom_settings.required_fields.client_id).subscribe(
+				code => {
+					this.authService.sendZoomCodeAuth(code).subscribe(
+						(result: {
+							data: {
+								access_token: string;
+								token_type: string;
+								expires_in: number;
+								scope: string;
+							};
+						}) => {
+							subscribe.next(result.data.access_token);
+						},
+					);
+				},
+				error => {
+					this.toastService.show(this.translateService.instant(error), {
+						classname: 'bg-danger text-light',
+					});
+				},
+			),
+		);
+	}
+
+	sendMsRequest(websiteSettings: WebsiteSettings): Observable<{ accessToken: string } | undefined> {
+		return new Observable(subscribe =>
+			this.authService.microsoftAuth(websiteSettings.msteams_settings.required_fields?.client_id).subscribe(
+				(response: { accessToken: string }) => {
+					subscribe.next(response);
+				},
+				error => {
+					this.toastService.show(error?.message, {
+						classname: 'bg-danger text-light',
+					});
+				},
+			),
+		);
+	}
+
+	openEvaluationFormsModal(application: Applicant, interviews?: InterviewGETModel[]): void {
+		if (interviews?.length) {
+			const activeInterview = interviews.find(interivew => interivew.active);
+
+			const modal = this.modalService.open(InterviewListHistoryModalComponent, {
+				centered: true,
+				size: 'xl',
+				scrollable: true,
+				windowClass: 'modal-dialog-scrollable',
+			});
+			modal.componentInstance.application = application;
+			modal.componentInstance.jobPost = application.job_post;
+			modal.componentInstance.interviewers = activeInterview?.interviewers;
+			modal.componentInstance.evaluationResults = activeInterview?.evaluation;
+			modal.componentInstance.interviewsHistory = interviews;
+		} else {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
+				{
+					classname: 'bg-danger text-light',
+				},
+			);
+		}
 	}
 }

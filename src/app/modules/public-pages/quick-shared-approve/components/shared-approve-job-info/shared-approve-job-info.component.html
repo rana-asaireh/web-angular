@@ -2,7 +2,8 @@
 	<div class="d-flex col-md-12 mb-4 justify-content-between">
 		<h3 class="fs-18">{{ 'talent_acquisition.job_information' | translate }}</h3>
 		<hyr-button
-			[routerLink]="'/admin/man-power-plan/job-details/' + jobPost._id"
+			classes="btn-primary px-4"
+			(click)="navigateUser()"
 			label="talent_acquisition.view_job_details"
 		></hyr-button>
 	</div>

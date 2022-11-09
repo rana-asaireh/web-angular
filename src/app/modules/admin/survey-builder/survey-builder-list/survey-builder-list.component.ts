@@ -119,9 +119,10 @@ export class SurveyBuilderListComponent implements OnInit {
 					this.surveyService.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.toastService.show(
-								this.translateService.instant('settings.survey.delete_form_success', {
-									form: name,
-								}),
+								this.translateService.instant(
+									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: form.name },
+								),
 								{ classname: 'bg-success text-light' },
 							);
 						},

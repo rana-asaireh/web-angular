@@ -32,6 +32,11 @@ export class SignupFormComponent implements OnInit {
 	registrationFormId: string | null = '';
 	registrationFormData: RegistrationForm | undefined;
 	form: FormGroup = new FormGroup({});
+	formData = {};
+	showNationalIdInput = false;
+	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
+	weakPassword = true;
+	nationalIdLength = '6,';
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
@@ -67,13 +72,6 @@ export class SignupFormComponent implements OnInit {
 		type: 'password',
 		validation: { required: true, min: 8, shouldMatch: 'password' },
 	});
-	nationalId: InputBase<string> = new TextBox({
-		key: 'national_id',
-		label: 'signup.national_id',
-		placeholder: 'signup.national_id_placeholder',
-		type: 'text',
-		validation: { required: true, pattern: NATIONAL_ID_REGEX },
-	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		label: 'others.input.label.mobile',
@@ -92,12 +90,7 @@ export class SignupFormComponent implements OnInit {
 		type: 'date',
 		config: { dateType: 'single' },
 	});
-
-	formData = {};
-	showNationalIdInput = false;
-	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
-	weakPassword = true;
-
+	nationalId: InputBase<string> | undefined;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -129,7 +122,22 @@ export class SignupFormComponent implements OnInit {
 		]);
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
+			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
+
 			if (this.showNationalIdInput) {
+				this.nationalId = new TextBox({
+					key: 'national_id',
+					label: 'signup.national_id',
+					placeholder: 'signup.national_id_placeholder',
+					type: 'text',
+					config: {
+						custom_error_msg: websiteSettings?.national_id_length
+							? 'validation.should_be_num_characters'
+							: 'validation.should_be_greater_than_num_characters',
+						custom_error_variable: parseInt(this.nationalIdLength, 10),
+					},
+					validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
+				});
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 			}
 		});

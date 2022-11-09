@@ -258,6 +258,7 @@
         "approval":"موافقة",
         "no_of_total_budgeted_vacancies":"عدد الوظائف الشاغرة في الميزانية",
         "vacancies_filled":"تم شغل الوظائف الشاغرة",
-        "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة"
+        "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
+        "stage_template": "قالب المراحل"
     }
 }

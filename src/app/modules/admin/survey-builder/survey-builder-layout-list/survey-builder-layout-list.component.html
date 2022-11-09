@@ -21,6 +21,7 @@
 			[id]="layout._id"
 			[deleted]="layout.deleted"
 			[canDelete]="canDelete && !layout.active"
+			[canRestore]="canDelete && !layout.active"
 			[canEdit]="canEdit && !layout.deleted"
 			(edit)="onEditLayout(layout)"
 			(delete)="onDeleteLayout(layout)"
