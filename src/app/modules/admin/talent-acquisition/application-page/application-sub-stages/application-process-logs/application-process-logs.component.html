@@ -32,7 +32,12 @@
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
 					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
-					<span *ngIf="comment.comment === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.UPLOADED_DOCUMENT">
+					<span
+						*ngIf="
+							comment.comment === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.UPLOADED_DOCUMENT;
+							else shareOffer
+						"
+					>
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
 						<a
 							class="font-italic opacity-4 text-primary cursor-pointer"
@@ -42,14 +47,44 @@
 							{{ comment.reason }}
 						</a>
 					</span>
-					<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER; else elseBlock">
-						<span class="font-italic text-primary opacity-4"
-							>"{{ comment.comment.slice(0, comment.comment.lastIndexOf('offer')) }}</span
+					<ng-template #shareOffer>
+						<span
+							*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER; else offerAction"
 						>
-						<span class="font-italic opacity-4"
-							>{{ comment.comment.slice(comment.comment.lastIndexOf('offer')) }}"
+							<span class="font-italic text-primary opacity-4"
+								>"{{ comment.comment.slice(0, comment.comment.lastIndexOf('offer')) }}</span
+							>
+							<span class="font-italic opacity-4"
+								>{{ comment.comment.slice(comment.comment.lastIndexOf('offer')) }}"
+							</span>
 						</span>
-					</span>
+					</ng-template>
+					<ng-template #offerAction>
+						<span
+							*ngIf="
+								comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER ||
+									comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER;
+								else elseBlock
+							"
+						>
+							<!-- added text primary color for offer name only
+								(-23) is the character index after offer name since the coming comment is fixed -->
+							<span class="font-italic text-primary opacity-4">"{{ comment.comment.slice(0, -23) }}</span>
+							<span class="font-italic opacity-4">{{ comment.comment.slice(-23) }}" </span>
+							<p class="font-italic opacity-4" *ngIf="comment.reason">
+								<ng-container
+									*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER"
+								>
+									{{ 'talent_acquisition.accept_reason' | translate }}: "{{ comment.reason }}"
+								</ng-container>
+								<ng-container
+									*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER"
+								>
+									{{ 'talent_acquisition.reject_reason' | translate }}: "{{ comment.reason }}"
+								</ng-container>
+							</p>
+						</span>
+					</ng-template>
 
 					<ng-template #elseBlock>
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>

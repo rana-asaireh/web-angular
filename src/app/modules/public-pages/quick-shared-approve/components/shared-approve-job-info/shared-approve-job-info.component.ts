@@ -1,6 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { JobSeeker } from '@shared/models/applicant';
+import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { Router } from '@angular/router';
+import { USER_TYPES } from '@shared/constants/users';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-shared-approve-job-info',
@@ -9,10 +13,25 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 })
 export class SharedApproveJobInfoComponent {
 	@Input() jobPost!: JobPostGETModel;
+	@Input() approver!: Admin | JobSeeker;
 
-	constructor(private translateFieldService: TranslateFieldService) {}
+	constructor(
+		private translateFieldService: TranslateFieldService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	getFieldTranslation(item: any): string {
 		return this.translateFieldService.translateField(item, 'name');
+	}
+
+	navigateUser(): void {
+		this.router.navigate([
+			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
+			this.approver?.type === USER_TYPES.JOB_SEEKER
+				? '/job-seeker/jobs/details/'
+				: 'admin/man-power-plan/job-details/',
+			this.jobPost._id,
+		]);
 	}
 }

@@ -3,6 +3,7 @@
         "thank_you_for_submitting_your_feedback" : "شكرا لك على تقديم تعليقاتك",
         "this_job_was_accepted_by" : "تم الموافقة على هذه الوظيفة من قبل {{by}}",
         "this_job_was_rejected_by" : "تم رفض هذه الوظيفة من قبل {{by}}",
+        "offer_has_been_canceled" : "تم الغاء العرض",
         "interview_has_been_canceled" : "تم إلغاء المقابلة",
         "interview_invitation":"دعوة للمقابلة",
         "interview_has_been_rescheduled" : "تم إعادة جدولة المقابلة",
@@ -537,8 +538,11 @@
         "you_cant_submit_feedback_now": "لا يمكنك الرد الان",
         "approved_by": "تمت الموافقة من",
         "can_approve": "يستطيع الموافقة",
+        "view_profile_and_take_action": "عرض الملف وتنفيذ الاجراء",
         "interview_created_successfully": "تم إنشاء المقابلة بنجاح",
+        "accept_reason" : "سبب الموافقة",
         "show_evaluation_form":"عرض استمارة التقييم",
-        "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح "
+        "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح ",
+        "view_uploaded_documents": "عرض الوثائق"
     }
 }

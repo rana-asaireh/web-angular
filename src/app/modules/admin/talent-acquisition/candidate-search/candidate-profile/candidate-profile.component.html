@@ -44,3 +44,20 @@
 		<hyr-tags [fields]="profile" [editable]="false"></hyr-tags>
 	</div>
 </div>
+
+<div class="position-fixed w-100 p-3 bg-white d-flex justify-content-end action-bar" *ngIf="applicationId">
+	<div class="mr-3">
+		<hyr-button
+			label="talent_acquisition.accept"
+			classes="btn-outline-success"
+			(clicked)="openAcceptRejectModal(true)"
+		></hyr-button>
+	</div>
+	<div class="mr-3">
+		<hyr-button
+			label="talent_acquisition.reject"
+			classes="btn-outline-danger"
+			(clicked)="openAcceptRejectModal(false)"
+		></hyr-button>
+	</div>
+</div>

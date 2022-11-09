@@ -230,7 +230,7 @@ export class DownloadProfileService {
 <head>
     <title>${jobSeeker.full_name}</title>
     <style>
-        body {
+        body.download-profile-body {
             margin: 35px;
         }
         .d-block {
@@ -309,7 +309,7 @@ display: block;
         .d-inline-block {
          display: inline-block;
         }
-        .d-none {
+        .download-profile .d-none {
          display: none!important;
         }
         * {
@@ -323,8 +323,8 @@ display: block;
 
     </style>
 </head>
-<body class="${translate.currentLang}">
-    <div class="d-block flex-column w-100">
+<body class="${translate.currentLang} download-profile-body">
+    <div class="d-block flex-column w-100 download-profile">
         <img src="${logo}" alt="profile-pic" style="max-width: 150px; max-height: 150px;margin-bottom: 15px">
         <div class="align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
 			'--primary',
