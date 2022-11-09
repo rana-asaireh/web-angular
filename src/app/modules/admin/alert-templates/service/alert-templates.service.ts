@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { HttpClient } from '@angular/common/http';
+import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class AlertTemplatesService {
+	constructor(private http: HttpClient) {}
+
+	getAll(): Observable<AlertTemplateGroup> {
+		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll);
+	}
+
+	getItem(id: string | null): Observable<AlertTemplate> {
+		return this.http.get<AlertTemplate>(apiPaths.admin.alertTemplates.getItem.replace('{id}', id as string));
+	}
+
+	getItemByName(name: string | null): Observable<AlertTemplate[]> {
+		return this.http.get<AlertTemplate[]>(
+			apiPaths.admin.alertTemplates.getItemByName.replace('{name}', name as string),
+		);
+	}
+
+	resetAllEmailTemplates(): Observable<AlertTemplate[]> {
+		return this.http.put<AlertTemplate[]>(apiPaths.admin.alertTemplates.resetAllEmailTemplates, {});
+	}
+
+	resetEmailTemplate(email: string): Observable<AlertTemplate> {
+		return this.http.put<AlertTemplate>(
+			apiPaths.admin.alertTemplates.resetEmailTemplate.replace('{id}', email),
+			{},
+		);
+	}
+
+	update(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+		return this.http.put<AlertTemplate>(
+			apiPaths.admin.alertTemplates.update.replace('{id}', emailTemplateData._id as string),
+			emailTemplateData,
+		);
+	}
+}

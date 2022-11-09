@@ -9,4 +9,4 @@ const routes: Routes = [{ path: '', component: TemplatesContainerComponent, canA
 	imports: [RouterModule.forChild(routes)],
 	exports: [RouterModule],
 })
-export class EmailTemplatesRoutingModule {}
+export class AlertTemplatesRoutingModule {}

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 
-import { EmailTemplatesRoutingModule } from './email-templates-routing.module';
+import { AlertTemplatesRoutingModule } from './alert-templates-routing.module';
 import { TemplatesContainerComponent } from './templates-container/templates-container.component';
 import { SideMenuComponent } from './templates-container/side-menu/side-menu.component';
 import { EditorFormComponent } from './templates-container/editor-form/editor-form.component';
@@ -19,6 +19,6 @@ import { SmsEditorFormComponent } from './templates-container/sms-editor-form/sm
 		EmailTemplatePreviewComponent,
 		SmsEditorFormComponent,
 	],
-	imports: [CommonModule, EmailTemplatesRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule],
+	imports: [CommonModule, AlertTemplatesRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule],
 })
-export class EmailTemplatesModule {}
+export class AlertTemplatesModule {}

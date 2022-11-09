@@ -3,9 +3,16 @@
 		<div class="mb-4">
 			<div class="d-flex p-15 justify-content-between mb-4">
 				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
-				<hyr-form-input [input]="emailEnabled" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 			</div>
-			<p class="fs-14">{{ 'settings.email_templates.template_editor_hint' | translate }}</p>
+			<p class="fs-14">
+				{{
+					(alertType === ALERT_TYPE.NOTIFICATION
+						? 'settings.notification_templates.template_editor_hint'
+						: 'settings.email_templates.template_editor_hint'
+					) | translate
+				}}
+			</p>
 			<div class="variables-list">
 				<div
 					class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 fs-13"
@@ -24,12 +31,12 @@
 					<div class="mb-4">
 						<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
 					</div>
-					<hyr-editor [editorData]="emailData.content" (changed)="editorContentChanged($event)"></hyr-editor>
+					<hyr-editor [editorData]="editorContent" (changed)="editorContentChanged($event)"></hyr-editor>
 				</div>
 			</div>
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
-					*ngIf="canResetEmail"
+					*ngIf="canResetTemplate"
 					classes="btn-primary mt-3 px-3"
 					type="button"
 					label="settings.email_templates.reset"
@@ -40,6 +47,7 @@
 					type="button"
 					(clicked)="preview()"
 					classes="btn-primary mx-3 mt-3 px-3"
+					*ngIf="alertType === ALERT_TYPE.EMAIL"
 					[disabled]="!formGroup.valid || !editorContent"
 				>
 				</hyr-button>

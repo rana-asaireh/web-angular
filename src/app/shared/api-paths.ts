@@ -381,7 +381,7 @@ export const apiPaths = {
 			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 		},
-		emailTemplates: {
+		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
 			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
@@ -515,6 +515,13 @@ export const apiPaths = {
 			deleteCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			getActions: environment.apiPath + '/application-stages/actions',
+			templates: {
+				list: `${environment.apiPath}/stage-templates`,
+				findById: `${environment.apiPath}/stage-templates/{id}`,
+				create: `${environment.apiPath}/stage-templates`,
+				update: `${environment.apiPath}/stage-templates/{id}`,
+				delete: `${environment.apiPath}/stage-templates/{id}`,
+			},
 		},
 		dictionary: {
 			getAll: `${environment.apiPath}/dictionary/`,
@@ -702,6 +709,7 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
@@ -728,5 +736,9 @@ export const apiPaths = {
 	},
 	integrations: {
 		bayanati: `${environment.apiPath}/integrations/bayanati`,
+	},
+	notifications: {
+		getAll: `${environment.apiPath}/notifications`,
+		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
 	},
 };

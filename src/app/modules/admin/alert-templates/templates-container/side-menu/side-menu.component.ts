@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-email-templates-side-menu',
@@ -7,22 +7,16 @@ import { EmailTemplate } from '@shared/models/templates';
 	styleUrls: ['./side-menu.component.scss'],
 })
 export class SideMenuComponent implements OnInit, OnChanges {
-	@Input() emailTemplatesList: any;
+	@Input() alertTemplateList: AlertTemplateGroup = {};
 	@Output() showEmailClicked = new EventEmitter<any>();
-	@Input() emailTemplateItemDetails: EmailTemplate = {
-		_id: '',
-		content: '',
-		name: '',
-		subject: '',
-		email_variables: [],
-	};
+	@Input() alertTemplateDetails?: AlertTemplate;
 	constructor() {}
 
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {}
 
-	showEmailTemplate(emailTemplateData: EmailTemplate): void {
+	showEmailTemplate(emailTemplateData: AlertTemplate): void {
 		this.showEmailClicked.emit(emailTemplateData);
 	}
 }
