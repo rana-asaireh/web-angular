@@ -37,7 +37,9 @@ export class JobPostSubmitService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
-	) {
+	) {}
+
+	initPermissions(): void {
 		this.canEditHiringManagers =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);

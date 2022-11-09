@@ -548,14 +548,12 @@ export class StagesV2Component implements OnInit {
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
 			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
-			this.interviewService
-				.sendZoomRequest(this.websiteSettings)
-				.subscribe((access_token: string | undefined) => {
-					if (access_token) {
-						data.interview_details.access_token = access_token;
-						this.submitBulkInterview(data);
-					}
-				});
+			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+				if (accessToken) {
+					data.interview_details.access_token = accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
 		} else if (
 			this.websiteSettings?.msteams_settings?.enabled &&
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
@@ -600,6 +598,9 @@ export class StagesV2Component implements OnInit {
 			stage: this.activeStage._id,
 		};
 		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
+			this.toastService.show('talent_acquisition.interview_created_successfully', {
+				classname: 'bg-success text-light',
+			});
 			this.reset();
 		});
 	}
