@@ -108,7 +108,6 @@ export class ListComponent implements OnInit {
 							return 0;
 						}),
 					};
-					console.log('this.list', this.list);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
@@ -337,6 +336,11 @@ export class ListComponent implements OnInit {
 										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
+
+								//for show first page when delete last element on page 2
+								if (this.pagination.collectionSize - 1 === this.pagination.pageSize) {
+									this.pagination.page = 1;
+								}
 								this.loadItems();
 							},
 							_ => {},
