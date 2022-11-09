@@ -52,7 +52,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
-		public translateService: TranslateService,
+		private translateService: TranslateService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -177,6 +177,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	});
 	calculatedBenefits?: CalculatedBenefits;
 	withRoutingDoc = false;
+	LANGUAGE = '';
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
@@ -206,6 +207,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
+		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
