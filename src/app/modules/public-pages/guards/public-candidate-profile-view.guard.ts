@@ -8,7 +8,7 @@ import { ApplicationDetailService } from '../../admin/talent-acquisition/applica
 @Injectable({
 	providedIn: 'root',
 })
-export class PublicActionGuard implements CanActivate {
+export class PublicCandidateProfileViewGuard implements CanActivate {
 	constructor(
 		private route: ActivatedRoute,
 		private currentUserService: CurrentUserService,
