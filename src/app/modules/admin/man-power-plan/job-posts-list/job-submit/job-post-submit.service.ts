@@ -335,7 +335,10 @@ export class JobPostSubmitService {
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
-					targetedOrgStructures: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructuresItems: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructures: jobPost.extra_details.targeted_org_structures?.map(
+						orgStructure => orgStructure?._id,
+					),
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
