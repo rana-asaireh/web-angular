@@ -162,6 +162,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
+			requested: true,
 		};
 		if (!this.received) {
 			this.params = {
