@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { removeNonWord, sentenceCase } from '@shared/utilities/string';
@@ -7,33 +7,42 @@ import { LeftNavItem } from '@shared/models/left-nav.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { stringToBoolean } from '@shared/utilities/helpers';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
 	styleUrls: ['./main-nav-menu.component.scss'],
 })
-export class MainNavMenuComponent implements OnInit {
+export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	@ViewChild('nav') ngbNav: any;
 	leftNavSections: LeftNavItem[] = [];
 	activeSection: LeftNavItem | null = null;
 	isMenuCollapsed = true;
+	isCollapsed = false;
 	userType = '';
 	showLeftSideBar = false;
 	subNavMouseleaveTimer!: NodeJS.Timeout;
 	documentObj = document;
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
-
+	@ViewChild('sidebar') sidebar: ElementRef | undefined;
 	constructor(
 		private leftNavService: LeftNavService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
+	ngAfterViewInit(): void {
+		this.isCollapsed = stringToBoolean(localStorage.getItem('navbarStatus') ?? 'true');
+		this.isCollapsed
+			? this.sidebar?.nativeElement?.classList.add('close')
+			: this.sidebar?.nativeElement.classList.remove('close');
+		this.ref.detectChanges();
+	}
 	ngOnInit(): void {
-		this.handleMenuToggle();
 		// get leftNavSections first so that the user is not blocked from navigation
 		this.getLeftNavSections([]);
 		// check if loading dictionary categories is needed
@@ -71,12 +80,17 @@ export class MainNavMenuComponent implements OnInit {
 	}
 
 	handleMenuToggle(): void {
-		const sidebarToggle = document.querySelector('.toggle');
-		const sidebarActive = document.querySelector('.sidebar');
+		if (window.innerWidth <= 576) {
+			return this.openSlider();
+		}
 
-		sidebarToggle?.addEventListener('click', function () {
-			sidebarActive?.classList.toggle('close');
-		});
+		this.sidebar?.nativeElement?.classList.toggle('close');
+		if (this.sidebar?.nativeElement.classList.contains('close')) {
+			this.isCollapsed = true;
+		} else {
+			this.isCollapsed = false;
+		}
+		localStorage.setItem('navbarStatus', this.isCollapsed.toString());
 	}
 
 	sibeBarOnMouseEnter(): void {
@@ -87,10 +101,7 @@ export class MainNavMenuComponent implements OnInit {
 	}
 
 	onToggleClick(): void {
-		const mainContent = document?.getElementById('main-content');
-		if (mainContent) {
-			mainContent.style.marginLeft = '0';
-		}
+		// this.isCollapsed= ! this.isCollapsed
 	}
 
 	getLeftNavSections(
@@ -154,5 +165,13 @@ export class MainNavMenuComponent implements OnInit {
 
 	logout(): void {
 		this.currentUserService.logoutAndRedirect();
+	}
+	openSlider(): void {
+		const slider = document.getElementById('slider');
+		slider?.classList.toggle('open');
+	}
+	closeSlider(): void {
+		const slider = document.getElementById('slider');
+		slider?.classList.toggle('open');
 	}
 }

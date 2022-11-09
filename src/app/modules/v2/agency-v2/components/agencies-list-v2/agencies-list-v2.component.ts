@@ -58,6 +58,7 @@ export class AgenciesListV2Component implements OnInit {
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
+		this.isFilterShown = false;
 	}
 
 	getWebsiteSettings(): void {

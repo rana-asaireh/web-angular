@@ -20,6 +20,19 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'org_structure',
+				label: 'org_structure',
+				dataSource: 'orgStructure',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
+			},
 		] as DynamicInput[],
 	},
 ];

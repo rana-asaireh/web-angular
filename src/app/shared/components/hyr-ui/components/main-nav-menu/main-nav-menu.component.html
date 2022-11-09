@@ -2,11 +2,12 @@
 	<nav
 		(mouseenter)="sibeBarOnMouseEnter()"
 		(mouseleave)="sibeBarOnMouseOut()"
-		class="sidebar bg-white position-relative h-100 border-top border-right"
+		class="sidebar bg-white position-relative h-100 border-top border-right mr-3"
+		#sidebar
 	>
 		<i
-			(click)="onToggleClick()"
-			class="ri-arrow-right-s-line toggle position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer d-flex align-items-center justify-content-center"
+			(click)="handleMenuToggle()"
+			class="ri-arrow-right-s-line toggle position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center d-flex"
 		></i>
 		<div class="menu-bar">
 			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none" [activeId]="activeSection?.id">
@@ -20,14 +21,17 @@
 						<a
 							ngbNavLink
 							[routerLink]="section.children && section.children.length ? null : section.link"
-							class="d-flex align-items-center w-100 text-decoration-none"
+							class="d-flex align-items-center w-100 text-decoration-none p-2 navAnchorTag gap-2 text-gray-light2"
+							[class.justify-content-center]="isCollapsed"
 						>
 							<i
 								class="fs-24"
 								[ngClass]="section.icon ? section.icon : ''"
 								[ngbTooltip]="section.title || '' | translate"
 							></i>
-							<span class="font-weight-bold fs-18">{{ section.title || '' | translate }}</span>
+							<span *ngIf="!isCollapsed" id="navLabel" class="font-weight-bold fs-18">{{
+								section.title || '' | translate
+							}}</span>
 						</a>
 						<ng-template ngbNavContent>
 							<hyr-left-nav-child
@@ -43,17 +47,18 @@
 
 	<div
 		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
-		class="overflow-y-auto slider bg-white shadow-sm m-3"
+		class="overflow-y-auto slider bg-white shadow-sm mr-3 my-3"
 		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
+		id="slider"
 	>
-		<div
-			[ngClass]="{
-				'd-none': ![userTypes.SYSTEM, userTypes.ADMIN].includes(userType),
-				expanded: !isMenuCollapsed,
-				hasChildren: activeSection && activeSection.children && activeSection.children.length
-			}"
-		>
-			<div [ngbNavOutlet]="nav"></div>
+		<div class="d-inline d-sm-none p-1">
+			<hyr-button
+				curve="rounded-circle"
+				type="btn-light"
+				icon="ri-close-line"
+				(clicked)="closeSlider()"
+			></hyr-button>
 		</div>
+		<div [ngbNavOutlet]="nav"></div>
 	</div>
 </div>

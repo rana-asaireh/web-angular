@@ -19,8 +19,8 @@
 				<span class="title" *ngIf="child.isDictionaryCategory">
 					{{ child.title | translate: { Default: child.title } }}
 				</span>
-				<span class="ri-add-line fs-22" *ngIf="isWithChildren(child) && !child.expanded"></span>
-				<span class="ri-subtract-line fs-22" *ngIf="isWithChildren(child) && child.expanded"></span>
+				<span class="ri-add-line fs-22 cursor-pointer" *ngIf="isWithChildren(child) && !child.expanded"></span>
+				<span class="ri-subtract-line fs-22 cursor-pointer" *ngIf="isWithChildren(child) && child.expanded"></span>
 			</div>
 			<div *ngIf="child.expanded && isWithChildren(child)" class="pl-3 d-flex w-100 children-container">
 				<hyr-left-nav-child [isSubChild]="true" [section]="child" class="w-100"></hyr-left-nav-child>
