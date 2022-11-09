@@ -6,3 +6,9 @@ export interface JobAction {
 	permission: string[];
 	roles: string[];
 }
+
+export interface ModalButton {
+	label: string;
+	classes?: string;
+	action: () => {};
+}

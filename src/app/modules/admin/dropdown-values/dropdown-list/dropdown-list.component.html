@@ -29,6 +29,7 @@
 					"
 					[id]="item._id"
 					[canDelete]="canDelete && item._id !== ALL_OPTIONS_ID"
+					[canRestore]="canDelete && item.deleted"
 					[canEdit]="canUpdate && !item.deleted"
 					[deleted]="item.deleted"
 					(delete)="onDelete(item)"

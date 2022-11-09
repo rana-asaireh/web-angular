@@ -15,6 +15,7 @@ export interface Criterion {
 	weight: number;
 	type: string;
 	value?: number;
+	not_calculated?: boolean;
 	question_number?: number;
 }
 
