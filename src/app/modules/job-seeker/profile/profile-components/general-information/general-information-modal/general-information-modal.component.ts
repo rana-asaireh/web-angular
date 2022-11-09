@@ -59,7 +59,7 @@ export class GeneralInformationModalComponent implements OnInit {
 								},
 							}),
 						);
-						this.toastService.show('job_seeker.personal_information_update_success', {
+						this.toastService.show('job_seeker.general_information_update_success', {
 							classname: 'bg-success text-light',
 						});
 						this.modal.close(true);
