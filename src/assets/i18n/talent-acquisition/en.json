@@ -565,6 +565,7 @@
         "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate",
         "accept_reason" : "Acceptance Reason",
         "view_profile_and_take_action": "View profile & take action",
-        "view_uploaded_documents": "View Uploaded Documents"
+        "view_uploaded_documents": "View Uploaded Documents",
+        "view_more": "View More"
     }
 }
