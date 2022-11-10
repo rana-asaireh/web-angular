@@ -454,9 +454,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	canPublishJob(): void {
 		if (this.type === JOBS_TABS.BUDGETED_VACANCIES) {
-			const publish_action = this.actions.find(action => action.key === 'publish_job');
-			if (publish_action) {
-				this.actions.splice(this.actions.indexOf(publish_action), 1);
+			const publishActionIndex = this.actions.findIndex(
+				action => action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+			);
+			if (publishActionIndex > -1) {
+				this.actions.splice(publishActionIndex, 1);
 			}
 		}
 	}
