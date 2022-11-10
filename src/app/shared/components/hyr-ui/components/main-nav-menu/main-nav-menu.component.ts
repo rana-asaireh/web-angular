@@ -21,8 +21,6 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	isCollapsed = false;
 	userType = '';
 	showLeftSideBar = false;
-	subNavMouseleaveTimer!: NodeJS.Timeout;
-	documentObj = document;
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
 	@ViewChild('sidebar') sidebar: ElementRef | undefined;

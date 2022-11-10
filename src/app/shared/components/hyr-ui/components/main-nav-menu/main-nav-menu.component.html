@@ -7,7 +7,11 @@
 	>
 		<i
 			(click)="handleMenuToggle()"
-			class="ri-arrow-right-s-line toggle position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center d-flex"
+			class="ri-arrow-right-s-line toggle position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center"
+			[ngClass]="{
+				'd-none d-md-flex': !(activeSection && activeSection.children && activeSection.children.length),
+				'd-flex': activeSection && activeSection.children && activeSection.children.length
+			}"
 		></i>
 		<div class="menu-bar">
 			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none" [activeId]="activeSection?.id">
