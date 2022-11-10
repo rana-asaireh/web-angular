@@ -679,7 +679,8 @@
         "contractType_delete": " حذف نوع العقود",
         "jobPost_shared_applicants_view_evaluation_form": "تطبيقات مشتركة - عرض استمارة التقييم",
         "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
-        "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
+        "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة"
+    },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
             "loading_failed_message": "فشل تحميل المحتوى",
@@ -1049,6 +1050,12 @@
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
             "notification_on_publish": "إشعار عند النشر"
+        },
+        "notification_templates": {
+            "notification_templates": "قوالب الإشعارات",
+            "notification_template_updated_successfully": "تم تعديل قالب الإشعار بنجاح",
+            "template_editor_hint": "متغير قالب الإشعار: مثال: $ {متغير}",
+            "notification_title": "العنوان"
         },
         "sms_templates": {
             "sms_templates": "قوالب رسائل الموبايل",
@@ -1451,5 +1458,5 @@
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
         "delete_value_success": "تم حذف {{value}} بنجاح",
         "restore_value_success": "تمت استعادة {{value}} بنجاح"
-    }
-}}
+}
+}
