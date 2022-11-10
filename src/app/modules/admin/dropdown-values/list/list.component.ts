@@ -337,7 +337,7 @@ export class ListComponent implements OnInit {
 									},
 								);
 
-								//for show first page when delete last element on page 2
+								//load data from the previous page if the deleted element was the last one in the current page
 								if (
 									this.pagination.collectionSize ===
 									this.pagination.pageSize * this.pagination.page - 9
