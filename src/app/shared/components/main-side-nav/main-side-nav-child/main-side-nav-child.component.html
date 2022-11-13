@@ -2,13 +2,12 @@
 	<ng-container *ngFor="let child of section.children">
 		<a
 			[routerLink]="child.children && child.children.length ? null : child.link"
-			class="text-nowrap w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize border-bottom"
+			class="text-nowrap w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize border-bottom heading-color"
 			(click)="toggleChild($event, child)"
 			[ngClass]="{
 				'sub-item font-weight-bold': !isSubChild,
 				'active-child': activeChild?.title === child.title,
-				'active-link': isActiveChild(child),
-				children: isSubChild
+				'active-link': isActiveChild(child)
 			}"
 			*ngIf="child.hasPermission"
 		>
@@ -20,10 +19,13 @@
 					{{ child.title | translate: { Default: child.title } }}
 				</span>
 				<span class="ri-add-line fs-22 cursor-pointer" *ngIf="isWithChildren(child) && !child.expanded"></span>
-				<span class="ri-subtract-line fs-22 cursor-pointer" *ngIf="isWithChildren(child) && child.expanded"></span>
+				<span
+					class="ri-subtract-line fs-22 cursor-pointer"
+					*ngIf="isWithChildren(child) && child.expanded"
+				></span>
 			</div>
 			<div *ngIf="child.expanded && isWithChildren(child)" class="pl-3 d-flex w-100 children-container">
-				<hyr-left-nav-child [isSubChild]="true" [section]="child" class="w-100"></hyr-left-nav-child>
+				<hyr-main-side-nav-child [isSubChild]="true" [section]="child" class="w-100"></hyr-main-side-nav-child>
 			</div>
 		</a>
 	</ng-container>

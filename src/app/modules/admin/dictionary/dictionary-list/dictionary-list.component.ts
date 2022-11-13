@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
+import { MainSideNavService } from '@shared/components/main-side-nav/main-side-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials } from '@shared/constants/general';
 
@@ -45,7 +45,7 @@ export class DictionaryListComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
-		private leftNavService: LeftNavService,
+		private leftNavService: MainSideNavService,
 	) {}
 
 	ngOnInit(): void {

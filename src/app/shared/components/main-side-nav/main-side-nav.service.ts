@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
-import { LeftNavItem } from '@shared/models/left-nav.model';
+import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
@@ -11,7 +11,7 @@ import { EXPORTABLE_FIELD_TYPE } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
-export class LeftNavService {
+export class MainSideNavService {
 	showLeftNav = false;
 	private triggerShowLeftNavSubject: Subject<boolean> = new Subject();
 
@@ -26,7 +26,7 @@ export class LeftNavService {
 			title: string;
 		}[],
 		websiteSettings: WebsiteSettings,
-	): LeftNavItem[] {
+	): MainNavItem[] {
 		return [
 			{
 				section: 'dashboard',
@@ -45,6 +45,7 @@ export class LeftNavService {
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
+				link: '/admin/man-power-plan/budget-vacancies',
 				children: [
 					{
 						title: 'fields_list.budget_vacancies',
@@ -109,7 +110,6 @@ export class LeftNavService {
 							this.currentUserService.isSuperAdmin(),
 					},
 				],
-				link: '/admin/man-power-plan',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||

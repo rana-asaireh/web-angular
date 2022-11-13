@@ -2,20 +2,20 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { removeNonWord, sentenceCase } from '@shared/utilities/string';
-import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
-import { LeftNavItem } from '@shared/models/left-nav.model';
-import { CurrentUserService } from '../../services/current-user/current-user.service';
-import { LeftNavService } from './left-nav.service';
+import { DictionaryService } from '../../../modules/admin/dictionary/services/dictionary.service';
+import { MainNavItem } from '@shared/models/main-nav.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { MainSideNavService } from './main-side-nav.service';
 import { USER_TYPES } from '@shared/constants/users';
 @Component({
-	selector: 'hyr-left-nav',
-	templateUrl: './left-nav.component.html',
-	styleUrls: ['./left-nav.component.scss'],
+	selector: 'hyr-main-side-nav',
+	templateUrl: './main-side-nav.component.html',
+	styleUrls: ['./main-side-nav.component.scss'],
 })
-export class LeftNavComponent implements OnInit {
+export class MainSideNavComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
-	leftNavSections: LeftNavItem[] = [];
-	activeSection: LeftNavItem | null = null;
+	leftNavSections: MainNavItem[] = [];
+	activeSection: MainNavItem | null = null;
 	isMenuCollapsed = true;
 	userType = '';
 	showLeftSideBar = false;
@@ -25,7 +25,7 @@ export class LeftNavComponent implements OnInit {
 	isSideBarOpen = true;
 
 	constructor(
-		private leftNavService: LeftNavService,
+		private leftNavService: MainSideNavService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
@@ -52,10 +52,6 @@ export class LeftNavComponent implements OnInit {
 				if (newActiveSection) {
 					this.activeSection = newActiveSection;
 				}
-				// setTimeout(() => {
-				// 	// collapse after navigation
-				// 	this.isMenuCollapsed = true;
-				// });
 			}
 		});
 		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
@@ -100,7 +96,7 @@ export class LeftNavComponent implements OnInit {
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
-		return leftNav.find((section: LeftNavItem) => {
+		return leftNav.find((section: MainNavItem) => {
 			if (section.link && currentRout.includes(section?.link)) {
 				return true;
 			} else if (section.children && section.children.length) {
@@ -112,7 +108,7 @@ export class LeftNavComponent implements OnInit {
 
 	getSelectedChild(section: any, currentRout: string): any {
 		if (section.children && section.children.length) {
-			return section.children.find((child: LeftNavItem) => {
+			return section.children.find((child: MainNavItem) => {
 				if (child.link && currentRout.includes(child.link)) {
 					return true;
 				} else if (child.children && child.children.length) {
@@ -125,9 +121,6 @@ export class LeftNavComponent implements OnInit {
 	activateSection(section: any): void {
 		if (section.children.length) {
 			this.isMenuCollapsed = !this.isMenuCollapsed;
-			// if (!this.isMenuCollapsed) {
-			// 	clearTimeout(this.subNavMouseleaveTimer);
-			// }
 		} else {
 			this.isMenuCollapsed = true;
 		}

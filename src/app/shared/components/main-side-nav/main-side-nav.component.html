@@ -1,5 +1,5 @@
 <div class="d-flex">
-	<div class="left-nav bg-white border-right border-top">
+	<div class="main-side-nav position-relative bg-white border-right border-top">
 		<ul
 			ngbNav
 			#nav="ngbNav"
@@ -8,7 +8,8 @@
 			[activeId]="activeSection?.id"
 		>
 			<div
-				class="sidebar-toggle d-flex align-items-center justify-content-center p-1 border cursor-pointer fit-width-content rounded-circle bg-white shadow-sm"
+				class="sidebar-toggle position-absolute right-0 d-flex align-items-center justify-content-center p-1 border cursor-pointer fit-width-content rounded-circle shadow-sm"
+				(click)="handleMenuToggle()"
 			>
 				<i class="fs-18" [ngClass]="isSideBarOpen ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line'"></i>
 			</div>
@@ -18,26 +19,21 @@
 					*ngIf="section.icon && section.userType === userType && section.hasPermission"
 					(click)="activateSection(section)"
 					class="d-flex sidebar-items-list mt-3 cursor-pointer"
+					[routerLink]="section.link"
 				>
-					<a
-						ngbNavLink
-						[routerLink]="section.children && section.children.length ? null : section.link"
-						class="d-flex align-items-center"
-					>
+					<a ngbNavLink class="d-flex align-items-center">
 						<i
 							class="fs-24"
 							[ngClass]="section.icon ? section.icon : ''"
 							[ngbTooltip]="section.title || '' | translate"
-							[placement]="documentObj.dir === 'rtl' ? 'left' : 'right'"
-							tooltipClass="text-nowrap"
 						></i>
 						<span class="font-weight-bold fs-18">{{ section.title || '' | translate }}</span>
 					</a>
 					<ng-template ngbNavContent>
-						<hyr-left-nav-child
+						<hyr-main-side-nav-child
 							[section]="section"
 							*ngIf="section && section.children && section.children.length"
-						></hyr-left-nav-child>
+						></hyr-main-side-nav-child>
 					</ng-template>
 				</li>
 			</ng-container>

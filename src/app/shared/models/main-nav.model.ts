@@ -1,20 +1,20 @@
-export interface LeftNavChild {
+export interface MainNavChild {
 	title: string;
 	link: string;
-	children?: LeftNavChild[];
+	children?: MainNavChild[];
 	expanded?: boolean;
 	active?: boolean;
 	hasPermission?: boolean;
 	isDictionaryCategory?: boolean;
 }
 
-export interface LeftNavItem {
+export interface MainNavItem {
 	section: string;
 	link?: string;
 	id?: string;
 	icon?: string;
 	svg?: string;
-	children: LeftNavChild[];
+	children: MainNavChild[];
 	active?: boolean;
 	userType?: string;
 	hasPermission?: boolean;

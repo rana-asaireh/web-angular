@@ -27,6 +27,7 @@ export class OffcanvasWrapperComponent implements OnChanges {
 	@ContentChild('footerTemplate') footerTemplateRef!: TemplateRef<any>;
 
 	constructor(private rf: ChangeDetectorRef) {}
+
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.isCanvasOpen) {
 			this.rf.detectChanges();

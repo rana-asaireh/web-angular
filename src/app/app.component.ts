@@ -5,7 +5,7 @@ import { environment } from 'src/environments/environment';
 import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
-import { NgbModalConfig } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModalConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-root',
@@ -19,6 +19,7 @@ export class AppComponent implements OnInit {
 		private route: ActivatedRoute,
 		private phoneInputService: PhoneInputService,
 		private modalConfig: NgbModalConfig,
+		private toolTipConfig: NgbTooltipConfig,
 	) {}
 
 	ngOnInit(): void {
@@ -27,6 +28,7 @@ export class AppComponent implements OnInit {
 		this.loadRecpatchScript();
 		this.checkCountryCodeFromCookies();
 		this.loadModalDefaultConfig();
+		this.loadToolTipConfig();
 	}
 
 	readLanguageFromUrl(): void {
@@ -71,5 +73,12 @@ export class AppComponent implements OnInit {
 
 	loadModalDefaultConfig(): void {
 		this.modalConfig.centered = true;
+	}
+
+	loadToolTipConfig(): void {
+		this.toolTipConfig.placement =
+			this.currentUserService.getCurrentLanguage().toUpperCase() === 'AR' ? 'left' : 'right';
+		// used to make sure the ngToolTip overflow over an element
+		this.toolTipConfig.container = 'body';
 	}
 }
