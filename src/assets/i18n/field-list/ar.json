@@ -1,5 +1,8 @@
 {
     "fields_list": {
+        "candidate_type": "نوع المرشح",
+        "internal": "داخلي",
+        "external": "خارجي",
         "performance_measurement_from": "مقياس الأداء من",
         "performance_measurement_to": "مقياس الأداء إلى",
         "profile_pic": "الصورة الشخصية",
