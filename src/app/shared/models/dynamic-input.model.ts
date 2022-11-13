@@ -37,6 +37,7 @@ export interface DynamicInput {
 	is_hospital?: boolean;
 	isShowMore?: boolean;
 	filterConfig?: FilterConfig;
+	isCard?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -71,6 +72,8 @@ export interface DynamicInputConfigs {
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
 	can_accept_custom_values?: boolean;
+	withCheckboxes?: boolean;
+	closeOnSelect?: boolean;
 	rows?: number;
 	meridian?: boolean;
 	spinners?: boolean;
@@ -81,6 +84,7 @@ export interface DynamicInputConfigs {
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
 	filterStyle?: boolean;
+	isFlat?: boolean;
 }
 
 export interface Validations {

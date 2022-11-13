@@ -16,7 +16,10 @@
 							{{ 'talent_acquisition.inactive' | translate }}
 						</label>
 					</div>
-					<hyr-interview-details [interview]="interview"></hyr-interview-details>
+					<hyr-interview-details
+						[interview]="interview"
+						[stage]="getStageName(interview)"
+					></hyr-interview-details>
 					<div class="row">
 						<div class="d-inline-block">
 							<hyr-button

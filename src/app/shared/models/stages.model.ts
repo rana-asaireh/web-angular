@@ -111,3 +111,21 @@ export interface ActionCategory {
 	createdAt: Date;
 	updatedAt: Date;
 }
+
+export interface StageTemplate {
+	_id?: string;
+	name: string;
+	translations: Translation;
+	deleted?: boolean;
+}
+
+export interface StageTemplateList {
+	docs: StageTemplate[];
+	hasNextPage: boolean;
+	hasPrevPage: boolean;
+	limit: number;
+	page: number;
+	pagingCounter: number;
+	totalDocs: number;
+	totalPages: number;
+}

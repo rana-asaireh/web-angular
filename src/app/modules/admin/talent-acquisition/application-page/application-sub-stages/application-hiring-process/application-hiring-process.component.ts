@@ -3,11 +3,11 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable, Subscription } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -23,7 +23,6 @@ import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
@@ -44,6 +43,7 @@ import {
 	STAGE_ORDER,
 	SUBMISSION_STATUS,
 } from '@shared/constants/stages';
+import { InterviewService } from '../../../services/interview.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -94,7 +94,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isProfileApprovalActionVisible = false;
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
-	msalAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
@@ -106,6 +105,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	assessmentForm: FormGroup = new FormGroup({});
 	activeAssessment?: AssessmentSubmission;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
+	canShareInterview = false;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -117,9 +118,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private checklistActionService: ChecklistActionService,
 		private dynamicDocumentService: DynamicDocumentService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private authService: AuthService,
 		private assessmentService: AssessmentsService,
 		private modal: NgbActiveModal,
+		private interviewService: InterviewService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -197,10 +198,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
-		const currentStageOrder = this.application.current_stage.stage.order;
+		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
-			if (this.stageToView.order < currentStageOrder) {
+			if (this.stageToView.order < currentStage.order && this.stageToView._id !== currentStage._id) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
 			} else {
@@ -301,6 +302,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewsHistory = responseData.docs;
 					if (responseData.docs[0]?.active) {
 						this.activeInterview = responseData.docs[0];
+						if (
+							!this.websiteSettings.interview_evaluation_approval_enabled ||
+							!this.activeInterview?.approvers?.length
+						) {
+							this.canShareInterview = false;
+						} else {
+							this.canShareInterview = this.isAllEvaluationsFilled();
+						}
 						this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
 							this.evaluationResults = data;
 						});
@@ -549,26 +558,29 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		) {
 			const formValue = this.interviewForm.value;
 			if (
+				this.websiteSettings?.zoom_settings?.enabled &&
+				formValue.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
+				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			) {
+				this.interviewService
+					.sendZoomRequest(this.websiteSettings)
+					.subscribe((accessToken: string | undefined) => {
+						if (accessToken) {
+							formValue.access_token = accessToken;
+							this.submitInviteInterview(formValue);
+						}
+					});
+			} else if (
 				this.websiteSettings?.msteams_settings?.enabled &&
 				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 			) {
-				if (this.msalAuthSubscription) {
-					this.msalAuthSubscription.unsubscribe();
-				}
-				this.msalAuthSubscription = this.authService
-					.microsoftAuth(this.websiteSettings.msteams_settings.required_fields.client_id)
-					.subscribe(
-						(response: { accessToken: string }) => {
-							formValue.access_token = response.accessToken;
-							this.submitInviteInterview(formValue);
-						},
-						error => {
-							this.toastService.show(error?.message, {
-								classname: 'bg-danger text-light',
-							});
-						},
-					);
+				this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+					if (response) {
+						formValue.access_token = response.accessToken;
+						this.submitInviteInterview(formValue);
+					}
+				});
 			} else {
 				this.submitInviteInterview(formValue);
 			}
@@ -719,7 +731,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
-			if (this.websiteSettings.interview_evaluation_approval_enabled && this.activeInterview?.approvers?.length) {
+			if (
+				this.websiteSettings.interview_evaluation_approval_enabled &&
+				this.activeInterview?.shared_with_approvers &&
+				this.activeInterview?.approvers?.length
+			) {
 				return !!(
 					this.activeInterview &&
 					this.evaluationResults &&
@@ -728,7 +744,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					)
 				);
 			} else {
-				return !!(this.activeInterview && this.evaluationResults);
+				return !!this.activeInterview && this.isAllEvaluationsFilled();
 			}
 		}
 		return false;
@@ -881,5 +897,34 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			hour: new Date().getHours(),
 			minute: new Date().getMinutes(),
 		});
+	}
+
+	shareWithApprovers(): void {
+		if (this.activeInterview?._id && this.activeInterview?.approvers?.length) {
+			this.talentAcquisitionService.shareInterviewWithApprovers(this.activeInterview?._id).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.interview_shared_with_approvers'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.refreshApplicant.emit({});
+			});
+		}
+	}
+
+	isAllEvaluationsFilled(): boolean {
+		if (this.activeInterview?.evaluation?.length && this.activeInterview?.interviewers?.length) {
+			return (
+				this.activeInterview?.evaluation.filter(
+					(evaluation: Evaluation) =>
+						evaluation.submitted &&
+						this.activeInterview?.interviewers.some(
+							interviewer => interviewer.interviewer._id === evaluation.by?._id,
+						),
+				).length >= this.activeInterview?.interviewers?.length
+			);
+		}
+		return false;
 	}
 }

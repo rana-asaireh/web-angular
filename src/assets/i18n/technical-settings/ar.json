@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "enable_skip_evaluation_question" : "تفعيل القدرة على تخطي سؤال التقييم",
         "uncheck_notify_candidate_checkbox" : "إلغاء تحديد مربع الاختيار إعلام المرشح",
         "enable_visibility_of_organization_structure_units" : "تفعيل إمكانية رؤية وحدات الهيكل",
         "offer_letters_settings" : "إعدادات خطابات العرض",
@@ -93,12 +94,21 @@
         "evaluation_form_score":"علامة نموذج التقييم",
         "company_name":"اسم الشركة",
         "company_website":"موقع الشركة الالكتروني",
+        "interview_evaluation_approval_enabled": "تفعيل الموافقة على التقييمات",
+        "can_fill_evaluation_before_time": "يستطيع ملئ التقييم قبل وقت المقابلة",
         "default_number_of_vacancies":"العدد الافتراضي للوظائف الشاغرة",
+        "zoom_api_link":"زووم لينك Api",
+        "zoom_client_id":"رقم الزووم للعميل",
+        "zoom_secret_id":"رقم الزووم السري",
+        "zoom_enabled":"مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
         "enable_visibility_of_contract_type": "تفعيل نوع العقد",
+        "stage_templates_enabled": "تفعيل قوالب المراحل",
         "hiring_manager_settings":"اعدادات مدير التوظيف",
         "edit_job_on_request":"تفعيل تعديل الوظيفة عند الطلب",
-        "comment_on_request_job":"تفعيل التعليق على الوظيفة عند الطلب "
+        "comment_on_request_job":"تفعيل التعليق على الوظيفة عند الطلب ",
+        "national_id_length":"طول الرقم الوطني",
+        "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء"
     }
 }

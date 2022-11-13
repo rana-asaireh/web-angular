@@ -23,8 +23,10 @@ export class AssessmentsService {
 		return this.http.get<Assessment>(apiPaths.admin.assessments.getById.replace('{id}', id));
 	}
 
-	deleteAssessment(id: string): Observable<Assessment> {
-		return this.http.delete<Assessment>(apiPaths.admin.assessments.delete.replace('{id}', id));
+	deleteAssessment(id: string, restore: boolean): Observable<Assessment> {
+		return this.http.delete<Assessment>(
+			`${apiPaths.admin.assessments.delete.replace('{id}', id)}?_restore=${restore}`,
+		);
 	}
 
 	create(assessment: Assessment): Observable<Assessment> {

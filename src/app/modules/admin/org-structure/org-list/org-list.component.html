@@ -37,7 +37,6 @@
 			</div>
 		</div>
 
-		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
 		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 
 		<div class="row mx-0">
@@ -56,8 +55,12 @@
 							<hyr-button type="btn-outline-primary" icon="create" (clicked)="onEdit(orgItem._id)">
 							</hyr-button>
 						</div>
-						<div class="mx-1" *ngIf="canDelete && !orgItem.deleted">
-							<hyr-button type="btn-outline-primary" icon="delete" (clicked)="deleteModal(orgItem)">
+						<div class="mx-1" *ngIf="canDelete">
+							<hyr-button
+								type="btn-outline-primary"
+								[icon]="!orgItem.deleted ? 'delete' : 'restore'"
+								(clicked)="deleteModal(orgItem)"
+							>
 							</hyr-button>
 						</div>
 					</div>

@@ -27,7 +27,6 @@ export class ModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: this.header || 'others.confirmation',
 		submitLabel: this.submitLabel || 'others.submit',
-		isCloseButtonShown: false,
 		type: 'danger',
 	};
 

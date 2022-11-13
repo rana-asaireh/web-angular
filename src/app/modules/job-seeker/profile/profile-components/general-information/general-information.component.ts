@@ -62,11 +62,11 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 
 	ngOnChanges(): void {
 		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.default);
+		this.getProfileImage();
 	}
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.getProfileImage();
 		this.socialLinks();
 	}
 	openModal(): void {
@@ -79,6 +79,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 			});
+		} else {
+			this.profileImage = null;
 		}
 	}
 	getCv(): void {

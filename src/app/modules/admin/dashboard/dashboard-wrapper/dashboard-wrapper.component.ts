@@ -5,6 +5,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormGroup } from '@angular/forms';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { HIDDEN_FIELDS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -42,6 +44,8 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	decimalPipe = new DecimalPipe('en-Us');
 	searchQuery = '';
 	hiddenFields = HIDDEN_FIELDS;
+	formGroup = new FormGroup({});
+	websiteSettings!: WebsiteSettings;
 	isDestroyed = new Subject();
 
 	constructor(
@@ -57,8 +61,9 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
 	}
 
@@ -230,7 +235,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	mapClicked($event: any): void {
 		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
 	}
-	ngOnDestroy() {
+	ngOnDestroy(): void {
 		this.isDestroyed.next(true);
 		this.isDestroyed.complete();
 	}

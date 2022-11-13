@@ -42,6 +42,7 @@
 				(edit)="openUpdateModal(unit)"
 				[canEdit]="canEdit && !unit.deleted"
 				[canDelete]="canDelete"
+				[canRestore]="canDelete"
 				[deleted]="unit.deleted"
 			></hyr-list-card>
 		</div>

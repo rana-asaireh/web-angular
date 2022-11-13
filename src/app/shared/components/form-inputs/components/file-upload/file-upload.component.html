@@ -64,10 +64,14 @@
 		*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
 		class="files-preview d-flex flex-row"
 	>
-		<div *ngFor="let fileItem of uploader.files" class="drag-preview d-flex flex-row align-items-center">
+		<div
+			*ngFor="let fileItem of uploader.files"
+			[ngClass]="uploader.uploadType === 'single' ? 'w-100' : 'drag-preview'"
+			class="d-flex flex-row align-items-center"
+		>
 			<span class="doc-image d-flex justify-content-centerorder">
 				<svg
-					*ngIf="uploader.accept.includes('image')"
+					*ngIf="uploadedFile.file.type.includes('image')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -80,7 +84,20 @@
 					/>
 				</svg>
 				<svg
-					*ngIf="uploader.accept.includes('pdf')"
+					*ngIf="uploadedFile.file.type.includes('video')"
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					width="32"
+					height="32"
+				>
+					<path fill="none" d="M0 0H24V24H0z" />
+					<path
+						d="M16 4c.552 0 1 .448 1 1v4.2l5.213-3.65c.226-.158.538-.103.697.124.058.084.09.184.09.286v12.08c0 .276-.224.5-.5.5-.103 0-.203-.032-.287-.09L17 14.8V19c0 .552-.448 1-1 1H2c-.552 0-1-.448-1-1V5c0-.552.448-1 1-1h14zm-1 2H3v12h12V6zM9 8l4 4h-3v4H8v-4H5l4-4zm12 .841l-4 2.8v.718l4 2.8V8.84z"
+						fill="rgba(81,81,81,1)"
+					/>
+				</svg>
+				<svg
+					*ngIf="uploadedFile.file.type.includes('pdf')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -93,7 +110,7 @@
 					/>
 				</svg>
 				<svg
-					*ngIf="uploader.accept.includes('doc') || uploader.accept.includes('docx')"
+					*ngIf="uploadedFile.file.type.includes('doc') || uploadedFile.file.type.includes('docx')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -108,8 +125,8 @@
 			</span>
 			<div class="d-flex flex-column flex-grow-1 ml-3">
 				<div class="d-flex flex-row justify-content-between file-name">
-					<span class="fs-14">{{ fileItem.fileName }}</span>
-					<span class="ri-close-fill" (click)="removeFiles()"> </span>
+					<span class="fs-14">{{ truncate(fileItem.fileName, 20) }}</span>
+					<span class="ri-close-fill cursor-pointer" (click)="removeFiles()"> </span>
 				</div>
 				<div class="d-flex flex-row">
 					<ngb-progressbar type="success" [value]="adapter.uploadProgress" class="my-2"> </ngb-progressbar>
@@ -177,7 +194,11 @@
 			{{ 'others.your_files' | translate }}</span
 		>
 		<span class="drag-drop-text drag-drop-hint"
-			>{{ 'others.only' | translate }} JPEG, PNG, Doc, PDF {{ 'others.files_max_size' | translate }}</span
+			>{{ 'others.only' | translate }}
+			<span [title]="uploader.fileExtensions.toString()">{{
+				' ' + truncate(uploader.fileExtensions.toString(), 35)
+			}}</span>
+			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
 		>
 	</div>
 </ng-template>

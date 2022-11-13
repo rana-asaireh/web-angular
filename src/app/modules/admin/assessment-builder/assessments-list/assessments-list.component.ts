@@ -73,22 +73,31 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		this.router.navigate([`admin/assessment-builder/edit/${assessment._id}`]);
 	}
 
-	deleteAssessment(assessment: Assessment): void {
+	deleteAssessment(assessment: Assessment, deleted: boolean): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			'assessment_builder.delete_assessment_confirmation_title',
+			!assessment.deleted
+				? 'assessment_builder.delete_assessment_confirmation_title'
+				: 'assessment_builder.restore_assessment_confirmation_title',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
-			'assessment_builder.delete_assessment_confirmation_body',
+			!assessment.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+			{
+				value: assessment.name,
+			},
 		);
 		modalReference.result
 			.then(() => {
-				this.assessmentService.deleteAssessment(assessment?._id || '').subscribe(() => {
+				this.assessmentService.deleteAssessment(assessment?._id || '', deleted).subscribe(() => {
 					this.toastService.show(
-						this.translateService.instant('assessment_builder.assessment_deleted_successfully'),
+						this.translateService.instant(
+							!assessment.deleted
+								? 'assessment_builder.assessment_deleted_successfully'
+								: 'assessment_builder.assessment_restored_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 						},

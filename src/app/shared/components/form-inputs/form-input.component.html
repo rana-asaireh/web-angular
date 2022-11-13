@@ -1,4 +1,4 @@
-<div class="form-inputs-container" *ngIf="input">
+<div class="form-inputs-container text-left" *ngIf="input">
 	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}
@@ -138,7 +138,10 @@
 			class="invalid-feedback"
 		>
 			{{ input?.key?.split('_')?.join(' ') || '' }}
-			{{ 'validation.should_be_valid_syntax' | translate }}
+			{{
+				input.config?.custom_error_msg || 'validation.should_be_valid_syntax'
+					| translate: { value: input.config?.custom_error_variable }
+			}}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
@@ -157,7 +160,7 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
 			class="invalid-feedback"
 		>
-			{{ input.label | translate }} {{ 'validation.should_more_than' | translate }} {{ input.validation?.min }}
+			{{ input.label | translate }} {{ 'validation.should_be_at_least' | translate }} {{ input.validation?.min }}
 		</div>
 		<div
 			*ngIf="

@@ -61,6 +61,7 @@ export interface HiringOfferModel {
 	offer_letter: OfferLetter;
 	routing_doc: RoutingDoc;
 	offer_letter_content: string;
+	routing_doc_content: string;
 	created_by: CreatedBy;
 	approvers: Approver[];
 	salary_to_be_offered: number;
@@ -71,6 +72,7 @@ export interface HiringOfferModel {
 	offer_file?: string;
 	routing_doc_file?: string;
 	approvers_updated?: boolean;
+	stage?: string;
 }
 export interface HireOfferModel extends Omit<HiringOfferModel, 'approvers'> {
 	approvers: Approvers[];

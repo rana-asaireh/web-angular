@@ -25,7 +25,12 @@
 			<h6 class="ml-3 align-self-end">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		</div>
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
-			<hyr-job-list-item [jobPost]="jobPost" class="d-flex w-100" *ngFor="let jobPost of jobPosts.docs">
+			<hyr-job-list-item
+				[jobPost]="jobPost"
+				[isPublic]="true"
+				class="d-flex w-100"
+				*ngFor="let jobPost of jobPosts.docs"
+			>
 			</hyr-job-list-item>
 		</div>
 		<hyr-no-results-found

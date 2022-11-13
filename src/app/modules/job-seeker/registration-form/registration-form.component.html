@@ -1,39 +1,46 @@
-<div class="d-flex flex-column w-100 p-3" *ngIf="stepsCount">
-	<div class="d-flex justify-content-between">
+<div class="d-flex flex-column w-100 pb-3" *ngIf="stepsCount">
+	<div class="d-flex justify-content-start my-4">
 		<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>
-		<hyr-registration-form-steps-generator
-			[numberOfSteps]="stepsCount"
-			[activeStepNumber]="activeStepNumber"
-		></hyr-registration-form-steps-generator>
 	</div>
-	<div
-		class="d-flex flex-column my-2 p-4 bg-white light-shadow primary-radius"
-		*ngFor="let section of registrationFormStep?.sections; let sectionIndex = index"
-	>
-		<hyr-registration-form-section-form
-			[registrationSection]="section"
-			[formSections]="formSections"
-			[sectionIndex]="sectionIndex"
-			[registrationFormStep]="registrationFormStep"
-			[profileData]="profileData"
-			[sectionsFormArray]="sectionsFormArray"
-			[websiteSettings]="websiteSettings"
-			(uploadStarted)="uploadStarted()"
-			(uploadEnded)="uploadEnded()"
-		></hyr-registration-form-section-form>
-	</div>
-
-	<div class="d-flex">
-		<hyr-button
-			(clicked)="back()"
-			label="others.previous"
-			[disabled]="isSubmitDisabled"
-			*ngIf="activeStepNumber"
-		></hyr-button>
-		<hyr-button
-			(clicked)="submit()"
-			[disabled]="isSubmitDisabled"
-			[label]="stepsCount === activeStepNumber + 1 ? 'others.submit' : 'others.next'"
-		></hyr-button>
+	<div class="d-flex flex-wrap justify-content-between auth-page-wrapper">
+		<div class="col-md-3 px-md-0 pt-3 justify-content-start align-items-start">
+			<hyr-registration-form-steps-generator
+				[numberOfSteps]="stepsCount"
+				[activeStepNumber]="activeStepNumber"
+			></hyr-registration-form-steps-generator>
+		</div>
+		<div class="col-md-9">
+			<div *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
+				<hyr-registration-form-section-form
+					[registrationSection]="section"
+					[formSections]="formSections"
+					[sectionIndex]="sectionIndex"
+					[registrationFormStep]="registrationFormStep"
+					[profileData]="profileData"
+					[sectionsFormArray]="sectionsFormArray"
+					[websiteSettings]="websiteSettings"
+					(uploadStarted)="uploadStarted()"
+					(uploadEnded)="uploadEnded()"
+				></hyr-registration-form-section-form>
+			</div>
+			<div class="d-flex border-top pt-3">
+				<hyr-button
+					class="move-btn"
+					size="btn-lg"
+					type="btn-outline-primary"
+					(clicked)="back()"
+					label="others.previous"
+					[disabled]="isSubmitDisabled"
+					*ngIf="activeStepNumber"
+				></hyr-button>
+				<hyr-button
+					class="px-2 move-btn"
+					size="btn-lg"
+					(clicked)="submit()"
+					[disabled]="isSubmitDisabled"
+					[label]="stepsCount === activeStepNumber + 1 ? 'others.submit' : 'others.next'"
+				></hyr-button>
+			</div>
+		</div>
 	</div>
 </div>

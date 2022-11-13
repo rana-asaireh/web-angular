@@ -16,10 +16,18 @@
 				>
 					<div class="d-flex" *ngIf="shared.length <= 1 && isActionButtonsShown && !actionSubmitted">
 						<hyr-button
+							*ngIf="websiteSettings?.must_view_profile_before_action"
+							classes="btn-outline-primary btn-sm"
+							label="talent_acquisition.view_profile_and_take_action"
+							(clicked)="openCandidateProfileForAccept(application.jobseeker)"
+						></hyr-button>
+						<hyr-button
+							*ngIf="!websiteSettings?.must_view_profile_before_action"
 							label="talent_acquisition.reject"
 							(clicked)="openAcceptRejectModal(false)"
 						></hyr-button>
 						<hyr-button
+							*ngIf="!websiteSettings?.must_view_profile_before_action"
 							label="talent_acquisition.accept"
 							(clicked)="openAcceptRejectModal(true)"
 						></hyr-button>
@@ -31,15 +39,5 @@
 					></hyr-button>
 				</div>
 			</div>
-		</div>
-
-		<ng-template #reasonModal>
-			<hyr-reason-input-modal
-				[enableNotifyCandidate]="false"
-				[config]="modalConfigInput"
-				(confirm)="modalConfirmed({ comment: $event })"
-				(closeModal)="closeModal()"
-			></hyr-reason-input-modal>
-		</ng-template>
-	</ng-template>
-</hyr-primary-card-wrapper>
+		</div> </ng-template
+></hyr-primary-card-wrapper>

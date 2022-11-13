@@ -33,7 +33,7 @@
 				(clicked)="openEvaluationFormModal()"
 			></hyr-button>
 			<hyr-button label="talent_acquisition.view_job_details" (clicked)="redirectToJobDetails()"></hyr-button>
-			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted">
+			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 				<hyr-button
 					label="talent_acquisition.accept"
 					(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"

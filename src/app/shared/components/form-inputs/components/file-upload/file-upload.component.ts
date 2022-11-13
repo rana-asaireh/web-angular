@@ -41,6 +41,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient);
 	environment = environment;
+	uploadedFile: any;
 
 	constructor(
 		public httpClient: HttpClient,
@@ -71,6 +72,11 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			...this.input.config,
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
+		console.log('uploader', this.uploader);
+	}
+
+	truncate(str: string, num: number): string {
+		return str.length > num ? str.slice(0, num - 1) : str;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -106,8 +112,10 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	fileUploaded(data: any): void {
+		this.uploadedFile = data;
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
+		console.log('data', data);
 	}
 
 	validationFailed(validationError: ValidationError): void {

@@ -1,4 +1,4 @@
-<div *ngIf="!isMfaUpdated" class="d-flex flex-wrap justify-content-between align-items-center auth-page">
+<div *ngIf="!isMfaUpdated" class="d-flex flex-wrap justify-content-between align-items-center auth-page-wrapper">
 	<div class="col-md-6 p-2">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
@@ -55,7 +55,7 @@
 	</div>
 </div>
 
-<div class="auth-page" *ngIf="isMfaUpdated">
+<div class="auth-page-wrapper" *ngIf="isMfaUpdated">
 	<hyr-reset-success
 		[isEmailSent]="false"
 		successMsg="reset_multi_factor_authentication.reset_multi_factor_updated_successfully"

@@ -920,13 +920,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
 		);
 	}
+	zoomIntegrationEnabled(): boolean {
+		return (
+			this.websiteSettings?.zoom_settings?.enabled &&
+			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.ZOOM
+		);
+	}
 
 	meetingTypeUpdated(): void {
-		if (!this.msteamsIntegrationEnabled()) {
+		if (!this.msteamsIntegrationEnabled() && !this.zoomIntegrationEnabled()) {
 			this.interviewForm.removeControl(this.meetingLinkSource.key);
 		}
 		if (
-			this.msteamsIntegrationEnabled() &&
+			(this.msteamsIntegrationEnabled() || this.zoomIntegrationEnabled()) &&
 			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewForm.get(this.interviewId.key)?.disable();

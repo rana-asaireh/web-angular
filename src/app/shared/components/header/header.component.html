@@ -6,7 +6,7 @@
 			<div class="d-inline-flex justify-content-end position-relative fs-22 ml-4" *ngIf="isAuthenticated">
 				<div class="notification-button">
 					<hyr-button
-						curve="rounded-circle"
+						[curve]="true"
 						icon="ri-notification-2-line"
 						type="btn-light"
 						(clicked)="notificationPanelShown(!isNotificationPanelShown)"

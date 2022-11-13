@@ -161,7 +161,7 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	addLevel(): void {
-		this.approversSchemas.push(this.approvers);
+		this.approversSchemas.push({ ...this.approvers, answer: [] });
 		this.levels.push(new FormGroup({}));
 
 		this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);

@@ -22,7 +22,6 @@ export class UserCardComponent implements OnInit {
 	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 	ngOnInit(): void {
 		// Todo:: example to be removed
-
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
 			this.user = userData.user;
@@ -44,6 +43,9 @@ export class UserCardComponent implements OnInit {
 					'{file_key}',
 					encodeURIComponent(currentUser.profile_picture),
 				);
+				if (currentUser?.profile_picture !== '' && this.userLogoLoadingError) {
+					this.userLogoLoadingError = false;
+				}
 			}
 		});
 

@@ -36,6 +36,7 @@
 			(delete)="deleteModal(template)"
 			(edit)="onEdit(template._id)"
 			[canDelete]="canDelete"
+			[canRestore]="canDelete"
 			[canEdit]="!template.deleted && canUpdate"
 		></hyr-list-card>
 	</div>

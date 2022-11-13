@@ -23,7 +23,7 @@
 			<div class="col-xs-12 col-lg-6 mb-3">
 				<hyr-form-input [input]="email" [form]="form" id="email"></hyr-form-input>
 			</div>
-			<div class="col-xs-12 col-lg-6 mb-3" *ngIf="showNationalIdInput">
+			<div class="col-xs-12 col-lg-6 mb-3" *ngIf="showNationalIdInput && nationalId">
 				<hyr-form-input [input]="nationalId" [form]="form" id="nationalId"></hyr-form-input>
 			</div>
 		</div>

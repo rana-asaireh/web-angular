@@ -30,6 +30,7 @@
 			[deleted]="form.deleted || false"
 			[canEdit]="canUpdate && !form.deleted"
 			[canDelete]="canDelete"
+			[canRestore]="canDelete"
 		></hyr-list-card>
 	</div>
 	<hyr-pagination
