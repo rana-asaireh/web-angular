@@ -14,7 +14,7 @@ export class FiltersV2Component {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
-	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
+	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 
 	constructor(private filtersV2Service: FiltersV2Service) {}
 
