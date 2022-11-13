@@ -11,7 +11,7 @@ export interface Comment {
 	team_feeds: boolean;
 	_id: string;
 	by: By;
-	comment: string;
+	comment: string[];
 	at: Date;
 	reason?: string;
 	caused_by?: string;
