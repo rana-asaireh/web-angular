@@ -63,6 +63,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (this.searchData) {
 			this.formatFilter();
 		}
+
+		console.log(this.formGroup);
 	}
 
 	ngOnDestroy(): void {
@@ -226,4 +228,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		});
 		filterInput.keyReference = Math.random();
 	}
+
+	// orgStructureLevels(): void {
+	// 	const orgStructure = this.formGroup.controls?.org_structure;
+	// 	if(orgStructure){
+	// 		orgStructure.value.forEach((orgId: string) => {
+	// 			this.orgStructureService.getItem(orgId).subscribe((org: OrgStructure) => {
+
+	// 			})
+	// 		})
+	// 	}
+	// }
 }
