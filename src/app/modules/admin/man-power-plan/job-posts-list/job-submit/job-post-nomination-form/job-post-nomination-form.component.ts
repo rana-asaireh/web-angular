@@ -68,7 +68,6 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				disableDeleteButton: false,
 				showPreviewContainer: true,
 			},
-			validation: { required: true },
 		}),
 	];
 
