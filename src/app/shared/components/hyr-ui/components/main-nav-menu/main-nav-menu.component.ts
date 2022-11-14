@@ -5,7 +5,7 @@ import { removeNonWord, sentenceCase } from '@shared/utilities/string';
 import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { MainNavItem } from '@shared/models/main-nav.model';
 import { USER_TYPES } from '@shared/constants/users';
-import { MainSideNavService } from '@shared/components/main-side-nav/main-side-nav.service';
+import { MainNavMenuService } from './main-nav-menu.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-main-nav-menu',
@@ -20,11 +20,11 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	isMenuCollapsed = true;
 	isCollapsed = false;
 	userType = '';
-	showLeftSideBar = false;
+	showMainSideBar = false;
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
 	constructor(
-		private leftNavService: MainSideNavService,
+		private mainNavService: MainNavMenuService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
@@ -37,18 +37,11 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.ref.detectChanges();
 	}
 	ngOnInit(): void {
-		// get leftNavSections first so that the user is not blocked from navigation
-		this.getLeftNavSections([]);
+		// get MainNavSections first so that the user is not blocked from navigation
+		this.getMainNavSections([]);
 		// check if loading dictionary categories is needed
-		this.userType = this.currentUserService.getUserType();
-		if (this.userType === this.userTypes.ADMIN) {
-			this.dictionaryService.getCategories().subscribe((categories: string[]) => {
-				const parsedCategories = categories.map(category => {
-					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
-				});
-				this.getLeftNavSections(parsedCategories);
-			});
-		}
+		this.canShowCategories();
+
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
@@ -58,18 +51,18 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 				}
 			}
 		});
-		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
+		this.mainNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
 			this.dictionaryService.getCategories().subscribe((categories: string[]) => {
 				const parsedCategories = categories.map(category => {
 					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
 				});
-				this.getLeftNavSections(parsedCategories);
+				this.getMainNavSections(parsedCategories);
 			});
 		});
 
 		// get user type
-		this.leftNavService.displayLeftNav$.subscribe((showLeftSideBar: boolean) => {
-			this.showLeftSideBar = showLeftSideBar;
+		this.mainNavService.displayMainNav$.subscribe((showLeftSideBar: boolean) => {
+			this.showMainSideBar = showLeftSideBar;
 		});
 	}
 
@@ -83,14 +76,14 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		localStorage.setItem('navbarStatus', this.isCollapsed.toString());
 	}
 
-	getLeftNavSections(
+	getMainNavSections(
 		dictionaryCategories: {
 			link: string;
 			title: string;
 		}[],
 	): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.mainNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories, settings);
+			this.mainNavSections = this.mainNavService.getMainNavSections(dictionaryCategories, settings);
 			const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
 			if (activeSection) {
 				this.activeSection = activeSection;
@@ -101,8 +94,8 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	getSelectedSection(leftNav: any, currentRout: string): any {
-		return leftNav.find((section: MainNavItem) => {
+	getSelectedSection(MainNav: any, currentRout: string): any {
+		return MainNav.find((section: MainNavItem) => {
 			if (section.link && currentRout.includes(section?.link)) {
 				return true;
 			} else if (section.children && section.children.length) {
@@ -145,8 +138,21 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	logout(): void {
 		this.currentUserService.logoutAndRedirect();
 	}
+
 	toggleSlider(): void {
 		const slider = document.getElementById('slider');
 		slider?.classList.toggle('open');
+	}
+
+	canShowCategories(): void {
+		this.userType = this.currentUserService.getUserType();
+		if (this.userType === this.userTypes.ADMIN) {
+			this.dictionaryService.getCategories().subscribe((categories: string[]) => {
+				const parsedCategories = categories.map(category => {
+					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
+				});
+				this.getMainNavSections(parsedCategories);
+			});
+		}
 	}
 }

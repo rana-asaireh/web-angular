@@ -11,16 +11,16 @@ import { EXPORTABLE_FIELD_TYPE } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
-export class MainSideNavService {
-	showLeftNav = false;
-	private triggerShowLeftNavSubject: Subject<boolean> = new Subject();
+export class MainNavMenuService {
+	showMainNav = false;
+	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
 
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
 	dictionaryCategories: string[] = [];
-	getLeftNavSections(
+	getMainNavSections(
 		dictionaryCategories: {
 			link: string;
 			title: string;
@@ -778,11 +778,11 @@ export class MainSideNavService {
 		this.reloadDictionaryCategoriesEvent.emit();
 	}
 
-	triggerLeftNavDisplay(): void {
-		this.showLeftNav = !this.showLeftNav;
-		this.triggerShowLeftNavSubject.next(this.showLeftNav);
+	triggerMainNavDisplay(): void {
+		this.showMainNav = !this.showMainNav;
+		this.triggerShowMainNavSubject.next(this.showMainNav);
 	}
-	get displayLeftNav$(): Observable<boolean> {
-		return this.triggerShowLeftNavSubject.asObservable().pipe(distinctUntilChanged());
+	get displayMainNav$(): Observable<boolean> {
+		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());
 	}
 }

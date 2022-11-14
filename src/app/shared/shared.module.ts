@@ -32,8 +32,7 @@ import {
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { HeaderComponent } from './components/header/header.component';
-import { MainSideNavChildComponent } from './components/main-side-nav/main-side-nav-child/main-side-nav-child.component';
-import { MainSideNavComponent } from './components/main-side-nav/main-side-nav.component';
+import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
 import { LettersSelectorComponent } from './components/letters-selector/letters-selector.component';
 import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
@@ -134,10 +133,9 @@ const components = [
 	UserCardComponent,
 	FooterComponent,
 	FullNamePipe,
-	MainSideNavComponent,
 	FileUploadComponent,
 	CounterComponent,
-	MainSideNavChildComponent,
+	MainNavMenuChildComponent,
 	SearchBarComponent,
 	PhoneInputComponent,
 	ListCardComponent,
