@@ -89,7 +89,7 @@ export class CandidateProfileComponent implements OnInit {
 			});
 			this.closeModal();
 		});
-		this.loadCandidateData(this.route.snapshot.params.id);
+		this.loadCandidateData(this.profile._id);
 	}
 
 	closeModal(): void {
