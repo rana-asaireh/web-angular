@@ -88,8 +88,8 @@ export class CandidateProfileComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.closeModal();
+			this.loadCandidateData(this.profile._id);
 		});
-		this.loadCandidateData(this.profile._id);
 	}
 
 	closeModal(): void {
