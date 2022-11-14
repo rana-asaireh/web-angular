@@ -48,6 +48,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
+	ORG_STRUCTURE_LEVELS = 'org_structure_levels';
 
 	constructor(
 		public filtersV2Service: FiltersV2Service,
@@ -63,8 +64,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (this.searchData) {
 			this.formatFilter();
 		}
-
-		console.log(this.formGroup);
 	}
 
 	ngOnDestroy(): void {
@@ -91,6 +90,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
+					}
+					if (
+						filterInput.key === this.ORG_STRUCTURE_LEVELS &&
+						this.searchData?.aggregations[this.ORG_STRUCTURE_LEVELS].buckets.length
+					) {
+						filterInput.isHidden = false;
 					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
@@ -228,15 +233,4 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		});
 		filterInput.keyReference = Math.random();
 	}
-
-	// orgStructureLevels(): void {
-	// 	const orgStructure = this.formGroup.controls?.org_structure;
-	// 	if(orgStructure){
-	// 		orgStructure.value.forEach((orgId: string) => {
-	// 			this.orgStructureService.getItem(orgId).subscribe((org: OrgStructure) => {
-
-	// 			})
-	// 		})
-	// 	}
-	// }
 }
