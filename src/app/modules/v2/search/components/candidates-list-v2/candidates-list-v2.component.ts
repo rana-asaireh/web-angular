@@ -10,7 +10,7 @@ import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constan
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -112,7 +112,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	}
 
 	addTags(event: any, candidate: JobSeeker): void {
-		if (event.tags.length && !event.tags[0].label) {
+		if (event.tags.length && typeof event.tags[0] === 'string') {
 			event.tags = event.tags.map((tag: string) => {
 				return { label: tag };
 			});
@@ -125,7 +125,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
 	}

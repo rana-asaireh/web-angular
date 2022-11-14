@@ -21,6 +21,10 @@ export class TagsModalComponent implements OnInit {
 	tags: InputBase<string> | undefined;
 
 	ngOnInit(): void {
+		this.initTagsInput();
+	}
+
+	initTagsInput(): void {
 		this.tagsService.get().subscribe(tags => {
 			this.tags = new Dropdown({
 				key: 'tags',
