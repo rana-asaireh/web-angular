@@ -339,8 +339,9 @@ export class ListComponent implements OnInit {
 
 								//load data from the previous page if the deleted element was the last one in the current page
 								if (
+									this.pagination.page > 1 &&
 									this.pagination.collectionSize ===
-									this.pagination.pageSize * this.pagination.page - 9
+										this.pagination.pageSize * this.pagination.page - (this.pagination.pageSize - 1)
 								) {
 									this.pagination.page = this.pagination.page - 1;
 								}
