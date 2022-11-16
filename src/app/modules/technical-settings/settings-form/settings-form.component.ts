@@ -631,6 +631,21 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	numberOfDecimalsDigitsForBenefits: DynamicInput = {
+		key: 'number_of_decimals_digits_for_benefits',
+		label: 'technical_settings.number_of_decimals_digits_for_benefits',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+			max: 50,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -787,7 +802,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.must_view_profile_before_action = websiteSettings.must_view_profile_before_action;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
+			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
+			this.numberOfDecimalsDigitsForBenefits.answer = [
+				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
+			];
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -987,6 +1006,9 @@ export class SettingsFormComponent implements OnInit {
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
+				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
+					? this.formGroup.value.number_of_decimals_digits_for_benefits
+					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {

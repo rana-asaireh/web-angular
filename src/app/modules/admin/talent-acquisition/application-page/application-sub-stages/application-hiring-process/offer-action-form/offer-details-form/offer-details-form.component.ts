@@ -67,6 +67,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() isGenerateNewOfferDisabled = true;
 	@Input() isGeneratingNewOfferLabel = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
+	numberOfDecimalDigits!: number;
 	editorConfig = {
 		readOnly: false,
 		allowedContent: true,
@@ -384,6 +385,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				console.log(data);
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -448,7 +450,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			benefits.forEach((benefit: any) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
                         <td ${this.cellBorder}> ${
-					benefit.value ? parseFloat(benefit?.value).toFixed(2) + ' ' + this.generatedCurrency : ''
+					benefit.value
+						? parseFloat(benefit?.value).toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency
+						: ''
 				}
                     </td>
                      `;
@@ -459,7 +463,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					yearlyBenefits = `
                         <td ${this.cellBorder}> ${
 						benefit.value
-							? parseFloat(String(benefit?.value * 12)).toFixed(2) + ' ' + this.generatedCurrency
+							? parseFloat(String(benefit?.value * 12)).toFixed(this.numberOfDecimalDigits) +
+							  ' ' +
+							  this.generatedCurrency
 							: ''
 					}
                     </td>`;
@@ -477,14 +483,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						const subBenefit = `<tr>
                         <td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>  <td ${
 							this.cellBorder
-						}>${parseFloat(info?.value).toFixed(2)} ${this.generatedCurrency}</td>
+						}>${parseFloat(info?.value).toFixed(this.numberOfDecimalDigits)} ${this.generatedCurrency}</td>
                         `;
 						let yearlySubBenefit = '';
 						// show sub yearly Benefits
 						if (this.formGroup.value.showYearlyBenefits) {
 							yearlySubBenefit = `<td ${this.cellBorder} style="font-weight: bold;"><strong>${parseFloat(
 								String(info?.value * 12),
-							).toFixed(2)} ${this.generatedCurrency}</strong></td>`;
+							).toFixed(this.numberOfDecimalDigits)} ${this.generatedCurrency}</strong></td>`;
 						}
 						this.benefitsList +=
 							subBenefit +
@@ -501,14 +507,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					'settings.offer_settings.salary_to_be_offered_en',
 				)}</strong></td>
                 <td ${this.cellBorder}><strong>${
-					this.totalBenefitsValue.toFixed(2) + ' ' + this.generatedCurrency
+					this.totalBenefitsValue.toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency
 				}</strong></td> `;
 
 				let totalYearlyBenefits = '';
 				// show total yearly Benefits
 				if (this.formGroup.value.showYearlyBenefits) {
 					totalYearlyBenefits = ` <td ${this.cellBorder}><strong>${
-						(this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.generatedCurrency
+						(this.totalBenefitsValue * 12).toFixed(this.numberOfDecimalDigits) +
+						' ' +
+						this.generatedCurrency
 					}</strong></td>`;
 				}
 
@@ -612,8 +620,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettings = settings;
+			this.numberOfDecimalDigits = settings.number_of_decimals_digits_for_benefits;
 		});
 	}
 
@@ -774,11 +783,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
-				value: this.totalBenefitsValue.toFixed(2) + ' ' + this.generatedCurrency,
+				value: this.totalBenefitsValue.toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency,
 			},
 			{
 				name: '${Yearly_Salary}',
-				value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.generatedCurrency,
+				value:
+					(this.totalBenefitsValue * 12).toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency,
 			},
 			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },

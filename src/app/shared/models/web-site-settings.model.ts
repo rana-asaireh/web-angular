@@ -79,6 +79,7 @@ export interface WebsiteSettings {
 	edit_job_on_request: boolean;
 	national_id_length: number;
 	must_view_profile_before_action: boolean;
+	number_of_decimals_digits_for_benefits: number;
 }
 
 export interface WebsiteSettingsDefaultValues {
