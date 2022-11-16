@@ -91,12 +91,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
-					if (
-						filterInput.key === this.ORG_STRUCTURE_LEVELS &&
-						this.searchData?.aggregations[this.ORG_STRUCTURE_LEVELS].buckets.length
-					) {
-						filterInput.isHidden = false;
-					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 					filterInput.isShowMore = false;
@@ -120,6 +114,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
 					filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 				});
+				if (
+					filterInput.key === this.ORG_STRUCTURE_LEVELS &&
+					this.searchData?.aggregations[this.ORG_STRUCTURE_LEVELS].value?.buckets?.length
+				) {
+					filterInput.isHidden = false;
+				}
 			} else if (
 				aggregation.value &&
 				(filterInput.type === this.INPUTS_TYPES.DATE ||
