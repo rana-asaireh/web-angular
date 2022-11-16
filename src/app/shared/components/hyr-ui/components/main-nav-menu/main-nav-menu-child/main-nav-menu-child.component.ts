@@ -1,31 +1,35 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import { LeftNavChild, LeftNavItem } from '@shared/models/left-nav.model';
+import { MainNavChild, MainNavItem } from '@shared/models/main-nav.model';
 
 @Component({
-	selector: 'hyr-left-nav-child',
-	templateUrl: './left-nav-child.component.html',
-	styleUrls: ['./left-nav-child.component.scss'],
+	selector: 'hyr-main-nav-menu-child',
+	templateUrl: './main-nav-menu-child.component.html',
+	styleUrls: ['./main-nav-menu-child.component.scss'],
 })
-export class LeftNavChildComponent implements OnInit {
-	@Input() section: LeftNavItem | LeftNavChild | null = null;
+export class MainNavMenuChildComponent implements OnInit {
+	@Input() section: MainNavItem | MainNavChild | null = null;
+	@Input() isSubChild = false;
 	@Output() clicked = new EventEmitter();
+	activeChild: MainNavItem | MainNavChild | null = null;
+
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
 
-	isWithChildren(child: LeftNavChild): boolean {
+	isWithChildren(child: MainNavChild): boolean {
 		return !!(child.children && child.children.length);
 	}
-	toggleChild($event: MouseEvent, child: LeftNavChild): void {
+	toggleChild($event: MouseEvent, child: MainNavChild): void {
 		$event.stopPropagation();
+		this.activeChild = child;
 		if (child.children && child.children.length) {
 			$event.preventDefault();
 			child.expanded = !child.expanded;
 		}
 	}
 
-	isActiveChild(child: LeftNavChild): boolean {
+	isActiveChild(child: MainNavChild): boolean {
 		return child.link === this.router.url /*  || this.thereIsActiveChild(child) */;
 	}
 

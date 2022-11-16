@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LeftNavChildComponent } from './left-nav-child.component';
+import { MainNavMenuComponent } from './main-nav-menu.component';
 
-describe('LeftNavChildComponent', () => {
-	let component: LeftNavChildComponent;
-	let fixture: ComponentFixture<LeftNavChildComponent>;
+describe('MainNavMenuComponent', () => {
+	let component: MainNavMenuComponent;
+	let fixture: ComponentFixture<MainNavMenuComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [LeftNavChildComponent],
+			declarations: [MainNavMenuComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(LeftNavChildComponent);
+		fixture = TestBed.createComponent(MainNavMenuComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

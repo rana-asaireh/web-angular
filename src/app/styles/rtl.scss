@@ -12,19 +12,40 @@
 			.pr-#{$breakPoint}-#{$index},
 			.pr-#{$index} {
 				padding-left: map-get($spacers, $index) !important;
+				padding-right: 0px !important;
 			}
 			.pl-#{$breakPoint}-#{$index},
 			.pl-#{$index} {
 				padding-right: map-get($spacers, $index) !important;
+				padding-left: 0px !important;
 			}
 			.mr-#{$breakPoint}-#{$index},
 			.mr-#{$index} {
 				margin-left: map-get($spacers, $index) !important;
+				margin-right: 0px !important;
 			}
 			.ml-#{$breakPoint}-#{$index},
 			.ml-#{$index} {
 				margin-right: map-get($spacers, $index) !important;
+				margin-left: 0px !important;
 			}
 		}
+	}
+
+	.border-right {
+		border-left: 1px solid $border-color !important;
+		border-right: inherit !important;
+	}
+	.border-left {
+		border-right: 1px solid $border-color !important;
+		border-left: inherit !important;
+	}
+	.left-0 {
+		left: initial;
+		right: 0;
+	}
+	.right-0 {
+		right: initial;
+		left: 0;
 	}
 }

@@ -32,8 +32,7 @@ import {
 } from './components/form-inputs';
 import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { HeaderComponent } from './components/header/header.component';
-import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left-nav-child.component';
-import { LeftNavComponent } from './components/left-nav/left-nav.component';
+import { MainNavMenuChildComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu-child/main-nav-menu-child.component';
 import { LettersSelectorComponent } from './components/letters-selector/letters-selector.component';
 import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
@@ -102,6 +101,7 @@ import { PaginationComponent } from './components/hyr-ui/components/pagination/p
 import { PrimarySpinnerComponent } from './components/hyr-ui/components/primary-spinner/primary-spinner.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { OffcanvasWrapperComponent } from './components/hyr-ui/components/offcanvas-wrapper/offcanvas-wrapper.component';
+import { MainNavMenuComponent } from './components/hyr-ui/components/main-nav-menu/main-nav-menu.component';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { ExpiryDateModalComponent } from './components/expiry-date-modal/expiry-date-modal.component';
 import { secondaryStepperComponent } from './components/hyr-ui/components/secondary-stepper/secondary-stepper.component';
@@ -133,10 +133,9 @@ const components = [
 	UserCardComponent,
 	FooterComponent,
 	FullNamePipe,
-	LeftNavComponent,
 	FileUploadComponent,
 	CounterComponent,
-	LeftNavChildComponent,
+	MainNavMenuChildComponent,
 	SearchBarComponent,
 	PhoneInputComponent,
 	ListCardComponent,
@@ -195,6 +194,7 @@ const components = [
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
 	OffcanvasWrapperComponent,
+	MainNavMenuComponent,
 	JobActionsComponent,
 	ExpiryDateModalComponent,
 	ActionsSheetModalComponent,

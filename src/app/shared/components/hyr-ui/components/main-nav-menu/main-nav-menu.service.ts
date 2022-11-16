@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
-import { LeftNavItem } from '@shared/models/left-nav.model';
+import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
@@ -11,28 +11,28 @@ import { EXPORTABLE_FIELD_TYPE } from '@shared/constants/general';
 @Injectable({
 	providedIn: 'root',
 })
-export class LeftNavService {
-	showLeftNav = false;
-	private triggerShowLeftNavSubject: Subject<boolean> = new Subject();
+export class MainNavMenuService {
+	showMainNav = false;
+	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
 
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
 	dictionaryCategories: string[] = [];
-	getLeftNavSections(
+	getMainNavSections(
 		dictionaryCategories: {
 			link: string;
 			title: string;
 		}[],
 		websiteSettings: WebsiteSettings,
-	): LeftNavItem[] {
+	): MainNavItem[] {
 		return [
 			{
 				section: 'dashboard',
 				title: 'dashboard.dashboard',
 				id: '1',
-				icon: '<span class="material-icons">insert_chart_outlined</span>',
+				icon: 'ri-dashboard-3-fill',
 				children: [],
 				link: '/admin/dashboard',
 				userType: USER_TYPES.ADMIN,
@@ -44,9 +44,72 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '2',
-				icon: '<span class="material-icons">business_center</span>',
-				children: [],
-				link: '/admin/man-power-plan',
+				icon: 'ri-briefcase-4-fill',
+				link: '/admin/man-power-plan/budget-vacancies',
+				children: [
+					{
+						title: 'fields_list.budget_vacancies',
+						link: '/admin/man-power-plan/budget-vacancies',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+					},
+					{
+						title: 'fields_list.jobs_requisitions',
+						link: '/admin/man-power-plan/jobs-requisitions',
+						hasPermission:
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+					},
+					{
+						title: 'fields_list.published_jobs',
+						link: '/admin/man-power-plan/published-jobs',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+					},
+					{
+						title: 'fields_list.interviews',
+						link: '/admin/man-power-plan/interviews',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+							this.currentUserService.isSuperAdmin(),
+					},
+					{
+						title: 'fields_list.shared_profiles',
+						link: '/admin/man-power-plan/shared-profiles',
+						hasPermission:
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+								this.currentUserService.getUserData().user.can_receive_applicant) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+					},
+					{
+						title: 'fields_list.shared_offers',
+						link: '/admin/man-power-plan/shared-offers',
+						hasPermission:
+							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+								this.currentUserService.getUserData().user.can_receive_applicant) ||
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+					},
+					{
+						title: 'fields_list.shared_applicants',
+						link: '/admin/man-power-plan/shared-applicants',
+						hasPermission:
+							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+							this.currentUserService.isSuperAdmin(),
+					},
+				],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -60,7 +123,7 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'others.profile',
 				id: '3',
-				icon: '<span class="material-icons">person_outline</span>',
+				icon: 'ri-user-fill',
 				children: [],
 				link: '/job-seeker/profile',
 				userType: USER_TYPES.JOB_SEEKER,
@@ -70,8 +133,24 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '4',
-				icon: '<span class="material-icons">business_center</span>',
-				children: [],
+				icon: 'ri-briefcase-4-fill',
+				children: [
+					{
+						title: 'job_seeker.all_jobs',
+						link: '/job-seeker/jobs',
+						hasPermission: true,
+					},
+					{
+						title: 'job_seeker.my_jobs',
+						link: '/job-seeker/jobs/my-jobs',
+						hasPermission: true,
+					},
+					{
+						title: 'job_seeker.suggested_jobs',
+						link: '/job-seeker/jobs/suggested-jobs',
+						hasPermission: true,
+					},
+				],
 				link: '/job-seeker/jobs',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
@@ -80,7 +159,7 @@ export class LeftNavService {
 				section: 'settings',
 				title: 'others.settings',
 				id: '5',
-				icon: '<span class="material-icons">settings</span>',
+				icon: 'ri-settings-fill',
 				children: [],
 				link: '/user-settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
@@ -90,7 +169,7 @@ export class LeftNavService {
 				section: 'folders',
 				title: 'talent_acquisition.folders',
 				id: '6',
-				icon: '<span class="material-icons">folder</span>',
+				icon: 'ri-folder-3-fill',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -100,9 +179,9 @@ export class LeftNavService {
 				section: 'agency',
 				title: 'agency.agencies',
 				id: '7',
-				icon: '<span class="material-icons">business</span>',
+				icon: 'ri-building-2-fill',
 				children: [],
-				link: '/admin/agency/list',
+				link: '/admin/ /list',
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
@@ -110,7 +189,7 @@ export class LeftNavService {
 				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
-				icon: '<span class="icomoon-candidates"></span>',
+				icon: 'ri-user-2-fill',
 				children: [],
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
@@ -122,7 +201,7 @@ export class LeftNavService {
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
-				icon: '<span class="material-icons">settings</span>',
+				icon: 'ri-settings-fill',
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
@@ -343,11 +422,6 @@ export class LeftNavService {
 										title: 'settings.dropdown_values.hospitals',
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,
-									},
-									{
-										title: 'settings.dropdown_values.contract_types',
-										link: '/admin/dropdown-values/job-post/contract-types',
-										hasPermission: websiteSettings.enable_contract_type,
 									},
 								],
 							},
@@ -600,7 +674,7 @@ export class LeftNavService {
 				section: 'settings',
 				title: 'technical_settings.website_settings',
 				id: '11',
-				icon: '<span class="material-icons">add_task</span>',
+				icon: 'ri-tools-fill',
 				children: [],
 				link: '/system-admin/website-settings',
 				userType: USER_TYPES.SYSTEM,
@@ -610,7 +684,7 @@ export class LeftNavService {
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',
-				icon: '<span class="material-icons">auto_fix_high</span>',
+				icon: 'ri-file-edit-fill',
 				children: [],
 				link: '/system-admin/landing',
 				userType: USER_TYPES.SYSTEM,
@@ -620,7 +694,7 @@ export class LeftNavService {
 				section: 'sms-settings',
 				title: 'technical_settings.sms_settings',
 				id: '13',
-				icon: '<span class="material-icons-outlined">sms</span>',
+				icon: 'ri-chat-1-fill',
 				children: [],
 				link: '/system-admin/sms-settings',
 				userType: USER_TYPES.SYSTEM,
@@ -630,7 +704,7 @@ export class LeftNavService {
 				section: 'login-providers',
 				title: 'technical_settings.login_providers.login_providers',
 				id: '14',
-				icon: '<span class="material-icons-outlined">input</span>',
+				icon: 'ri-login-box-fill',
 				children: [],
 				link: '/system-admin/login-providers',
 				userType: USER_TYPES.SYSTEM,
@@ -641,7 +715,7 @@ export class LeftNavService {
 				id: '15',
 				userType: USER_TYPES.SYSTEM,
 				title: 'settings.form_builder.reg_form_builder',
-				icon: '<span class="material-icons-outlined">app_registration </span>',
+				icon: 'ri-edit-box-fill',
 				link: '',
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 				children: [
@@ -657,6 +731,46 @@ export class LeftNavService {
 					},
 				],
 			},
+			{
+				section: 'shared_jobs',
+				title: 'agency.shared_jobs',
+				id: '16',
+				icon: 'ri-briefcase-4-fill',
+				children: [],
+				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-jobs`,
+				userType: USER_TYPES.AGENCY,
+				hasPermission: true,
+			},
+			{
+				section: 'shared_applications',
+				title: 'agency.shared_applications',
+				id: '17',
+				icon: 'ri-todo-fill',
+				children: [],
+				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-applications`,
+				userType: USER_TYPES.AGENCY,
+				hasPermission: true,
+			},
+			{
+				section: 'employess',
+				title: 'agency.employees.employees',
+				id: '18',
+				icon: 'ri-group-fill',
+				children: [],
+				link: `agency-details/${this.currentUserService.getUserData().user._id}/employees`,
+				userType: USER_TYPES.AGENCY,
+				hasPermission: true,
+			},
+			{
+				section: 'shared_documents',
+				title: 'agency.shared_documents',
+				id: '19',
+				icon: 'ri-file-word-2-fill',
+				children: [],
+				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-documents`,
+				userType: USER_TYPES.AGENCY,
+				hasPermission: true,
+			},
 		];
 	}
 
@@ -664,11 +778,11 @@ export class LeftNavService {
 		this.reloadDictionaryCategoriesEvent.emit();
 	}
 
-	triggerLeftNavDisplay(): void {
-		this.showLeftNav = !this.showLeftNav;
-		this.triggerShowLeftNavSubject.next(this.showLeftNav);
+	triggerMainNavDisplay(): void {
+		this.showMainNav = !this.showMainNav;
+		this.triggerShowMainNavSubject.next(this.showMainNav);
 	}
-	get displayLeftNav$(): Observable<boolean> {
-		return this.triggerShowLeftNavSubject.asObservable().pipe(distinctUntilChanged());
+	get displayMainNav$(): Observable<boolean> {
+		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());
 	}
 }

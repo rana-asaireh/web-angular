@@ -1,4 +1,14 @@
-import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	ContentChild,
+	EventEmitter,
+	Input,
+	OnChanges,
+	Output,
+	SimpleChanges,
+	TemplateRef,
+} from '@angular/core';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { canvasSize } from '@shared/models/ui.model';
 
@@ -7,7 +17,7 @@ import { canvasSize } from '@shared/models/ui.model';
 	templateUrl: './offcanvas-wrapper.component.html',
 	styleUrls: ['./offcanvas-wrapper.component.scss'],
 })
-export class OffcanvasWrapperComponent {
+export class OffcanvasWrapperComponent implements OnChanges {
 	@Input() offcanvasSchema!: OffcanvasWrapper;
 	@Input() isCanvasOpen!: boolean;
 	@Input() size: canvasSize = 'canvas-sm';
@@ -16,7 +26,13 @@ export class OffcanvasWrapperComponent {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	@ContentChild('footerTemplate') footerTemplateRef!: TemplateRef<any>;
 
-	constructor() {}
+	constructor(private rf: ChangeDetectorRef) {}
+
+	ngOnChanges(change: SimpleChanges): void {
+		if (change.isCanvasOpen) {
+			this.rf.detectChanges();
+		}
+	}
 
 	clicked($event: MouseEvent): void {
 		if (($event.target as HTMLElement)?.classList.contains('offcanvas-container')) {

@@ -1,0 +1,11 @@
+.sub-item {
+	color: var(--heading);
+	opacity: 0.5;
+}
+
+.active-link,
+.active-child,
+.active-child:hover {
+	color: var(--primary) !important;
+	opacity: 1 !important;
+}

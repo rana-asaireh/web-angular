@@ -1,5 +1,5 @@
 <div class="d-flex bg-white justify-content-between flex-wrap">
-	<div class="col-sm-4">
+	<div class="col-12 col-md-4">
 		<div class="d-flex flex-column heading-color fs-16 mb-3" *ngIf="jobPost?.basic_details?.requisition_type">
 			<span class="font-weight-bold">{{ 'man_power_plan.requisition_type' | translate }}</span>
 			<span>{{ 'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate }}</span>
@@ -8,7 +8,7 @@
 		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
 	</div>
 
-	<div class="col-8 justify-content-end">
+	<div class="col-12 col-md-8 justify-content-end">
 		<div class="d-flex flex-column justify-content-end align-items-end mb-3 mt-2">
 			<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
 			<span class="text-danger" *ngIf="!status; else pending">

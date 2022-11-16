@@ -73,7 +73,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.numberOfVacanciesCardInfoSchema = {
-			label: 'man_power_plan.no_of_total_budgeted_vacancies',
+			label: 'man_power_plan.total_budgeted_vacancies',
 			value: this.jobPost.basic_details.number_of_vacancies,
 		};
 		this.numberOfClosedVacanciesCardInfoSchema = {
