@@ -47,6 +47,7 @@ export class JobPostImportModalComponent implements OnInit {
 	bulkJobPosts!: FileUpload;
 	jobsList: any[] = [];
 	errorsList: any[] = [];
+	loading = false;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -99,6 +100,7 @@ export class JobPostImportModalComponent implements OnInit {
 	}
 
 	validateJobPostsFile(file: File): Observable<boolean> {
+		this.loading = true;
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
@@ -123,6 +125,7 @@ export class JobPostImportModalComponent implements OnInit {
 										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
+								this.loading = false;
 							}
 						} else {
 							header = row;
