@@ -1,8 +1,11 @@
-<div class="d-flex flex-column fs-16 mb-3">
+<div class="d-flex flex-column fs-16 mb-3 text-left">
 	<span class="text-primary font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
 	<span class="heading-color">{{ jobPost?.basic_details?.org_structure?.name }}</span>
 </div>
-<div class="d-flex flex-column heading-color fs-16 mb-3" *ngIf="jobPost?.basic_details?.org_structure_units?.length">
+<div
+	class="d-flex flex-column heading-color fs-16 mb-3 text-left"
+	*ngIf="jobPost?.basic_details?.org_structure_units?.length"
+>
 	<span class="font-weight-bold">{{ 'man_power_plan.units' | translate }}</span>
 	<div class="d-flex flex-wrap">
 		<span *ngFor="let unit of jobPost?.basic_details?.org_structure_units; let index = index">
@@ -12,6 +15,7 @@
 							unit.translations?.[lang].name) ||
 							unit.name
 
+
 			}}<span *ngIf="index !== jobPost?.basic_details?.org_structure_units?.length! - 1" class="mr-1">,</span>
 		</span>
 	</div>
@@ -20,7 +24,7 @@
 	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
 	class="border-bottom"
 ></div>
-<div class="pt-2" *ngIf="jobPost?.basic_details?.recruiters?.length">
+<div class="pt-2 text-left" *ngIf="jobPost?.basic_details?.recruiters?.length">
 	<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
 		'man_power_plan.recruiters' | translate
 	}}</span>
@@ -33,7 +37,7 @@
 		</div>
 	</div>
 </div>
-<div class="pb-3">
+<div class="pb-3 text-left">
 	<div
 		*ngIf="jobPost?.basic_details?.hiring_managers?.length"
 		class="text-capitalize text-heading font-weight-bolder fs-16 py-2"

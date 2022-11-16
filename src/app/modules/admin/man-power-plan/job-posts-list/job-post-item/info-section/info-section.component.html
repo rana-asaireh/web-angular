@@ -1,6 +1,9 @@
 <div class="d-flex bg-white justify-content-between flex-wrap">
 	<div class="col-12 col-md-4">
-		<div class="d-flex flex-column heading-color fs-16 mb-3" *ngIf="jobPost?.basic_details?.requisition_type">
+		<div
+			class="d-flex flex-column heading-color fs-16 mb-3 text-left"
+			*ngIf="jobPost?.basic_details?.requisition_type"
+		>
 			<span class="font-weight-bold">{{ 'man_power_plan.requisition_type' | translate }}</span>
 			<span>{{ 'man_power_plan.' + jobPost?.basic_details?.requisition_type | translate }}</span>
 		</div>
