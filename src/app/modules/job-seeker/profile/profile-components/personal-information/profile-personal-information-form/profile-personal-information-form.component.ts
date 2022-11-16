@@ -134,6 +134,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
 		this.getWebsiteSettings();
+		this.validateDateOfBirth();
 	}
 
 	convertHiddenFieldsIntoOptional(): void {
@@ -273,5 +274,19 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.websiteSettings = settings;
 		});
+	}
+
+	validateDateOfBirth(): void {
+		const formData = generateDateObject(
+			this.sectionFormData.find((section: any) => section.name === 'date_of_birth').value,
+		);
+		const todayDate = generateDateObject(new Date());
+		if (
+			formData.year > todayDate.year ||
+			(formData.year === todayDate.year && formData.month > todayDate.month) ||
+			(formData.year === todayDate.year && formData.month === todayDate.month && formData.day > todayDate.day)
+		) {
+			this.dateOfBirth.value = todayDate;
+		}
 	}
 }
