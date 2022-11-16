@@ -3,8 +3,16 @@ import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import {
+	Category,
+	Criterion,
+	EvaluationFormGetModel,
+	EvaluationMarkingCriterion,
+} from '@shared/models/evaluation-forms.model';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
 	selector: 'hyr-submit-evaluation',
@@ -16,23 +24,35 @@ export class SubmitEvaluationComponent implements OnInit {
 	evaluationFormId: string | null = '';
 	action = 'create';
 	evaluationFormDetails: EvaluationFormGetModel | undefined;
+	enableLineScore!: boolean;
+	evaluationFormScore!: number;
 
 	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
 		private evaluationForm: EvaluationFormService,
 		private activatedRoute: ActivatedRoute,
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private router: Router,
+		private convertScore: ConvertScorePipe,
 	) {
 		// Get evaluation id
 		this.evaluationFormId = this.activatedRoute.snapshot.paramMap.get('id');
 	}
 
 	ngOnInit(): void {
-		if (this.evaluationFormId) {
-			this.action = 'update';
-			this.checkIfUpdateAction();
-		}
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.enableLineScore = !!websiteSettings.enable_line_score_evaluation_form;
+			this.evaluationFormScore = websiteSettings.evaluation_form_score;
+			if (this.evaluationFormId) {
+				this.action = 'update';
+				this.checkIfUpdateAction();
+			}
+		});
 	}
 
 	checkIfUpdateAction(): void {
@@ -46,14 +66,44 @@ export class SubmitEvaluationComponent implements OnInit {
 		this.evaluationForm.getItem(this.evaluationFormId).subscribe(
 			data => {
 				this.evaluationFormDetails = data;
+				this.enableLineScore && this.evaluationFormDetails && this.evaluationFormScore !== 100
+					? this.convertWeightScore(this.evaluationFormDetails, this.evaluationFormScore)
+					: (this.evaluationFormScore = 100);
 			},
 			() => {},
 		);
 	}
 
+	convertWeightScore(
+		evaluationFormData: EvaluationFormGetModel,
+		fullScore: number,
+		currentScore: number = 100,
+	): void {
+		evaluationFormData?.evaluation_marking_criteria.forEach(
+			(evaluationMarkingCriteria: EvaluationMarkingCriterion) => {
+				evaluationMarkingCriteria.value = this.convertScore.transform(
+					evaluationMarkingCriteria.value,
+					fullScore,
+					currentScore,
+				);
+			},
+		);
+		evaluationFormData?.categories.forEach((category: Category) => {
+			category.weight = this.convertScore.transform(category.weight, fullScore, currentScore);
+			category.criteria.forEach((criterion: Criterion) => {
+				if (criterion.weight) {
+					criterion.weight = this.convertScore.transform(criterion.weight, fullScore, currentScore);
+				}
+			});
+		});
+	}
+
 	submitEvaluationForm = (evaluationFormData: any) => {
 		if (!this.isLoading) {
 			this.isLoading = true;
+			if (this.evaluationFormScore !== 100) {
+				this.convertWeightScore(evaluationFormData, 100, this.evaluationFormScore);
+			}
 			if (this.action === 'create') {
 				this.isLoading = true;
 				this.evaluationForm.create(evaluationFormData).subscribe(

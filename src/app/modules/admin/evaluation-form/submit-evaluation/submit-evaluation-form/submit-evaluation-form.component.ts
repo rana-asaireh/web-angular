@@ -29,6 +29,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	criteriaFormsList = { name: '', categories: [] as any };
 	@Input() action = 'create';
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
+	@Input() evaluationFormScore = 100;
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -147,7 +148,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
 		});
 
-		if (totalCount === 100) {
+		if (totalCount === this.evaluationFormScore) {
 			return {
 				name: this.formGroup.value.evaluationName,
 				categories: criteriaListArray.map((criteriaForm: any) => {
@@ -203,10 +204,12 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			).length;
 
-			if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
+			if (!numberOfFreeQuestions && totalInnerWeight !== this.evaluationFormScore && !allQuestionsAreYesNo) {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
+					this.translate.instant('settings.evaluation_form.inner_weights_should_equal', {
+						score: this.evaluationFormScore,
+					}),
 					{
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
@@ -261,7 +264,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			}
 			if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
 				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
+					this.translate.instant('settings.evaluation_form.total_category_weight_should_equal', {
+						score: this.evaluationFormScore,
+					}),
 					{
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
@@ -279,7 +284,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		}
 		if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
 			this.toastService.show(
-				this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
+				this.translate.instant('settings.evaluation_form.total_category_weight_should_equal', {
+					score: this.evaluationFormScore,
+				}),
 				{
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,

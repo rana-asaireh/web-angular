@@ -22,6 +22,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -42,6 +44,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() interviewId = '';
 	@Input() themeContent = '';
 	@Input() scoreFullMark = 5;
+	evaluationFormScore!: number;
 	disableWhenSubmitting = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
@@ -72,6 +75,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 
 	constructor(
 		public modal: NgbActiveModal,
+		private websiteSettingsService: WebsiteSettingsService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private modalService: NgbModal,
@@ -93,6 +97,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				};
 			});
 		}
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.evaluationFormScore = settings.enable_line_score_evaluation_form
+				? settings.evaluation_form_score
+				: 100;
+		});
 	}
 
 	loadTheme(): void {

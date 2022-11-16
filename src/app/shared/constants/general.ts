@@ -9,6 +9,10 @@ export function getPaginationInitials(): Pagination {
 		maxSize: 100,
 	};
 }
+export const EVALUATION_FORM_SCORE = {
+	FIVE: '5',
+	ONE_HUNDRED: '100',
+};
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',

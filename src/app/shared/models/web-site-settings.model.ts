@@ -79,6 +79,7 @@ export interface WebsiteSettings {
 	edit_job_on_request: boolean;
 	national_id_length: number;
 	must_view_profile_before_action: boolean;
+	enable_line_score_evaluation_form: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

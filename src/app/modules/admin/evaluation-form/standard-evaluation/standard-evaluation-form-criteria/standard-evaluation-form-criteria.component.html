@@ -8,7 +8,7 @@
 				</h5>
 
 				<h6 class="opacity-3 mx-2 question-weight mb-0" *ngIf="criterion.weight">
-					({{ criterion.weight | number: NUMBER_ROUND_2_DIGITS }}%)
+					({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}%)
 				</h6>
 				<hyr-dynamic-input-painter
 					*ngIf="!isPreview && canSkipQuestion"
@@ -37,7 +37,9 @@
 					(textBoxUpdated)="criterionNameChanged($event)"
 				></hyr-form-input>
 
-				<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight }}%)</h6>
+				<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">
+					({{ criterion.weight | convertScore: evaluationFormScore }}%)
+				</h6>
 				<hyr-dynamic-input-painter
 					*ngIf="!isPreview && canSkipQuestion"
 					class="pl-1"
