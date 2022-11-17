@@ -1,5 +1,6 @@
-<div class="h-100 light-shadow">
-	<header class="page-head fs-18 text-capitalize" *ngIf="!isViewMode">
+<div class="h-100 light-shadow pt-3">
+	<header class="page-head fs-18 text-capitalize d-flex gap-1" *ngIf="!isViewMode">
+		<hyr-back [isArrow]="true"></hyr-back>
 		{{ 'settings.roles.' + (roleId ? 'edit_role' : 'add_role') | translate }}
 	</header>
 	<header class="page-head fs-18 text-capitalize" *ngIf="isViewMode">

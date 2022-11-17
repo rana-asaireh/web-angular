@@ -1,11 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
-import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
+import { ApiPaths, FilterStatusOptions, Item, List } from '@shared/models/dropdown-values.model';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -16,9 +16,11 @@ import { getPaginationInitials } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
-	LIMIT_10,
+	LIMIT_50,
 	LIMIT_1000,
+	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-list',
@@ -26,6 +28,7 @@ import {
 	styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnInit {
+	formGroup = new FormGroup({});
 	@Input() apiPathsObject: ApiPaths = {
 		create: '',
 		get: '',
@@ -44,6 +47,21 @@ export class ListComponent implements OnInit {
 		name: '',
 		status: 'Active',
 	};
+	status: DynamicInput = {
+		key: 'status',
+		label: 'settings.admin.status',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: Object.entries(FilterStatusOptions).map(([key, value]) => {
+			return {
+				_id: key,
+				option: value,
+			};
+		}),
+		value: FilterStatusOptions.ACTIVE,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	selectedFilter = 'active';
 	startWith = '';
@@ -61,9 +79,11 @@ export class ListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.status.answer = [FilterStatusOptions.ACTIVE];
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
@@ -84,36 +104,42 @@ export class ListComponent implements OnInit {
 	}
 
 	loadItems(): void {
-		this.listService
-			.getList(
-				this.apiPathsObject,
-				{
-					page: this.pagination.page,
-					name: this.searchQuery.name,
-					status: this.searchQuery.status,
-					start_with: this.startWith,
-					sort: this.isDragAndDrop ? 'order:asc' : '',
-					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
-				},
-				this.type,
-			)
-			.subscribe(
-				(res: List) => {
-					this.list = {
-						...res,
-						docs: res.docs.sort((item1: any, item2: any) => {
-							if (typeof item1.order !== 'undefined' && typeof item2.order !== 'undefined') {
-								return item1.order - item2.order;
-							}
-							return 0;
-						}),
-					};
-					console.log('this.list', this.list);
-					this.setPagination(res.page, res.totalDocs, res.limit);
-				},
-				() => {},
-				() => {},
-			);
+		this.activatedRoute.queryParams.subscribe(params => {
+			const status = params.status;
+			const term = params.term;
+			if (status) {
+				this.status.answer = [status];
+			}
+			this.listService
+				.getList(
+					this.apiPathsObject,
+					{
+						page: this.pagination.page,
+						name: term,
+						status,
+						start_with: this.startWith,
+						sort: this.isDragAndDrop ? 'order:asc' : '',
+						limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_50,
+					},
+					this.type,
+				)
+				.subscribe(
+					(res: List) => {
+						this.list = {
+							...res,
+							docs: res.docs.sort((item1: any, item2: any) => {
+								if (typeof item1.order !== 'undefined' && typeof item2.order !== 'undefined') {
+									return item1.order - item2.order;
+								}
+								return 0;
+							}),
+						};
+						this.setPagination(res.page, res.totalDocs, res.limit);
+					},
+					() => {},
+					() => {},
+				);
+		});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -344,13 +370,6 @@ export class ListComponent implements OnInit {
 			);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-		this.pagination.page = 1;
-		this.loadItems();
-	}
-
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadItems();
@@ -388,5 +407,20 @@ export class ListComponent implements OnInit {
 		this.startWith = letter;
 		this.pagination.page = 1;
 		this.loadItems();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.formGroup.reset();
+		this.route.navigate([], { queryParams: {} });
+		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
+	}
+	dropdownChanged($event: any): void {
+		this.route.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.event.id },
+			replaceUrl: true,
+		});
 	}
 }

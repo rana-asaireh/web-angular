@@ -4,14 +4,6 @@
 	[formGroup]="form"
 >
 	<!-- TODO add input class here -->
-	<hyr-form-input
-		*ngIf="!hideInputSearch"
-		class="flex-fill mr-0 mr-sm-1 mb-1 mb-lg-0"
-		[input]="query"
-		[form]="form"
-		(textBoxUpdated)="queryFieldChanged($event)"
-	>
-	</hyr-form-input>
 	<hyr-dynamic-input-painter
 		*ngFor="let extraFilter of extraFilters"
 		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
@@ -39,18 +31,4 @@
 		[input]="rangeTo"
 		[form]="form"
 	></hyr-form-input>
-
-	<div class="search-button d-flex w-100 w-sm-auto mt-1 mt-sm-0">
-		<hyr-button type="btn-outline-primary" [disabled]="!form.valid" icon="search" [loading]="isLoading">
-		</hyr-button>
-		<hyr-button
-			type="btn-outline-primary"
-			icon="restart_alt"
-			*ngIf="hasReset"
-			(clicked)="reset()"
-			[disabled]="disableReset"
-			[ngbTooltip]="'others.reset' | translate"
-		>
-		</hyr-button>
-	</div>
 </form>

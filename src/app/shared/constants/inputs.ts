@@ -138,6 +138,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 ];
 export const LIMIT_10 = 10;
+export const LIMIT_50 = 50;
 export const LIMIT_1000 = 1000;
 export const UNLIMITED = 1000;
 export const VISA_MANAGEMENT = 'visa_management';

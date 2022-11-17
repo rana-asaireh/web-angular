@@ -1,4 +1,4 @@
-<div class="d-flex h-100">
+<div class="d-flex h-100 navbar-container">
 	<nav class="sidebar bg-white position-relative border-right mr-3" #sidebar [ngClass]="{ close: isCollapsed }">
 		<i
 			(click)="handleMenuToggle()"
@@ -46,7 +46,7 @@
 
 	<div
 		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
-		class="overflow-y-auto slider bg-white shadow-sm mr-3 my-3"
+		class="slider bg-white shadow-sm mr-3 my-3"
 		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
 		id="slider"
 	>

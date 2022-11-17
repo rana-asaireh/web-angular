@@ -12,7 +12,7 @@
 	background-color: var(--primary-300);
 }
 .bg-light {
-	background-color: $light-bg;
+	background-color: $light-bg !important;
 }
 .bg-success-100 {
 	background-color: mix(white, $success-color, 90);

@@ -11,18 +11,15 @@
 			}"
 			*ngIf="child.hasPermission"
 		>
-			<div class="d-flex w-100 justify-content-between px-4 py-3">
-				<span class="title" *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
+			<div class="d-flex w-100 justify-content-between px-4 py-3 cursor-pointer">
+				<span *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
 					{{ child.title | translate }}
 				</span>
-				<span class="title" *ngIf="child.isDictionaryCategory">
+				<span *ngIf="child.isDictionaryCategory">
 					{{ child.title | translate: { Default: child.title } }}
 				</span>
-				<span class="ri-add-line fs-22 cursor-pointer" *ngIf="isWithChildren(child) && !child.expanded"></span>
-				<span
-					class="ri-subtract-line fs-22 cursor-pointer"
-					*ngIf="isWithChildren(child) && child.expanded"
-				></span>
+				<span class="ri-add-line fs-22" *ngIf="isWithChildren(child) && !child.expanded"></span>
+				<span class="ri-subtract-line fs-22" *ngIf="isWithChildren(child) && child.expanded"></span>
 			</div>
 			<div *ngIf="child.expanded && isWithChildren(child)" class="pl-3 d-flex w-100 children-container">
 				<hyr-main-nav-menu-child [isSubChild]="true" [section]="child" class="w-100"></hyr-main-nav-menu-child>

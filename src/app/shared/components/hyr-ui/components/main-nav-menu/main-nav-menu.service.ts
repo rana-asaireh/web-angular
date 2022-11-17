@@ -181,7 +181,7 @@ export class MainNavMenuService {
 				id: '7',
 				icon: 'ri-building-2-fill',
 				children: [],
-				link: '/admin/ /list',
+				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},

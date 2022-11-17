@@ -14,6 +14,11 @@
 		}
 	}
 }
+
+.navbar-container {
+	min-height: 100vh;
+}
+
 .slider {
 	transform: translateX(0%);
 	-webkit-transform: translateX(0%);
@@ -70,7 +75,6 @@
 /* ===== Sidebar ===== */
 .sidebar {
 	width: 240px;
-	height: 100vh;
 	padding: 0.4rem 1rem !important;
 	transition: 0.5s;
 	&.close {
@@ -119,6 +123,7 @@
 
 	.open {
 		display: inherit !important;
+		overflow: auto;
 	}
 
 	.sidebar {
@@ -136,6 +141,7 @@
 
 	.sidebar .toggle {
 		right: -16%;
+		transform: translateY(-50%) rotate(0deg);
 	}
 	.tab-content {
 		width: 100%;

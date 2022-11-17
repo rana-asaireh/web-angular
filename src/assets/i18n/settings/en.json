@@ -115,7 +115,7 @@
         "users.deleted_user_success_body": "{{user}} was deleted successfully",
         "users.restored_user_success_body": "{{user}} was restored successfully",
         "users.all_users": "all users",
-        "users.create_new": "create new",
+        "users.create_new": "Create New",
         "users.user_details.create": "create new",
         "users.user_details.edit": "user details",
         "roles.super_admin": "super admin",

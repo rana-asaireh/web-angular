@@ -12,22 +12,22 @@
 			.pr-#{$breakPoint}-#{$index},
 			.pr-#{$index} {
 				padding-left: map-get($spacers, $index) !important;
-				padding-right: 0px !important;
+				padding-right: 0px;
 			}
 			.pl-#{$breakPoint}-#{$index},
 			.pl-#{$index} {
 				padding-right: map-get($spacers, $index) !important;
-				padding-left: 0px !important;
+				padding-left: 0px;
 			}
 			.mr-#{$breakPoint}-#{$index},
 			.mr-#{$index} {
 				margin-left: map-get($spacers, $index) !important;
-				margin-right: 0px !important;
+				margin-right: 0px;
 			}
 			.ml-#{$breakPoint}-#{$index},
 			.ml-#{$index} {
 				margin-right: map-get($spacers, $index) !important;
-				margin-left: 0px !important;
+				margin-left: 0px;
 			}
 		}
 	}

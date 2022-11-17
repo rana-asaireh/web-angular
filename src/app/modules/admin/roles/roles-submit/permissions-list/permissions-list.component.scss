@@ -1,4 +1,4 @@
-// @import 'src/app/styles/variables';
+@import 'src/app/styles/variables';
 
 // .permission {
 // 	overflow-wrap: anywhere;
@@ -33,3 +33,23 @@
 // 	border-radius: 2px;
 // 	background-color: $light-blue-300;
 // }
+.active {
+	background-color: var(--primary);
+	color: $white !important;
+	#icon {
+		background-color: var(--primary-300) !important;
+	}
+}
+.container {
+	width: 140px;
+	height: 139px;
+}
+
+.icon-container {
+	min-width: 40px;
+	min-height: 40px;
+	> icon {
+		width: inherit;
+		height: inherit;
+	}
+}

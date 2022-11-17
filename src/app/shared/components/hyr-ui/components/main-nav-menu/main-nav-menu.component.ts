@@ -119,7 +119,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 
 	activateSection(section: any): void {
 		if (section.children.length) {
-			this.isMenuCollapsed = !this.isMenuCollapsed;
+			this.isMenuCollapsed = false;
 			const mainContent = document?.getElementById('main-content');
 			if (mainContent && !this.isMenuCollapsed) {
 				mainContent.style.paddingLeft = '0';

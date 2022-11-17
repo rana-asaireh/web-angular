@@ -106,6 +106,8 @@ import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.compone
 import { ExpiryDateModalComponent } from './components/expiry-date-modal/expiry-date-modal.component';
 import { secondaryStepperComponent } from './components/hyr-ui/components/secondary-stepper/secondary-stepper.component';
 import { ActionsSheetModalComponent } from './components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { SearchInputComponent } from '@v2/search/components/search-input/search-input.component';
+import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-header-wrapper/page-header-wrapper.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -198,6 +200,8 @@ const components = [
 	JobActionsComponent,
 	ExpiryDateModalComponent,
 	ActionsSheetModalComponent,
+	SearchInputComponent,
+	PageHeaderWrapperComponent,
 ];
 
 @NgModule({

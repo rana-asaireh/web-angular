@@ -2,7 +2,6 @@
 
 body {
 	color: var(--text-color);
-	background-color: $gray-100;
 }
 
 .page-body-content {
@@ -79,4 +78,10 @@ body {
 .custom-control-input:disabled ~ .custom-control-label {
 	color: $text-color;
 	opacity: 0.4;
+}
+
+hyr-admin-layout {
+	.page-body-content {
+		background-color: $gray-100;
+	}
 }

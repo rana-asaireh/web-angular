@@ -87,7 +87,7 @@ export class SearchBarComponent implements OnInit {
 	}
 	ngOnChange(changes: SimpleChanges): void {
 		if (changes.filter?.currentValue) {
-			this.form.controls.filter?.setValue(this.filter);
+			this.form.controls.filter?.setValue(changes.filter?.currentValue);
 		}
 	}
 	onSubmit(): void {

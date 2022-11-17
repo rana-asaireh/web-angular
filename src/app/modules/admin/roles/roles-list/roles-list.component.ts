@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +11,9 @@ import { RolesService } from '../services/roles.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-roles-list',
@@ -18,6 +21,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 	styleUrls: ['./roles-list.component.scss'],
 })
 export class RolesListComponent implements OnInit {
+	formGroup = new FormGroup({});
 	roles: Roles = { docs: [], totalDocs: 0, limit: 0 };
 	loading = false;
 	pagination: Pagination = getPaginationInitials();
@@ -29,7 +33,21 @@ export class RolesListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-
+	status: DynamicInput = {
+		key: 'status',
+		label: 'settings.admin.status',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: Object.entries(FilterStatusOptions).map(([key, value]) => {
+			return {
+				_id: key,
+				option: value,
+			};
+		}),
+		value: FilterStatusOptions.ACTIVE,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
@@ -37,28 +55,38 @@ export class RolesListComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.rolesService.get({ status: this.searchQuery.status }).subscribe(
-			roles => {
-				this.loaded = true;
-				this.roles.docs = roles.docs.map((role: Item) => {
-					return role.fixed
-						? role
-						: {
-								...role,
-								name:
-									role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-										?.name || role.name,
-						  };
-				});
-				this.setPagination(1, roles.totalDocs, roles.limit);
-			},
-			() => {
-				this.loaded = true;
-			},
-		);
+		this.status.answer = [FilterStatusOptions.ACTIVE];
+		this.activatedRoute.queryParams.subscribe(params => {
+			const status = params.status;
+			const term = params.term;
+			if (status) {
+				this.status.answer = [status];
+			}
+			this.rolesService.get({ status, name: term }).subscribe(
+				roles => {
+					this.loaded = true;
+					this.roles.docs = roles.docs.map((role: Item) => {
+						return role.fixed
+							? role
+							: {
+									...role,
+									name:
+										role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+											?.name || role.name,
+							  };
+					});
+					this.setPagination(1, roles.totalDocs, roles.limit);
+					this.sort();
+				},
+				() => {
+					this.loaded = true;
+				},
+			);
+		});
 		this.initRoles();
 	}
 
@@ -76,16 +104,6 @@ export class RolesListComponent implements OnInit {
 		}
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.loading = true;
-		this.searchQuery.name = $event.query;
-		this.searchQuery.status = $event.filter;
-		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.roles = res;
-			this.loading = false;
-		});
-	}
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
@@ -138,5 +156,25 @@ export class RolesListComponent implements OnInit {
 	}
 	onEdit(id: string): void {
 		this.router.navigate([`/admin/roles/update/${id}`]);
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.formGroup.reset();
+		this.router.navigate([], { queryParams: {} });
+		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
+	}
+	sort(): void {
+		this.roles.docs = [
+			...this.roles.docs.filter(role => role.fixed),
+			...this.roles.docs.filter(role => !role.fixed),
+		];
+	}
+	dropdownChanged($event: any): void {
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.event.id },
+			replaceUrl: true,
+		});
 	}
 }
