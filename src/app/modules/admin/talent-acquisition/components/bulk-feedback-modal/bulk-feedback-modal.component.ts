@@ -92,11 +92,6 @@ export class BulkFeedbackModalComponent implements OnInit {
 				label: 'talent_acquisition.years_of_experience',
 			},
 			{
-				_id: 'matching_score',
-				option: 'matching_score',
-				label: 'talent_acquisition.matching_score',
-			},
-			{
 				_id: 'expected_salary',
 				option: 'expected_salary',
 				label: 'talent_acquisition.expected_monthly_salary',
@@ -125,6 +120,19 @@ export class BulkFeedbackModalComponent implements OnInit {
 	loadWebsiteSettings(): void {
 		this.webSiteSettingsServise.websiteSettingsObservable$.subscribe(settings => {
 			this.initNotifyCandidateInput(!settings.notify_candidate);
+			if (settings.matching_score_enabled) {
+				this.filter = {
+					...this.filter,
+					options: [
+						...(this.filter.options || []),
+						{
+							_id: 'matching_score',
+							option: 'matching_score',
+							label: 'talent_acquisition.matching_score',
+						},
+					],
+				};
+			}
 		});
 	}
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {

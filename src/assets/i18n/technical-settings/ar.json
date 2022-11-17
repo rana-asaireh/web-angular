@@ -109,6 +109,7 @@
         "edit_job_on_request":"تفعيل تعديل الوظيفة عند الطلب",
         "comment_on_request_job":"تفعيل التعليق على الوظيفة عند الطلب ",
         "national_id_length":"طول الرقم الوطني",
-        "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء"
+        "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
+        "matching_score_enabled": "تفعيل نتيجة المطابقة"
     }
 }

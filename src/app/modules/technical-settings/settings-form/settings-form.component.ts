@@ -630,6 +630,15 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	matchingScoreEnabled: DynamicInput = {
+		key: 'matching_score_enabled',
+		label: 'technical_settings.matching_score_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -785,6 +794,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
 			formValue.must_view_profile_before_action = websiteSettings.must_view_profile_before_action;
+			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
@@ -983,6 +993,7 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
+				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,

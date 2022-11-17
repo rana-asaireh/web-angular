@@ -113,6 +113,7 @@
         "enable_visibility_of_contract_type": "Enable Contract Type",
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",
-        "must_view_profile_before_action": "Must view profile before action"
+        "must_view_profile_before_action": "Must view profile before action",
+        "matching_score_enabled": "Matching Score Enabled"
     }
 }
