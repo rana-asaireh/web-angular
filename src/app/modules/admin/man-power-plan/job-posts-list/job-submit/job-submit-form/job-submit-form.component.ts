@@ -462,6 +462,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'years_of_experience',
 			groupLabel: 'years_of_experience',
 			groupClasses: 'col-md-3 mb-3',
 			children: [
@@ -505,6 +506,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'monthly_salary_range',
 			groupLabel: 'monthly_salary_range',
 			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
@@ -534,6 +536,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-3',
 		},
 		{
+			key: 'joining_date',
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isJoiningDateVisible',
@@ -781,6 +784,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectionCriteria: JobPostField[] = [
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
@@ -788,6 +792,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
@@ -795,6 +800,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'years_of_experience',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
@@ -802,6 +808,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
@@ -809,6 +816,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
@@ -816,6 +824,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
@@ -823,6 +832,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,
@@ -830,6 +840,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
 				hideTopLabel: true,
@@ -837,6 +848,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
 				hideTopLabel: true,
@@ -844,6 +856,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
 			configs: {
 				hideTopLabel: true,
@@ -851,6 +864,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'sector',
 			key: 'criteriaSector',
 			configs: {
 				hideTopLabel: true,
@@ -858,12 +872,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			formKey: 'functionalArea',
 			key: 'criteriaFunctionArea',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 	];
+	formKeys = [];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: Dropdown[] = [];
 	sectorsInfo!: { sectorList: List; term: string };
@@ -2986,5 +3002,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				year: date.getFullYear(),
 			};
 		}
+	}
+
+	isCriteriaDisplay(formKey: string): boolean {
+		const fieldValue = this.form.get(formKey)?.value;
+		if (Array.isArray(fieldValue) && !fieldValue.length) {
+			return false;
+		}
+		return formKey && fieldValue ? true : false;
 	}
 }
