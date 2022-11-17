@@ -18,7 +18,7 @@ import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formInitialValue: any;
-	@Input() cvsUploaded!: boolean[];
+	@Input() cvsUploaded: boolean[] = [];
 	@Input() emailsUnique!: boolean[];
 	@Input() disabled = false;
 	nominatedCandidatesFormArray: FormArray = new FormArray([]);
