@@ -2,5 +2,8 @@
 	[apiPathsObject]="apiPathsObject"
 	title="settings.dropdown_values.hospitals"
 	rolePrefix="HOSPITAL"
-	[extraFields]="extraFields"
+	[defaultModal]="false"
+	(editItemClicked)="onEditItemClicked($event)"
+	(createItemClicked)="onCreateItemClicked()"
+	[loadItem]="loadList"
 ></hyr-list>
