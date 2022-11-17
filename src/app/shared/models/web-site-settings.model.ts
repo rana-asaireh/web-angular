@@ -79,6 +79,7 @@ export interface WebsiteSettings {
 	edit_job_on_request: boolean;
 	national_id_length: number;
 	must_view_profile_before_action: boolean;
+	connect_org_structure_with_job_template: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

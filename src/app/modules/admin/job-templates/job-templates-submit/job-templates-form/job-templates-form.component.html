@@ -112,7 +112,10 @@
 							<div class="row">
 								<hyr-dynamic-input-painter
 									*ngFor="let input of hiringManagerInputs"
-									[disabled]="!formGroup.value.org_structure_units[input.key]"
+									[disabled]="
+										!formGroup.value.org_structure_units[input.key] ||
+										disableHiringManagersAndApprovers
+									"
 									class="col-12 col-md-4"
 									[inputData]="input"
 									[formGroup]="hiringManagersFormGroup"
@@ -126,7 +129,10 @@
 							<div class="row">
 								<hyr-dynamic-input-painter
 									*ngFor="let input of approverInputs"
-									[disabled]="!formGroup.value.org_structure_units[input.key]"
+									[disabled]="
+										!formGroup.value.org_structure_units[input.key] ||
+										disableHiringManagersAndApprovers
+									"
 									class="col-12 col-md-4"
 									[inputData]="input"
 									[formGroup]="approversFormGroup"
