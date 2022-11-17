@@ -242,6 +242,8 @@ export class JobPostSubmitService {
 				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
+				sector: !!formData.criteriaSector,
+				functional_area: !!formData.criteriaFunctionArea,
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
