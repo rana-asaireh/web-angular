@@ -48,6 +48,7 @@ export class JobPostImportModalComponent implements OnInit {
 	jobsList: any[] = [];
 	errorsList: any[] = [];
 	loading = false;
+	progress = 0;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -116,6 +117,7 @@ export class JobPostImportModalComponent implements OnInit {
 						if (index > 1) {
 							try {
 								const rowObject = this.jobPostImportService.parseRow(row, header);
+								this.progress = index;
 								rows.push(rowObject);
 							} catch (e: any) {
 								this.toastService.show(
@@ -133,6 +135,11 @@ export class JobPostImportModalComponent implements OnInit {
 					});
 					if (rows.length) {
 						this.jobsList = rows;
+					}
+					if (this.progress === sheet.rowCount) {
+						setTimeout(() => {
+							this.loading = false;
+						}, 1000);
 					}
 				});
 			}

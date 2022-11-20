@@ -16,8 +16,10 @@
 			></hyr-form-input>
 		</div>
 	</form>
-	<ngb-progressbar *ngIf="loading" type="success" [value]="jobsList.length * 100" class="my-3 job-bulk-loader">
-	</ngb-progressbar>
+	<div class="d-flex justify-content-center">
+		<ngb-progressbar *ngIf="loading" type="success" [value]="progress * 100" class="job-bulk-loader">
+		</ngb-progressbar>
+	</div>
 	<div class="bg-danger rounded text-white p-2 overflow-auto error-log" *ngIf="errorsList?.length">
 		<div *ngFor="let error of errorsList">
 			{{ error.line ? '#' + (error.line + 1) + ':' : '' }} {{ error.message || error.msg }}
