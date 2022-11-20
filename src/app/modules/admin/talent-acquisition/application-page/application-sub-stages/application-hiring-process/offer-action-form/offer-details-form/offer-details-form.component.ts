@@ -38,6 +38,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -53,6 +54,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
+		private translateFieldService: TranslateFieldService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -67,6 +69,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() isGenerateNewOfferDisabled = true;
 	@Input() isGeneratingNewOfferLabel = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
+	unitName = '';
 	editorConfig = {
 		readOnly: false,
 		allowedContent: true,
@@ -755,6 +758,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const variablesToReplace = [
 			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
 			{
+				name: '${Job_Unit}',
+				value: this.getOrgStructureUnit(),
+			},
+			{
 				name: '${Company_Name}',
 				value: this.jobPost.basic_details.org_structure?.name
 					? this.jobPost.basic_details.org_structure?.name
@@ -891,6 +898,29 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return '';
 	}
 
+	getOrgStructureUnit(): string {
+		if (this.jobPost.basic_details.org_structure_units) {
+			this.unitName = this.translateFieldService.translateField(
+				{
+					translations: this.jobPost.basic_details.org_structure_units[
+						this.jobPost.basic_details.org_structure_units?.length - 1
+					].translations,
+				},
+				'name',
+			);
+			if (this.unitName === undefined) {
+				this.unitName = this.jobPost.basic_details.org_structure_units[
+					this.jobPost.basic_details.org_structure_units?.length - 1
+				].translations?.EN?.name;
+				if (this.unitName === undefined) {
+					this.unitName = this.jobPost.basic_details.org_structure_units[
+						this.jobPost.basic_details.org_structure_units?.length - 1
+					].name;
+				}
+			}
+		}
+		return this.unitName;
+	}
 	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
 		if (!orgStructureUnits) {
 			return '';

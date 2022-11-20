@@ -17,7 +17,6 @@ import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
-import { Translation } from '@shared/models/translations.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 
@@ -165,7 +164,7 @@ export interface OrgStructureUnit {
 	createdAt?: string;
 	updatedAt?: string;
 	parent?: string;
-	translations: Translation;
+	translations: any;
 }
 
 export interface Recruiter {
