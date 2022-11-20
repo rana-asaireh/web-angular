@@ -1034,6 +1034,10 @@
             "generate_in_job_currency": "إنشاء بعملة الوظيفة"
         },
         "email_templates": {
+            "checklist_item": "عنصر القائمة",
+            "job_applications": "تطبيقات الوظيفة",
+            "job_post_emails": "بريد الوظيفة",
+            "agency_emails": "بريد العميل",
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
