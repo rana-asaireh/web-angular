@@ -95,6 +95,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.isShowMore = false;
 					filterInput.keyReference = Math.random();
 				}
+				if (filterInput.config?.hasRange && filterInput?.config?.rangeObjectKey) {
+					this.filterRangeHandler(filter, filterInput.config.rangeObjectKey, filterInput.key);
+				}
 			});
 		});
 	}
@@ -225,5 +228,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			};
 		});
 		filterInput.keyReference = Math.random();
+	}
+
+	filterRangeHandler(filter: FiltersSchema, filterRangeKey: string, filterKey: string): void {
+		const parentFilterSectionValue = filter.filter_inputs?.find(section => section.key === filterKey)?.answer;
+		const filterSection = filter.filter_inputs?.find(section => section.key === filterRangeKey);
+
+		if (parentFilterSectionValue?.length && filterSection && filterSection.config) {
+			filterSection.config.max = Number(parentFilterSectionValue[parentFilterSectionValue.length - 1]);
+		}
 	}
 }
