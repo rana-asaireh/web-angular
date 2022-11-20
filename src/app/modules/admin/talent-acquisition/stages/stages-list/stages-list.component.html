@@ -19,7 +19,7 @@
 					'font-weight-bold': activeStage.name === stage.name,
 					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
 				}"
-				>{{ stage.name }}</span
+				>{{ stage?.translations ? stage.translations?.[CURRENT_LANGUAGE]?.name : (stage.name | translate) }}</span
 			>
 		</button>
 	</div>

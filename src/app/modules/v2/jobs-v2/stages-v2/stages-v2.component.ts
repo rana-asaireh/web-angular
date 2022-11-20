@@ -181,9 +181,8 @@ export class StagesV2Component implements OnInit {
 		stages?.forEach((stage: any) => {
 			totalCount += stage.applications_count;
 		});
-
 		stages?.unshift({
-			name: 'Applications',
+			name: 'man_power_plan.applications',
 			applications_count: totalCount,
 			fixed_name: APPLICATION_STAGES.APPLICATION,
 		});
