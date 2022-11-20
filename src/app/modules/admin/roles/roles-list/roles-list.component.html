@@ -2,13 +2,7 @@
 
 <hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
 	<ng-template #item>
-		<div class="status-container">
-			<hyr-dynamic-input-painter
-				[inputData]="status"
-				[formGroup]="formGroup"
-				(dropDownChanged)="dropdownChanged($event)"
-			></hyr-dynamic-input-painter>
-		</div>
+		<hyr-search-bar [isLoading]="false" [hideFilter]="false" [filter]="searchQuery?.status"></hyr-search-bar>
 		<hyr-button
 			icon="ri-add-circle-fill"
 			size="btn-lg"
@@ -42,8 +36,8 @@
 		*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
 		class="h-100 d-flex flex-column"
 	>
-		<div class="d-flex flex-wrap h-100">
-			<div class="col-12 col-md-3 my-2 pl-0" *ngFor="let role of roles.docs">
+		<div class="row h-100 mx-n1">
+			<div class="col-12 col-md-3 px-1 py-1" *ngFor="let role of roles.docs">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column w-100">
@@ -55,7 +49,9 @@
 									<i class="ri-key-fill fs-31 position-absolute text-primary"></i>
 								</div>
 							</div>
-							<p class="text-center" [ngClass]="{ 'mt-n5': !role.fixed }">{{ role.name }}</p>
+							<p class="text-center" [ngClass]="{ 'mt-n5': !role.fixed, 'pb-5': role.fixed }">
+								{{ role.name }}
+							</p>
 							<div class="d-flex justify-content-center pb-5 gap-1" *ngIf="!role.fixed">
 								<hyr-button
 									icon="ri-pencil-fill"

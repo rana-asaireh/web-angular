@@ -18,7 +18,6 @@ import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	LIMIT_50,
 	LIMIT_1000,
-	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
 
@@ -44,23 +43,7 @@ export class ListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
-		name: '',
 		status: 'Active',
-	};
-	status: DynamicInput = {
-		key: 'status',
-		label: 'settings.admin.status',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: Object.entries(FilterStatusOptions).map(([key, value]) => {
-			return {
-				_id: key,
-				option: value,
-			};
-		}),
-		value: FilterStatusOptions.ACTIVE,
-		config: {
-			hideTopLabel: true,
-		},
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	selectedFilter = 'active';
@@ -83,7 +66,6 @@ export class ListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.status.answer = [FilterStatusOptions.ACTIVE];
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
@@ -107,9 +89,6 @@ export class ListComponent implements OnInit {
 		this.activatedRoute.queryParams.subscribe(params => {
 			const status = params.status;
 			const term = params.term;
-			if (status) {
-				this.status.answer = [status];
-			}
 			this.listService
 				.getList(
 					this.apiPathsObject,
@@ -415,12 +394,5 @@ export class ListComponent implements OnInit {
 		this.formGroup.reset();
 		this.route.navigate([], { queryParams: {} });
 		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
-	}
-	dropdownChanged($event: any): void {
-		this.route.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.event.id },
-			replaceUrl: true,
-		});
 	}
 }

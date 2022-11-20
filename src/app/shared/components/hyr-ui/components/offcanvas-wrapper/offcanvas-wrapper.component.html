@@ -1,5 +1,8 @@
 <div class="offcanvas-container" (click)="clicked($event)" [ngClass]="isCanvasOpen ? 'open' : ''">
-	<aside class="position-fixed bg-white h-100 d-flex flex-column right-0" [ngClass]="isCanvasOpen ? size : ''">
+	<aside
+		class="position-fixed bg-white h-100 d-flex flex-column right-0 overflow-auto"
+		[ngClass]="isCanvasOpen ? size : ''"
+	>
 		<div class="offcanvas-header p-3 d-flex justify-content-between align-items-center">
 			<h5 class="fs-18 m-0">
 				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
@@ -16,11 +19,7 @@
 		<div class="p-4 overflow-auto h-100">
 			<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 		</div>
-		<div
-			*ngIf="isFooterShown && isCanvasOpen"
-			class="offcanvas-footer right-0 p-3 bg-light position-fixed"
-			[ngClass]="size"
-		>
+		<div *ngIf="isFooterShown" class="offcanvas-footer right-0 bg-light p-3" [ngClass]="size">
 			<ng-container [ngTemplateOutlet]="footerTemplateRef"></ng-container>
 		</div>
 	</aside>

@@ -12,8 +12,6 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-roles-list',
@@ -26,28 +24,12 @@ export class RolesListComponent implements OnInit {
 	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
-		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
 	loaded = false;
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	status: DynamicInput = {
-		key: 'status',
-		label: 'settings.admin.status',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: Object.entries(FilterStatusOptions).map(([key, value]) => {
-			return {
-				_id: key,
-				option: value,
-			};
-		}),
-		value: FilterStatusOptions.ACTIVE,
-		config: {
-			hideTopLabel: true,
-		},
-	};
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
@@ -59,13 +41,9 @@ export class RolesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.status.answer = [FilterStatusOptions.ACTIVE];
 		this.activatedRoute.queryParams.subscribe(params => {
 			const status = params.status;
 			const term = params.term;
-			if (status) {
-				this.status.answer = [status];
-			}
 			this.rolesService.get({ status, name: term }).subscribe(
 				roles => {
 					this.loaded = true;
@@ -160,6 +138,7 @@ export class RolesListComponent implements OnInit {
 	reset($event: FormGroup): void {
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.searchQuery = { ...this.searchQuery };
 		this.formGroup.reset();
 		this.router.navigate([], { queryParams: {} });
 		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
@@ -169,12 +148,5 @@ export class RolesListComponent implements OnInit {
 			...this.roles.docs.filter(role => role.fixed),
 			...this.roles.docs.filter(role => !role.fixed),
 		];
-	}
-	dropdownChanged($event: any): void {
-		this.router.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.event.id },
-			replaceUrl: true,
-		});
 	}
 }

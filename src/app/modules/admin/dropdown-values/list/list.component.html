@@ -2,18 +2,16 @@
 	<div class="page-head mb-2">
 		<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
 			<ng-template #item>
-				<div class="status-container">
-					<hyr-dynamic-input-painter
-						[inputData]="status"
-						[formGroup]="formGroup"
-						(dropDownChanged)="dropdownChanged($event)"
-					></hyr-dynamic-input-painter>
-				</div>
+				<hyr-search-bar
+					[isLoading]="false"
+					[hideFilter]="false"
+					[filter]="searchQuery?.status"
+				></hyr-search-bar>
 				<hyr-button
 					icon="ri-add-circle-fill"
 					size="btn-lg"
 					label="settings.admin.users.create_new"
-					routerLink="./create"
+					(clicked)="createNew()"
 					*ngIf="canCreate"
 				>
 				</hyr-button>
@@ -26,7 +24,7 @@
 	<hyr-no-results-found [noResultsFound]="!list?.docs?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<div *ngIf="list && list.docs && list.docs.length">
 		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1" *ngIf="!isDragAndDrop">
-			<div class="pr-3 my-1" *ngFor="let item of list.docs; index as i">
+			<div class="px-1 my-1" *ngFor="let item of list.docs; index as i">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 					<ng-template #itemTemplate>
 						<hyr-list-card

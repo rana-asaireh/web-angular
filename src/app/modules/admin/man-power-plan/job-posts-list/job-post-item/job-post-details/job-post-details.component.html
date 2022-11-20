@@ -19,7 +19,7 @@
 			<span class="text-color"
 				>{{ jobPost.created_at | localizedDate: 'd MMMM, y' }} {{ 'others.by' | translate }} &nbsp;
 			</span>
-			<span class="text-primary"> {{ jobPost.created_by.full_name }}</span>
+			<span class="text-primary"> {{ jobPost?.created_by?.full_name }}</span>
 		</div>
 	</div>
 	<div class="py-2 fs-14">

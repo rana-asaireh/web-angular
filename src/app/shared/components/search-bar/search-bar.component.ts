@@ -7,6 +7,8 @@ import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
+import { ActivatedRoute, Router } from '@angular/router';
+// import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -46,7 +48,7 @@ export class SearchBarComponent implements OnInit {
 	});
 
 	filterInput: Dropdown = new Dropdown({
-		key: 'filter',
+		key: 'status',
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
@@ -72,9 +74,21 @@ export class SearchBarComponent implements OnInit {
 		},
 		validation: { required: false },
 	});
-	constructor(private inputsGenerator: InputsGeneratorService, public translateService: TranslateService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		public translateService: TranslateService,
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
+	) {}
 
 	ngOnInit(): void {
+		this.activatedRoute.queryParams.subscribe(param => {
+			if (param.status) {
+				this.filterInput.value = param.status;
+			} else {
+				this.filterInput.value = 'active';
+			}
+		});
 		this.addFormInputs();
 		this.query.label = this.searchLabel || this.translateService.instant('others.shared.search_bar.label');
 		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
@@ -83,9 +97,9 @@ export class SearchBarComponent implements OnInit {
 		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-		setTimeout(() => this.form.controls.filter.setValue(this.filter));
 	}
 	ngOnChange(changes: SimpleChanges): void {
+		console.log(changes);
 		if (changes.filter?.currentValue) {
 			this.form.controls.filter?.setValue(changes.filter?.currentValue);
 		}
@@ -101,7 +115,7 @@ export class SearchBarComponent implements OnInit {
 
 	addFormInputs(): void {
 		this.form.addControl('query', this.inputsGenerator.generateFormControl(this.query));
-		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filterInput));
+		this.form.addControl('status', this.inputsGenerator.generateFormControl(this.filterInput));
 		if (this.showRangeFrom) {
 			this.form.addControl('rangeFrom', this.inputsGenerator.generateFormControl(this.rangeFrom));
 		}
@@ -113,5 +127,13 @@ export class SearchBarComponent implements OnInit {
 	reset(): void {
 		this.form.reset();
 		this.searchReset.emit();
+	}
+
+	dropdownChanged($event: any): void {
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id },
+			replaceUrl: true,
+		});
 	}
 }

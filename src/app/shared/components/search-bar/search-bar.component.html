@@ -14,10 +14,10 @@
 	</hyr-dynamic-input-painter>
 	<hyr-form-input
 		*ngIf="!hideFilter"
-		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
+		class="status-container"
 		[input]="filterInput"
 		[form]="form"
-		(dropdownChanged)="filterChange.emit($event.id)"
+		(dropdownChanged)="dropdownChanged($event)"
 	></hyr-form-input>
 	<hyr-form-input
 		*ngIf="showRangeFrom"
