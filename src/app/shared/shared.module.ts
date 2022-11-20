@@ -37,7 +37,7 @@ import { LettersSelectorComponent } from './components/letters-selector/letters-
 import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
-import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { SharedFiltersComponent } from './components/shared-filters/shared-filters.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
 import { ToastsContainerComponent } from './components/hyr-ui/components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
@@ -138,7 +138,7 @@ const components = [
 	FileUploadComponent,
 	CounterComponent,
 	MainNavMenuChildComponent,
-	SearchBarComponent,
+	SharedFiltersComponent,
 	PhoneInputComponent,
 	ListCardComponent,
 	ExportableFieldCardComponent,

@@ -4,7 +4,11 @@
 			{{ 'settings.stages_builder.templates.header' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
+			<hyr-shared-filters
+				class="mr-1"
+				filter="active"
+				(formSubmitted)="searchSubmitted($event)"
+			></hyr-shared-filters>
 			<hyr-button
 				classes="btn-primary"
 				label="settings.stages_builder.templates.create"

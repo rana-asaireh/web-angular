@@ -25,14 +25,14 @@
 			></hyr-search-input>
 			<h6 class="py-2 mb-3 font-weight-bold">{{ 'agency.all_agencies' | translate }}</h6>
 			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-				<hyr-search-bar
+				<hyr-shared-filters
 					class="mr-0 mr-sm-1"
 					(formSubmitted)="submitSearch($event)"
 					[isLoading]="searchLoading"
 					[form]="formGroup"
 					filter="active"
 					[hideInputSearch]="true"
-				></hyr-search-bar>
+				></hyr-shared-filters>
 				<hyr-button label="agency.add_new_agency" (clicked)="showAddNewAgencyModal()" *ngIf="canCreate">
 				</hyr-button>
 			</div>

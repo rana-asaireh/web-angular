@@ -2,12 +2,12 @@
 	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize">{{ 'agency.employees.employees' | translate }}</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar
+			<hyr-shared-filters
 				class="mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
 				[form]="form"
 				filter="active"
-			></hyr-search-bar>
+			></hyr-shared-filters>
 			<hyr-button label="settings.admin.users.create_new" (click)="showEmployeeModal()"> </hyr-button>
 		</div>
 	</div>

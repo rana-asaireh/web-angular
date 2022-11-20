@@ -4,7 +4,11 @@
 			{{ 'settings.dropdown_values.benefits' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
+			<hyr-shared-filters
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				filter="active"
+			></hyr-shared-filters>
 			<hyr-button label="settings.dropdown_values.create_new" (clicked)="createNew()" *ngIf="canCreate">
 			</hyr-button>
 		</div>

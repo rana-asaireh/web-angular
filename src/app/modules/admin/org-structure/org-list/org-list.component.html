@@ -22,12 +22,12 @@
 				{{ 'settings.org_structure.project_based_structure' | translate }}
 			</h2>
 			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-				<hyr-search-bar
+				<hyr-shared-filters
 					class="mr-1"
 					[isLoading]="false"
 					(formSubmitted)="submitSearch($event)"
 					[filter]="searchFilter.filter"
-				></hyr-search-bar>
+				></hyr-shared-filters>
 				<hyr-button
 					routerLink="./create"
 					label="settings.org_structure.create_new_org_structure"

@@ -4,7 +4,11 @@
 			{{ 'assessment_builder.assessments' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
+			<hyr-shared-filters
+				class="mr-1"
+				filter="active"
+				(formSubmitted)="searchSubmitted($event)"
+			></hyr-shared-filters>
 			<hyr-button
 				label="assessment_builder.assessment.add_new"
 				(clicked)="openCreateNewAssessment()"

@@ -4,7 +4,7 @@
 		<div
 			class="d-flex flex-wrap form-control-md flex-column flex-md-row align-content-start justify-content-end align-items-md-center"
 		>
-			<hyr-search-bar
+			<hyr-shared-filters
 				class="mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
@@ -12,7 +12,7 @@
 				filter="active"
 				[extraFilters]="extraFilters"
 				(extraFilterSearch)="orgStructureSearch($event)"
-			></hyr-search-bar>
+			></hyr-shared-filters>
 			<hyr-button label="settings.admin.users.create_new" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 		</div>
 	</div>

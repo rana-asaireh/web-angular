@@ -1,5 +1,5 @@
 <button
-	[type]="isSubmit ? 'submit' : 'button'"
+	[type]="buttonType"
 	(click)="onClick($event)"
 	[ngClass]="[type, size, block ? 'w-100' : '', disabled ? 'disabled' : '', curve ? 'curve' : '']"
 	class="d-flex align-items-center justify-content-center btn"
