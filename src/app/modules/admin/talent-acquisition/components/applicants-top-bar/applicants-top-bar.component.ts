@@ -98,7 +98,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.initForm();
+		this.initCriteriasFormList();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -109,9 +109,17 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		}
 	}
 
-	initForm(): void {
+	initCriteriasFormList(): void {
 		const options = [
 			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
+			...(this.websiteSettings.matching_score_enabled
+				? [
+						{
+							_id: 'matching_score',
+							option: this.translate.instant('talent_acquisition.matching_score'),
+						},
+				  ]
+				: []),
 			{
 				_id: 'years_of_experience',
 				option: this.translate.instant('talent_acquisition.years_of_experience'),
@@ -123,13 +131,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
 			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
 		];
-
-		if (this.websiteSettings.matching_score_enabled) {
-			options.splice(1, 0, {
-				_id: 'matching_score',
-				option: this.translate.instant('talent_acquisition.matching_score'),
-			});
-		}
 		this.sortApplicantsByList = {
 			...this.sortApplicantsByList,
 			options,
