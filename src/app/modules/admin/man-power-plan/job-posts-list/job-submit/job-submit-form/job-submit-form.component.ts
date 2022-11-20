@@ -784,7 +784,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectionCriteria: JobPostField[] = [
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'countryOfTheJob',
+			dependedFormKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
@@ -792,7 +792,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'cityOfTheJob',
+			dependedFormKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
@@ -800,7 +800,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'years_of_experience',
+			dependedFormKey: 'years_of_experience',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
@@ -808,7 +808,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'nationalities',
+			dependedFormKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
@@ -816,7 +816,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'experienceLevel',
+			dependedFormKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
@@ -824,7 +824,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'gender',
+			dependedFormKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
@@ -832,7 +832,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'languagesKnown',
+			dependedFormKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,
@@ -840,7 +840,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'jobseeker_registration_form',
+			dependedFormKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
 				hideTopLabel: true,
@@ -848,7 +848,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'age_group',
+			dependedFormKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
 				hideTopLabel: true,
@@ -856,7 +856,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'minimumEducation',
+			dependedFormKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
 			configs: {
 				hideTopLabel: true,
@@ -864,7 +864,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'sector',
+			dependedFormKey: 'sector',
 			key: 'criteriaSector',
 			configs: {
 				hideTopLabel: true,
@@ -872,14 +872,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			formKey: 'functionalArea',
+			dependedFormKey: 'functionalArea',
 			key: 'criteriaFunctionArea',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 	];
-	formKeys = [];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: Dropdown[] = [];
 	sectorsInfo!: { sectorList: List; term: string };
@@ -3004,11 +3003,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	isCriteriaDisplay(formKey: string): boolean {
-		const fieldValue = this.form.get(formKey)?.value;
+	canShowCriteria(dependedFormKey: string): boolean {
+		const fieldValue = this.form.get(dependedFormKey)?.value;
 		if (Array.isArray(fieldValue) && !fieldValue.length) {
 			return false;
 		}
-		return formKey && fieldValue ? true : false;
+		return dependedFormKey && fieldValue;
 	}
 }
