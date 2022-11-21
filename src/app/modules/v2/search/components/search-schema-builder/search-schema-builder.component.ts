@@ -111,17 +111,17 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			aggregation.buckets.forEach((bucket: AggregationBucket) => {
 				filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 			});
+			if (
+				filterInput.key === this.ORG_STRUCTURE_LEVELS &&
+				this.searchData?.aggregations[this.ORG_STRUCTURE_LEVELS].buckets?.length
+			) {
+				filterInput.isHidden = false;
+			}
 		} else {
 			if (!aggregation.buckets && aggregation.value instanceof Object) {
 				aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
 					filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 				});
-				if (
-					filterInput.key === this.ORG_STRUCTURE_LEVELS &&
-					this.searchData?.aggregations[this.ORG_STRUCTURE_LEVELS].value?.buckets?.length
-				) {
-					filterInput.isHidden = false;
-				}
 			} else if (
 				aggregation.value &&
 				(filterInput.type === this.INPUTS_TYPES.DATE ||
@@ -135,8 +135,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
+		const label1 = bucket.value.buckets[0]?.key.replaceAll('[', '');
+		const label2 = label1.replaceAll(']', '');
 		return {
-			label: bucket.value.buckets[0]?.key,
+			label: label2,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
