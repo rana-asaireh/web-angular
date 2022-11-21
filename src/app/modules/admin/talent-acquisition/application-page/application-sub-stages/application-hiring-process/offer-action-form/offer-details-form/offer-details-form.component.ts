@@ -902,18 +902,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const orgStructureUnit = this.jobPost?.basic_details?.org_structure_units[
 			this.jobPost?.basic_details?.org_structure_units?.length - 1
 		];
-		this.unitName = this.translateFieldService.translateField(
+		const unit = this.translateFieldService.translateField(
 			{
 				translations: orgStructureUnit.translations,
 			},
 			'name',
-		)
-			? this.translateFieldService.translateField(
-					{
-						translations: orgStructureUnit.translations,
-					},
-					'name',
-			  )
+		);
+		this.unitName = unit
+			? unit
 			: orgStructureUnit.translations?.EN?.name
 			? orgStructureUnit.translations?.EN?.name
 			: orgStructureUnit.name;
