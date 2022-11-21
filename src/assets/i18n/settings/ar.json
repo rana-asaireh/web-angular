@@ -1333,7 +1333,9 @@
             "bayanati_grade": "درجة البيانات",
             "accept_custom_values": "السماح بإضافة قيم من قبل المستخدم",
             "minimum_age": "الحد الإدنى للعمر",
-            "is_birth_date": "تاريح ميلاد"
+            "is_birth_date": "تاريح ميلاد",
+            "are_you_sure_you_want_to_copy_this_registration_form": "هل أنت متأكد أنك تريد نسخ نموذج التسجيل؟",
+            "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح"
         },
         "dictionary": {
             "Assessment builder": "منشئ التقييمات",
