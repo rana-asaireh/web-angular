@@ -17,11 +17,11 @@
 						</hyr-button>
 					</div>
 
-					<hyr-search-bar
+					<hyr-shared-filters
 						class="mr-1"
 						(formSubmitted)="submitCountriesSearch($event)"
 						[filter]="countriesSelectedFilter"
-					></hyr-search-bar>
+					></hyr-shared-filters>
 				</div>
 			</div>
 			<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
@@ -91,11 +91,11 @@
 						</hyr-button>
 					</div>
 
-					<hyr-search-bar
+					<hyr-shared-filters
 						class="mr-1"
 						(formSubmitted)="submitCitiesSearch($event)"
 						[filter]="citiesSelectedFilter"
-					></hyr-search-bar>
+					></hyr-shared-filters>
 				</div>
 			</div>
 			<div *ngIf="citiesList && citiesList.docs && citiesList.docs.length">

@@ -16,6 +16,7 @@ export class ButtonComponent {
 	@Input() curve = false;
 	@Input() hideLabelOn = '';
 	@Input() isIconBold = false;
+	@Input() buttonType = 'button';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

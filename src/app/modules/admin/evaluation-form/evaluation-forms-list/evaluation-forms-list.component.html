@@ -32,12 +32,12 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar
+			<hyr-shared-filters
 				class="mr-1"
 				[isLoading]="false"
 				(formSubmitted)="submitSearch($event)"
 				[filter]="searchQuery.status"
-			></hyr-search-bar>
+			></hyr-shared-filters>
 			<hyr-button label="settings.admin.users.create_new" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 		</div>
 	</div>

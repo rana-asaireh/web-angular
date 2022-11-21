@@ -1,21 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 
-import { SearchBarComponent } from './search-bar.component';
+import { SharedFiltersComponent } from './shared-filters.component';
 
-describe('SearchBarComponent', () => {
-	let component: SearchBarComponent;
-	let fixture: ComponentFixture<SearchBarComponent>;
+describe('SharedFiltersComponent', () => {
+	let component: SharedFiltersComponent;
+	let fixture: ComponentFixture<SharedFiltersComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			imports: [TranslateTestingModule.withTranslations('en', require('src/assets/i18n/en.json'))],
-			declarations: [SearchBarComponent],
+			declarations: [SharedFiltersComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(SearchBarComponent);
+		fixture = TestBed.createComponent(SharedFiltersComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

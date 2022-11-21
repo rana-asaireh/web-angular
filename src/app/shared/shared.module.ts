@@ -37,7 +37,7 @@ import { LettersSelectorComponent } from './components/letters-selector/letters-
 import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
-import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { SharedFiltersComponent } from './components/shared-filters/shared-filters.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
 import { ToastsContainerComponent } from './components/hyr-ui/components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
@@ -106,6 +106,8 @@ import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.compone
 import { ExpiryDateModalComponent } from './components/expiry-date-modal/expiry-date-modal.component';
 import { secondaryStepperComponent } from './components/hyr-ui/components/secondary-stepper/secondary-stepper.component';
 import { ActionsSheetModalComponent } from './components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { SearchInputComponent } from '@v2/search/components/search-input/search-input.component';
+import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-header-wrapper/page-header-wrapper.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -136,7 +138,7 @@ const components = [
 	FileUploadComponent,
 	CounterComponent,
 	MainNavMenuChildComponent,
-	SearchBarComponent,
+	SharedFiltersComponent,
 	PhoneInputComponent,
 	ListCardComponent,
 	ExportableFieldCardComponent,
@@ -198,6 +200,8 @@ const components = [
 	JobActionsComponent,
 	ExpiryDateModalComponent,
 	ActionsSheetModalComponent,
+	SearchInputComponent,
+	PageHeaderWrapperComponent,
 ];
 
 @NgModule({

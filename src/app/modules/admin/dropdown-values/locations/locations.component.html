@@ -4,7 +4,11 @@
 			{{ 'settings.dropdown_values.locations' | translate }}
 		</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
+			<hyr-shared-filters
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				filter="active"
+			></hyr-shared-filters>
 			<hyr-button *ngIf="canCreate" label="settings.admin.users.create_new" (clicked)="openAddNewLocationModal()">
 			</hyr-button>
 		</div>

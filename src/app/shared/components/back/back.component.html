@@ -1,1 +1,2 @@
-<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
+<hyr-button *ngIf="!isArrow" label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
+<i class="ri-arrow-left-line cursor-pointer" *ngIf="isArrow" (click)="goBack()"></i>

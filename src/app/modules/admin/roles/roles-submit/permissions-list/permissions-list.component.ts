@@ -15,7 +15,6 @@ export class PermissionsListComponent implements OnInit {
 	@Input() categoriesList = [];
 	@Input() permissionsList: string[] = [];
 	@Input() isViewMode = false;
-
 	checkBox = new Checkbox({
 		key: 'perm._id',
 		label: `settings.roles.${'perm.name'}`,
@@ -108,7 +107,6 @@ export class PermissionsListComponent implements OnInit {
 				config: {
 					hideTopLabel: true,
 					isCard: true,
-					icon: 'vpn_key',
 					isDot: true,
 				},
 			});

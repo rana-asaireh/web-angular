@@ -6,11 +6,11 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar
+			<hyr-shared-filters
 				class="mr-1"
 				(formSubmitted)="submitSearch($event)"
 				[filter]="filterStatus"
-			></hyr-search-bar>
+			></hyr-shared-filters>
 			<hyr-button label="others.create" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 		</div>
 	</div>

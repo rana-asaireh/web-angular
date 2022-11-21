@@ -1,35 +1,21 @@
-// @import 'src/app/styles/variables';
+@import 'src/app/styles/variables';
+.active {
+	background-color: var(--primary);
+	color: $white !important;
+	#icon {
+		background-color: var(--primary-300) !important;
+	}
+}
+.container {
+	width: 140px;
+	height: 140px;
+}
 
-// .permission {
-// 	overflow-wrap: anywhere;
-// }
-
-// .category {
-// 	&.active {
-// 		::ng-deep {
-// 			label {
-// 				border: $border-width solid var(--primary) !important;
-// 			}
-// 		}
-
-// 		.bar-tab {
-// 			background-color: var(--primary);
-// 		}
-// 	}
-
-// 	&:not(.active) {
-// 		::ng-deep {
-// 			label {
-// 				&.checked {
-// 					border: none;
-// 				}
-// 			}
-// 		}
-// 	}
-// }
-
-// .bar-tab {
-// 	height: 6px;
-// 	border-radius: 2px;
-// 	background-color: $light-blue-300;
-// }
+.icon-container {
+	min-width: 40px;
+	min-height: 40px;
+	> icon {
+		width: inherit;
+		height: inherit;
+	}
+}

@@ -15,6 +15,7 @@ export class BackComponent implements OnInit {
 		query: '',
 	};
 
+	@Input() isArrow = false;
 	ngOnInit(): void {}
 
 	goBack(): void {
