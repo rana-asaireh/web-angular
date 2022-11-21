@@ -95,8 +95,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.isShowMore = false;
 					filterInput.keyReference = Math.random();
 				}
-				if (filterInput.config?.hasRange && filterInput?.config?.rangeObjectKey) {
-					this.filterRangeHandler(filter, filterInput.config.rangeObjectKey, filterInput.key);
+				if (filterInput?.config?.relatedRangeFilterKey) {
+					this.updateRelatedSliderFilter(filter, filterInput.config.relatedRangeFilterKey, filterInput);
 				}
 			});
 		});
@@ -230,12 +230,16 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		filterInput.keyReference = Math.random();
 	}
 
-	filterRangeHandler(filter: FiltersSchema, filterRangeKey: string, filterKey: string): void {
-		const parentFilterSectionValue = filter.filter_inputs?.find(section => section.key === filterKey)?.answer;
+	updateRelatedSliderFilter(filter: FiltersSchema, filterRangeKey: string, filterInput: DynamicInput): void {
+		const parentFilterSectionValue = filter.filter_inputs?.find(section => section.key === filterInput.key)?.answer;
 		const filterSection = filter.filter_inputs?.find(section => section.key === filterRangeKey);
 
 		if (parentFilterSectionValue?.length && filterSection && filterSection.config) {
 			filterSection.config.max = Number(parentFilterSectionValue[parentFilterSectionValue.length - 1]);
+			if (filterInput.answer?.length) {
+				//not declared in constants to avoid undefined value
+				filterInput.answer = [filterInput.answer?.[filterInput.answer?.length - 1]];
+			}
 		}
 	}
 }

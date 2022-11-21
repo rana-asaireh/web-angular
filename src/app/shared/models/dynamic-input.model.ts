@@ -37,7 +37,6 @@ export interface DynamicInput {
 	is_hospital?: boolean;
 	isShowMore?: boolean;
 	filterConfig?: FilterConfig;
-	isRangeObject?: false;
 }
 
 export interface DynamicInputConfigs {
@@ -83,8 +82,7 @@ export interface DynamicInputConfigs {
 	is_birth_date?: boolean;
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
-	hasRange?: false;
-	rangeObjectKey?: string;
+	relatedRangeFilterKey?: string;
 }
 
 export interface Validations {

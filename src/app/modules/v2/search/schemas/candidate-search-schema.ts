@@ -195,7 +195,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, hasRange: true, rangeObjectKey: 'education_grade' },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
 				key: 'grading_system',
 				label: 'grading_system',
 				options: [
@@ -226,10 +226,9 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: { min: 0, max: 100, hideTopLabel: true },
 				key: 'education_grade',
-				label: 'grading_system_range',
+				label: 'education_grading_system_range',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
-				isRangeObject: true,
 			},
 		] as DynamicInput[],
 	},
