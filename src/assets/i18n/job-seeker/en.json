@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "reason_is_required": "Reason Is Required",
         "major": "Major",
         "candidate_name": "Candidate Name",
         "gpa": "GPA",

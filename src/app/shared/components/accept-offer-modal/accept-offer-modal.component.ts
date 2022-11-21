@@ -88,7 +88,10 @@ export class AcceptOfferModalComponent implements OnInit {
 						!this.isJoiningDateRequired))) &&
 			this.formGroup.valid
 		) {
-			this.activeModal.close(this.formGroup.value);
+			this.toastService.show(this.translateService.instant('job_seeker.reason_is_required'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_joining_date'), {
 				classname: 'bg-danger text-light',
