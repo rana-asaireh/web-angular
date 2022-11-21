@@ -2,11 +2,7 @@
 	<div class="page-head mb-2">
 		<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
 			<ng-template #item>
-				<hyr-shared-filters
-					[isLoading]="false"
-					[hideFilter]="false"
-					[filter]="searchQuery?.status"
-				></hyr-shared-filters>
+				<hyr-shared-filters [filter]="searchQuery?.status"></hyr-shared-filters>
 				<hyr-button
 					icon="ri-add-circle-fill"
 					size="btn-lg"

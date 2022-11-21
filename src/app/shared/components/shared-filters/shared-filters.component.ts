@@ -88,7 +88,6 @@ export class SharedFiltersComponent implements OnInit {
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
 	}
 	ngOnChange(changes: SimpleChanges): void {
-		console.log(changes);
 		if (changes.filter?.currentValue) {
 			this.form.controls.filter?.setValue(changes.filter?.currentValue);
 		}

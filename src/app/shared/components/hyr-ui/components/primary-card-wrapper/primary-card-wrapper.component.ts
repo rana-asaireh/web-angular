@@ -10,5 +10,6 @@ export class PrimaryCardWrapperComponent {
 	@ContentChild('headerTemplate') headerTemplateRef!: TemplateRef<any>;
 	@Input() withPadding = true;
 	@Input() showHeader = true;
+
 	constructor() {}
 }

@@ -11,5 +11,6 @@ export class PageHeaderWrapperComponent {
 	@Input() canShowFilter = false;
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
+
 	constructor() {}
 }
