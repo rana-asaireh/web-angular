@@ -899,26 +899,24 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getOrgStructureUnit(): string {
-		if (this.jobPost.basic_details.org_structure_units) {
-			this.unitName = this.translateFieldService.translateField(
-				{
-					translations: this.jobPost.basic_details.org_structure_units[
-						this.jobPost.basic_details.org_structure_units?.length - 1
-					].translations,
-				},
-				'name',
-			);
-			if (this.unitName === undefined) {
-				this.unitName = this.jobPost.basic_details.org_structure_units[
-					this.jobPost.basic_details.org_structure_units?.length - 1
-				].translations?.EN?.name;
-				if (this.unitName === undefined) {
-					this.unitName = this.jobPost.basic_details.org_structure_units[
-						this.jobPost.basic_details.org_structure_units?.length - 1
-					].name;
-				}
-			}
-		}
+		const orgStructureUnit = this.jobPost?.basic_details?.org_structure_units[
+			this.jobPost?.basic_details?.org_structure_units?.length - 1
+		];
+		this.unitName = this.translateFieldService.translateField(
+			{
+				translations: orgStructureUnit.translations,
+			},
+			'name',
+		)
+			? this.translateFieldService.translateField(
+					{
+						translations: orgStructureUnit.translations,
+					},
+					'name',
+			  )
+			: orgStructureUnit.translations?.EN?.name
+			? orgStructureUnit.translations?.EN?.name
+			: orgStructureUnit.name;
 		return this.unitName;
 	}
 	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
