@@ -23,7 +23,7 @@ export class AllJobsV2Component implements OnInit {
 		limit: 0,
 	};
 	params = {};
-	webSiteSettings: WebsiteSettings | null = null;
+	webSiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	allJobsSchema = allJobsSchema;

@@ -12,6 +12,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -23,10 +24,16 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	defaultCurrency = '';
 	searchQuery: { page?: number; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
-	actions = [JOB_POST_GENERAL.SHOW_PROFILE, JOB_POST_GENERAL.SHOW_JOB_DETAILS];
+	actions = [
+		JOB_POST_GENERAL.SHOW_PROFILE,
+		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
+		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
 	sharedApplicantsSchema = sharedApplicantsSchema;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -47,6 +54,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
 	}
 

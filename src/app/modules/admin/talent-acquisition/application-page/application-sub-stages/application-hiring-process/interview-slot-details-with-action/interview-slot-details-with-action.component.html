@@ -1,0 +1,10 @@
+<hyr-interview-slot-details
+	[interviewForm]="interviewForm"
+	[activeInterview]="interviewSlot"
+></hyr-interview-slot-details>
+<hyr-interview-action-behalf-of-candidate
+	[interview]="interviewSlot"
+	[editableMode]="editableMode"
+	[application]="application"
+	(refreshApplicant)="refreshApplicant.emit({})"
+></hyr-interview-action-behalf-of-candidate>

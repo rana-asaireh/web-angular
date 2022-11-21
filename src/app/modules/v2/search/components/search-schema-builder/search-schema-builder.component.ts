@@ -1,25 +1,28 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+
 @Component({
 	selector: 'hyr-search-schema-builder',
 	templateUrl: './search-schema-builder.component.html',
 	styleUrls: ['./search-schema-builder.component.scss'],
 })
-export class SearchSchemaBuilderComponent implements OnChanges {
+export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchSchema: FiltersSchema[] = [];
 	@Input() searchData!: ElasticResponse;
 	@Input() isSearchInputVisible = false;
 	@Input() withDynamicFilter = false;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {
@@ -54,11 +57,16 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
+
 		this.expandedPanelsIds = [];
 
 		if (this.searchData) {
 			this.formatFilter();
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.filtersV2Service.pagination.page = 1;
 	}
 
 	formatFilter(): void {
@@ -69,10 +77,11 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
-				if (!this.searchData.aggregations) {
-					if (filter.key === this.INTERVIEWS && filterInput.key === this.ORG_STRUCTURE) {
-						this.loadOrgStructures('', filterInput);
-					}
+				if (!this.searchData.aggregations && !filterInput.dataSource) {
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
+					return;
+				} else if (filterInput.dataSource) {
+					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
@@ -116,15 +125,11 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		}
 	}
 
-	formatFilterOption(
-		bucket: AggregationBucket,
-		filter: DynamicInput,
-	): { label: string; _id: string; key: string; count: number; option: string } {
+	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		return {
-			label: bucket.value.buckets[0].key,
+			label: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
-			key: bucket.key,
-			count: bucket.doc_count,
+			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
 		};
 	}
@@ -136,9 +141,12 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
 						if (section.isShowMore) {
-							filterSection.options = filterSection.config.cachedOptions;
+							filterSection.options = filterSection.config?.cachedOptions;
 						} else {
-							filterSection.options = filterSection.options.slice(0, this.filtersV2Service.OPTIONS_LIMIT);
+							filterSection.options = filterSection.options?.slice(
+								0,
+								this.filtersV2Service.OPTIONS_LIMIT,
+							);
 						}
 						filterSection.keyReference = Math.random();
 					}
@@ -156,6 +164,7 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 					custom_hint: '',
 					custom_hint_variable: '',
 				};
+
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
@@ -178,17 +187,43 @@ export class SearchSchemaBuilderComponent implements OnChanges {
 		this.resetSearch.emit(event);
 	}
 
-	loadOrgStructures(name = '', filterInput: DynamicInput): void {
-		this.orgStructureService.getAll({ name }).subscribe(data => {
-			filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
-				return {
-					_id: orgStructure._id,
-					label: orgStructure.name,
-					key: orgStructure._id,
-					option: orgStructure.name,
-				};
-			});
-			filterInput.keyReference = Math.random();
+	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = ''): any {
+		const loadData = {
+			orgStructure: () => {
+				return this.orgStructureService.getAll({ name }).subscribe(data => {
+					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
+						return {
+							_id: orgStructure._id,
+							label: orgStructure.name,
+							option: orgStructure.name,
+						};
+					});
+					filterInput.keyReference = Math.random();
+				});
+			},
+			keyTalent: () => {
+				return this.filtersV2Service.getInternalData('key_talent').subscribe(data => {
+					this.formatDropDownFilterOptions(filterInput, data);
+				});
+			},
+			evaluationRating: () => {
+				return this.filtersV2Service.getInternalData('performance_result').subscribe(data => {
+					this.formatDropDownFilterOptions(filterInput, data);
+				});
+			},
+		};
+
+		return loadData[filterName]();
+	}
+
+	formatDropDownFilterOptions(filterInput: DynamicInput, data: any): void {
+		filterInput.options = data.hits.hits.map((dataList: any) => {
+			return {
+				_id: dataList._id,
+				label: dataList._source.name,
+				option: dataList._source.name,
+			};
 		});
+		filterInput.keyReference = Math.random();
 	}
 }

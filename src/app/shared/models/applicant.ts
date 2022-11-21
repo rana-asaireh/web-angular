@@ -165,6 +165,7 @@ export interface JobOffer {
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
 	active_offer: boolean;
+	stage: string;
 }
 
 export interface Applicant {
@@ -193,6 +194,7 @@ export interface Applicant {
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
+	approver?: JobSeeker;
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;

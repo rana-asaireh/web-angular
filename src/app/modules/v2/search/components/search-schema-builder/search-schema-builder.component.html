@@ -11,34 +11,45 @@
 
 	<form [formGroup]="formGroup">
 		<div *ngFor="let filter of searchSchema">
-			<ngb-accordion [activeIds]="expandedPanelsIds">
-				<ngb-panel [id]="section.key" *ngFor="let section of filter.filter_inputs; index as i">
-					<ng-template ngbPanelHeader let-opened="opened">
-						<button
-							class="bg-white text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"
-							ngbPanelToggle
-						>
-							{{ 'fields_list.' + section.label | translate }}
-							<span class="material-icons" *ngIf="!opened"> add </span>
-							<span class="material-icons" *ngIf="opened"> remove </span>
-						</button>
-					</ng-template>
-					<ng-template ngbPanelContent>
-						<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
-						<hyr-button
-							*ngIf="
-								section?.config?.cachedOptions?.length > filtersV2Service.OPTIONS_LIMIT &&
-								section.type === INPUTS_TYPE_MULTIPLE_CHOICES
-							"
-							type="button"
-							classes="btn-sm btn-outline-primary text-headings mx-4 mb-3"
-							[id]="section.key"
-							(clicked)="showMoreHandler(section, filter)"
-							[label]="section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'"
-						></hyr-button>
-					</ng-template>
-				</ngb-panel>
-			</ngb-accordion>
+			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
+				<ngb-accordion
+					*ngIf="
+						section.filterConfig?.checkForWebsiteSettingKeys
+							? filtersV2Service.canShowSectionFilter(this.websiteSettings, section)
+							: true
+					"
+					[activeIds]="expandedPanelsIds"
+				>
+					<ngb-panel [id]="section.key">
+						<ng-template ngbPanelHeader let-opened="opened">
+							<button
+								class="bg-white text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"
+								ngbPanelToggle
+							>
+								{{ 'fields_list.' + section.label | translate }}
+								<span class="material-icons" *ngIf="!opened"> add </span>
+								<span class="material-icons" *ngIf="opened"> remove </span>
+							</button>
+						</ng-template>
+						<ng-template ngbPanelContent>
+							<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
+							<hyr-button
+								*ngIf="
+									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+									section.type === INPUTS_TYPE_MULTIPLE_CHOICES
+								"
+								type="button"
+								classes="btn-sm btn-outline-primary text-headings mx-4 mb-3"
+								[id]="section.key"
+								(clicked)="showMoreHandler(section, filter)"
+								[label]="
+									section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'
+								"
+							></hyr-button>
+						</ng-template>
+					</ngb-panel>
+				</ngb-accordion>
+			</ng-container>
 		</div>
 	</form>
 </div>

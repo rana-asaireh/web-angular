@@ -26,12 +26,14 @@ export class FiltersV2Component {
 		this.setLatestActiveFilter($event.event.input.key);
 		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
-			value: $event.event.id ? $event.event.id : null,
+			value: $event.event.id
+				? $event.event.id
+				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute($event.event.input.key),
 		});
 	}
 
 	checkboxUpdated($event: any): void {
-		this.setLatestActiveFilter($event.event.input.key);
+		this.setLatestActiveFilter($event.input.answer.length ? $event.event.input.key : '');
 		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
@@ -42,7 +44,9 @@ export class FiltersV2Component {
 		this.setLatestActiveFilter($event.event.input.key);
 		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
-			value: $event.event.control.value ? $event.event.control.value : null,
+			value: $event.event.control.value
+				? $event.event.control.value
+				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute($event.event.input.key),
 		});
 	}
 

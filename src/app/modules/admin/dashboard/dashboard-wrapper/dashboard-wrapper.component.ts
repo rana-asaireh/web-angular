@@ -236,7 +236,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	mapClicked($event: any): void {
 		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
 	}
-	ngOnDestroy() {
+	ngOnDestroy(): void {
 		this.isDestroyed.next(true);
 		this.isDestroyed.complete();
 	}

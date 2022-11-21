@@ -39,7 +39,7 @@
 				classes="btn-sm btn-primary mt-3"
 				(clicked)="redirectToJobDetails()"
 			></hyr-button>
-			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted">
+			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 				<hyr-button
 					label="talent_acquisition.accept"
 					classes="btn-sm btn-success mr-2"

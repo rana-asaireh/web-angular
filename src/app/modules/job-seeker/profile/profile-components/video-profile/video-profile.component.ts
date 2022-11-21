@@ -1,5 +1,5 @@
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
@@ -11,7 +11,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	templateUrl: './video-profile.component.html',
 	styleUrls: ['./video-profile.component.scss'],
 })
-export class VideoProfileComponent extends ProfileBaseComponent implements OnInit {
+export class VideoProfileComponent extends ProfileBaseComponent implements OnInit, OnChanges {
 	schema = {
 		profile_video: { existed: false, type: 'video' },
 	};
@@ -25,10 +25,12 @@ export class VideoProfileComponent extends ProfileBaseComponent implements OnIni
 	) {
 		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
 	}
+	ngOnChanges(): void {
+		this.getProfileVideo();
+	}
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.getProfileVideo();
 	}
 
 	getProfileVideo(): void {
@@ -37,6 +39,8 @@ export class VideoProfileComponent extends ProfileBaseComponent implements OnIni
 				'{file_key}',
 				encodeURIComponent(this.fields?.profile_video),
 			);
+		} else {
+			this.profileVideo = null;
 		}
 	}
 }

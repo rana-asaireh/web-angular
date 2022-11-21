@@ -21,6 +21,8 @@ import {
 	INPUT_BUILDER_TYPES,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
+import { ThemeService } from '../settings/theme/theme.service';
+import { Theme } from '@shared/models/theme.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,6 +34,7 @@ export class DynamicDocumentService {
 		private visaManagementService: VisaManagementService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private themeService: ThemeService,
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
@@ -46,7 +49,7 @@ export class DynamicDocumentService {
 
 	deleteDocument(id: string, restore: boolean): Observable<DynamicDocument> {
 		return this.http.delete(
-			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?restore=' + restore,
+			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?_restore=' + restore,
 		) as Observable<DynamicDocument>;
 	}
 
@@ -73,7 +76,7 @@ export class DynamicDocumentService {
 		hospitalId?: string,
 	): Observable<DynamicDocument> {
 		return new Observable(subscribe => {
-			const dataLoader = [this.getById(id)];
+			const dataLoader = [this.getById(id), this.themeService.themeObservable$];
 			if (hospitalId) {
 				dataLoader.push(
 					this.listService.getItem(
@@ -86,7 +89,8 @@ export class DynamicDocumentService {
 			}
 
 			combineLatest(dataLoader).subscribe(
-				([data, hospital]) => {
+				([data, theme, hospital]) => {
+					theme = theme as Theme;
 					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					if (data) {
 						const documentContent = data.content;
@@ -130,6 +134,10 @@ export class DynamicDocumentService {
 						}
 
 						socialMediaTable += '</tbody></table>';
+						let logoFullPath = '';
+						if (theme?.logo) {
+							logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+						}
 
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
@@ -213,6 +221,10 @@ export class DynamicDocumentService {
 									}
 									return '';
 								},
+							},
+							{
+								name: '${Logo}',
+								value: `<img src="${logoFullPath}" alt="company logo"/>`,
 							},
 						];
 

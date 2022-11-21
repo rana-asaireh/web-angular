@@ -233,7 +233,7 @@ export class JobPostListService {
 	performAction(
 		id: string,
 		action: string,
-		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string },
+		bodyInfo?: { expiry_date?: string; reason?: string; approverId?: string; comment?: string },
 		params?: { send_email: string },
 	): Observable<any> {
 		let body = {};
@@ -482,12 +482,12 @@ export class JobPostListService {
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
 	isJobPostRejected(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
 	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {

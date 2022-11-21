@@ -25,8 +25,8 @@ export class UsersService {
 				page: params?.page?.toString() || '1',
 				name: params?.name?.toString() || '',
 				email: params?.email?.toString() || '',
-				org_structures: params?.org_structures?.toString() || '',
-				roles: params?.roles?.toString() || '',
+				org_structures: params?.org_structures || [],
+				roles: params?.roles || [],
 			},
 		});
 	}

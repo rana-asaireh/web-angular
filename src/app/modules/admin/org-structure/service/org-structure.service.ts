@@ -28,9 +28,11 @@ export class OrgStructureService {
 	 * get org structure item
 	 * @return Observable
 	 */
-	getItem(id: string | null): Observable<any> {
-		return this.http.get(apiPaths.admin.orgStructure.getItem.replace('{id}', id as string)).pipe(
-			map((data: any) => {
+	getItem(id: string | null): Observable<OrgStructure> {
+		return this.http.get<OrgStructure>(apiPaths.admin.orgStructure.getItem.replace('{id}', id as string)).pipe(
+			map((data: OrgStructure) => {
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+				this.translateUnits(data, currentLanguage);
 				return data;
 			}),
 		);
@@ -76,12 +78,14 @@ export class OrgStructureService {
 	 * delete org structure
 	 * @return Observable
 	 */
-	delete(id: string): Observable<any> {
-		return this.http.delete(apiPaths.admin.orgStructure.delete.replace('{id}', id as string)).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	delete(Org: OrgStructure): Observable<any> {
+		return this.http
+			.delete(`${apiPaths.admin.orgStructure.delete.replace('{id}', Org._id as string)}?_restore=${Org.deleted}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
@@ -89,14 +93,18 @@ export class OrgStructureService {
 			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.docs?.forEach((orgStructure: OrgStructure) => {
-					orgStructure.levels.forEach((level: Level) => {
-						level.units.forEach((unit: Unit) => {
-							unit.name = unit.translations?.[currentLanguage]?.name;
-						});
-					});
+					this.translateUnits(orgStructure, currentLanguage);
 				});
 				return data.docs;
 			}),
 		);
+	}
+
+	translateUnits(orgStructure: OrgStructure, currentLanguage: string): void {
+		orgStructure.levels?.forEach((level: Level) => {
+			level.units?.forEach((unit: Unit) => {
+				unit.name = unit.translations?.[currentLanguage]?.name || unit.name;
+			});
+		});
 	}
 }

@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
+import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
@@ -18,6 +18,13 @@ import { FormGroup } from '@angular/forms';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { combineLatest } from 'rxjs';
+import { ApplicantDocument } from '@shared/models/applicant';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -29,6 +36,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
+	canAcceptRejectOffer: boolean[][] = [];
 	modalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -85,6 +93,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 			translationsPrefix: 'talent_acquisition',
 		},
 	};
+	canViewEvaluationForms = false;
+	canViewApplicationDocuments = false;
+
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -94,6 +105,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobListService: JobPostListService,
 		private router: Router,
+		private talentAcquistionService: TalentAcquisitionService,
+		private processFilterService: ProcessFiltersService,
+		private interviewService: InterviewService,
 	) {}
 
 	ngOnInit(): void {
@@ -103,6 +117,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
 		this.status.answer = [this.OfferStatus.PENDING + ''];
+		this.loadPermissions();
 	}
 
 	checkIfReasonRequired(): void {
@@ -122,7 +137,29 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
 			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
+			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
+	}
+
+	canAcceptOrRejectOffer(sharedOffersList: SharedOffersModels): boolean[][] {
+		const canAcceptOrRejectOffer2D: boolean[][] = [];
+		sharedOffersList?.docs.forEach((jobOffers: JobOffers) => {
+			const canAcceptRejectOffer: boolean[] = [];
+			jobOffers.data.forEach((offer: SharedOffersModel) => {
+				offer?.current_approver && offer?.current_approver?.includes(this.currentUserId)
+					? canAcceptRejectOffer.push(true)
+					: canAcceptRejectOffer.push(false);
+			});
+			canAcceptOrRejectOffer2D.push(canAcceptRejectOffer);
+		});
+		return canAcceptOrRejectOffer2D;
+	}
+
+	loadPermissions(): void {
+		this.canViewEvaluationForms = this.userService.hasPermission(ADMIN_ROLES.JOB_OFFER_VIEW_EVALUATION_FORMS);
+		this.canViewApplicationDocuments = this.userService.hasPermission(
+			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
+		);
 	}
 
 	previewOffer(fileName: string): void {
@@ -278,5 +315,24 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.formGroup.patchValue({ status: 'Pending' });
 		this.param = { page: 1, status: 2 };
 		this.getSharedOffersList(this.param);
+	}
+
+	viewEvaluationForms(jobApplication: string): void {
+		combineLatest([
+			this.talentAcquistionService.getInterviews({ view_all: true }, jobApplication),
+			this.talentAcquistionService.getApplicationById(jobApplication),
+		]).subscribe(([interviewsData, application]) => {
+			const interviews = this.processFilterService.parseResponse({ data: interviewsData, page: 1 }).responseData
+				.docs as InterviewGETModel[];
+			this.interviewService.openEvaluationFormsModal(application, interviews);
+		});
+	}
+
+	viewUploadedDocuments(jobApplication: string): void {
+		this.talentAcquistionService
+			.getApplicationDocuments(jobApplication)
+			.subscribe((documents: ApplicantDocument[]) => {
+				this.talentAcquistionService.openApplicantDocumentsService(documents);
+			});
 	}
 }

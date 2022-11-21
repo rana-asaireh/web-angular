@@ -6,6 +6,7 @@
 			[searchSchema]="sharedApplicantsSchema"
 			[isSearchInputVisible]="true"
 			(resetSearch)="reset($event)"
+			[websiteSettings]="websiteSettings"
 		></hyr-search-schema-builder>
 	</div>
 	<div class="col-lg-9 pt-4" *ngIf="applicantsList">

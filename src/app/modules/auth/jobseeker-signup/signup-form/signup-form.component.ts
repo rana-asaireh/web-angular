@@ -5,6 +5,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -17,6 +18,12 @@ export class SignupFormComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
+	formData = {};
+	showNationalIdInput = false;
+	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
+	weakPassword = true;
+	nationalIdLength = '6,';
+
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
@@ -52,17 +59,7 @@ export class SignupFormComponent implements OnInit {
 		type: 'password',
 		validation: { required: true, min: 8, shouldMatch: 'password' },
 	});
-	nationalId: InputBase<string> = new TextBox({
-		key: 'national_id',
-		label: 'signup.national_id',
-		placeholder: 'signup.national_id_placeholder',
-		type: 'text',
-		validation: { required: true, pattern: NATIONAL_ID_REGEX },
-	});
-	formData = {};
-	showNationalIdInput = false;
-	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
-	weakPassword = true;
+	nationalId: InputBase<string> | undefined;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -78,9 +75,23 @@ export class SignupFormComponent implements OnInit {
 			this.password,
 			this.confirmPassword,
 		]);
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
+			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
 			if (this.showNationalIdInput) {
+				this.nationalId = new TextBox({
+					key: 'national_id',
+					label: 'signup.national_id',
+					placeholder: 'signup.national_id_placeholder',
+					type: 'text',
+					config: {
+						custom_error_msg: websiteSettings?.national_id_length
+							? 'validation.should_be_num_characters'
+							: 'validation.should_be_greater_than_num_characters',
+						custom_error_variable: parseInt(this.nationalIdLength, 10),
+					},
+					validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
+				});
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 			}
 		});

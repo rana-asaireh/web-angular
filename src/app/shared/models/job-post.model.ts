@@ -273,6 +273,7 @@ export interface ExtraDetailsPopulated {
 	certifications?: DropdownItem[];
 	similar_job_titles?: string[];
 	similar_majors?: string[];
+	contract_type: DropdownItem;
 }
 
 export interface PreferablePopulated {
@@ -344,6 +345,7 @@ export interface JobPostGETModel {
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
+	comment?: string;
 }
 
 export interface JobPosts {

@@ -73,7 +73,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 		this.checkPermissions();
 		this.formatInterviewerStr();
-		this.getInterviewTime();
 		this.loadWebsiteSettings();
 	}
 
@@ -84,6 +83,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 			this.websiteSettings = websiteSettings;
 			this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+			this.getInterviewTime();
 		});
 	}
 
@@ -119,7 +119,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
-		if (this.interviewDate < now && !this.evaluationFilled) {
+		if (
+			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
+			!this.evaluationFilled
+		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 		} else if (this.interviewDate >= now) {
@@ -306,6 +309,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				formValue[category._id][category._id + 'Comments'] = category.comment || '';
 				category.criteria.forEach(criterion => {
 					formValue[category._id][criterion._id] = criterion.value;
+					formValue[category._id][criterion._id + 'skip'] = this.websiteSettings
+						.allow_skip_evaluation_question
+						? !!criterion?.not_calculated
+						: false;
 				});
 			});
 			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, evaluationForm);
@@ -329,9 +336,17 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		);
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
-				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
-				this.interview?.interviewers?.length;
+				this.interview.evaluation.filter(
+					evaluation =>
+						evaluation.submitted &&
+						this.isInterviewerSubmittedEvalution(this.interview.interviewers, evaluation),
+				).length >= this.interview?.interviewers?.length;
 		}
+	}
+
+	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
+		const evaluerId = evaluation.by._id;
+		return !!interviewers.filter(interviewer => interviewer.interviewer._id === evaluerId).length;
 	}
 
 	redirectToJobDetails(): void {

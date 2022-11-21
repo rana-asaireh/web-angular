@@ -190,7 +190,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								key: option._id,
 								value: option.option,
 								label: option.label,
-								secondary_label: option.count,
+								secondary_label: option.count || option.secondary_label,
 							};
 						}),
 						...this.inputData?.config,
@@ -218,7 +218,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.countrySchema = undefined;
 				if (this.isCityOrUniversity) {
-					if (answer) {
+					if (answer && this.renderCountryWithCity) {
 						const answerArr = answer.split(',');
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];
@@ -281,7 +281,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						multiple: this.inputData.multiple,
 						isSearchable: true,
-						addTag: this.inputData.multiple,
+						addTag: this.inputData.multiple && !this.inputData.config?.disableAddTag,
 						customTagHint: this.inputData.multiple ? 'others.press_enter_to_add' : '',
 						canClearAll: this.inputData.multiple ? false : true,
 						...this.inputData?.config,

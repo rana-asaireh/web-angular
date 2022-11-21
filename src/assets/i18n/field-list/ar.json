@@ -1,5 +1,10 @@
 {
     "fields_list": {
+        "performance_measurement_from": "مقياس الأداء من",
+        "performance_measurement_to": "مقياس الأداء إلى",
+        "profile_pic": "الصورة الشخصية",
+        "elevator_pitch": "الخطوة التالية",
+        "other_search": "أخرى",
         "shared_jobs": "الوظائف المشاركة",
         "shared_applications": "الطلبات المشاركة",
         "employees": "الموظفين",
@@ -32,8 +37,8 @@
         "latest_evaluation_rating": "التقييم الأخير",
         "base_salary": "الراتب الأساسي",
         "recommendation": "التوصية",
-        "date_of_birth_from": "تاريخ_الميلاد من",
-        "date_of_birth_to": "تاريخ_الميلاد إلى",
+        "demob_date_from": "تاريخ التسريح من",
+        "demob_date_to": "تاريخ التسريح الى",
         "agencies": "الوكالات",
         "job_type": "نوع الوظيفة",
         "by_users": "عن طريق المستخدم",
@@ -218,6 +223,7 @@
         "Institute Name": "اسم المعهد",
         "Document": "المستند",
         "minimum_age_is":"العمر المسموح هو",
-        "Preferred Currency": "العملة المفضلة"
+        "Preferred Currency": "العملة المفضلة",
+        "contract_type":"نوع العقد"
     }
 }

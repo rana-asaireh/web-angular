@@ -2,12 +2,17 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 import { Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Pipe({
 	name: 'fieldParser',
 })
 export class FieldParserPipe implements PipeTransform {
-	constructor(private agePipe: AgePipe, private translateService: TranslateService) {}
+	constructor(
+		private agePipe: AgePipe,
+		private translateService: TranslateService,
+		private currentUser: CurrentUserService,
+	) {}
 	// parse profile object to string value
 	transform(value: any, ...args: any[]): string {
 		const prefix = args[1] || '';
@@ -29,6 +34,9 @@ export class FieldParserPipe implements PipeTransform {
 				}
 				return Boolean(value) + '';
 			case PROFILE_FIELD_TYPES.DROPDOWN:
+				if (args[1] === 'job_seeker.' + PROFILE_FIELD_TYPES.LANGUAGES) {
+					return this.parseLanguages(value);
+				}
 				return value?.job_seeker || value?.job_post || value?.name || '';
 			default:
 				return value;
@@ -39,7 +47,13 @@ export class FieldParserPipe implements PipeTransform {
 	parseLanguages(langs: []): string {
 		let text = '';
 		langs.forEach((lang: any, index: number) => {
-			text += (index ? ', ' : '') + lang?.language?.job_seeker + ' (' + lang.level + ')';
+			text +=
+				(index ? ', ' : '') +
+				(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+					lang?.language?.job_seeker) +
+				' (' +
+				this.translateService.instant('job_seeker.' + lang.level) +
+				')';
 		});
 		return text;
 	}

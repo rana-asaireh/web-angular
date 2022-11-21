@@ -1,4 +1,5 @@
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const myJobsSchema: FiltersSchema[] = [
@@ -30,7 +31,7 @@ export const myJobsSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'professional_information',
@@ -73,7 +74,7 @@ export const myJobsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
+				config: { min: 0, max: 50, hideTopLabel: true },
 				key: 'years_of_experience',
 				label: 'year_of_experience',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
@@ -87,6 +88,6 @@ export const myJobsSchema: FiltersSchema[] = [
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];

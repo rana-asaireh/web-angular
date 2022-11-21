@@ -10,6 +10,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { getPaginationInitials } from '@shared/constants/general';
 import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
+import { environment } from 'src/environments/environment';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,18 +33,21 @@ export class FiltersV2Service {
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
-		return this.http.get(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
-			map((searchableFields: any) => {
+		return this.http.get<DynamicInput[]>(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
+			map((searchableFields: DynamicInput[]) => {
+				const fields: DynamicInput[] = [];
 				// duplicate date field if its date range
-				searchableFields.forEach((field: DynamicInput, index: number) => {
+				searchableFields.forEach((field: DynamicInput) => {
 					field.answer = [];
+					fields.push(field);
 					if (
 						field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE &&
 						!field.key.endsWith('-to') &&
 						!field.key.endsWith('-from')
 					) {
-						searchableFields.splice(index + 1, 0, {
+						fields.push({
 							...field,
+							answer: [],
 							key: `${field.key}-to`,
 							type: INPUT_BUILDER_TYPES.DATE,
 						});
@@ -51,13 +56,17 @@ export class FiltersV2Service {
 					}
 				});
 
-				searchableFields.forEach((field: DynamicInput) => {
+				fields.forEach((field: DynamicInput) => {
 					if (
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
 						field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
 						field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					) {
 						field.options = this.getElasticFieldOptions({ elasticData: searchData, field });
+						field.config = {
+							...field.config,
+							disableAddTag: true,
+						};
 					}
 
 					if (
@@ -78,14 +87,23 @@ export class FiltersV2Service {
 							};
 						}
 					}
+					if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+						field.config = {
+							...field.config,
+							min: +(field.validations?.min ?? SLIDER_INITIAL_VALUES.MIN),
+							max: +(field.validations?.max ?? SLIDER_INITIAL_VALUES.MAX),
+						};
+					} else {
+						delete field.validations;
+					}
 				});
-				return searchableFields;
+				return fields;
 			}),
 		);
 	}
 
 	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
-		if (!data.elasticData.aggregations) {
+		if (!data.elasticData.aggregations?.[data.field.key]?.buckets) {
 			return [];
 		}
 		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {
@@ -106,17 +124,24 @@ export class FiltersV2Service {
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
-			filter.config = {
-				...filter.config,
-				min: routeParam[filter.key + '_from'] ? routeParam[filter.key + '_from'] : SLIDER_INITIAL_VALUES.MIN,
-				max: routeParam[filter.key + '_to'] ? routeParam[filter.key + '_to'] : SLIDER_INITIAL_VALUES.MAX,
+			filter.filterConfig = {
+				...filter.filterConfig,
+				min: routeParam[filter.key + '_from']
+					? routeParam[filter.key + '_from']
+					: filter.config?.min ?? SLIDER_INITIAL_VALUES.MIN,
+				max: routeParam[filter.key + '_to']
+					? routeParam[filter.key + '_to']
+					: filter.config?.max ?? SLIDER_INITIAL_VALUES.MAX,
 			};
 		} else if (routeParam[filter.key]) {
 			routeParam[filter.key] instanceof Array
 				? (filter.answer = routeParam[filter.key])
+				: filter.answer?.includes(routeParam[filter.key])
+				? ''
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
+			filter.keyReference = Math.random();
 		}
 	}
 
@@ -135,18 +160,26 @@ export class FiltersV2Service {
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
 		this.pagination.page = 1;
-		if (searchQuery.value) {
-			this.router.navigate([], {
-				relativeTo: this.route,
-				queryParams:
-					searchQuery.type === this.queryKeyTypes.RANGE
-						? { ...searchQuery.value }
-						: { [searchQuery.key]: searchQuery.value },
-				queryParamsHandling: 'merge',
-				skipLocationChange: false,
-				replaceUrl: true,
-			});
-		}
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams:
+				searchQuery.type === this.queryKeyTypes.RANGE
+					? {
+							...searchQuery.value,
+							...(this.route.snapshot.queryParamMap.get('selected-page') && {
+								'selected-page': this.pagination.page,
+							}),
+					  }
+					: {
+							[searchQuery.key]: searchQuery.value,
+							...(this.route.snapshot.queryParamMap.get('selected-page') && {
+								'selected-page': this.pagination.page,
+							}),
+					  },
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	resetFilters(event: FormGroup): void {
@@ -194,5 +227,40 @@ export class FiltersV2Service {
 		const params = { ...this.route.snapshot.queryParams };
 		delete params?.[filterName];
 		this.router.navigate([], { queryParams: params });
+	}
+
+	getInternalData(q: string): Observable<any> {
+		return this.http.get(environment.apiPath + `/drop-downs?q=${q}&name=`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/* This function is used to hide sections and sections options based on website settings keys */
+	canShowSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput): boolean {
+		if (Object.keys(websiteSettings).length) {
+			if (section.options?.length) {
+				section.options = section.options.filter(data => {
+					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+						return websiteSettings?.[key];
+					});
+					if (keys && keys.length && data?.filterConfig?.dependsOnWebsiteSettingKeys) {
+						return keys.every((value: boolean) => value);
+					}
+					return true;
+				});
+			}
+			if (Array.isArray(section.filterConfig?.dependsOnWebsiteSettingKeys)) {
+				const keys = section.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+					return websiteSettings?.[key];
+				});
+				if (keys && keys.length && section?.filterConfig?.dependsOnWebsiteSettingKeys) {
+					return keys.every((value: boolean) => value);
+				}
+			}
+			return true;
+		}
+		return true;
 	}
 }

@@ -248,7 +248,8 @@
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
         "hospitals": "Hospitals",
-        "email": "Email"
+        "email": "Email",
+        "contract_types":"Contract Types"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -684,9 +685,18 @@
         "exportableFields_list": "Exportable Fields List",
         "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
-        "jobApplication_share_with_agency":"Job Applications - Share with Agency"
+        "jobApplication_share_with_agency":"Job Applications - Share with Agency",
+        "contractType":"Contract Types",
+        "contractType_create":"Contract Types Create",
+        "contractType_update":"Contract Types Update",
+        "contractType_delete":"Contract Types Delete",
+        "jobPost_shared_applicants_view_evaluation_form":"Shared Applications - Show Evaluation Form",
+        "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
+        "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents"
     },
     "evaluation_form": {
+        "skip" : "Skip",
+        "this_question_was_not_included" : "This question was not included in the calculation of the total score",
         "select_category": "Select Category",
         "add_new": "Add New",
         "excellent": "Excellent",
@@ -1059,6 +1069,7 @@
         "reset_all_emails_confirmation_header": "Reset All Email Templates",
         "reset_all_emails_confirmation_body": "Are you sure you want to reset all email templates?",
         "email_templates": "Email Templates",
+        "alert_templates": "Alert Templates",
         "template_editor": "Template Editor",
         "template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
         "update": "Update",
@@ -1078,6 +1089,12 @@
         "agency_emails": "Agency emails",
         "job_applications": "Job applications",
         "sla_reminders": "Sla reminders"
+    },
+    "notification_templates": {
+        "notification_templates": "Notification Templates",
+        "notification_template_updated_successfully": "Notification template updated successfully",
+        "template_editor_hint": "Template Variables that can be used in the Notification: Example: ${variable}",
+        "notification_title": "Title"
     },
     "sms_templates": {
         "sms_templates": "SMS Templates",
@@ -1477,5 +1494,9 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
-    }
+    },
+    "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
+    "restore_value_success": "{{value}} was restored successfully",
+    "delete_value_modal_text": "are you sure you want to delete {{value}}?",
+    "delete_value_success": "{{value}} was deleted successfully"
 }}

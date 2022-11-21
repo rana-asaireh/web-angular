@@ -166,18 +166,21 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	loadAdmins($event: any = ''): void {
-		this.usersService
-			.getUsersList({ page: 1, ...($event?.data?.term && { name: $event?.data?.term }) })
-			.subscribe((data: UsersList) => {
-				if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
-					const currentUser = this.currentUserService.getUserData().user;
-					this.formGroup.get('by_user')?.setValue(currentUser._id);
-					this.byUser.options = populateDropDownItems([currentUser]);
-					this.onSubmit();
-				} else {
+		if (
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+			!this.currentUserService.isSuperAdmin()
+		) {
+			const currentUser = this.currentUserService.getUserData().user;
+			this.formGroup.get('by_user')?.setValue(currentUser._id);
+			this.byUser.options = populateDropDownItems([currentUser]);
+			this.onSubmit();
+		} else {
+			this.usersService
+				.getUsersList({ page: 1, ...($event?.data?.term && { name: $event?.data?.term }) })
+				.subscribe((data: UsersList) => {
 					this.byUser.options = populateDropDownItems(data.docs);
-				}
-			});
+				});
+		}
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
@@ -228,10 +231,7 @@ export class AdvancedSearchComponent implements OnInit {
 				const schema = new Dropdown({
 					key: this.getLevelControlName('org_structure_units', level),
 					label: level.name,
-					// only the first level is required
-					validation: {
-						required: index === 0,
-					},
+
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
 						index === 0

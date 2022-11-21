@@ -1,4 +1,5 @@
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const jobsPublishedSchema: FiltersSchema[] = [
@@ -66,7 +67,23 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'contract_type',
+				label: 'contract_type',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
+					checkForWebsiteSettingKeys: true,
+				},
+			},
+		] as DynamicInput[],
 	},
 	{
 		key: 'published_date',
@@ -88,7 +105,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 	{
 		key: 'availability_status',
@@ -106,6 +123,6 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
-		],
+		] as DynamicInput[],
 	},
 ];
