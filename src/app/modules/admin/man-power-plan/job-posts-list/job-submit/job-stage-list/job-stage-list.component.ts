@@ -86,7 +86,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 					this.form.patchValue({
 						[this.stagesTemplate.key]: templates.docs[0]._id,
 					});
-					this.stageTemplateChanged();
+					this.stageTemplateChanged(false);
 				}
 			}
 		});
@@ -118,7 +118,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		}
 		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
 			if (this.stageTemplateEnabled) {
-				this.stageTemplateChanged();
+				this.stageTemplateChanged(false);
 			} else {
 				this.initializeStageListAndStagesDropdown(this.isCopy);
 			}
@@ -194,9 +194,9 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		this.stageTemplateSearch(event.event);
 	}
 
-	stageTemplateChanged(): void {
+	stageTemplateChanged(clearClone = true): void {
 		if (this.form.value.stage_template) {
-			this.loadStages(this.form.value.stage_template, true);
+			this.loadStages(this.form.value.stage_template, clearClone);
 		}
 	}
 
