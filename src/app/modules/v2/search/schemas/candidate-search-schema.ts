@@ -127,12 +127,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
 					hideTopLabel: true,
 				},
 				key: 'candidate_type',
 				label: 'candidate_type',
-				multiple: true,
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
