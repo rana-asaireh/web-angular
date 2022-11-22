@@ -51,7 +51,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 		this.initializeForm();
 	}
 
-	initializeForm() {
+	initializeForm(): void {
 		this.formGroup.addControl(
 			'translations',
 			this.fb.array(
