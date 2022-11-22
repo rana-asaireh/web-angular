@@ -133,18 +133,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				key: 'candidate_type',
 				label: 'candidate_type',
 				multiple: true,
-				options: [
-					{
-						_id: '1',
-						option: 'internal',
-						label: 'fields_list.internal',
-					},
-					{
-						_id: '2',
-						option: 'external',
-						label: 'fields_list.external',
-					},
-				],
+				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
