@@ -2,14 +2,16 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { Stage, StagesList, UpdateStageRequest } from '@shared/models/stages.model';
+import { Stage, StagesList, StageTemplate, StageTemplateList, UpdateStageRequest } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class StagesBuilderService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	getList(params: FilterOptions): Observable<StagesList> {
 		return this.http.get<StagesList>(apiPaths.admin.stagesBuilder.stagesList, { params: params as any });
@@ -98,5 +100,40 @@ export class StagesBuilderService {
 
 	loadActions(): Observable<any> {
 		return this.http.get(`${apiPaths.admin.stagesBuilder.getActions}`);
+	}
+
+	getTemplates(params: { [key: string]: string | string[] } = {}): Observable<StageTemplateList> {
+		return this.http
+			.get<StageTemplateList>(apiPaths.admin.stagesBuilder.templates.list, { params })
+			.pipe(
+				map((data: StageTemplateList) => {
+					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
+					data?.docs?.forEach((template: StageTemplate) => {
+						template.name = template.translations[lang]?.name || template.name;
+					});
+					return data;
+				}),
+			);
+	}
+
+	getTemplateById(id: string): Observable<StageTemplate> {
+		return this.http.get<StageTemplate>(apiPaths.admin.stagesBuilder.templates.findById.replace('{id}', id));
+	}
+
+	createTemplate(template: StageTemplate): Observable<StageTemplate> {
+		return this.http.post<StageTemplate>(apiPaths.admin.stagesBuilder.templates.create, template);
+	}
+
+	updateTemplate(id: string, template: StageTemplate): Observable<StageTemplate> {
+		return this.http.put<StageTemplate>(
+			apiPaths.admin.stagesBuilder.templates.update.replace('{id}', id),
+			template,
+		);
+	}
+
+	deleteTemplate(id: string, restore: boolean = false): Observable<StageTemplate> {
+		return this.http.delete<StageTemplate>(
+			apiPaths.admin.stagesBuilder.templates.delete.replace('{id}', id) + '?_restore=' + restore,
+		);
 	}
 }

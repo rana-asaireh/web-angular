@@ -132,9 +132,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				We just need Details action (button).
 			*/
 			if (
-				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE ||
-				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_CANCELLED ||
-				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_EXPIRED
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE ||
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_CANCELLED ||
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_EXPIRED
 			) {
 				this.actions = this.actions.filter(action => {
 					return action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS;
@@ -243,10 +243,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
-				this.websiteSettings.edit_job_on_publish &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE))
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },

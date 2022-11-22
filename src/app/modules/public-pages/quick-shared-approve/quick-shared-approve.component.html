@@ -1,5 +1,8 @@
 <div class="bg-white p-5">
-	<div *ngIf="showPublicAction">
+	<div *ngIf="invalidStage">
+		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
+	</div>
+	<div *ngIf="showPublicAction && !invalidStage">
 		<hyr-shared-action-data
 			*ngIf="showPublicAction"
 			[actionType]="actionType"
@@ -10,11 +13,13 @@
 			[jobItem]="application"
 			[interview]="interview"
 			[interviewSlot]="interviewSlot"
+			[interviews]="interviews"
+			[documents]="documents"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!showPublicAction">
+	<div *ngIf="!showPublicAction && !invalidStage">
 		<span *ngIf="!actionStatus" class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
@@ -27,7 +32,28 @@
 	</div>
 	<div
 		class="col-lg-8 d-flex justify-content-end mt-5"
-		*ngIf="showPublicAction && actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION"
+		*ngIf="
+			showPublicAction &&
+			actionType === PUBLIC_PAGE_ACTIONS.PROFILE_ACTION &&
+			websiteSettings.must_view_profile_before_action
+		"
+	>
+		<hyr-button
+			type="button"
+			label="talent_acquisition.view_profile_and_take_action"
+			classes="btn-outline-primary"
+			(click)="viewProfileAndTakeAction()"
+		>
+		</hyr-button>
+	</div>
+	<div
+		class="col-lg-8 d-flex justify-content-end mt-5"
+		*ngIf="
+			showPublicAction &&
+			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
+			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
+			!invalidStage
+		"
 	>
 		<hyr-button
 			type="button"
