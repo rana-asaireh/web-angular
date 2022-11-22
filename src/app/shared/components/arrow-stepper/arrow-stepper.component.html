@@ -25,7 +25,7 @@
 				]"
 				[title]="step.name"
 			>
-				{{ step.name }}
+				{{ step.translations ? step.translations?.[LANGUAGE].name : (step.name | translate) }}
 			</span>
 		</div>
 	</li>
