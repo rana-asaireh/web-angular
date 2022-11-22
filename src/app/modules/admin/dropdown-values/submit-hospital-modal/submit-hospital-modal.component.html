@@ -1,16 +1,17 @@
 <div class="modal-header">
-	<h5 *ngIf="!editMode" class="modal-title w-100 text-center">
+	<h5 *ngIf="!hospital" class="modal-title w-100 text-center">
 		{{ 'settings.dropdown_values.add' | translate }}
 	</h5>
-	<h5 *ngIf="editMode" class="modal-title w-100 text-center">
+	<h5 *ngIf="hospital" class="modal-title w-100 text-center">
 		{{ 'settings.dropdown_values.update' | translate }}
 	</h5>
 </div>
 <div class="modal-body">
 	<hyr-form-input
-		*ngFor="let input of translationInputs"
-		[input]="input"
-		[form]="formGroup"
+		*ngFor="let input of namesList.controls; let index = index"
+		controlName="name"
+		[input]="getDynamicNameInput(index)"
+		[form]="nameGroup(index)"
 		class="mb-3"
 	></hyr-form-input>
 	<hyr-dynamic-input-painter class="mb-3" [inputData]="email" [formGroup]="formGroup"></hyr-dynamic-input-painter>

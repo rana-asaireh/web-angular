@@ -3,7 +3,6 @@
 	title="settings.dropdown_values.hospitals"
 	rolePrefix="HOSPITAL"
 	[defaultModal]="false"
-	(editItemClicked)="onEditItemClicked($event)"
-	(createItemClicked)="onCreateItemClicked()"
+	(itemActionClicked)="$event ? openSubmitHospitalModal($event.item) : openSubmitHospitalModal()"
 	[loadItem]="loadList"
 ></hyr-list>

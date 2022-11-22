@@ -40,8 +40,8 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() defaultModal = true;
 	@Input() extraFields?: DynamicInput[];
 	@Input() loadItem = false;
-	@Output() editItemClicked = new EventEmitter<any>();
-	@Output() createItemClicked = new EventEmitter<any>();
+	@Output() itemActionClicked = new EventEmitter<any>();
+
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
@@ -102,7 +102,7 @@ export class ListComponent implements OnInit, OnChanges {
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
-					sort: this.isDragAndDrop ? 'order:asc' : '',
+					sort: this.isDragAndDrop ? 'order:asc' : 'createdAt: desc',
 					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
@@ -226,7 +226,7 @@ export class ListComponent implements OnInit, OnChanges {
 					() => {},
 				);
 		} else if (!this.defaultModal) {
-			this.createItemClicked.emit();
+			this.itemActionClicked.emit();
 		}
 	}
 
@@ -326,7 +326,7 @@ export class ListComponent implements OnInit, OnChanges {
 					() => {},
 				);
 		} else if (!this.defaultModal) {
-			this.editItemClicked.emit({ item });
+			this.itemActionClicked.emit({ item });
 		}
 	}
 
