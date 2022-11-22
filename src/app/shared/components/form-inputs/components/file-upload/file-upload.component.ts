@@ -88,9 +88,11 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		if (this.input.config?.isReadOnly) {
-			const uploaderId = document.querySelector('#' + this.input.key) as any;
-			const uploadInput = uploaderId.querySelector('#fileInput') as any;
-			uploadInput.disabled = true;
+			const uploaderId = document?.querySelector('#' + this.input.key) as any;
+			const uploadInput = uploaderId?.querySelector('#fileInput') as any;
+			if (uploadInput) {
+				uploadInput.disabled = true;
+			}
 		}
 	}
 
