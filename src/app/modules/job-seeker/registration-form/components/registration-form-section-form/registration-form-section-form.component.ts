@@ -128,15 +128,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						}),
 					};
 				} else {
-					if (this.profileData[field.key]?._id) {
-						field.config = {
-							...field.config,
-							currentOption: {
-								key: this.profileData[field.key]?._id,
-								value: this.profileData[field.key]?.job_seeker,
-							},
-						};
-					}
+					field.config = {
+						...field.config,
+						currentOption: {
+							key: this.profileData[field.key]?._id,
+							value: this.profileData[field.key]?.job_seeker,
+						},
+					};
 				}
 			}
 
