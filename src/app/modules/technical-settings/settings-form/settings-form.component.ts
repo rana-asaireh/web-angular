@@ -28,7 +28,7 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 import {
-	EVALUATION_FORM_SCORE,
+	DEFAULT_EVALUATION_FORM_SCORE,
 	SERVICE_PROVIDER_GROUPS,
 	TOAST_DEFAULT_DELAY,
 	URL_REGEX,
@@ -789,7 +789,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
-			formValue.evaluation_form_score = websiteSettings.evaluation_form_score + '';
+			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
@@ -813,7 +813,7 @@ export class SettingsFormComponent implements OnInit {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
 			}
-			if (formValue.evaluation_form_score === EVALUATION_FORM_SCORE.FIVE) {
+			if (formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE) {
 				this.showEnableLineScoreEvaluationForm = true;
 			}
 			this.loadTimeZones();
@@ -991,7 +991,7 @@ export class SettingsFormComponent implements OnInit {
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
-				evaluation_form_score: this.formGroup.value.evaluation_form_score,
+				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
 				enable_salary_range: this.formGroup.value.enable_salary_range,
@@ -1130,6 +1130,6 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
-		this.showEnableLineScoreEvaluationForm = !!(event?.event.id === EVALUATION_FORM_SCORE.FIVE);
+		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
 	}
 }

@@ -62,9 +62,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canSkipQuestion = settings.allow_skip_evaluation_question;
-			this.evaluationFormScore = settings.enable_line_score_evaluation_form
-				? settings.evaluation_form_score
-				: 100;
 		});
 	}
 	addCommentsToCategoryForm(): void {

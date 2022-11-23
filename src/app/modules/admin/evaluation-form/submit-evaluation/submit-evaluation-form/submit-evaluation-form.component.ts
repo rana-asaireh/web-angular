@@ -16,7 +16,11 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	EVALUATION_FORM_QUESTION_TYPES,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
@@ -318,7 +322,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	prepareCategoriesForPreview(): Category {
 		let fullScore: number;
 		let currentScore: number;
-		if (this.evaluationFormScore !== 100) {
+		if (this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE) {
 			fullScore = 100;
 			currentScore = this.evaluationFormScore;
 		}
@@ -340,7 +344,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	): EvaluationMarkingCriterion[] {
 		let fullScore: number;
 		let currentScore: number;
-		if (this.evaluationFormScore !== 100) {
+		if (this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE) {
 			fullScore = 100;
 			currentScore = this.evaluationFormScore;
 		}

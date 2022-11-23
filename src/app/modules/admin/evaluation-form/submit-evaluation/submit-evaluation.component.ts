@@ -9,7 +9,7 @@ import {
 	EvaluationFormGetModel,
 	EvaluationMarkingCriterion,
 } from '@shared/models/evaluation-forms.model';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DEFAULT_EVALUATION_FORM_SCORE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
@@ -66,9 +66,11 @@ export class SubmitEvaluationComponent implements OnInit {
 		this.evaluationForm.getItem(this.evaluationFormId).subscribe(
 			data => {
 				this.evaluationFormDetails = data;
-				this.enableLineScore && this.evaluationFormDetails && this.evaluationFormScore !== 100
+				this.enableLineScore &&
+				this.evaluationFormDetails &&
+				this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE
 					? this.convertWeightScore(this.evaluationFormDetails, this.evaluationFormScore)
-					: (this.evaluationFormScore = 100);
+					: (this.evaluationFormScore = DEFAULT_EVALUATION_FORM_SCORE);
 			},
 			() => {},
 		);
@@ -101,7 +103,7 @@ export class SubmitEvaluationComponent implements OnInit {
 	submitEvaluationForm = (evaluationFormData: any) => {
 		if (!this.isLoading) {
 			this.isLoading = true;
-			if (this.evaluationFormScore !== 100) {
+			if (this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE) {
 				this.convertWeightScore(evaluationFormData, 100, this.evaluationFormScore);
 			}
 			if (this.action === 'create') {

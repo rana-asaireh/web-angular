@@ -4,7 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 	name: 'convertScore',
 })
 export class ConvertScorePipe implements PipeTransform {
-	transform(value: number, fullScore = 100, currentScore = 100): number {
+	transform(value: number = 0, fullScore = 100, currentScore = 100): number {
 		return (value * fullScore) / currentScore;
 	}
 }
