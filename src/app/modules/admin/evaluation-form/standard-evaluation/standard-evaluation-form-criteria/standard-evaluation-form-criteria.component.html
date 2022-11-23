@@ -8,7 +8,9 @@
 				</h5>
 
 				<h6 class="opacity-3 mx-2 question-weight mb-0" *ngIf="criterion.weight">
-					({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}%)
+					({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
+					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
+					)
 				</h6>
 				<hyr-dynamic-input-painter
 					*ngIf="!isPreview && canSkipQuestion"
@@ -38,7 +40,9 @@
 				></hyr-form-input>
 
 				<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">
-					({{ criterion.weight | convertScore: evaluationFormScore }}%)
+					({{ criterion.weight | convertScore: evaluationFormScore }}
+					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
+					)
 				</h6>
 				<hyr-dynamic-input-painter
 					*ngIf="!isPreview && canSkipQuestion"

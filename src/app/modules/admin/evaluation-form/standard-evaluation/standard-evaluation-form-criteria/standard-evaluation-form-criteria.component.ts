@@ -120,7 +120,8 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				return {
 					value: markingCriterion.value,
 					label:
-						`${this.convertScore.transform(markingCriterion.value, this.evaluationFormScore)}% ` +
+						this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
+						(this.evaluationFormScore === 100 ? ' % ' : ' ') +
 						markingCriterion.name,
 				};
 			});
