@@ -813,9 +813,7 @@ export class SettingsFormComponent implements OnInit {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
 			}
-			if (formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE) {
-				this.showEnableLineScoreEvaluationForm = true;
-			}
+			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
