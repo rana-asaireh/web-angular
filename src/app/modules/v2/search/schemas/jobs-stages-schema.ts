@@ -1,4 +1,4 @@
-import { FILTER } from '@shared/constants/filter';
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -67,7 +67,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -249,7 +249,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -263,7 +263,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -414,7 +414,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						label: 'fields_list.inactive',
 						filterConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
-							fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 					{
@@ -423,14 +423,14 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						label: 'fields_list.internal_database',
 						filterConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
-							fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 				filterConfig: {
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -449,7 +449,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -462,7 +462,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -475,7 +475,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -488,7 +488,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -501,7 +501,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -513,7 +513,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -536,7 +536,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -554,7 +554,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -566,7 +566,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],

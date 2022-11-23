@@ -12,7 +12,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { FILTER } from '@shared/constants/filter';
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 
 @Injectable({
 	providedIn: 'root',
@@ -245,7 +245,7 @@ export class FiltersV2Service {
 		section: DynamicInput;
 	}): boolean {
 		if (
-			props?.fieldVisibiltyDependsOn === FILTER.WEBSITE_SETTINGS &&
+			props?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS &&
 			props.websiteSettings &&
 			Object.keys(props.websiteSettings).length
 		) {
@@ -269,7 +269,7 @@ export class FiltersV2Service {
 				}
 			}
 			return true;
-		} else if (props.fieldVisibiltyDependsOn === FILTER.FIELD_VALUE) {
+		} else if (props.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
 			// return true if there is options and false if there is not
 			return !!props?.section?.options?.length;
 		}
