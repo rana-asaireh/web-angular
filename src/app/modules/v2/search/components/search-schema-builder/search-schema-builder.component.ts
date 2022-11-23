@@ -53,7 +53,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
-	previousGradingSystem = '100';
+	defaultGradingSystem = '100';
 
 	constructor(
 		public filtersV2Service: FiltersV2Service,
@@ -237,35 +237,35 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	updateRelatedSliderFilter(filter: FiltersSchema, filterRangeKey: string, filterInput: DynamicInput): void {
-		const filterSection = filter.filter_inputs?.find(section => section.key === filterRangeKey);
+		// to get affected filter section
+		const affectedFilterSection = filter.filter_inputs?.find(section => section.key === filterRangeKey);
 		const filterAnswer = filterInput.answer;
 
-		if (filterAnswer?.length && filterSection && filterSection.config) {
-			filterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]);
-			if (filterAnswer?.length) {
-				filterInput.answer = [filterAnswer?.[filterAnswer?.length - 1]];
-			}
-		} else if (!filterAnswer?.length && filterSection && filterSection.config) {
-			filterSection.config.max = 100;
+		if (filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
+			affectedFilterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]);
+			filterInput.answer = [filterAnswer?.[filterAnswer?.length - 1]];
+		} else if (!filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
+			affectedFilterSection.config.max = 100;
 		}
 		//for change url param if new range have been selected
 		const routeParam = this.route.snapshot.queryParams;
 		if (
 			filterAnswer?.[filterAnswer.length - 1] &&
-			filterAnswer?.[filterAnswer.length - 1] !== this.previousGradingSystem &&
-			(routeParam[filterSection?.key + '_from'] || routeParam[filterSection?.key + '_to'])
+			filterAnswer?.[filterAnswer.length - 1] !== this.defaultGradingSystem &&
+			(routeParam[affectedFilterSection?.key + '_from'] || routeParam[affectedFilterSection?.key + '_to'])
 		) {
+			// give the new min/max values on url depened on affecting field value
 			this.filtersV2Service.submitSearch({
 				key: '',
 				value: {
-					[filterSection?.key + '_from']: SLIDER_INITIAL_VALUES.MIN,
-					[filterSection?.key + '_to']: filterSection?.config?.max,
+					[affectedFilterSection?.key + '_from']: SLIDER_INITIAL_VALUES.MIN,
+					[affectedFilterSection?.key + '_to']: affectedFilterSection?.config?.max,
 				},
 				type: this.filtersV2Service.queryKeyTypes.RANGE,
 			});
 		}
 		if (filterAnswer) {
-			this.previousGradingSystem = filterAnswer[0];
+			this.defaultGradingSystem = filterAnswer[0];
 		}
 	}
 }
