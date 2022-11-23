@@ -65,7 +65,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 		this.searchQuery = {
 			page: page || 1,
-			sort: 'application_date:-1',
+			sort: 'shared_date:-1',
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
 			...params,
