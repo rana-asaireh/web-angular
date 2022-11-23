@@ -23,7 +23,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
-		status: '',
 	};
 	alertType = ALERT_TYPES.SUCCESS;
 	loaded = false;
@@ -100,12 +99,10 @@ export class SurveyBuilderListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.surveyService
-			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
-			.subscribe((res: Surveys) => {
-				this.forms = res;
-				this.loading = false;
-			});
+		this.surveyService.getAll({ page: event, name: this.searchQuery.name }).subscribe((res: Surveys) => {
+			this.forms = res;
+			this.loading = false;
+		});
 	}
 
 	deleteModal(form: Survey): void {
