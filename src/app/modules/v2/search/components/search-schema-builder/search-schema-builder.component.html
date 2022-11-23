@@ -14,13 +14,19 @@
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
 					*ngIf="
-						section.filterConfig?.checkForWebsiteSettingKeys
-							? filtersV2Service.canShowSectionFilter(this.websiteSettings, section)
+						section.filterConfig?.checkForWebsiteSettingKeys || section.config?.showFilterSectionDependsOn
+							? filtersV2Service.canShowSectionFilter({
+									dependsOn: section.config?.showFilterSectionDependsOn
+										? section.config?.showFilterSectionDependsOn
+										: '',
+									websiteSettings: this.websiteSettings,
+									section: section
+							  })
 							: true
 					"
 					[activeIds]="expandedPanelsIds"
 				>
-					<ngb-panel *ngIf="!section?.isHidden" [id]="section.key">
+					<ngb-panel [id]="section.key">
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
 								class="bg-white text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-top-0 border-left-0 border-right-0 card-header border-bottom-1"

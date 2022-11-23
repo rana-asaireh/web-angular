@@ -72,13 +72,13 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
+					showFilterSectionDependsOn: 'fieldKey',
 				},
 				key: 'org_structure_levels',
 				label: 'org_structure_levels',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				isHidden: true,
 			},
 			{
 				config: {

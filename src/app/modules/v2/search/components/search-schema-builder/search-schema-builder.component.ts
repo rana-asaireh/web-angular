@@ -48,7 +48,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
-	ORG_STRUCTURE_LEVELS = 'org_structure_levels';
 
 	constructor(
 		public filtersV2Service: FiltersV2Service,
@@ -90,8 +89,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
-					} else if (!aggregation && filterInput.key === this.ORG_STRUCTURE_LEVELS) {
-						filterInput.isHidden = true;
+					}
+					if (!aggregation) {
+						filterInput.options = [];
 					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
@@ -111,12 +111,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			aggregation.buckets.forEach((bucket: AggregationBucket) => {
 				filterInput?.options?.push(this.formatFilterOption(bucket, filterInput));
 			});
-			if (
-				filterInput.key === this.ORG_STRUCTURE_LEVELS &&
-				this.searchData?.aggregations[this.ORG_STRUCTURE_LEVELS].buckets?.length
-			) {
-				filterInput.isHidden = false;
-			}
 		} else {
 			if (!aggregation.buckets && aggregation.value instanceof Object) {
 				aggregation.value?.buckets.forEach((bucket: AggregationBucket) => {
@@ -135,10 +129,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
-		const label1 = bucket.value.buckets[0]?.key.replaceAll('[', '');
-		const label2 = label1.replaceAll(']', '');
 		return {
-			label: label2,
+			label: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
