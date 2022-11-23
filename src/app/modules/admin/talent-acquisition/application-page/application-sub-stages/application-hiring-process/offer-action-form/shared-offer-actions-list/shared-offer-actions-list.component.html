@@ -58,20 +58,6 @@
 							[jobSeekerData]="sharedOffer.job_seeker"
 							[applicationDate]="sharedOffer.job_application.createdAt"
 						></hyr-applicant-main-info>
-						<div class="d-flex mt-2">
-							<hyr-button
-								[label]="'talent_acquisition.view_cv' | translate"
-								(clicked)="downloadCv(sharedOffer.job_seeker.cvs[0].file)"
-							></hyr-button>
-							<hyr-button
-								[label]="'talent_acquisition.view_profile' | translate"
-								(clicked)="viewProfile(sharedOffer.job_seeker._id)"
-							></hyr-button>
-							<hyr-button
-								[label]="'talent_acquisition.view_job_details' | translate"
-								(clicked)="viewJobDetails(sharedOffer.job_post._id)"
-							></hyr-button>
-						</div>
 					</div>
 					<div class="grey-border pl-4 col-12 col-md-3">
 						<div class="d-flex flex-md-column pt-2 pt-md-0">

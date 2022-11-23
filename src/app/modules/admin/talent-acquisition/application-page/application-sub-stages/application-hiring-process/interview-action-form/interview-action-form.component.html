@@ -61,7 +61,6 @@
 			class="bg-body py-3"
 		>
 			<hyr-evaluation-approvers
-				*ngIf="activeInterview?.shared_with_approvers"
 				[editableMode]="editableMode"
 				[activeInterview]="activeInterview"
 				(refreshApplicant)="refreshApplicant.emit()"
@@ -93,11 +92,12 @@
 				></hyr-form-input>
 				<div
 					*ngIf="interviewsHistory.length > 1"
-					class="d-flex justify-content-end align-items-center col-sm-6 mt-2"
+					class="d-flex justify-content-end align-items-center col-sm-6"
 				>
 					<hyr-button
 						label="talent_acquisition.interviews_history"
 						(clicked)="openInterviewHistoryModal()"
+						classes="btn-sm text-capitalize btn-primary mt-2"
 					></hyr-button>
 				</div>
 			</div>

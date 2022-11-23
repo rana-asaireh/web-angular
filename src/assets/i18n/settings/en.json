@@ -1090,6 +1090,12 @@
         "job_applications": "Job applications",
         "sla_reminders": "Sla reminders"
     },
+    "notification_templates": {
+        "notification_templates": "Notification Templates",
+        "notification_template_updated_successfully": "Notification template updated successfully",
+        "template_editor_hint": "Template Variables that can be used in the Notification: Example: ${variable}",
+        "notification_title": "Title"
+    },
     "sms_templates": {
         "sms_templates": "SMS Templates",
         "sms_content": "SMS Content",

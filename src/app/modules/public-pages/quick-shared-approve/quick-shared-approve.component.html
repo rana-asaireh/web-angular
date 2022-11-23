@@ -54,6 +54,22 @@
 			!invalidStage
 		"
 	>
+		<hyr-button
+			label="talent_acquisition.view_profile_and_take_action"
+			classes="btn-outline-primary"
+			(click)="viewProfileAndTakeAction()"
+		>
+		</hyr-button>
+	</div>
+	<div
+		class="col-lg-8 d-flex justify-content-end mt-5"
+		*ngIf="
+			showPublicAction &&
+			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
+			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
+			!invalidStage
+		"
+	>
 		<hyr-button label="others.reject" (clicked)="openActionModal(actionType, false)"> </hyr-button>
 		<hyr-button label="others.accept" (clicked)="openActionModal(actionType, true)"> </hyr-button>
 	</div>

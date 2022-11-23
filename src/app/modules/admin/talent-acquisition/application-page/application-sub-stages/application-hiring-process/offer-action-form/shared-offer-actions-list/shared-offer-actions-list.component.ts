@@ -317,7 +317,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	viewEvaluationForms(jobApplication: string): void {
 		combineLatest([
-			this.talentAcquistionService.getInterviews({}, jobApplication),
+			this.talentAcquistionService.getInterviews({ view_all: true }, jobApplication),
 			this.talentAcquistionService.getApplicationById(jobApplication),
 		]).subscribe(([interviewsData, application]) => {
 			const interviews = this.processFilterService.parseResponse({ data: interviewsData, page: 1 }).responseData

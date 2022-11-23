@@ -28,6 +28,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		JOB_POST_GENERAL.SHOW_PROFILE,
 		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
 		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;

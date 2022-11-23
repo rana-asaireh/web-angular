@@ -20,6 +20,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { environment } from 'src/environments/environment';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -120,10 +121,9 @@ export class SignupFormComponent implements OnInit {
 			this.password,
 			this.confirmPassword,
 		]);
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
 			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
-
 			if (this.showNationalIdInput) {
 				this.nationalId = new TextBox({
 					key: 'national_id',

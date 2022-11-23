@@ -60,6 +60,7 @@ export class GeneralInformationModalComponent implements OnInit {
 								},
 							}),
 						);
+						this.currentUserService.setProfilePicture(updatedData.profile_picture);
 						this.toastService.show('job_seeker.general_information_update_success', {
 							classname: 'bg-success text-light',
 						});
