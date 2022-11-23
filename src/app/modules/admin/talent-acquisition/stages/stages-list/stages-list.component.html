@@ -19,7 +19,7 @@
 					'font-weight-bold': activeStage.name === stage.name,
 					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
 				}"
-				>{{ stage.name }}</span
+				>{{ stage.name.length < 20 ? stage.name : stage.name.substr(0, 20) + '...' }}</span
 			>
 		</button>
 	</div>
