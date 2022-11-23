@@ -1,3 +1,4 @@
+import { FILTER } from '@shared/constants/filter';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -72,7 +73,9 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
-					showFilterSectionDependsOn: 'fieldKey',
+				},
+				filterConfig: {
+					fieldVisibiltyDependsOn: FILTER.FIELD_VALUE,
 				},
 				key: 'org_structure_levels',
 				label: 'org_structure_levels',
@@ -93,7 +96,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FILTER.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],

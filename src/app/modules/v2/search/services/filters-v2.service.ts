@@ -12,6 +12,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { FILTER } from '@shared/constants/filter';
 
 @Injectable({
 	providedIn: 'root',
@@ -239,11 +240,15 @@ export class FiltersV2Service {
 
 	/* This function is used to hide sections and sections options based on website settings keys or based on dependsOn attr */
 	canShowSectionFilter(props: {
-		dependsOn?: string;
+		fieldVisibiltyDependsOn?: string;
 		websiteSettings?: WebsiteSettings;
 		section: DynamicInput;
 	}): boolean {
-		if (props?.dependsOn !== 'fieldKey' && props.websiteSettings && Object.keys(props.websiteSettings).length) {
+		if (
+			props?.fieldVisibiltyDependsOn === FILTER.WEBSITE_SETTINGS &&
+			props.websiteSettings &&
+			Object.keys(props.websiteSettings).length
+		) {
 			if (props?.section?.options?.length) {
 				props.section.options = props.section.options.filter(data => {
 					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
@@ -264,10 +269,9 @@ export class FiltersV2Service {
 				}
 			}
 			return true;
-		} else if (props.dependsOn === 'fieldKey' && props?.section?.options?.length) {
-			return true;
-		} else if (props.dependsOn === 'fieldKey' && !props?.section?.options?.length) {
-			return false;
+		} else if (props.fieldVisibiltyDependsOn === FILTER.FIELD_VALUE) {
+			// return true if there is options and false if there is not
+			return !!props?.section?.options?.length;
 		}
 		return true;
 	}

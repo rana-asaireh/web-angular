@@ -90,9 +90,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
-					if (!aggregation) {
-						filterInput.options = [];
-					}
 				}
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 					filterInput.isShowMore = false;
