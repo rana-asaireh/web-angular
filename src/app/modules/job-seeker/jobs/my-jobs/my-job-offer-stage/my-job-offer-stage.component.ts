@@ -10,6 +10,8 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -22,6 +24,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	@Input() jobItem!: Applicant;
@@ -32,6 +35,7 @@ export class MyJobOfferStageComponent implements OnInit {
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
 	acceptOfferModalReference: NgbModalRef | null = null;
+	websiteSettings!: WebsiteSettings;
 	modalConfigInput = {
 		labels: {
 			modalTitle: 'talent_acquisition.reject_offer',
@@ -52,6 +56,13 @@ export class MyJobOfferStageComponent implements OnInit {
 				return offer.active_offer && offer.stage === this.currentStage?._id;
 			});
 		}
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 
 	previewOffer(): void {
@@ -125,6 +136,7 @@ export class MyJobOfferStageComponent implements OnInit {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
 				}
