@@ -3,7 +3,12 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { CONTROLLER_TYPES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	CONTROLLER_TYPES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	SLIDER_INITIAL_VALUES,
+} from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -48,6 +53,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
+	previousGradingSystem = '100';
 
 	constructor(
 		public filtersV2Service: FiltersV2Service,
@@ -231,15 +237,35 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	updateRelatedSliderFilter(filter: FiltersSchema, filterRangeKey: string, filterInput: DynamicInput): void {
-		const parentFilterSectionValue = filter.filter_inputs?.find(section => section.key === filterInput.key)?.answer;
 		const filterSection = filter.filter_inputs?.find(section => section.key === filterRangeKey);
+		const filterAnswer = filterInput.answer;
 
-		if (parentFilterSectionValue?.length && filterSection && filterSection.config) {
-			filterSection.config.max = Number(parentFilterSectionValue[parentFilterSectionValue.length - 1]);
-			if (filterInput.answer?.length) {
-				//not declared in constants to avoid undefined value
-				filterInput.answer = [filterInput.answer?.[filterInput.answer?.length - 1]];
+		if (filterAnswer?.length && filterSection && filterSection.config) {
+			filterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]);
+			if (filterAnswer?.length) {
+				filterInput.answer = [filterAnswer?.[filterAnswer?.length - 1]];
 			}
+		} else if (!filterAnswer?.length && filterSection && filterSection.config) {
+			filterSection.config.max = 100;
+		}
+		//for change url param if new range have been selected
+		const routeParam = this.route.snapshot.queryParams;
+		if (
+			filterAnswer?.[filterAnswer.length - 1] &&
+			filterAnswer?.[filterAnswer.length - 1] !== this.previousGradingSystem &&
+			(routeParam[filterSection?.key + '_from'] || routeParam[filterSection?.key + '_to'])
+		) {
+			this.filtersV2Service.submitSearch({
+				key: '',
+				value: {
+					[filterSection?.key + '_from']: SLIDER_INITIAL_VALUES.MIN,
+					[filterSection?.key + '_to']: filterSection?.config?.max,
+				},
+				type: this.filtersV2Service.queryKeyTypes.RANGE,
+			});
+		}
+		if (filterAnswer) {
+			this.previousGradingSystem = filterAnswer[0];
 		}
 	}
 }
