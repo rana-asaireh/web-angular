@@ -462,7 +462,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			key: 'years_of_experience',
+			key: 'yearsOfExperience',
 			groupLabel: 'years_of_experience',
 			groupClasses: 'col-md-3 mb-3',
 			children: [
@@ -800,7 +800,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'years_of_experience',
+			dependedFormKey: 'yearsOfExperience',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
@@ -3004,7 +3004,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	canShowCriteria(dependedFormKey: string): boolean {
-		const fieldValue = this.form.get(dependedFormKey)?.value;
+		const fieldValue =
+			this.form.get(dependedFormKey)?.value ||
+			this.form.get(dependedFormKey + 'From')?.value ||
+			this.form.get(dependedFormKey + 'To')?.value;
 		if (Array.isArray(fieldValue) && !fieldValue.length) {
 			return false;
 		}
