@@ -1,5 +1,7 @@
 {
     "job_seeker": {
+        "starts_on" : "Starts on:",
+        "started_on" : "Started on:",
         "major": "Major",
         "candidate_name": "Candidate Name",
         "gpa": "GPA",

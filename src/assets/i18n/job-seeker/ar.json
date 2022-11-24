@@ -1,5 +1,7 @@
 {
     "job_seeker": {
+        "starts_on" : "يبدأ في",
+        "started_on" : "بدأ في",
         "view_job_details_button": "تفاصيل الوظيفة",
         "interview_details": "تفاصيل المقابلة",
         "contact_details": "معلومات التواصل",
