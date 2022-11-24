@@ -224,6 +224,9 @@
         "Document": "المستند",
         "minimum_age_is":"العمر المسموح هو",
         "Preferred Currency": "العملة المفضلة",
-        "contract_type":"نوع العقد"
+        "contract_type":"نوع العقد",
+        "default": "الوضع الإفتراضي",
+        "remark": "ملاحظة",
+        "job": "الوظيفة"
     }
 }
