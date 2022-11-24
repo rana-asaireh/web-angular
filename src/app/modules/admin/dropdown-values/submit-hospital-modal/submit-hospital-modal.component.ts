@@ -73,6 +73,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 		if (this.hospital) {
 			this.email.answer = [this.hospital?.email];
 			this.address.answer = [this.hospital?.address];
+			this.showOnMap.value = [this.hospital?.show_on_map];
 		}
 	}
 
@@ -101,6 +102,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 						this.formGroup?.value?.translations?.[1]?.EN?.name || this.formGroup?.value?.translations.name,
 					...this.formGroup.value,
 					translations: this.translations,
+					show_on_map: this.showOnMap.value,
 				};
 			} else if (this.hospital) {
 				payload = {
@@ -109,6 +111,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 						this.formGroup?.value?.translations?.[1]?.EN?.name || this.formGroup?.value?.translations.name,
 					...this.formGroup.value,
 					translations: this.translations,
+					show_on_map: this.showOnMap.value,
 				};
 			}
 			if (!isNotNullable(payload.address)) {
