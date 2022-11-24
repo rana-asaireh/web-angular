@@ -2671,10 +2671,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post || fieldObject.name,
+									value: fieldObject?.translations
+										? fieldObject?.translations?.[this.language].job_post
+										: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
+					options = this.removeDuplicatedOption(options, fieldValue[0]);
 				} else {
 					options.splice(
 						options.length,
@@ -2685,13 +2688,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post || fieldObject.name,
+									value: fieldObject?.translations
+										? fieldObject?.translations?.[this.language].job_post
+										: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
+					options = this.removeDuplicatedOption(options, fieldValue);
 				}
 			}
 		}
+	}
+
+	removeDuplicatedOption(options: any[], fieldValue: any): any[] {
+		const optionIndex = options.findIndex(option => option.key === fieldValue);
+		if (optionIndex > -1) {
+			options.splice(optionIndex, 1);
+		}
+		return options;
 	}
 
 	dropdownChanged(event: any, field: JobPostField): void {
