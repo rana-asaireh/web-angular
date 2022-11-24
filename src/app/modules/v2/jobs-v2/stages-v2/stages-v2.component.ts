@@ -96,7 +96,7 @@ export class StagesV2Component implements OnInit {
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
 	stageUpdated = false;
-	jobsStagesSchema = jobsStagesSchema;
+	jobsStagesSchema = [...jobsStagesSchema];
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
