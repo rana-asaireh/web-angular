@@ -421,6 +421,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
+						[editorConfig]="editorConfig"
 						[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
@@ -440,6 +441,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
+						[editorConfig]="editorConfig"
 						[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"

@@ -25,7 +25,7 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Input() isDisabled = false;
 	@Input() editorConfig = {
 		allowedContent: true,
-		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
+		removeButtons: 'Subscript,Superscript',
 		autoGrow_minHeight: 250,
 		autoGrow_maxHeight: 800,
 		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
