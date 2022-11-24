@@ -283,6 +283,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				keyReference: Math.random(),
 				config: {
 					...affectedField?.config,
+					translationsPrefix: '',
 				},
 			};
 		});
