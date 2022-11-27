@@ -74,6 +74,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 			this.email.answer = [this.hospital?.email];
 			this.address.answer = [this.hospital?.address];
 			this.showOnMap.value = this.hospital?.show_on_map;
+			this.placeToSearchFor = this.hospital?.address;
 		}
 	}
 
