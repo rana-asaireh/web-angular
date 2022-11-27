@@ -88,13 +88,16 @@ export class JobPostImportService {
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
 		] = values;
+		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
+			['Selection Criteria - Applicant Language ?', 'معايير لغة المتقدم'].includes(col),
+		);
 		let stageTemplate!: string;
 		let extraValues!: string[];
 		if (websiteSettings.stage_templates_enabled) {
-			stageTemplate = values[45];
-			extraValues = values.splice(46, values.length);
+			stageTemplate = values[selectionCriteriaApplicantLanguageIndex + 1];
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 2, values.length);
 		} else {
-			extraValues = values.splice(45, values.length);
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 1, values.length);
 		}
 
 		const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
