@@ -14,13 +14,14 @@
 				{{ stage.applications_count }}
 			</span>
 			<span
-				class="text-capitalize"
+				class="text-capitalize text-truncate"
 				[ngClass]="{
 					'font-weight-bold': activeStage.name === stage.name,
 					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
 				}"
-				>{{ stage.name.length < 20 ? stage.name : stage.name.substr(0, 20) + '...' }}</span
 			>
+				{{ stage.name }}
+			</span>
 		</button>
 	</div>
 </div>
