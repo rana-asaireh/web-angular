@@ -41,7 +41,9 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 		this.fromSurvey
 			? this.formGroup.addControl('survey_marking_criteria', this.markingCriteria)
 			: this.formGroup.addControl('evaluation_marking_criteria', this.markingCriteria);
-		this.addNewMarkingCriterionForm();
+		if (this.markingCriterionValue) {
+			this.addNewMarkingCriterionForm();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
