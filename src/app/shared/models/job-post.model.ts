@@ -126,7 +126,7 @@ export interface JobPost {
 
 export interface JobPostField {
 	label?: string;
-	dependedFormKey?: string;
+	dependentFormKey?: string;
 	key?: string;
 	placeHolder?: string;
 	classes?: string;

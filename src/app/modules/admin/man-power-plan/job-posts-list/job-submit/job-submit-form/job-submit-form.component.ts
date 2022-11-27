@@ -784,7 +784,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectionCriteria: JobPostField[] = [
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'countryOfTheJob',
+			dependentFormKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
@@ -792,7 +792,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'cityOfTheJob',
+			dependentFormKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
@@ -800,7 +800,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'yearsOfExperience',
+			dependentFormKey: 'yearsOfExperience',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
@@ -808,7 +808,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'nationalities',
+			dependentFormKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
@@ -816,7 +816,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'experienceLevel',
+			dependentFormKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
@@ -824,7 +824,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'gender',
+			dependentFormKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
@@ -832,7 +832,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'languagesKnown',
+			dependentFormKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,
@@ -840,7 +840,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'jobseeker_registration_form',
+			dependentFormKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
 				hideTopLabel: true,
@@ -848,7 +848,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'age_group',
+			dependentFormKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
 				hideTopLabel: true,
@@ -856,7 +856,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'minimumEducation',
+			dependentFormKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
 			configs: {
 				hideTopLabel: true,
@@ -864,7 +864,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'sector',
+			dependentFormKey: 'sector',
 			key: 'criteriaSector',
 			configs: {
 				hideTopLabel: true,
@@ -872,7 +872,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			dependedFormKey: 'functionalArea',
+			dependentFormKey: 'functionalArea',
 			key: 'criteriaFunctionArea',
 			configs: {
 				hideTopLabel: true,
@@ -3003,14 +3003,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	canShowCriteria(dependedFormKey: string): boolean {
+	canShowCriteria(dependentFormKey: string): boolean {
 		const fieldValue =
-			this.form.get(dependedFormKey)?.value ||
-			this.form.get(dependedFormKey + 'From')?.value ||
-			this.form.get(dependedFormKey + 'To')?.value;
+			this.form.get(dependentFormKey)?.value ||
+			this.form.get(dependentFormKey + 'From')?.value ||
+			this.form.get(dependentFormKey + 'To')?.value;
 		if (Array.isArray(fieldValue) && !fieldValue.length) {
 			return false;
 		}
-		return dependedFormKey && fieldValue;
+		return dependentFormKey && fieldValue;
 	}
 }
