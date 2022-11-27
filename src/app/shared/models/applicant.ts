@@ -22,8 +22,7 @@ import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 
 export interface JobSeeker {
-	updatedAt: Date;
-	createdAt: Date;
+	updated_at: Date;
 	complete_step: number;
 	completed: boolean;
 	total_rating: number;
@@ -180,8 +179,8 @@ export interface Applicant {
 	stages?: Stage2[];
 	shared: any[];
 	shared_with?: { agency: string; name: string; shared_stage: string; at: Date };
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	job_offers?: JobOffer[];
 	__v: number;
 	by?: any[];

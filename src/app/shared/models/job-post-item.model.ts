@@ -57,8 +57,8 @@ export interface Status {
 	_id: string;
 	name: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	translations?: any;
 }
 

@@ -11,8 +11,8 @@ export interface Reminder {
 	start_from: ReminderTime;
 	_id: string;
 	action: ReminderActionModel;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	limit: number;
 	enabled: boolean;
 	__v: number;

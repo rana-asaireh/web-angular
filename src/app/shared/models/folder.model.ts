@@ -4,8 +4,8 @@ export interface Folder {
 	_id: string;
 	name: string;
 	parent?: string;
-	createdAt: string;
-	updatedAt: string;
+	created_at: string;
+	updated_at: string;
 	__v: number;
 }
 

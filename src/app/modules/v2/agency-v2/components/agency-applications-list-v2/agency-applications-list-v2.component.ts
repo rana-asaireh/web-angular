@@ -102,7 +102,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			};
 		}
 		combineLatest([
-			this.agencyService.getSharedApplicationsWithAgency({ page, sort: 'createdAt:-1', ...this.params }),
+			this.agencyService.getSharedApplicationsWithAgency({ page, sort: 'created_at:-1', ...this.params }),
 			this.registrationFormService.getRegistrationFormList(),
 		]).subscribe((data: any) => {
 			this.applicationList = this.filtersV2Service.formatElasticHits(data[0]?.hits);
@@ -122,7 +122,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			...this.activatedRoute.snapshot.queryParams,
 			...(this.agencyId && { agency: this.agencyId }),
 			...(jobPostId && { job_post: jobPostId }),
-			sort: 'createdAt:-1',
+			sort: 'created_at:-1',
 			page,
 			lang: this.currentUserService.getCurrentLanguage(),
 		};

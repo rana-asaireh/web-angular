@@ -56,7 +56,7 @@ export class OrgListComponent implements OnInit {
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
 				page: this.pagination.page,
-				sort: 'createdAt:desc',
+				sort: 'created_at:desc',
 			})
 			.subscribe(
 				data => {
@@ -76,7 +76,7 @@ export class OrgListComponent implements OnInit {
 		this.loading = true;
 		this.searchFilter.query = query;
 		this.searchFilter.filter = filter;
-		this.orgStructureService.getAll({ name: query, status: filter, sort: 'createdAt:desc' }).subscribe(res => {
+		this.orgStructureService.getAll({ name: query, status: filter, sort: 'created_at:desc' }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.organizationList = res;
 			this.noResultsFound = !this.organizationList.docs.length;

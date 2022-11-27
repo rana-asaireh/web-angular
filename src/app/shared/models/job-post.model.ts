@@ -162,8 +162,8 @@ export interface OrgStructureUnit {
 	name: string;
 	level: Level;
 	created_by: string;
-	createdAt?: string;
-	updatedAt?: string;
+	created_at?: string;
+	updated_at?: string;
 	parent?: string;
 	translations: Translation;
 }

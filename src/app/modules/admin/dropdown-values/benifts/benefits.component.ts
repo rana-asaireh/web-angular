@@ -70,7 +70,7 @@ export class BenefitsComponent implements OnInit {
 					page: this.pagination.page,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
-					sort: '_id: asc, createdAt: asc',
+					sort: '_id: asc, created_at: asc',
 				},
 				this.type,
 			)
