@@ -137,6 +137,7 @@ export interface FilterConfig {
 	website settings value and will always show the section/options
 	*/
 	fieldVisibiltyDependsOn?: string;
+	affectedFiltersToReset?: string[];
 	min?: number;
 	max?: number;
 }

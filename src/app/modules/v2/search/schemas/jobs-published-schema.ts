@@ -67,6 +67,9 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					affectedFiltersToReset: ['org_structure_levels'],
+				},
 			},
 			{
 				config: {
