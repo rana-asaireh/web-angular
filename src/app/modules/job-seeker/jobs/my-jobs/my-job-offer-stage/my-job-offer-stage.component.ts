@@ -10,7 +10,6 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -24,18 +23,17 @@ export class MyJobOfferStageComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	@Input() jobItem!: Applicant;
 	@Input() currentStage: Stage | null = null;
+	@Input() websiteSettings!: WebsiteSettings;
 	@ViewChild('reasonModal') reasonModal: any;
 	@Output() offerUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
 	acceptOfferModalReference: NgbModalRef | null = null;
-	websiteSettings!: WebsiteSettings;
 	modalConfigInput = {
 		labels: {
 			modalTitle: 'talent_acquisition.reject_offer',
@@ -56,13 +54,6 @@ export class MyJobOfferStageComponent implements OnInit {
 				return offer.active_offer && offer.stage === this.currentStage?._id;
 			});
 		}
-		this.getWebsiteSettings();
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 
 	previewOffer(): void {

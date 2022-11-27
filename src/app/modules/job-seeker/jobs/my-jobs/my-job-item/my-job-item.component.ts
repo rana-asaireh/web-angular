@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { USER_TYPES } from '@shared/constants/users';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -24,6 +25,7 @@ export class MyJobItemComponent implements OnInit {
 	currentStage: Stage | null = null;
 	canSeeStages = true;
 	canSeeAllUploadedDocuments = true;
+	websiteSettings!: WebsiteSettings;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 
 	constructor(
@@ -66,6 +68,7 @@ export class MyJobItemComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.websiteSettings = settings;
 			this.canSeeStages = settings.job_seeker_can_see_stages;
 			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
 		});
