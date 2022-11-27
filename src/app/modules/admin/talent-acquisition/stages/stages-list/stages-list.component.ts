@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Stage } from '@shared/models/stages.model';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './stages-list.component.html',
 	styleUrls: ['./stages-list.component.scss'],
 })
-export class StagesListComponent implements OnInit {
+export class StagesListComponent {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	@Input() stagesList: Stage[] = [];
@@ -31,8 +31,6 @@ export class StagesListComponent implements OnInit {
 
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	CURRENT_LANGUAGE = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
-
-	ngOnInit(): void {}
 
 	getStageHeadClass(stage: string = ''): string {
 		if (stage === APPLICATION_STAGES.JUNK) {
