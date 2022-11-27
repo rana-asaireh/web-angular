@@ -14,7 +14,7 @@
 				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.moved_to' | translate }}</span>
 				<span
 					class="font-weight-bold text-primary mr-1"
-					>{{ log.stage.translations ? log.stage?.translations?.[lang]?.name : log.stage.name }}</span
+					>{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}</span
 				>
 				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.by' | translate }}</span>
 				<span class="font-weight-bold text-capitalize mr-1">{{
@@ -28,7 +28,7 @@
 					</span>
 					<span
 						class="font-weight-bold text-primary mr-1"
-						>{{ log.stage.translations ? log.stage?.translations?.[lang]?.name : log.stage.name }}</span
+						>{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}</span
 					>
 				</div>
 			</ng-template>
