@@ -1,5 +1,8 @@
 {
     "job_seeker": {
+        "current_employer_name": "اسم صاحب العمل الحالي",
+        "gpa" : "المعدل التراكمي",
+        "candidate_name" : "اسم المرشح",
         "view_job_details_button": "تفاصيل الوظيفة",
         "interview_details": "تفاصيل المقابلة",
         "contact_details": "معلومات التواصل",
