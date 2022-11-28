@@ -10,7 +10,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -25,6 +26,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -95,6 +97,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 						this.benefitsList.docs.splice(index, 1);
 						this.getSalaryBenefits(
 							benefit.deleted ? FilterStatusOptions.DELETED : FilterStatusOptions.ACTIVE,
+						);
+						this.toastService.show(
+							this.translateService.instant(
+								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+								{ value: 'Benefit' },
+							),
+							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
 					});
 				}

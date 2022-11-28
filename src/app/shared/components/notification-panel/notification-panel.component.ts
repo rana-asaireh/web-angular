@@ -1,0 +1,41 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Notification } from '@shared/models/notification.model';
+import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { ModalComponent } from '../modal/modal.component';
+@Component({
+	selector: 'hyr-notification-panel',
+	templateUrl: './notification-panel.component.html',
+	styleUrls: ['./notification-panel.component.scss'],
+})
+export class NotificationPanelComponent implements OnInit {
+	@Input() isNotificationPanelShown = false;
+	@Output() showNotificationPanelClicked = new EventEmitter();
+	notifications: Notification[] = [];
+
+	constructor(private notificationsService: NotificationsService, private modalService: NgbModal) {}
+
+	ngOnInit(): void {
+		this.loadNotifications();
+		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
+			this.notifications = notifications;
+		});
+	}
+
+	loadNotifications(): void {
+		this.notificationsService.loadNotifications();
+	}
+
+	showNotification(notification: Notification): void {
+		const modalInstance = this.modalService.open(ModalComponent, { size: 'lg' });
+		modalInstance.componentInstance.header = notification.notification_title;
+		modalInstance.componentInstance.body = notification.notification_content;
+		modalInstance.componentInstance.showCancelButton = false;
+		if (!notification.seen) {
+			this.notificationsService.markAsSeen(notification._id).subscribe(() => {
+				notification.seen = true;
+				this.notificationsService.notificationsObservable.next(this.notifications);
+			});
+		}
+	}
+}

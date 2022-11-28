@@ -1,0 +1,165 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { AlertTemplatesService } from '../service/alert-templates.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { SmsTemplatesService } from '../../sms-templates/sms-templates.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALERT_TYPE } from '@shared/constants/alert';
+
+@Component({
+	selector: 'hyr-templates-container',
+	templateUrl: './templates-container.component.html',
+	styleUrls: ['./templates-container.component.scss'],
+})
+export class TemplatesContainerComponent implements OnInit {
+	mode = 'edit';
+	smsFormGroup: FormGroup = new FormGroup({});
+	alertTemplatesList: AlertTemplateGroup = {};
+	isLoading = false;
+	selectedAlertTemplate?: AlertTemplate;
+	smsEnabled = false;
+	canResetAllEmailsTemplate = false;
+	ALERT_TYPE = ALERT_TYPE;
+
+	constructor(
+		private alertTemplatesService: AlertTemplatesService,
+		private smsTemplatesService: SmsTemplatesService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		this.getAlertTemplatesList();
+		this.getWebsiteSettings();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canResetAllEmailsTemplate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_RESET);
+	}
+
+	getAlertTemplatesList(): void {
+		this.alertTemplatesService.getAll().subscribe((data: AlertTemplateGroup) => {
+			this.alertTemplatesList = data;
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.smsEnabled = settings.sms_settings?.enabled;
+		});
+	}
+
+	getAlertTemplateDetails(id: string): void {
+		this.alertTemplatesService.getItem(id).subscribe((data: AlertTemplate) => {
+			this.selectedAlertTemplate = data;
+		});
+	}
+
+	preview(emailTemplateData: AlertTemplate): void {
+		this.mode = 'preview';
+		this.selectedAlertTemplate = emailTemplateData;
+	}
+
+	exitPreview(): void {
+		this.mode = 'edit';
+	}
+
+	showAlertTemplate(alertTemplate: AlertTemplate): void {
+		this.selectedAlertTemplate = alertTemplate;
+	}
+
+	submitAlertTemplate(alertTemplateData: AlertTemplate, alertType = ALERT_TYPE.EMAIL): void {
+		if (!this.selectedAlertTemplate) {
+			return;
+		}
+		this.isLoading = true;
+		let request: AlertTemplate | null = null;
+		if (alertType === ALERT_TYPE.EMAIL) {
+			request = { ...alertTemplateData };
+		} else {
+			request = {
+				...this.selectedAlertTemplate,
+				notification_enabled: alertTemplateData.notification_enabled,
+				notification_title: alertTemplateData.notification_title,
+				notification_content: alertTemplateData.notification_content,
+			};
+		}
+		this.alertTemplatesService.update(request).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						alertType === ALERT_TYPE.EMAIL
+							? 'settings.email_templates.email_template_updated_successfully'
+							: 'settings.notification_templates.notification_template_updated_successfully',
+					),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				);
+				this.isLoading = false;
+				this.getAlertTemplatesList();
+				this.getAlertTemplateDetails(alertTemplateData._id);
+			},
+			error => {
+				this.isLoading = false;
+				this.toastService.show(this.translateService.instant(error?.error?.message), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
+
+	resetAllTemplates(): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translateService.instant(
+			'settings.email_templates.reset_all_emails_confirmation_header',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'settings.email_templates.reset_all_emails_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: AlertTemplate[]) => {
+					this.toastService.show('settings.email_templates.emails_reset_success', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.getAlertTemplatesList();
+					this.showAlertTemplate(res[0]);
+				});
+			})
+			.catch(() => {});
+	}
+
+	submitSmsTemplate(smsTemplateData: AlertTemplate): void {
+		this.isLoading = true;
+		this.smsTemplatesService.update(smsTemplateData).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.sms_templates.sms_template_updated_successfully'),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				);
+				this.isLoading = false;
+				this.getAlertTemplatesList();
+				this.getAlertTemplateDetails(smsTemplateData._id);
+			},
+			error => {
+				this.isLoading = false;
+				this.toastService.show(this.translateService.instant(error?.error?.message), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
+}

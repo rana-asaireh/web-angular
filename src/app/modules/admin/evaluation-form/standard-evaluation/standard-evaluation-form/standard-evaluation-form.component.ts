@@ -42,6 +42,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() interviewId = '';
 	@Input() themeContent = '';
 	@Input() scoreFullMark = 5;
+	disableWhenSubmitting = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -286,6 +287,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 										criterion.display_name ||
 										formValue[category._id]['display_name_' + criterion._id],
 									weight: criterion.weight,
+									not_calculated: formValue[category._id][criterion._id + 'skip'] || false,
 									value: formValue[category._id][criterion._id],
 									type: criterion.type,
 								};
@@ -301,20 +303,27 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
-		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant(
-					evaluationData.submitted
-						? 'talent_acquisition.evaluation_submitted_successfully'
-						: 'talent_acquisition.evaluation_draft_saved_successfully',
-				),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.modal.close();
-		});
+		this.disableWhenSubmitting = true;
+		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						evaluationData.submitted
+							? 'talent_acquisition.evaluation_submitted_successfully'
+							: 'talent_acquisition.evaluation_draft_saved_successfully',
+					),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.disableWhenSubmitting = false;
+				this.modal.close();
+			},
+			() => {
+				this.disableWhenSubmitting = false;
+			},
+		);
 	}
 
 	freeQuestionsNamesValid(categories: Category[]): boolean {

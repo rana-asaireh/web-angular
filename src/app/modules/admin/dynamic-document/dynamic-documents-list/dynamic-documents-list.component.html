@@ -26,6 +26,7 @@
 			[id]="dynamicDocument._id"
 			[deleted]="dynamicDocument.deleted"
 			[canDelete]="canDelete"
+			[canRestore]="canDelete"
 			[canEdit]="canEdit && !dynamicDocument.deleted"
 			(edit)="onEditDocument(dynamicDocument)"
 			(delete)="onDeleteDocument(dynamicDocument)"

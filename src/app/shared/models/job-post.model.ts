@@ -339,6 +339,7 @@ export interface JobPostGETModel {
 	visible_to_jobseeker: boolean;
 	questionnaire: any;
 	hidden_fields?: HiddenFields;
+	stage_template?: string;
 	stages_clone: Stage[];
 	applicants_count: number;
 	external_shares?: ExternalShare[];

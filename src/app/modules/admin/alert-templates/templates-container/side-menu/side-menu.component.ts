@@ -1,0 +1,22 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
+
+@Component({
+	selector: 'hyr-email-templates-side-menu',
+	templateUrl: './side-menu.component.html',
+	styleUrls: ['./side-menu.component.scss'],
+})
+export class SideMenuComponent implements OnInit, OnChanges {
+	@Input() alertTemplateList: AlertTemplateGroup = {};
+	@Output() showEmailClicked = new EventEmitter<any>();
+	@Input() alertTemplateDetails?: AlertTemplate;
+	constructor() {}
+
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {}
+
+	showEmailTemplate(emailTemplateData: AlertTemplate): void {
+		this.showEmailClicked.emit(emailTemplateData);
+	}
+}
