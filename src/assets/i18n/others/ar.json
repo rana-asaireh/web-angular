@@ -1,5 +1,7 @@
 {
     "others": {
+        "accept": "موافقة",
+        "reject": "رفض",
         "save_for_later" : "حفظ لوقت لاحق",
         "submit_form" : "إرسال النموذج",
         "at": "في",
