@@ -224,6 +224,9 @@
         "Document": "Document",
         "Preferred Currency": "Preferred Currency",
         "minimum_age_is":"Minimum age is",
-        "contract_type":"Contract type"
+        "contract_type":"Contract type",
+        "default": "Default",
+        "remark": "Remark",
+        "job": "Job"
     }
 }
