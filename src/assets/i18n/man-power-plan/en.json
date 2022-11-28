@@ -305,7 +305,7 @@
         "comment":"Comment",
         "by":"by?",
         "save_and_publish_job": "Save and publish job",
-        "job_post_published_successfully!": "Job post was published successfully!",
+        "job_post_published_successfully": "Job post was published successfully!",
         "contract_type":"Contract Type",
         "stage_template": "Stage Template"
     }
