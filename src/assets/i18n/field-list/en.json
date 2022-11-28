@@ -224,6 +224,16 @@
         "Document": "Document",
         "Preferred Currency": "Preferred Currency",
         "minimum_age_is":"Minimum age is",
-        "contract_type":"Contract type"
+        "contract_type":"Contract type",
+        "Please enter first name":"Please enter first name",
+        "Please enter middle name":"Please enter middle name",
+        "Please enter last name":"Please enter last name",
+        "Please enter email":"Please enter email",
+        "Please enter Date of Birth":"Please enter Date of Birth",
+        "Please enter profile picture":"Please enter profile picture",
+        "Please enter profile video":"Please enter profile video",
+        "Country of issue": "Country of issue"
+
+
     }
 }
