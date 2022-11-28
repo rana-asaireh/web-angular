@@ -191,7 +191,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
 				key: 'grading_system',
 				label: 'Grading System',
 				options: [
@@ -217,6 +217,13 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: { min: 0, max: 100, hideTopLabel: true },
+				key: 'education_grade',
+				label: 'education_grading_system_range',
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 		] as DynamicInput[],
