@@ -13,6 +13,7 @@
 					classes="fs-18 text-headings btn-sm my-2"
 					icon="close"
 					(clicked)="removeNominateCandidateForm(i)"
+					[disabled]="disabled"
 				>
 				</hyr-button>
 			</div>
@@ -32,6 +33,7 @@
 				classes="btn-primary my-2"
 				[label]="nominatedCandidatesFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
 				(clicked)="addNewNominateCandidateForm()"
+				[disabled]="disabled"
 			>
 			</hyr-button>
 		</div>

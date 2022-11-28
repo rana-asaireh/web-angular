@@ -90,7 +90,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { min: 0, max: 100, hideTopLabel: true },
+				config: { min: 0, max: 50, hideTopLabel: true },
 				key: 'years_of_experience',
 				label: 'year_of_experience',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
@@ -393,6 +393,10 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 						_id: '3',
 						option: 'inactive',
 						label: 'fields_list.inactive',
+						filterConfig: {
+							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
+							checkForWebsiteSettingKeys: true,
+						},
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,

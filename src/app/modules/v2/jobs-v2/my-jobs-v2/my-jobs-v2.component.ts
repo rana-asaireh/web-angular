@@ -24,7 +24,7 @@ export class MyJobsV2Component implements OnInit {
 		totalPages: 0,
 	};
 	params: any = {};
-	webSiteSettings: WebsiteSettings | null = null;
+	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	myJobsSchema = myJobsSchema;
@@ -38,8 +38,8 @@ export class MyJobsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
-			this.webSiteSettings = webSiteSettings;
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
 		});
 		this.activatedRoute.queryParams.subscribe(_ => {
 			this.loadMyJobs(1);
@@ -56,7 +56,11 @@ export class MyJobsV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.myJobsList = this.filtersV2Service.formatElasticHits(data.hits);
-			this.filtersV2Service.setPagination(this.myJobsList.page, this.myJobsList.totalDocs, this.myJobsList.limit);
+			this.filtersV2Service.setPagination(
+				this.filtersV2Service.pagination?.page,
+				data?.hits?.total?.value,
+				this.filtersV2Service.pagination.pageSize,
+			);
 		});
 	}
 
@@ -67,5 +71,8 @@ export class MyJobsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadMyJobs(1);
+		}
 	}
 }

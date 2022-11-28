@@ -66,6 +66,7 @@ export class JobsRoutingListComponent {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isOnBoarding() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
 			},
@@ -101,15 +102,10 @@ export class JobsRoutingListComponent {
 				);
 			},
 			sharedOffers: () => {
-				return (
-					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
-						this.currentUserService.getUserData().user.can_receive_applicant) ||
-					this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
-				);
+				return true;
 			},
 		};
 
-		return canSeeRoute[routeName];
+		return canSeeRoute[routeName]();
 	}
 }

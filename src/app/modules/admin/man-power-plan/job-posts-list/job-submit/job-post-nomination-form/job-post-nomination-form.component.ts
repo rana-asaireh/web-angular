@@ -20,6 +20,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	@Input() formInitialValue: any;
 	@Input() cvsUploaded!: boolean[];
 	@Input() emailsUnique!: boolean[];
+	@Input() disabled = false;
 	nominatedCandidatesFormArray: FormArray = new FormArray([]);
 	schemas: InputBase<string>[] = [
 		new TextBox({

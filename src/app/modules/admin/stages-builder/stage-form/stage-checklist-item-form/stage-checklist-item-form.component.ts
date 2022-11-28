@@ -625,11 +625,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.enableDisableControl(this.candidateCanConfirm.key, true);
 			}
 		} else {
-			// 1- anyone can be incharge together if not document
-			this.enableDisableControl(this.uploadFromRecruiter.key, true);
-			this.enableDisableControl(this.uploadFromAgency.key, true);
-			this.enableDisableControl(this.uploadFromCandidate.key, true);
+			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.recruiterCanConfirm.key]);
+			this.enableDisableControl(this.uploadFromAgency.key, !formValue[this.agencyCanConfirm.key]);
+			this.enableDisableControl(this.uploadFromCandidate.key, !formValue[this.candidateCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromOfficer.key, true);
+
+			this.enableDisableControl(this.recruiterCanConfirm.key, !formValue[this.uploadFromRecruiter.key]);
+			this.enableDisableControl(this.agencyCanConfirm.key, !formValue[this.uploadFromAgency.key]);
+			this.enableDisableControl(this.candidateCanConfirm.key, !formValue[this.uploadFromCandidate.key]);
+			this.enableDisableControl(this.officerCanConfirm.key, true);
 		}
 
 		this.enableDisableUploadFromOfficer(formValue[this.uploadFromOfficer.key]);

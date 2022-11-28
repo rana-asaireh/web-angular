@@ -1,7 +1,11 @@
 <hyr-spinner *ngIf="!analytics"></hyr-spinner>
 <div *ngIf="analytics">
 	<div class="mb-1">
-		<hyr-advanced-search (searchSubmitted)="getAdvancedFiltersData($event)"></hyr-advanced-search>
+		<hyr-advanced-search
+			[formGroup]="formGroup"
+			(searchSubmitted)="getAdvancedFiltersData($event)"
+			[websiteSettings]="websiteSettings"
+		></hyr-advanced-search>
 	</div>
 	<div class="row px-2">
 		<div class="col-lg-3 col-md-6 p-2">
@@ -161,6 +165,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
+					[formGroup]="formGroup"
 					[analysisItem]="analytics.percentages[6]"
 					title="dashboard.funnel_analytics"
 				></hyr-funnel-analytics>

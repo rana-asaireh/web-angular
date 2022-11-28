@@ -14,6 +14,7 @@ export interface FilterOptions {
 	max_order?: string;
 	exact_match?: boolean;
 	selectedCountry?: string;
+	template?: string;
 }
 
 export interface Item {

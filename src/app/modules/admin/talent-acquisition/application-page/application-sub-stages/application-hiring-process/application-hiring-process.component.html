@@ -15,10 +15,13 @@
 		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-form>
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
-		<hyr-interview-slot-details
+		<hyr-interview-slot-details-with-action
 			[interviewForm]="interviewForm"
-			[activeInterview]="interviewSlot"
-		></hyr-interview-slot-details>
+			[interviewSlot]="interviewSlot"
+			[application]="application"
+			[editableMode]="editableMode"
+			(refreshApplicant)="refreshApplicant.emit({})"
+		></hyr-interview-slot-details-with-action>
 	</div>
 	<hyr-checklist-with-upload-action-form
 		[editableMode]="editableMode"
@@ -95,6 +98,19 @@
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
+						>
+						</hyr-button>
+						<hyr-button
+							(clicked)="shareWithApprovers()"
+							label="talent_acquisition.share_with_approvers"
+							classes="btn-primary mr-2"
+							[disabled]="isLoading"
+							*ngIf="
+								canShareInterview &&
+								isCurrentUseAJobPostRecruiter() &&
+								editableMode &&
+								!activeInterview?.shared_with_approvers
+							"
 						>
 						</hyr-button>
 						<hyr-button

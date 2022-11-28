@@ -1,3 +1,5 @@
+import { Translation } from './translations.model';
+
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -56,6 +58,7 @@ export interface AnalysisItemValue {
 
 export interface AnalysisItem {
 	name: string;
+	translations: Translation;
 	values: AnalysisItemValue[];
 }
 

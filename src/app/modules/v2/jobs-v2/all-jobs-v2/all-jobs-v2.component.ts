@@ -23,7 +23,7 @@ export class AllJobsV2Component implements OnInit {
 		limit: 0,
 	};
 	params = {};
-	webSiteSettings: WebsiteSettings | null = null;
+	webSiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	allJobsSchema = allJobsSchema;
@@ -71,5 +71,8 @@ export class AllJobsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getJobsList(1);
+		}
 	}
 }

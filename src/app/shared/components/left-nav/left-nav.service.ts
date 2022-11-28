@@ -344,6 +344,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.contract_types',
+										link: '/admin/dropdown-values/job-post/contract-types',
+										hasPermission: websiteSettings.enable_contract_type,
+									},
 								],
 							},
 							{
@@ -480,8 +485,8 @@ export class LeftNavService {
 						],
 					},
 					{
-						title: 'settings.email_templates.email_templates',
-						link: '/admin/email-templates',
+						title: 'settings.email_templates.alert_templates',
+						link: '/admin/alert-templates',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{

@@ -23,7 +23,13 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.fromValue && this.fromValue !== null && this.fromValue !== undefined && this.min) {
+		if (
+			changes.fromValue &&
+			this.fromValue !== null &&
+			this.fromValue !== undefined &&
+			this.min !== undefined &&
+			this.min !== null
+		) {
 			if (this.fromValue < this.min) {
 				this.from = this.min;
 			} else {

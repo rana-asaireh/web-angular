@@ -1,5 +1,7 @@
 {
     "others": {
+        "save_for_later" : "Save for later",
+        "submit_form" : "Submit form",
         "at": "at",
         "take_action_on_interview": "Accept / Reject interview",
         "accept": "Accept",

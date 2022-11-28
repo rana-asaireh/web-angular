@@ -16,6 +16,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -459,13 +460,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	updateMinDate($event: any): void {
 		!$event.event.control.value
 			? this.formGroup.patchValue({ min: null })
-			: this.formGroup.patchValue({ min: 'now' });
+			: this.formGroup.patchValue({ min: generateDateObject(new Date()) });
 	}
 
 	updateMaxDate($event: any): void {
 		!$event.event.control.value
 			? this.formGroup.patchValue({ max: null })
-			: this.formGroup.patchValue({ max: 'now' });
+			: this.formGroup.patchValue({ max: generateDateObject(new Date()) });
 	}
 
 	multipleToggleUpdated(): void {
