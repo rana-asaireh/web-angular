@@ -40,6 +40,9 @@ export class CandidateSearchV2Component implements OnInit {
 
 	resetEventHandle(value: boolean): void {
 		this.resetFlag = value;
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadCandidates(value);
+		}
 	}
 
 	loadCandidates(listCandidates: boolean): any {

@@ -21,6 +21,7 @@
 						icon="close"
 						classes="text-danger px-1"
 						(clicked)="removeFormGroup(index)"
+						*ngIf="suggestedDates.length !== 1"
 					></hyr-button>
 				</div>
 				<div class="mt-2 w-100">

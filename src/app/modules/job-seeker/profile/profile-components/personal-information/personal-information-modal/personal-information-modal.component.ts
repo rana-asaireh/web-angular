@@ -9,6 +9,8 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableData } from '@shared/utilities/object';
 import { ProfileService } from '../../../services/profile.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-personal-information-modal',
@@ -28,6 +30,8 @@ export class PersonalInformationModalComponent implements OnInit {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
+		public currentUserService: CurrentUserService,
+		public localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,7 +53,19 @@ export class PersonalInformationModalComponent implements OnInit {
 					...(!this.websiteSettings?.internal_database && this.getOldInternalDatabaseFields()),
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(
-					() => {
+					updatedData => {
+						const userData = this.currentUserService.getUserData();
+						this.localStorageService.setLocalStorageItem(
+							'user',
+							JSON.stringify({
+								token: userData.token,
+								user: {
+									...userData.user,
+									full_name: updatedData.full_name,
+									middle_name: updatedData.middle_name,
+								},
+							}),
+						);
 						this.toastService.show('job_seeker.personal_information_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,

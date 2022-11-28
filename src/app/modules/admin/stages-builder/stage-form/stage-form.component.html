@@ -3,13 +3,7 @@
 		{{ 'settings.stages_builder.stages_builder' | translate }}
 	</h2>
 	<div class="d-flex flex-column flex-md-row form-control-md">
-		<hyr-button
-			type="button"
-			classes="btn-sm btn-primary mt-2 mt-md-0"
-			label="settings.stages_builder.back"
-			(clicked)="back()"
-		>
-		</hyr-button>
+		<hyr-back></hyr-back>
 	</div>
 </div>
 <div *ngIf="form" class="bg-white p-3">
@@ -35,11 +29,6 @@
 				></hyr-form-input>
 				<div class="d-flex flex-wrap w-100 mt-2">
 					<div class="col-md-3">
-						<hyr-form-input
-							[input]="finalStage"
-							[form]="form"
-							*ngIf="!stageDetails?.fixed"
-						></hyr-form-input>
 						<hyr-form-input
 							[input]="informCandidateToResign"
 							[form]="form"
