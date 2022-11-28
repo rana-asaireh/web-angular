@@ -4,7 +4,12 @@
 			{{ 'settings.survey.survey_theme' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
+			<hyr-search-bar
+				class="mr-1"
+				filter="active"
+				[hideFilter]="true"
+				(formSubmitted)="searchSubmitted($event)"
+			></hyr-search-bar>
 			<hyr-button
 				*ngIf="canCreate"
 				classes="btn-primary text-capitalize rounded px-4 my-1"
