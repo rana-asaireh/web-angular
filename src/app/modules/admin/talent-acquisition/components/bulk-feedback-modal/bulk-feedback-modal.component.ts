@@ -161,8 +161,9 @@ export class BulkFeedbackModalComponent implements OnInit {
 	getDestinationStages(): void {
 		const options = [];
 		if (
-			!this.activeStage.actions?.length ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE)
+			!this.isSharedStage() &&
+			(!this.activeStage.actions?.length ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))
 		) {
 			// add next stage as an option
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
@@ -241,5 +242,9 @@ export class BulkFeedbackModalComponent implements OnInit {
 		} else {
 			this.sliderRangeMax = 100;
 		}
+	}
+
+	isSharedStage(): boolean {
+		return !!(this.activeStage?.actions?.length && this.activeStage?.actions?.[0].name === 'profile_approval');
 	}
 }
