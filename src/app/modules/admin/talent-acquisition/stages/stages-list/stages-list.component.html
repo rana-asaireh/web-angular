@@ -2,6 +2,7 @@
 	<div
 		class="m-2 overflow-x-hidden"
 		[ngClass]="activeStage.name === stage.name ? 'active-stage' : ''"
+		[ngbTooltip]="stage.name"
 		*ngFor="let stage of stagesList"
 	>
 		<div [ngClass]="getStageHeadClass(stage.fixed_name || '')" class="stage-head float-right"></div>
@@ -14,7 +15,7 @@
 				{{ stage.applications_count }}
 			</span>
 			<span
-				class="text-capitalize text-truncate"
+				class="text-capitalize text-truncate stage-name px-2"
 				[ngClass]="{
 					'font-weight-bold': activeStage.name === stage.name,
 					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
