@@ -49,6 +49,7 @@
 				(edit)="onEdit(form._id)"
 				[canEdit]="canEdit && !form.deleted"
 				[canDelete]="canDelete"
+				[canRestore]="canDelete"
 				[deleted]="form.deleted"
 			></hyr-list-card>
 		</div>

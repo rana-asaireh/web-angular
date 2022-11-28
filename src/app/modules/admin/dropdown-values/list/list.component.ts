@@ -389,6 +389,7 @@ export class ListComponent implements OnInit {
 
 	letterSelected(letter: string): void {
 		this.startWith = letter;
+		this.pagination.page = 1;
 		this.loadItems();
 	}
 }

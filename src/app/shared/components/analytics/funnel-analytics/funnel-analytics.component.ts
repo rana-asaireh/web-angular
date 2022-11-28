@@ -1,32 +1,74 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { FormGroup } from '@angular/forms';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
+import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
+import { DashboardService } from 'src/app/modules/admin/dashboard/service/dashboard.service';
 import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-funnel-analytics',
 	templateUrl: './funnel-analytics.component.html',
 	styleUrls: ['./funnel-analytics.component.scss'],
 })
-export class FunnelAnalyticsComponent implements OnChanges {
+export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 	@Input() analysisItem!: AnalysisItem;
 	@Input() title = '';
+	@Input() formGroup?: FormGroup;
 	@Output() barClicked = new EventEmitter<any>();
 	noResultsFound = false;
 	valuesToPopulate: AnalysisItemValue[] = [];
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	mainItemsLength = 0;
+	stageTemplates?: DynamicInput;
 
-	constructor(private currentUserService: CurrentUserService, private translateService: TranslateService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private stagesBuilderService: StagesBuilderService,
+		private dashboardService: DashboardService,
+	) {}
+
+	ngOnInit(): void {
+		if (this.formGroup) {
+			this.loadWebsiteSettings();
+		}
+	}
 
 	ngOnChanges(): void {
 		this.getLimitedValues();
+	}
 
-		if (this.analysisItem?.values?.length) {
-			this.mainItemsLength = this.analysisItem?.values?.length;
-		}
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			if (websiteSettings.stage_templates_enabled) {
+				this.stagesBuilderService.getTemplates().subscribe((templatesList: StageTemplateList) => {
+					this.stageTemplates = {
+						key: 'stage_template',
+						label: '',
+						placeholder: 'man_power_plan.stage_template',
+						config: {
+							hideTopLabel: true,
+						},
+						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						options: templatesList.docs.map((template: StageTemplate) => {
+							return {
+								_id: template._id || '',
+								option: template.name,
+							};
+						}),
+					};
+				});
+			}
+		});
 	}
 
 	orderBarsAscending(): void {
@@ -68,6 +110,10 @@ export class FunnelAnalyticsComponent implements OnChanges {
 		if (this.valuesToPopulate && !this.valuesToPopulate.length) {
 			this.noResultsFound = true;
 		}
+
+		if (this.analysisItem?.values?.length) {
+			this.mainItemsLength = this.analysisItem?.values?.length;
+		}
 	}
 
 	showMore(): void {
@@ -78,5 +124,28 @@ export class FunnelAnalyticsComponent implements OnChanges {
 	showLess(): void {
 		this.limit = this.defaultListLimit;
 		this.getLimitedValues();
+	}
+
+	stageTemplateChanged(): void {
+		this.dashboardService
+			.getFunnelAnalytics(this.dashboardService.generateQueryString(this.formGroup).toString())
+			.subscribe(data => {
+				this.analysisItem = data;
+				this.getLimitedValues();
+			});
+	}
+
+	stageTemplateSearch(event: SearchEvent): void {
+		this.stagesBuilderService
+			.getTemplates({ query: event?.data?.term || '' })
+			.subscribe((stageTemplateList: StageTemplateList) => {
+				event.input.options = stageTemplateList.docs.map((template: StageTemplate, index: number) => {
+					return {
+						id: index,
+						key: template._id || '',
+						value: template.name,
+					};
+				});
+			});
 	}
 }

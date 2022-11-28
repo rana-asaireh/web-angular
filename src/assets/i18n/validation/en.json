@@ -1,5 +1,6 @@
 {
     "validation": {
+        "should_be_at_least" : "should be at least",
         "should_be_a_valid_email" : "Should be a valid email",
         "validation_error": "Validation Error",
         "This_title_is_already_used" : "This title : {{value}} is already used",
@@ -22,7 +23,6 @@
         "maximum_value_should_be": "Maximum value should be ",
         "password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
-    
         "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
         "file_max_count": "The number of files exceeded the maximum number of files",
         "total_max_size": "The total size of files exceeded the maximum total size",
@@ -30,6 +30,8 @@
         "upload_type": "Wrong upload type",
         "custom_validator": "An error occurred while uploading file",
         "blocked_due_to_maximum_failed_login_attempts":"Account has been locked for 30 minutes, try again later",
-        "User not found":"Expired link"
+        "User not found":"Expired link",
+        "should_be_num_characters":"should be {{value}} characters",
+        "should_be_greater_than_num_characters":"should be greater than {{value}} characters"
     }
 }
