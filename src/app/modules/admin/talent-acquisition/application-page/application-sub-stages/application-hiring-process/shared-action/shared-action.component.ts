@@ -122,9 +122,25 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		});
 	}
 
+	getHiringManagers(jobPost: JobPostGETModel): boolean {
+		const hiringManagersMap: { [key: string]: string } = {};
+		jobPost.basic_details?.hiring_managers?.forEach(hiringManagers => {
+			hiringManagers.admins.forEach((admin: Admin) => {
+				if (admin.can_receive_applicant) {
+					hiringManagersMap[admin._id] = this.fullNamePipe.transform(admin);
+				}
+			});
+		});
+		if (!Object.keys(hiringManagersMap).length) {
+			return false;
+		} else {
+			return true;
+		}
+	}
+
 	getHiringManagerString(jobPost: JobPostGETModel): string {
 		const hiringManagersMap: { [key: string]: string } = {};
-		jobPost.basic_details.hiring_managers.forEach(hiringManagers => {
+		jobPost.basic_details?.hiring_managers?.forEach(hiringManagers => {
 			hiringManagers.admins.forEach((admin: Admin) => {
 				if (admin.can_receive_applicant) {
 					hiringManagersMap[admin._id] = this.fullNamePipe.transform(admin);
