@@ -28,7 +28,7 @@ export class JobListItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.canSeeStartDate = this.isSystemUser();
+		this.canSeeStartDate = this.isNotJobSeekerOrGuest();
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
@@ -40,7 +40,7 @@ export class JobListItemComponent implements OnInit {
 		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
 	}
 
-	isSystemUser(): boolean {
+	isNotJobSeekerOrGuest(): boolean {
 		return (
 			this.currentUserService.isCurrentUserLoggedIn() &&
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER
