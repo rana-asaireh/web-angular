@@ -56,10 +56,12 @@ export class GeneralInformationModalComponent implements OnInit {
 									first_name: updatedData.first_name,
 									middle_name: updatedData.middle_name,
 									last_name: updatedData.last_name,
+									profile_picture: updatedData.profile_picture,
 								},
 							}),
 						);
-						this.toastService.show('job_seeker.personal_information_update_success', {
+						this.currentUserService.setProfilePicture(updatedData.profile_picture);
+						this.toastService.show('job_seeker.general_information_update_success', {
 							classname: 'bg-success text-light',
 						});
 						this.modal.close(true);

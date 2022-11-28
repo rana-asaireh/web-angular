@@ -1,5 +1,8 @@
 {
     "man_power_plan": {
+        "org_structure_unit" : "وحدة الهيكل التنظيمي",
+        "job_name" : "اسم الوظيفة",
+        "job_org_str_name" : "اسم الهيكل التنظيمي للوظيفة",
         "no_job_selected": "لا يوجد وظائف مختارة",
         "add_recruiters_to_this_job": "إضافة مسؤولين توظيف لهذه الوظيفة",
         "generate_report": "اصدار تقرير",
@@ -248,6 +251,7 @@
         "both":"كلاهما",
         "contract_type":"نوع العقد",
         "comment":"تعليق",
-        "by":"من قبل؟"
+        "by":"من قبل؟",
+        "stage_template": "قالب المراحل"
     }
 }

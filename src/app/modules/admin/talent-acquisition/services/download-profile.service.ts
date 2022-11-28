@@ -1,18 +1,30 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { combineLatest, Observable, of } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { JobSeeker } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
 import { Tag } from '@shared/models/tag.model';
 import { ThemeService } from '../../settings/theme/theme.service';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import {
+	RegistrationForm,
+	RegistrationFormSection,
+	RegistrationFormStep,
+} from '@shared/models/registration-form.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DownloadProfileService {
-	constructor(private http: HttpClient, private translate: TranslateService, private themeService: ThemeService) {}
+	constructor(
+		private http: HttpClient,
+		private translate: TranslateService,
+		private themeService: ThemeService,
+		private authService: AuthService,
+	) {}
 
 	getLanguages(jobSeeker: JobSeeker): string {
 		const currentLang = this.translate.currentLang.toUpperCase();
@@ -180,7 +192,20 @@ export class DownloadProfileService {
 			})
 			.join('  ');
 	}
-	getCustomFields(jobSeeker: JobSeeker): any {
+	getCustomFields(jobSeeker: JobSeeker, registrationForm: RegistrationForm | null): any {
+		if (!jobSeeker.custom_fields || !jobSeeker.registration_form) {
+			return '';
+		}
+		const labels = {};
+		if (registrationForm) {
+			registrationForm.steps.forEach((step: RegistrationFormStep) => {
+				step.sections.forEach((section: RegistrationFormSection) => {
+					section.fields.forEach((field: DynamicInput) => {
+						labels[field.key] = field.label;
+					});
+				});
+			});
+		}
 		const translate = this.translate;
 		const currentLang = this.translate.currentLang.toUpperCase();
 		return Object.keys(jobSeeker?.custom_fields || {})
@@ -208,291 +233,310 @@ export class DownloadProfileService {
 				}
 
 				return `<div class="section-item ${customFieldValue ? '' : 'd-none'}">
-                        <label>
-                        ${translate.instant('fields_list.' + fieldKey)}
-                        </label>
-                        <p> ${customFieldValue}</p>
-                    </div>`;
+                            <label>
+                            ${translate.instant('fields_list.' + (labels[fieldKey] || fieldKey))}
+                            </label>
+                            <p> ${customFieldValue}</p>
+                        </div>`;
 			})
 			.join(' ');
 	}
 
-	generatePdfTemplate(jobSeeker: JobSeeker): Observable<any> {
-		let logo = '';
-		this.themeService.themeObservable$.subscribe(theme => {
-			if (theme && theme.logo) {
-				logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
-			}
+	generatePdfTemplate(jobSeeker: JobSeeker): Observable<string> {
+		return new Observable(subscribe => {
+			let logo = '';
+			const registrationFormId = (jobSeeker.registration_form as any) as string;
+			combineLatest([this.themeService.themeObservable$, this.getRegistrationForm(registrationFormId)]).subscribe(
+				([theme, registrationForm]) => {
+					if (theme && theme.logo) {
+						logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+					}
+					const translate = this.translate;
+					const currentLang = this.translate.currentLang.toUpperCase();
+					const pdfTemplate = `<html lang="en">
+        <head>
+            <title>${jobSeeker.full_name}</title>
+            <style>
+                body {
+                    margin: 35px;
+                }
+                .d-block {
+          display: block;
+        
+          -webkit-flex-wrap: wrap;
+                    flex-wrap: wrap;
+                }
+                .flex-column {
+                    flex-direction: column;
+                }
+                .flex-row {
+                    flex-direction: row!important;
+                }
+                .justify-content-between{
+                    justify-content: space-between;
+                }
+                .w-100 {
+                    width: 100%;
+                }
+                .mt-5 {
+                    margin-top: 5px;
+                }
+                .mx-10 {
+                    margin-right: 10px;
+                    margin-left: 10px;
+                }
+                .section-body {
+                    margin-top: 20px;
+                    min-height: 50px;
+                }
+                .section-body h2 {
+                    padding-bottom: 5px;
+                   border-bottom: 1px solid silver;
+                }
+                .align-items-center {
+                  align-items: center;
+                }
+                .section-body div {
+                    -webkit-flex-wrap: wrap;
+                    justify-content: space-between;
+        
+                }
+                .section-item {
+        display: inline-block;
+          -webkit-flex-wrap: wrap;
+                    flex-direction: column;
+                    margin-right: 10px;
+                    margin-top: 6px;
+                    padding: 10px;
+                    width: 300px;
+                    background: #fafafaa3;
+                    box-sizing: border-box;
+                    break-inside: avoid!important;
+                }
+              section {
+        display: block;
+          -webkit-flex-wrap: wrap;
+                    flex-wrap: wrap;
+                    background: #fafafaa3;
+                    margin-bottom: 10px;
+        
+                }
+                p {
+                padding: 1px 0;
+                margin: 4px 0;
+                }
+                .section-item label {
+                font-weight: bold;
+                word-break: break-all;
+                }
+                .main-container {
+                    color: #ffff;
+                    padding: 10px 15px;
+                }
+                .d-inline-block {
+                 display: inline-block;
+                }
+                .d-none {
+                 display: none!important;
+                }
+                * {
+                    overflow-wrap: break-word;
+                    font-family: "Loew Next Arabic";
+        
+                }
+                h2, h6 {
+                    margin: 4px 0;
+                }
+        
+            </style>
+        </head>
+        <body class="${translate.currentLang}">
+            <div class="d-block flex-column w-100">
+                <img src="${logo}" alt="profile-pic" style="max-width: 150px; max-height: 150px;margin-bottom: 15px">
+                <div class="align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
+					'--primary',
+				)}">
+                    <img class="d-inline-block ${
+						jobSeeker.profile_picture ? '' : 'd-none'
+					}" src="${apiPaths.files.getFile.replace(
+						'{file_key}',
+						jobSeeker.profile_picture,
+					)}" alt="profile-pic" width="120" height="120">
+                    <div class="mx-10 d-inline-block">
+                        <h2 class="${jobSeeker.full_name ? '' : 'd-none'}">${jobSeeker.full_name}</h2>
+                        <h6> <span class="${
+							jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker ? '' : 'd-none'
+						}">${jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker}</span>
+                        <span class="${
+							jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker &&
+							jobSeeker.current_country_of_residence?.translations?.[currentLang].job_seeker
+								? ''
+								: 'd-none'
+						}">-</span>
+                        <span class="${
+							jobSeeker.current_country_of_residence?.translations?.[currentLang].job_seeker
+								? ''
+								: 'd-none'
+						}">${
+						jobSeeker.current_country_of_residence?.translations?.[currentLang]?.job_seeker
+					}</span></h6>
+                        <h6 class="${jobSeeker.employee_id ? '' : 'd-none'}">${jobSeeker.employee_id}</h6>
+                        <p class="${jobSeeker.summary ? '' : 'd-none'}">${jobSeeker.summary}</p>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <h2>${this.translate.instant('job_seeker.contact_details')}</h2>
+                    <div class="d-block w-100">
+                        <div class="d-block w-100">
+                            <div class="section-item">
+                                <label>${this.translate.instant('job_seeker.email')}</label>
+                                <p>${jobSeeker.email}</p>
+                            </div>
+                            <div class="section-item ${jobSeeker.mobile_number ? '' : 'd-none'}">
+                                <label>${this.translate.instant('job_seeker.mobile_number')}</label>
+                                <p>${jobSeeker.mobile_number}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <h2>${this.translate.instant('job_seeker.general_information')}</h2>
+                    <div class="d-block w-100">
+                        <div class="section-item ${
+							jobSeeker.nationality?.translations?.[currentLang].job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.nationality')}</label>
+                            <p>${jobSeeker.nationality?.translations?.[currentLang].job_seeker}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.marital_status?.translations?.[currentLang].job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.marital_status')}</label>
+                            <p>${jobSeeker.marital_status?.translations?.[currentLang].job_seeker}</p>
+                        </div>
+                        <div class="section-item ${jobSeeker.date_of_birth ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.date_of_birth')}</label>
+                            <p>${String(jobSeeker.date_of_birth)?.replace('T00:00:00.000Z', '')}</p>
+                        </div>
+                        <div class="section-item ${jobSeeker.home_address ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.home_address')}</label>
+                            <p>${jobSeeker.home_address}</p>
+                        </div>
+                        <div class="section-item ${jobSeeker.residency_id ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.residency_id')}</label>
+                            <p>${jobSeeker.residency_id}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.gender?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.gender')}</label>
+                            <p>${jobSeeker.gender?.translations?.[currentLang]?.job_seeker}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.visa_status?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.visa_status')}</label>
+                            <p>${jobSeeker.visa_status?.translations?.[currentLang].job_seeker}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.sector_experience?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.sector')}</label>
+                            <p>${jobSeeker.sector_experience?.translations?.[currentLang].job_seeker}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.functional_area?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.functional_area')}</label>
+                            <p>${jobSeeker.functional_area?.translations?.[currentLang]?.job_seeker}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.highest_education?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.highest_education')}</label>
+                            <p>${jobSeeker.highest_education?.translations?.[currentLang]?.job_seeker}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.experience_level?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.experience_level')}</label>
+                            <p>${jobSeeker.experience_level?.translations?.[currentLang]?.job_seeker}</p>
+                        </div>
+                         <div class="section-item ${jobSeeker.years_of_experience ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.year_of_experience')}</label>
+                            <p>${jobSeeker.years_of_experience}</p>
+                        </div>
+                        <div class="section-item ${jobSeeker.languages?.length ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.languages')}</label>
+                            <p>${this.getLanguages(jobSeeker)}</p>
+                        </div>
+                         <div class="section-item ${jobSeeker.driving_license ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.driving_license')}</label>
+                            <p>${this.translate.instant('fields_list.' + String(jobSeeker.driving_license))}</p>
+                        </div>
+                        <div class="section-item ${
+							jobSeeker.country_of_issue?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+						}">
+                            <label>${this.translate.instant('job_seeker.country_of_issue')}</label>
+                            <p>${jobSeeker.country_of_issue?.translations?.[currentLang]?.job_seeker}</p>
+                        </div>
+                         <div class="section-item ${jobSeeker.tags?.length ? '' : 'd-none'}">
+                            <label>${this.translate.instant('job_seeker.tags')}</label>
+                            <p>${this.getTags(jobSeeker)}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-body ${jobSeeker.work_experiences?.length ? '' : 'd-none'}">
+                    <h2>${this.translate.instant('job_seeker.work_experiences')}</h2>
+                    <div class="d-block w-100">
+                    ${this.getExperiences(jobSeeker)}
+                    </div>
+                </div>
+                <div class="section-body ${jobSeeker.education_information?.length ? '' : 'd-none'}">
+                    <h2>${this.translate.instant('job_seeker.education')}</h2>
+                    <div class="d-block w-100">
+                         ${this.getEducations(jobSeeker)}
+                    </div>
+                </div>
+                <div class="section-body ${jobSeeker.certificates?.length ? '' : 'd-none'}">
+                    <h2>${this.translate.instant('job_seeker.certificates')}</h2>
+                      <div class="d-block w-100">
+                         ${this.getCertificates(jobSeeker)}
+        
+                    </div>
+                </div>
+                <div class="section-body ${jobSeeker.skills?.length ? '' : 'd-none'}">
+                    <h2>${translate.instant('fields_list.skills')}</h2>
+                    <div class="d-block w-100">
+                       <div class="section-item">
+                            ${this.getSkills(jobSeeker)}
+                        </div>
+                    </div>
+                </div>
+                <div class="section-body ${Object.keys(jobSeeker?.custom_fields || {})?.length ? '' : 'd-none'}">
+                <h2>${translate.instant('fields_list.additional_information')}</h2>
+                    <div class="d-block w-100">
+                        <div class="d-block w-100">
+                        ${this.getCustomFields(jobSeeker, registrationForm)}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </body>
+        </html>
+        `;
+					subscribe.next(pdfTemplate);
+				},
+			);
 		});
-		const translate = this.translate;
-		const currentLang = this.translate.currentLang.toUpperCase();
-		const pdfTemplate = `<html lang="en">
-<head>
-    <title>${jobSeeker.full_name}</title>
-    <style>
-        body {
-            margin: 35px;
-        }
-        .d-block {
-  display: block;
+	}
 
-  -webkit-flex-wrap: wrap;
-            flex-wrap: wrap;
-        }
-        .flex-column {
-            flex-direction: column;
-        }
-        .flex-row {
-            flex-direction: row!important;
-        }
-        .justify-content-between{
-            justify-content: space-between;
-        }
-        .w-100 {
-            width: 100%;
-        }
-        .mt-5 {
-            margin-top: 5px;
-        }
-        .mx-10 {
-            margin-right: 10px;
-            margin-left: 10px;
-        }
-        .section-body {
-            margin-top: 20px;
-            min-height: 50px;
-        }
-        .section-body h2 {
-            padding-bottom: 5px;
-           border-bottom: 1px solid silver;
-        }
-        .align-items-center {
-          align-items: center;
-        }
-        .section-body div {
-            -webkit-flex-wrap: wrap;
-            justify-content: space-between;
+	getRegistrationForm(id: string): Observable<RegistrationForm | null> {
+		if (id) {
+			return this.authService.getRegistrationFormMainData(id);
+		}
 
-        }
-        .section-item {
-display: inline-block;
-  -webkit-flex-wrap: wrap;
-            flex-direction: column;
-            margin-right: 10px;
-            margin-top: 6px;
-            padding: 10px;
-            width: 300px;
-            background: #fafafaa3;
-            box-sizing: border-box;
-            break-inside: avoid!important;
-        }
-      section {
-display: block;
-  -webkit-flex-wrap: wrap;
-            flex-wrap: wrap;
-            background: #fafafaa3;
-            margin-bottom: 10px;
-
-        }
-        p {
-        padding: 1px 0;
-        margin: 4px 0;
-        }
-        .section-item label {
-        font-weight: bold;
-        word-break: break-all;
-        }
-        .main-container {
-            color: #ffff;
-            padding: 10px 15px;
-        }
-        .d-inline-block {
-         display: inline-block;
-        }
-        .d-none {
-         display: none!important;
-        }
-        * {
-            overflow-wrap: break-word;
-            font-family: "Loew Next Arabic";
-
-        }
-        h2, h6 {
-            margin: 4px 0;
-        }
-
-    </style>
-</head>
-<body class="${translate.currentLang}">
-    <div class="d-block flex-column w-100">
-        <img src="${logo}" alt="profile-pic" style="max-width: 150px; max-height: 150px;margin-bottom: 15px">
-        <div class="align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
-			'--primary',
-		)}">
-            <img class="d-inline-block ${
-				jobSeeker.profile_picture ? '' : 'd-none'
-			}" src="${apiPaths.files.getFile.replace(
-			'{file_key}',
-			jobSeeker.profile_picture,
-		)}" alt="profile-pic" width="120" height="120">
-            <div class="mx-10 d-inline-block">
-                <h2 class="${jobSeeker.full_name ? '' : 'd-none'}">${jobSeeker.full_name}</h2>
-                <h6> <span class="${
-					jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker ? '' : 'd-none'
-				}">${jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker}</span>
-                <span class="${
-					jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker &&
-					jobSeeker.current_country_of_residence?.translations?.[currentLang].job_seeker
-						? ''
-						: 'd-none'
-				}">-</span>
-                <span class="${
-					jobSeeker.current_country_of_residence?.translations?.[currentLang].job_seeker ? '' : 'd-none'
-				}">${jobSeeker.current_country_of_residence?.translations?.[currentLang]?.job_seeker}</span></h6>
-                <h6 class="${jobSeeker.employee_id ? '' : 'd-none'}">${jobSeeker.employee_id}</h6>
-                <p class="${jobSeeker.summary ? '' : 'd-none'}">${jobSeeker.summary}</p>
-            </div>
-        </div>
-        <div class="section-body">
-            <h2>${this.translate.instant('job_seeker.contact_details')}</h2>
-            <div class="d-block w-100">
-                <div class="d-block w-100">
-                    <div class="section-item">
-                        <label>${this.translate.instant('job_seeker.email')}</label>
-                        <p>${jobSeeker.email}</p>
-                    </div>
-                    <div class="section-item ${jobSeeker.mobile_number ? '' : 'd-none'}">
-                        <label>${this.translate.instant('job_seeker.mobile_number')}</label>
-                        <p>${jobSeeker.mobile_number}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section-body">
-            <h2>${this.translate.instant('job_seeker.general_information')}</h2>
-            <div class="d-block w-100">
-                <div class="section-item ${
-					jobSeeker.nationality?.translations?.[currentLang].job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.nationality')}</label>
-                    <p>${jobSeeker.nationality?.translations?.[currentLang].job_seeker}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.marital_status?.translations?.[currentLang].job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.marital_status')}</label>
-                    <p>${jobSeeker.marital_status?.translations?.[currentLang].job_seeker}</p>
-                </div>
-                <div class="section-item ${jobSeeker.date_of_birth ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.date_of_birth')}</label>
-                    <p>${String(jobSeeker.date_of_birth)?.replace('T00:00:00.000Z', '')}</p>
-                </div>
-                <div class="section-item ${jobSeeker.home_address ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.home_address')}</label>
-                    <p>${jobSeeker.home_address}</p>
-                </div>
-                <div class="section-item ${jobSeeker.residency_id ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.residency_id')}</label>
-                    <p>${jobSeeker.residency_id}</p>
-                </div>
-                <div class="section-item ${jobSeeker.gender?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.gender')}</label>
-                    <p>${jobSeeker.gender?.translations?.[currentLang]?.job_seeker}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.visa_status?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.visa_status')}</label>
-                    <p>${jobSeeker.visa_status?.translations?.[currentLang].job_seeker}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.sector_experience?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.sector')}</label>
-                    <p>${jobSeeker.sector_experience?.translations?.[currentLang].job_seeker}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.functional_area?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.functional_area')}</label>
-                    <p>${jobSeeker.functional_area?.translations?.[currentLang]?.job_seeker}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.highest_education?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.highest_education')}</label>
-                    <p>${jobSeeker.highest_education?.translations?.[currentLang]?.job_seeker}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.experience_level?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.experience_level')}</label>
-                    <p>${jobSeeker.experience_level?.translations?.[currentLang]?.job_seeker}</p>
-                </div>
-                 <div class="section-item ${jobSeeker.years_of_experience ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.year_of_experience')}</label>
-                    <p>${jobSeeker.years_of_experience}</p>
-                </div>
-                <div class="section-item ${jobSeeker.languages?.length ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.languages')}</label>
-                    <p>${this.getLanguages(jobSeeker)}</p>
-                </div>
-                 <div class="section-item ${jobSeeker.driving_license ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.driving_license')}</label>
-                    <p>${this.translate.instant('fields_list.' + String(jobSeeker.driving_license))}</p>
-                </div>
-                <div class="section-item ${
-					jobSeeker.country_of_issue?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
-				}">
-                    <label>${this.translate.instant('job_seeker.country_of_issue')}</label>
-                    <p>${jobSeeker.country_of_issue?.translations?.[currentLang]?.job_seeker}</p>
-                </div>
-                 <div class="section-item ${jobSeeker.tags?.length ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.tags')}</label>
-                    <p>${this.getTags(jobSeeker)}</p>
-                </div>
-            </div>
-        </div>
-        <div class="section-body ${jobSeeker.work_experiences?.length ? '' : 'd-none'}">
-            <h2>${this.translate.instant('job_seeker.work_experiences')}</h2>
-            <div class="d-block w-100">
-            ${this.getExperiences(jobSeeker)}
-            </div>
-        </div>
-        <div class="section-body ${jobSeeker.education_information?.length ? '' : 'd-none'}">
-            <h2>${this.translate.instant('job_seeker.education')}</h2>
-            <div class="d-block w-100">
-                 ${this.getEducations(jobSeeker)}
-            </div>
-        </div>
-        <div class="section-body ${jobSeeker.certificates?.length ? '' : 'd-none'}">
-            <h2>${this.translate.instant('job_seeker.certificates')}</h2>
-              <div class="d-block w-100">
-                 ${this.getCertificates(jobSeeker)}
-
-            </div>
-        </div>
-        <div class="section-body ${jobSeeker.skills?.length ? '' : 'd-none'}">
-            <h2>${translate.instant('fields_list.skills')}</h2>
-            <div class="d-block w-100">
-               <div class="section-item">
-                    ${this.getSkills(jobSeeker)}
-                </div>
-            </div>
-        </div>
-        <div class="section-body ${Object.keys(jobSeeker?.custom_fields || {})?.length ? '' : 'd-none'}">
-        <h2>${translate.instant('fields_list.additional_information')}</h2>
-            <div class="d-block w-100">
-                <div class="d-block w-100">
-                ${this.getCustomFields(jobSeeker)}
-                </div>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
-`;
-		return of(pdfTemplate);
+		return of(null);
 	}
 
 	downloadProfile(profileTemplete: string): Observable<any> {

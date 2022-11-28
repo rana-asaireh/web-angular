@@ -84,7 +84,7 @@ export class JobSubmitComponent implements OnInit {
 			this.id = params.get('id') as string;
 			if (this.id) {
 				this.activatedRoute.queryParams.subscribe(queryStrings => {
-					this.jobPostSubmitService.isEditOnBudgetedVacancies = queryStrings.requestJob === 'false';
+					this.jobPostSubmitService.isEditOnBudgetedVacancies = queryStrings.requestJob !== undefined;
 					this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
 				});
 			} else {
@@ -119,9 +119,7 @@ export class JobSubmitComponent implements OnInit {
 							}
 							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
 								(websiteSettings: WebsiteSettings) => {
-									this.isPublish =
-										this.activatedRoute?.snapshot?.queryParams?.publish === 'true' &&
-										websiteSettings.edit_job_on_publish;
+									this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 									this.websiteSettings = websiteSettings;
 									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
 										response,
@@ -153,11 +151,11 @@ export class JobSubmitComponent implements OnInit {
 			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
-			(reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job'),
-				(reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel'),
-				reasonModal.result.then((data: { comment: string }) => {
-					this.submitJobForm({ comment: data.comment });
-				});
+			reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job';
+			reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel';
+			reasonModal.result.then((data: { comment: string }) => {
+				this.submitJobForm({ comment: data.comment });
+			});
 		} else {
 			this.submitJobForm();
 		}
@@ -175,7 +173,9 @@ export class JobSubmitComponent implements OnInit {
 				return;
 			}
 			const formData = this.form.getRawValue();
-			extraData?.comment ? (formData.comment = extraData.comment) : '';
+			if (extraData?.comment) {
+				formData.comment = extraData.comment;
+			}
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
@@ -424,7 +424,7 @@ export class JobSubmitComponent implements OnInit {
 			return;
 		}
 		const fields: JobExtraFieldInput[] = [];
-		const formInputValue: any = this.form.value;
+		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
 			let controlInputValues = formInputValue?.[field.label];

@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -19,6 +19,8 @@ import { StageChecklistItemFormComponent } from './stage-checklist-item-form/sta
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Location } from '@angular/common';
+import { isNotNullable } from '@shared/utilities/object';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -59,14 +61,6 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'settings.stages_builder.associated_action',
 		options: [],
-	});
-	finalStage: InputBase<boolean> = new Checkbox({
-		key: 'final_stage',
-		label: 'settings.stages_builder.final_stage',
-		placeholder: '',
-		config: {
-			hideTopLabel: true,
-		},
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
@@ -133,10 +127,11 @@ export class StageFormComponent implements OnInit {
 	stageDetails: Stage | null = null;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	websiteSettings!: WebsiteSettings;
+	templateId?: string;
 
 	constructor(
 		private route: ActivatedRoute,
-		private router: Router,
+		private location: Location,
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
@@ -151,6 +146,7 @@ export class StageFormComponent implements OnInit {
 		this.buildForm();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
+			this.templateId = params.get('templateId') || '';
 			// load stage data
 			this.loadStageData();
 		});
@@ -181,7 +177,7 @@ export class StageFormComponent implements OnInit {
 			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
 			skippable: stageDetails.skippable,
 			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
-			final_stage: stageDetails.final_stage,
+			final_stage: stageDetails.fixed ? stageDetails.final_stage : false,
 			joining_date_required: stageDetails.joining_date_required,
 			candidate_signature_required: stageDetails.candidate_signature_required,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
@@ -197,7 +193,6 @@ export class StageFormComponent implements OnInit {
 		if (this.stageDetails?.fixed) {
 			this.form?.get('action')?.disable();
 			this.form?.get('skippable')?.disable();
-			this.form?.get('final_stage')?.disable();
 			this.form?.get('inform_candidate_to_resign')?.disable();
 		}
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
@@ -212,7 +207,6 @@ export class StageFormComponent implements OnInit {
 			this.canBeSkipped,
 			this.informCandidateToResign,
 			this.associatedAction,
-			this.finalStage,
 			this.withRoutingDoc,
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
@@ -296,10 +290,6 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
-	back(): void {
-		this.router.navigate(['admin/stages-builder']);
-	}
-
 	createStage(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
@@ -308,7 +298,7 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
-					final_stage: !!this.form.value.final_stage,
+					final_stage: false,
 					joining_date_required: !!this.form.value.joining_date_required,
 					with_routing_doc: !!this.form.value.with_routing_doc,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
@@ -318,6 +308,7 @@ export class StageFormComponent implements OnInit {
 					order: 3,
 					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 					allowed_joining_days: this.form.value.allowed_joining_days || [],
+					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
 				},
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
@@ -331,7 +322,7 @@ export class StageFormComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.creatingNewStage = false;
-					this.router.navigate(['admin/stages-builder']);
+					this.location.back();
 				},
 				() => {
 					this.creatingNewStage = false;
@@ -348,7 +339,7 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
-					final_stage: !!this.form.value.final_stage,
+					final_stage: false,
 					with_routing_doc: !!this.form.value.with_routing_doc,
 					joining_date_required: !!this.form.value.joining_date_required,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
@@ -358,6 +349,7 @@ export class StageFormComponent implements OnInit {
 					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
 					allowed_joining_days: this.form.value.allowed_joining_days || [],
+					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
 				},
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(

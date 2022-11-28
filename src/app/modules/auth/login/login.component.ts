@@ -18,6 +18,7 @@ import {
 	actions,
 	MultiFactorAuthenticationModalComponent,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+import { NotificationsService } from '@shared/services/notifications/notifications.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -42,6 +43,7 @@ export class LoginComponent implements OnInit {
 		private ngZone: NgZone,
 		private localStorageService: LocalStorageService,
 		private currentUser: CurrentUserService,
+		private notificationService: NotificationsService,
 	) {}
 
 	ngOnInit(): void {
@@ -141,6 +143,7 @@ export class LoginComponent implements OnInit {
 	};
 
 	onLoginPassed = (): void => {
+		this.notificationService.initializeSocket();
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		if (this.returnUrl) {
 			this.router.navigate([this.returnUrl]).then(
