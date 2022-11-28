@@ -101,6 +101,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
 	today = new Date();
+	dayOfTommorow = this.today.getDate() + 1;
 	filterByOrg = false;
 	hideSalaryScale = false;
 	title: InputBase<string> = new TextBox({
@@ -198,6 +199,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'jobRequestEndDate',
 		label: 'to',
 		placeholder: '',
+		value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
+		validation: {},
 		config: {
 			isDisabled: !this.jobPostSubmitService.canEditJobRequestTimeFrame,
 			defaultEmpty: true,
@@ -305,10 +308,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
 			classes: 'col-md-3 mb-3',
-			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
+			value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			validation: {
 				required: true,
-				min: generateDateObject(new Date()),
+				min: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			},
 			configs: { defaultEmpty: true },
 		},
@@ -1467,8 +1470,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
 
-				if (jobExpiryDate < new Date()) {
-					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
+				if (jobExpiryDate <= new Date()) {
+					this.formInitialValue.jobExpiryDate = generateDateObject(new Date().setDate(this.dayOfTommorow));
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
@@ -2730,27 +2733,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form.controls.jobRequestStartDate.setValidators(Validators.required);
 			this.form.controls.jobRequestStartDate.updateValueAndValidity();
 			this.form.controls.jobRequestEndDate.setValidators([Validators.required]);
-			this.form.controls.jobRequestEndDate.setValidators((c: AbstractControl): {
-				[key: string]: any;
-			} | null => {
-				const value = c.value;
-				const minDate = fromNgbDateToDate(
-					this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
-				);
-				minDate.setDate(minDate.getDate() + 1);
-				if (value) {
-					const date = fromNgbDateToDate(value);
-					return date.getTime() >= minDate.getTime()
-						? null
-						: {
-								custom: {
-									jobRequestEndDate:
-										'man_power_plan.job_request_end_date_greater_than_job_request_start',
-								},
-						  };
-				}
-				return null;
-			});
+			const minDate = fromNgbDateToDate(
+				this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
+			);
+			minDate.setDate(minDate.getDate() + 1);
+			this.changeValidationMinOnSchema(this.jobRequestEndDateSchema, minDate);
 			this.form.controls.jobRequestEndDate.markAsTouched();
 			this.form.controls.jobRequestEndDate.updateValueAndValidity();
 		} else {
@@ -2847,7 +2834,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
 					? this.changeValidationMinOnSchema(this.jobExpiryDateSchema, minDate)
-					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date());
+					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date(this.dayOfTommorow));
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
