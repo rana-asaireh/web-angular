@@ -19,8 +19,9 @@
 					'font-weight-bold': activeStage.name === stage.name,
 					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
 				}"
-				>{{ stage.translations?.[CURRENT_LANGUAGE]?.name || (stage.name |translate) }}</span
+				>{{ stage?.translations ? stage.translations?.[CURRENT_LANGUAGE]?.name : stage.fixed_name === APPLICATION_STAGES.APPLICATION ? (stage.name | translate) : stage.name }}</span
 			>
+			<!--we do this condition to handle [Object Object issue]-->
 		</button>
 	</div>
 </div>
