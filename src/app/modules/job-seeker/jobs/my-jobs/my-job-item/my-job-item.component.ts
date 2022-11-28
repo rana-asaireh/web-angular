@@ -24,6 +24,7 @@ export class MyJobItemComponent implements OnInit {
 	currentStage: Stage | null = null;
 	canSeeStages = true;
 	canSeeAllUploadedDocuments = true;
+	language = '';
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 
 	constructor(
@@ -36,6 +37,7 @@ export class MyJobItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
