@@ -239,41 +239,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 			},
 		] as DynamicInput[],
 	},
-
-	{
-		key: 'grade',
-		label: 'Grade',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'education_grade_from',
-				label: 'education_grade_from',
-				placeholder: 'fields_list.education_grade_from',
-				validations: { isFloat: true },
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				answer: [],
-				filterConfig: {
-					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
-				},
-			},
-			{
-				config: { hideTopLabel: true },
-				key: 'education_grade_to',
-				label: 'education_grade_to',
-				placeholder: 'fields_list.education_grade_to',
-				validations: { isFloat: true },
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				answer: [],
-				filterConfig: {
-					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
-				},
-			},
-		] as DynamicInput[],
-	},
 	{
 		key: 'demographically_information',
 		label: 'Demographically Information',
