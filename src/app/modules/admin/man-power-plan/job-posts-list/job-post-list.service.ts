@@ -482,12 +482,12 @@ export class JobPostListService {
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
 	isJobPostRejected(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
-		return latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+		return latestStatus?.status?.name === JOB_STATUS.REQUESTED_REJECTED;
 	}
 
 	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {

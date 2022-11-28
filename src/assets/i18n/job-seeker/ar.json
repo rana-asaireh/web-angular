@@ -110,6 +110,7 @@
         "notice_period": "فترة إشعار",
         "professional_information_update_success": "!تم تحديث المعلومات المهنية بنجاح",
         "personal_information_update_success": "!تم تحديث المعلومات الشخصية بنجاح",
+        "general_information_update_success": "!تم تحديث المعلومات العامة بنجاح",
         "residency_id": "معرف الإقامة",
         "address": "العنوان",
         "cv": "السيرة الذاتية",

@@ -86,6 +86,7 @@ export class JobPostImportService {
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
+			stageTemplate,
 			// if you want to add new field, must be added before firstExtraFieldValue
 			...extraValues
 		] = values;
@@ -184,6 +185,7 @@ export class JobPostImportService {
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
+			stage_template: stageTemplate,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
 	}

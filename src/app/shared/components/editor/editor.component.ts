@@ -6,7 +6,8 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 import { FilesService } from '@shared/services/files.service';
 import { apiPaths } from '@shared/api-paths';
-import { A4_SIZE, PX_TO_CM } from '@shared/constants/general';
+import { A4_SIZE, DEBOUNCE_TIME, PX_TO_CM } from '@shared/constants/general';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
@@ -29,6 +30,7 @@ export class EditorComponent implements OnInit, OnChanges {
 		autoGrow_maxHeight: 800,
 		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
+	inputChange: Subject<any> = new Subject<any>();
 	data = '';
 	editor: ClassicEditor;
 
@@ -61,10 +63,13 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ editor }: CKEditor4.EventInfo): void {
-		setTimeout(() => {
-			this.changed.emit(editor?.getData());
-			this.generatePageBreaks();
-		});
+		if (this.inputChange.observers.length === 0) {
+			this.inputChange.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(editorData => {
+				this.changed.emit(editorData);
+				this.generatePageBreaks();
+			});
+		}
+		this.inputChange.next(editor.getData() as string);
 	}
 
 	generatePageBreaks(): void {

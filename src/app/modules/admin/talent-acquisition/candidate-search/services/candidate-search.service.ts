@@ -35,8 +35,8 @@ export class CandidateSearchService {
 		return this.http.get(`${apiPaths.candidate_search.get}?page_load=${!this.allFiltersAggregations}`, { params });
 	}
 
-	profile(id = ''): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.profile}${id}`).pipe(
+	profile(id = '', action: string = ''): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.profile}${id}`, { params: { action } }).pipe(
 			map((result: any) => {
 				if (!result.custom_fields) {
 					result.custom_fields = {};
