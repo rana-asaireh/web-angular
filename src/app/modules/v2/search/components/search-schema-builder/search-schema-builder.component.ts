@@ -48,7 +48,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	formGroup: FormGroup = new FormGroup({});
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
-	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';

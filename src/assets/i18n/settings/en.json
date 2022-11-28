@@ -1060,6 +1060,7 @@
 
     },
     "email_templates": {
+        "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
         "reset": "Reset",
