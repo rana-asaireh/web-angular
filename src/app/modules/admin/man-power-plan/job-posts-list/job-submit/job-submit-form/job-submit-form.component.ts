@@ -9,7 +9,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { Admin, AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
@@ -1144,17 +1144,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				id: index,
 			};
 		});
-		this.targetedOrgStructures = {
-			...this.targetedOrgStructures,
-			options: this.orgStructureList
-				.filter((org: OrgStructure) => !org.deleted)
-				.map(orgStructure => {
-					return {
-						_id: orgStructure._id,
-						option: orgStructure.name,
-					};
-				}),
-		};
 	}
 
 	getRegistrationForms(): void {
@@ -1558,6 +1547,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				monthlySalaryRange.visibilityField = 'false';
 			}
 		}
+		if (this.formInitialValue?.targetedOrgStructuresItems) {
+			const currentOption = this.formInitialValue.targetedOrgStructuresItems?.map(
+				(orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				},
+			);
+			this.targetedOrgStructures = {
+				...this.targetedOrgStructures,
+				config: {
+					...this.targetedOrgStructures.config,
+					currentOption,
+				},
+			};
+		}
 		// in case if the value is outside of dropdown values scope
 		if (this.formInitialValue?.jobseeker_registration_form && this.registrationFormsData) {
 			this.registrationFormsDropdown = {
@@ -1802,6 +1809,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.getRegistrationForms();
 			this.loadBenefits();
 			this.loadCurrencies({ loadDefault: true });
+			this.loadTargetedOrgStructures();
 		}
 		if (!this.stageTemplatesEnabled) {
 			this.getStages();
@@ -2972,5 +2980,39 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				year: date.getFullYear(),
 			};
 		}
+	}
+
+	targetedOrgStructureSearch($event: SearchEvent): void {
+		this.orgStructureService
+			.getAll({ name: $event?.data?.term || '' })
+			.subscribe((orgStructures: OrgStructureDocs) => {
+				$event.input.options = orgStructures?.docs?.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			});
+	}
+
+	loadTargetedOrgStructures(): void {
+		this.orgStructureService.getAll().subscribe((orgStructures: OrgStructureDocs) => {
+			this.targetedOrgStructures = {
+				...this.targetedOrgStructures,
+				options: orgStructures.docs
+					?.filter((org: OrgStructure) => !org.deleted)
+					.map(orgStructure => {
+						return {
+							_id: orgStructure._id,
+							option: orgStructure.name,
+						};
+					}),
+			};
+		});
+	}
+
+	targetedOrgStructureClear($event: { event: { input: InputBase } }): void {
+		this.targetedOrgStructureSearch({ data: { term: '' }, input: $event.event.input });
 	}
 }
