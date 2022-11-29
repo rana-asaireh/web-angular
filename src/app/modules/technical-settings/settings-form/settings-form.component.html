@@ -330,12 +330,20 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="evaluationFormScore"
+					(dropDownChanged)="evaluationformScoreUpdated($event)"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="allowSkipEvaluationQuestion"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enableFivePointsEvaluationQuestionFields"
+					*ngIf="showEnableLineScoreEvaluationForm"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

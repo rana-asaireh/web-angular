@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "line_score_from_5_points" : "تفعيل خط النتيجة من 5 نقاط",
         "enable_skip_evaluation_question" : "تفعيل القدرة على تخطي سؤال التقييم",
         "uncheck_notify_candidate_checkbox" : "إلغاء تحديد مربع الاختيار إعلام المرشح",
         "enable_visibility_of_organization_structure_units" : "تفعيل إمكانية رؤية وحدات الهيكل",

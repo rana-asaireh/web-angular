@@ -25,6 +25,7 @@
 					[evaluationFormDetails]="$any(evaluationFormDetails)"
 					[namesDuplicated]="markingCriteriaNamesDuplicated"
 					[valuesDuplicated]="markingCriteriaValuesDuplicated"
+					[evaluationFormScore]="evaluationFormScore"
 				></hyr-marking-criteria-form>
 				<hyr-criteria-form
 					[evaluationFormDetails]="evaluationFormDetails"
@@ -32,6 +33,7 @@
 					[action]="action"
 					*ngFor="let criteriaForm of criteriaFormsList.categories"
 					[criteriaFormItem]="criteriaForm"
+					[evaluationFormScore]="evaluationFormScore"
 				></hyr-criteria-form>
 				<hyr-evaluation-recommendation
 					[formGroup]="formGroup"
