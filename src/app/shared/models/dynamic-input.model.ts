@@ -95,6 +95,7 @@ export interface Validations {
 	isBoolean?: boolean;
 	pattern?: RegExp;
 	minAge?: number;
+	isInteger?: boolean;
 }
 
 export interface Option {
