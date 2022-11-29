@@ -333,6 +333,8 @@
 						class="col-md"
 						[inputData]="targetedOrgStructures"
 						[formGroup]="form"
+						(dropDownSearch)="targetedOrgStructureSearch($event)"
+						(dropDownCleared)="targetedOrgStructureClear($event)"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
