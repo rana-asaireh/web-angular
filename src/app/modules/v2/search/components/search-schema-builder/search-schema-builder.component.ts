@@ -43,7 +43,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	formGroup: FormGroup = new FormGroup({});
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
-	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';
@@ -94,6 +93,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 					filterInput.isShowMore = false;
 					filterInput.keyReference = Math.random();
+				}
+				/*for resitting affected filters on case of hide condition*/
+				if (!filterInput.answer?.length && filterInput?.filterConfig?.affectedFiltersToReset?.length) {
+					filterInput?.filterConfig?.affectedFiltersToReset.forEach(filterKey => {
+						this.filtersV2Service.deleteQueryParameterFromCurrentRoute(filterKey);
+					});
 				}
 			});
 		});
