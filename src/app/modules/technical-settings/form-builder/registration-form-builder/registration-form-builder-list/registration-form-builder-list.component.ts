@@ -152,4 +152,24 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		modal.componentInstance.type = 'alert';
 		modal.componentInstance.body = this.translateService.instant(text);
 	}
+
+	copyRegistrationForm(formId: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.form_builder.are_you_sure_you_want_to_copy_this_registration_form',
+		);
+		modal.result
+			.then(() => {
+				this.registrationFormBuilderService.copyRegistrationForm(formId).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('settings.form_builder.registration_form_copied_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.getRegistrationFormList();
+				});
+			})
+			.catch(() => {});
+	}
 }
