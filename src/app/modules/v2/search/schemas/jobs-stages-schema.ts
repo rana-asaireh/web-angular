@@ -76,6 +76,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'matching_score',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: {

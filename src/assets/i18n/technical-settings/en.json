@@ -115,6 +115,7 @@
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",
         "must_view_profile_before_action": "Must view profile before action",
+        "matching_score_enabled": "Matching Score Enabled",
         "connect_org_structure_with_job_template": "Connect org structure with job template"
     }
 }
