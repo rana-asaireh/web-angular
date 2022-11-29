@@ -1,5 +1,8 @@
 {
     "fields_list": {
+        "candidate_type": "نوع المرشح",
+        "internal": "داخلي",
+        "external": "خارجي",
         "org_structure_levels": "مستويات الهيكل الوظيفي",
         "no_data": "لا يوجد نتائج",
         "performance_measurement_from": "مقياس الأداء من",
