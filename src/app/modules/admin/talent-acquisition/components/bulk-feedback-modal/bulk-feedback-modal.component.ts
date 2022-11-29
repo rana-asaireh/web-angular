@@ -11,7 +11,7 @@ import { MoveToUnsuccessfulModalComponent } from '../../application-page/applica
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { STAGE_ORDER } from '@shared/constants/stages';
+import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -37,7 +37,8 @@ export class BulkFeedbackModalComponent implements OnInit {
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-
+	showNotifyCandidateInput = true;
+	nextStage!: Stage;
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
@@ -119,7 +120,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 
 	loadWebsiteSettings(): void {
 		this.webSiteSettingsServise.websiteSettingsObservable$.subscribe(settings => {
-			this.initNotifyCandidateInput(!settings.notify_candidate);
+			this.initNotifyCandidateInput(!!!settings.notify_candidate);
 			if (settings.matching_score_enabled) {
 				this.filter = {
 					...this.filter,
@@ -135,6 +136,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 			}
 		});
 	}
+
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
 		this.notifyCandidate = {
 			key: 'notify_candidate',
@@ -147,18 +149,35 @@ export class BulkFeedbackModalComponent implements OnInit {
 		};
 	}
 
+	hideNotifyCandidate(): boolean {
+		return !!(
+			!!this.nextStage?.actions?.length &&
+			(this.nextStage?.actions[0]?.name === STAGE_ACTIONS.INTERVIEW ||
+				this.nextStage?.name === STAGE_ACTIONS.JUNK)
+		);
+	}
+
+	stageChanged(event: { id: string; input: InputBase<string> }): void {
+		//hide or show Notify Candidate checkbox depending of the chosen stage
+		this.showNotifyCandidateInput = !!(
+			(this.nextStage && event.id === this.nextStage._id && !this.hideNotifyCandidate()) ||
+			event.id !== this.nextStage._id
+		);
+	}
+
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];
 		if (
-			!this.activeStage.actions?.length ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE)
+			!this.isSharedStage() &&
+			(!this.activeStage.actions?.length ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))
 		) {
 			// add next stage as an option
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
-			const nextStage = this.stagesList[currentStageIndex + 1];
-			if (nextStage) {
-				options.push(nextStage);
+			this.nextStage = this.stagesList[currentStageIndex + 1];
+			if (this.nextStage) {
+				options.push(this.nextStage);
 			}
 		}
 		// unsuccessful should always be an option
@@ -212,7 +231,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 			filter: this.formGroup.value.filter,
 			range: this.sliderRange,
 			selectionCriteria: this.formGroup.value.selectionCriteria,
-			notify_candidate: this.formGroup.value.notify_candidate,
+			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			...rejectionReason,
 		});
 	}
@@ -231,5 +250,9 @@ export class BulkFeedbackModalComponent implements OnInit {
 		} else {
 			this.sliderRangeMax = 100;
 		}
+	}
+
+	isSharedStage(): boolean {
+		return !!(this.activeStage?.actions?.length && this.activeStage?.actions?.[0].name === 'profile_approval');
 	}
 }

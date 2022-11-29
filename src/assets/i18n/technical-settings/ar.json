@@ -16,6 +16,7 @@
         "default_values": "القيم الافتراضية",
         "job_seeker": "الباحث عن عمل",
         "job_post": "الوظيفة",
+        "job_template": "قوالب الوظيفة",
         "sign_up": "الاشتراك",
         "submitted_successfully": "تم الإرسال بنجاح",
         "scripts": "نصوص",
@@ -110,6 +111,7 @@
         "comment_on_request_job":"تفعيل التعليق على الوظيفة عند الطلب ",
         "national_id_length":"طول الرقم الوطني",
         "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
-        "matching_score_enabled": "تفعيل نتيجة المطابقة"
+        "matching_score_enabled": "تفعيل نتيجة المطابقة",
+        "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة"
     }
 }
