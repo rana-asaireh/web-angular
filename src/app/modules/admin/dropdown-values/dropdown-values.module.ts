@@ -48,6 +48,7 @@ import { SpecialtiesLevelsComponent } from './specialties-levels/specialties-lev
 import { RejectionReasonsComponent } from './rejection-reasons/rejection-reasons.component';
 import { HospitalsComponent } from './hospitals/hospitals.component';
 import { ContractTypesComponent } from './contract-types/contract-types.component';
+import { SubmitHospitalModalComponent } from './submit-hospital-modal/submit-hospital-modal.component';
 
 @NgModule({
 	declarations: [
@@ -93,6 +94,7 @@ import { ContractTypesComponent } from './contract-types/contract-types.componen
 		RejectionReasonsComponent,
 		HospitalsComponent,
 		ContractTypesComponent,
+		SubmitHospitalModalComponent,
 	],
 	imports: [
 		CommonModule,
