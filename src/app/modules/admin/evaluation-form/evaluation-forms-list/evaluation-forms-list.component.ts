@@ -85,7 +85,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.loading = true;
-		this.searchQuery.query = $event.query;
+		this.searchQuery.name = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.evaluationForms.getAll({ name: $event.query, status: $event.filter }).subscribe((res: EvaluationForms) => {
 			this.setPagination(1, res.totalDocs, res.limit);
