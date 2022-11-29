@@ -12,6 +12,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 
 @Injectable({
 	providedIn: 'root',
@@ -237,13 +238,21 @@ export class FiltersV2Service {
 		);
 	}
 
-	/* This function is used to hide sections and sections options based on website settings keys */
-	canShowSectionFilter(websiteSettings: WebsiteSettings, section: DynamicInput): boolean {
-		if (Object.keys(websiteSettings).length) {
-			if (section.options?.length) {
-				section.options = section.options.filter(data => {
+	/* This function is used to hide sections and sections options based on website settings keys or based on dependsOn attr */
+	canShowSectionFilter(props: {
+		fieldVisibiltyDependsOn?: string;
+		websiteSettings?: WebsiteSettings;
+		section: DynamicInput;
+	}): boolean {
+		if (
+			props?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS &&
+			props.websiteSettings &&
+			Object.keys(props.websiteSettings).length
+		) {
+			if (props?.section?.options?.length) {
+				props.section.options = props.section.options.filter(data => {
 					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
-						return websiteSettings?.[key];
+						return props.websiteSettings?.[key];
 					});
 					if (keys && keys.length && data?.filterConfig?.dependsOnWebsiteSettingKeys) {
 						return keys.every((value: boolean) => value);
@@ -251,16 +260,23 @@ export class FiltersV2Service {
 					return true;
 				});
 			}
-			if (Array.isArray(section.filterConfig?.dependsOnWebsiteSettingKeys)) {
-				const keys = section.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
-					return websiteSettings?.[key];
+			if (Array.isArray(props?.section?.filterConfig?.dependsOnWebsiteSettingKeys)) {
+				const keys = props?.section?.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+					return props.websiteSettings?.[key];
 				});
-				if (keys && keys.length && section?.filterConfig?.dependsOnWebsiteSettingKeys) {
+				if (keys && keys.length && props.section?.filterConfig?.dependsOnWebsiteSettingKeys) {
 					return keys.every((value: boolean) => value);
 				}
 			}
 			return true;
+		} else if (props.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
+			// return true if there is options and false if there is not
+			return !!props?.section?.options?.length;
 		}
 		return true;
+	}
+
+	checkEmptyRoutes(): boolean {
+		return !!Object.keys(this.route.snapshot.queryParams).length;
 	}
 }

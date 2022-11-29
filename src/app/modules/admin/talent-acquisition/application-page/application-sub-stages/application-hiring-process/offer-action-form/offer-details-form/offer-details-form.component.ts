@@ -38,6 +38,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -53,6 +54,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
+		private translateFieldService: TranslateFieldService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -67,6 +69,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() isGenerateNewOfferDisabled = true;
 	@Input() isGeneratingNewOfferLabel = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
+	unitName = '';
 	editorConfig = {
 		readOnly: false,
 		allowedContent: true,
@@ -177,6 +180,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	});
 	calculatedBenefits?: CalculatedBenefits;
 	withRoutingDoc = false;
+	LANGUAGE = '';
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
@@ -206,6 +210,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
+		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
@@ -407,6 +412,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;
 					this.offerBenefitsModal.result
 						.then(result => {
+							this.isOfferEditModeActive = true;
 							this.assignBenefits(result);
 						})
 						.catch(() => {});
@@ -701,7 +707,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	replaceOfferVariablesAndPreview(): void {
-		this.isOfferEditModeActive = true;
+		this.isOfferEditModeActive = false;
 		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 	}
@@ -754,6 +760,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
 			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
+			{
+				name: '${Job_Unit}',
+				value: this.getOrgStructureUnit(),
+			},
 			{
 				name: '${Company_Name}',
 				value: this.jobPost.basic_details.org_structure?.name
@@ -891,6 +901,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return '';
 	}
 
+	getOrgStructureUnit(): string {
+		const orgStructureUnit = this.jobPost?.basic_details?.org_structure_units[
+			this.jobPost?.basic_details?.org_structure_units?.length - 1
+		];
+		const unit = this.translateFieldService.translateField(
+			{
+				translations: orgStructureUnit.translations,
+			},
+			'name',
+		);
+		this.unitName = unit
+			? unit
+			: orgStructureUnit.translations?.EN?.name
+			? orgStructureUnit.translations?.EN?.name
+			: orgStructureUnit.name;
+		return this.unitName;
+	}
 	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
 		if (!orgStructureUnits) {
 			return '';
