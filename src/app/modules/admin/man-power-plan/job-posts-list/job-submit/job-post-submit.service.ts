@@ -244,6 +244,8 @@ export class JobPostSubmitService {
 				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
+				sector: !!formData.criteriaSector,
+				functional_area: !!formData.criteriaFunctionArea,
 			},
 			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
 				return {
@@ -397,6 +399,8 @@ export class JobPostSubmitService {
 					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 					criteriaEducationLevel: !!jobPost.selection_criteria.education_level,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
+					criteriaSector: !!jobPost.selection_criteria.sector,
+					criteriaFunctionArea: !!jobPost.selection_criteria.functional_area,
 			  }
 			: null;
 		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;

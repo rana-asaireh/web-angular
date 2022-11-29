@@ -125,6 +125,7 @@ export interface JobPost {
 
 export interface JobPostField {
 	label?: string;
+	dependentFormKey?: string;
 	key?: string;
 	placeHolder?: string;
 	classes?: string;
@@ -299,6 +300,8 @@ export interface SelectionCriteriaPopulated {
 	age_group: boolean;
 	education_level: boolean;
 	jobseeker_registration_form: boolean;
+	sector: boolean;
+	functional_area: boolean;
 	_id: string;
 }
 
