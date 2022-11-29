@@ -76,6 +76,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'matching_score',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
+				filterConfig: {
+					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
+					checkForWebsiteSettingKeys: true,
+				},
 			},
 			{
 				config: {
@@ -128,6 +132,17 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					hideTopLabel: true,
+				},
+				key: 'candidate_type',
+				label: 'candidate_type',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
