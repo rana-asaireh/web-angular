@@ -22,6 +22,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -38,13 +39,14 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
 	showDeleteIcon = false;
-	adapter = new FileUploadAdapter(this.httpClient);
+	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
 
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.input = {
 			value: '',

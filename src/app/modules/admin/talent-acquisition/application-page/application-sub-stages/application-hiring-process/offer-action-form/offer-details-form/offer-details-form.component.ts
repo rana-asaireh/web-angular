@@ -177,6 +177,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	});
 	calculatedBenefits?: CalculatedBenefits;
 	withRoutingDoc = false;
+	LANGUAGE = '';
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
@@ -206,6 +207,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
+		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
@@ -407,6 +409,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;
 					this.offerBenefitsModal.result
 						.then(result => {
+							this.isOfferEditModeActive = true;
 							this.assignBenefits(result);
 						})
 						.catch(() => {});
@@ -701,7 +704,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	replaceOfferVariablesAndPreview(): void {
-		this.isOfferEditModeActive = true;
+		this.isOfferEditModeActive = false;
 		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 	}

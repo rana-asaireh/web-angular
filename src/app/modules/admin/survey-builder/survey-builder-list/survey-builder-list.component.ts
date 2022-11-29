@@ -53,7 +53,7 @@ export class SurveyBuilderListComponent implements OnInit {
 	}
 
 	getSurveysList(): void {
-		this.surveyService.getAll({}).subscribe(
+		this.surveyService.getAll({ status: this.searchQuery.status }).subscribe(
 			(forms: Surveys) => {
 				this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
