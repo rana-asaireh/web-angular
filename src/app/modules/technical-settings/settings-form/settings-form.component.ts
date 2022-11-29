@@ -647,7 +647,17 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-
+	connectOrgStructureWithJobTemplate: DynamicInput = {
+		key: 'connect_org_structure_with_job_template',
+		label: 'technical_settings.connect_org_structure_with_job_template',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -803,6 +813,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
 			formValue.must_view_profile_before_action = websiteSettings.must_view_profile_before_action;
 			formValue.enable_line_score_evaluation_form = websiteSettings.enable_line_score_evaluation_form;
+			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
@@ -1006,6 +1017,7 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
+				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,

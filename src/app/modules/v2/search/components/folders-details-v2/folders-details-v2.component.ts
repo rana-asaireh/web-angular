@@ -49,6 +49,9 @@ export class FoldersDetailsV2Component implements OnInit {
 	resetEventHandle(value: boolean): void {
 		this.customParams.folder = this.folderId;
 		this.resetFlag = value;
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadCandidates(value);
+		}
 	}
 
 	loadCandidates(listCandidates: boolean): any {

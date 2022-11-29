@@ -44,20 +44,33 @@
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.project_location' | translate }}</h6>
-						<span>{{ offerInformation?.job_post.extra_details?.job_city | joinArray }}</span>
+						<span>{{
+							offerInformation?.job_post.extra_details?.job_city[0]?.translations
+								? offerInformation?.job_post.extra_details?.job_city[0]?.translations[LANGUAGE]
+										?.job_post
+								: (offerInformation?.job_post.extra_details?.job_city | joinArray)
+						}}</span>
 						<span
 							*ngIf="
 								offerInformation?.job_post.extra_details?.job_city?.length &&
-								offerInformation?.job_post?.extra_details?.job_country.job_post
+								offerInformation?.job_post?.extra_details?.job_country?.job_post
 							"
 						>
 							/
 						</span>
-						<span>{{ offerInformation?.job_post?.extra_details?.job_country.job_post }}</span>
+						<span>{{
+							offerInformation?.job_post.extra_details?.job_country?.translations
+								? offerInformation?.job_post.extra_details?.job_country.translations[LANGUAGE]?.job_post
+								: offerInformation?.job_post?.extra_details?.job_country.job_post
+						}}</span>
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.candidate_nationality' | translate }}</h6>
-						<span>{{ offerInformation?.jobseeker?.nationality?.job_post }}</span>
+						<span>{{
+							offerInformation?.jobseeker?.nationality?.translations
+								? offerInformation?.jobseeker?.nationality?.translations[LANGUAGE]?.job_post
+								: offerInformation?.jobseeker?.nationality?.job_post
+						}}</span>
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.current_salary' | translate }}</h6>
@@ -124,7 +137,7 @@
 				>
 				</hyr-button>
 				<hyr-button
-					*ngIf="!isOfferEditModeActive && editableMode"
+					*ngIf="isOfferEditModeActive && editableMode"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
 					classes="btn-outline-primary mt-2 px-3 w-100"
@@ -142,7 +155,7 @@
 					[disabled]="isGenerateNewOfferDisabled"
 				>
 				</hyr-button>
-				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
+				<label class="text-warning fs-13 my-2" *ngIf="isOfferEditModeActive">
 					{{
 						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
 							| translate
@@ -205,14 +218,14 @@
 
 				<div [ngbNavOutlet]="nav" class="mt-2"></div>
 
-				<h6 class="my-3" *ngIf="!isOfferEditModeActive">
+				<h6 class="my-3" *ngIf="isOfferEditModeActive">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>
 				<span class="text-warning fs-14 my-2" *ngIf="noBenefits">
 					{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
 				</span>
 				<div
-					*ngIf="!isOfferEditModeActive"
+					*ngIf="isOfferEditModeActive"
 					#benefitsEditor
 					class="p-4 primary-border primary-radius benefits-area"
 					contenteditable
