@@ -17,7 +17,6 @@ import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
-import { Translation } from '@shared/models/translations.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 
@@ -165,7 +164,7 @@ export interface OrgStructureUnit {
 	createdAt?: string;
 	updatedAt?: string;
 	parent?: string;
-	translations: Translation;
+	translations: any;
 }
 
 export interface Recruiter {
@@ -262,7 +261,7 @@ export interface ExtraDetailsPopulated {
 	converted_expected_monthly_salary_to?: number;
 	converted_currency?: string;
 	internal_hiring: boolean;
-	targeted_org_structures: string[];
+	targeted_org_structures: OrgStructure[];
 	job_description: string;
 	job_requirements: string;
 	joining_date: string;

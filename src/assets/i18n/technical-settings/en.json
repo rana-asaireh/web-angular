@@ -19,6 +19,7 @@
         "default_values": "Default Values",
         "job_seeker": "Job Seeker",
         "job_post": "Job Post",
+        "job_template": "Job Templates",
         "sign_up": "Sign Up",
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
@@ -113,6 +114,7 @@
         "enable_visibility_of_contract_type": "Enable Contract Type",
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",
-        "must_view_profile_before_action": "Must view profile before action"
+        "must_view_profile_before_action": "Must view profile before action",
+        "connect_org_structure_with_job_template": "Connect org structure with job template"
     }
 }

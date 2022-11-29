@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "candidate_information": "معلومات المرشح",
+        "job_information" : "معلومات الوظيفة",
+        "view_candidate_details" : "عرض تفاصيل المرشح",
+        "profile_approval" :   "طلب الموافقة على الملف الشخصي",
+        "offer_approval" : "طلب الموافقة على العرض",
         "thank_you_for_submitting_your_feedback" : "شكرا لك على تقديم تعليقاتك",
         "this_job_was_accepted_by" : "تم الموافقة على هذه الوظيفة من قبل {{by}}",
         "this_job_was_rejected_by" : "تم رفض هذه الوظيفة من قبل {{by}}",

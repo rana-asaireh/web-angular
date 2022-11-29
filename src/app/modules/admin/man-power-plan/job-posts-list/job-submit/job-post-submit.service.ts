@@ -22,6 +22,8 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
+import { isNotNullable } from '@shared/utilities/object';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -243,7 +245,16 @@ export class JobPostSubmitService {
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
-			nominated_candidates: formData.nominated_candidates,
+			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+				return {
+					first_name: candidate.first_name,
+					last_name: candidate.last_name,
+					phone_number: candidate.phone_number,
+					email: candidate.email,
+					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
+				};
+			}),
+
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
@@ -336,7 +347,10 @@ export class JobPostSubmitService {
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
-					targetedOrgStructures: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructuresItems: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructures: jobPost.extra_details.targeted_org_structures?.map(
+						orgStructure => orgStructure?._id,
+					),
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately

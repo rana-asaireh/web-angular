@@ -3,6 +3,8 @@
         "candidate_type": "نوع المرشح",
         "internal": "داخلي",
         "external": "خارجي",
+        "org_structure_levels": "مستويات الهيكل الوظيفي",
+        "no_data": "لا يوجد نتائج",
         "performance_measurement_from": "مقياس الأداء من",
         "performance_measurement_to": "مقياس الأداء إلى",
         "profile_pic": "الصورة الشخصية",
@@ -227,6 +229,9 @@
         "Document": "المستند",
         "minimum_age_is":"العمر المسموح هو",
         "Preferred Currency": "العملة المفضلة",
-        "contract_type":"نوع العقد"
+        "contract_type":"نوع العقد",
+        "default": "الوضع الإفتراضي",
+        "remark": "ملاحظة",
+        "job": "الوظيفة"
     }
 }

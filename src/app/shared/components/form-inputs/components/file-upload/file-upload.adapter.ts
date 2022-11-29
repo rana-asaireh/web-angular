@@ -4,11 +4,13 @@ import { Observable, of, Subject } from 'rxjs';
 import { FilePickerAdapter, UploadStatus } from 'ngx-awesome-uploader';
 import { apiPaths } from '@shared/api-paths';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { environment } from 'src/environments/environment';
 
 export class FileUploadAdapter extends FilePickerAdapter {
 	uploadProgress = 0;
 	public persist = false;
-	constructor(private http: HttpClient) {
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
 		super();
 	}
 
@@ -17,37 +19,64 @@ export class FileUploadAdapter extends FilePickerAdapter {
 			const form = new FormData();
 			form.append('file', fileItem.file);
 			form.append('persist', String(this.persist));
-			const api = apiPaths.files.upload;
-			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 
-			return this.http.request(req).pipe(
-				map((res: any): any => {
-					if (res?.type === HttpEventType.Response) {
-						const responseFromBackend = res.body;
-						this.uploadProgress = 100;
-						return {
-							body: responseFromBackend,
-							status: UploadStatus.UPLOADED,
-						};
-					} else if (res.type === HttpEventType.UploadProgress) {
-						this.uploadProgress = +Math.round((100 * res.loaded) / res.total);
-						// the file get uploaded to backend but the api will not resolve until it get uploaded to aws, so we have to wait even if the file uploaded 100%, to do so, we have to make it 90% until the api resolve totally
-						this.uploadProgress = this.uploadProgress > 90 ? 90 : this.uploadProgress;
-						return {
-							status: UploadStatus.IN_PROGRESS,
-							progress: this.uploadProgress,
-						};
-					}
-				}),
-				catchError(er => {
-					return of({ status: UploadStatus.ERROR, body: er });
-				}),
-			);
+			if (this.currentUserService.isCurrentUserLoggedIn()) {
+				return this.sendRequest(form);
+			} else {
+				return new Observable(subscribe => {
+					grecaptcha.enterprise.ready(() => {
+						grecaptcha.enterprise
+							.execute(environment.recaptchaSiteKey, { action: 'UPLOAD_FILE' })
+							.then((token: any) => {
+								form.append('token', token);
+								this.sendRequest(form).subscribe(
+									response => {
+										subscribe.next(response);
+									},
+									error => {
+										subscribe.error(error);
+									},
+								);
+							})
+							.catch((err: any) => {
+								subscribe.error(err);
+							});
+					});
+				});
+			}
 		} else {
 			const subject = new Subject<any>();
 			subject.next(null);
 			return subject;
 		}
+	}
+
+	sendRequest(form: FormData): Observable<any> {
+		const api = apiPaths.files.upload;
+		const req = new HttpRequest('POST', api, form, { reportProgress: true });
+		return this.http.request(req).pipe(
+			map((res: any): any => {
+				if (res?.type === HttpEventType.Response) {
+					const responseFromBackend = res.body;
+					this.uploadProgress = 100;
+					return {
+						body: responseFromBackend,
+						status: UploadStatus.UPLOADED,
+					};
+				} else if (res.type === HttpEventType.UploadProgress) {
+					this.uploadProgress = +Math.round((100 * res.loaded) / res.total);
+					// the file get uploaded to backend but the api will not resolve until it get uploaded to aws, so we have to wait even if the file uploaded 100%, to do so, we have to make it 90% until the api resolve totally
+					this.uploadProgress = this.uploadProgress > 90 ? 90 : this.uploadProgress;
+					return {
+						status: UploadStatus.IN_PROGRESS,
+						progress: this.uploadProgress,
+					};
+				}
+			}),
+			catchError(er => {
+				return of({ status: UploadStatus.ERROR, body: er });
+			}),
+		);
 	}
 
 	public removeFile(): Observable<any> {
