@@ -123,4 +123,11 @@ export class RegistrationFormBuilderService {
 				}),
 			);
 	}
+
+	copyRegistrationForm(id: string): Observable<RegistrationForm> {
+		return this.http.put<RegistrationForm>(
+			apiPaths.admin.registrationForm.copyRegistrationForm.replace('{id}', id),
+			{},
+		);
+	}
 }

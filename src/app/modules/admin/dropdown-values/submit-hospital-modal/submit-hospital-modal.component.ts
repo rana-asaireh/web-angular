@@ -1,0 +1,143 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Hospital } from '@shared/models/hospital.model';
+import { Language } from '@shared/models/language';
+import { isNotNullable } from '@shared/utilities/object';
+@Component({
+	selector: 'hyr-submit-hospital-modal',
+	templateUrl: './submit-hospital-modal.component.html',
+	styleUrls: ['./submit-hospital-modal.component.scss'],
+})
+export class SubmitHospitalModalComponent implements OnInit {
+	@Input() hospital!: Hospital;
+	@Input() availableLanguages: Language[] = [];
+	namesList!: FormArray;
+	placeToSearchFor = '/';
+	translations = {};
+	formGroup = new FormGroup({});
+	email: DynamicInput = {
+		key: 'email',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'settings.dropdown_values.email',
+		validations: {
+			exists: true,
+			isEmail: true,
+		},
+	};
+	address: DynamicInput = {
+		key: 'address',
+		value: '',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'settings.dropdown_values.locations.address',
+	};
+	showOnMap: DynamicInput = {
+		key: 'showOnMap',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		label: 'settings.dropdown_values.locations.show_on_map',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	constructor(public modal: NgbActiveModal, private fb: FormBuilder) {}
+
+	ngOnInit(): void {
+		this.initializeForm();
+	}
+
+	initializeForm(): void {
+		this.formGroup.addControl(
+			'translations',
+			this.fb.array(
+				this.availableLanguages.map((language: Language) => {
+					return new FormGroup({
+						[language.abbreviation]: new FormGroup({
+							name: new FormControl(
+								this.hospital === undefined
+									? ''
+									: this.hospital?.translations?.[language.abbreviation]?.job_post,
+								Validators.required,
+							),
+						}),
+					});
+				}),
+			),
+		);
+		this.namesList = this.formGroup.get('translations') as FormArray;
+		if (this.hospital) {
+			this.email.answer = [this.hospital?.email];
+			this.address.answer = [this.hospital?.address];
+			this.showOnMap.value = this.hospital?.show_on_map;
+			this.placeToSearchFor = this.hospital?.address;
+		}
+	}
+
+	nameGroup(index: number): FormGroup {
+		const translationFormGroup: FormGroup = this.namesList.controls[index] as FormGroup;
+		return translationFormGroup.controls[this.availableLanguages[index].abbreviation] as FormGroup;
+	}
+
+	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			this.availableLanguages?.forEach((lang: Language, index) => {
+				this.translations[lang.abbreviation] = {
+					[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: this.formGroup?.value?.translations?.[index]?.[
+						lang.abbreviation
+					]?.name,
+					[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: this.formGroup?.value?.translations?.[index]?.[
+						lang.abbreviation
+					]?.name,
+				};
+			});
+			let payload: any = {};
+			if (!this.hospital) {
+				payload = {
+					name:
+						this.formGroup?.value?.translations?.[1]?.EN?.name || this.formGroup?.value?.translations.name,
+					...this.formGroup.value,
+					translations: this.translations,
+					show_on_map: this.formGroup?.value?.showOnMap || false,
+				};
+			} else if (this.hospital) {
+				payload = {
+					...this.hospital,
+					name:
+						this.formGroup?.value?.translations?.[1]?.EN?.name || this.formGroup?.value?.translations.name,
+					...this.formGroup.value,
+					translations: this.translations,
+					show_on_map: this.formGroup?.value?.showOnMap || false,
+				};
+			}
+			if (!isNotNullable(payload.address)) {
+				delete payload.address;
+			}
+			delete payload.showOnMap;
+			this.modal.close(payload);
+		}
+	}
+
+	getDynamicNameInput(nameIndex: number): InputBase<string> {
+		return new TextBox({
+			key: 'name',
+			label: this.availableLanguages[nameIndex].abbreviation,
+			validation: { required: true },
+		});
+	}
+
+	searchForAddress(address: string): void {
+		if (address) {
+			this.placeToSearchFor = address;
+		}
+	}
+
+	showOnMapUpdated(): void {
+		this.searchForAddress(this.formGroup?.value?.address);
+	}
+}

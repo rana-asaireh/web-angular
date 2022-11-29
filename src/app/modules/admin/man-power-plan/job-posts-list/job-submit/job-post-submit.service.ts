@@ -22,6 +22,8 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
+import { isNotNullable } from '@shared/utilities/object';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -242,8 +244,19 @@ export class JobPostSubmitService {
 				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
+				sector: !!formData.criteriaSector,
+				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates,
+			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+				return {
+					first_name: candidate.first_name,
+					last_name: candidate.last_name,
+					phone_number: candidate.phone_number,
+					email: candidate.email,
+					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
+				};
+			}),
+
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
@@ -386,6 +399,8 @@ export class JobPostSubmitService {
 					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 					criteriaEducationLevel: !!jobPost.selection_criteria.education_level,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
+					criteriaSector: !!jobPost.selection_criteria.sector,
+					criteriaFunctionArea: !!jobPost.selection_criteria.functional_area,
 			  }
 			: null;
 		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;

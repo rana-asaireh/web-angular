@@ -99,6 +99,7 @@ import { InterviewSlotDetailsComponent } from '@shared/components/interviews/int
 import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
+import { ConvertScorePipe } from './pipes/convert-score.pipe';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -183,6 +184,7 @@ const components = [
 	FormTopSectionComponent,
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
+	ConvertScorePipe,
 ];
 
 @NgModule({
@@ -204,7 +206,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}

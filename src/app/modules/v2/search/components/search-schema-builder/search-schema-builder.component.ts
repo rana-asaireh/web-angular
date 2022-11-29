@@ -103,6 +103,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				if (filterInput?.config?.relatedRangeFilterKey) {
 					this.updateRelatedSliderFilter(filter, filterInput.config.relatedRangeFilterKey, filterInput);
 				}
+				/*for resitting affected filters on case of hide condition*/
+				if (!filterInput.answer?.length && filterInput?.filterConfig?.affectedFiltersToReset?.length) {
+					filterInput?.filterConfig?.affectedFiltersToReset.forEach(filterKey => {
+						this.filtersV2Service.deleteQueryParameterFromCurrentRoute(filterKey);
+					});
+				}
 			});
 		});
 	}

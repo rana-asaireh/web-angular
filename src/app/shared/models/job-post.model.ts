@@ -17,7 +17,6 @@ import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
-import { Translation } from '@shared/models/translations.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 
@@ -126,6 +125,7 @@ export interface JobPost {
 
 export interface JobPostField {
 	label?: string;
+	dependentFormKey?: string;
 	key?: string;
 	placeHolder?: string;
 	classes?: string;
@@ -165,7 +165,7 @@ export interface OrgStructureUnit {
 	createdAt?: string;
 	updatedAt?: string;
 	parent?: string;
-	translations: Translation;
+	translations: any;
 }
 
 export interface Recruiter {
@@ -300,6 +300,8 @@ export interface SelectionCriteriaPopulated {
 	age_group: boolean;
 	education_level: boolean;
 	jobseeker_registration_form: boolean;
+	sector: boolean;
+	functional_area: boolean;
 	_id: string;
 }
 
