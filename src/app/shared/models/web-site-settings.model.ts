@@ -80,6 +80,8 @@ export interface WebsiteSettings {
 	national_id_length: number;
 	must_view_profile_before_action: boolean;
 	number_of_decimals_digits_for_benefits: number;
+	enable_line_score_evaluation_form: boolean;
+	matching_score_enabled: boolean;
 	connect_org_structure_with_job_template: boolean;
 }
 

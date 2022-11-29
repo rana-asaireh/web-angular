@@ -126,6 +126,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					hideTopLabel: true,
+				},
+				key: 'candidate_type',
+				label: 'candidate_type',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'last_month_salary',
 				label: 'currently_monthly_salary',

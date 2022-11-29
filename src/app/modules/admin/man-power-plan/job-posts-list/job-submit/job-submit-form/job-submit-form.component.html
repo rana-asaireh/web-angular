@@ -489,12 +489,7 @@
 		</div>
 		<div class="d-flex flex-column flex-md-row flex-wrap mt-2">
 			<ng-container *ngFor="let field of selectionCriteria">
-				<ng-container
-					*ngIf="
-						field.key !== 'criteriaAgeGroup' ||
-						(field.key === 'criteriaAgeGroup' && form.get('age_group')?.value)
-					"
-				>
+				<ng-container *ngIf="canShowCriteria(field.dependentFormKey!)">
 					<hyr-job-post-field
 						*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
 						[formGroup]="form"
