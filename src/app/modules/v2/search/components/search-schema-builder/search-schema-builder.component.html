@@ -14,8 +14,12 @@
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
 					*ngIf="
-						section.filterConfig?.checkForWebsiteSettingKeys
-							? filtersV2Service.canShowSectionFilter(this.websiteSettings, section)
+						section?.filterConfig?.fieldVisibiltyDependsOn
+							? filtersV2Service.canShowSectionFilter({
+									fieldVisibiltyDependsOn: section.filterConfig?.fieldVisibiltyDependsOn,
+									websiteSettings: this.websiteSettings,
+									section: section
+							  })
 							: true
 					"
 					[activeIds]="expandedPanelsIds"
