@@ -51,7 +51,7 @@
 				</span>
 				<span *ngIf="getHiringManagers(jobPost); else withoutHiringManagers">
 					{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}
-					(<span class="text-primary mx-1"> {{ getHiringManagerString(jobPost) }} </span>)</span
+					(<span class="text-primary mx-1"> {{ getHiringManagerString() }} </span>)</span
 				>
 				<ng-template #withoutHiringManagers
 					><span class="mr-1">{{ 'talent_acquisition.profile_shared' | translate }} </span></ng-template
