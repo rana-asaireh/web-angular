@@ -84,7 +84,7 @@
 					<hyr-skill-item height="5px" [field]="skill"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="px-md-3 fs-12 text-center" *ngIf="showScore">
+			<div class="px-md-3 fs-12 text-center" *ngIf="showScore && websiteSettings?.matching_score_enabled">
 				<hyr-circle-progress-bar [value]="score || 0"></hyr-circle-progress-bar>
 				<span class="text-black font-weight-bold">{{ 'talent_acquisition.matching_score' | translate }}</span>
 			</div>

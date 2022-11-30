@@ -196,6 +196,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.formFields = fieldsList;
 		inputConfigModalReference.componentInstance.renderCountryWithCity = true;
 		inputConfigModalReference.componentInstance.showDependency = true;
+		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.inputData = field;

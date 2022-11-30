@@ -20,6 +20,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	@Input() namesDuplicated = false;
 	@Input() valuesDuplicated = false;
 	@Input() fromSurvey = false;
+	@Input() evaluationFormScore!: number;
 	markingCriteria: FormArray = new FormArray([]);
 	markingCriterionName = new TextBox({
 		key: 'name',
@@ -28,16 +29,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	markingCriterionValue = new TextBox({
-		key: 'value',
-		label: 'settings.survey.value',
-		type: 'number',
-		validation: {
-			required: true,
-			min: 1,
-			max: 100,
-		},
-	});
+	markingCriterionValue!: TextBox;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -49,10 +41,24 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 		this.fromSurvey
 			? this.formGroup.addControl('survey_marking_criteria', this.markingCriteria)
 			: this.formGroup.addControl('evaluation_marking_criteria', this.markingCriteria);
-		this.addNewMarkingCriterionForm();
+		if (this.markingCriterionValue) {
+			this.addNewMarkingCriterionForm();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.evaluationFormScore && changes.evaluationFormScore?.currentValue !== undefined) {
+			this.markingCriterionValue = new TextBox({
+				key: 'value',
+				label: 'settings.survey.value',
+				type: 'number',
+				validation: {
+					required: true,
+					min: 1,
+					max: this.evaluationFormScore,
+				},
+			});
+		}
 		if (changes.evaluationFormDetails?.currentValue) {
 			this.markingCriteria.clear();
 			this.evaluationFormDetails?.evaluation_marking_criteria.forEach(markingCriterionFormValue => {

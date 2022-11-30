@@ -165,12 +165,6 @@ export class JobSubmitComponent implements OnInit {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (!this.allNominatedCandidatesCVsUploaded()) {
-				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
-					classname: 'bg-danger text-light',
-				});
-				return;
-			}
 			const formData = this.form.getRawValue();
 			if (extraData?.comment) {
 				formData.comment = extraData.comment;

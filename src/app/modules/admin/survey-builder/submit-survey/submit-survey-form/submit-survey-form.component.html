@@ -27,6 +27,7 @@
 					[namesDuplicated]="markingCriteriaNamesDuplicated"
 					[valuesDuplicated]="markingCriteriaValuesDuplicated"
 					[fromSurvey]="true"
+					[evaluationFormScore]="100"
 				></hyr-marking-criteria-form>
 				<hyr-criteria-form
 					[evaluationFormDetails]="surveyDetails"
@@ -34,6 +35,7 @@
 					[action]="action"
 					*ngFor="let criteriaForm of criteriaFormsList.categories"
 					[criteriaFormItem]="criteriaForm"
+					[evaluationFormScore]="100"
 				></hyr-criteria-form>
 				<hyr-evaluation-recommendation
 					[formGroup]="formGroup"

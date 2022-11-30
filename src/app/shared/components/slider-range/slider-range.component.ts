@@ -11,7 +11,6 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	@Input() step = 1;
 	@Input() min: undefined | number = 0;
 	@Input() max: undefined | number = 10000;
-	@Input() showPlusOnMax = false;
 	@Input() fromValue: number | undefined;
 	@Input() toValue: number | undefined;
 	@Input() from: undefined | number = 0;

@@ -13,6 +13,7 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -32,6 +33,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() isSelected: boolean | undefined = false;
 	@Input() interviewStage = false;
 	@Input() query: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();

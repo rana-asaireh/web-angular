@@ -7,7 +7,7 @@
 				(dropdownChanged)="inputTypesChanged($event)"
 			></hyr-form-input>
 		</div>
-		<div class="mb-2" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_VALUES">
+		<div class="mb-2" *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_VALUES">
 			<hyr-form-input
 				[form]="formGroup"
 				[input]="dropdownValues"
@@ -19,14 +19,14 @@
 		</div>
 		<div
 			*ngIf="
-				formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT ||
-				formGroup.value.inputTypes === inputBuilderInputs.FREE_TEXT ||
-				formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_LIST
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT ||
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.FREE_TEXT ||
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_LIST
 			"
 		>
 			<hyr-form-input [form]="formGroup" [input]="inputPlaceHolder"></hyr-form-input>
 		</div>
-		<div *ngIf="formGroup.value.inputTypes === inputBuilderInputs.UPLOAD">
+		<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.UPLOAD">
 			<hyr-form-input [form]="formGroup" [input]="acceptedUploadTypes"></hyr-form-input>
 		</div>
 	</div>
@@ -49,7 +49,7 @@
 			<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12">
 				<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
 			</div>
-			<ng-container *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
+			<ng-container *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT">
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isEmail">
 					<hyr-form-input
 						[form]="formGroup"
@@ -98,7 +98,7 @@
 			<div
 				[ngClass]="hideMainFields ? 'px-0' : ''"
 				class="col-12"
-				*ngIf="formGroup.value.inputTypes === inputBuilderInputs.DATE"
+				*ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.DATE"
 			>
 				<div *ngIf="!formGroup.value.is_birth_date">
 					<hyr-dynamic-input-painter
@@ -134,8 +134,8 @@
 			]"
 			*ngIf="
 				showFilterConfig &&
-				formGroup.value.inputTypes !== inputBuilderInputs.UPLOAD &&
-				formGroup.value.inputTypes !== inputBuilderInputs.FREE_TEXT
+				formGroup.getRawValue().inputTypes !== inputBuilderInputs.UPLOAD &&
+				formGroup.getRawValue().inputTypes !== inputBuilderInputs.FREE_TEXT
 			"
 		>
 			<h4 class="mt-2 fs-15">{{ 'settings.form_builder.configs' | translate }}</h4>
@@ -154,7 +154,7 @@
 				[formGroup]="formGroup"
 				[inputData]="canAcceptCustomValues"
 				*ngIf="
-					formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
+					formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
 					formGroup.value.dropdownValues === 'skills'
 				"
 			></hyr-dynamic-input-painter>
@@ -163,16 +163,17 @@
 	<div
 		class="d-flex flex-column mt-3 mb-3 w-100"
 		*ngIf="
-			(formGroup.value.inputTypes === inputBuilderInputs.MULTIPLE_CHOICES ||
-				formGroup.value.inputTypes === inputBuilderInputs.SINGLE_CHOICES ||
-				formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_LIST) &&
+			(formGroup.getRawValue().inputTypes === inputBuilderInputs.MULTIPLE_CHOICES ||
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.SINGLE_CHOICES ||
+				formGroup.getRawValue().inputTypes === inputBuilderInputs.DROPDOWN_LIST) &&
 			!hideMainFields
 		"
 	>
-		<div class="d-flex mb-3" *ngIf="formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_LIST">
+		<div class="d-flex mb-3" *ngIf="formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_LIST">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="multiple"
+				[disabled]="disableOnEdit && !!inputData?._id"
 				(checkboxUpdated)="multipleToggleUpdated()"
 			></hyr-dynamic-input-painter>
 		</div>
@@ -215,7 +216,7 @@
 			</div>
 			<div
 				class="d-flex mb-3"
-				*ngIf="showWithBar && formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES"
+				*ngIf="showWithBar && formGroup.getRawValue().inputTypes === inputBuilderTypes.SINGLE_CHOICES"
 			>
 				<hyr-dynamic-input-painter [inputData]="withBar" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 			</div>
@@ -223,8 +224,8 @@
 				class="d-flex mb-3"
 				*ngIf="
 					showVertical &&
-					(formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
-						formGroup.value.inputTypes === inputBuilderTypes.MULTIPLE_CHOICES)
+					(formGroup.getRawValue().inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
+						formGroup.getRawValue().inputTypes === inputBuilderTypes.MULTIPLE_CHOICES)
 				"
 			>
 				<hyr-dynamic-input-painter [inputData]="vertical" [formGroup]="formGroup"></hyr-dynamic-input-painter>
@@ -240,13 +241,13 @@
 		class="col-md-12 mt-3 px-0"
 		*ngIf="
 			inputData &&
-			!formGroup.value.multiple &&
+			!formGroup.getRawValue().multiple &&
 			showDependency &&
-			(formGroup.value.inputTypes === inputBuilderTypes.DATE ||
-				formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
-				formGroup.value.inputTypes === inputBuilderTypes.MULTIPLE_CHOICES ||
-				formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_VALUES ||
-				formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_LIST)
+			(formGroup.getRawValue().inputTypes === inputBuilderTypes.DATE ||
+				formGroup.getRawValue().inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
+				formGroup.getRawValue().inputTypes === inputBuilderTypes.MULTIPLE_CHOICES ||
+				formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES ||
+				formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_LIST)
 		"
 	>
 		<hyr-input-dependency

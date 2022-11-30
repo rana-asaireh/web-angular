@@ -2,7 +2,7 @@
 	<span *ngIf="input?.config?.translationsPrefix">
 		{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
 	</span>
-	<span *ngIf="!input?.config?.translationsPrefix">
+	<span *ngIf="!input?.config?.translationsPrefix && !input?.config?.hideTopLabel">
 		{{ input?.config?.mainRadioLabel | translate }}
 	</span>
 	<span

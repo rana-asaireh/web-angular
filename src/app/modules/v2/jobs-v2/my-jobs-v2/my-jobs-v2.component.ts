@@ -73,5 +73,8 @@ export class MyJobsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadMyJobs(1);
+		}
 	}
 }

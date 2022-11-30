@@ -75,6 +75,9 @@ export class AgenciesListV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getAgenciesList();
+		}
 	}
 
 	getAgenciesList(

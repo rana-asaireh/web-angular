@@ -2,7 +2,11 @@
 	<ng-template #itemTemplate>
 		<form class="row" [formGroup]="formGroup">
 			<div class="col-12">
-				<hyr-form-input [form]="formGroup" [input]="stage"></hyr-form-input>
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="stage"
+					(dropdownChanged)="stageChanged($event)"
+				></hyr-form-input>
 			</div>
 			<div class="col-12 mt-3">
 				<hyr-dynamic-input-painter
@@ -28,6 +32,7 @@
 			</div>
 			<div class="col-12 my-2 ml-2">
 				<hyr-dynamic-input-painter
+					*ngIf="showNotifyCandidateInput"
 					[inputData]="notifyCandidate"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>

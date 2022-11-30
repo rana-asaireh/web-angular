@@ -98,6 +98,7 @@
 			(candidateMovedToNextStage)="candidateMovedToNextStage()"
 			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"
+			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 		<hyr-no-results-found

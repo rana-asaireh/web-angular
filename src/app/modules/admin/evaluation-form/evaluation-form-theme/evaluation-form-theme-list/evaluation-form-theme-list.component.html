@@ -8,6 +8,7 @@
 				class="mr-1"
 				filter="active"
 				(formSubmitted)="searchSubmitted($event)"
+				[hideFilter]="true"
 			></hyr-shared-filters>
 			<hyr-button *ngIf="canCreate" label="settings.admin.users.create_new" routerLink="./create"> </hyr-button>
 		</div>

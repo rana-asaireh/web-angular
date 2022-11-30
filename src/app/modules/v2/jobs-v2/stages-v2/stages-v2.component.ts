@@ -96,7 +96,7 @@ export class StagesV2Component implements OnInit {
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
 	stageUpdated = false;
-	jobsStagesSchema = jobsStagesSchema;
+	jobsStagesSchema = [...jobsStagesSchema];
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
@@ -426,6 +426,9 @@ export class StagesV2Component implements OnInit {
 	searchReset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
 		this.reset();
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
+		}
 	}
 
 	reset(): void {

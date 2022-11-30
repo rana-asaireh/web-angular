@@ -24,7 +24,6 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	themeList!: EvaluationFormThemeList;
 	pagination: Pagination = getPaginationInitials();
 	query = '';
-	selectedFilter = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private router: Router,
@@ -49,7 +48,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 
 	getAllThemes(page = 1): void {
 		this.evaluationFormThemeService
-			.getAll({ page, name: this.query, status: this.selectedFilter })
+			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
 			.subscribe(data => {
 				this.themeList = data;
 				this.setPagination(data.page || 1, data.totalDocs, data.limit);
@@ -149,7 +148,6 @@ export class EvaluationFormThemeListComponent implements OnInit {
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
-		this.selectedFilter = $event.filter;
 		this.getAllThemes();
 	}
 }

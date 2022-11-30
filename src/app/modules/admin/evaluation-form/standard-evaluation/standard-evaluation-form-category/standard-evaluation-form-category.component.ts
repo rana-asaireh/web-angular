@@ -22,6 +22,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	@Input() formValue: any;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Output() categoryScoreChanged = new EventEmitter<any>();
+	@Input() evaluationFormScore!: number;
 	canSkipQuestion!: boolean;
 	comments!: InputBase<string>;
 	categoryInformation: {
@@ -57,6 +58,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		this.getQuestions(this.category.criteria);
 		this.prepareCategoryInformation();
 	}
+
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canSkipQuestion = settings.allow_skip_evaluation_question;

@@ -67,10 +67,12 @@
 			</div>
 		</div>
 		<div class="text-warning fs-12" *ngIf="showWeightShouldBe100">
-			{{ 'settings.evaluation_form.inner_weights_should_equal_100' | translate }}
+			{{ 'settings.evaluation_form.inner_weights_should_equal' | translate: { score: evaluationFormScore } }}
 		</div>
 		<div class="text-warning fs-12" *ngIf="showWeightShouldBeLessThan100">
-			{{ 'settings.evaluation_form.inner_weights_should_be_less_than_100' | translate }}
+			{{
+				'settings.evaluation_form.inner_weights_should_be_less_than' | translate: { score: evaluationFormScore }
+			}}
 		</div>
 		<div class="text-warning fs-12" *ngIf="showCategoryWeightShouldBeZero">
 			{{ 'settings.evaluation_form.category_with_yes_no_questions_only_weight_error' | translate }}

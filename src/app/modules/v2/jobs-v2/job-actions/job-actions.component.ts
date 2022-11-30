@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
@@ -74,6 +74,7 @@ export class JobActionsComponent implements OnInit {
 			}
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+			this.canPublishJob();
 		}
 		this.canShareJob();
 	}
@@ -337,5 +338,16 @@ export class JobActionsComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	canPublishJob(): void {
+		if (this.type === JOBS_TABS.BUDGETED_VACANCIES) {
+			const publishActionIndex = this.actions.findIndex(
+				action => action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+			);
+			if (publishActionIndex > -1) {
+				this.actions.splice(publishActionIndex, 1);
+			}
+		}
 	}
 }

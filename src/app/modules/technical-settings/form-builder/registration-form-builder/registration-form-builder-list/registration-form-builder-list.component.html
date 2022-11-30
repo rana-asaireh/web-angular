@@ -43,7 +43,7 @@
 					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mb-2 p-2 w-100 bg-white registration-form-card"
 				>
 					<div
-						class="d-flex text-black-50 col-md-9 col-lg-10 px-0"
+						class="d-flex text-black-50 col-md-9 col-lg-9 px-0"
 						[ngClass]="{ 'cursor-move': !item?.deleted }"
 					>
 						<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item?.name }}</h6>
@@ -54,6 +54,13 @@
 							icon="edit"
 							*ngIf="canEdit && !item?.deleted"
 							[routerLink]="'update/' + item._id"
+						></hyr-button>
+						<hyr-button
+							icon="content_copy"
+							font="fs-15"
+							classes="btn-sm primary-border p-1 mx-1"
+							(clicked)="copyRegistrationForm(item._id)"
+							*ngIf="canCreate && !item?.deleted"
 						></hyr-button>
 						<hyr-button
 							[icon]="item?.deleted ? 'replay' : 'delete'"

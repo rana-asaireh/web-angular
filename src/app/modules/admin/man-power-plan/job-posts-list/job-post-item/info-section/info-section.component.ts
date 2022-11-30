@@ -9,7 +9,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Admin } from '@shared/models/admin.model';
 import { USER_TYPES } from '@shared/constants/users';
-import { JOB_STATUS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
 
@@ -141,6 +141,17 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const status_history = this.jobPost.status_history;
 		if (status_history?.length) {
 			this.status = status_history[status_history.length - 1].status;
+		}
+	}
+
+	canPublishJob(): void {
+		if (this.type === JOBS_TABS.BUDGETED_VACANCIES) {
+			const publishActionIndex = this.actions.findIndex(
+				action => action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+			);
+			if (publishActionIndex > -1) {
+				this.actions.splice(publishActionIndex, 1);
+			}
 		}
 	}
 }

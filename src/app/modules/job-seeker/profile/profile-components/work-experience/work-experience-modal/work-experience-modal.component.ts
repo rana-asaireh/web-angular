@@ -48,7 +48,7 @@ export class WorkExperienceModalComponent implements OnInit {
 				});
 				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(
 					() => {
-						this.toastService.show('job_seeker.education_update_success', {
+						this.toastService.show('job_seeker.work_experiences_update_success', {
 							classname: 'bg-success text-light',
 						});
 						this.modal.close(true);

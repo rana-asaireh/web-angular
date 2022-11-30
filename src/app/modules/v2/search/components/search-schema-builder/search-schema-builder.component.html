@@ -4,21 +4,34 @@
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
 					*ngIf="
-						section.filterConfig?.checkForWebsiteSettingKeys
-							? filtersV2Service.canShowSectionFilter(this.websiteSettings, section)
+						section?.filterConfig?.fieldVisibiltyDependsOn
+							? filtersV2Service.canShowSectionFilter({
+									fieldVisibiltyDependsOn: section.filterConfig?.fieldVisibiltyDependsOn,
+									websiteSettings: this.websiteSettings,
+									section: section
+							  })
 							: true
 					"
 					[activeIds]="expandedPanelsIds"
 				>
-					<ngb-panel [id]="section.key">
+					<ngb-panel
+						[disabled]="!section?.options?.length && section.type === INPUTS_TYPES.MULTIPLE_CHOICES"
+						[id]="section.key"
+					>
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
 								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
+								[ngClass]="{
+									'text-muted':
+										!section?.options?.length && section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+								}"
 								ngbPanelToggle
 							>
 								{{ 'fields_list.' + section.label | translate }}
-								<span class="material-icons" *ngIf="!opened"> <i class="ri-add-line"></i> </span>
-								<span class="material-icons" *ngIf="opened"><i class="ri-subtract-line"></i> </span>
+								<div *ngIf="section?.options?.length || section.type !== INPUTS_TYPES.MULTIPLE_CHOICES">
+									<span class="ri-add-line" *ngIf="!opened"> </span>
+									<span class="ri-subtract-line" *ngIf="opened"></span>
+								</div>
 							</button>
 						</ng-template>
 						<ng-template ngbPanelContent>
@@ -26,7 +39,7 @@
 							<p
 								*ngIf="
 									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
-									section.type === INPUTS_TYPE_MULTIPLE_CHOICES
+									section.type === INPUTS_TYPES.MULTIPLE_CHOICES
 								"
 								[id]="section.key"
 								(click)="showMoreHandler(section, filter)"

@@ -35,7 +35,7 @@ export class SharedFiltersComponent implements OnInit {
 	@Output() extraFilterSearch = new EventEmitter<any>();
 
 	@Input() form: FormGroup = new FormGroup({});
-	formData = {};
+	formData: any = {};
 
 	filterInput: Dropdown = new Dropdown({
 		key: 'status',
@@ -93,8 +93,16 @@ export class SharedFiltersComponent implements OnInit {
 		}
 	}
 	onSubmit(): void {
+		this.trimQuery();
 		this.formData = this.form.value;
 		this.formSubmitted.emit(this.formData);
+	}
+
+	trimQuery(): void {
+		const query = this.form.get('query');
+		if (query?.value) {
+			query.setValue(query.value.trim());
+		}
 	}
 
 	queryFieldChanged(event: any): void {

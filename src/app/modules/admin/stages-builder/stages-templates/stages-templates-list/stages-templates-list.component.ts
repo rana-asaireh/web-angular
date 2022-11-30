@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -132,6 +133,13 @@ export class StagesTemplatesListComponent implements OnInit {
 								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
+						if (
+							this.filter.filter !== FilterStatusOptions.ALL &&
+							this.templateList.docs.length === 1 &&
+							this.pagination.page > 1
+						) {
+							this.pagination.page--;
+						}
 						this.getTemplates();
 					});
 			})
@@ -153,6 +161,7 @@ export class StagesTemplatesListComponent implements OnInit {
 
 	searchSubmitted($event: { query: string; filter: string }): void {
 		this.filter = $event;
+		this.pagination.page = 1;
 		this.getTemplates();
 	}
 }

@@ -108,6 +108,7 @@ import { secondaryStepperComponent } from './components/hyr-ui/components/second
 import { ActionsSheetModalComponent } from './components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 import { SearchInputComponent } from '@v2/search/components/search-input/search-input.component';
 import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-header-wrapper/page-header-wrapper.component';
+import { ConvertScorePipe } from './pipes/convert-score.pipe';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -202,6 +203,7 @@ const components = [
 	ActionsSheetModalComponent,
 	SearchInputComponent,
 	PageHeaderWrapperComponent,
+	ConvertScorePipe,
 ];
 
 @NgModule({
@@ -223,7 +225,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}

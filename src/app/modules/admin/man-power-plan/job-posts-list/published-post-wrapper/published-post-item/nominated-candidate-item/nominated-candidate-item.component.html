@@ -24,6 +24,7 @@
 			(clicked)="openApplyToJobModal()"
 		>
 		</hyr-button>
-		<hyr-button label="man_power_plan.view_cv" (clicked)="downloadCandidateCV()"> </hyr-button>
+		<hyr-button *ngIf="nominatedCandidate.cv" label="man_power_plan.view_cv" (clicked)="downloadCandidateCV()">
+		</hyr-button>
 	</div>
 </div>

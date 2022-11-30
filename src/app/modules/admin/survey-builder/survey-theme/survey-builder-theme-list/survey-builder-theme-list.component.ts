@@ -23,7 +23,6 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	themeList!: SurveyThemeList;
 	pagination: Pagination = getPaginationInitials();
 	query = '';
-	selectedFilter = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private router: Router,
@@ -47,10 +46,12 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	}
 
 	getAllThemes(page = 1): void {
-		this.surveyThemeService.getAll({ page, name: this.query, status: this.selectedFilter }).subscribe(data => {
-			this.themeList = data;
-			this.setPagination(data.page || 1, data.totalDocs, data.limit);
-		});
+		this.surveyThemeService
+			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
+			.subscribe(data => {
+				this.themeList = data;
+				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+			});
 	}
 
 	onEditTheme(theme: SurveyTheme): void {
@@ -137,7 +138,6 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
-		this.selectedFilter = $event.filter;
 		this.getAllThemes();
 	}
 }
