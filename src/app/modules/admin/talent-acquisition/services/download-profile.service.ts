@@ -214,7 +214,11 @@ export class DownloadProfileService {
 				if (jobSeeker?.custom_fields[fieldKey]?._id) {
 					customFieldValue = jobSeeker?.custom_fields[fieldKey]?.translations[currentLang]?.job_seeker;
 				} else if (Array.isArray(jobSeeker?.custom_fields[fieldKey])) {
-					customFieldValue = jobSeeker?.custom_fields[fieldKey]?.join(', ');
+					jobSeeker?.custom_fields[fieldKey].forEach((field: any) => {
+						for (const [key, value] of Object.entries(field)) {
+							customFieldValue += translate.instant('fields_list.' + key) + `<br/>${value} <br/><br/>`;
+						}
+					});
 				} else if (
 					typeof jobSeeker?.custom_fields[fieldKey] === 'string' &&
 					jobSeeker?.custom_fields[fieldKey]?.endsWith('T00:00:00.000Z')
