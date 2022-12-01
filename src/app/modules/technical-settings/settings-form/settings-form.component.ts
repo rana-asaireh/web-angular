@@ -166,6 +166,16 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	});
+	canSeeCurrentProcessStage = new Checkbox({
+		key: 'job_seeker_can_see_current_process_stage',
+		label: 'technical_settings.can_see_current_process_stage',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
 	performanceMeasurementEnabled: DynamicInput = {
 		key: 'performance_measurement_enabled',
 		label: 'technical_settings.performance_measurement_enabled',
@@ -717,6 +727,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostSector,
 			this.addNationalId,
 			this.canSeeStages,
+			this.canSeeCurrentProcessStage,
 			this.canApplyCandidate,
 			this.preventApplyForMoreThanOneJob,
 			this.headScriptsTextArea,
@@ -790,6 +801,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
+			formValue.job_seeker_can_see_current_process_stage =
+				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
 			formValue.prevent_candidate_from_apply_more_than_job =
 				websiteSettings.prevent_candidate_from_apply_more_than_job;
@@ -991,6 +1004,9 @@ export class SettingsFormComponent implements OnInit {
 				show_national_id: this.formGroup.value.show_national_id || false,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				job_seeker_can_see_current_process_stage:
+					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
+
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,

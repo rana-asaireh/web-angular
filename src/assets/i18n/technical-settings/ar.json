@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "can_see_current_process_stage":"يستطيع رؤية المرحلة الحالية",
         "number_of_decimals_digits_for_benefits" : "عدد الخانات العشرية للمزايا",
         "line_score_from_5_points" : "تفعيل خط النتيجة من 5 نقاط",
         "enable_skip_evaluation_question" : "تفعيل القدرة على تخطي سؤال التقييم",

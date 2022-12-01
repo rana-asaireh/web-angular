@@ -23,6 +23,7 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
+	canSeeCurrentProcessStage = true;
 	canSeeAllUploadedDocuments = true;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 
@@ -68,6 +69,7 @@ export class MyJobItemComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.canSeeStages = settings.job_seeker_can_see_stages;
 			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
+			this.canSeeCurrentProcessStage = settings.job_seeker_can_see_current_process_stage;
 		});
 	}
 
