@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "upload_file_complete":"Uploading file completed successfully",
+        "at_least_one_key" :"At least one key and it's values should be in the file",
+        "import_translation_file" : "Import translations",
         "number_of_decimals_digits_for_benefits" : "Number of decimal digits for benefits",
         "line_score_from_5_points" : "Line score from 5 points",
         "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",

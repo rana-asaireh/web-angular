@@ -535,6 +535,7 @@ export const apiPaths = {
 			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
+			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
 		},
 		evaluationFormLayouts: {
 			create: `${environment.apiPath}/evaluation-from-layouts`,
