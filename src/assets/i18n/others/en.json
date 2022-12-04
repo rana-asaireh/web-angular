@@ -119,6 +119,7 @@
         "all_documents":"All documents",
         "notification" :"Notification",
         "side_filter":"Side Filter",
-        "by":"by"
+        "by":"by",
+        "on":"on"
     }
 }

@@ -13,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-folders',
@@ -49,11 +50,17 @@ export class FoldersComponent implements OnInit {
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
-		this.getFolders();
+		this.activatedRoute.queryParams.subscribe((data: any) => {
+			const { term } = data;
+			this.getFolders(term ?? '');
+		});
+
 		this.initRoles();
 	}
 
@@ -63,8 +70,8 @@ export class FoldersComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_DELETE);
 	}
 
-	getFolders(): void {
-		this.talentAcquisitionService.getFolders(this.pagination).subscribe(data => {
+	getFolders(name = ''): void {
+		this.talentAcquisitionService.getFolders({ ...this.pagination, name }).subscribe(data => {
 			this.folderList = data;
 			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
 		});
@@ -155,5 +162,10 @@ export class FoldersComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		}
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.router.navigate([], { queryParams: {} });
 	}
 }
