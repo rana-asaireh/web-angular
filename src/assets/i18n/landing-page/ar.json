@@ -337,6 +337,11 @@
             "view_all_jobs": "View all jobs",
             "thoughts_from": "Thoughts From Our Team",
             "copy_info": "© Copyright 2022. all rights reserved"
+        },
+        "tadawul": {
+            "investor_relations": "Investor Relations",
+            "join_us": "Join Us",
+            "change_color_mode": "تغيير اللون"
         }
     }
 }
