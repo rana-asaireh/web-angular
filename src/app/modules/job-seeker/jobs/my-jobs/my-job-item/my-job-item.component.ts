@@ -23,7 +23,7 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
-	canSeeCurrentProcessStage = true;
+	canSeeCurrentProcessStage = false;
 	canSeeAllUploadedDocuments = true;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 

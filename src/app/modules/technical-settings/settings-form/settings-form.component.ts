@@ -166,16 +166,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	});
-	canSeeCurrentProcessStage = new Checkbox({
+	canSeeCurrentProcessStage: DynamicInput = {
 		key: 'job_seeker_can_see_current_process_stage',
 		label: 'technical_settings.can_see_current_process_stage',
 		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
 		},
-	});
+	};
 	performanceMeasurementEnabled: DynamicInput = {
 		key: 'performance_measurement_enabled',
 		label: 'technical_settings.performance_measurement_enabled',
@@ -727,7 +728,6 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostSector,
 			this.addNationalId,
 			this.canSeeStages,
-			this.canSeeCurrentProcessStage,
 			this.canApplyCandidate,
 			this.preventApplyForMoreThanOneJob,
 			this.headScriptsTextArea,
@@ -797,12 +797,12 @@ export class SettingsFormComponent implements OnInit {
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
+			formValue.job_seeker_can_see_current_process_stage =
+				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
-			formValue.job_seeker_can_see_current_process_stage =
-				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
 			formValue.prevent_candidate_from_apply_more_than_job =
 				websiteSettings.prevent_candidate_from_apply_more_than_job;
