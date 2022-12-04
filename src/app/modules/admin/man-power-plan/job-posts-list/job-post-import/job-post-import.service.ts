@@ -86,6 +86,8 @@ export class JobPostImportService {
 			selectionCriteriaApplicantNationality,
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
+			selectionCriteriaSector,
+			selectionCriteriaFunctionalArea,
 			selectionCriteriaApplicantLanguage,
 		] = values;
 		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
@@ -94,10 +96,10 @@ export class JobPostImportService {
 		let stageTemplate!: string;
 		let extraValues!: string[];
 		if (websiteSettings.stage_templates_enabled) {
-			stageTemplate = values[selectionCriteriaApplicantLanguageIndex + 1];
-			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 2, values.length);
-		} else {
+			stageTemplate = values[selectionCriteriaApplicantLanguageIndex];
 			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 1, values.length);
+		} else {
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex, values.length);
 		}
 
 		const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
@@ -191,6 +193,8 @@ export class JobPostImportService {
 				experience_level: selectionCriteriaApplicantExperienceLevel || false,
 				gender: selectionCriteriaApplicantGender || false,
 				language: selectionCriteriaApplicantLanguage || false,
+				sector: selectionCriteriaSector || false,
+				functional_area: selectionCriteriaFunctionalArea,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
