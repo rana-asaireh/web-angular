@@ -169,7 +169,7 @@ export class SettingsFormComponent implements OnInit {
 	canSeeCurrentProcessStage: DynamicInput = {
 		key: 'job_seeker_can_see_current_process_stage',
 		label: 'technical_settings.can_see_current_process_stage',
-		value: false,
+		value: true,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -1005,7 +1005,7 @@ export class SettingsFormComponent implements OnInit {
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage:
-					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
+					this.formGroup.value.job_seeker_can_see_current_process_stage || true,
 
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
