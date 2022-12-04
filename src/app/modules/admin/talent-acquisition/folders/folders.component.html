@@ -50,20 +50,24 @@
 			</ng-template>
 			<ng-template #itemTemplate>
 				<div class="d-flex flex-column p-3 mx-1 fs-12 text-left">
-					<span class="font-weight-bolder">{{
+					<span *ngIf="folder?.created_by?.full_name || folder?.created_by?.at" class="font-weight-bolder">{{
 						(folder?.created_by?.full_name
 							? 'talent_acquisition.created_by'
 							: 'talent_acquisition.created_at'
 						) | translate
 					}}</span>
 					<div class="text-black-50">
-						<span>{{ folder?.created_by?.full_name }}</span>
-						<span>
+						<span *ngIf="folder?.created_by?.full_name">{{ folder?.created_by?.full_name }}</span>
+						<span *ngIf="folder?.created_by?.full_name">
 							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
-							{{ folder?.created_by?.at | localizedDate: 'd MMM, y  h:mm:ss a ' }}</span
+						</span>
+						<span *ngIf="folder?.created_by?.at">
+							{{ folder?.created_by?.at | localizedDate: 'd MMM, y  h:mm:ss a' }}</span
 						>
 					</div>
-					<span class="font-weight-bolder mt-2"
+					<span
+						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
+						class="font-weight-bolder mt-2"
 						>{{
 							(folder?.updated_by?.full_name
 								? 'talent_acquisition.last_modified_by'
@@ -72,10 +76,12 @@
 						}}
 					</span>
 					<div class="text-black-50">
-						<span>{{ folder?.updated_by?.full_name }}</span>
-						<span>
+						<span *ngIf="folder?.updated_by?.full_name">{{ folder?.updated_by?.full_name }}</span>
+						<span *ngIf="folder?.updated_by?.full_name">
 							{{ (folder?.updated_by?.full_name ? 'others.on' : '') | translate }}
-							{{ folder?.updated_by?.at | localizedDate: 'd MMM, y  h:mm:ss a ' }}</span
+						</span>
+						<span *ngIf="folder?.updated_by?.at">
+							{{ folder?.updated_by?.at | localizedDate: 'd MMM, y  h:mm:ss a' }}</span
 						>
 					</div>
 				</div>
