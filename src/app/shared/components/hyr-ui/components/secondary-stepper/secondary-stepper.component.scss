@@ -11,8 +11,8 @@
 	width: 18px;
 	background-color: inherit;
 	border: inherit;
-	right: -5%;
-	clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
+	border-width: 0 1px 1px 0;
+	right: -6%;
 	transform: rotate(-45deg);
 	border-radius: 0;
 	z-index: 10;
@@ -23,9 +23,10 @@
 		display: none;
 	}
 }
-.left-arrow {
-	z-index: 11;
-}
-.right-arrow {
-	right: 0%;
+:host-context([dir='rtl']) {
+	.triangle {
+		right: inherit;
+		left: -6%;
+		transform: rotate(135deg);
+	}
 }

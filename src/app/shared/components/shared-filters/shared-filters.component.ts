@@ -28,6 +28,7 @@ export class SharedFiltersComponent implements OnInit {
 	@Input() searchLabel = '';
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
+	@Input() functionProvided = false;
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
@@ -72,13 +73,17 @@ export class SharedFiltersComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.activatedRoute.queryParams.subscribe(param => {
-			if (param.status) {
-				this.filterInput.value = param.status;
-			} else {
-				this.filterInput.value = 'active';
-			}
-		});
+		if (!this.functionProvided) {
+			this.activatedRoute.queryParams.subscribe(param => {
+				console.log(param);
+				if (param.status) {
+					this.filterInput.value = param.status;
+				} else {
+					this.filterInput.value = 'active';
+				}
+				this.filterInput = { ...this.filterInput };
+			});
+		}
 		this.addFormInputs();
 		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
 			item.value = `settings.admin.status.${item.key}`;
@@ -125,6 +130,9 @@ export class SharedFiltersComponent implements OnInit {
 	}
 
 	dropdownChanged($event: any): void {
+		if (this.functionProvided) {
+			return this.onSubmit();
+		}
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
 			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id },

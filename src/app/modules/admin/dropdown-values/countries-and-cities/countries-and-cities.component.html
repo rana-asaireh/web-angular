@@ -1,143 +1,202 @@
 <div class="w-100 h-100">
-	<div class="row">
-		<div class="col-sm-12 col-md-4 pr-md-0">
-			<div class="p-3 border-bottom-primary page-heading-bg-color mb-2">
-				<div class="d-flex flex-column justify-content-between">
-					<div
-						class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between mb-3 border-bottom pb-2"
-					>
-						<h5>
-							{{ 'settings.dropdown_values.country' | translate }}
-						</h5>
-						<hyr-button
-							label="settings.dropdown_values.create_new"
-							(clicked)="createNewCountry()"
-							*ngIf="canCreateCountry && !isUniversity"
-						>
-						</hyr-button>
-					</div>
-
-					<hyr-shared-filters
-						class="mr-1"
-						(formSubmitted)="submitCountriesSearch($event)"
-						[filter]="countriesSelectedFilter"
-					></hyr-shared-filters>
-				</div>
-			</div>
-			<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
-				<div class="d-flex flex-wrap align-items-start">
-					<div
-						*ngFor="let country of countriesList.docs; index as i"
-						class="w-100 bg-white cursor-pointer d-flex justify-content-between align-items-center list-card p-3 mb-2"
-						[ngClass]="{ selected: country._id === selectedCountry?._id }"
-						(click)="selectCountry(country)"
-					>
-						<div>{{ country[type] }}</div>
-						<div
-							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
-						>
-							<hyr-button
-								type="btn-outline-primary"
-								(click)="onEditCountry(country)"
-								*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
-								icon=" create"
+	<div class="row flex-wrap">
+		<hyr-primary-card-wrapper class="col-12 col-md-6 pr-md-0 mt-3" [showHeader]="false" [withPadding]="false">
+			<ng-template #itemTemplate>
+				<div>
+					<div class="p-3 border-bottom-primary page-heading-bg-color mb-2">
+						<div class="d-flex flex-column justify-content-between">
+							<div
+								class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between"
 							>
-							</hyr-button>
-							<hyr-button
-								type="btn-outline-primary"
-								(click)="onDeleteCountry(country)"
-								*ngIf="country[type + '_enabled'] && canDeleteCountry && !isUniversity"
-								icon="delete"
+								<h5>
+									{{ 'settings.dropdown_values.country' | translate }}
+								</h5>
+								<hyr-button
+									label="settings.dropdown_values.create_new"
+									(clicked)="createNewCountry()"
+									*ngIf="canCreateCountry && !isUniversity"
+								>
+								</hyr-button>
+							</div>
+							<!-- (resetSearch)="reset($event)" -->
+							<div
+								class="d-flex flex-wrap flex-lg-nowrap align-items-end gap-3 justify-content-between no-gutters"
 							>
-							</hyr-button>
-							<hyr-button
-								type="btn-outline-primary"
-								(click)="onDeleteCountry(country)"
-								*ngIf="!country[type + '_enabled'] && canDeleteCountry"
-								icon="restore"
-							>
-							</hyr-button>
+								<div class="col-12 col-xl-7">
+									<hyr-search-input
+										[canShowSearch]="true"
+										[functionProvided]="true"
+										(TermUpdated)="submitCountriesSearch($event)"
+									></hyr-search-input>
+								</div>
+								<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
+									<hyr-shared-filters
+										(formSubmitted)="submitCountriesSearch($event)"
+										[filter]="countriesSelectedFilter"
+										[functionProvided]="true"
+									></hyr-shared-filters>
+								</div>
+							</div>
+							<span class="text-left mt-3 text-black-50">{{
+								'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
+							}}</span>
 						</div>
 					</div>
-				</div>
-				<hyr-pagination
-					*ngIf="countriesList && countriesList.totalPages > 1"
-					(valueChange)="changeCountriesPage($event)"
-					[page]="countriesPagination.page"
-					[collectionSize]="countriesPagination.collectionSize"
-					[pageSize]="countriesPagination.pageSize"
-					class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
-					[maxSize]="2"
-				></hyr-pagination>
-			</div>
-		</div>
-		<div class="col-sm-12 col-md-8" *ngIf="selectedCountry">
-			<div class="p-3 page-heading-bg-color border-bottom-primary mb-2">
-				<div class="d-flex flex-column justify-content-between">
-					<div
-						class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between mb-3 pb-2 border-bottom"
-					>
-						<h5>
-							{{
-								(isUniversity ? 'settings.dropdown_values.university' : 'settings.dropdown_values.city')
-									| translate
-							}}
-						</h5>
-						<hyr-button
-							label="settings.dropdown_values.create_new"
-							(clicked)="createNewCity()"
-							*ngIf="isUniversity ? canCreateUniversity : canCreateCity"
-						>
-						</hyr-button>
-					</div>
+					<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
+						<div class="d-flex flex-wrap align-items-start">
+							<div
+								*ngFor="let country of countriesList.docs; index as i"
+								class="w-100 bg-white cursor-pointer d-flex justify-content-between align-items-center list-card p-3 border-top flex-wrap"
+								[ngClass]="{ selected: country._id === selectedCountry?._id }"
+								(click)="selectCountry(country)"
+							>
+								<div>{{ country[type] }}</div>
+								<div
+									class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start gap-1"
+								>
+									<hyr-button
+										type="btn-outline-dark"
+										(click)="onEditCountry(country)"
+										*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
+										icon="ri-pencil-fill"
+									>
+									</hyr-button>
+									<hyr-button
+										type="btn-outline-danger"
+										icon="ri-delete-bin-line"
+										(click)="onDeleteCountry(country)"
+										*ngIf="country[type + '_enabled'] && canDeleteCountry && !isUniversity"
+									>
+									</hyr-button>
+									<hyr-button
+										type="btn-outline-danger"
+										(click)="onDeleteCountry(country)"
+										*ngIf="!country[type + '_enabled'] && canDeleteCountry"
+										icon="ri-history-fill"
+									>
+									</hyr-button>
+								</div>
+							</div>
+						</div>
 
-					<hyr-shared-filters
-						class="mr-1"
-						(formSubmitted)="submitCitiesSearch($event)"
-						[filter]="citiesSelectedFilter"
-					></hyr-shared-filters>
-				</div>
-			</div>
-			<div *ngIf="citiesList && citiesList.docs && citiesList.docs.length">
-				<div
-					class="d-flex w-100 align-items-center justify-content-between city-item p-3 mb-2 rounded bg-white"
-					*ngFor="let city of citiesList.docs; index as i"
-				>
-					<div>{{ city[type] }}</div>
-					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-						<hyr-button
-							type="btn-outline-primary"
-							*ngIf="city[type + '_enabled'] && (isUniversity ? canUpdateUniversity : canUpdateCity)"
-							(clicked)="onEditCity(city)"
-							icon="create"
-						>
-						</hyr-button>
-						<hyr-button
-							type="btn-outline-primary"
-							*ngIf="city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
-							(clicked)="onDeleteCity(city)"
-							icon="delete"
-						>
-						</hyr-button>
-						<hyr-button
-							type="btn-outline-primary"
-							(clicked)="onDeleteCity(city)"
-							*ngIf="!city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
-							icon="restore"
-						>
-						</hyr-button>
+						<hyr-pagination
+							*ngIf="countriesList && countriesList.totalPages > 1"
+							(valueChange)="changeCountriesPage($event)"
+							[page]="countriesPagination.page"
+							[collectionSize]="countriesPagination.collectionSize"
+							[pageSize]="countriesPagination.pageSize"
+							class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
+							[maxSize]="2"
+						></hyr-pagination>
 					</div>
 				</div>
-				<hyr-pagination
-					*ngIf="citiesList.totalPages > 1"
-					(valueChange)="changeCitiesPage($event)"
-					[page]="citiesPagination.page"
-					[collectionSize]="citiesPagination.collectionSize"
-					[pageSize]="citiesPagination.pageSize"
-					class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
-					[maxSize]="2"
-				></hyr-pagination>
-			</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+		<div class="col-12 col-md-6 mt-n1" *ngIf="selectedCountry">
+			<hyr-primary-card-wrapper
+				class="col-sm-12 col-md-6 pr-md-0 mt-3"
+				[showHeader]="false"
+				[withPadding]="false"
+			>
+				<ng-template #itemTemplate>
+					<div class="p-3 page-heading-bg-color border-bottom-primary mb-2">
+						<div class="d-flex flex-column justify-content-between">
+							<div
+								class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between"
+							>
+								<h5>
+									{{
+										(isUniversity
+											? 'settings.dropdown_values.university'
+											: 'settings.dropdown_values.city'
+										) | translate
+									}}
+								</h5>
+								<hyr-button
+									label="settings.dropdown_values.create_new"
+									(clicked)="createNewCity()"
+									*ngIf="isUniversity ? canCreateUniversity : canCreateCity"
+								>
+								</hyr-button>
+							</div>
+							<div
+								class="d-flex flex-wrap flex-lg-nowrap align-items-end gap-3 justify-content-between no-gutters"
+							>
+								<div class="col-12 col-xl-7">
+									<hyr-search-input
+										[canShowSearch]="true"
+										[functionProvided]="true"
+										(TermUpdated)="submitCitiesSearch($event)"
+									></hyr-search-input>
+								</div>
+								<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
+									<hyr-shared-filters
+										(formSubmitted)="submitCitiesSearch($event)"
+										[filter]="citiesSelectedFilter"
+										[functionProvided]="true"
+									></hyr-shared-filters>
+								</div>
+							</div>
+							<span class="text-left mt-3 text-black-50">{{
+								'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
+							}}</span>
+						</div>
+					</div>
+					<div
+						class="d-flex flex-wrap px-3 row-gap-1 pb-3 no-gutters"
+						*ngIf="citiesList && citiesList.docs && citiesList.docs.length"
+					>
+						<div class="col-12 col-md-6 pr-2" *ngFor="let city of citiesList.docs; index as i">
+							<div
+								class="d-flex align-items-center bg-primary-100 justify-content-between px-3 py-2 rounded"
+							>
+								<div>{{ city[type] }}</div>
+								<div class="d-flex gap-1">
+									<hyr-button
+										type="btn-outline-dark"
+										*ngIf="
+											city[type + '_enabled'] &&
+											(isUniversity ? canUpdateUniversity : canUpdateCity)
+										"
+										(clicked)="onEditCity(city)"
+										icon="ri-pencil-fill"
+									>
+									</hyr-button>
+									<hyr-button
+										type="btn-outline-danger"
+										*ngIf="
+											city[type + '_enabled'] &&
+											(isUniversity ? canDeleteUniversity : canDeleteCity)
+										"
+										(clicked)="onDeleteCity(city)"
+										icon="ri-delete-bin-line"
+									>
+									</hyr-button>
+									<hyr-button
+										type="btn-outline-primary"
+										(clicked)="onDeleteCity(city)"
+										*ngIf="
+											!city[type + '_enabled'] &&
+											(isUniversity ? canDeleteUniversity : canDeleteCity)
+										"
+										icon="restore"
+									>
+									</hyr-button>
+								</div>
+							</div>
+						</div>
+						<hyr-pagination
+							*ngIf="citiesList.totalPages > 1"
+							(valueChange)="changeCitiesPage($event)"
+							[page]="citiesPagination.page"
+							[collectionSize]="citiesPagination.collectionSize"
+							[pageSize]="citiesPagination.pageSize"
+							class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
+							[maxSize]="2"
+						></hyr-pagination>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 	</div>
 </div>

@@ -1,0 +1,11 @@
+<div class="py-2" *ngIf="names.length">
+	<span class="d-flex flex-wrap">
+		<span
+			class="name-container text-capitalize py-1 px-2 mr-1"
+			[ngClass]="[background, size]"
+			*ngFor="let name of names"
+		>
+			{{ name?.full_name || name }}
+		</span>
+	</span>
+</div>

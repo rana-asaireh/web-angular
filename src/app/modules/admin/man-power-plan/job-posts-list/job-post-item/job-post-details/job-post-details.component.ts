@@ -26,7 +26,11 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 		if (changes.jobPost) {
 			this.getStatus();
 		}
-		if (changes.userOrgStructures && this.jobPost.basic_details.org_structure) {
+		if (
+			(changes.userOrgStructures || this.userOrgStructures) &&
+			changes.jobPost.currentValue.basic_details.org_structure
+		) {
+			this.levels = [];
 			const jobPostOrgStructure = this.userOrgStructures.find(
 				org => this.jobPost.basic_details.org_structure._id === org._id,
 			);
@@ -36,6 +40,8 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 				}
 				this.addSelectedUnits();
 			}
+		} else {
+			this.levels = [];
 		}
 	}
 	getStatus(): void {

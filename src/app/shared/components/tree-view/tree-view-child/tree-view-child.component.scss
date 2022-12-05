@@ -1,13 +1,143 @@
-// @import 'src/app/styles/variables';
 // @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
-// .item-container {
-// 	min-height: 80px;
-// 	background-color: $body-bg;
-// }
+.item-container {
+	min-height: 80px;
+	background-color: #f4f7fc;
+}
 
 // @include media-breakpoint-up('md') {
 // 	.item-container {
 // 		min-width: 300px;
 // 	}
 // }
+#mz > li:last-child > div > ul:last-child {
+	display: none !important;
+}
+
+.tree {
+	--spacing: 2rem;
+	--radius: 10px;
+}
+.tree li {
+	display: block;
+	position: relative;
+	padding-left: calc(2 * var(--spacing) - var(--radius) + 3px);
+}
+
+.tree ul {
+	margin-left: calc(var(--radius) - var(--spacing));
+	padding-left: 0;
+}
+
+.tree ul li {
+	border-left: 2px solid var(--primary);
+}
+
+.tree ul li:last-child {
+	border-color: transparent;
+}
+.tree ul li::before {
+	content: '';
+	display: block;
+	position: absolute;
+	top: calc(var(--spacing) / -30s);
+	left: -2px;
+	width: calc(var(--spacing) + 13px);
+	height: calc(var(--spacing) - 6px);
+	border: solid var(--primary);
+	border-width: 0 0 2px 2px;
+	border-bottom-left-radius: 10px;
+}
+
+.tree ul li::after {
+	content: '';
+	display: block;
+	position: absolute;
+	top: 21px;
+	left: 42px;
+	background-color: var(--primary);
+	width: 8px;
+	height: 8px;
+	border-radius: 100%;
+}
+
+.bla {
+	border-left: 2px solid var(--primary);
+
+	margin-left: calc(var(--radius) - var(--spacing));
+}
+.buttonmz {
+	left: -21px;
+	z-index: 2;
+}
+.buttonmz::before {
+	position: absolute;
+	content: '';
+	width: 2px;
+	height: 14px;
+	background-color: white;
+	top: -14px;
+	left: 19px;
+}
+:host-context([dir='rtl']) {
+	.buttonmz {
+		right: -21px;
+		z-index: 2;
+	}
+	.buttonmz::before {
+		position: absolute;
+		content: '';
+		width: 2px;
+		height: 14px;
+		background-color: white;
+		top: -14px;
+		right: 19px;
+	}
+	.tree ul li::before {
+		content: '';
+		display: block;
+		position: absolute;
+		top: calc(var(--spacing) / -30s);
+		right: -2px;
+		width: calc(var(--spacing) + 13px);
+		height: calc(var(--spacing) - 6px);
+		border: solid var(--primary);
+		border-width: 0 2px 2px 0;
+		border-bottom-right-radius: 10px;
+		border-bottom-left-radius: 0 !important;
+	}
+
+	.tree ul li::after {
+		content: '';
+		display: block;
+		position: absolute;
+		top: 21px;
+		right: 42px;
+		background-color: var(--primary);
+		width: 8px;
+		height: 8px;
+		border-radius: 100%;
+	}
+	.tree li {
+		padding-right: calc(2 * var(--spacing) - var(--radius) + 3px);
+		padding-left: 0 !important;
+	}
+	.tree ul {
+		margin-right: calc(var(--radius) - var(--spacing));
+		padding-right: 0;
+	}
+	.tree ul li {
+		border-right: 2px solid var(--primary);
+		border-left: 0 !important;
+	}
+
+	.bla {
+		border-left: 0px !important;
+		border-right: 2px solid var(--primary);
+
+		margin-right: calc(var(--radius) - var(--spacing));
+	}
+	.tree ul li:last-child {
+		border-color: transparent !important;
+	}
+}

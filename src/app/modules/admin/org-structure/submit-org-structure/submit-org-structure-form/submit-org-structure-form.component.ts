@@ -173,6 +173,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				icon: 'upload_file',
 				showPreviewContainer: true,
+				fileUploadType: 'with-button',
 			},
 		};
 		if (patchValue) {

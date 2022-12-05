@@ -30,8 +30,10 @@ export class SearchInputComponent implements OnChanges {
 	searchInputValue = '';
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
+	@Input() functionProvided = false;
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
+	@Output() TermUpdated = new EventEmitter();
 
 	constructor(private filtersV2Service: FiltersV2Service) {}
 
@@ -39,6 +41,9 @@ export class SearchInputComponent implements OnChanges {
 		this.searchInputFormGroup.get(JOB_POST_GENERAL.TERM)?.patchValue(this.filtersV2Service.setSearchInputValue());
 	}
 	searchSubmit(event: FormGroup): void {
+		if (this.functionProvided) {
+			return this.TermUpdated.emit({ term: event?.value?.term });
+		}
 		if (!this.searchInputValue || this.searchInputValue === '') {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}

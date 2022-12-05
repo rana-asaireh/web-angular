@@ -1,27 +1,21 @@
-<div class="d-flex align-items-center overflow-x-auto smooth-scroll hidden-scroll" id="main-nav">
-	<div class="position-absolute mx-2 fs-14 left-arrow" *ngIf="showMainScrollArrows && showMainLeftScrollArrows">
-		<hyr-button (clicked)="scrollToLeft()" icon="ri-arrow-left-s-line" type="btn-light"> </hyr-button>
-	</div>
-
-	<div class="d-flex">
-		<div
-			[ngClass]="{ 'last-step': steps && index === steps.length - 1, 'border-left-0': index !== 0 }"
-			class="steps d-flex align-items-center justify-content-start position-relative border bg-white"
-			*ngFor="let step of steps; let index = index"
-		>
-			<span class="py-3 px-4 fs-18 font-weight-bolder">{{ index + 1 }}</span>
-			<div class="d-flex flex-column py-2">
-				<span class="fs-10 text-color">{{ title | translate }}</span>
-				<span class="fs-12 font-weight-bold">{{ step.name }}</span>
-			</div>
-			<span class="triangle position-absolute"></span>
-		</div>
-	</div>
-
+<div class="d-flex align-items-center flex-wrap row-gap-1">
 	<div
-		class="position-absolute arrow-container mx-2 fs-14 right-arrow"
-		*ngIf="showMainScrollArrows && showMainRightScrollArrows"
+		[ngClass]="{
+			'last-step': steps && index === steps.length - 1,
+			'bg-primary text-white': index === highlightedStep,
+			'cursor-pointer': clickable && index <= clickableUpToIndex
+		}"
+		class="steps d-flex align-items-center justify-content-start position-relative border bg-body"
+		*ngFor="let step of steps; let index = index"
+		(click)="clickable && index <= clickableUpToIndex && setActiveStep(step, index)"
 	>
-		<hyr-button (clicked)="scrollToRight()" icon="ri-arrow-right-s-line" type="btn-light"> </hyr-button>
+		<span class="py-3 pl-4 pr-3 fs-18 font-weight-bolder">{{ index + 1 }}</span>
+		<div class="d-flex flex-column py-2">
+			<span class="fs-12 text-left" [ngClass]="index === highlightedStep ? 'text-white' : 'text-color'">{{
+				title | translate
+			}}</span>
+			<span class="fs-14 font-weight-bold">{{ step.name }}</span>
+		</div>
+		<span class="triangle position-absolute"></span>
 	</div>
 </div>

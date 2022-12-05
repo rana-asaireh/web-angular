@@ -1,0 +1,21 @@
+<div class="w-100">
+	<ng-container *ngIf="hideProfile">
+		<div class="d-flex gap-2 py-2 text-left">
+			<div class="d-flex flex-column border p-2 rounded logo-container justify-content-center">
+				<hyr-logo [logoUrl]="orgItem?.logo" [clickable]="false"></hyr-logo>
+			</div>
+			<div class="w-100">
+				<h5 class="w-100 fs-16 text-headings m-0 mb-1">{{ orgItem?.name }}</h5>
+				<span class="fs-14 text-gray-light2">Total No. of levels: {{ orgItem?.levels?.length }}</span>
+			</div>
+		</div>
+	</ng-container>
+	<hyr-secondary-stepper
+		[steps]="steps"
+		title="talent_acquisition.level"
+		[highlightedStep]="highlightedStep"
+		[clickable]="clickable"
+		(stepSelected)="stepSelected.emit($event)"
+		[clickableUpToIndex]="clickableUpToIndex"
+	></hyr-secondary-stepper>
+</div>

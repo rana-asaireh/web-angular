@@ -28,11 +28,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 	citiesPagination: Pagination = getPaginationInitials();
 	citiesList: CitiesList | null = null;
 	countrySearchQuery: any = {
-		name: '',
 		status: 'Active',
 	};
 	citySearchQuery: any = {
-		name: '',
 		status: 'Active',
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
@@ -108,9 +106,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 
-	submitCountriesSearch({ query, filter }: any): void {
-		this.countrySearchQuery.name = query;
-		this.countrySearchQuery.status = filter;
+	submitCountriesSearch({ term, status }: any): void {
+		if (term) {
+			this.countrySearchQuery.name = term;
+		}
+		if (status) {
+			this.countrySearchQuery.status = status;
+		}
 		this.countriesPagination.page = 1;
 		this.loadCountries();
 	}
@@ -170,9 +172,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 		}
 	}
-	submitCitiesSearch({ query, filter }: any): void {
-		this.citySearchQuery.name = query;
-		this.citySearchQuery.status = filter;
+	submitCitiesSearch({ term, status }: any): void {
+		if (term) {
+			this.citySearchQuery.name = term;
+		}
+		if (status) {
+			this.citySearchQuery.status = status;
+		}
 		this.citiesPagination.pageSize = 1;
 		this.loadCountyCities();
 	}
