@@ -8,9 +8,15 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AcquisitionStatisticsComponent } from './dashboard-wrapper/acquisition-statistics/acquisition-statistics.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { JobDetailsComponent } from './dashboard-wrapper/job-details/job-details.component';
 
 @NgModule({
-	declarations: [DashboardWrapperComponent, AdvancedSearchComponent, AcquisitionStatisticsComponent],
+	declarations: [
+		DashboardWrapperComponent,
+		AdvancedSearchComponent,
+		AcquisitionStatisticsComponent,
+		JobDetailsComponent,
+	],
 	imports: [
 		CommonModule,
 		DashboardRoutingModule,

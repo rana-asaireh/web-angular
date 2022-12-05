@@ -1,0 +1,28 @@
+<div class="page-head">
+	{{ title | translate }}
+	<div class="d-flex align-items-center">
+		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="searchInput"></hyr-dynamic-input-painter>
+		<hyr-button icon="close" (clicked)="modal.close()"></hyr-button>
+	</div>
+</div>
+<div class="p-3">
+	<table class="w-100">
+		<thead class="w-100 border-bottom border-primary">
+			<tr>
+				<th *ngFor="let column of columns" class="column-header text-center p-3 text-headings">
+					{{ column }}
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let currentRowArray of rows">
+				<td class="p-3 text-center" *ngFor="let row of currentRowArray">
+					<span *ngIf="!row.isButton"> {{ row }}</span>
+					<div *ngIf="row.isButton" class="d-flex justify-content-center">
+						<hyr-button class="border" [icon]="row.icon"></hyr-button>
+					</div>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
