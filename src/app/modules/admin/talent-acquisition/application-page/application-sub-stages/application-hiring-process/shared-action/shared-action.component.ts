@@ -48,7 +48,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
-	hiringManagersMap: { [key: string]: string } = {};
+	hiringManagersList: string[] = [];
 	activeInterview: InterviewGETModel | undefined;
 	evaluationResults: EvaluationResult[] = [];
 	sharedWithHiringManager: any[] = [];
@@ -84,6 +84,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		this.getActiveLayout();
 		this.checkIfReasonRequired();
 		this.getStageToView();
+		this.getHiringManagers(this.jobPost);
 	}
 
 	getStageToView(): void {
@@ -123,23 +124,14 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getHiringManagers(jobPost: JobPostGETModel): boolean {
+	getHiringManagers(jobPost: JobPostGETModel): void {
 		jobPost.basic_details?.hiring_managers?.forEach(hiringManagers => {
 			hiringManagers.admins.forEach((admin: Admin) => {
 				if (admin.can_receive_applicant) {
-					this.hiringManagersMap[admin._id] = this.fullNamePipe.transform(admin);
+					this.hiringManagersList.push(this.fullNamePipe.transform(admin));
 				}
 			});
 		});
-		if (!Object.keys(this.hiringManagersMap).length) {
-			return false;
-		} else {
-			return true;
-		}
-	}
-
-	getHiringManagerString(): string {
-		return Object.values(this.hiringManagersMap).join(', ');
 	}
 
 	isCurrentUserAHiringManagerAtThisJobPost(): boolean {
