@@ -392,6 +392,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
 				}
