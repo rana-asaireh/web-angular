@@ -16,7 +16,12 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	EVALUATION_FORM_QUESTION_TYPES,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
+import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -29,6 +34,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	criteriaFormsList = { name: '', categories: [] as any };
 	@Input() action = 'create';
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
+	@Input() evaluationFormScore = 100;
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -47,6 +53,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		private convertScore: ConvertScorePipe,
 	) {
 		this.criteriaNamesList = [];
 	}
@@ -147,7 +154,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
 		});
 
-		if (totalCount === 100) {
+		if (totalCount === this.evaluationFormScore) {
 			return {
 				name: this.formGroup.value.evaluationName,
 				categories: criteriaListArray.map((criteriaForm: any) => {
@@ -203,10 +210,12 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			).length;
 
-			if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
+			if (!numberOfFreeQuestions && totalInnerWeight !== this.evaluationFormScore && !allQuestionsAreYesNo) {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
+					this.translate.instant('settings.evaluation_form.inner_weights_should_equal', {
+						score: this.evaluationFormScore,
+					}),
 					{
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
@@ -261,7 +270,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			}
 			if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
 				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
+					this.translate.instant('settings.evaluation_form.total_category_weight_should_equal', {
+						score: this.evaluationFormScore,
+					}),
 					{
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
@@ -279,7 +290,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		}
 		if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
 			this.toastService.show(
-				this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
+				this.translate.instant('settings.evaluation_form.total_category_weight_should_equal', {
+					score: this.evaluationFormScore,
+				}),
 				{
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -290,13 +303,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
 			return;
 		}
-		const categories = this.generateEvaluationFormPayload().categories;
-		categories.forEach((category: Category, index: number) => {
-			category._id = index + '';
-			category.criteria.forEach((criterea: Criterion, criIndex: number) => {
-				criterea._id = index + '_' + criIndex;
-			});
-		});
+		const categories = this.prepareCategoriesForPreview();
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
@@ -305,7 +312,47 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		});
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
-		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;
+		modal.componentInstance.markingCriteria = this.prepareMarkingCriteriaForPreview(
+			this.formGroup.value.evaluation_marking_criteria,
+		);
+		console.log(this.formGroup.value.evaluation_marking_criteria);
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
+	}
+
+	prepareCategoriesForPreview(): Category {
+		let fullScore: number;
+		let currentScore: number;
+		if (this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE) {
+			fullScore = 100;
+			currentScore = this.evaluationFormScore;
+		}
+		const categories = this.generateEvaluationFormPayload().categories;
+		categories.forEach((category: Category, index: number) => {
+			category._id = index + '';
+			category.weight = this.convertScore.transform(category.weight, fullScore, currentScore);
+			category.criteria.forEach((criterea: Criterion, criIndex: number) => {
+				criterea._id = index + '_' + criIndex;
+				criterea.weight = this.convertScore.transform(criterea.weight, fullScore, currentScore);
+			});
+		});
+
+		return categories;
+	}
+
+	prepareMarkingCriteriaForPreview(
+		evaluationMarkingCriteria: EvaluationMarkingCriterion[],
+	): EvaluationMarkingCriterion[] {
+		let fullScore: number;
+		let currentScore: number;
+		if (this.evaluationFormScore !== DEFAULT_EVALUATION_FORM_SCORE) {
+			fullScore = 100;
+			currentScore = this.evaluationFormScore;
+		}
+		return evaluationMarkingCriteria.map(markingCriteria => {
+			return {
+				...markingCriteria,
+				value: this.convertScore.transform(markingCriteria.value, fullScore, currentScore),
+			};
+		});
 	}
 }

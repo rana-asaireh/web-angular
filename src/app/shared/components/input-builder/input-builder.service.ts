@@ -12,7 +12,7 @@ export class InputBuilderService {
 	constructor() {}
 
 	formatPayLoad(formGroup: FormGroup, inputData: DynamicInput | null = null): DynamicInput {
-		const formValues = formGroup.value;
+		const formValues = formGroup.getRawValue();
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: inputData?.key

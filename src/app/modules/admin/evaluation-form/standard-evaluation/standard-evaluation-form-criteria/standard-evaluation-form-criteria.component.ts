@@ -9,6 +9,7 @@ import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/c
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -23,6 +24,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() index = 0;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Input() canSkipQuestion!: boolean;
+	@Input() evaluationFormScore!: number;
 	@Output() criterionValueChanged = new EventEmitter<any>();
 	@Output() freeQuestionNameChanged = new EventEmitter<any>();
 	isFreeQuestion = false;
@@ -31,7 +33,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	criterionName!: InputBase<string>;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(private inputsGeneratorService: InputsGeneratorService, private convertScore: ConvertScorePipe) {}
 
 	ngOnInit(): void {
 		this.isFreeQuestion = this.criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
@@ -117,7 +119,10 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			values = this.markingCriteria.map(markingCriterion => {
 				return {
 					value: markingCriterion.value,
-					label: `${markingCriterion.value}% ` + markingCriterion.name,
+					label:
+						this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
+						(this.evaluationFormScore === 100 ? ' % ' : ' ') +
+						markingCriterion.name,
 				};
 			});
 		}
@@ -133,7 +138,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	skipCheckboxUpdated(event: any): void {
 		const displayNameForm = this.form.get('display_name_' + this.criterion._id);
 		const valueForm = this.form.get(this.criterion._id);
-		!event.event.control.value
+		!event.event?.control?.value
 			? (displayNameForm?.setValidators(Validators.required), valueForm?.setValidators(Validators.required))
 			: (displayNameForm?.clearValidators(), valueForm?.clearValidators());
 
