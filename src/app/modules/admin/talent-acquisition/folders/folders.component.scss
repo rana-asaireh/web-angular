@@ -9,27 +9,29 @@
 	height: 5px;
 	position: relative;
 	margin-left: -0.5px;
-}
-.folder-head::before {
-	content: '';
-	clip-path: polygon(75% 0, 100% 100%, 100% 100%, 0 100%, 0 0);
-	position: absolute;
-	top: -6px;
-	width: 39px;
-	height: 8px;
-	background: var(--primary);
-	border-top-left-radius: 2px;
-	left: 0;
-	margin: 0;
-}
-.folder-head::after {
-	content: '';
-	position: absolute;
-	top: -5px;
-	width: 1px;
-	height: 8px;
-	background: var(--primary);
-	left: 0px;
-	margin: 0;
-	border-top-left-radius: 1px;
+
+	&::before {
+		content: '';
+		clip-path: polygon(75% 0, 100% 100%, 100% 100%, 0 100%, 0 0);
+		position: absolute;
+		top: -6px;
+		left: 0;
+		width: 39px;
+		height: 8px;
+		background: var(--primary);
+		border-top-left-radius: 2px;
+		margin: 0;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: -5px;
+		left: 0;
+		width: 1px;
+		height: 8px;
+		background: var(--primary);
+		margin: 0;
+		border-top-left-radius: 1px;
+	}
 }

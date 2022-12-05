@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { buttonSize, buttonType } from '@shared/models/button.model';
+import { buttonBlockOn, buttonSize, buttonType } from '@shared/models/button.model';
 @Component({
 	selector: 'hyr-button',
 	templateUrl: './button.component.html',
@@ -17,7 +17,7 @@ export class ButtonComponent {
 	@Input() hideLabelOn = '';
 	@Input() isIconBold = false;
 	@Input() buttonType = 'button';
-	@Input() blockOn = '';
+	@Input() blockOn: buttonBlockOn = 'none';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

@@ -5,30 +5,29 @@
 				label="talent_acquisition.create_new"
 				icon="ri-add-circle-fill"
 				size="btn-lg"
+				blockOn="lg"
 				(clicked)="openCreateNewFolder()"
 				*ngIf="canCreate"
-				blockOn="lg"
 			>
 			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
 <hyr-spinner *ngIf="!folderList"></hyr-spinner>
-<div *ngIf="folderList" class="row" style="margin-left: -7px; margin-right: -11px">
-	<div
-		class="p-2 col-12 col-md-6 col-lg-4 col-xl-3"
-		[class.bg-body]="selectedFolderId === folder._id"
-		*ngFor="let folder of folderList.docs"
-	>
+<div *ngIf="folderList" class="row no-gutters mx-n2">
+	<div class="p-2 col-md-6 col-lg-4 col-xl-3" *ngFor="let folder of folderList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="d-flex justify-content-between bg-white w-100">
+				<div class="d-flex justify-content-between w-100">
 					<div class="d-flex flex-column p-1">
 						<div>
 							<div class="folder-head rounded-top bg-primary"></div>
 							<div class="folder rounded-right rounded-bottom bg-primary"></div>
 						</div>
-						<a class="mb-0 mt-4 text-body font-weight-bolder fs-18" [routerLink]="'./' + folder._id">
+						<a
+							class="mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							[routerLink]="'./' + folder._id"
+						>
 							{{ folder.name }}
 						</a>
 					</div>
@@ -36,12 +35,14 @@
 						<hyr-button
 							type="btn-outline-dark"
 							icon="ri-pencil-fill"
+							size="btn-sm"
 							(clicked)="renameFolder(folder)"
 							*ngIf="canDelete"
 						></hyr-button>
 						<hyr-button
 							type="btn-outline-danger"
 							icon="ri-delete-bin-line"
+							size="btn-sm"
 							(clicked)="deleteFolder(folder)"
 							*ngIf="canUpdate"
 						></hyr-button>
@@ -99,7 +100,11 @@
 	></hyr-pagination>
 </div>
 <ng-template #createNewFolderModal>
-	<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmitNewFolder()">
+	<hyr-modal-wrapper
+		[modalSchema]="modalSchema"
+		(submitClicked)="onSubmitNewFolder()"
+		(closeButtonClicked)="closeCreateNewFolderPopup()"
+	>
 		<ng-template #itemTemplate>
 			<form [formGroup]="form">
 				<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>

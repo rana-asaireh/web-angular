@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { Folder } from '@shared/models/folder.model';
+import { Folder, FoldersList } from '@shared/models/folder.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
@@ -23,7 +23,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class FoldersComponent implements OnInit {
 	selectedFolderId = '';
 	form = new FormGroup({});
-	folderList: any;
+	folderList?: FoldersList;
 	editFolder = false;
 	folderToEditId = '';
 	createNewFolderModalReference: NgbModalRef | null = null;

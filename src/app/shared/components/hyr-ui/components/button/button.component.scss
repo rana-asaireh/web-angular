@@ -144,18 +144,16 @@ $types: primary, success, danger, warning, dark;
 		display: none;
 	}
 }
-@media (max-width: $sm) {
-	.w-sm-100 {
-		width: 100%;
-	}
-}
-@media (max-width: $md) {
-	.w-md-100 {
-		width: 100%;
-	}
-}
-@media (max-width: $lg) {
-	.w-lg-100 {
-		width: 100%;
+
+$break-points: (
+	sm: $sm,
+	md: $md,
+	lg: $lg,
+);
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.w-#{$name}-100 {
+			width: 100%;
+		}
 	}
 }
