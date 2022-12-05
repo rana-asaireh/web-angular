@@ -63,6 +63,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				key: 'org_structure',
 				label: 'org_structure',
+				placeholder: 'fields_list.org_structure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
