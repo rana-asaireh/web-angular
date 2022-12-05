@@ -431,6 +431,7 @@ export const apiPaths = {
 			teamFeeds: `${environment.apiPath}/job-applications/{applicationId}/team-feeds`,
 			applicantProfile: `${environment.apiPath}/job-seeker/profile/{id}`,
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
+			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',

@@ -549,6 +549,12 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	downloadProcessLogs(payload: any): Observable<{ file_key: string }> {
+		return this.http.post<{ file_key: string }>(apiPaths.admin.talentAcquisition.downloadProcessLogs, {
+			process_log: payload,
+		});
+	}
+
 	getApplicantAnalysis(jobId: string): Observable<any> {
 		const otherBars = [
 			this.MORE_ANALYSIS.REVIEWED_STAGES,

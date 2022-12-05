@@ -6,6 +6,10 @@ import { ProcessLogs } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
+import { isNotNullable } from '@shared/utilities/object';
+import { downloadFile } from '@shared/utilities/download-file';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -35,6 +39,66 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
 			this.logs.stages.reverse();
+		});
+	}
+	downloadProcessLogs(): void {
+		const formattedDate = new LocalizedDatePipe(this.translateService);
+		const processLogs: any = [];
+		this.logs.stages?.map(stage => {
+			const fullStageComment: string[] = [];
+			if (stage?.stage?.name === 'Applied') {
+				fullStageComment.push(
+					this.application.jobseeker.first_name,
+					this.application.jobseeker.last_name,
+					stage?.stage?.name,
+				);
+			} else {
+				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
+			}
+			if (this.lang === 'AR') {
+				fullStageComment.reverse();
+			}
+			const stageComment = {
+				action: fullStageComment.join(' '),
+				...(isNotNullable(stage?.at) && {
+					date: formattedDate.transform(yearMonthDay(stage.at), 'd MMM, y'),
+					time: formattedDate.transform(yearMonthDay(stage.at), 'h:mm a'),
+				}),
+				...(isNotNullable(stage?.by) && {
+					action_by:
+						stage?.stage?.name === 'Applied' ? '' : stage?.by?.first_name + ' ' + stage?.by?.last_name,
+				}),
+			};
+			processLogs.push(stageComment);
+			stage?.comments?.map(comment => {
+				const fullComment: string[] = [];
+				let filePath = '';
+				comment?.comment?.map(word => {
+					fullComment.push(this.translateService.instant(word));
+				});
+				if (this.lang === 'AR') {
+					fullComment.reverse();
+				}
+				if (comment?.reason) {
+					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
+				}
+				const payloadCommnet = {
+					action: fullComment.join(' '),
+					...(isNotNullable(comment?.at) && {
+						date: formattedDate.transform(yearMonthDay(comment.at), 'd MMM, y'),
+						time: formattedDate.transform(yearMonthDay(comment.at), 'h:mm a'),
+					}),
+					...(isNotNullable(comment?.reason) && { file: filePath }),
+					...(isNotNullable(comment?.by) && {
+						action_by: comment?.by?.first_name + ' ' + comment?.by?.last_name,
+					}),
+				};
+				processLogs.push(payloadCommnet);
+			});
+		});
+		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {
+			const fileName = data.file_key.split('_').splice(-1).join('_');
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
 		});
 	}
 }
