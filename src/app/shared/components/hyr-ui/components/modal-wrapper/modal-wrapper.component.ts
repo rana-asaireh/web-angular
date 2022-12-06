@@ -10,6 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class ModalWrapperComponent implements OnInit {
 	@Input() modalSchema!: ModalWrapper;
 	@Output() submitClicked = new EventEmitter();
+	@Output() closeButtonClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	@ContentChild('buttonsTemplate') buttonsTemplateRef!: TemplateRef<any>;
 

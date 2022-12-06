@@ -65,7 +65,7 @@
         "personal_information": "معلومات شخصية",
         "other_information": "معلومات أخرى",
         "uploaded_by": "تم الرفع بواسطة",
-        "created_by": "انشأ من قبل",
+        "created_by": "أنشئ من قبل",
         "junk": "غير مهم",
         "select": "يختار",
         "application_date": "تاريخ التقديم",
@@ -551,6 +551,9 @@
         "accept_reason" : "سبب الموافقة",
         "show_evaluation_form":"عرض استمارة التقييم",
         "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح ",
-        "view_uploaded_documents": "عرض الوثائق"
+        "view_uploaded_documents": "عرض الوثائق",
+        "last_modified_by":"آخر تعديل من قبل",
+        "created_at":"أنشئ في",
+        "last_modified_at":"آخر تعديل في"
     }
 }
