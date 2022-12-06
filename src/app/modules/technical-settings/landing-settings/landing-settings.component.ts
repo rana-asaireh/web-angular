@@ -46,12 +46,10 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				asButton: true,
-				buttonClasses: ' btn-primary ',
 				showPreviewContainer: false,
 				customValidator: (file: File): Observable<boolean> => {
 					return this.landingService.validateTranslationFile(file);
 				},
-				classes: 'w-100',
 			},
 		});
 	}
