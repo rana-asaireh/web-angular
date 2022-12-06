@@ -1,7 +1,14 @@
 <button
 	[type]="buttonType"
 	(click)="onClick($event)"
-	[ngClass]="[type, size, block ? 'w-100' : '', disabled ? 'disabled' : '', curve ? 'curve' : '']"
+	[ngClass]="[
+		type,
+		size,
+		block ? 'w-100' : '',
+		disabled ? 'disabled' : '',
+		curve ? 'curve' : '',
+		blockOn !== 'none' ? 'w-' + blockOn + '-100' : ''
+	]"
 	class="d-flex align-items-center justify-content-center btn"
 	[disabled]="disabled"
 >

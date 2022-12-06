@@ -238,7 +238,7 @@ export class TalentAcquisitionService {
 			.get(
 				`${apiPaths.admin.talentAcquisition.foldersList}
 				?${options.page ? 'page=' + options.page : ''}
-			    &${options.limit ? 'limit=' + options.limit : ''}`,
+			    &${options.limit ? 'limit=' + options.limit : ''}&${options.name ? 'name=' + options.name : ''}`,
 			)
 			.pipe(
 				map((data: any) => {
