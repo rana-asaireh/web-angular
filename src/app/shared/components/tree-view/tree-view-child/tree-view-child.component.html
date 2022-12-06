@@ -12,14 +12,16 @@
 	>
 		<div
 			class="d-lg-flex position-relative py-2"
-			[ngClass]="listItem.number_of_children && listItem.children?.length ? 'bla' : ''"
+			[ngClass]="listItem.number_of_children && listItem.children?.length ? 'has-children ' : ''"
 		>
 			<div class="position-relative pr-4" *ngIf="listItem.number_of_children">
 				<hyr-button
 					[icon]="listItem.children?.length ? 'ri-subtract-line' : 'ri-add-line'"
 					(click)="toggleItem($event, listItem)"
 					[ngClass]="
-						listItem.number_of_children ? 'visible position-absolute mr-2 buttonmz' : 'invisible d-none'
+						listItem.number_of_children
+							? 'visible position-absolute mr-2 collapse-button'
+							: 'invisible d-none'
 					"
 				>
 				</hyr-button>

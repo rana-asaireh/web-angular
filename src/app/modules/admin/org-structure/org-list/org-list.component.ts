@@ -41,7 +41,6 @@ export class OrgListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(params => {
-			console.log(params, this.pagination.page);
 			this.searchFilter.name = params.name ?? '';
 			this.searchFilter.status = params.status ?? 'active';
 			// get org list

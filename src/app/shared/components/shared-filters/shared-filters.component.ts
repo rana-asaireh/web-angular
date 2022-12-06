@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -15,7 +15,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 	templateUrl: './shared-filters.component.html',
 	styleUrls: ['./shared-filters.component.scss'],
 })
-export class SharedFiltersComponent implements OnInit {
+export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() hideFilter = false;
 	@Input() hasReset = false;
@@ -72,10 +72,18 @@ export class SharedFiltersComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 	) {}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes);
+		if (changes.filter?.currentValue) {
+			console.log(changes);
+			this.filterInput.value = changes.filter?.currentValue;
+			this.filterInput = { ...this.filterInput };
+		}
+	}
+
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.activatedRoute.queryParams.subscribe(param => {
-				console.log(param);
 				if (param.status) {
 					this.filterInput.value = param.status;
 				} else {
@@ -91,11 +99,6 @@ export class SharedFiltersComponent implements OnInit {
 		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-	}
-	ngOnChange(changes: SimpleChanges): void {
-		if (changes.filter?.currentValue) {
-			this.form.controls.filter?.setValue(changes.filter?.currentValue);
-		}
 	}
 	onSubmit(): void {
 		this.trimQuery();

@@ -13,6 +13,7 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -28,10 +29,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 	citiesPagination: Pagination = getPaginationInitials();
 	citiesList: CitiesList | null = null;
 	countrySearchQuery: any = {
-		status: 'Active',
+		status: 'active',
 	};
 	citySearchQuery: any = {
-		status: 'Active',
+		status: 'active',
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	countriesSelectedFilter = 'active';
@@ -107,10 +108,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	submitCountriesSearch({ term, status }: any): void {
-		if (term) {
+		if (term !== undefined) {
 			this.countrySearchQuery.name = term;
 		}
-		if (status) {
+		if (status !== undefined) {
 			this.countrySearchQuery.status = status;
 		}
 		this.countriesPagination.page = 1;
@@ -173,10 +174,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 	submitCitiesSearch({ term, status }: any): void {
-		if (term) {
+		if (term !== undefined) {
 			this.citySearchQuery.name = term;
 		}
-		if (status) {
+		if (status !== undefined) {
 			this.citySearchQuery.status = status;
 		}
 		this.citiesPagination.pageSize = 1;
@@ -533,5 +534,16 @@ export class CountriesAndCitiesComponent implements OnInit {
 				},
 				() => {},
 			);
+	}
+	reset($event: { event: FormGroup; source: 'country' | 'city' }): void {
+		$event.event.reset();
+		if ($event.source === 'country') {
+			this.countrySearchQuery = { status: 'active' };
+
+			this.submitCountriesSearch({ term: '', status: this.countrySearchQuery.status });
+		} else {
+			this.citySearchQuery = { status: 'active' };
+			this.submitCitiesSearch({ term: '', status: this.citySearchQuery.status });
+		}
 	}
 }

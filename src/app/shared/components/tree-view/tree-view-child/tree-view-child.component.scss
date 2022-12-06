@@ -5,15 +5,6 @@
 	background-color: #f4f7fc;
 }
 
-// @include media-breakpoint-up('md') {
-// 	.item-container {
-// 		min-width: 300px;
-// 	}
-// }
-#mz > li:last-child > div > ul:last-child {
-	display: none !important;
-}
-
 .tree {
 	--spacing: 2rem;
 	--radius: 10px;
@@ -61,16 +52,16 @@
 	border-radius: 100%;
 }
 
-.bla {
+.has-children {
 	border-left: 2px solid var(--primary);
 
 	margin-left: calc(var(--radius) - var(--spacing));
 }
-.buttonmz {
+.collapse-button {
 	left: -21px;
 	z-index: 2;
 }
-.buttonmz::before {
+.collapse-button::before {
 	position: absolute;
 	content: '';
 	width: 2px;
@@ -80,16 +71,16 @@
 	left: 19px;
 }
 :host-context([dir='rtl']) {
-	.buttonmz {
+	.collapse-button {
 		right: -21px;
 		z-index: 2;
 	}
-	.buttonmz::before {
-		position: absolute;
+	.collapse-button::before {
 		content: '';
 		width: 2px;
 		height: 14px;
 		background-color: white;
+		position: absolute;
 		top: -14px;
 		right: 19px;
 	}
@@ -120,7 +111,8 @@
 	}
 	.tree li {
 		padding-right: calc(2 * var(--spacing) - var(--radius) + 3px);
-		padding-left: 0 !important;
+		//TODO: fix tree view in arabic
+		// padding-left: 0
 	}
 	.tree ul {
 		margin-right: calc(var(--radius) - var(--spacing));
@@ -131,10 +123,9 @@
 		border-left: 0 !important;
 	}
 
-	.bla {
+	.has-children {
 		border-left: 0px !important;
 		border-right: 2px solid var(--primary);
-
 		margin-right: calc(var(--radius) - var(--spacing));
 	}
 	.tree ul li:last-child {
