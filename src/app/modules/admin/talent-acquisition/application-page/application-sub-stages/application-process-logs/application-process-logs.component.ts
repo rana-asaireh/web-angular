@@ -10,6 +10,8 @@ import { isNotNullable } from '@shared/utilities/object';
 import { downloadFile } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -41,12 +43,13 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			this.logs.stages.reverse();
 		});
 	}
+
 	downloadProcessLogs(): void {
-		const formattedDate = new LocalizedDatePipe(this.translateService);
+		const processDate = new LocalizedDatePipe(this.translateService);
 		const processLogs: any = [];
 		this.logs.stages?.map(stage => {
 			const fullStageComment: string[] = [];
-			if (stage?.stage?.name === 'Applied') {
+			if (stage?.stage?.name === APPLICATION_STAGES.APPLIED) {
 				fullStageComment.push(
 					this.application.jobseeker.first_name,
 					this.application.jobseeker.last_name,
@@ -55,38 +58,40 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			} else {
 				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
 			}
-			if (this.lang === 'AR') {
+			if (this.lang === LANGUAGE.AR) {
 				fullStageComment.reverse();
 			}
 			const stageComment = {
 				action: fullStageComment.join(' '),
 				...(isNotNullable(stage?.at) && {
-					date: formattedDate.transform(yearMonthDay(stage.at), 'd MMM, y'),
-					time: formattedDate.transform(yearMonthDay(stage.at), 'h:mm a'),
+					date: processDate.transform(yearMonthDay(stage.at), 'd MMM, y'),
+					time: processDate.transform(yearMonthDay(stage.at), 'h:mm a'),
 				}),
 				...(isNotNullable(stage?.by) && {
 					action_by:
-						stage?.stage?.name === 'Applied' ? '' : stage?.by?.first_name + ' ' + stage?.by?.last_name,
+						stage?.stage?.name === APPLICATION_STAGES.APPLIED
+							? ''
+							: stage?.by?.first_name + ' ' + stage?.by?.last_name,
 				}),
 			};
 			processLogs.push(stageComment);
 			stage?.comments?.map(comment => {
-				const fullComment: string[] = [];
+				let fullComment: string[] = [];
 				let filePath = '';
-				comment?.comment?.map(word => {
-					fullComment.push(this.translateService.instant(word));
+				fullComment = comment?.comment?.map(word => {
+					return this.translateService.instant(word);
 				});
-				if (this.lang === 'AR') {
+				if (this.lang === LANGUAGE.AR) {
 					fullComment.reverse();
 				}
-				if (comment?.reason) {
+				if (!!comment?.reason) {
 					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
 				}
 				const payloadCommnet = {
 					action: fullComment.join(' '),
 					...(isNotNullable(comment?.at) && {
-						date: formattedDate.transform(yearMonthDay(comment.at), 'd MMM, y'),
-						time: formattedDate.transform(yearMonthDay(comment.at), 'h:mm a'),
+						date: processDate.transform(yearMonthDay(comment.at), 'd MMM, y'),
+						time: processDate.transform(yearMonthDay(comment.at), 'h:mm a'),
 					}),
 					...(isNotNullable(comment?.reason) && { file: filePath }),
 					...(isNotNullable(comment?.by) && {
