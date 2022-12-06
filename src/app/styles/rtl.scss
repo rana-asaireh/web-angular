@@ -38,12 +38,12 @@
 		}
 
 		.mr-n#{$index} {
-			margin-left: negative(map-get($spacers, $index)) !important;
+			margin-left: -(map-get($spacers, $index)) !important;
 			margin-right: 0 !important;
 		}
 
 		.ml-n#{$index} {
-			margin-right: negative(map-get($spacers, $index)) !important;
+			margin-right: -(map-get($spacers, $index)) !important;
 			margin-left: 0 !important;
 		}
 
@@ -74,14 +74,14 @@
 
 			.mr-#{$breakPoint}-n#{$index} {
 				@media (min-width: $value) {
-					margin-left: negative(map-get($spacers, $index)) !important;
+					margin-left: -(map-get($spacers, $index)) !important;
 					margin-right: 0 !important;
 				}
 			}
 
 			.ml-#{$breakPoint}-n#{$index} {
 				@media (min-width: $value) {
-					margin-right: negative(map-get($spacers, $index)) !important;
+					margin-right: -(map-get($spacers, $index)) !important;
 					margin-left: 0 !important;
 				}
 			}

@@ -4,10 +4,11 @@
 		[formGroup]="form"
 	>
 		<input
-			class="form-control shadow-none text-box-lg"
+			class="form-control shadow-none"
 			[ngClass]="[
 				input.config?.textInputSize || '',
-				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : ''
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : '',
+				size
 			]"
 			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"

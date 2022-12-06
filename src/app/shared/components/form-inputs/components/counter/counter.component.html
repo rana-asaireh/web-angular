@@ -42,13 +42,13 @@
 </div>
 
 <ng-template #prepend>
-	<div class="input-group-prepend" (click)="decrement()">
+	<div class="input-group-prepend cursor-pointer" (click)="decrement()">
 		<span class="input-group-text bg-transparent border"> <i class="ri-subtract-line"></i> </span>
 	</div>
 </ng-template>
 
 <ng-template #append>
-	<div class="input-group-append" (click)="increment()">
+	<div class="input-group-append cursor-pointer" (click)="increment()">
 		<span class="input-group-text bg-transparent border">
 			<i class="ri-add-fill"></i>
 		</span>

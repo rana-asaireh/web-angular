@@ -260,4 +260,10 @@
 		object-fit: scale-down !important;
 		padding: 10px;
 	}
+
+	[dir='rtl'] {
+		.upload-buttons {
+			right: 101% !important;
+		}
+	}
 }
