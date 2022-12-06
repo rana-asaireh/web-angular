@@ -16,15 +16,6 @@ export interface Folder {
 
 export interface FoldersList extends PaginatedResponse {
 	docs: Folder[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage?: any;
-	nextPage: number;
 }
 
 export interface FolderJobseeker {
