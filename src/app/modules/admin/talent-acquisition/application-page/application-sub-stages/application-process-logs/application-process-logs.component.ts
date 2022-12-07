@@ -11,6 +11,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -57,7 +58,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			} else {
 				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
 			}
-			if (this.lang === 'AR') {
+			if (this.lang === LANGUAGE.AR.toUpperCase()) {
 				fullStageComment.reverse();
 			}
 			const stageAction = fullStageComment.join(' ');
@@ -83,7 +84,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				fullComment = comment?.comment?.map(word => {
 					return this.translateService.instant(word);
 				});
-				if (this.lang === 'AR') {
+				if (this.lang === LANGUAGE.AR.toUpperCase()) {
 					fullComment.reverse();
 				}
 				if (!!comment?.reason) {
