@@ -61,8 +61,15 @@
 									field.type !== inputBuilderTypes.SINGLE_CHOICES
 								"
 							>
-								{{ profileData.custom_fields[field.key] }}
+								<span *ngIf="!profileData.custom_fields[field.key].includes('http'); else link">{{
+									profileData.custom_fields[field.key]
+								}}</span>
 							</span>
+							<ng-template #link
+								><a [href]="profileData.custom_fields[field.key]" target="_blank">{{
+									profileData.custom_fields[field.key]
+								}}</a></ng-template
+							>
 						</span>
 						<span *ngIf="!profileData.custom_fields[field.key]?._id && field.type === 'date'">
 							{{ profileData.custom_fields[field.key] | localizedDate: 'mediumDate' }}
