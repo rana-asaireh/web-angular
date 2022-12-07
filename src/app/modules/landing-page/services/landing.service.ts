@@ -3,10 +3,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import * as Excel from 'exceljs';
-import { LandingPageTranslation } from '@shared/models/landing-page.model';
-import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model';
 import { FilesService } from '@shared/services/files.service';
 
@@ -31,12 +29,6 @@ export class LandingService {
 	updateLandingPage(template: string): Observable<any> {
 		return this.http.put(apiPaths.landing.update, {
 			template,
-		});
-	}
-
-	uploadTranslationData(rows: LandingPageTranslation[]): Observable<any> {
-		return this.http.put(`${apiPaths.admin.dictionary.uploadTranslationsData}`, rows, {
-			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
 		});
 	}
 
