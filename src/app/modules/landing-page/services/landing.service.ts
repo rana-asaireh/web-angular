@@ -7,8 +7,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import * as Excel from 'exceljs';
 import { LandingPageTranslation } from '@shared/models/landing-page.model';
 import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
-import { CRUD, DynamicExcelData } from '@shared/models/excel.model';
-import { ValidateExcelFileService } from '@shared/services/Excel/validate-excel-file.service';
+import { CRUD, DynamicExcelData, ExcelRowData } from '@shared/models/excel.model';
+import { FilesService } from '@shared/services/files.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,7 +17,7 @@ export class LandingService {
 	constructor(
 		public translate: TranslateService,
 		private http: HttpClient,
-		private validateExcelFileService: ValidateExcelFileService,
+		private validateExcelFileService: FilesService,
 	) {}
 
 	getActiveLanding(): Observable<any> {
@@ -47,7 +47,7 @@ export class LandingService {
 			file,
 			workSheetName: 'Landing_Page_Translations',
 			successMessage: 'technical_settings.upload_file_complete',
-			parseRow: (row: Excel.Row): LandingPageTranslation => {
+			parseRow: (row: Excel.Row): ExcelRowData => {
 				const values: string[] = [];
 				row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
 					if (cell.value === 'TRUE' || cell.value === 'FALSE') {
