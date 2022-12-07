@@ -19,7 +19,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { DownloadProcessLogsObj, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -549,7 +549,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	downloadProcessLogs(payload: any): Observable<{ file_key: string }> {
+	downloadProcessLogs(payload: DownloadProcessLogsObj[]): Observable<{ file_key: string }> {
 		return this.http.post<{ file_key: string }>(apiPaths.admin.talentAcquisition.downloadProcessLogs, {
 			process_log: payload,
 		});

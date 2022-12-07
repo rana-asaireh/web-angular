@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { ProcessLogs } from '@shared/models/process-logs.model';
+import { DownloadProcessLogsObj, ProcessLogs } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
@@ -11,7 +11,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -46,7 +45,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 
 	downloadProcessLogs(): void {
 		const processDate = new LocalizedDatePipe(this.translateService);
-		const processLogs: any = [];
+		const processLogs: DownloadProcessLogsObj[] = [];
 		this.logs.stages?.map(stage => {
 			const fullStageComment: string[] = [];
 			if (stage?.stage?.name === APPLICATION_STAGES.APPLIED) {
@@ -58,14 +57,17 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			} else {
 				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
 			}
-			if (this.lang === LANGUAGE.AR) {
+			if (this.lang === 'AR') {
 				fullStageComment.reverse();
 			}
+			const stageAction = fullStageComment.join(' ');
+			const stageActionDate = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'd MMM, y'));
+			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'h:mm a'));
 			const stageComment = {
-				action: fullStageComment.join(' '),
+				action: stageAction.toString(),
 				...(isNotNullable(stage?.at) && {
-					date: processDate.transform(yearMonthDay(stage.at), 'd MMM, y'),
-					time: processDate.transform(yearMonthDay(stage.at), 'h:mm a'),
+					date: stageActionDate,
+					time: stageActionTime,
 				}),
 				...(isNotNullable(stage?.by) && {
 					action_by:
@@ -81,24 +83,28 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				fullComment = comment?.comment?.map(word => {
 					return this.translateService.instant(word);
 				});
-				if (this.lang === LANGUAGE.AR) {
+				if (this.lang === 'AR') {
 					fullComment.reverse();
 				}
 				if (!!comment?.reason) {
 					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
 				}
-				const payloadCommnet = {
-					action: fullComment.join(' '),
+				const commentAction = fullComment.join(' ');
+				const commentActionDate = JSON.stringify(processDate.transform(yearMonthDay(comment.at), 'd MMM, y'));
+				const commentActionTime = JSON.stringify(processDate.transform(yearMonthDay(comment.at), 'h:mm a'));
+
+				const payloadComment = {
+					action: commentAction.toString(),
 					...(isNotNullable(comment?.at) && {
-						date: processDate.transform(yearMonthDay(comment.at), 'd MMM, y'),
-						time: processDate.transform(yearMonthDay(comment.at), 'h:mm a'),
+						date: commentActionDate,
+						time: commentActionTime,
 					}),
 					...(isNotNullable(comment?.reason) && { file: filePath }),
 					...(isNotNullable(comment?.by) && {
 						action_by: comment?.by?.first_name + ' ' + comment?.by?.last_name,
 					}),
 				};
-				processLogs.push(payloadCommnet);
+				processLogs.push(payloadComment);
 			});
 		});
 		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {
