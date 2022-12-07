@@ -502,6 +502,8 @@
         "jobPost_cancel": "Job Post - Cancel",
         "jobPost_publish": "Job Post - Publish",
         "jobPost_approve": "Job Post - Approve",
+        "jobPost_re-open":"Job Post - Re-Open",
+        "jobPost_copy":"Job Post - Copy",
         "jobPost_change_hiring_managers": "Job Post - Change Hiring Managers",
         "jobPost_change_approvers": "Job Post - Change Approvers",
         "job_request_limitation_title": "Job Post Request is limited within timeframe",
