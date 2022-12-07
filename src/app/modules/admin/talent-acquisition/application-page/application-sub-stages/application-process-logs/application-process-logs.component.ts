@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DownloadProcessLogsObj, ProcessLogs } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLogs } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
@@ -46,8 +46,8 @@ export class ApplicationProcessLogsComponent implements OnInit {
 
 	downloadProcessLogs(): void {
 		const processDate = new LocalizedDatePipe(this.translateService);
-		const processLogs: DownloadProcessLogsObj[] = [];
-		this.logs.stages?.map(stage => {
+		const processLogs: DownloadProcessLogs[] = [];
+		this.logs.stages?.forEach(stage => {
 			const fullStageComment: string[] = [];
 			if (stage?.stage?.name === APPLICATION_STAGES.APPLIED) {
 				fullStageComment.push(
@@ -78,7 +78,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				}),
 			};
 			processLogs.push(stageComment);
-			stage?.comments?.map(comment => {
+			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
 				let filePath = '';
 				fullComment = comment?.comment?.map(word => {

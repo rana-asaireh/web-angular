@@ -32,7 +32,7 @@ export interface ProcessLogs {
 	stages: StageObj[];
 }
 
-export interface DownloadProcessLogsObj {
+export interface DownloadProcessLogs {
 	action: string;
 	action_by?: string;
 	date?: string;
