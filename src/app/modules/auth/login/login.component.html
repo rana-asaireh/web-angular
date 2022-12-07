@@ -19,7 +19,13 @@
 	<div class="col-md-4 px-0">
 		<form class="w-100" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" [formGroup]="form">
 			<div class="mb-3">
-				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
+				<hyr-form-input
+					[input]="email"
+					[form]="form"
+					class="my-5"
+					id="email"
+					size="text-box-lg"
+				></hyr-form-input>
 			</div>
 			<div class="mb-4">
 				<div class="d-flex justify-content-between mb-2">
@@ -29,7 +35,7 @@
 					</a>
 				</div>
 
-				<hyr-form-input [input]="password" [form]="form" id="password"></hyr-form-input>
+				<hyr-form-input [input]="password" [form]="form" id="password" size="text-box-lg"></hyr-form-input>
 			</div>
 			<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
 				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
