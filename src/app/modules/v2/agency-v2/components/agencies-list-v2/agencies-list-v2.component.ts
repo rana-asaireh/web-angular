@@ -9,7 +9,7 @@ import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
@@ -18,6 +18,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { agenciesSchema } from '@v2/search/schemas/agencies-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Location } from '@angular/common';
 @Component({
 	selector: 'hyr-agencies-list-v2',
 	templateUrl: './agencies-list-v2.component.html',
@@ -48,11 +49,23 @@ export class AgenciesListV2Component implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
+		private location: Location,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.getAgenciesList();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.getAgenciesList();
+			});
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
@@ -153,6 +166,7 @@ export class AgenciesListV2Component implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.location.go(this.router.url);
 		this.searchLoading = true;
 		this.selectedFilter = $event.filter;
 		this.getAgenciesList(1, this.params, $event.filter);

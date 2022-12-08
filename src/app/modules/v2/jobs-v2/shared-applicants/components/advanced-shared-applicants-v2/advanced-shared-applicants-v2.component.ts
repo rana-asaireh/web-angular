@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
@@ -47,7 +47,17 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.getApplicantsList();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.getApplicantsList();
+			});
 		});
 	}
 

@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -21,7 +22,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 export class EvaluationFormsListComponent implements OnInit {
 	forms: EvaluationForms = { docs: [], totalDocs: 0, limit: 0 };
 	loading = false;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -41,11 +41,29 @@ export class EvaluationFormsListComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
+		this.searchQuery.name = queryParams?.query;
+
 		this.loading = true;
-		this.getEvaluationFormsList();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.getEvaluationFormsList();
+		});
 		this.initRoles();
 	}
 
@@ -56,55 +74,46 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	getEvaluationFormsList(): void {
-		this.evaluationForms.getAll({ status: this.searchQuery.status }).subscribe(
-			(forms: EvaluationForms) => {
-				this.setPagination(1, forms.totalDocs, forms.limit);
-				this.loading = false;
-				this.loaded = true;
-				this.forms = forms;
-				this.noResultsFound = !this.forms.docs.length;
-			},
-			() => {
-				this.loaded = true;
-				this.loading = false;
-				this.alertType = ALERT_TYPES.ERROR;
-				this.alertMessage = this.translateService.instant('settings.evaluation_form.loading_failed_message');
-			},
-		);
+		this.evaluationForms
+			.getAll({
+				page: this.filtersV2Service.pagination.page,
+				status: this.searchQuery.status,
+				name: this.searchQuery.name || '',
+			})
+			.subscribe(
+				(forms: EvaluationForms) => {
+					this.filtersV2Service.setPagination(1, forms.totalDocs, forms.limit);
+					this.loading = false;
+					this.loaded = true;
+					this.forms = forms;
+					this.noResultsFound = !this.forms.docs.length;
+				},
+				() => {
+					this.loaded = true;
+					this.loading = false;
+					this.alertType = ALERT_TYPES.ERROR;
+					this.alertMessage = this.translateService.instant(
+						'settings.evaluation_form.loading_failed_message',
+					);
+				},
+			);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
 	onEdit(id: string): void {
 		this.router.navigate([`admin/evaluation-form/update/${id}`]);
 	}
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.location.go(this.router.url);
 		this.loading = true;
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
-		this.evaluationForms.getAll({ name: $event.query, status: $event.filter }).subscribe((res: EvaluationForms) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.forms = res;
-			this.noResultsFound = !this.forms.docs.length;
-
-			this.loading = false;
-		});
+		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.filtersV2Service.changePage(event);
 		this.loading = true;
-		this.evaluationForms
-			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
-			.subscribe((res: EvaluationForms) => {
-				this.forms = res;
-				this.loading = false;
-			});
+		this.getEvaluationFormsList();
 	}
 
 	deleteModal(form: EvaluationForm): void {
@@ -139,7 +148,7 @@ export class EvaluationFormsListComponent implements OnInit {
 						() => {
 							// TODO :: this is duplicated should be in method @abumusa
 							this.evaluationForms.getAll({ page: 1 }).subscribe((res: EvaluationForms) => {
-								this.setPagination(1, res.totalDocs, res.limit);
+								this.filtersV2Service.setPagination(1, res.totalDocs, res.limit);
 								this.forms = res;
 							});
 							this.loading = false;

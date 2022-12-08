@@ -7,7 +7,7 @@ import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
@@ -78,10 +78,21 @@ export class UsersListComponent implements OnInit {
 	ngOnInit(): void {
 		const routerStatus = this.route.snapshot.queryParamMap.get('status');
 		const routerAction = this.route.snapshot.queryParamMap.get('action');
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
+		this.searchQuery.name = queryParams?.query;
+
 		if (routerStatus && routerAction) {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
-		this.loadUsers();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (pageNum !== this.pagination.page) {
+				this.pagination.page = pageNum;
+			}
+			this.loadUsers();
+		});
 		this.initFilters();
 		this.initRoles();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
@@ -89,7 +100,7 @@ export class UsersListComponent implements OnInit {
 
 	loadUsers(): void {
 		this.loading = true;
-		this.usersService.getUsersList({ ...this.searchQuery }).subscribe(
+		this.usersService.getUsersList({ page: this.pagination.page, ...this.searchQuery }).subscribe(
 			(res: UsersList) => {
 				this.loaded = true;
 				this.loading = false;

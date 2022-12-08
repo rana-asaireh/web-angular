@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EvaluationFormLayoutGetModel, EvaluationFormLayoutList } from '@shared/models/evaluation-form-layout.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormLayoutService } from './evaluation-form-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-list',
@@ -22,7 +23,6 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	layoutList!: EvaluationFormLayoutList;
-	pagination: Pagination = getPaginationInitials();
 	query = '';
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
@@ -33,11 +33,29 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private activatedRoute: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.activatedRoute.snapshot.queryParams;
+		this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+		this.query = queryParams?.query || '';
+
 		this.initRoles();
-		this.getAllLayouts();
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.getAllLayouts(this.filtersV2Service.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -51,7 +69,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
 			.subscribe(data => {
 				this.layoutList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.filtersV2Service.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -98,20 +116,15 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllLayouts(this.pagination.page);
+		this.filtersV2Service.changePage(event);
+		this.getAllLayouts(event);
 	}
 
 	searchSubmitted($event: any): void {
+		this.location.go(this.router.url);
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.getAllLayouts();
+		this.changePage(1);
 	}
 }

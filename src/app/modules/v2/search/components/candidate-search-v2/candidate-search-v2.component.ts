@@ -1,7 +1,7 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { LIMIT_10 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -33,8 +33,18 @@ export class CandidateSearchV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.route.queryParams.subscribe(params => {
-			Object.keys(params).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
+		this.route.queryParams.subscribe(param => {
+			this.route.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				Object.keys(param).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
+			});
 		});
 	}
 

@@ -2,7 +2,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Location } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicants } from '@shared/models/applicant';
@@ -52,7 +52,17 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.loadApplicationList();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.loadApplicationList(this.filtersV2Service.pagination.page);
+			});
 		});
 		this.bulkCvs = new FileUpload({
 			key: 'bulCvs',

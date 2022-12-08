@@ -6,7 +6,12 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" [filter]="selectedFilter">
+			<hyr-search-bar
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				[queryValue]="searchQuery.name"
+				[filter]="selectedFilter"
+			>
 			</hyr-search-bar>
 			<hyr-button
 				type="button"
@@ -83,9 +88,9 @@
 		<hyr-pagination
 			*ngIf="list.docs && list.totalDocs && !isDragAndDrop"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="filtersV2Service.pagination.page"
+			[collectionSize]="filtersV2Service.pagination.collectionSize"
+			[pageSize]="filtersV2Service.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="5"
 		></hyr-pagination>

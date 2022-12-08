@@ -17,6 +17,7 @@ import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
 
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
+	{ path: 'list/:page', component: AgenciesListV2Component, canActivate: [ListGuard] },
 	{
 		path: 'details/:id',
 		component: AgencyWrapperComponent,
@@ -24,8 +25,11 @@ const routes: Routes = [
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{ path: 'shared-jobs/:page', component: SharedJobsListV2Component },
 			{ path: 'shared-applications', component: AgencyApplicationsListV2Component },
+			{ path: 'shared-applications/:page', component: AgencyApplicationsListV2Component },
 			{ path: 'employees', component: AgencyEmployeesComponent },
+			{ path: 'employees/:page', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 		],
 	},
@@ -36,8 +40,11 @@ const routes: Routes = [
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },
+			{ path: 'shared-jobs/:page', component: SharedJobsListV2Component },
 			{ path: 'shared-applications', component: AgencyApplicationsListV2Component },
+			{ path: 'shared-applications/:page', component: AgencyApplicationsListV2Component },
 			{ path: 'employees', component: AgencyEmployeesComponent },
+			{ path: 'employees/:page', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 		],
 	},

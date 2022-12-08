@@ -6,7 +6,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -44,7 +44,17 @@ export class PublishedPostWrapperV2Component implements OnInit {
 			this.websiteSettings = data;
 		});
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.loadPublishedPosts();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.loadPublishedPosts();
+			});
 		});
 	}
 

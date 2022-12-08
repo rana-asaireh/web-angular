@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -103,7 +103,6 @@ export class StagesV2Component implements OnInit {
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
-		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
@@ -138,15 +137,23 @@ export class StagesV2Component implements OnInit {
 			this.urlParams = this.route.snapshot.queryParams;
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
-			const newSelectedPageInUrl = +(params.get('selected-page') || this.filtersV2Service.pagination.page || '1');
-			this.filtersV2Service.pagination.page = newSelectedPageInUrl;
 			this.selectedStageInUrl = newSelectedStageInUrl;
-			this.getApplicantsList(
-				this.jobId,
-				this.activeStage?._id,
-				this.filtersV2Service.pagination.page,
-				this.urlParams,
-			);
+			this.route.paramMap.subscribe((param: ParamMap) => {
+				const pageNum = Number(param?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.getApplicantsList(
+					this.jobId,
+					this.activeStage?._id,
+					this.filtersV2Service.pagination.page,
+					this.urlParams,
+				);
+			});
 		});
 	}
 
@@ -209,7 +216,7 @@ export class StagesV2Component implements OnInit {
 
 	stageSelected(stage: Stage): void {
 		this.stageUpdated = true;
-		const oldStage = this.activeStage;
+		//const oldStage = this.activeStage;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
 		this.selectionActions = [];
@@ -224,20 +231,13 @@ export class StagesV2Component implements OnInit {
 				roles: [FIXED_ROLES.recruiter.key],
 			});
 		}
-		this.updateURL(oldStage !== stage, this.urlParams);
-		// loading applications will happen in queryParamMap watcher
-	}
-
-	updateURL(isNewStage: boolean = false, params?: any): void {
-		// add stage to the url
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: {
-				...params,
-				'selected-stage': this.activeStage._id,
-				'selected-page': isNewStage ? 1 : this.filtersV2Service.pagination.page,
-			},
-		});
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'selected-stage', value: this.activeStage._id }]);
+		this.getApplicantsList(
+			this.jobId,
+			this.activeStage?._id,
+			this.filtersV2Service.pagination.page,
+			this.urlParams,
+		);
 	}
 
 	getApplicantsList(
@@ -297,7 +297,7 @@ export class StagesV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.filtersV2Service.changePage(page);
-		this.updateURL(false, this.urlParams);
+		this.getApplicantsList(this.jobId, this.activeStage?._id, page, this.urlParams);
 	}
 
 	cvUploaded(formData: any): void {
@@ -320,7 +320,12 @@ export class StagesV2Component implements OnInit {
 					);
 
 					this.closeModal();
-					this.updateURL(true, this.urlParams);
+					this.getApplicantsList(
+						this.jobId,
+						this.activeStage?._id,
+						this.filtersV2Service.pagination.page,
+						this.urlParams,
+					);
 				},
 				(_: any) => (this.isLoading = false),
 			);
@@ -332,7 +337,12 @@ export class StagesV2Component implements OnInit {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.updateURL(true, this.urlParams);
+		this.getApplicantsList(
+			this.jobId,
+			this.activeStage?._id,
+			this.filtersV2Service.pagination.page,
+			this.urlParams,
+		);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {

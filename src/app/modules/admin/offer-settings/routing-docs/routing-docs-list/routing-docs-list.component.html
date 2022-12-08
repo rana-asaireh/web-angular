@@ -10,6 +10,8 @@
 					[isLoading]="false"
 					(formSubmitted)="submitSearch($event)"
 					[form]="formGroup"
+					[filter]="this.searchQuery.status"
+					[queryValue]="this.searchQuery.name"
 				></hyr-search-bar>
 				<hyr-button
 					classes="btn-primary"
@@ -42,9 +44,9 @@
 			*ngIf="routingDocsList.docs && routingDocsList.totalDocs"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="filtersV2Service.pagination.page"
+			[collectionSize]="filtersV2Service.pagination.collectionSize"
+			[pageSize]="filtersV2Service.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>

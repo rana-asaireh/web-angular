@@ -5,7 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
@@ -56,6 +56,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsRequestionsSchema = jobsRequisitionsSchema;
 	type = JOBS_TABS.JOB_REQUISITIONS;
+	queryParams: any;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -74,11 +75,24 @@ export class JobsRequisitionsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.queryParams = this.activatedRoute.snapshot.queryParams;
+		this.selectedOrgStructId = this.queryParams?.org;
+		this.received = !!this.queryParams?.requisitionType;
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
 		this.checkPermissions();
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.loadPosts();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.loadPosts();
+			});
 		});
 		this.getWebsiteSettings();
 		this.loadOrganizationStructures();
@@ -93,13 +107,17 @@ export class JobsRequisitionsV2Component implements OnInit {
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.RECEIVED);
+				this.form.controls.jobRequisitionType.setValue(
+					this.queryParams?.requisitionType || JOB_POST_GENERAL.RECEIVED,
+				);
 			});
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
 		} else {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.SENT);
+				this.form.controls.jobRequisitionType.setValue(
+					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
+				);
 			});
 			this.received = false;
 		}
@@ -153,6 +171,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			value: this.selectedOrgStructId || '',
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -215,11 +234,11 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.params = [];
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
-			this.loadPosts();
-			return;
+		} else {
+			this.selectedOrgStructId = event.id;
 		}
-		this.selectedOrgStructId = event.id;
-		this.loadPosts();
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'org', value: this.selectedOrgStructId }]);
+		this.changePage(1);
 	}
 
 	resetFormData(): void {
@@ -231,14 +250,11 @@ export class JobsRequisitionsV2Component implements OnInit {
 	jobRequisitionTypeChange(event: any): void {
 		this.params = [];
 		this.received = false;
-		if (event.id === 'sent') {
-			this.loadPosts();
-		}
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'requisitionType', value: event.id }]);
 		if (event.id === 'received') {
 			this.received = true;
-			// get received jobs
-			this.loadPosts();
 		}
+		this.loadPosts();
 	}
 
 	addBudgetedVacancies(): void {

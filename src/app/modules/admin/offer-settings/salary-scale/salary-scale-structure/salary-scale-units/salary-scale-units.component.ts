@@ -14,6 +14,9 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -40,11 +43,25 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		private location: Location,
+		private router: Router,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.getAvailableSystemLanguages();
-		this.loadScaleLevels();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.pagination.page && pageNum > 1) {
+				this.pagination.page = pageNum;
+			}
+			this.loadScaleLevels();
+		});
 		this.initRoles();
 	}
 
@@ -65,6 +82,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	searchSubmitted($event: any): void {
+		this.location.go(this.router.url);
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
 		this.getSalaryScaleUnitsByLevel();

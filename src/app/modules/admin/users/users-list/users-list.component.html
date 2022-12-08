@@ -9,7 +9,8 @@
 				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
 				[form]="form"
-				filter="active"
+				[filter]="searchQuery?.status || 'Active'"
+				[queryValue]="searchQuery?.name || ''"
 				[extraFilters]="extraFilters"
 				(extraFilterSearch)="orgStructureSearch($event)"
 			></hyr-search-bar>
@@ -64,7 +65,7 @@
 							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
 						>
 							<button
-								[routerLink]="'./' + user._id"
+								[routerLink]="'edit/' + user._id"
 								class="btn btn-edit p-0 primary-border"
 								*ngIf="canEdit && !user.deleted"
 							>

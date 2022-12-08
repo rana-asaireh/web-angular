@@ -10,7 +10,9 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-agency-employees',
@@ -33,11 +35,24 @@ export class AgencyEmployeesComponent implements OnInit {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
+		private location: Location,
+		private router: Router,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.loadEmployees();
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.pagination.page && pageNum > 1) {
+				this.pagination.page = pageNum;
+			}
+			this.loadEmployees();
+		});
 	}
 
 	loadEmployees(): void {
@@ -50,6 +65,7 @@ export class AgencyEmployeesComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.location.go(this.router.url);
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.pagination.page = 1;

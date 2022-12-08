@@ -8,7 +8,7 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -41,7 +41,17 @@ export class AllJobsV2Component implements OnInit {
 			this.webSiteSettings = webSiteSettings;
 		});
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.getJobsList(1);
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.getJobsList(this.filtersV2Service.pagination.page);
+			});
 		});
 	}
 

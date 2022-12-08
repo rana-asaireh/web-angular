@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +11,8 @@ import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
 	templateUrl: './survey-builder-theme-list.component.html',
@@ -31,11 +33,24 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		private surveyThemeService: SurveyThemeService,
 		private toastService: ToastService,
 		private surveyLayoutService: SurveyLayoutService,
+		private route: ActivatedRoute,
+		private location: Location,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getAllThemes();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.pagination.page && pageNum > 1) {
+				this.pagination.page = pageNum;
+			}
+			this.getAllThemes(this.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -137,6 +152,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	}
 
 	searchSubmitted($event: any): void {
+		this.location.go(this.router.url);
 		this.query = $event.query;
 		this.getAllThemes();
 	}

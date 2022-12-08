@@ -9,7 +9,8 @@ import { JobTemplatesUpdateGuard } from './guards/job-templates-update.guard';
 const routes: Routes = [
 	{ path: '', component: JobTemplatesListComponent, canActivate: [JobTemplatesListGuard] },
 	{ path: 'create', component: JobTemplatesSubmitComponent, canActivate: [JobTemplatesCreateGuard] },
-	{ path: ':id', component: JobTemplatesSubmitComponent, canActivate: [JobTemplatesUpdateGuard] },
+	{ path: 'update/:id', component: JobTemplatesSubmitComponent, canActivate: [JobTemplatesUpdateGuard] },
+	{ path: ':page', component: JobTemplatesListComponent, canActivate: [JobTemplatesListGuard] },
 ];
 
 @NgModule({

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -33,7 +33,17 @@ export class ScheduledInterviewsV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.route.queryParams.subscribe(_ => {
-			this.loadInterviews();
+			this.route.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.loadInterviews();
+			});
 		});
 		this.getActiveLayout();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {

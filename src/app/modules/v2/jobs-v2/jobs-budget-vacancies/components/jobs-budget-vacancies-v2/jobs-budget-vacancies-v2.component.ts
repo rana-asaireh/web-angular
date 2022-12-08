@@ -6,7 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TranslateService } from '@ngx-translate/core';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
@@ -66,11 +66,22 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
 		this.loadOrganizationStructures();
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.loadPosts();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.loadPosts();
+			});
 		});
-
 		this.getWebsiteSettings();
 		this.initRoles();
 		scrollTo({ top: 0 });
@@ -124,6 +135,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			value: this.selectedOrgStructId || '',
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -175,11 +187,11 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		this.params = [];
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
-			this.loadPosts();
-			return;
+		} else {
+			this.selectedOrgStructId = event.id;
 		}
-		this.selectedOrgStructId = event.id;
-		this.loadPosts();
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'org', value: this.selectedOrgStructId }]);
+		this.changePage(1);
 	}
 
 	resetFormData(): void {

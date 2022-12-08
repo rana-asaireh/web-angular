@@ -13,12 +13,13 @@ import { DictionaryService } from '../services/dictionary.service';
 import { combineLatest, Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
-import { Pagination } from '@shared/models/pagination.model';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -32,7 +33,6 @@ export class DictionaryListComponent implements OnInit {
 	canSync = false;
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
 	form: FormGroup = new FormGroup({});
 	noResultsFound = false;
@@ -46,26 +46,40 @@ export class DictionaryListComponent implements OnInit {
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
 		private leftNavService: LeftNavService,
+		private router: Router,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.searchQuery = queryParams?.query || '';
+
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
 		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
 		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
 			this.category = params.get('category') as string;
-			this.searchQuery = '';
 			this.form.reset();
-			this.loadDictionaryItems();
+			this.loadDictionaryItems(this.filtersV2Service.pagination.page || 1);
 		});
 		this.getAllLanguages();
 	}
 
 	searchSubmitted({ query }: any): void {
+		this.location.go(this.router.url);
 		this.searchQuery = query;
-		this.pagination.page = 1;
-		this.loadDictionaryItems();
+		this.changePage(1);
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
@@ -120,7 +134,7 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadDictionaryItems(this.pagination.page);
+			this.loadDictionaryItems(this.filtersV2Service.pagination.page);
 			this.refreshTranslations();
 		});
 	}
@@ -147,7 +161,7 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadDictionaryItems(this.pagination.page);
+			this.loadDictionaryItems(this.filtersV2Service.pagination.page);
 			this.refreshTranslations();
 		});
 	}
@@ -170,7 +184,7 @@ export class DictionaryListComponent implements OnInit {
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.loadDictionaryItems(this.pagination.page);
+						this.loadDictionaryItems(this.filtersV2Service.pagination.page);
 						this.refreshTranslations();
 					});
 				},
@@ -186,19 +200,13 @@ export class DictionaryListComponent implements OnInit {
 			.subscribe(res => {
 				this.dictionaryItemsList = res;
 				this.noResultsFound = !res.docs.length;
-				this.setPagination(res.page, res.totalDocs, res.limit);
+				this.filtersV2Service.setPagination(res.page, res.totalDocs, res.limit);
 			});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadDictionaryItems(this.pagination.page);
+		this.filtersV2Service.changePage(event);
+		this.loadDictionaryItems(event);
 	}
 
 	syncTranslations(): void {

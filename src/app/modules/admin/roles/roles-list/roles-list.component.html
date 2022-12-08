@@ -35,6 +35,7 @@
 				[hideFilter]="false"
 				(formSubmitted)="submitSearch($event)"
 				[filter]="searchQuery?.status"
+				[queryValue]="searchQuery?.name"
 			></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -69,9 +70,9 @@
 		*ngIf="roles.docs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="filtersV2Service.pagination.page"
+		[collectionSize]="filtersV2Service.pagination.collectionSize"
+		[pageSize]="filtersV2Service.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList } from '@shared/models/dynamic-document.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-dynamic-documents-list',
@@ -22,7 +23,6 @@ export class DynamicDocumentsListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	dynamicDocumentsList!: DynamicDocumentsList;
-	pagination: Pagination = getPaginationInitials();
 	query = '';
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
@@ -33,11 +33,29 @@ export class DynamicDocumentsListComponent implements OnInit {
 		private dynamicDocumentService: DynamicDocumentService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private activatedRoute: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.activatedRoute.snapshot.queryParams;
+		this.selectedFilter = queryParams?.filter || 'Active';
+		this.query = queryParams?.query || '';
+
 		this.initRoles();
-		this.getAllDocuments();
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.getAllDocuments(this.filtersV2Service.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -51,7 +69,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: this.selectedFilter })
 			.subscribe((data: DynamicDocumentsList) => {
 				this.dynamicDocumentsList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.filtersV2Service.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -102,20 +120,15 @@ export class DynamicDocumentsListComponent implements OnInit {
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllDocuments(this.pagination.page);
+		this.filtersV2Service.changePage(event);
+		this.getAllDocuments(event);
 	}
 
 	searchSubmitted($event: any): void {
+		this.location.go(this.router.url);
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.getAllDocuments();
+		this.changePage(1);
 	}
 }

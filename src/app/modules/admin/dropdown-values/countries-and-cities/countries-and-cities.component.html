@@ -23,6 +23,7 @@
 						class="mr-1"
 						(formSubmitted)="submitCountriesSearch($event)"
 						[filter]="countriesSelectedFilter"
+						[queryValue]="this.countrySearchQuery.name"
 					></hyr-search-bar>
 				</div>
 			</div>

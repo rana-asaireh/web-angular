@@ -13,6 +13,7 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { Location } from '@angular/common';
 
 @Injectable({
 	providedIn: 'root',
@@ -29,8 +30,14 @@ export class FiltersV2Service {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
+	submitClicked = false;
 
-	constructor(private http: HttpClient, private router: Router, private route: ActivatedRoute) {}
+	constructor(
+		private http: HttpClient,
+		private router: Router,
+		private route: ActivatedRoute,
+		private location: Location,
+	) {}
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
@@ -161,21 +168,16 @@ export class FiltersV2Service {
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
 		this.pagination.page = 1;
+		this.submitClicked = true;
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams:
 				searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
-							...(this.route.snapshot.queryParamMap.get('selected-page') && {
-								'selected-page': this.pagination.page,
-							}),
 					  }
 					: {
 							[searchQuery.key]: searchQuery.value,
-							...(this.route.snapshot.queryParamMap.get('selected-page') && {
-								'selected-page': this.pagination.page,
-							}),
 					  },
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,
@@ -278,5 +280,40 @@ export class FiltersV2Service {
 
 	checkEmptyRoutes(): boolean {
 		return !!Object.keys(this.route.snapshot.queryParams).length;
+	}
+
+	submitSearchBar(searchQuery: { [key: string]: string }): void {
+		this.submitClicked = true;
+		this.pagination.page = 1;
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: searchQuery,
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
+	}
+
+	addSearchBarValuesToUrl(searchQuery: { key: string; value?: string }[]): void {
+		const queryArray = {};
+		searchQuery.forEach(query => {
+			queryArray[query.key] = query.value;
+		});
+		this.submitSearchBar(queryArray);
+	}
+
+	changePageInUrl(prevPage: number, newPage: number): void {
+		if (prevPage.toString()) {
+			const newUrl = this.router.url.replace(prevPage.toString(), newPage.toString());
+			this.location.replaceState(newUrl);
+		} else {
+			const url = this.router.url.split('?')[0];
+			const queryParams = this.router.url.split('?')[1];
+			if (queryParams) {
+				this.location.replaceState(url + '/' + (newPage || '1'));
+			} else {
+				this.location.replaceState(this.router.url + '/' + (newPage || '1'));
+			}
+		}
 	}
 }

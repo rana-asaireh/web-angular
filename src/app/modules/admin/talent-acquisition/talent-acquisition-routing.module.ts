@@ -22,8 +22,13 @@ const routes: Routes = [
 		component: SuggestedCandidatesComponent,
 		canActivate: [SuggestedCandidatesGuard],
 	},
+	{
+		path: 'suggested-candidates/:jobId/:page',
+		component: SuggestedCandidatesComponent,
+		canActivate: [SuggestedCandidatesGuard],
+	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
-	{ path: 'folders/:id', component: FoldersDetailsV2Component, canActivate: [FoldersListGuard] },
+	{ path: 'folders/folder/:id', component: FoldersDetailsV2Component, canActivate: [FoldersListGuard] },
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesV2Component },
 	{
@@ -37,10 +42,17 @@ const routes: Routes = [
 		component: CandidateSearchV2Component,
 	},
 	{
+		path: 'candidate-search/:page',
+		canActivate: [CandidateSearchGuard],
+		component: CandidateSearchV2Component,
+	},
+	{
 		path: 'candidate-search/profile/:id',
 		canActivate: [CandidateProfileGuard],
 		component: CandidateProfileComponent,
 	},
+	{ path: 'application/:jobId/:page', canActivate: [AccessGuard], component: StagesV2Component },
+	{ path: 'folders/:page', component: FoldersComponent, canActivate: [FoldersListGuard] },
 ];
 
 @NgModule({

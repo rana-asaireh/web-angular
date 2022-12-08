@@ -12,6 +12,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -27,6 +30,10 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private location: Location,
+		private router: Router,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -39,7 +46,17 @@ export class SalaryBenefitsListComponent implements OnInit {
 	defaultCurrency = '';
 
 	ngOnInit(): void {
-		this.getSalaryBenefits();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.pagination.page && pageNum > 1) {
+				this.pagination.page = pageNum;
+			}
+			this.getSalaryBenefits();
+		});
 		this.initRoles();
 		this.getWebsiteSettings();
 	}
@@ -73,6 +90,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.location.go(this.router.url);
 		this.searchLoading = true;
 		this.getSalaryBenefits($event.filter);
 	}

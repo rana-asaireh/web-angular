@@ -14,6 +14,7 @@ import { SurveyLayoutCreateGuard } from './guards/survey-layout-create.guard';
 import { SurveyThemeSubmitComponent } from './survey-theme/survey-theme-submit/survey-theme-submit.component';
 
 const routes: Routes = [
+	{ path: 'create', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
 	{
 		path: '',
 		component: SurveyBuilderWrapperComponent,
@@ -24,7 +25,17 @@ const routes: Routes = [
 				canActivate: [SurveyListGuard],
 			},
 			{
+				path: ':page',
+				component: SurveyBuilderListComponent,
+				canActivate: [SurveyListGuard],
+			},
+			{
 				path: 'layout',
+				component: SurveyBuilderLayoutListComponent,
+				canActivate: [SurveyBuilderLayoutListGuard],
+			},
+			{
+				path: 'layout/:page',
 				component: SurveyBuilderLayoutListComponent,
 				canActivate: [SurveyBuilderLayoutListGuard],
 			},
@@ -32,10 +43,13 @@ const routes: Routes = [
 				path: 'theme',
 				component: SurveyBuilderThemeListComponent,
 			},
+			{
+				path: 'theme/:page',
+				component: SurveyBuilderThemeListComponent,
+			},
 		],
 	},
 	{ path: 'standard', component: StandardSurveyComponent, canActivate: [SurveyListGuard] },
-	{ path: 'create', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
 	{ path: 'update/:id', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
 	{
 		path: 'layout/create',

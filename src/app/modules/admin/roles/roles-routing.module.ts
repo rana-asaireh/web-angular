@@ -26,6 +26,11 @@ const routes: Routes = [
 		path: 'view/:id',
 		component: RolesSubmitComponent,
 	},
+	{
+		path: ':page',
+		component: RolesListComponent,
+		canActivate: [ListGuard],
+	},
 ];
 
 @NgModule({

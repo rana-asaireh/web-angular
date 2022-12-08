@@ -8,7 +8,7 @@ import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-schema';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -41,7 +41,17 @@ export class SharedJobsListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParams.subscribe(_ => {
-			this.loadSharedJobs();
+			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+				const pageNum = Number(params?.get('page'));
+				if (this.filtersV2Service.submitClicked) {
+					this.filtersV2Service.pagination.page = 1;
+					this.filtersV2Service.changePageInUrl(pageNum, 1);
+					this.filtersV2Service.submitClicked = false;
+				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+					this.filtersV2Service.pagination.page = pageNum;
+				}
+				this.loadSharedJobs(this.filtersV2Service.pagination.page);
+			});
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
 			this.websiteSettings = websiteSetting;

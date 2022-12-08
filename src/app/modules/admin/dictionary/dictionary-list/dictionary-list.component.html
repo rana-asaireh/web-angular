@@ -21,7 +21,12 @@
 		</div>
 	</div>
 	<div class="p-3 col-4">
-		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true" [form]="form"></hyr-search-bar>
+		<hyr-search-bar
+			(formSubmitted)="searchSubmitted($event)"
+			[hideFilter]="true"
+			[form]="form"
+			[queryValue]="searchQuery"
+		></hyr-search-bar>
 	</div>
 	<div class="p-3 border-top">
 		<hyr-spinner *ngIf="!dictionaryItemsList"></hyr-spinner>
@@ -71,9 +76,9 @@
 		<hyr-pagination
 			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="filtersV2Service.pagination.page"
+			[collectionSize]="filtersV2Service.pagination.collectionSize"
+			[pageSize]="filtersV2Service.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="2"
 		></hyr-pagination>

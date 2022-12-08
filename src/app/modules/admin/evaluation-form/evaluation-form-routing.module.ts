@@ -32,6 +32,20 @@ const routes: Routes = [
 				path: 'theme',
 				component: EvaluationFormThemeListComponent,
 			},
+			{
+				path: ':page',
+				component: EvaluationFormsListComponent,
+				canActivate: [ListGuard],
+			},
+			{
+				path: 'layout/:page',
+				component: EvaluationFormLayoutListComponent,
+				canActivate: [EvaluationFormLayoutListGuard],
+			},
+			{
+				path: 'theme/:page',
+				component: EvaluationFormThemeListComponent,
+			},
 		],
 	},
 	{ path: 'standard', component: StandardEvaluationComponent, canActivate: [ListGuard] },

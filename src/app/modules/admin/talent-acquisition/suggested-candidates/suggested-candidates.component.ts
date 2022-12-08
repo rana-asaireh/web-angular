@@ -13,6 +13,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-suggested-candidates',
@@ -36,15 +37,24 @@ export class SuggestedCandidatesComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		private tagsService: TagsService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.pagination.page && pageNum > 1) {
+				this.pagination.page = pageNum;
+			}
 			this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
 				this.jobTitle = response.basic_details.title;
 			});
-			this.getSuggestedCandidates(this.jobId);
+			this.getSuggestedCandidates(this.jobId, this.pagination.page);
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;

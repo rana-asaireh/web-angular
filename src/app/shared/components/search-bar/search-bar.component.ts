@@ -7,6 +7,7 @@ import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -23,6 +24,9 @@ export class SearchBarComponent implements OnInit {
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Input() filterPlaceHolder = '';
 	@Input() filter = '';
+	@Input() queryValue = '';
+	@Input() rangeToValue = 0;
+	@Input() rangeFromValue = 0;
 	@Input() searchLabel = '';
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
@@ -44,6 +48,7 @@ export class SearchBarComponent implements OnInit {
 			classes: 'form-control-md',
 		},
 		validation: { required: false },
+		value: this.queryValue || '',
 	});
 
 	filterInput: Dropdown = new Dropdown({
@@ -75,7 +80,11 @@ export class SearchBarComponent implements OnInit {
 		},
 		validation: { required: false },
 	});
-	constructor(private inputsGenerator: InputsGeneratorService, public translateService: TranslateService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		public translateService: TranslateService,
+		private filtersV2Service: FiltersV2Service,
+	) {}
 
 	ngOnInit(): void {
 		this.addFormInputs();
@@ -86,7 +95,18 @@ export class SearchBarComponent implements OnInit {
 		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-		setTimeout(() => this.form.controls.filter.setValue(this.filter));
+		setTimeout(() => {
+			this.form.controls.filter.setValue(this.filter);
+			if (!this.hideInputSearch) {
+				this.form.controls.query.setValue(this.queryValue);
+			}
+			if (this.showRangeFrom) {
+				this.form.controls.rangeFrom.setValue(this.rangeFromValue);
+			}
+			if (this.showRangeTo) {
+				this.form.controls.rangeTo.setValue(this.rangeToValue);
+			}
+		});
 	}
 	ngOnChange(changes: SimpleChanges): void {
 		if (changes.filter?.currentValue) {
@@ -96,6 +116,24 @@ export class SearchBarComponent implements OnInit {
 	onSubmit(): void {
 		this.trimQuery();
 		this.formData = this.form.value;
+		let rangeQuery = {};
+		if (this.showRangeFrom) {
+			rangeQuery = { key: 'rangeFrom', value: this.formData.rangeFrom };
+		}
+		if (this.showRangeTo) {
+			rangeQuery = { key: 'rangeTo', value: this.formData.rangeTo };
+		}
+		if (Object.keys(rangeQuery).length) {
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'filter', value: this.formData.filter },
+				{ key: 'query', value: this.formData.query },
+				//rangeQuery
+			]);
+		}
+		this.filtersV2Service.addSearchBarValuesToUrl([
+			{ key: 'filter', value: this.formData.filter },
+			{ key: 'query', value: this.formData.query },
+		]);
 		this.formSubmitted.emit(this.formData);
 	}
 

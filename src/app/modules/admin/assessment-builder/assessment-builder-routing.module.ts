@@ -18,6 +18,11 @@ const routes: Routes = [
 		canActivate: [CreateGuard],
 	},
 	{
+		path: ':page',
+		component: AssessmentsListComponent,
+		canActivate: [ListGuard],
+	},
+	{
 		path: 'edit/:id',
 		component: AssessmentFormComponent,
 		canActivate: [UpdateGuard],

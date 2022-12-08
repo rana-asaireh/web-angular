@@ -1,16 +1,17 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Assessment, AssessmentList } from '@shared/models/assessment.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -22,7 +23,6 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	canEdit = false;
 	canDelete = false;
 	subScriptions: Subscription[] = [];
-	pagination: Pagination = getPaginationInitials();
 	assessmentList!: AssessmentList;
 	filter: { query?: string; filter?: string } = {};
 
@@ -33,6 +33,9 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnDestroy(): void {
@@ -42,7 +45,22 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
-		this.getAssessments();
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.filter.filter = queryParams?.filter || 'Active';
+		this.filter.query = queryParams?.query || '';
+
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.getAssessments();
+		});
 		this.initRoles();
 	}
 
@@ -55,12 +73,12 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	getAssessments(): void {
 		const subScription = this.assessmentService
 			.getAssessments({
-				page: this.pagination.page,
+				page: this.filtersV2Service.pagination.page,
 				...this.filter,
 			})
 			.subscribe((res: AssessmentList) => {
 				this.assessmentList = res;
-				this.setPagination(this.pagination.page, res.totalDocs, res.limit);
+				this.filtersV2Service.setPagination(this.filtersV2Service.pagination.page, res.totalDocs, res.limit);
 			});
 		this.subScriptions.push(subScription);
 	}
@@ -109,21 +127,14 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 			.catch(() => {});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.filtersV2Service.changePage(event);
 		this.getAssessments();
 	}
 
 	searchSubmitted($event: { query: string; filter: string }): void {
+		this.location.go(this.router.url);
 		this.filter = $event;
-		this.getAssessments();
+		this.changePage(1);
 	}
 }

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -13,6 +13,7 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -57,13 +58,32 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private universitiesService: UniversitiesService,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
+		private activatedRoute: ActivatedRoute,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.activatedRoute.snapshot.queryParams;
+		this.countriesSelectedFilter = queryParams?.filter || 'Active';
+		this.countrySearchQuery.status = this.countriesSelectedFilter;
+		this.countrySearchQuery.name = queryParams?.query;
+
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.loadCountries();
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (pageNum !== this.countriesPagination.page && pageNum > 1) {
+				this.countriesPagination.page = pageNum;
+				this.citiesPagination.page =
+					this.citiesList?.docs?.length &&
+					this.citiesList.docs.length / this.citiesPagination.pageSize >= pageNum
+						? (this.citiesPagination.page = pageNum)
+						: 1;
+			}
+			this.loadCountries();
+		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -109,6 +129,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	submitCountriesSearch({ query, filter }: any): void {
+		this.location.go(this.route.url);
 		this.countrySearchQuery.name = query;
 		this.countrySearchQuery.status = filter;
 		this.countriesPagination.page = 1;
@@ -171,9 +192,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 	submitCitiesSearch({ query, filter }: any): void {
+		this.location.go(this.route.url);
 		this.citySearchQuery.name = query;
 		this.citySearchQuery.status = filter;
-		this.citiesPagination.pageSize = 1;
+		this.citiesPagination.page = 1;
 		this.loadCountyCities();
 	}
 

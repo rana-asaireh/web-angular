@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { Pagination } from '@shared/models/pagination.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -19,7 +20,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class JobQuestionsBuilderListComponent implements OnInit {
 	jobQuestionGroupsList: JobQuestions = { docs: [], limit: 0, totalDocs: 0, totalPages: 0 };
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		query: '',
 	};
@@ -36,11 +36,29 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private jobQuestionsService: JobQuestionsService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+		this.searchQuery.query = queryParams?.query;
+
 		this.initRoles();
-		this.getJobQuestionGroupsList();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.getJobQuestionGroupsList(this.filtersV2Service.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -55,7 +73,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	): void {
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {
-				this.setPagination(page, data.totalDocs, data.limit);
+				this.filtersV2Service.setPagination(page, data.totalDocs, data.limit);
 				this.loaded = true;
 				this.jobQuestionGroupsList = data;
 			},
@@ -65,26 +83,19 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	onEdit(id: string): void {
 		this.router.navigate([`admin/job-question-builder/update/${id}`]);
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.location.go(this.router.url);
 		this.searchQuery.query = $event.query;
 		this.searchQuery.filter = $event.filter;
-		this.getJobQuestionGroupsList(1, this.searchQuery);
+		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.filtersV2Service.changePage(event);
 		this.getJobQuestionGroupsList(event, this.searchQuery);
 	}
 

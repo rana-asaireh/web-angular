@@ -3,13 +3,15 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { LocationGetModel, LocationList, LocationModel } from '@shared/models/locations.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { LocationFormComponent } from './location-form/location-form.component';
 import { LocationsService } from './locations.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-locations',
@@ -18,7 +20,6 @@ import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/ge
 })
 export class LocationsComponent implements OnInit {
 	locationList!: LocationList;
-	pagination: Pagination = getPaginationInitials();
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
@@ -33,13 +34,32 @@ export class LocationsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private router: Router,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.searchQuery.status = queryParams?.filter || 'Active';
+		this.searchQuery.name = queryParams?.query;
+
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.LOCATIONS_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.LOCATIONS_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.LOCATIONS_DELETE);
-		this.loadLocationList();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.loadLocationList(this.filtersV2Service.pagination.page);
+		});
 	}
 
 	loadLocationList(page = 1): void {
@@ -47,25 +67,20 @@ export class LocationsComponent implements OnInit {
 			.getLocationsList({ page, status: this.searchQuery.status, name: this.searchQuery.name })
 			.subscribe(data => {
 				this.locationList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.filtersV2Service.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadLocationList(this.pagination.page);
+		this.filtersV2Service.changePage(event);
+		this.loadLocationList(event);
 	}
 
 	submitSearch(event: any): void {
+		this.location.go(this.router.url);
 		this.searchQuery.name = event.query;
 		this.searchQuery.status = event.filter;
-		this.loadLocationList(1);
+		this.changePage(1);
 	}
 
 	openAddNewLocationModal(location?: LocationGetModel): void {
@@ -103,7 +118,7 @@ export class LocationsComponent implements OnInit {
 				this.translateService.instant('settings.dropdown_values.locations.created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadLocationList(this.pagination.page);
+			this.loadLocationList(this.filtersV2Service.pagination.page);
 		});
 	}
 
@@ -114,7 +129,7 @@ export class LocationsComponent implements OnInit {
 				this.translateService.instant('settings.dropdown_values.locations.updated_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadLocationList(this.pagination.page);
+			this.loadLocationList(this.filtersV2Service.pagination.page);
 		});
 	}
 

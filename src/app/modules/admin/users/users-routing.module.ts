@@ -17,7 +17,12 @@ const routes: Routes = [
 		component: UserDetailComponent,
 	},
 	{
-		path: ':id',
+		path: ':page',
+		canActivate: [AdminsListGuard],
+		component: UsersListComponent,
+	},
+	{
+		path: 'edit/:id',
 		canActivate: [AdminsUpdateGuard],
 		component: UserDetailComponent,
 	},

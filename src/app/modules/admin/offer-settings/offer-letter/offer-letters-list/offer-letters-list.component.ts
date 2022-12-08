@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Pagination } from '@shared/models/pagination.model';
 
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -13,8 +12,10 @@ import { OfferLetters } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-offer-letters-list',
@@ -30,7 +31,6 @@ export class OfferLettersListComponent implements OnInit {
 		limit: 0,
 	};
 	loading = false;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 		status: 'active',
@@ -49,11 +49,29 @@ export class OfferLettersListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
-		// get offer list list
-		this.getAllList();
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.searchQuery.status = queryParams?.filter || 'Active';
+		this.searchQuery.name = queryParams?.query || '';
+
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			// get offer list list
+			this.getAllList();
+		});
 
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
@@ -61,15 +79,25 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	getAllList(): any {
-		this.offerLetterService.getAll({ status: this.searchQuery.status }).subscribe(
-			data => {
-				this.offerLettersList = data;
-				this.setPagination(1, data.totalDocs, data.limit);
-			},
-			() => {
-				this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
-			},
-		);
+		this.offerLetterService
+			.getAll({
+				page: this.filtersV2Service.pagination.page,
+				status: this.searchQuery.status,
+				name: this.searchQuery.name || '',
+			})
+			.subscribe(
+				data => {
+					this.offerLettersList = data;
+					this.filtersV2Service.setPagination(
+						this.filtersV2Service.pagination.page,
+						data.totalDocs,
+						data.limit,
+					);
+				},
+				() => {
+					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
+				},
+			);
 	}
 
 	onEdit(id: string): void {
@@ -78,34 +106,15 @@ export class OfferLettersListComponent implements OnInit {
 
 	submitSearch({ query, filter }: any): void {
 		this.loading = true;
+		this.location.go(this.router.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.offerLetterService.getAll({ name: query, status: filter }).subscribe(res => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.offerLettersList = res;
-			this.loading = false;
-		});
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-
-		this.offerLetterService
-			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
-			.subscribe(
-				data => {
-					this.offerLettersList = data;
-				},
-				() => {},
-			);
+		this.filtersV2Service.changePage(event);
+		this.getAllList();
 	}
 
 	onDelete(form: any): void {

@@ -12,6 +12,7 @@ const routes: Routes = [
 	{ path: '', component: StagesBuilderComponent, canActivate: [ListGuard] },
 	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard] },
+	{ path: ':page', component: StagesBuilderComponent, canActivate: [ListGuard] },
 	{
 		path: 'templates',
 		children: [
@@ -28,6 +29,7 @@ const routes: Routes = [
 			{ path: 'update/:id/update/:templateId', component: StageFormComponent, canActivate: [EditGuard] },
 		],
 	},
+	{ path: 'templates/:page', component: StagesBuilderComponent },
 ];
 
 @NgModule({

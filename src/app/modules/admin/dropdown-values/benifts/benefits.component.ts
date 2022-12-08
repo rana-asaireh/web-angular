@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
@@ -11,8 +10,10 @@ import { ListService } from '../list/list.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -20,7 +21,6 @@ import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '
 	styleUrls: ['./benefits.component.scss'],
 })
 export class BenefitsComponent implements OnInit {
-	pagination: Pagination = getPaginationInitials();
 	benefitsList: List | null = null;
 	searchQuery: any = {
 		name: '',
@@ -43,13 +43,31 @@ export class BenefitsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private listService: ListService,
 		private dictionaryService: DictionaryService,
+		private activatedRoute: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.activatedRoute.snapshot.queryParams;
+		this.searchQuery.status = queryParams?.filter || 'Active';
+		this.searchQuery.name = queryParams?.query;
+
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.loadBenefits();
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.loadBenefits();
+		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -67,7 +85,7 @@ export class BenefitsComponent implements OnInit {
 			.getList(
 				apiPaths.admin.dropdownValues.benefits,
 				{
-					page: this.pagination.page,
+					page: this.filtersV2Service.pagination.page,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					sort: '_id: asc, createdAt: asc',
@@ -77,19 +95,11 @@ export class BenefitsComponent implements OnInit {
 			.subscribe(
 				(res: List) => {
 					this.benefitsList = res;
-					this.setPagination(res.page, res.totalDocs, res.limit);
+					this.filtersV2Service.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
 			);
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
 	}
 
 	onDelete(item: any): void {
@@ -222,14 +232,14 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
+		this.location.go(this.route.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.pagination.page = 1;
-		this.loadBenefits();
+		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.filtersV2Service.changePage(event);
 		this.loadBenefits();
 	}
 }

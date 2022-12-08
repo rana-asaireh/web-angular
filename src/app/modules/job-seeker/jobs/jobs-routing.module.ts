@@ -8,8 +8,11 @@ import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.componen
 const routes: Routes = [
 	{ path: '', component: AllJobsV2Component },
 	{ path: 'my-jobs', component: MyJobsV2Component },
+	{ path: 'my-jobs/:page', component: MyJobsV2Component },
 	{ path: 'details/:id', component: JobDetailsComponent },
 	{ path: 'suggested-jobs', component: SuggestedJobsComponent },
+	{ path: 'suggested-jobs/:page', component: SuggestedJobsComponent },
+	{ path: ':page', component: AllJobsV2Component },
 ];
 
 @NgModule({

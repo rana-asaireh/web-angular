@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
-import { Pagination } from '@shared/models/pagination.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -18,7 +19,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class OrgListComponent implements OnInit {
 	organizationList: OrgStructureDocs | null = null;
-	pagination: Pagination = getPaginationInitials();
 	searchFilter: any = {
 		query: '',
 		filter: 'active',
@@ -36,11 +36,29 @@ export class OrgListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
-		// get org list
-		this.getAllList();
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.searchFilter.filter = queryParams?.filter || 'Active';
+		this.searchFilter.name = queryParams?.query;
+
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			// get org list
+			this.getAllList();
+		});
 		this.initRoles();
 	}
 
@@ -55,14 +73,18 @@ export class OrgListComponent implements OnInit {
 			.getAll({
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
-				page: this.pagination.page,
+				page: this.filtersV2Service.pagination.page,
 				sort: 'createdAt:desc',
 			})
 			.subscribe(
 				data => {
 					this.organizationList = data;
 					this.noResultsFound = !this.organizationList.docs.length;
-					this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+					this.filtersV2Service.setPagination(
+						this.filtersV2Service.pagination.page,
+						data.totalDocs,
+						data.limit,
+					);
 				},
 				() => {},
 			);
@@ -74,26 +96,14 @@ export class OrgListComponent implements OnInit {
 
 	submitSearch({ query, filter }: any): void {
 		this.loading = true;
+		this.location.go(this.router.url);
 		this.searchFilter.query = query;
 		this.searchFilter.filter = filter;
-		this.orgStructureService.getAll({ name: query, status: filter, sort: 'createdAt:desc' }).subscribe(res => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.organizationList = res;
-			this.noResultsFound = !this.organizationList.docs.length;
-			this.loading = false;
-		});
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.filtersV2Service.changePage(event);
 		this.getAllList();
 	}
 

@@ -1,15 +1,16 @@
+import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { StagesBuilderService } from '../../stages-builder.service';
 
@@ -22,7 +23,6 @@ export class StagesTemplatesListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	pagination: Pagination = getPaginationInitials();
 	templateList!: StageTemplateList;
 	filter: { query?: string; filter?: string } = {};
 
@@ -33,10 +33,28 @@ export class StagesTemplatesListComponent implements OnInit {
 		private toastService: ToastService,
 		private stagesBuilderService: StagesBuilderService,
 		private router: Router,
+		private route: ActivatedRoute,
+		private location: Location,
+		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
-		this.getTemplates();
+		//read selected filter or search query from url if exist
+		const queryParams = this.route.snapshot.queryParams;
+		this.filter.filter = queryParams?.filter || 'Active';
+		this.filter.query = queryParams?.query || '';
+
+		this.route.paramMap.subscribe(params => {
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
+				this.filtersV2Service.pagination.page = pageNum;
+			}
+			this.getTemplates();
+		});
 		this.initRoles();
 	}
 
@@ -49,13 +67,13 @@ export class StagesTemplatesListComponent implements OnInit {
 	getTemplates(): void {
 		this.stagesBuilderService
 			.getTemplates({
-				page: this.pagination.page + '',
+				page: this.filtersV2Service.pagination.page + '',
 				query: this.filter.query || '',
 				status: this.filter.filter || '',
 			})
 			.subscribe((res: StageTemplateList) => {
 				this.templateList = res;
-				this.setPagination(this.pagination.page, res.totalDocs, res.limit);
+				this.filtersV2Service.setPagination(this.filtersV2Service.pagination.page, res.totalDocs, res.limit);
 			});
 	}
 
@@ -136,9 +154,9 @@ export class StagesTemplatesListComponent implements OnInit {
 						if (
 							this.filter.filter !== FilterStatusOptions.ALL &&
 							this.templateList.docs.length === 1 &&
-							this.pagination.page > 1
+							this.filtersV2Service.pagination.page > 1
 						) {
-							this.pagination.page--;
+							this.filtersV2Service.pagination.page--;
 						}
 						this.getTemplates();
 					});
@@ -146,22 +164,14 @@ export class StagesTemplatesListComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.filtersV2Service.changePage(event);
 		this.getTemplates();
 	}
 
 	searchSubmitted($event: { query: string; filter: string }): void {
+		this.location.go(this.router.url);
 		this.filter = $event;
-		this.pagination.page = 1;
-		this.getTemplates();
+		this.changePage(1);
 	}
 }

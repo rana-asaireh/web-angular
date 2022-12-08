@@ -10,6 +10,7 @@ const routes: Routes = [
 	{ path: '', component: JobQuestionsBuilderListComponent, canActivate: [ListGuard] },
 	{ path: 'create', component: SubmitJobQuestionGroupComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: SubmitJobQuestionGroupComponent, canActivate: [UpdateGuard] },
+	{ path: ':page', component: JobQuestionsBuilderListComponent, canActivate: [ListGuard] },
 ];
 
 @NgModule({

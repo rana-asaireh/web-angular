@@ -13,6 +13,8 @@ import { upperCase } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { Location } from '@angular/common';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
@@ -43,12 +45,28 @@ export class StagesBuilderListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
+		private location: Location,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
+		//read selected filter or search query from url if exist
+		const queryParams = this.activatedRoute.snapshot.queryParams;
+		this.searchQuery.status = queryParams?.filter || 'Active';
+		this.selectedFilter = queryParams?.filter || 'Active';
+		this.searchQuery.name = queryParams?.query || '';
+
 		this.initRoles();
 		this.activatedRoute.paramMap.subscribe(params => {
 			this.templateId = params.get('templateId') || '';
+			const pageNum = Number(params?.get('page'));
+			if (this.filtersV2Service.submitClicked) {
+				this.filtersV2Service.pagination.page = 1;
+				this.filtersV2Service.changePageInUrl(pageNum, 1);
+				this.filtersV2Service.submitClicked = false;
+			} else if (pageNum !== this.pagination.page && pageNum > 1) {
+				this.pagination.page = pageNum;
+			}
 			this.loadStages();
 		});
 	}
@@ -60,6 +78,7 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
+		this.location.go(this.router.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
 		this.loadStages();
