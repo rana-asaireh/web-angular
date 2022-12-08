@@ -144,6 +144,7 @@
         "users.job_title": "User Job Title"
     },
     "dropdown_values": {
+        "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",
         "specialty_level": "Specialty Level",
         "job_type": "Job Type",
