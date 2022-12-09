@@ -62,6 +62,16 @@
 					(clicked)="openDocsModal()"
 					*ngIf="canSeeAllUploadedDocuments"
 				></hyr-button>
+				<hyr-button
+					*ngIf="
+						!(isStage(stageActions.UNSUCCESSFUL) || isStage(stageActions.SUCCESSFUL)) &&
+						candidateCanUpdateJoiningDate
+					"
+					icon="history"
+					[ngClass]="{ 'ml-md-2': canSeeAllUploadedDocuments }"
+					classes="btn-primary btn-sm"
+					(clicked)="openUpdateJoiningDateModal()"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

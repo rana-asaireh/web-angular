@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { USER_TYPES } from '@shared/constants/users';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -24,6 +25,7 @@ export class MyJobItemComponent implements OnInit {
 	currentStage: Stage | null = null;
 	canSeeStages = true;
 	canSeeAllUploadedDocuments = true;
+	candidateCanUpdateJoiningDate = true;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 
 	constructor(
@@ -39,7 +41,7 @@ export class MyJobItemComponent implements OnInit {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
-				return stage._id === this.jobItem.current_stage.stage._id;
+				return stage._id === this.jobItem.current_stage.stage?._id;
 			}) || null;
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
@@ -68,6 +70,7 @@ export class MyJobItemComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.canSeeStages = settings.job_seeker_can_see_stages;
 			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
+			this.candidateCanUpdateJoiningDate = settings.job_seeker_can_update_joining_date;
 		});
 	}
 
@@ -106,5 +109,26 @@ export class MyJobItemComponent implements OnInit {
 	}
 	closeViewDocumentsModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	openUpdateJoiningDateModal(): void {
+		const modalReference = this.modalService.open(UpdateJoiningDateComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.jobItem = this.jobItem;
+		modalReference.result
+			.then(() => {
+				//TODO: add request to update joining date an emit event to update data list
+				// this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: AlertTemplate[]) => {
+				// 	this.toastService.show('settings.email_templates.emails_reset_success', {
+				// 		classname: 'bg-success text-light',
+				// 		delay: TOAST_DEFAULT_DELAY,
+				// 	});
+				// 	this.getAlertTemplatesList();
+				// 	this.showAlertTemplate(res[0]);
+				// });
+			})
+			.catch(() => {});
 	}
 }
