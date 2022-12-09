@@ -41,6 +41,14 @@ export class StageFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	arabicName: InputBase<string> = new TextBox({
+		key: 'translationName',
+		label: 'settings.stages_builder.ar_stage_name',
+		placeholder: 'settings.stages_builder.enter_stage_name',
+		validation: {
+			required: true,
+		},
+	});
 	canBeSkipped: InputBase<boolean> = new Checkbox({
 		key: 'skippable',
 		label: 'settings.stages_builder.can_be_skipped',
@@ -128,6 +136,7 @@ export class StageFormComponent implements OnInit {
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
+	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 
 	constructor(
 		private route: ActivatedRoute,
@@ -173,7 +182,8 @@ export class StageFormComponent implements OnInit {
 		}
 		this.setActionsDropdownOptions(actions);
 		this.form?.patchValue({
-			name: stageDetails.name,
+			name: stageDetails?.translations?.EN.name || stageDetails.name,
+			translationName: stageDetails?.translations?.AR.name || stageDetails.name,
 			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
 			skippable: stageDetails.skippable,
 			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
@@ -204,6 +214,7 @@ export class StageFormComponent implements OnInit {
 	buildForm(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
+			this.arabicName,
 			this.canBeSkipped,
 			this.informCandidateToResign,
 			this.associatedAction,
@@ -235,9 +246,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	translateField(item: StageAction): string {
-		return (
-			item?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name || item?.name || ''
-		);
+		return item?.translations?.[this.lang]?.name || item?.name || '';
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
@@ -296,6 +305,7 @@ export class StageFormComponent implements OnInit {
 			const payload = {
 				stage: {
 					name: this.form.value.name,
+					translations: { EN: { name: this.form.value.name }, AR: { name: this.form.value.translationName } },
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: false,
@@ -337,6 +347,7 @@ export class StageFormComponent implements OnInit {
 			const payload = {
 				stage: {
 					name: this.form.value.name,
+					translations: { EN: { name: this.form.value.name }, AR: { name: this.form.value.translationName } },
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: false,
@@ -358,6 +369,7 @@ export class StageFormComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
+					this.location.back();
 				},
 				() => {},
 			);

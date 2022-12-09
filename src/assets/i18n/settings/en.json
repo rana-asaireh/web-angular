@@ -1137,6 +1137,7 @@
         "create_new": "Create New",
         "back": "Back",
         "stage_name": "Stage name",
+        "ar_stage_name": "Arabic Stage name",
         "enter_stage_name": "Enter stage name",
         "can_be_skipped": "Can be skipped",
         "inform_candidate_to_resign": "Inform candidate to resign",
