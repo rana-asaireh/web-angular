@@ -72,10 +72,12 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		this.jobQuestionsService.getItem(questionGroupId).subscribe((data: JobQuestionsGroup) => {
 			this.questionGroupNameControl.patchValue(data.name);
 			data.questions.forEach((question: DynamicInput) => {
-				question.config = {
-					...question.config,
-					hideTopLabel: false,
-				};
+				if (question.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+					question.config = {
+						...question.config,
+						hideTopLabel: false,
+					};
+				}
 				this.questionsList.push(question);
 			});
 		});
