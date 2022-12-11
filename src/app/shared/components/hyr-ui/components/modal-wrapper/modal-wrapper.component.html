@@ -1,4 +1,4 @@
-<div class="modal-header border-bottom-0">
+<div class="modal-header border-bottom-0" *ngIf="modalSchema.type !== 'info'">
 	<h5 class="modal-title">
 		{{
 			modalSchema.title
@@ -15,7 +15,7 @@
 		icon="ri-close-line"
 	></hyr-button>
 </div>
-<div class="modal-body">
+<div class="modal-body" [ngClass]="{ 'modal-body-info': modalSchema.type === 'info' }">
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
 <div class="modal-footer bg-light px-4 bg-body border-0" *ngIf="modalSchema.type !== 'info'">

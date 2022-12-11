@@ -25,6 +25,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/expiry-date-modal.component';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JobAction } from '@shared/models/job-post-item.model';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -77,6 +78,7 @@ export class JobActionsComponent implements OnInit {
 			this.canPublishJob();
 		}
 		this.canShareJob();
+		this.canCopyJob();
 	}
 
 	ngOnInit(): void {
@@ -348,6 +350,19 @@ export class JobActionsComponent implements OnInit {
 			if (publishActionIndex > -1) {
 				this.actions.splice(publishActionIndex, 1);
 			}
+		}
+	}
+
+	canCopyJob(): void {
+		if (
+			this.type === JOBS_TABS.PUBLISHED_JOBS &&
+			this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.websiteSettings?.edit_job_on_request
+		) {
+			this.actions = this.actions.filter((action: JobAction) => {
+				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
+			});
 		}
 	}
 }

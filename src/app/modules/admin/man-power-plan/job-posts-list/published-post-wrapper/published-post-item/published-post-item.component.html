@@ -1,4 +1,77 @@
-<div class="bg-white light-shadow primary-radius m-2 text-headings fs-14">
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<div class="d-flex flex-column row-gap-1">
+			<div class="text-body">{{ '#' + jobPost?.job_post_number }}</div>
+			<div class="text-headings font-weight-bold fs-16">{{ jobPost?.basic_details?.title }}</div>
+		</div>
+		<div class="d-flex flex-column align-items-end row-gap-1">
+			<hyr-button
+				icon="ri-more-2-fill"
+				type="btn-outline-dark"
+				[isIconBold]="true"
+				(clicked)="openModal(jobPost)"
+			>
+			</hyr-button>
+			<hyr-job-post-pretty-status
+				[status]="jobPost.latest_status.status"
+				[showInRow]="true"
+			></hyr-job-post-pretty-status>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="d-flex">
+			<div class="col-12 col-md-4 py-3 text-black-50 font-weight-bold">
+				<div class="fit-width-content border-bottom">
+					<div>Posted on {{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}</div>
+					<!-- // TODO: convert it to name container when org structure is merged -->
+					<div class="my-2">By {{ jobPost?.created_by?.full_name }}</div>
+					<div class="my-2">Relates to {{ jobPost?.basic_details?.org_structure?.name }}</div>
+					<div class="my-2">
+						Expires on {{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
+					</div>
+				</div>
+				<div>
+					<div class="pt-2 text-left" *ngIf="jobPost?.basic_details?.recruiters?.length">
+						<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
+							'man_power_plan.recruiters' | translate
+						}}</span>
+						<div class="d-flex pt-2">
+							<div
+								class="name-container py-1 px-2 bg-primary-100 fs-16 text-capitalize mr-1"
+								*ngFor="let recruiter of jobPost?.basic_details?.recruiters"
+							>
+								{{ recruiter.first_name }} {{ recruiter.last_name }}
+							</div>
+						</div>
+					</div>
+					<div class="pb-3 text-left">
+						<div
+							*ngIf="jobPost?.basic_details?.hiring_managers?.length"
+							class="text-capitalize text-heading font-weight-bolder fs-16 py-2"
+						>
+							{{ 'man_power_plan.hiring_managers' | translate }}:
+						</div>
+						<!-- ::TODO convert it to a component -->
+						<div class="py-2" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+							<span class="d-flex hiring-manager-container flex-wrap">
+								<span *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
+									<span
+										class="name-container bg-success-100 fs-16 text-capitalize py-1 px-2 mr-1"
+										*ngFor="let admin of hiring_manager?.admins"
+									>
+										{{ admin.first_name }} {{ admin.last_name }}
+									</span>
+								</span>
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
+
+<!-- <div class="bg-white light-shadow primary-radius text-headings fs-14">
 	<div class="page-head border-bottom p-2 justify-content-end">
 		<div class="d-flex action-container">
 			<hyr-button
@@ -11,10 +84,10 @@
 			></hyr-button>
 		</div>
 	</div>
+	
 	<div class="d-md-flex justify-content-md-between p-3">
 		<div class="w-50 fs-14">
-			<div class="text-body">{{ '#' + jobPost.job_post_number }}</div>
-			<div class="text-headings font-weight-bold fs-16">{{ jobPost.basic_details.title }}</div>
+			
 			<div class="text-body fs-14">
 				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 			</div>
@@ -153,4 +226,4 @@
 			</div>
 		</form>
 	</div>
-</ng-template>
+</ng-template> -->
