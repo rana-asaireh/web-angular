@@ -5,7 +5,7 @@
 			'bg-primary text-white': index === highlightedStep,
 			'cursor-pointer': clickable && index <= clickableUpToIndex
 		}"
-		class="steps d-flex align-items-center justify-content-start position-relative border bg-body"
+		class="steps d-flex align-items-center justify-content-start position-relative bg-body"
 		*ngFor="let step of steps; let index = index"
 		(click)="clickable && index <= clickableUpToIndex && setActiveStep(step, index)"
 	>
@@ -14,7 +14,9 @@
 			<span class="fs-12 text-left" [ngClass]="index === highlightedStep ? 'text-white' : 'text-color'">{{
 				title | translate
 			}}</span>
-			<span class="fs-14 font-weight-bold">{{ step.name }}</span>
+			<span class="fs-14 font-weight-bold text-truncate step-name-container" [title]="step.name">{{
+				step.name
+			}}</span>
 		</div>
 		<span class="triangle position-absolute"></span>
 	</div>

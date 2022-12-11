@@ -21,7 +21,7 @@ export class OrgUnitExtraApproversComponent implements OnInit {
 		title: !this.currentFinalApprovers.length
 			? 'settings.org_structure.unit.add_extra_approvers'
 			: 'settings.org_structure.unit.edit_extra_approvers',
-		submitLabel: 'others.ok',
+		submitLabel: 'others.add_now',
 	};
 
 	constructor(

@@ -35,7 +35,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	modalSchema: ModalWrapper = {
 		title: !this.unitId ? 'settings.org_structure.unit.create_new' : 'settings.org_structure.unit.edit_unit',
-		submitLabel: 'others.ok',
+		submitLabel: 'others.add_now',
 	};
 	constructor(
 		public activeModal: NgbActiveModal,

@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
-import { textBoxType } from '@shared/models/text-box.model';
+import { formInputSize } from '@shared/models/form-input.model';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -40,7 +40,7 @@ export class FormInputComponent implements OnInit {
 	@Output() DateSchemaCreated = new EventEmitter();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
-	@Input() size: textBoxType = 'text-box-md';
+	@Input() size: formInputSize = 'md';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];

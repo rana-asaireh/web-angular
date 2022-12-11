@@ -18,7 +18,7 @@ import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
-import { textBoxType } from '@shared/models/text-box.model';
+import { formInputSize } from '@shared/models/form-input.model';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -27,7 +27,7 @@ import { textBoxType } from '@shared/models/text-box.model';
 export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() size: textBoxType = 'text-box-md';
+	@Input() size: formInputSize = 'md';
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
 	@Output() inputBlur = new EventEmitter<any>();

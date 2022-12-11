@@ -1,10 +1,10 @@
 <section>
 	<hyr-primary-card-wrapper [withPadding]="false">
 		<ng-template #headerTemplate>
-			<hyr-org-profile-info [hideProfile]="false" [steps]="levels.value"></hyr-org-profile-info>
+			<hyr-org-profile-info [showProfile]="false" [steps]="levels.value"></hyr-org-profile-info>
 		</ng-template>
 		<ng-template #itemTemplate>
-			<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="d-flex flex-column flex-wrap pb-4">
+			<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="d-flex flex-column row-gap-1 flex-wrap pb-4">
 				<hyr-dynamic-input-painter
 					[inputData]="logoUpload"
 					[formGroup]="formGroup"
@@ -12,9 +12,9 @@
 					(uploadEnded)="uploadStatus({ isUploading: false })"
 				>
 				</hyr-dynamic-input-painter>
-				<div class="d-flex flex-wrap">
+				<div class="d-flex flex-wrap row-gap-1">
 					<div class="col-12 col-lg-4">
-						<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+						<hyr-form-input [input]="name" [form]="formGroup" size="lg"></hyr-form-input>
 					</div>
 
 					<div class="col-12 col-lg-4">
@@ -23,6 +23,7 @@
 							(decrement)="removeLastLevel()"
 							(increment)="addLevel()"
 							[form]="formGroup"
+							size="lg"
 						></hyr-form-input>
 					</div>
 				</div>
@@ -37,6 +38,7 @@
 								controlName="name"
 								[input]="levelName"
 								[form]="levelGroup(index)"
+								size="lg"
 							></hyr-form-input>
 						</div>
 					</div>
@@ -47,6 +49,7 @@
 						[label]="
 							action === 'create' ? 'settings.org_structure.create' : 'settings.org_structure.update'
 						"
+						buttonType="submit"
 						[loading]="isLoading"
 						[disabled]="isLoading || isUploading"
 					>

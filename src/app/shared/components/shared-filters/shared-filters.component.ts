@@ -43,6 +43,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
+			isSearchable: false,
 		},
 		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },

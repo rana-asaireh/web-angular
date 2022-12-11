@@ -554,6 +554,7 @@
         "view_uploaded_documents": "عرض الوثائق",
         "last_modified_by":"آخر تعديل من قبل",
         "created_at":"أنشئ في",
-        "last_modified_at":"آخر تعديل في"
+        "last_modified_at":"آخر تعديل في",
+        "total_no_of_levels":"المجموع الكلي لعدد المستويات"
     }
 }

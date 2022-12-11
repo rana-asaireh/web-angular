@@ -1,11 +1,6 @@
 <form (ngSubmit)="searchSubmit(searchInputFormGroup)" [formGroup]="searchInputFormGroup" class="d-flex align-items-end">
 	<ng-container *ngIf="canShowSearch">
-		<hyr-form-input
-			[input]="inputSchema"
-			[form]="searchInputFormGroup"
-			class="w-100"
-			size="text-box-lg"
-		></hyr-form-input>
+		<hyr-form-input [input]="inputSchema" [form]="searchInputFormGroup" class="w-100" size="lg"></hyr-form-input>
 		<hyr-button
 			buttonType="submit"
 			(clicked)="searchSubmit(searchInputFormGroup)"

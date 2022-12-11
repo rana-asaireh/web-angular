@@ -12,7 +12,9 @@ export class OrgProfileInfoComponent {
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Input() clickableUpToIndex = -1;
-	@Input() hideProfile = true;
+	@Input() showProfile = true;
 	@Output() stepSelected = new EventEmitter();
+	showLogo = true;
+
 	constructor() {}
 }

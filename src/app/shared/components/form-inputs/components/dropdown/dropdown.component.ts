@@ -6,6 +6,7 @@ import { Subject } from 'rxjs';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { formInputSize } from '@shared/models/form-input.model';
 
 @Component({
 	selector: 'hyr-dropdown',
@@ -26,6 +27,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() addTag = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
+	@Input() size: formInputSize = 'md';
 	@ViewChild('select') select!: any;
 	searchChanged: Subject<string> = new Subject<string>();
 	maxTimeToHideLoader = 4000;

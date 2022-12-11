@@ -7,7 +7,7 @@
 	</div>
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex flex-column flex-lg-row justify-content-between mb-2">
+			<div class="d-flex flex-column flex-lg-row justify-content-between gap-1">
 				<hyr-org-profile-info
 					[orgItem]="orgStructure"
 					[steps]="orgStructure?.levels"
@@ -31,8 +31,8 @@
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-	<header class="d-flex justify-content-between align-items-center text-capitalize py-3 font-weight-bold">
-		{{ 'settings.org_structure.organization_details' | translate }}
+	<header class="d-flex justify-content-between align-items-center text-capitalize py-3 flex-wrap font-weight-bold">
+		<span class="text-center">{{ 'settings.org_structure.organization_details' | translate }} </span>
 		<div class="d-flex flex-wrap mt-2 mt-md-0 gap-1 justify-content-end">
 			<hyr-button
 				label="settings.org_structure.unit.add_extra_approvers"

@@ -18,17 +18,14 @@
 				<hyr-button
 					[icon]="listItem.children?.length ? 'ri-subtract-line' : 'ri-add-line'"
 					(click)="toggleItem($event, listItem)"
-					[ngClass]="
-						listItem.number_of_children
-							? 'visible position-absolute mr-2 collapse-button'
-							: 'invisible d-none'
-					"
+					[ngClass]="listItem.number_of_children ? 'visible mr-2 collapse-button' : 'invisible d-none'"
+					[type]="listItem.children?.length ? 'btn-outline-primary' : 'btn-primary'"
 				>
 				</hyr-button>
 			</div>
-			<div class="d-md-flex flex-md-column item-container p-3 w-100">
-				<div class="d-md-flex justify-content-md-between w-100">
-					<label class="fs-14 font-weight-bold text-primary">
+			<div class="d-md-flex flex-md-column item-container p-3 w-100 rounded-lg">
+				<div class="d-flex justify-content-between w-100 mb-3">
+					<label class="fs-14 font-weight-bold text-primary text-left">
 						{{ listItem.name }}
 					</label>
 					<div class="d-flex gap-1">
@@ -61,7 +58,7 @@
 						{{ 'settings.org_structure.no_hiring_managers' | translate }}
 					</span>
 				</label>
-				<label class="d-flex align-items-center fs-14 m-0 gap-1 row-gap-1">
+				<label class="d-flex flex-wrap align-items-center fs-14 m-0 gap-1 row-gap-1">
 					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.approvers' | translate }}
 					</span>

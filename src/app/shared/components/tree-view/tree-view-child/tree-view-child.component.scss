@@ -1,134 +1,146 @@
 // @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
+@import 'src/app/styles/variables.scss';
 
 .item-container {
 	min-height: 80px;
 	background-color: #f4f7fc;
 }
 
-.tree {
-	--spacing: 2rem;
-	--radius: 10px;
-}
-.tree li {
-	display: block;
-	position: relative;
-	padding-left: calc(2 * var(--spacing) - var(--radius) + 3px);
-}
-
-.tree ul {
-	margin-left: calc(var(--radius) - var(--spacing));
-	padding-left: 0;
-}
-
-.tree ul li {
-	border-left: 2px solid var(--primary);
-}
-
-.tree ul li:last-child {
-	border-color: transparent;
-}
-.tree ul li::before {
-	content: '';
-	display: block;
-	position: absolute;
-	top: calc(var(--spacing) / -30s);
-	left: -2px;
-	width: calc(var(--spacing) + 13px);
-	height: calc(var(--spacing) - 6px);
-	border: solid var(--primary);
-	border-width: 0 0 2px 2px;
-	border-bottom-left-radius: 10px;
-}
-
-.tree ul li::after {
-	content: '';
-	display: block;
-	position: absolute;
-	top: 21px;
-	left: 42px;
-	background-color: var(--primary);
-	width: 8px;
-	height: 8px;
-	border-radius: 100%;
-}
-
-.has-children {
-	border-left: 2px solid var(--primary);
-
-	margin-left: calc(var(--radius) - var(--spacing));
-}
-.collapse-button {
-	left: -21px;
-	z-index: 2;
-}
-.collapse-button::before {
-	position: absolute;
-	content: '';
-	width: 2px;
-	height: 14px;
-	background-color: white;
-	top: -14px;
-	left: 19px;
-}
-:host-context([dir='rtl']) {
-	.collapse-button {
-		right: -21px;
-		z-index: 2;
-	}
-	.collapse-button::before {
-		content: '';
-		width: 2px;
-		height: 14px;
-		background-color: white;
-		position: absolute;
-		top: -14px;
-		right: 19px;
-	}
-	.tree ul li::before {
-		content: '';
-		display: block;
-		position: absolute;
-		top: calc(var(--spacing) / -30s);
-		right: -2px;
-		width: calc(var(--spacing) + 13px);
-		height: calc(var(--spacing) - 6px);
-		border: solid var(--primary);
-		border-width: 0 2px 2px 0;
-		border-bottom-right-radius: 10px;
-		border-bottom-left-radius: 0 !important;
-	}
-
-	.tree ul li::after {
-		content: '';
-		display: block;
-		position: absolute;
-		top: 21px;
-		right: 42px;
-		background-color: var(--primary);
-		width: 8px;
-		height: 8px;
-		border-radius: 100%;
-	}
-	.tree li {
-		padding-right: calc(2 * var(--spacing) - var(--radius) + 3px);
-		//TODO: fix tree view in arabic
-		// padding-left: 0
+@media (max-width: $sm) {
+	.tree {
+		--spacing: 0 !important;
+		--radius: 0 !important;
 	}
 	.tree ul {
-		margin-right: calc(var(--radius) - var(--spacing));
+		padding-left: 0;
 		padding-right: 0;
 	}
+}
+
+@media (min-width: $lg) {
+	.tree {
+		--spacing: 2rem;
+		--radius: 10px;
+	}
+	.tree li {
+		display: block;
+		position: relative;
+		padding-left: calc(2 * var(--spacing) - var(--radius) + 3px);
+	}
+
+	.tree ul {
+		margin-left: calc(var(--radius) - var(--spacing));
+		padding-left: 0;
+	}
 	.tree ul li {
-		border-right: 2px solid var(--primary);
-		border-left: 0 !important;
+		border-left: 2px solid var(--primary);
+		&::before {
+			content: '';
+			display: block;
+			position: absolute;
+			top: calc(var(--spacing) / -30s);
+			left: -2px;
+			width: calc(var(--spacing) + 13px);
+			height: calc(var(--spacing) - 6px);
+			border: solid var(--primary);
+			border-width: 0 0 2px 2px;
+			border-bottom-left-radius: 10px;
+		}
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 21px;
+			left: 42px;
+			background-color: var(--primary);
+			width: 8px;
+			height: 8px;
+			border-radius: 100%;
+		}
+		&:last-child {
+			border-color: transparent;
+		}
 	}
 
 	.has-children {
-		border-left: 0px !important;
-		border-right: 2px solid var(--primary);
-		margin-right: calc(var(--radius) - var(--spacing));
+		border-left: 2px solid var(--primary);
+
+		margin-left: calc(var(--radius) - var(--spacing));
 	}
-	.tree ul li:last-child {
-		border-color: transparent !important;
+	.collapse-button {
+		left: -19px;
+		z-index: 2;
+		position: absolute;
+		&::before {
+			position: absolute;
+			content: '';
+			width: 26px;
+			height: 14px;
+			background-color: white;
+			top: -14px;
+			left: 14px;
+		}
+	}
+	:host-context([dir='rtl']) {
+		.collapse-button {
+			right: -18px;
+			z-index: 2;
+			&::before {
+				content: '';
+				width: 26px;
+				height: 14px;
+				background-color: white;
+				position: absolute;
+				top: -14px;
+				right: 14px;
+			}
+		}
+		.tree li {
+			padding-right: calc(2 * var(--spacing) - var(--radius) + 3px);
+			//TODO: fix tree view in arabic
+			padding-left: 0;
+		}
+		.tree ul {
+			margin-right: calc(var(--radius) - var(--spacing));
+			padding-right: 0;
+		}
+		.tree ul li {
+			border-right: 2px solid var(--primary);
+			border-left: 0 !important;
+			padding-left: 0;
+			&::before {
+				content: '';
+				display: block;
+				position: absolute;
+				top: calc(var(--spacing) / -30s);
+				right: -2px;
+				width: calc(var(--spacing) + 13px);
+				height: calc(var(--spacing) - 6px);
+				border: solid var(--primary);
+				border-width: 0 2px 2px 0;
+				border-bottom-right-radius: 10px;
+				border-bottom-left-radius: 0 !important;
+			}
+			&::after {
+				content: '';
+				display: block;
+				position: absolute;
+				top: 21px;
+				right: 42px;
+				background-color: var(--primary);
+				width: 8px;
+				height: 8px;
+				border-radius: 100%;
+			}
+			&:last-child {
+				border-color: transparent !important;
+			}
+		}
+
+		.has-children {
+			border-left: 0px !important;
+			border-right: 2px solid var(--primary);
+			margin-right: calc(var(--radius) - var(--spacing));
+		}
 	}
 }

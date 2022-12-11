@@ -1,0 +1,9 @@
+.logo-container {
+	height: 80px;
+	width: 80px;
+	flex: 0 0 auto;
+	&.default-icon {
+		opacity: 0.5;
+		color: var(--primary);
+	}
+}

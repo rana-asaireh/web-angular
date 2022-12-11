@@ -1,12 +1,25 @@
 <div class="w-100">
-	<ng-container *ngIf="hideProfile">
-		<div class="d-flex gap-2 py-2 text-left">
-			<div class="d-flex flex-column border p-2 rounded logo-container justify-content-center">
-				<hyr-logo [logoUrl]="orgItem?.logo" [clickable]="false"></hyr-logo>
+	<ng-container *ngIf="showProfile">
+		<div class="d-flex gap-2 pt-2 pb-3 text-left align-items-center">
+			<div
+				class="d-flex flex-column border p-2 rounded logo-container justify-content-center align-items-center"
+				[ngClass]="{ 'default-icon': !showLogo }"
+			>
+				<hyr-logo
+					*ngIf="showLogo; else defaultProfileIcon"
+					[logoUrl]="orgItem?.logo"
+					[clickable]="false"
+					(failedToLoadImage)="showLogo = false"
+				></hyr-logo>
+				<ng-template #defaultProfileIcon>
+					<i class="ri-building-4-line fs-29"></i>
+				</ng-template>
 			</div>
 			<div class="w-100">
 				<h5 class="w-100 fs-16 text-headings m-0 mb-1">{{ orgItem?.name }}</h5>
-				<span class="fs-14 text-gray-light2">Total No. of levels: {{ orgItem?.levels?.length }}</span>
+				<span class="fs-14 text-gray-light2"
+					>{{ 'talent_acquisition.total_no_of_levels' | translate }} : {{ orgItem?.levels?.length }}</span
+				>
 			</div>
 		</div>
 	</ng-container>

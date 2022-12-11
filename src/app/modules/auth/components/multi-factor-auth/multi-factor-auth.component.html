@@ -13,7 +13,7 @@
 		</hyr-auth-info-section>
 	</div>
 	<div class="col-md-4 px-0">
-		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" [formGroup]="form">
+		<form class="w-100 pt-5" (ngSubmit)="onSubmit()" [formGroup]="form">
 			<div class="d-flex align-items-center justify-content-center">
 				<img [src]="qrCode" />
 			</div>
@@ -43,6 +43,7 @@
 			</div>
 			<hyr-button
 				(clicked)="onSubmit()"
+				buttonType="submit"
 				label="reset_multi_factor_authentication.reset_mfa_submit_label"
 				id="submit-btn"
 				class="submit-btn"
