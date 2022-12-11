@@ -63,12 +63,12 @@
 							>
 								<a
 									[href]="profileData.custom_fields[field.key]"
-									*ngIf="isDataUrl(profileData.custom_fields[field.key]); else notLink"
+									*ngIf="isDataUrl(profileData?.custom_fields[field.key]); else notLink"
 									target="_blank"
-									>{{ profileData.custom_fields[field.key] }}
+									>{{ profileData?.custom_fields?.[field.key] }}
 								</a>
 								<ng-template #notLink>
-									<span>{{ profileData.custom_fields[field.key] }}</span></ng-template
+									<span>{{ profileData?.custom_fields?.[field.key] }}</span></ng-template
 								>
 							</span>
 						</span>
