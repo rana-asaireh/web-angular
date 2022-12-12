@@ -155,6 +155,7 @@ export interface Stage2 {
 export interface ApprovedByJobSeeker {
 	approved: number;
 	shared_at: Date;
+	joining_date: Date;
 }
 
 export interface JobOffer {

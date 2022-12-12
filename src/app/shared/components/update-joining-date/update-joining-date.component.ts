@@ -1,8 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
-import { yearMonthDay } from '@shared/utilities/dates';
 import { Datepicker } from '../form-inputs/components/datepicker/datepicker';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
@@ -14,13 +13,13 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 })
 export class UpdateJoiningDateComponent implements OnInit {
 	@Input() jobItem!: Applicant;
+	@Output() joiningDateChanged: EventEmitter<any> = new EventEmitter();
 	form: FormGroup = new FormGroup({});
 	joiningDate: InputBase<string> = new Datepicker({
 		key: 'joiningDate',
 		label: 'job_seeker.joining_date',
 		validation: {},
 		config: {},
-		value: yearMonthDay(new Date()),
 	});
 
 	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
@@ -34,6 +33,7 @@ export class UpdateJoiningDateComponent implements OnInit {
 	onSubmit(): void {
 		this.form.markAllAsTouched();
 		if (this.form.value) {
+			this.joiningDateChanged.emit(this.form.value);
 			this.activeModal.close(this.form.value);
 		}
 	}

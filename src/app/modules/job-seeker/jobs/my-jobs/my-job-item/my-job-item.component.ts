@@ -117,18 +117,25 @@ export class MyJobItemComponent implements OnInit {
 			centered: true,
 		});
 		modalReference.componentInstance.jobItem = this.jobItem;
-		modalReference.result
-			.then(() => {
-				//TODO: add request to update joining date an emit event to update data list
-				// this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: AlertTemplate[]) => {
-				// 	this.toastService.show('settings.email_templates.emails_reset_success', {
-				// 		classname: 'bg-success text-light',
-				// 		delay: TOAST_DEFAULT_DELAY,
-				// 	});
-				// 	this.getAlertTemplatesList();
-				// 	this.showAlertTemplate(res[0]);
-				// });
-			})
-			.catch(() => {});
+		modalReference.componentInstance.joiningDateChanged.subscribe((value: any) => {
+			this.jobSeekerJobService
+				.updateJobSeekerJoiningDate({
+					joining_date: value.joiningDate,
+					offerId: this.jobItem.job_offers?.[this.jobItem.job_offers?.length - 1]._id || '',
+				})
+				.subscribe(
+					(_: any) => {
+						this.toastService.show('job_seeker.joining_date_updated_successfuly', {
+							classname: 'bg-success text-light',
+						});
+						this.offerUpdated.emit();
+					},
+					err => {
+						this.toastService.show(err.error.error, {
+							classname: 'bg-danger text-light',
+						});
+					},
+				);
+		});
 	}
 }

@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "joining_date_updated_successfuly": "Joining date updated successfuly",
         "update_joining_date": "Update joinig date",
         "wrong_birth_date": "Please change birth date to be equal or less than today date",
         "major": "Major",

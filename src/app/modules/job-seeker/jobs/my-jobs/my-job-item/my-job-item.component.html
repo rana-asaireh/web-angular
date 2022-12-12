@@ -17,6 +17,21 @@
 				>{{ 'job_seeker.closes_on' | translate }}
 				{{ jobItem.job_post.extra_details.expiry_date | localizedDate: 'd MMM, y' }}</span
 			>
+			<span
+				class="fs-14"
+				*ngIf="
+					jobItem.job_offers?.length &&
+					jobItem.job_offers?.[jobItem.job_offers?.length! - 1]?.approved_by_jobseeker?.joining_date &&
+					!(isStage(stageActions.UNSUCCESSFUL) || isStage(stageActions.SUCCESSFUL)) &&
+					candidateCanUpdateJoiningDate
+				"
+				(click)="openUpdateJoiningDateModal()"
+				>{{ 'job_seeker.joining_date' | translate }}:
+				{{ jobItem.job_offers?.[jobItem.job_offers?.length! - 1]?.approved_by_jobseeker?.joining_date | localizedDate: 'd MMM, y' }}
+				<span class="material-icons fs-18 cursor-pointer" [title]="'job_seeker.joining_date' | translate"
+					>event</span
+				>
+			</span>
 		</div>
 		<div class="d-flex flex-column align-items-md-end">
 			<label class="text-primary text-capitalize fs-14 font-weight-bold">{{
@@ -61,16 +76,6 @@
 					classes="btn-primary btn-sm"
 					(clicked)="openDocsModal()"
 					*ngIf="canSeeAllUploadedDocuments"
-				></hyr-button>
-				<hyr-button
-					*ngIf="
-						!(isStage(stageActions.UNSUCCESSFUL) || isStage(stageActions.SUCCESSFUL)) &&
-						candidateCanUpdateJoiningDate
-					"
-					icon="history"
-					[ngClass]="{ 'ml-md-2': canSeeAllUploadedDocuments }"
-					classes="btn-primary btn-sm"
-					(clicked)="openUpdateJoiningDateModal()"
 				></hyr-button>
 			</div>
 		</div>
