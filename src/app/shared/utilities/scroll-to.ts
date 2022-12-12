@@ -4,10 +4,17 @@ export function scrollTo(): void {
 
 export function scrollToFirstInvalidControl(): void {
 	const firstInvalidControl = document.querySelector('input.ng-invalid');
+	const firstInvalidDropdownControl = document.querySelector('ng-select.ng-invalid');
 
 	if (firstInvalidControl) {
-		const yOffset = -85;
-		const y = firstInvalidControl.getBoundingClientRect().top + window.pageYOffset + yOffset;
-		window.scrollTo({ top: y, behavior: 'smooth' });
+		scrollToInvalidInput(firstInvalidControl);
+	} else if (firstInvalidDropdownControl) {
+		scrollToInvalidInput(firstInvalidDropdownControl);
 	}
+}
+
+export function scrollToInvalidInput(input: Element): void {
+	const yOffset = -85;
+	const y = input.getBoundingClientRect().top + window.pageYOffset + yOffset;
+	window.scrollTo({ top: y, behavior: 'smooth' });
 }

@@ -33,7 +33,7 @@ export class SearchBarComponent implements OnInit {
 	@Output() extraFilterSearch = new EventEmitter<any>();
 
 	@Input() form: FormGroup = new FormGroup({});
-	formData = {};
+	formData: any = {};
 
 	query: InputBase<string> = new TextBox({
 		key: 'query',
@@ -94,8 +94,16 @@ export class SearchBarComponent implements OnInit {
 		}
 	}
 	onSubmit(): void {
+		this.trimQuery();
 		this.formData = this.form.value;
 		this.formSubmitted.emit(this.formData);
+	}
+
+	trimQuery(): void {
+		const query = this.form.get('query');
+		if (query?.value) {
+			query.setValue(query.value.trim());
+		}
 	}
 
 	queryFieldChanged(event: any): void {

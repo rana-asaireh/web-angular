@@ -34,8 +34,7 @@
 						>{{ currentWorkExperience?.city?.job_seeker }}
 						<span
 							*ngIf="
-								fields?.current_city_of_residence?.job_seeker &&
-								fields?.current_country_of_residence?.job_seeker
+								currentWorkExperience?.city?.job_seeker && currentWorkExperience?.country?.job_seeker
 							"
 							>,</span
 						>
