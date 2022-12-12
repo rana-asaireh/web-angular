@@ -10,8 +10,6 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { apiPaths } from '@shared/api-paths';
-import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',
@@ -66,15 +64,6 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 	}
 
 	preview(): void {
-		if (this.type?.value) {
-			if (this.formGroup?.value?.document) {
-				downloadFile(
-					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.formGroup?.value?.document)),
-					this.formGroup?.value?.document,
-				);
-			}
-			return;
-		}
 		this.routingDocItemDetails.name = this.formGroup.value.name;
 		const editorContent = document.createElement('div');
 		editorContent.innerHTML = this.editorContent;
@@ -109,7 +98,7 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 			this.formSubmitted.emit(this.formGroup.value);
 		}
 	}
-	get type(): FormControl {
+	get documentType(): FormControl {
 		return this.formGroup.get('is_document') as FormControl;
 	}
 }

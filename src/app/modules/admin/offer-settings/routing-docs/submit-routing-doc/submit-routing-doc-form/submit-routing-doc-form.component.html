@@ -30,7 +30,9 @@
 					(clicked)="preview()"
 					classes="btn-primary mx-2 mt-3 px-3"
 					[loading]="isLoading"
-					[disabled]="(!editorContent && !type?.value) || (type?.value && !formGroup?.value?.document)"
+					[disabled]="
+						(!editorContent && !documentType?.value) || (documentType?.value && !formGroup?.value?.document)
+					"
 				>
 				</hyr-button>
 				<hyr-button
@@ -39,8 +41,8 @@
 					[loading]="isLoading"
 					[disabled]="
 						formGroup.invalid ||
-						(!editorContent && !type?.value) ||
-						(type?.value && !formGroup?.value?.document)
+						(!editorContent && !documentType?.value) ||
+						(documentType?.value && !formGroup?.value?.document)
 					"
 				>
 				</hyr-button>
