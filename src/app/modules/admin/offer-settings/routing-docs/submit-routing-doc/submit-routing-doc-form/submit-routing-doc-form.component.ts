@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,6 +10,8 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',
@@ -27,6 +29,8 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		deleted: false,
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() previewClicked = new EventEmitter<any>();
+
 	editorContent = '';
 	offerLetterVariables!: OfferLetterVariables[];
 	name: InputBase<string> = new TextBox({
@@ -61,6 +65,23 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		}
 	}
 
+	preview(): void {
+		if (this.type?.value) {
+			if (this.formGroup?.value?.document) {
+				downloadFile(
+					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.formGroup?.value?.document)),
+					this.formGroup?.value?.document,
+				);
+			}
+			return;
+		}
+		this.routingDocItemDetails.name = this.formGroup.value.name;
+		const editorContent = document.createElement('div');
+		editorContent.innerHTML = this.editorContent;
+		this.routingDocItemDetails.content = editorContent.innerHTML;
+		this.previewClicked.emit();
+	}
+
 	getVariables(): void {
 		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
 			this.offerLetterVariables = data.map((item: any) => {
@@ -87,5 +108,8 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 			this.formGroup.value.content = this.editorContent;
 			this.formSubmitted.emit(this.formGroup.value);
 		}
+	}
+	get type(): FormControl {
+		return this.formGroup.get('is_document') as FormControl;
 	}
 }
