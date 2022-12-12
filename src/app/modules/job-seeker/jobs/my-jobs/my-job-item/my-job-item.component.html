@@ -18,7 +18,8 @@
 				{{ jobItem.job_post.extra_details.expiry_date | localizedDate: 'd MMM, y' }}</span
 			>
 			<span
-				class="fs-14"
+				class="fs-14 d-flex align-items-center"
+				[title]="'job_seeker.update_joining_date' | translate"
 				*ngIf="
 					jobItem.job_offers?.length &&
 					jobItem.job_offers?.[jobItem.job_offers?.length! - 1]?.approved_by_jobseeker?.joining_date &&
@@ -28,9 +29,10 @@
 				(click)="openUpdateJoiningDateModal()"
 				>{{ 'job_seeker.joining_date' | translate }}:
 				{{ jobItem.job_offers?.[jobItem.job_offers?.length! - 1]?.approved_by_jobseeker?.joining_date | localizedDate: 'd MMM, y' }}
-				<span class="material-icons fs-18 cursor-pointer" [title]="'job_seeker.joining_date' | translate"
-					>event</span
-				>
+				<div class="d-flex align-items-center">
+					<span class="material-icons fs-18 cursor-pointer mx-1 text-primary">event</span>
+					<span class="fs-14 text-primary cursor-pointer">{{ 'job_seeker.change' | translate }}</span>
+				</div>
 			</span>
 		</div>
 		<div class="d-flex flex-column align-items-md-end">
