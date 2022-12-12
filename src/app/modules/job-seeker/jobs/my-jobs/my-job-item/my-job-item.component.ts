@@ -12,6 +12,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
+import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -35,6 +36,7 @@ export class MyJobItemComponent implements OnInit {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	ngOnInit(): void {
@@ -112,30 +114,38 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	openUpdateJoiningDateModal(): void {
-		const modalReference = this.modalService.open(UpdateJoiningDateComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
-		modalReference.componentInstance.jobItem = this.jobItem;
-		modalReference.componentInstance.joiningDateChanged.subscribe((value: any) => {
-			this.jobSeekerJobService
-				.updateJobSeekerJoiningDate({
-					joining_date: value.joiningDate,
-					offerId: this.jobItem.job_offers?.[this.jobItem.job_offers?.length - 1]._id || '',
-				})
-				.subscribe(
-					(_: any) => {
-						this.toastService.show('job_seeker.joining_date_updated_successfuly', {
-							classname: 'bg-success text-light',
-						});
-						this.offerUpdated.emit();
-					},
-					err => {
-						this.toastService.show(err.error.error, {
-							classname: 'bg-danger text-light',
-						});
-					},
-				);
-		});
+		const offerId = this.jobItem.job_offers?.[this.jobItem.job_offers?.length - 1]._id || '';
+		this.applicationDetailService
+			.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
+			.subscribe(data => {
+				const modalReference = this.modalService.open(UpdateJoiningDateComponent, {
+					ariaLabelledBy: 'modal-basic-title',
+					centered: true,
+				});
+				if (data.joining_date) {
+					modalReference.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
+				}
+				modalReference.componentInstance.jobItem = this.jobItem;
+				modalReference.componentInstance.joiningDateChanged.subscribe((value: any) => {
+					this.jobSeekerJobService
+						.updateJobSeekerJoiningDate({
+							joining_date: value.joiningDate,
+							offerId,
+						})
+						.subscribe(
+							(_: any) => {
+								this.toastService.show('job_seeker.joining_date_updated_successfuly', {
+									classname: 'bg-success text-light',
+								});
+								this.offerUpdated.emit();
+							},
+							err => {
+								this.toastService.show(err.error.error, {
+									classname: 'bg-danger text-light',
+								});
+							},
+						);
+				});
+			});
 	}
 }

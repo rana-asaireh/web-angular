@@ -1,34 +1,35 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Applicant } from '@shared/models/applicant';
-import { Datepicker } from '../form-inputs/components/datepicker/datepicker';
-import { InputBase } from '../form-inputs/input-base';
-import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-update-joining-date',
 	templateUrl: './update-joining-date.component.html',
 	styleUrls: ['./update-joining-date.component.scss'],
 })
-export class UpdateJoiningDateComponent implements OnInit {
+export class UpdateJoiningDateComponent {
 	@Input() jobItem!: Applicant;
+	@Input() allowedJoiningDates!: number[];
 	@Output() joiningDateChanged: EventEmitter<any> = new EventEmitter();
 	form: FormGroup = new FormGroup({});
-	joiningDate: InputBase<string> = new Datepicker({
+	joiningDate: DynamicInput = {
 		key: 'joiningDate',
 		label: 'job_seeker.joining_date',
-		validation: {},
-		config: {},
-	});
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			markDisabled: (date: NgbDate): boolean => {
+				if (!this.allowedJoiningDates?.length) {
+					return false;
+				}
+				return !this.allowedJoiningDates.includes(date.day);
+			},
+		},
+	};
 
-	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
-
-	ngOnInit(): void {
-		if (!this.form.controls.joiningDate) {
-			this.form.addControl('joiningDate', this.inputsGeneratorService.generateFormControl(this.joiningDate));
-		}
-	}
+	constructor(public activeModal: NgbActiveModal) {}
 
 	onSubmit(): void {
 		this.form.markAllAsTouched();
