@@ -216,14 +216,15 @@ export class DownloadProfileService {
 				} else if (Array.isArray(jobSeeker?.custom_fields[fieldKey])) {
 					jobSeeker?.custom_fields[fieldKey].forEach((field: any) => {
 						for (const [key, value] of Object.entries(field)) {
-							const country =
-								jobSeeker.current_country_of_residence?.translations?.[currentLang].job_seeker;
-							const city = jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker;
 							if (key === 'current_country_of_residence') {
+								const country =
+									jobSeeker?.current_country_of_residence?.translations?.[currentLang].job_seeker;
 								customFieldValue +=
 									translate.instant('fields_list.' + key) +
 									`<br/>${country ? country : 'd-none'} <br/><br/>`;
 							} else if (key === 'current_city_of_residence') {
+								const city =
+									jobSeeker?.current_city_of_residence?.translations?.[currentLang].job_seeker;
 								customFieldValue +=
 									translate.instant('fields_list.' + key) +
 									`<br/>${city ? city : 'd-none'} <br/><br/>`;
