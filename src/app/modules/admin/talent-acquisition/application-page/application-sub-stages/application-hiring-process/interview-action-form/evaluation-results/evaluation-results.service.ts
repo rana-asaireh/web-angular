@@ -27,6 +27,7 @@ export class EvaluationResultsService {
 			formValue[category._id][category._id + 'Comments'] = category.comment || '';
 			category.criteria.forEach(criterion => {
 				formValue[category._id][criterion._id] = criterion.value;
+				formValue[category._id][criterion._id + 'skip'] = !!criterion?.not_calculated;
 			});
 		});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {

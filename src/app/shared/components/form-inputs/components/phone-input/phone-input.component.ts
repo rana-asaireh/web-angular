@@ -2,7 +2,6 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Outp
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
-import { extractCookieValue } from '@shared/utilities/cookies';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -80,7 +79,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			if (!this.form.controls[this.input.key].value) {
-				const value = extractCookieValue('countryCode', 1);
+				const value = localStorage.getItem('countryCode');
 				if (value) {
 					this.intlTelInput.setCountry(value);
 					this.syncValueWithNationalNumberValue();

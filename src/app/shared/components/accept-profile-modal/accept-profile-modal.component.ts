@@ -56,13 +56,15 @@ export class AcceptProfileModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.initializeTimeZone();
 		this.initialComment();
 	}
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
+			if (this.websiteSettings.suggest_interview_date) {
+				this.initializeTimeZone();
+			}
 		});
 	}
 	initializeTimeZone(): void {
@@ -89,6 +91,9 @@ export class AcceptProfileModalComponent implements OnInit {
 				exists: true,
 			},
 		};
+		if (!this.suggestedDates?.length) {
+			this.addNewDate();
+		}
 	}
 	initialComment(): void {
 		this.comment = {
@@ -159,9 +164,5 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	removeFormGroup(index: number): void {
 		this.suggestedDates.removeAt(index);
-		if (index === 0) {
-			this.suggestedDates.clear();
-			this.formGroup.removeControl('timezone');
-		}
 	}
 }

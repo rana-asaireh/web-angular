@@ -110,6 +110,7 @@ export interface InterviewGETModel {
 	active: boolean;
 	stage: string;
 	approvers: InterviewApprover[];
+	shared_with_approvers: boolean;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

@@ -19,6 +19,8 @@ export class AuthService {
 	};
 	msalAuthChannel: BroadcastChannel | null = null;
 	msalLoginWindow: any;
+	zoomChannel: BroadcastChannel | null = null;
+	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
 	constructor(private http: HttpClient, private currentUser: CurrentUserService, private injector: Injector) {}
 
@@ -152,6 +154,35 @@ export class AuthService {
 					} else {
 						subscribe.error(response.data.response);
 					}
+					this.msalAuthChannel?.close();
+				};
+			}
+		});
+	}
+
+	zoomAuth(clientId: string): Observable<string> {
+		try {
+			this.zoomChannel = new BroadcastChannel('zoom');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+		if (this.zoomLoginWindow) {
+			this.zoomLoginWindow.close();
+		}
+		return new Observable(subscribe => {
+			this.zoomLoginWindow = window.open(
+				`https://zoom.us/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${window.location.origin}/assets/html/redirect.html`,
+			);
+			if (this.zoomChannel) {
+				this.zoomChannel.onmessage = (response: MessageEvent) => {
+					if (response.data) {
+						subscribe.next(response.data);
+					} else {
+						subscribe.error('interview.there_is_a_problem_with_zoom_code');
+					}
+					this.zoomChannel?.close();
 				};
 			}
 		});
@@ -375,5 +406,21 @@ export class AuthService {
 		} else {
 			return throwError(new Error('userId and token is not valid'));
 		}
+	}
+
+	sendZoomCodeAuth(
+		zoomCode: string,
+	): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
+		return this.http
+			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
+				apiPaths.auth.sendZoomCodeAuth,
+				{
+					code: zoomCode,
+					redirect_uri: `${window.location.origin}/assets/html/redirect.html`,
+				},
+			)
+			.pipe(data => {
+				return data;
+			});
 	}
 }

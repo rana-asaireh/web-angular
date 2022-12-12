@@ -39,7 +39,7 @@
 				classes="btn-sm btn-primary mt-3"
 				(clicked)="redirectToJobDetails()"
 			></hyr-button>
-			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted">
+			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 				<hyr-button
 					label="talent_acquisition.accept"
 					classes="btn-sm btn-success mr-2"
@@ -180,7 +180,11 @@
 				</div>
 				<div class="d-flex mx-n1">
 					<div class="px-1 text-headings">{{ 'talent_acquisition.score' | translate }}:</div>
-					<span> {{ calculateScore() | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }} </span>
+					<span>
+						{{ calculateScore() | number: NUMBER_ROUND_2_DIGITS }}/{{
+							scoreFullMark | number: NUMBER_ROUND_2_DIGITS
+						}}
+					</span>
 				</div>
 				<div class="d-flex mx-n1">
 					<div class="px-1 text-headings">{{ 'talent_acquisition.date_shared' | translate }}:</div>
