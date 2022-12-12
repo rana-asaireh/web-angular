@@ -41,6 +41,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showVertical = true;
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
+	@Input() disableOnEdit = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -426,6 +427,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		}
 		if (this.showWithCheckbox && this.defaultCheckboxLabel) {
 			this.withCheckbox.label = this.defaultCheckboxLabel;
+		}
+
+		if (this.disableOnEdit && this.inputData?._id) {
+			this.formGroup.get(this.inputTypes.key)?.disable();
+			this.formGroup.get(this.isFloat.key)?.disable();
 		}
 	}
 

@@ -74,20 +74,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		placeholder: 'talent_acquisition.sort_applicants_by',
-		options: [
-			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
-			{ _id: 'matching_score', option: this.translate.instant('talent_acquisition.matching_score') },
-			{
-				_id: 'years_of_experience',
-				option: this.translate.instant('talent_acquisition.years_of_experience'),
-			},
-			{
-				_id: 'expected_monthly_salary:desc',
-				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
-			},
-			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
-			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
-		],
+		options: [],
 		config: {
 			hideTopLabel: true,
 			classes: 'w-100',
@@ -111,6 +98,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initRoles();
+		this.initCriteriasFormList();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -119,6 +107,34 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
 		}
+	}
+
+	initCriteriasFormList(): void {
+		const options = [
+			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
+			...(this.websiteSettings.matching_score_enabled
+				? [
+						{
+							_id: 'matching_score',
+							option: this.translate.instant('talent_acquisition.matching_score'),
+						},
+				  ]
+				: []),
+			{
+				_id: 'years_of_experience',
+				option: this.translate.instant('talent_acquisition.years_of_experience'),
+			},
+			{
+				_id: 'expected_monthly_salary:desc',
+				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
+			},
+			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
+			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
+		];
+		this.sortApplicantsByList = {
+			...this.sortApplicantsByList,
+			options,
+		};
 	}
 
 	updateScoringCriteria(): void {

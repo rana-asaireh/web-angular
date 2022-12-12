@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from '@shared/models/pagination.model';
@@ -25,7 +25,7 @@ import {
 	templateUrl: './list.component.html',
 	styleUrls: ['./list.component.scss'],
 })
-export class ListComponent implements OnInit {
+export class ListComponent implements OnInit, OnChanges {
 	@Input() apiPathsObject: ApiPaths = {
 		create: '',
 		get: '',
@@ -37,7 +37,11 @@ export class ListComponent implements OnInit {
 	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
+	@Input() defaultModal = true;
 	@Input() extraFields?: DynamicInput[];
+	@Input() loadItem = false;
+	@Output() itemActionClicked = new EventEmitter<any>();
+
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
@@ -62,6 +66,12 @@ export class ListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 	) {}
+	ngOnChanges(): void {
+		if (this.loadItem) {
+			this.loadItems();
+			this.loadItem = false;
+		}
+	}
 
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
@@ -92,7 +102,7 @@ export class ListComponent implements OnInit {
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
-					sort: this.isDragAndDrop ? 'order:asc' : '',
+					sort: this.isDragAndDrop ? 'order:asc' : 'createdAt: desc',
 					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
@@ -108,7 +118,6 @@ export class ListComponent implements OnInit {
 							return 0;
 						}),
 					};
-					console.log('this.list', this.list);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
@@ -125,193 +134,200 @@ export class ListComponent implements OnInit {
 	}
 
 	createNew(): void {
-		let extraInputFields =
-			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
-				? [
-						{
-							inputName: 'experienceTo',
-							inputValue: '',
-						},
-						{
-							inputName: 'experienceFrom',
-							inputValue: '',
-						},
-				  ]
-				: [];
-		let nameFields: any = {};
-		if (!this.isAgeGroup) {
-			const translationFields = this.languages?.map((language: any) => {
-				return {
-					inputName: language.abbreviation,
-					inputValue: '',
-				};
-			});
-			nameFields = {
-				inputName: 'translations',
-				inputValue: '',
-				fields: translationFields,
-			};
-		} else {
-			extraInputFields = [
-				{
-					inputName: 'min',
-					inputValue: '',
-				},
-				{
-					inputName: 'max',
-					inputValue: '',
-				},
-			];
-		}
-
-		this.extraFields?.forEach(field => {
-			field.value = '';
-		});
-		this.dropdownValuesPopupService
-			.openCreatePopup(
-				this.translate.instant('settings.dropdown_values.add'),
-				[...extraInputFields, nameFields],
-				this.extraFields,
-			)
-			.result.then(
-				(result: any) => {
-					let objectToSave = {};
-					const translations = {};
-					Object.keys(result.translations)?.forEach((key: string) => {
-						translations[key] = {
-							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
-						};
-					});
-					const extraValues = {};
-					if (this.extraFields?.length) {
-						this.extraFields.forEach((field: DynamicInput) => {
-							extraValues[field.key] = result[field.key];
-						});
-					}
-					objectToSave = {
-						name: result.translations?.EN || result.name,
-						experience_from: result.experienceFrom || undefined,
-						experience_to: result.experienceTo || undefined,
-						translations,
-						min: result.min ? Number(result.min) : undefined,
-						max: result.max ? Number(result.max) : undefined,
-						...extraValues,
+		if (this.defaultModal) {
+			let extraInputFields =
+				this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
+					? [
+							{
+								inputName: 'experienceTo',
+								inputValue: '',
+							},
+							{
+								inputName: 'experienceFrom',
+								inputValue: '',
+							},
+					  ]
+					: [];
+			let nameFields: any = {};
+			if (!this.isAgeGroup) {
+				const translationFields = this.languages?.map((language: any) => {
+					return {
+						inputName: language.abbreviation,
+						inputValue: '',
 					};
-					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
-						() => {
-							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.created_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-
-							this.loadItems();
-						},
-						_ => {},
-						() => {},
-					);
-				},
-				() => {},
-			);
-	}
-
-	onEdit(item: Item): void {
-		let extraInputFields =
-			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
-				? [
-						{
-							inputName: 'experienceTo',
-							inputValue: (item as any).experience_to.toString(),
-						},
-						{
-							inputName: 'experienceFrom',
-							inputValue: (item as any).experience_from.toString(),
-						},
-				  ]
-				: [];
-		let nameFields: any = {};
-		if (!this.isAgeGroup) {
-			const translationFields = this.languages?.map((language: any) => {
-				return {
-					inputName: language.abbreviation,
-					inputValue: item?.translations?.[language.abbreviation]?.[this.type] || item?.[this.type] || '',
+				});
+				nameFields = {
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
 				};
+			} else {
+				extraInputFields = [
+					{
+						inputName: 'min',
+						inputValue: '',
+					},
+					{
+						inputName: 'max',
+						inputValue: '',
+					},
+				];
+			}
+
+			this.extraFields?.forEach(field => {
+				field.value = '';
 			});
-			nameFields = {
-				inputName: 'translations',
-				inputValue: '',
-				fields: translationFields,
-			};
-		} else {
-			extraInputFields = [
-				{
-					inputName: 'min',
-					inputValue: (item as any).min.toString(),
-				},
-				{
-					inputName: 'max',
-					inputValue: (item as any).max.toString(),
-				},
-			];
-		}
-		this.extraFields?.forEach((field: DynamicInput) => {
-			field.value = item[field.key];
-		});
-		this.dropdownValuesPopupService
-			.openCreatePopup(
-				this.translate.instant('settings.dropdown_values.update'),
-				[...extraInputFields, nameFields],
-				this.extraFields,
-			)
-			.result.then(
-				(result: any) => {
-					let objectToSave = { ...item };
-					objectToSave.name = result.translations?.EN || item.name;
-					const translations = {};
-					Object.keys(result.translations).forEach((key: string) => {
-						if (!objectToSave.translations) {
+
+			this.dropdownValuesPopupService
+				.openCreatePopup(
+					this.translate.instant('settings.dropdown_values.add'),
+					[...extraInputFields, nameFields],
+					this.extraFields,
+				)
+				.result.then(
+					(result: any) => {
+						let objectToSave = {};
+						const translations = {};
+						Object.keys(result.translations)?.forEach((key: string) => {
 							translations[key] = {
 								[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
 								[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
 							};
-						} else {
-							objectToSave.translations[key][this.type] = result.translations?.[key];
+						});
+						const extraValues = {};
+						if (this.extraFields?.length) {
+							this.extraFields.forEach((field: DynamicInput) => {
+								extraValues[field.key] = result[field.key];
+							});
 						}
-					});
-					if (!objectToSave.translations) {
 						objectToSave = {
-							...objectToSave,
+							name: result.translations?.EN || result.name,
+							experience_from: result.experienceFrom || undefined,
+							experience_to: result.experienceTo || undefined,
 							translations,
+							min: result.min ? Number(result.min) : undefined,
+							max: result.max ? Number(result.max) : undefined,
+							...extraValues,
 						};
-					}
-					(objectToSave as any).experience_from = result.experienceFrom || undefined;
-					(objectToSave as any).experience_to = result.experienceTo || undefined;
-					(objectToSave as any).min = result.min ? Number(result.min) : undefined;
-					(objectToSave as any).max = result.max ? Number(result.max) : undefined;
-					this.extraFields?.forEach((field: DynamicInput) => {
-						(objectToSave as any)[field.key] = result[field.key];
-					});
+						this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
+							() => {
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.created_successfully'),
+									{
+										classname: 'bg-success text-light',
+									},
+								);
+								this.loadItems();
+							},
+							_ => {},
+							() => {},
+						);
+					},
+					() => {},
+				);
+		} else if (!this.defaultModal) {
+			this.itemActionClicked.emit();
+		}
+	}
 
-					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
-						() => {
-							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.updated_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.loadItems();
-						},
-						_ => {},
-						() => {},
-					);
-				},
-				() => {},
-			);
+	onEdit(item: Item): void {
+		if (this.defaultModal) {
+			let extraInputFields =
+				this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
+					? [
+							{
+								inputName: 'experienceTo',
+								inputValue: (item as any).experience_to.toString(),
+							},
+							{
+								inputName: 'experienceFrom',
+								inputValue: (item as any).experience_from.toString(),
+							},
+					  ]
+					: [];
+			let nameFields: any = {};
+			if (!this.isAgeGroup) {
+				const translationFields = this.languages?.map((language: any) => {
+					return {
+						inputName: language.abbreviation,
+						inputValue: item?.translations?.[language.abbreviation]?.[this.type] || item?.[this.type] || '',
+					};
+				});
+				nameFields = {
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
+				};
+			} else {
+				extraInputFields = [
+					{
+						inputName: 'min',
+						inputValue: (item as any).min.toString(),
+					},
+					{
+						inputName: 'max',
+						inputValue: (item as any).max.toString(),
+					},
+				];
+			}
+			this.extraFields?.forEach((field: DynamicInput) => {
+				field.value = item[field.key];
+			});
+			this.dropdownValuesPopupService
+				.openCreatePopup(
+					this.translate.instant('settings.dropdown_values.update'),
+					[...extraInputFields, nameFields],
+					this.extraFields,
+				)
+				.result.then(
+					(result: any) => {
+						let objectToSave = { ...item };
+						objectToSave.name = result.translations?.EN || item.name;
+						const translations = {};
+						Object.keys(result.translations).forEach((key: string) => {
+							if (!objectToSave.translations) {
+								translations[key] = {
+									[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+									[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+								};
+							} else {
+								objectToSave.translations[key][this.type] = result.translations?.[key];
+							}
+						});
+						if (!objectToSave.translations) {
+							objectToSave = {
+								...objectToSave,
+								translations,
+							};
+						}
+						(objectToSave as any).experience_from = result.experienceFrom || undefined;
+						(objectToSave as any).experience_to = result.experienceTo || undefined;
+						(objectToSave as any).min = result.min ? Number(result.min) : undefined;
+						(objectToSave as any).max = result.max ? Number(result.max) : undefined;
+						this.extraFields?.forEach((field: DynamicInput) => {
+							(objectToSave as any)[field.key] = result[field.key];
+						});
+
+						this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
+							() => {
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.updated_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+								this.loadItems();
+							},
+							_ => {},
+							() => {},
+						);
+					},
+					() => {},
+				);
+		} else if (!this.defaultModal) {
+			this.itemActionClicked.emit({ item });
+		}
 	}
 
 	onDelete(item: Item): void {
@@ -337,6 +353,15 @@ export class ListComponent implements OnInit {
 										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
+
+								//load data from the previous page if the deleted element was the last one in the current page
+								if (
+									this.pagination.page > 1 &&
+									this.pagination.collectionSize ===
+										this.pagination.pageSize * this.pagination.page - (this.pagination.pageSize - 1)
+								) {
+									this.pagination.page = this.pagination.page - 1;
+								}
 								this.loadItems();
 							},
 							_ => {},

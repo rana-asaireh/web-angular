@@ -27,7 +27,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
-import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	SERVICE_PROVIDER_GROUPS,
+	TOAST_DEFAULT_DELAY,
+	URL_REGEX,
+} from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
@@ -38,6 +43,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	meetingSetting: OnlineMeetingOption | object = {};
+	showEnableLineScoreEvaluationForm!: boolean;
 	socialMediaFormGroupValue: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -621,6 +627,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enableFivePointsEvaluationQuestionFields: DynamicInput = {
+		key: 'enable_line_score_evaluation_form',
+		label: 'technical_settings.line_score_from_5_points',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	mustViewProfileBeforeAction: DynamicInput = {
 		key: 'must_view_profile_before_action',
 		label: 'technical_settings.must_view_profile_before_action',
@@ -628,6 +645,41 @@ export class SettingsFormComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
+		},
+	};
+	matchingScoreEnabled: DynamicInput = {
+		key: 'matching_score_enabled',
+		label: 'technical_settings.matching_score_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	connectOrgStructureWithJobTemplate: DynamicInput = {
+		key: 'connect_org_structure_with_job_template',
+		label: 'technical_settings.connect_org_structure_with_job_template',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	numberOfDecimalsDigitsForBenefits: DynamicInput = {
+		key: 'number_of_decimals_digits_for_benefits',
+		label: 'technical_settings.number_of_decimals_digits_for_benefits',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+			max: 50,
 		},
 	};
 
@@ -785,15 +837,24 @@ export class SettingsFormComponent implements OnInit {
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
 			formValue.must_view_profile_before_action = websiteSettings.must_view_profile_before_action;
+			formValue.enable_line_score_evaluation_form = websiteSettings.enable_line_score_evaluation_form;
+			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
+			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
+			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
+			this.numberOfDecimalsDigitsForBenefits.answer = [
+				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
+			];
+			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
 			}
+			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
@@ -969,7 +1030,7 @@ export class SettingsFormComponent implements OnInit {
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
-				evaluation_form_score: this.formGroup.value.evaluation_form_score,
+				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
 				enable_salary_range: this.formGroup.value.enable_salary_range,
@@ -978,15 +1039,23 @@ export class SettingsFormComponent implements OnInit {
 				notify_candidate: this.formGroup.value.notify_candidate,
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
+				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
+					? !!this.formGroup.value.enable_line_score_evaluation_form
+					: false,
 				...(!!this.formGroup.value.number_of_vacancies && {
 					number_of_vacancies: this.formGroup.value.number_of_vacancies,
 				}),
 				comment_on_request_job: this.formGroup.value.comment_on_request_job,
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
+				matching_score_enabled: this.formGroup.value.matching_score_enabled,
+				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
+				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
+					? this.formGroup.value.number_of_decimals_digits_for_benefits
+					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
@@ -1102,5 +1171,9 @@ export class SettingsFormComponent implements OnInit {
 			delete this.meetingSetting[$event.key];
 		}
 		this.isMeetingFormValid = $event.valid;
+	}
+
+	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
+		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
 	}
 }

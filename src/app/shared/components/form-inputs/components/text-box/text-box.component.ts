@@ -110,8 +110,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 				(key >= 48 && key <= 57) ||
 				(key >= 96 && key <= 105) ||
 				key === 8 ||
-				key === 110 ||
-				key === 190 ||
+				(!!!this.input?.validation?.isInteger && (key === 110 || key === 190)) ||
 				((event.ctrlKey === true || event.metaKey) && [17, 65, 67, 86, 88, 90].indexOf(key) > -1)
 			) {
 				this.validateDot(event, key);
