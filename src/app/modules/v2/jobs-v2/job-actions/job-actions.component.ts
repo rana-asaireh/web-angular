@@ -102,7 +102,7 @@ export class JobActionsComponent implements OnInit {
 		}
 	}
 	jobRequisitionsSentShowDetails(): void {
-		this.activeModal.close({ action: 'openModal', jobPost: this.jobPost });
+		window.open(`/admin/man-power-plan/job-details/${this.jobPost._id}`);
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {

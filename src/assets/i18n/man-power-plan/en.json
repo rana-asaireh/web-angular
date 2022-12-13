@@ -319,6 +319,14 @@
         "total_budgeted_vacancies":"Total Budgeted Vacancies",
         "vacancies_filled":"Vacancies Filled",
         "vacancies_still_open":"Vacancies Still Open",
-        "stage_template": "Stage Template"
+        "stage_template": "Stage Template",
+        "relates_to":"Relates to",
+        "expires_on" :"Expires on",
+        "posted_on":"Posted on",
+        "application_ratio":"Application Ratio",
+        "vacancies_stats":"Vacancies Stats",
+        "jobs_Stats":"Jobs Stats"
+
+
     }
 }

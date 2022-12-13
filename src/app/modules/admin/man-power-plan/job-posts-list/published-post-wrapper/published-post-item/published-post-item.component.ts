@@ -20,7 +20,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
-// import { JobPostGETModel } from '@shared/models/job-post.model';
+import { InfoSectionCard } from '@shared/models/info-section-card.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -31,9 +31,12 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
+
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
+
 	@ViewChild('expiryDateModal') expiryDateModal: any;
+
 	status!: Status;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
@@ -47,6 +50,15 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	lastStage = '';
 	canSeeApplications = false;
 	lang!: string;
+
+	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
+	numberOfClosedVacanciesCardInfoSchema!: InfoSectionCard;
+
+	numberOfViewsCardInfoSchema!: InfoSectionCard;
+	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
+	ApplicationRatioCardInfoSchema!: InfoSectionCard;
+	numberOfDaysOpenCardInfoSchema!: InfoSectionCard;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
@@ -65,6 +77,49 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.init();
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
+
+		this.numberOfVacanciesCardInfoSchema = {
+			label: 'man_power_plan.no_of_vacancies',
+			value: this.jobPost.basic_details.number_of_vacancies,
+			alignItems: 'align-items-start',
+			bgColor: 'bg-fade',
+		};
+		this.numberOfClosedVacanciesCardInfoSchema = {
+			label: 'man_power_plan.closed_vacancies',
+			value: this.jobPost?.closed_vacancies || 0,
+			alignItems: 'align-items-start',
+			bgColor: 'bg-fade',
+		};
+
+		this.numberOfViewsCardInfoSchema = {
+			label: 'man_power_plan.no_of_views',
+			value: this.jobPost?.views || 0,
+			alignItems: 'align-items-start',
+			bgColor: 'bg-fade',
+		};
+
+		this.numberOfApplicationsCardInfoSchema = {
+			label: 'man_power_plan.no_of_applications',
+			value: this.jobPost?.applicants_count || 0,
+			alignItems: 'align-items-start',
+			bgColor: this.canSeeApplications ? 'bg-primary' : 'bg-fade',
+			labelColor: this.canSeeApplications ? 'text-white' : 'text-color',
+			valueColor: this.canSeeApplications ? 'text-white' : 'text-color',
+		};
+
+		this.ApplicationRatioCardInfoSchema = {
+			label: 'man_power_plan.application_ratio',
+			value: this.jobPost?.closed_vacancies || 0,
+			alignItems: 'align-items-start',
+			bgColor: 'bg-fade',
+		};
+
+		this.numberOfDaysOpenCardInfoSchema = {
+			label: 'man_power_plan.no_of_days_open',
+			value: this.numberOfDaysOpen,
+			alignItems: 'align-items-start',
+			bgColor: 'bg-fade',
+		};
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -230,7 +285,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	openModal(jobPost: JobPost): void {
-		const modal = this.modalService.open(JobActionsComponent);
+		const modal = this.modalService.open(JobActionsComponent, { size: 'sm' });
 		modal.componentInstance.type = JOBS_TABS.PUBLISHED_JOBS;
 		modal.componentInstance.jobPost = jobPost;
 		modal.componentInstance.websiteSettings = this.websiteSettings;

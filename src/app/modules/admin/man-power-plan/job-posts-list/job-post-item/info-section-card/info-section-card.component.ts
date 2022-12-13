@@ -13,6 +13,7 @@ export class InfoSectionCardComponent implements OnInit {
 		valueColor: 'text-dark',
 		bgColor: 'bg-primary-100',
 		labelColor: 'text-color',
+		alignItems: 'align-items-center',
 	};
 
 	constructor() {}
@@ -22,6 +23,7 @@ export class InfoSectionCardComponent implements OnInit {
 			valueColor: 'text-dark',
 			bgColor: 'bg-primary-100',
 			labelColor: 'text-color',
+			alignItems: 'align-items-center',
 			...this.cardInfoSchema,
 		};
 	}
