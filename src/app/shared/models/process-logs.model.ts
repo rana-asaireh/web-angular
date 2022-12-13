@@ -38,4 +38,5 @@ export interface DownloadProcessLogs {
 	date?: string;
 	time?: string;
 	file?: string;
+	is_stage?: boolean;
 }

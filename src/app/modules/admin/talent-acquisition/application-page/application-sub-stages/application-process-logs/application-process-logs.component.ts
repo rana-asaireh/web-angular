@@ -65,6 +65,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			const stageActionDate = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'd MMM, y'));
 			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'h:mm a'));
 			const stageComment = {
+				is_stage: true,
 				action: stageAction.toString(),
 				...(isNotNullable(stage?.at) && {
 					date: stageActionDate,
@@ -95,6 +96,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				const commentActionTime = JSON.stringify(processDate.transform(yearMonthDay(comment.at), 'h:mm a'));
 
 				const payloadComment = {
+					is_stage: false,
 					action: commentAction.toString(),
 					...(isNotNullable(comment?.at) && {
 						date: commentActionDate,
@@ -108,6 +110,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				processLogs.push(payloadComment);
 			});
 		});
+		console.log(processLogs);
 		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
