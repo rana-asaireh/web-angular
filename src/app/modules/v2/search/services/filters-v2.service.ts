@@ -270,4 +270,25 @@ export class FiltersV2Service {
 	checkEmptyRoutes(): boolean {
 		return !!Object.keys(this.route.snapshot.queryParams).length;
 	}
+
+	submitSearchBar(searchQuery: { [key: string]: string }): void {
+		this.paginateService.pagination.page = 1;
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: {
+				...searchQuery,
+				...(this.route.snapshot.queryParamMap.get('page') && {
+					page: this.paginateService.pagination.page,
+				}),
+			},
+		});
+	}
+
+	addSearchBarValuesToUrl(searchQuery: { key: string; value?: string }[]): void {
+		const queryArray = {};
+		searchQuery.forEach(query => {
+			queryArray[query.key] = query.value;
+		});
+		this.submitSearchBar(queryArray);
+	}
 }

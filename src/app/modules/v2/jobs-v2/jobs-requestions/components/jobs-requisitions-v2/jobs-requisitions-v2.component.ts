@@ -78,16 +78,17 @@ export class JobsRequisitionsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.queryParams = this.activatedRoute.snapshot.queryParams;
-		this.selectedOrgStructId = this.queryParams?.org;
-		this.received =
-			this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT || !this.queryParams?.requisitionType
-				? false
-				: true;
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
 		this.checkPermissions();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.queryParams = this.activatedRoute.snapshot.queryParams;
+			this.selectedOrgStructId = this.queryParams?.org;
+			this.received =
+				this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT || !this.queryParams?.requisitionType
+					? false
+					: true;
+			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
 			const newSelectedPageInUrl = +(params.get('page') || '1');
 			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.loadPosts();
@@ -175,6 +176,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
 		this.ref.detectChanges();
 	}
 

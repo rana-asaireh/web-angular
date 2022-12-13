@@ -31,6 +31,6 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.paginateService.pagination.page = 1;
+		this.paginateService.resetPage();
 	}
 }

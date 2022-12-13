@@ -69,9 +69,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
 		this.loadOrganizationStructures();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
 			const newSelectedPageInUrl = +(params.get('page') || '1');
 			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.loadPosts();
@@ -135,6 +135,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
 		this.ref.detectChanges();
 	}
 

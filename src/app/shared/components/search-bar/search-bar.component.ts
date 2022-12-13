@@ -7,9 +7,9 @@ import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
-import { PaginateService } from '../pagination/paginate.service';
 import { ActivatedRoute } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -84,8 +84,8 @@ export class SearchBarComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
-		private paginateService: PaginateService,
 		private route: ActivatedRoute,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -96,8 +96,10 @@ export class SearchBarComponent implements OnInit {
 			return item;
 		});
 		this.route.queryParams.subscribe(param => {
-			this.filterInput.value = param.filter || FilterStatusOptions.ACTIVE;
-			this.query.value = param.query || '';
+			this.filterInput.value = param?.filter || FilterStatusOptions.ACTIVE;
+			this.query.value = param?.query || '';
+			this.rangeFrom.value = param?.rangeFrom || '0';
+			this.rangeTo.value = param?.rangeTo || '0';
 			this.filterInput = { ...this.filterInput };
 			this.form.controls.filter.setValue(this.filterInput.value);
 			this.form.controls.query.setValue(this.query.value);
@@ -127,10 +129,13 @@ export class SearchBarComponent implements OnInit {
 			rangeQuery.push({ key: 'rangeTo', value: this.formData.rangeTo });
 		}
 		if (rangeQuery.length) {
-			this.paginateService.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }, ...rangeQuery]);
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'query', value: this.formData.query },
+				...rangeQuery,
+			]);
 		}
 		if (!this.showRangeFrom && !this.showRangeTo) {
-			this.paginateService.addSearchBarValuesToUrl([
+			this.filtersV2Service.addSearchBarValuesToUrl([
 				{ key: 'filter', value: this.formData.filter },
 				{ key: 'query', value: this.formData.query },
 			]);

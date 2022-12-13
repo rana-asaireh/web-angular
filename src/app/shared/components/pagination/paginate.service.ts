@@ -31,27 +31,6 @@ export class PaginateService {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
 	}
 
-	submitSearchBar(searchQuery: { [key: string]: string }): void {
-		this.pagination.page = 1;
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: {
-				...searchQuery,
-				...(this.route.snapshot.queryParamMap.get('page') && {
-					page: this.pagination.page,
-				}),
-			},
-		});
-	}
-
-	addSearchBarValuesToUrl(searchQuery: { key: string; value?: string }[]): void {
-		const queryArray = {};
-		searchQuery.forEach(query => {
-			queryArray[query.key] = query.value;
-		});
-		this.submitSearchBar(queryArray);
-	}
-
 	updateURL(page?: number): void {
 		this.router.navigate([], {
 			relativeTo: this.route,
@@ -60,5 +39,10 @@ export class PaginateService {
 				page: page ? page : this.pagination.page,
 			},
 		});
+	}
+
+	resetPage(): void {
+		this.pagination.page = 1;
+		this.selectedPage = 1;
 	}
 }
