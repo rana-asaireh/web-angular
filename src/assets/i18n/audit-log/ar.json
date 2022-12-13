@@ -1,0 +1,18 @@
+{
+    "audit_log": {
+        "audit_log": "سجل التعديلات",
+        "date_and_time": "التاريخ والوقت",
+        "user_type": "نوع المستخدم",
+        "user_name": "اسم المستخدم",
+        "ip_address": "IP address",
+        "action_type": "نوع الإجراء",
+        "module": "الوحدة",
+        "changes": "التعديلات",
+        "field": "الحقل",
+        "before": "قبل",
+        "after": "بعد",
+        "date_from": "من تاريخ",
+        "date_to": "إلى تاريخ",
+        "no_changes_found": "لم يتم العثور على تعديلات"
+    }
+}

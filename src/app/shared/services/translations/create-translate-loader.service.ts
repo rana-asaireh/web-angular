@@ -53,6 +53,7 @@ function moduleHttpLoaderFactory(http: HttpClient) {
 			{ baseTranslateUrl, moduleName: 'user-settings', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'landing-page', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'assessment-builder', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'audit-log', pathTemplate },
 		],
 	};
 	return new ModuleTranslateLoader(http, options);

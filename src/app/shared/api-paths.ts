@@ -744,4 +744,7 @@ export const apiPaths = {
 		getAll: `${environment.apiPath}/notifications`,
 		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
 	},
+	auditLog: {
+		getAll: `${environment.apiPath}/audit`,
+	},
 };

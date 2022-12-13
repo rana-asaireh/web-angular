@@ -279,6 +279,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM: 'jobPost_shared_applicants_view_evaluation_form',
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
 	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
+	AUDIT_LOG_LIST: 'auditLog_list',
 };
 
 export const FIXED_ROLES = {

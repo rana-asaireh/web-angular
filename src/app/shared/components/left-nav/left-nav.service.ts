@@ -594,6 +594,11 @@ export class LeftNavService {
 						link: '/admin/assessment-builder',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
 					},
+					{
+						title: 'audit_log.audit_log',
+						link: '/admin/audit-log',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
+					},
 				],
 			},
 			{

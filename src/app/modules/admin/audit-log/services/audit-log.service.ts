@@ -1,0 +1,16 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
+import { AuditLogList } from '@shared/models/audit-log.model';
+import { Observable } from 'rxjs';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class AuditLogService {
+	constructor(private http: HttpClient) {}
+
+	getLogsList(query: { [param: string]: string | number } = {}): Observable<AuditLogList> {
+		return this.http.get<AuditLogList>(apiPaths.auditLog.getAll, { params: query });
+	}
+}

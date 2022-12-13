@@ -1,0 +1,56 @@
+<table class="w-100">
+	<thead class="w-100 border-bottom border-primary">
+		<tr>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.date_and_time' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.user_type' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.user_name' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.ip_address' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.action_type' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.module' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.changes' | translate }}
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr *ngFor="let auditLog of data">
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.created_at | date: 'medium' }}
+			</td>
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.user?.type }}
+			</td>
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.user?.full_name }}
+			</td>
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.ip }}
+			</td>
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.operation }}
+			</td>
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.object_name }}
+			</td>
+			<td width="50">
+				<hyr-button
+					icon="info"
+					classes="btn-outline-primary btn-sm"
+					(clicked)="viewChangesClicked.emit(auditLog)"
+				></hyr-button>
+			</td>
+		</tr>
+	</tbody>
+</table>
