@@ -110,7 +110,6 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				processLogs.push(payloadComment);
 			});
 		});
-		console.log(processLogs);
 		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
