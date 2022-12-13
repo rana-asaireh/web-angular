@@ -142,6 +142,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			(modalData: { value: JobExtraFieldInput; action: string }) => {
 				if (modalData.action === this.INPUT_ACTION.UPDATE && index >= 0) {
 					// add the new changes for the selected dynamic input
+					if (modalData.value.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+						modalData.value.config = {
+							...modalData.value.config,
+							hideTopLabel: false,
+						};
+					}
 					this.extraFieldsList[index] = modalData.value;
 				} else {
 					// on add new
@@ -152,6 +158,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						});
 						return;
+					}
+					if (modalData.value.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+						modalData.value.config = {
+							...modalData.value.config,
+							hideTopLabel: false,
+						};
 					}
 					this.extraFieldsList.push(modalData.value);
 				}
