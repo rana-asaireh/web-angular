@@ -5,13 +5,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { getPaginationInitials, OFFER_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { OFFER_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FormGroup } from '@angular/forms';
@@ -25,8 +24,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { combineLatest } from 'rxjs';
 import { ApplicantDocument } from '@shared/models/applicant';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { Location } from '@angular/common';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -53,18 +51,11 @@ export class SharedOfferActionsListComponent implements OnInit {
 		},
 	};
 	offerIdToBeAcceptedOrRejected = '';
-	pagination: Pagination = getPaginationInitials();
 	isSuperAdmin = false;
 	isApproveReasonRequired = false;
 	formGroup = new FormGroup({});
 	OfferStatus = OFFER_STATUS;
-	param = {
-		page: 1,
-		status: 2,
-		job_title: '',
-		date_from: yearMonthDay('2022-01-01'),
-		date_to: yearMonthDay('2022-12-01'),
-	};
+	param = { page: 1, status: 2 };
 	dateFrom: DynamicInput = {
 		key: 'date_from',
 		type: INPUT_BUILDER_TYPES.DATE,
@@ -103,7 +94,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 	};
 	canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
-	queryParam: any;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -117,46 +107,22 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private talentAcquistionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
-		private activatedRoute: ActivatedRoute,
-		public filtersV2Service: FiltersV2Service,
-		private location: Location,
+		public paginateService: PaginateService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.jobTitleList();
-		this.queryParam = this.activatedRoute.snapshot.queryParams;
-		if (this.queryParam?.status) {
-			this.status.answer = [this.queryParam?.status || this.OfferStatus.PENDING + ''];
-			this.param = { ...this.param, status: this.queryParam?.status };
-		}
-		if (this.jobTitle) {
-			this.jobTitle.answer = [this.queryParam?.job_title];
-			this.param = { ...this.param, job_title: this.queryParam?.job_title };
-		}
-		if (this.queryParam?.date_from) {
-			this.dateFrom.answer = [this.queryParam?.date_from];
-			this.param = { ...this.param, date_from: yearMonthDay(this.queryParam?.date_from) };
-		}
-		if (this.queryParam?.date_to) {
-			this.dateTo.answer = [this.queryParam?.date_to];
-			this.param = { ...this.param, date_to: yearMonthDay(this.queryParam?.date_to) };
-		}
-
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page) {
-				this.pagination.page = pageNum;
-			}
-			this.param.page = pageNum || 1;
+		this.getWebsiteSettings();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.param.page = this.paginateService.pagination.page;
 			this.getSharedOffersList(this.param);
 		});
-		this.getWebsiteSettings();
+		this.jobTitleList();
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
+		this.status.answer = [this.OfferStatus.PENDING + ''];
 		this.loadPermissions();
 	}
 
@@ -175,7 +141,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	getSharedOffersList(param: object): void {
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
-			this.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginateService.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
 			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
@@ -283,22 +249,13 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.modalService.dismissAll();
 	}
 
-	setPagination(page: number = 1, collectionSize: number = 0, pageSize: number = 0): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.param = { ...this.param, page: this.pagination.page };
-		this.getSharedOffersList(this.param);
+		this.paginateService.changePage(event);
+		this.param = { ...this.param, page: this.paginateService.pagination.page };
+		this.paginateService.updateURL();
 	}
 
 	changeQuery(event: any): void {
-		this.location.go(this.router.url);
 		/* This if statement is used to make sure that status is deleted from
 			the query parameters since it has a validation on the backend side to have values
 			from 0 to 4 and clearing the value without removing it from the parameters
@@ -307,9 +264,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		if (!event?.event?.id && !event.event.date) {
 			delete this.param[event.input.key];
 		} else {
-			this.filtersV2Service.addSearchBarValuesToUrl([
-				{ key: event.input.key, value: event?.event?.id || yearMonthDay(event?.event?.date) },
-			]);
 			this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
 		}
 		this.getSharedOffersList(this.param);
@@ -357,19 +311,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	reset(): void {
 		this.formGroup.reset();
 		this.formGroup.patchValue({ status: 'Pending' });
-		this.param = {
-			page: 1,
-			status: 2,
-			job_title: '',
-			date_from: yearMonthDay('2022-01-01'),
-			date_to: yearMonthDay('2022-12-01'),
-		};
-		this.filtersV2Service.addSearchBarValuesToUrl([
-			{ key: 'status', value: this.status?.answer?.[0] },
-			{ key: 'job_title', value: this.jobTitle?.answer?.[0] },
-			{ key: 'date_form', value: this.dateFrom?.answer?.[0] },
-			{ key: 'date_to', value: this.dateTo?.answer?.[0] },
-		]);
+		this.param = { page: 1, status: 2 };
 		this.getSharedOffersList(this.param);
 	}
 

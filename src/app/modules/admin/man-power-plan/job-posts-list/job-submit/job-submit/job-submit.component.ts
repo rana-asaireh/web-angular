@@ -369,9 +369,12 @@ export class JobSubmitComponent implements OnInit {
 						});
 
 						setTimeout(() => {
-							this.router.navigate([
-								'/admin/man-power-plan/budget-vacancies/' + this.paginateService.getSelectedPage(),
-							]);
+							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+								queryParams: {
+									...this.activatedRoute.snapshot.queryParams,
+									page: this.paginateService.getSelectedPage(),
+								},
+							});
 						}, REDIRECT_AFTER_TIME);
 					});
 			} else if (this.isPublish) {
@@ -386,17 +389,23 @@ export class JobSubmitComponent implements OnInit {
 					);
 
 					setTimeout(() => {
-						this.router.navigate([
-							'/admin/man-power-plan/budget-vacancies/' + +this.paginateService.getSelectedPage(),
-						]);
+						this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: this.paginateService.getSelectedPage(),
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				});
 			} else {
 				resolve({});
 				setTimeout(() => {
-					this.router.navigate([
-						'/admin/man-power-plan/budget-vacancies/' + +this.paginateService.getSelectedPage(),
-					]);
+					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+						queryParams: {
+							...this.activatedRoute.snapshot.queryParams,
+							page: this.paginateService.getSelectedPage(),
+						},
+					});
 				}, REDIRECT_AFTER_TIME);
 			}
 		});

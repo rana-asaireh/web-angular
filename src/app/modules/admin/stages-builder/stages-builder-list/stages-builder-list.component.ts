@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -13,8 +13,8 @@ import { upperCase } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
@@ -27,10 +27,10 @@ export class StagesBuilderListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	selectedFilter = 'active';
+	selectedFilter = FilterStatusOptions.ACTIVE;
 	searchQuery: any = {
 		name: '',
-		status: 'active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 
 	pagination: Pagination = getPaginationInitials();
@@ -45,29 +45,21 @@ export class StagesBuilderListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
-		private location: Location,
-		private filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.activatedRoute.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || 'Active';
-		this.selectedFilter = queryParams?.filter || 'Active';
-		this.searchQuery.name = queryParams?.query || '';
-
 		this.initRoles();
-		this.activatedRoute.paramMap.subscribe(params => {
-			this.templateId = params.get('templateId') || '';
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page && pageNum > 1) {
-				this.pagination.page = pageNum;
-			}
-			this.loadStages();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.activatedRoute.paramMap.subscribe((param: ParamMap) => {
+				// read selected filter or search query from url if exist
+				const queryParams = this.activatedRoute.snapshot.queryParams;
+				this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
+				this.templateId = param.get('templateId') || '';
+				const newSelectedPageInUrl = +(params.get('page') || '1');
+				this.paginateService.pagination.page = newSelectedPageInUrl;
+				this.loadStages();
+			});
 		});
 	}
 
@@ -78,10 +70,8 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
-		this.location.go(this.router.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.loadStages();
 	}
 
 	loadStages(): void {
@@ -109,24 +99,16 @@ export class StagesBuilderListComponent implements OnInit {
 					}
 
 					this.list = res;
-					this.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
 			);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadStages();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	createNew(): void {

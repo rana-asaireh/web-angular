@@ -10,8 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -37,27 +36,19 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		private jobQuestionsService: JobQuestionsService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-		this.searchQuery.query = queryParams?.query;
-
 		this.initRoles();
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.getJobQuestionGroupsList(this.filtersV2Service.pagination.page);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = { name: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getJobQuestionGroupsList(this.paginateService.pagination.page);
 		});
 	}
 
@@ -73,7 +64,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	): void {
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {
-				this.filtersV2Service.setPagination(page, data.totalDocs, data.limit);
+				this.paginateService.setPagination(page, data.totalDocs, data.limit);
 				this.loaded = true;
 				this.jobQuestionGroupsList = data;
 			},
@@ -88,15 +79,13 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.location.go(this.router.url);
 		this.searchQuery.query = $event.query;
 		this.searchQuery.filter = $event.filter;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getJobQuestionGroupsList(event, this.searchQuery);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	deleteModal(form: JobQuestionsGroup): void {

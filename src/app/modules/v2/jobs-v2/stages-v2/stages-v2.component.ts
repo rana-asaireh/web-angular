@@ -23,10 +23,12 @@ import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -109,16 +111,21 @@ export class StagesV2Component implements OnInit {
 		public modalService: NgbModal,
 		private permissionsService: PermissionsService,
 		private currentUserService: CurrentUserService,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
 	) {}
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			this.jobId = params.get('jobId') as string;
-			if (this.jobId) {
-				this.getJobDetails(this.jobId);
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.route.paramMap.subscribe((param: ParamMap) => {
+				this.jobId = param.get('jobId') as string;
+				if (this.jobId) {
+					this.getJobDetails(this.jobId);
+				}
+			});
 		});
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getWebsiteSettings();
@@ -128,32 +135,12 @@ export class StagesV2Component implements OnInit {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
 			this.jobDetails = data;
 			this.setupStagesList(data.stages_clone);
-			this.onPageLoadConfig();
-		});
-	}
-
-	onPageLoadConfig(): void {
-		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.urlParams = this.route.snapshot.queryParams;
-			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
-			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
-			this.selectedStageInUrl = newSelectedStageInUrl;
-			this.route.paramMap.subscribe((param: ParamMap) => {
-				const pageNum = Number(param?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.getApplicantsList(
-					this.jobId,
-					this.activeStage?._id,
-					this.filtersV2Service.pagination.page,
-					this.urlParams,
-				);
-			});
+			this.getApplicantsList(
+				this.jobId,
+				this.activeStage?._id,
+				this.paginateService.pagination.page,
+				this.urlParams,
+			);
 		});
 	}
 
@@ -231,13 +218,7 @@ export class StagesV2Component implements OnInit {
 				roles: [FIXED_ROLES.recruiter.key],
 			});
 		}
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'selected-stage', value: this.activeStage._id }]);
-		this.getApplicantsList(
-			this.jobId,
-			this.activeStage?._id,
-			this.filtersV2Service.pagination.page,
-			this.urlParams,
-		);
+		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
 	}
 
 	getApplicantsList(
@@ -247,7 +228,7 @@ export class StagesV2Component implements OnInit {
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
 		this.searchQuery = {
-			page: page || this.filtersV2Service.pagination.page || 1,
+			page: page || this.paginateService.pagination.page || 1,
 			limit: this.applicationsLimits,
 			job_post: jobId || '',
 			...(this.questionnaireFilters?.filters.length && {
@@ -273,8 +254,8 @@ export class StagesV2Component implements OnInit {
 				if (this.selectedAll) {
 					this.setAllSelected(true);
 				}
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginateService.setPagination(
+					this.paginateService.pagination?.page,
 					data?.hits?.total?.value,
 					this.applicationsLimits,
 				);
@@ -290,14 +271,14 @@ export class StagesV2Component implements OnInit {
 			this.applicationsLimits = LIMIT_10;
 		}
 		if (this.applicationsLimits > LIMIT_10) {
-			this.filtersV2Service.pagination.page = 1;
+			this.paginateService.pagination.page = 1;
 		}
 		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
 	changePage(page: number): void {
-		this.filtersV2Service.changePage(page);
-		this.getApplicantsList(this.jobId, this.activeStage?._id, page, this.urlParams);
+		this.paginateService.changePage(page);
+		this.paginateService.updateURL();
 	}
 
 	cvUploaded(formData: any): void {
@@ -323,7 +304,7 @@ export class StagesV2Component implements OnInit {
 					this.getApplicantsList(
 						this.jobId,
 						this.activeStage?._id,
-						this.filtersV2Service.pagination.page,
+						this.paginateService.pagination.page,
 						this.urlParams,
 					);
 				},
@@ -337,12 +318,7 @@ export class StagesV2Component implements OnInit {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.getApplicantsList(
-			this.jobId,
-			this.activeStage?._id,
-			this.filtersV2Service.pagination.page,
-			this.urlParams,
-		);
+		this.getApplicantsList(this.jobId, this.activeStage?._id, this.paginateService.pagination.page, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {

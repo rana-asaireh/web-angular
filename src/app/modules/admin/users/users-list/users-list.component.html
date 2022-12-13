@@ -138,9 +138,9 @@
 	<hyr-pagination
 		*ngIf="usersList && usersList.page"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginateService.pagination.page"
+		[collectionSize]="paginateService.pagination.collectionSize"
+		[pageSize]="paginateService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 	></hyr-pagination>
 </div>

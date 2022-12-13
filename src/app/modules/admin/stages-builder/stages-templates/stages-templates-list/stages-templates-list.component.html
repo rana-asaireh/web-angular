@@ -6,7 +6,7 @@
 		<div class="d-flex justify-content-end align-items-center form-control-md">
 			<hyr-search-bar
 				class="mr-1"
-				[filter]="filter.filter || ''"
+				[filter]="filter.filter || ACTIVE"
 				[queryValue]="filter.query || ''"
 				(formSubmitted)="searchSubmitted($event)"
 			></hyr-search-bar>
@@ -40,9 +40,9 @@
 	<hyr-pagination
 		*ngIf="templateList && templateList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="filtersV2Service.pagination.page"
-		[collectionSize]="filtersV2Service.pagination.collectionSize"
-		[pageSize]="filtersV2Service.pagination.pageSize"
+		[page]="paginateService.pagination.page"
+		[collectionSize]="paginateService.pagination.collectionSize"
+		[pageSize]="paginateService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		[maxSize]="2"
 	></hyr-pagination>

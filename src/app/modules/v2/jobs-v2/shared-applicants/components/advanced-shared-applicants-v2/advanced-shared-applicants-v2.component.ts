@@ -8,11 +8,13 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -41,23 +43,16 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.getApplicantsList();
-			});
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getApplicantsList();
 		});
 	}
 
@@ -83,8 +78,8 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
-			this.filtersV2Service.setPagination(
-				this.filtersV2Service.pagination?.page,
+			this.paginateService.setPagination(
+				this.paginateService.pagination?.page,
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
 			);
@@ -92,8 +87,8 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	}
 
 	changePage(page: number): void {
-		this.filtersV2Service.changePage(page);
-		this.getApplicantsList(page, this.urlParams);
+		this.paginateService.changePage(page);
+		this.paginateService.updateURL();
 	}
 
 	reset(event: FormGroup): void {

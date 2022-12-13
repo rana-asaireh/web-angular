@@ -7,13 +7,12 @@ import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ListService } from '../list/list.service';
-import { List } from '@shared/models/dropdown-values.model';
+import { FilterStatusOptions, List } from '@shared/models/dropdown-values.model';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -44,28 +43,19 @@ export class BenefitsComponent implements OnInit {
 		private listService: ListService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.activatedRoute.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || 'Active';
-		this.searchQuery.name = queryParams?.query;
-
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.searchQuery = { name: queryParams?.query, status: queryParams?.filter || FilterStatusOptions.ACTIVE };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.loadBenefits();
 		});
 		this.initRoles();
@@ -85,7 +75,7 @@ export class BenefitsComponent implements OnInit {
 			.getList(
 				apiPaths.admin.dropdownValues.benefits,
 				{
-					page: this.filtersV2Service.pagination.page,
+					page: this.paginateService.pagination.page,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					sort: '_id: asc, createdAt: asc',
@@ -95,7 +85,7 @@ export class BenefitsComponent implements OnInit {
 			.subscribe(
 				(res: List) => {
 					this.benefitsList = res;
-					this.filtersV2Service.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
@@ -232,14 +222,12 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
-		this.location.go(this.route.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.loadBenefits();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 }

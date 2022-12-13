@@ -69,7 +69,12 @@ export class SubmitSurveyComponent implements OnInit {
 						);
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/survey-builder/' + this.paginateService.getSelectedPage()]);
+							this.router.navigate(['/admin/survey-builder'], {
+								queryParams: {
+									...this.activatedRoute.snapshot.queryParams,
+									page: this.paginateService.getSelectedPage(),
+								},
+							});
 						}, REDIRECT_AFTER_TIME);
 					},
 					_ => {

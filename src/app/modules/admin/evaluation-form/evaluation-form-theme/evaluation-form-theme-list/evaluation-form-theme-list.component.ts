@@ -10,8 +10,7 @@ import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layo
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationFormThemeService } from '../evaluation-form-theme.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-theme-list',
@@ -33,26 +32,18 @@ export class EvaluationFormThemeListComponent implements OnInit {
 		private toastService: ToastService,
 		private evluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.query = queryParams?.query || '';
-
 		this.initRoles();
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.getAllThemes(this.filtersV2Service.pagination.page || 1);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.query = queryParams?.query || '';
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getAllThemes(this.paginateService.pagination.page);
 		});
 	}
 
@@ -68,7 +59,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
 			.subscribe(data => {
 				this.themeList = data;
-				this.filtersV2Service.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -148,13 +139,11 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getAllThemes(event);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
-		this.location.go(this.router.url);
 		this.query = $event.query;
-		this.changePage(1);
 	}
 }

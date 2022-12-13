@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
-import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
+import { ApiPaths, FilterStatusOptions, Item, List } from '@shared/models/dropdown-values.model';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -18,8 +18,7 @@ import {
 	LIMIT_10,
 	LIMIT_1000,
 } from '@shared/constants/inputs';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { Location } from '@angular/common';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-list',
@@ -46,10 +45,10 @@ export class ListComponent implements OnInit, OnChanges {
 	list: List | null = null;
 	searchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	selectedFilter = 'active';
+	selectedFilter = FilterStatusOptions.ACTIVE;
 	startWith = '';
 	canCreate = false;
 	canUpdate = false;
@@ -66,8 +65,7 @@ export class ListComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		public filtersV2Service: FiltersV2Service,
-		private location: Location,
+		public paginateService: PaginateService,
 	) {}
 	ngOnChanges(): void {
 		if (this.loadItem) {
@@ -77,24 +75,16 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.activatedRoute.snapshot.queryParams;
-		this.selectedFilter = queryParams?.filter || 'Active';
-		this.searchQuery.status = this.selectedFilter;
-		this.searchQuery.name = queryParams?.query;
-
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = { status: this.selectedFilter, name: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.loadItems();
 		});
 		this.initRoles();
@@ -117,7 +107,7 @@ export class ListComponent implements OnInit, OnChanges {
 			.getList(
 				this.apiPathsObject,
 				{
-					page: this.filtersV2Service.pagination.page || 1,
+					page: this.paginateService.pagination.page || 1,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
@@ -137,7 +127,7 @@ export class ListComponent implements OnInit, OnChanges {
 							return 0;
 						}),
 					};
-					this.filtersV2Service.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
@@ -367,13 +357,13 @@ export class ListComponent implements OnInit, OnChanges {
 
 								//load data from the previous page if the deleted element was the last one in the current page
 								if (
-									this.filtersV2Service.pagination.page > 1 &&
-									this.filtersV2Service.pagination.collectionSize ===
-										this.filtersV2Service.pagination.pageSize *
-											this.filtersV2Service.pagination.page -
-											(this.filtersV2Service.pagination.pageSize - 1)
+									this.paginateService.pagination.page > 1 &&
+									this.paginateService.pagination.collectionSize ===
+										this.paginateService.pagination.pageSize *
+											this.paginateService.pagination.page -
+											(this.paginateService.pagination.pageSize - 1)
 								) {
-									this.filtersV2Service.pagination.page = this.filtersV2Service.pagination.page - 1;
+									this.paginateService.pagination.page = this.paginateService.pagination.page - 1;
 								}
 								this.loadItems();
 							},
@@ -386,16 +376,13 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	submitSearch({ query, filter }: any): void {
-		this.location.go(this.route.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.filtersV2Service.pagination.page = 1;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.loadItems();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	onDrop(event: DndDropEvent, list?: any[]): void {
@@ -428,7 +415,7 @@ export class ListComponent implements OnInit, OnChanges {
 
 	letterSelected(letter: string): void {
 		this.startWith = letter;
-		this.filtersV2Service.pagination.page = 1;
+		this.paginateService.pagination.page = 1;
 		this.loadItems();
 	}
 }

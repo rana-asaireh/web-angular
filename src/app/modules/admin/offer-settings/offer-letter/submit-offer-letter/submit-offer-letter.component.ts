@@ -96,9 +96,12 @@ export class SubmitOfferLetterComponent implements OnInit {
 					this.isLoading = false;
 					// redirect to list after success
 					setTimeout(() => {
-						this.router.navigate([
-							'/admin/offer-settings/offer-letter/' + this.paginateService.getSelectedPage(),
-						]);
+						this.router.navigate(['/admin/offer-settings/offer-letter'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: this.paginateService.getSelectedPage(),
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				},
 				() => {

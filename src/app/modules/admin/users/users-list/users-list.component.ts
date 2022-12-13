@@ -6,7 +6,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
@@ -14,9 +13,10 @@ import { OrgStructureService } from '../../org-structure/service/org-structure.s
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -27,7 +27,6 @@ export class UsersListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
-	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	canCreate = false;
 	canEdit = false;
@@ -73,24 +72,22 @@ export class UsersListComponent implements OnInit {
 		private route: ActivatedRoute,
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
 		const routerStatus = this.route.snapshot.queryParamMap.get('status');
 		const routerAction = this.route.snapshot.queryParamMap.get('action');
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
-		this.searchQuery.name = queryParams?.query;
 
 		if (routerStatus && routerAction) {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (pageNum !== this.pagination.page) {
-				this.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.loadUsers();
 		});
 		this.initFilters();
@@ -100,13 +97,13 @@ export class UsersListComponent implements OnInit {
 
 	loadUsers(): void {
 		this.loading = true;
-		this.usersService.getUsersList({ page: this.pagination.page, ...this.searchQuery }).subscribe(
+		this.usersService.getUsersList({ page: this.paginateService.pagination.page, ...this.searchQuery }).subscribe(
 			(res: UsersList) => {
 				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
 				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
-				this.setPagination(res.page, res.totalDocs, res.limit);
+				this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
 				this.loading = false;
@@ -185,7 +182,11 @@ export class UsersListComponent implements OnInit {
 							this.usersService
 								.getUsersList({ page: 1, status: this.searchQuery.status })
 								.subscribe((res: UsersList) => {
-									this.setPagination(1, res.totalDocs, res.limit);
+									this.paginateService.setPagination(
+										this.paginateService.pagination.page,
+										res.totalDocs,
+										res.limit,
+									);
 									this.usersList = res;
 								});
 							this.loading = false;
@@ -197,16 +198,10 @@ export class UsersListComponent implements OnInit {
 			.finally();
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.searchQuery.page = this.pagination.page;
-		this.loadUsers();
+		this.paginateService.changePage(event);
+		this.searchQuery.page = this.paginateService.pagination.page;
+		this.paginateService.updateURL();
 	}
 
 	submitSearch($event: any): void {

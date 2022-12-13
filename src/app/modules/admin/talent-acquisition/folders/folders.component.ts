@@ -6,14 +6,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Folder } from '@shared/models/folder.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-folders',
@@ -34,7 +33,6 @@ export class FoldersComponent implements OnInit {
 		validation: { required: true },
 	});
 	@ViewChild('createNewFolderModal') createNewFolderModal: any;
-	pagination: Pagination = getPaginationInitials();
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -47,20 +45,14 @@ export class FoldersComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		private filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page && pageNum > 1) {
-				this.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.getFolders();
 		});
 		this.initRoles();
@@ -73,9 +65,9 @@ export class FoldersComponent implements OnInit {
 	}
 
 	getFolders(): void {
-		this.talentAcquisitionService.getFolders(this.pagination).subscribe(data => {
+		this.talentAcquisitionService.getFolders(this.paginateService.pagination).subscribe(data => {
 			this.folderList = data;
-			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -157,15 +149,7 @@ export class FoldersComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getFolders();
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 }

@@ -7,7 +7,7 @@ import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '../pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -83,7 +83,7 @@ export class SearchBarComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
-		private filtersV2Service: FiltersV2Service,
+		private paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
@@ -116,24 +116,22 @@ export class SearchBarComponent implements OnInit {
 	onSubmit(): void {
 		this.trimQuery();
 		this.formData = this.form.value;
-		let rangeQuery = {};
+		const rangeQuery = [];
 		if (this.showRangeFrom) {
-			rangeQuery = { key: 'rangeFrom', value: this.formData.rangeFrom };
+			rangeQuery.push({ key: 'rangeFrom', value: this.formData.rangeFrom });
 		}
 		if (this.showRangeTo) {
-			rangeQuery = { key: 'rangeTo', value: this.formData.rangeTo };
+			rangeQuery.push({ key: 'rangeTo', value: this.formData.rangeTo });
 		}
-		if (Object.keys(rangeQuery).length) {
-			this.filtersV2Service.addSearchBarValuesToUrl([
+		if (rangeQuery.length) {
+			this.paginateService.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }, ...rangeQuery]);
+		}
+		if (!this.showRangeFrom && !this.showRangeTo) {
+			this.paginateService.addSearchBarValuesToUrl([
 				{ key: 'filter', value: this.formData.filter },
 				{ key: 'query', value: this.formData.query },
-				//rangeQuery
 			]);
 		}
-		this.filtersV2Service.addSearchBarValuesToUrl([
-			{ key: 'filter', value: this.formData.filter },
-			{ key: 'query', value: this.formData.query },
-		]);
 		this.formSubmitted.emit(this.formData);
 	}
 

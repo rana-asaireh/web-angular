@@ -45,9 +45,9 @@
 	<hyr-pagination
 		*ngIf="folderList && folderList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginateService.pagination.page"
+		[collectionSize]="paginateService.pagination.collectionSize"
+		[pageSize]="paginateService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize w-100"
 		[maxSize]="5"
 	></hyr-pagination>

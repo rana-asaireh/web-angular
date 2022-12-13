@@ -7,7 +7,9 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 @Component({
 	selector: 'hyr-candidate-search-v2',
 	templateUrl: './candidate-search-v2.component.html',
@@ -27,24 +29,17 @@ export class CandidateSearchV2Component implements OnInit {
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
+		private paginateService: PaginateService,
 		private filtersV2Service: FiltersV2Service,
 		public route: ActivatedRoute,
 		private router: Router,
 	) {}
 
 	ngOnInit(): void {
-		this.route.queryParams.subscribe(param => {
-			this.route.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				Object.keys(param).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
-			});
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
 	}
 
@@ -57,7 +52,7 @@ export class CandidateSearchV2Component implements OnInit {
 
 	loadCandidates(listCandidates: boolean): any {
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
-		this.searchQuery.page = this.filtersV2Service.pagination?.page;
+		this.searchQuery.page = this.paginateService.pagination?.page;
 		Object.keys(this.searchQuery).forEach((prop: string) => {
 			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
 				delete this.searchQuery[prop];
@@ -87,13 +82,13 @@ export class CandidateSearchV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadCandidates(true);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	setCardsLimits(limit: number): void {
 		if (limit > LIMIT_10) {
-			this.filtersV2Service.pagination.page = 1;
+			this.paginateService.pagination.page = 1;
 		}
 		this.numberOfCardsToShow = limit;
 		this.loadCandidates(true);

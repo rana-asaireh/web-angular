@@ -10,8 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-dynamic-documents-list',
@@ -34,27 +33,19 @@ export class DynamicDocumentsListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.activatedRoute.snapshot.queryParams;
-		this.selectedFilter = queryParams?.filter || 'Active';
-		this.query = queryParams?.query || '';
-
 		this.initRoles();
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.getAllDocuments(this.filtersV2Service.pagination.page);
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.query = queryParams?.query || '';
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getAllDocuments(this.paginateService.pagination.page);
 		});
 	}
 
@@ -69,7 +60,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: this.selectedFilter })
 			.subscribe((data: DynamicDocumentsList) => {
 				this.dynamicDocumentsList = data;
-				this.filtersV2Service.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -121,14 +112,12 @@ export class DynamicDocumentsListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getAllDocuments(event);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
-		this.location.go(this.router.url);
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.changePage(1);
 	}
 }

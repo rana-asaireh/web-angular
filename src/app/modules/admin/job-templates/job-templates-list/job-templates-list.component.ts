@@ -18,8 +18,7 @@ import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -50,27 +49,20 @@ export class JobTemplatesListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
-		this.searchQuery.name = queryParams?.query || '';
-
-		this.initRoles();
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.getJobTemplates(this.filtersV2Service.pagination.page || 1);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getJobTemplates(this.paginateService.pagination.page);
 		});
 		this.initForm();
 	}
@@ -141,7 +133,7 @@ export class JobTemplatesListComponent implements OnInit {
 	getJobTemplates(page = 1, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
 			(templates: any) => {
-				this.filtersV2Service.setPagination(page, templates.totalDocs, templates.limit);
+				this.paginateService.setPagination(page, templates.totalDocs, templates.limit);
 				this.templates = templates;
 				this.noResultsFound = !templates.docs.length;
 			},
@@ -150,17 +142,15 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	changePage(page: any): void {
-		this.filtersV2Service.changePage(page);
-		this.getJobTemplates(page);
+		this.paginateService.changePage(page);
+		this.paginateService.updateURL();
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.location.go(this.router.url);
 		this.searchQuery = {
 			name: $event.query,
 			status: $event.filter,
 		};
-		this.changePage(1);
 	}
 
 	deleteModal(template: any): void {

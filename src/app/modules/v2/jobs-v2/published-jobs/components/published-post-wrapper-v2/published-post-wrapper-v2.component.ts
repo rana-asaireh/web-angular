@@ -10,9 +10,10 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-published-post-wrapper-v2',
@@ -35,6 +36,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 		private modalService: NgbModal,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
@@ -43,25 +45,18 @@ export class PublishedPostWrapperV2Component implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.loadPublishedPosts();
-			});
+
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadPublishedPosts();
 		});
 	}
 
 	loadPublishedPosts(params = []): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginateService.pagination.page,
 				...params,
 				...this.activatedRoute?.snapshot?.queryParams,
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
@@ -72,10 +67,10 @@ export class PublishedPostWrapperV2Component implements OnInit {
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.jobPostsList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.postCount = data?.hits?.total?.value;
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginateService.setPagination(
+					this.paginateService.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.paginateService.pagination.pageSize,
 				);
 			});
 	}
@@ -88,8 +83,8 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadPublishedPosts(this.params);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

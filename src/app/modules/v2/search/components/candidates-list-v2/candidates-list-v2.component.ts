@@ -9,9 +9,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -69,6 +71,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 	) {}
 

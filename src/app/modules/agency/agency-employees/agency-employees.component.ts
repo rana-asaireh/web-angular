@@ -4,15 +4,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { AgencyEmployee, AgencyEmployeeFilter, PaginatedEmployeesResponse } from '@shared/models/agency.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-agency-employees',
@@ -22,7 +20,6 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 export class AgencyEmployeesComponent implements OnInit {
 	agencyId = '';
 	employees: Partial<PaginatedEmployeesResponse> = { docs: [], limit: 10 };
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: AgencyEmployeeFilter = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -35,54 +32,38 @@ export class AgencyEmployeesComponent implements OnInit {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
-		private location: Location,
-		private router: Router,
-		private filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page && pageNum > 1) {
-				this.pagination.page = pageNum;
-			}
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.searchQuery = { status: queryParams?.filter, query: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.loadEmployees();
 		});
 	}
 
 	loadEmployees(): void {
 		this.searchQuery.parent = this.agencyId;
-		this.searchQuery.page = this.pagination.page;
+		this.searchQuery.page = this.paginateService.pagination.page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
-			this.setPagination(data.page, data.docs.length, data.limit);
+			this.paginateService.setPagination(data.page, data.docs.length, data.limit);
 		});
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.location.go(this.router.url);
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
-		this.pagination.page = 1;
-		this.loadEmployees();
 	}
 
 	changePage(page: number): void {
-		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadEmployees();
-	}
-
-	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.paginateService.changePage(page);
+		this.paginateService.updateURL();
 	}
 
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {

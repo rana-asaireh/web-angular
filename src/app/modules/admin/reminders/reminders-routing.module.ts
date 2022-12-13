@@ -10,7 +10,6 @@ const routes: Routes = [
 	{ path: '', component: RemindersComponent, canActivate: [ListGuard] },
 	{ path: 'create', component: ReminderSubmitFormComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: ReminderSubmitFormComponent, canActivate: [UpdateGuard] },
-	{ path: ':page', component: RemindersComponent, canActivate: [ListGuard] },
 ];
 
 @NgModule({

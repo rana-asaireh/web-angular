@@ -13,7 +13,8 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
-import { Location } from '@angular/common';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -30,15 +31,15 @@ export class CountriesAndCitiesComponent implements OnInit {
 	citiesList: CitiesList | null = null;
 	countrySearchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	citySearchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	countriesSelectedFilter = 'active';
-	citiesSelectedFilter = 'active';
+	countriesSelectedFilter = FilterStatusOptions.ACTIVE;
+	citiesSelectedFilter = FilterStatusOptions.ACTIVE;
 	canCreateCountry = false;
 	canUpdateCountry = false;
 	canDeleteCountry = false;
@@ -59,29 +60,25 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		private location: Location,
+		private paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.activatedRoute.snapshot.queryParams;
-		this.countriesSelectedFilter = queryParams?.filter || 'Active';
-		this.countrySearchQuery.status = this.countriesSelectedFilter;
-		this.countrySearchQuery.name = queryParams?.query;
-
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (pageNum !== this.countriesPagination.page && pageNum > 1) {
-				this.countriesPagination.page = pageNum;
-				this.citiesPagination.page =
-					this.citiesList?.docs?.length &&
-					this.citiesList.docs.length / this.citiesPagination.pageSize >= pageNum
-						? (this.citiesPagination.page = pageNum)
-						: 1;
-			}
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.countriesSelectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: queryParams?.query };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.countriesPagination.page = newSelectedPageInUrl;
+			this.citiesPagination.page =
+				this.citiesList?.docs?.length &&
+				this.citiesList.docs.length / this.citiesPagination.pageSize >= newSelectedPageInUrl
+					? (this.citiesPagination.page = newSelectedPageInUrl)
+					: 1;
 			this.loadCountries();
 		});
 		this.initRoles();
@@ -129,11 +126,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	submitCountriesSearch({ query, filter }: any): void {
-		this.location.go(this.route.url);
 		this.countrySearchQuery.name = query;
 		this.countrySearchQuery.status = filter;
-		this.countriesPagination.page = 1;
-		this.loadCountries();
 	}
 
 	changeCountriesPage(event: any): void {
@@ -143,7 +137,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesPagination.collectionSize,
 			this.countriesPagination.pageSize,
 		);
-		this.loadCountries();
+		this.paginateService.updateURL(this.countriesPagination.page);
 	}
 
 	selectCountry(country: Country): void {
@@ -192,11 +186,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 	submitCitiesSearch({ query, filter }: any): void {
-		this.location.go(this.route.url);
 		this.citySearchQuery.name = query;
 		this.citySearchQuery.status = filter;
-		this.citiesPagination.page = 1;
-		this.loadCountyCities();
 	}
 
 	changeCitiesPage(event: any): void {

@@ -10,7 +10,6 @@ const routes: Routes = [
 	{ path: '', component: VisaManagementListComponent, canActivate: [ListGuard] },
 	{ path: 'create', component: VisaManagementFormComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: VisaManagementFormComponent, canActivate: [UpdateGuard] },
-	{ path: ':page', component: VisaManagementListComponent, canActivate: [ListGuard] },
 ];
 
 @NgModule({

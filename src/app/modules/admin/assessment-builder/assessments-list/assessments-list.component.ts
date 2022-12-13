@@ -10,8 +10,8 @@ import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -25,6 +25,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	subScriptions: Subscription[] = [];
 	assessmentList!: AssessmentList;
 	filter: { query?: string; filter?: string } = {};
+	ACTIVE = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -34,8 +35,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnDestroy(): void {
@@ -45,22 +45,15 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.filter.filter = queryParams?.filter || 'Active';
-		this.filter.query = queryParams?.query || '';
-
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.filter = { filter: queryParams?.filter || this.ACTIVE, query: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.getAssessments();
 		});
+
 		this.initRoles();
 	}
 
@@ -73,12 +66,12 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	getAssessments(): void {
 		const subScription = this.assessmentService
 			.getAssessments({
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginateService.pagination.page,
 				...this.filter,
 			})
 			.subscribe((res: AssessmentList) => {
 				this.assessmentList = res;
-				this.filtersV2Service.setPagination(this.filtersV2Service.pagination.page, res.totalDocs, res.limit);
+				this.paginateService.setPagination(this.paginateService.pagination.page, res.totalDocs, res.limit);
 			});
 		this.subScriptions.push(subScription);
 	}
@@ -128,13 +121,11 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getAssessments();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	searchSubmitted($event: { query: string; filter: string }): void {
-		this.location.go(this.router.url);
 		this.filter = $event;
-		this.changePage(1);
 	}
 }

@@ -4,10 +4,12 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { jobsInterviewsSchema } from '@v2/search/schemas/jobs-interviews-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -27,23 +29,16 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
-		this.route.queryParams.subscribe(_ => {
-			this.route.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.loadInterviews();
-			});
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadInterviews();
 		});
 		this.getActiveLayout();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
@@ -69,21 +64,21 @@ export class ScheduledInterviewsV2Component implements OnInit {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.interviewList = this.filtersV2Service.formatElasticHits(data.hits);
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginateService.setPagination(
+					this.paginateService.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.paginateService.pagination.pageSize,
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
 			});
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.filtersV2Service.pagination.page);
+		this.loadInterviews(this.paginateService.pagination.page);
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadInterviews(this.filtersV2Service.pagination.page);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 }

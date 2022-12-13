@@ -16,9 +16,11 @@ import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { agencySharedApplicationsSchema } from '@v2/search/schemas/agency-shared-applications-schema';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list-v2',
@@ -44,6 +46,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private registrationFormService: RegistrationFormService,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -51,18 +54,10 @@ export class AgencyApplicationsListV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.loadApplicationList(this.filtersV2Service.pagination.page);
-			});
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadApplicationList(this.paginateService.pagination.page);
 		});
 		this.bulkCvs = new FileUpload({
 			key: 'bulCvs',
@@ -118,10 +113,10 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			this.applicationList = this.filtersV2Service.formatElasticHits(data[0]?.hits);
 			this.searchData = data[0];
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
-			this.filtersV2Service.setPagination(
+			this.paginateService.setPagination(
 				page,
 				data?.hits?.total?.value,
-				this.filtersV2Service.pagination.pageSize,
+				this.paginateService.pagination.pageSize,
 			);
 			scrollTo();
 		});
@@ -140,10 +135,10 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicationList = this.filtersV2Service.formatElasticHits(data?.hits);
-			this.filtersV2Service.setPagination(
-				this.filtersV2Service.pagination?.page,
+			this.paginateService.setPagination(
+				this.paginateService.pagination?.page,
 				data?.hits?.total?.value,
-				this.filtersV2Service.pagination.pageSize,
+				this.paginateService.pagination.pageSize,
 			);
 		});
 	}
@@ -157,9 +152,9 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
+		this.paginateService.changePage(event);
 		scrollTo();
-		this.loadApplicationList(this.filtersV2Service.pagination.page);
+		this.paginateService.updateURL();
 	}
 
 	redirectToUploadCV(): void {

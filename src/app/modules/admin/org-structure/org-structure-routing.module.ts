@@ -12,7 +12,6 @@ const routes: Routes = [
 	{ path: 'create', component: SubmitOrgStructureComponent, canActivate: [CreateGuard] },
 	{ path: 'units/:id', component: OrgUnitsListComponent, canActivate: [OrgUnitsListGuard] },
 	{ path: '', component: OrgListComponent, canActivate: [OrgStructureListGuard] },
-	{ path: ':page', component: OrgListComponent, canActivate: [OrgStructureListGuard] },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent, canActivate: [UpdateGuard] },
 ];
 

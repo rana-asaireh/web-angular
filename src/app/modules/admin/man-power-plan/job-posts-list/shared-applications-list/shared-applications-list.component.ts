@@ -7,7 +7,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { getPaginationInitials } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -26,20 +26,14 @@ export class SharedApplicationsListComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private activatedRoute: ActivatedRoute,
-		private filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page && pageNum > 1) {
-				this.pagination.page = pageNum;
-			}
-			this.loadSharedApplications(pageNum);
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadSharedApplications(this.paginateService.pagination.page);
 		});
 		this.getActiveLayout();
 	}
@@ -57,21 +51,13 @@ export class SharedApplicationsListComponent implements OnInit {
 	loadSharedApplications(page: number = 1): void {
 		this.talentAcquisitionService.getSharedApplications({ page }).subscribe(response => {
 			this.sharedApplicationsList = response;
-			this.setPagination(response.page, response.totalDocs, response.limit);
+			this.paginateService.setPagination(response.page, response.totalDocs, response.limit);
 		});
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.paginateService.changePage(event);
 		scrollTo();
-		this.loadSharedApplications(this.pagination.page);
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.paginateService.updateURL();
 	}
 }

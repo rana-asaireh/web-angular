@@ -12,25 +12,15 @@ import { SpecialtiesLevelsComponent } from './specialties-levels/specialties-lev
 
 const routes: Routes = [
 	{ path: 'current-statuses', component: CurrentStatusesComponent },
-	{ path: 'current-statuses/:page', component: CurrentStatusesComponent },
 	{ path: 'performance-results', component: PerformanceResultsComponent },
-	{ path: 'performance-results/:page', component: PerformanceResultsComponent },
 	{ path: 'key-talents', component: KeyTalentsComponent },
-	{ path: 'key-talents/:page', component: KeyTalentsComponent },
 	{ path: 'categories', component: CategoriesComponent },
-	{ path: 'categories/:page', component: CategoriesComponent },
 	{ path: 'products', component: ProductsComponent },
-	{ path: 'products/:page', component: ProductsComponent },
 	{ path: 'specialties', component: SpecialtiesComponent },
-	{ path: 'specialties/:page', component: SpecialtiesComponent },
 	{ path: 'project-fields', component: ProjectFieldsComponent },
-	{ path: 'project-fields/:page', component: ProjectFieldsComponent },
 	{ path: 'project-subfields', component: ProjectSubfieldsComponent },
-	{ path: 'project-subfields/:page', component: ProjectSubfieldsComponent },
 	{ path: 'specialties-types', component: SpecialtiesTypesComponent },
-	{ path: 'specialties-types/:page', component: SpecialtiesTypesComponent },
 	{ path: 'specialties-levels', component: SpecialtiesLevelsComponent },
-	{ path: 'specialties-levels/:page', component: SpecialtiesLevelsComponent },
 ];
 
 export default routes;

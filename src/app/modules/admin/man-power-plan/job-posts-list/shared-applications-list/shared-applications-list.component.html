@@ -11,9 +11,9 @@
 	<hyr-pagination
 		*ngIf="sharedApplicationsList && sharedApplicationsList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginateService.pagination.page"
+		[collectionSize]="paginateService.pagination.collectionSize"
+		[pageSize]="paginateService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill"
 		[maxSize]="2"
 	></hyr-pagination>

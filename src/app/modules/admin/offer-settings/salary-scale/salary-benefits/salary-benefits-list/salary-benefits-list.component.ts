@@ -12,9 +12,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -31,9 +30,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		private location: Location,
-		private router: Router,
-		private filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -44,17 +41,15 @@ export class SalaryBenefitsListComponent implements OnInit {
 	canDelete = false;
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
+	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page && pageNum > 1) {
-				this.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.getSalaryBenefits();
 		});
 		this.initRoles();
@@ -75,29 +70,21 @@ export class SalaryBenefitsListComponent implements OnInit {
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
 		this.salaryBenefitsService.getSalaryBenefits(status, this.pagination.page).subscribe((data: any) => {
-			this.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginateService.setPagination(data.page, data.totalDocs, data.limit);
 			this.benefitsList = data;
 			this.searchLoading = false;
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.location.go(this.router.url);
 		this.searchLoading = true;
-		this.getSalaryBenefits($event.filter);
+		this.searchQuery.name = $event.query;
+		this.searchQuery.status = $event.filter;
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getSalaryBenefits();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	showConfirmDeleteRestoreModal(benefit: any, index: number): void {

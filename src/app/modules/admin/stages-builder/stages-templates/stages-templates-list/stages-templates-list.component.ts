@@ -1,16 +1,15 @@
-import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { StagesBuilderService } from '../../stages-builder.service';
 
@@ -25,6 +24,7 @@ export class StagesTemplatesListComponent implements OnInit {
 	canDelete = false;
 	templateList!: StageTemplateList;
 	filter: { query?: string; filter?: string } = {};
+	ACTIVE = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -34,25 +34,16 @@ export class StagesTemplatesListComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private router: Router,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.filter.filter = queryParams?.filter || 'Active';
-		this.filter.query = queryParams?.query || '';
-
-		this.route.paramMap.subscribe(params => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.filter = { filter: queryParams?.filter || this.ACTIVE, query: queryParams?.query || '' };
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.getTemplates();
 		});
 		this.initRoles();
@@ -67,13 +58,13 @@ export class StagesTemplatesListComponent implements OnInit {
 	getTemplates(): void {
 		this.stagesBuilderService
 			.getTemplates({
-				page: this.filtersV2Service.pagination.page + '',
+				page: this.paginateService.pagination.page + '',
 				query: this.filter.query || '',
 				status: this.filter.filter || '',
 			})
 			.subscribe((res: StageTemplateList) => {
 				this.templateList = res;
-				this.filtersV2Service.setPagination(this.filtersV2Service.pagination.page, res.totalDocs, res.limit);
+				this.paginateService.setPagination(this.paginateService.pagination.page, res.totalDocs, res.limit);
 			});
 	}
 
@@ -154,9 +145,9 @@ export class StagesTemplatesListComponent implements OnInit {
 						if (
 							this.filter.filter !== FilterStatusOptions.ALL &&
 							this.templateList.docs.length === 1 &&
-							this.filtersV2Service.pagination.page > 1
+							this.paginateService.pagination.page > 1
 						) {
-							this.filtersV2Service.pagination.page--;
+							this.paginateService.pagination.page--;
 						}
 						this.getTemplates();
 					});
@@ -165,13 +156,11 @@ export class StagesTemplatesListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getTemplates();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	searchSubmitted($event: { query: string; filter: string }): void {
-		this.location.go(this.router.url);
 		this.filter = $event;
-		this.changePage(1);
 	}
 }

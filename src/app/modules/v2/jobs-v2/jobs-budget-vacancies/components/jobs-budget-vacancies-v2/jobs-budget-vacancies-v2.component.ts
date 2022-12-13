@@ -12,7 +12,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -22,6 +22,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -57,6 +59,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
@@ -68,19 +71,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	ngOnInit(): void {
 		this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
 		this.loadOrganizationStructures();
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.loadPosts();
-			});
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadPosts();
 		});
 		this.getWebsiteSettings();
 		this.initRoles();
@@ -153,7 +147,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginateService.pagination.page,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
 			.subscribe((data: any) => {
@@ -163,10 +157,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 				if (this.selectAllJobs) {
 					this.setAllSelected();
 				}
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginateService.setPagination(
+					this.paginateService.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.paginateService.pagination.pageSize,
 				);
 			});
 	}
@@ -179,8 +173,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadPosts();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	orgStructureChange(event: any): void {
@@ -190,13 +184,12 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		} else {
 			this.selectedOrgStructId = event.id;
 		}
-		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'org', value: this.selectedOrgStructId }]);
-		this.changePage(1);
+		this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
 	}
 
 	resetFormData(): void {
 		this.params = [];
-		this.filtersV2Service.pagination.page = 1;
+		this.paginateService.pagination.page = 1;
 		this.selectAllJobs = false;
 	}
 

@@ -5,14 +5,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
 	templateUrl: './survey-builder-theme-list.component.html',
@@ -23,7 +22,6 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	themeList!: SurveyThemeList;
-	pagination: Pagination = getPaginationInitials();
 	query = '';
 
 	constructor(
@@ -34,22 +32,18 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		private toastService: ToastService,
 		private surveyLayoutService: SurveyLayoutService,
 		private route: ActivatedRoute,
-		private location: Location,
-		private filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.pagination.page && pageNum > 1) {
-				this.pagination.page = pageNum;
-			}
-			this.getAllThemes(this.pagination.page);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.query = queryParams?.query || '';
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getAllThemes(this.paginateService.pagination.page);
 		});
 	}
 
@@ -65,7 +59,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
 			.subscribe(data => {
 				this.themeList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -140,20 +134,12 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		}
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllThemes(this.pagination.page);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
-		this.location.go(this.router.url);
 		this.query = $event.query;
-		this.getAllThemes();
 	}
 }

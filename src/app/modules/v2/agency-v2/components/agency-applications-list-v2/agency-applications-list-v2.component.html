@@ -60,9 +60,9 @@
 			<hyr-pagination
 				*ngIf="applicationList && applicationList.totalPages > 1"
 				(valueChange)="changePage($event)"
-				[page]="filtersV2Service.pagination.page"
-				[collectionSize]="filtersV2Service.pagination.collectionSize"
-				[pageSize]="filtersV2Service.pagination.pageSize"
+				[page]="paginateService.pagination.page"
+				[collectionSize]="paginateService.pagination.collectionSize"
+				[pageSize]="paginateService.pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
 				[maxSize]="2"
 			></hyr-pagination>

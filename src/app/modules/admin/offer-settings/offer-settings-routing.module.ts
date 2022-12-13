@@ -31,12 +31,10 @@ import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.
 const routes: Routes = [
 	{ path: 'offer-letter', component: OfferLettersListComponent, canActivate: [OfferLetterListGuard] },
 	{ path: 'offer-letter/create', component: SubmitOfferLetterComponent, canActivate: [CreateGuard] },
-	{ path: 'offer-letter/:page', component: OfferLettersListComponent, canActivate: [OfferLetterListGuard] },
 	{ path: 'offer-letter/update/:id', component: SubmitOfferLetterComponent, canActivate: [UpdateGuard] },
 	{ path: 'routing-docs', component: RoutingDocsListComponent, canActivate: [RoutingDocListGuard] },
 	{ path: 'routing-docs/create', component: SubmitRoutingDocComponent, canActivate: [RoutingDocCreateGuard] },
 	{ path: 'routing-docs/update/:id', component: SubmitRoutingDocComponent, canActivate: [RoutingDocUpdateGuard] },
-	{ path: 'routing-docs/:page', component: RoutingDocsListComponent, canActivate: [RoutingDocListGuard] },
 	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
 	{ path: 'salary-scale/structure', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
 	{
@@ -56,18 +54,7 @@ const routes: Routes = [
 		component: SubmitSalaryBenefitsComponent,
 		canActivate: [SalaryBenefitsUpdateGuard],
 	},
-	{
-		path: 'salary-scale/benefits/:page',
-		component: SalaryBenefitsListComponent,
-		canActivate: [SalaryBenefitsListGuard],
-	},
 	{ path: 'offer-requisition', component: OfferRequisitionComponent, canActivate: [OfferRequisitionCreateGuard] },
-	{ path: 'salary-scale/salary-range/:page', component: SalaryRangeComponent, canActivate: [SalaryRangeListGuard] },
-	{
-		path: 'salary-scale/units/:page',
-		component: SalaryScaleUnitsComponent,
-		canActivate: [SalaryScaleUnitsListGuard],
-	},
 	{
 		path: 'offer-requisition/:type',
 		component: OfferRequisitionSubmitComponent,

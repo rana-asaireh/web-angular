@@ -256,7 +256,12 @@ export class UserDetailComponent implements OnInit {
 							this.translateService.instant('settings.admin.users.create.user_created_success'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.router.navigate(['/admin/users']);
+						this.router.navigate(['/admin/users'], {
+							queryParams: {
+								...this.route.snapshot.queryParams,
+								page: this.paginateService.getSelectedPage(),
+							},
+						});
 					},
 					() => {
 						this.loading = false;
@@ -270,7 +275,12 @@ export class UserDetailComponent implements OnInit {
 							this.translateService.instant('settings.admin.users.create.user_updated_success'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.router.navigate(['/admin/users/' + this.paginateService.getSelectedPage()]);
+						this.router.navigate(['/admin/users'], {
+							queryParams: {
+								...this.route.snapshot.queryParams,
+								page: this.paginateService.getSelectedPage(),
+							},
+						});
 						this.loading = false;
 						this.setUserData(result);
 					},

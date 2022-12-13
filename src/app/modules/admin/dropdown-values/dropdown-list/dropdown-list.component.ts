@@ -8,9 +8,9 @@ import { DropdownValuesPopupService } from '../popups/popup.service';
 import { DropdownListService } from './dropdown-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { Location } from '@angular/common';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -24,7 +24,7 @@ export class DropdownListComponent implements OnInit {
 	list!: DropdownItems;
 	searchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	canCreate = false;
 	canUpdate = false;
@@ -40,28 +40,21 @@ export class DropdownListComponent implements OnInit {
 		private dictionaryService: DictionaryService,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
-		private router: Router,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.activatedRoute.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || 'Active';
-		this.searchQuery.name = queryParams?.query;
-
 		this.initRoles();
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.loadItems(this.filtersV2Service.pagination.page || 1);
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadItems(this.paginateService.pagination.page);
 		});
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -83,7 +76,7 @@ export class DropdownListComponent implements OnInit {
 			})
 			.subscribe(data => {
 				this.list = data;
-				this.filtersV2Service.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -179,14 +172,12 @@ export class DropdownListComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
-		this.location.go(this.router.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.loadItems(event);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 }

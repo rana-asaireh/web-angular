@@ -9,8 +9,8 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -21,7 +21,7 @@ export class OrgListComponent implements OnInit {
 	organizationList: OrgStructureDocs | null = null;
 	searchFilter: any = {
 		query: '',
-		filter: 'active',
+		filter: FilterStatusOptions.ACTIVE,
 	};
 	loading = false;
 	canCreate = false;
@@ -37,25 +37,19 @@ export class OrgListComponent implements OnInit {
 		public translateService: TranslateService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.searchFilter.filter = queryParams?.filter || 'Active';
-		this.searchFilter.name = queryParams?.query;
-
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchFilter = {
+				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				query: queryParams?.query || '',
+			};
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			// get org list
 			this.getAllList();
 		});
@@ -73,15 +67,15 @@ export class OrgListComponent implements OnInit {
 			.getAll({
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginateService.pagination.page,
 				sort: 'createdAt:desc',
 			})
 			.subscribe(
 				data => {
 					this.organizationList = data;
 					this.noResultsFound = !this.organizationList.docs.length;
-					this.filtersV2Service.setPagination(
-						this.filtersV2Service.pagination.page,
+					this.paginateService.setPagination(
+						this.paginateService.pagination.page,
 						data.totalDocs,
 						data.limit,
 					);
@@ -96,15 +90,13 @@ export class OrgListComponent implements OnInit {
 
 	submitSearch({ query, filter }: any): void {
 		this.loading = true;
-		this.location.go(this.router.url);
 		this.searchFilter.query = query;
 		this.searchFilter.filter = filter;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getAllList();
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	deleteModal(orgItem: OrgStructure): void {

@@ -11,8 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -42,26 +41,20 @@ export class EvaluationFormsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
-		this.searchQuery.name = queryParams?.query;
-
 		this.loading = true;
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.getEvaluationFormsList();
 		});
 		this.initRoles();
@@ -76,13 +69,17 @@ export class EvaluationFormsListComponent implements OnInit {
 	getEvaluationFormsList(): void {
 		this.evaluationForms
 			.getAll({
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginateService.pagination.page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
 			})
 			.subscribe(
 				(forms: EvaluationForms) => {
-					this.filtersV2Service.setPagination(1, forms.totalDocs, forms.limit);
+					this.paginateService.setPagination(
+						this.paginateService.pagination.page,
+						forms.totalDocs,
+						forms.limit,
+					);
 					this.loading = false;
 					this.loaded = true;
 					this.forms = forms;
@@ -103,17 +100,15 @@ export class EvaluationFormsListComponent implements OnInit {
 		this.router.navigate([`admin/evaluation-form/update/${id}`]);
 	}
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.location.go(this.router.url);
 		this.loading = true;
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 		this.loading = true;
-		this.getEvaluationFormsList();
 	}
 
 	deleteModal(form: EvaluationForm): void {
@@ -148,7 +143,7 @@ export class EvaluationFormsListComponent implements OnInit {
 						() => {
 							// TODO :: this is duplicated should be in method @abumusa
 							this.evaluationForms.getAll({ page: 1 }).subscribe((res: EvaluationForms) => {
-								this.filtersV2Service.setPagination(1, res.totalDocs, res.limit);
+								this.paginateService.setPagination(1, res.totalDocs, res.limit);
 								this.forms = res;
 							});
 							this.loading = false;

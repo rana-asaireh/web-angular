@@ -10,8 +10,8 @@ import { RoutingDocService } from '../service/routing-doc.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-routing-docs-list',
@@ -22,7 +22,7 @@ export class RoutingDocsListComponent implements OnInit {
 	routingDocsList: RoutingDocs | undefined = undefined;
 	searchQuery: any = {
 		name: '',
-		status: 'active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	canCreate = false;
 	canEdit = false;
@@ -37,26 +37,24 @@ export class RoutingDocsListComponent implements OnInit {
 		private router: Router,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		private location: Location,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.searchQuery.status = queryParams?.filter || 'Active';
-		this.searchQuery.name = queryParams?.query;
-
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.getAllList({ page: this.filtersV2Service.pagination.page });
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getAllList({
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+				page: this.paginateService.pagination.page,
+			});
 		});
 		this.initRoles();
 	}
@@ -69,14 +67,14 @@ export class RoutingDocsListComponent implements OnInit {
 
 	getAllList(
 		query: { name?: string; status?: string; page?: number } = {
-			name: this.searchQuery.name || '',
+			name: this.searchQuery.name,
 			status: this.searchQuery.status,
-			page: 1,
+			page: this.paginateService.pagination.page,
 		},
 	): any {
 		this.routingDocService.getAll(query).subscribe(data => {
 			this.routingDocsList = data;
-			this.filtersV2Service.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -85,15 +83,13 @@ export class RoutingDocsListComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
-		this.location.go(this.router.url);
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.changePage(1);
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getAllList({ page: event, name: this.searchQuery.name, status: this.searchQuery.status });
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	onDelete(routingDoc: RoutingDoc): void {
@@ -146,7 +142,7 @@ export class RoutingDocsListComponent implements OnInit {
 						},
 						() => {
 							// set search bar filter to active
-							this.formGroup.controls.filter.setValue('active');
+							this.formGroup.controls.filter.setValue(FilterStatusOptions.ACTIVE);
 							this.getAllList();
 						},
 					);

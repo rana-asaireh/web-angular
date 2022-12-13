@@ -6,9 +6,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { downloadFile } from '@shared/utilities/download-file';
 import { VisaManagementService } from '../service/visa-management.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-visa-management-list',
@@ -27,28 +26,19 @@ export class VisaManagementListComponent implements OnInit {
 		private visaManagementService: VisaManagementService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		private location: Location,
-		private router: Router,
-		public filtersV2Service: FiltersV2Service,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
-		//read selected filter or search query from url if exist
-		const queryParams = this.route.snapshot.queryParams;
-		this.searchFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-		this.searchQuery = queryParams?.query || '';
-
 		this.initRoles();
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const pageNum = Number(params?.get('page'));
-			if (this.filtersV2Service.submitClicked) {
-				this.filtersV2Service.pagination.page = 1;
-				this.filtersV2Service.changePageInUrl(pageNum, 1);
-				this.filtersV2Service.submitClicked = false;
-			} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-				this.filtersV2Service.pagination.page = pageNum;
-			}
-			this.getAllVisas(this.filtersV2Service.pagination.page);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = queryParams?.query || '';
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getAllVisas(this.paginateService.pagination.page);
 		});
 	}
 
@@ -63,20 +53,18 @@ export class VisaManagementListComponent implements OnInit {
 			.getAllVisas({ page, visa_number: this.searchQuery, status: this.searchFilter })
 			.subscribe(response => {
 				this.visaList = response;
-				this.filtersV2Service.setPagination(response.page || 1, response.totalDocs, response.limit);
+				this.paginateService.setPagination(response.page || 1, response.totalDocs, response.limit);
 			});
 	}
 
 	changePage(event: any): void {
-		this.filtersV2Service.changePage(event);
-		this.getAllVisas(event);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 
 	searchSubmitted({ query, filter }: any): void {
-		this.location.go(this.router.url);
 		this.searchQuery = query;
 		this.searchFilter = filter;
-		this.changePage(1);
 	}
 	exportToExcel(): void {
 		this.visaManagementService

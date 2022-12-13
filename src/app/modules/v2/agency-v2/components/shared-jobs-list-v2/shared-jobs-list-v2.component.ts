@@ -5,7 +5,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -13,6 +13,8 @@ import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-sc
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-shared-jobs-list-v2',
@@ -33,6 +35,7 @@ export class SharedJobsListV2Component implements OnInit {
 	constructor(
 		private agencyService: AgencyService,
 		public currentUserService: CurrentUserService,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -40,18 +43,10 @@ export class SharedJobsListV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.loadSharedJobs(this.filtersV2Service.pagination.page);
-			});
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.loadSharedJobs(this.paginateService.pagination.page);
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
 			this.websiteSettings = websiteSetting;
@@ -82,10 +77,10 @@ export class SharedJobsListV2Component implements OnInit {
 			this.sharedJobsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
-			this.filtersV2Service.setPagination(
-				this.filtersV2Service.pagination?.page,
+			this.paginateService.setPagination(
+				this.paginateService.pagination?.page,
 				data?.hits?.total?.value,
-				this.filtersV2Service.pagination.pageSize,
+				this.paginateService.pagination.pageSize,
 			);
 			this.noResultsFound = !data?.hits?.hits?.length;
 			scrollTo();
@@ -93,7 +88,7 @@ export class SharedJobsListV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadSharedJobs(this.filtersV2Service.pagination.page);
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 }

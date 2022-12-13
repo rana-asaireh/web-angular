@@ -83,7 +83,12 @@ export class SubmitOrgStructureComponent implements OnInit {
 					);
 					this.isLoading = false;
 					this.orgItemDetails = data;
-					this.router.navigate(['admin/org-structure/' + this.paginateService.getSelectedPage()]);
+					this.router.navigate(['admin/org-structure'], {
+						queryParams: {
+							...this.activatedRoute.snapshot.queryParams,
+							page: this.paginateService.getSelectedPage(),
+						},
+					});
 				},
 				_ => {
 					this.isLoading = false;

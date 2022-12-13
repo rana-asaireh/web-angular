@@ -7,8 +7,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -32,6 +34,7 @@ export class AllJobsV2Component implements OnInit {
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		public paginateService: PaginateService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 	) {}
@@ -40,18 +43,10 @@ export class AllJobsV2Component implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
 		});
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-				const pageNum = Number(params?.get('page'));
-				if (this.filtersV2Service.submitClicked) {
-					this.filtersV2Service.pagination.page = 1;
-					this.filtersV2Service.changePageInUrl(pageNum, 1);
-					this.filtersV2Service.submitClicked = false;
-				} else if (pageNum !== this.filtersV2Service.pagination.page && pageNum > 1) {
-					this.filtersV2Service.pagination.page = pageNum;
-				}
-				this.getJobsList(this.filtersV2Service.pagination.page);
-			});
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getJobsList(this.paginateService.pagination.page);
 		});
 	}
 
@@ -66,17 +61,17 @@ export class AllJobsV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.jobPosts = this.filtersV2Service.formatElasticHits(data.hits);
-			this.filtersV2Service.setPagination(
-				this.filtersV2Service.pagination?.page,
+			this.paginateService.setPagination(
+				this.paginateService.pagination?.page,
 				data?.hits?.total?.value,
-				this.filtersV2Service.pagination.pageSize,
+				this.paginateService.pagination.pageSize,
 			);
 		});
 	}
 
 	changePage(page: number): void {
-		this.filtersV2Service.changePage(page);
-		this.getJobsList(page);
+		this.paginateService.changePage(page);
+		this.paginateService.updateURL();
 	}
 
 	reset(event: FormGroup): void {
