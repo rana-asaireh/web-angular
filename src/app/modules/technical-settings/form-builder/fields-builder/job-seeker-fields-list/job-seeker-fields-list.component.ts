@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Pagination } from '@shared/models/pagination.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -9,12 +8,13 @@ import { FieldsBuilderService } from '../../services/fields-builder.service';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { FormGroup } from '@angular/forms';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
+import { PaginateService } from '@shared/components/pagination/paginate.service';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',
@@ -27,7 +27,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	canDelete = false;
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
 	searchQuery = '';
-	pagination: Pagination = getPaginationInitials();
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
 	noResultsFound = false;
@@ -39,11 +38,21 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private activatedRoute: ActivatedRoute,
+		public paginateService: PaginateService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getJobSeekerFieldsList();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.filterStatus = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = queryParams?.query || '';
+			const newSelectedPageInUrl = +(params.get('page') || '1');
+			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.getJobSeekerFieldsList();
+		});
 	}
 
 	initRoles(): void {
@@ -63,15 +72,9 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
 			this.jobSeekerFieldsList = data;
 			this.noResultsFound = !data.docs.length;
-			this.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
-			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+			this.paginateService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
+			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
 		});
-	}
-
-	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
-		this.filterStatus = $event.filter;
-		this.searchQuery = $event.query;
-		this.getJobSeekerFieldsList($event);
 	}
 
 	editFieldClicked(field: DynamicInput): void {
@@ -187,14 +190,8 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getJobSeekerFieldsList({ page: this.pagination.page, filter: this.filterStatus, query: this.searchQuery });
+		this.paginateService.changePage(event);
+		this.paginateService.updateURL();
 	}
 }

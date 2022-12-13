@@ -6,11 +6,7 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar
-				class="mr-1"
-				(formSubmitted)="submitSearch($event)"
-				[filter]="filterStatus"
-			></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="filterStatus"></hyr-search-bar>
 			<hyr-button
 				type="button"
 				classes="btn-primary mx-1"
@@ -66,9 +62,9 @@
 			<hyr-pagination
 				*ngIf="jobSeekerFieldsList && jobSeekerFieldsList.totalPages > 1"
 				(valueChange)="changePage($event)"
-				[page]="pagination.page"
-				[collectionSize]="pagination.collectionSize"
-				[pageSize]="pagination.pageSize"
+				[page]="paginateService.pagination.page"
+				[collectionSize]="paginateService.pagination.collectionSize"
+				[pageSize]="paginateService.pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 				[maxSize]="5"
 			></hyr-pagination>

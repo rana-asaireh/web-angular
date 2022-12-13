@@ -6,12 +6,7 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar
-				class="mr-1"
-				(formSubmitted)="submitSearch($event)"
-				[filter]="searchQuery.status"
-				[queryValue]="searchQuery.name"
-			></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="searchQuery.status" [queryValue]="searchQuery.name"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
 				label="settings.admin.users.create_new"

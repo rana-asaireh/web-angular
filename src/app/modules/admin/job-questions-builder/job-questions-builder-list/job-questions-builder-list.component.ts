@@ -78,11 +78,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.router.navigate([`admin/job-question-builder/update/${id}`]);
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery.query = $event.query;
-		this.searchQuery.filter = $event.filter;
-	}
-
 	changePage(event: any): void {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();

@@ -88,12 +88,6 @@ export class OrgListComponent implements OnInit {
 		this.router.navigate([`admin/org-structure/units/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.loading = true;
-		this.searchFilter.query = query;
-		this.searchFilter.filter = filter;
-	}
-
 	changePage(event: any): void {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();

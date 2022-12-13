@@ -99,11 +99,6 @@ export class EvaluationFormsListComponent implements OnInit {
 	onEdit(id: string): void {
 		this.router.navigate([`admin/evaluation-form/update/${id}`]);
 	}
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.loading = true;
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-	}
 
 	changePage(event: any): void {
 		this.paginateService.changePage(event);

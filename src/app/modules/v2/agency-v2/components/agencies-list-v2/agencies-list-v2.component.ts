@@ -155,11 +155,6 @@ export class AgenciesListV2Component implements OnInit {
 			.catch(() => {});
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchLoading = true;
-		this.selectedFilter = $event.filter;
-	}
-
 	changePage(page: number): void {
 		this.paginateService.changePage(page);
 		this.paginateService.updateURL();

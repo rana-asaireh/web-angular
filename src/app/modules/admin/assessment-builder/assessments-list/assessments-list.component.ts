@@ -10,8 +10,8 @@ import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -24,8 +24,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	canDelete = false;
 	subScriptions: Subscription[] = [];
 	assessmentList!: AssessmentList;
-	filter: { query?: string; filter?: string } = {};
-	ACTIVE = FilterStatusOptions.ACTIVE;
+	filter: { query?: string; filter?: string } = { query: '', filter: FilterStatusOptions.ACTIVE };
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -48,7 +47,10 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.filter = { filter: queryParams?.filter || this.ACTIVE, query: queryParams?.query || '' };
+			this.filter = {
+				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				query: queryParams?.query || '',
+			};
 			const newSelectedPageInUrl = +(params.get('page') || '1');
 			this.paginateService.pagination.page = newSelectedPageInUrl;
 			this.getAssessments();
@@ -123,9 +125,5 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	changePage(event: any): void {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();
-	}
-
-	searchSubmitted($event: { query: string; filter: string }): void {
-		this.filter = $event;
 	}
 }

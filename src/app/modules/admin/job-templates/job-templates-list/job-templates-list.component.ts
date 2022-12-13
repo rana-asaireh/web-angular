@@ -146,13 +146,6 @@ export class JobTemplatesListComponent implements OnInit {
 		this.paginateService.updateURL();
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery = {
-			name: $event.query,
-			status: $event.filter,
-		};
-	}
-
 	deleteModal(template: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 

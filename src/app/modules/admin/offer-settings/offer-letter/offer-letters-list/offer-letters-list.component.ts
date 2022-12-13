@@ -98,12 +98,6 @@ export class OfferLettersListComponent implements OnInit {
 		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.loading = true;
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-	}
-
 	changePage(event: any): void {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();

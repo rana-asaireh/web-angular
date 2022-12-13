@@ -56,11 +56,6 @@ export class AgencyEmployeesComponent implements OnInit {
 		});
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-	}
-
 	changePage(page: number): void {
 		this.paginateService.changePage(page);
 		this.paginateService.updateURL();

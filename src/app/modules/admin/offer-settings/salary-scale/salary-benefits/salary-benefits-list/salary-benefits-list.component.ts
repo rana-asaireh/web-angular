@@ -76,12 +76,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 		});
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchLoading = true;
-		this.searchQuery.name = $event.query;
-		this.searchQuery.status = $event.filter;
-	}
-
 	changePage(event: any): void {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();

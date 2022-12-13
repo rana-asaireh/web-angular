@@ -4,12 +4,7 @@
 			{{ 'assessment_builder.assessments' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar
-				class="mr-1"
-				[filter]="filter.filter || ACTIVE"
-				[queryValue]="filter.query || ''"
-				(formSubmitted)="searchSubmitted($event)"
-			></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="filter.filter" [queryValue]="filter.query"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary"
 				label="assessment_builder.assessment.add_new"

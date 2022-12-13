@@ -99,11 +99,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	onEdit(id: string): void {
 		this.router.navigate([`admin/survey-builder/update/${id}`]);
 	}
-	submitSearch($event: any): void {
-		this.loading = true;
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-	}
 
 	changePage(event: any): void {
 		this.paginateService.changePage(event);

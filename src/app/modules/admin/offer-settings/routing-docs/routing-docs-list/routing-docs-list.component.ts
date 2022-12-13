@@ -82,11 +82,6 @@ export class RoutingDocsListComponent implements OnInit {
 		this.router.navigate([`admin/offer-settings/routing-docs/update/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-	}
-
 	changePage(event: any): void {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();

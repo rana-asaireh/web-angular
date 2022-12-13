@@ -8,6 +8,8 @@ import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { PaginateService } from '../pagination/paginate.service';
+import { ActivatedRoute } from '@angular/router';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -23,8 +25,8 @@ export class SearchBarComponent implements OnInit {
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Input() filterPlaceHolder = '';
-	@Input() filter = '';
-	@Input() queryValue = '';
+	@Input() filter? = FilterStatusOptions.ACTIVE as string;
+	@Input() queryValue? = '';
 	@Input() rangeToValue = 0;
 	@Input() rangeFromValue = 0;
 	@Input() searchLabel = '';
@@ -35,7 +37,6 @@ export class SearchBarComponent implements OnInit {
 	@Output() queryFieldChange = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
 	@Output() extraFilterSearch = new EventEmitter<any>();
-
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
 
@@ -84,6 +85,7 @@ export class SearchBarComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
 		private paginateService: PaginateService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -93,20 +95,21 @@ export class SearchBarComponent implements OnInit {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
 		});
-		this.filterInput.options =
-			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-		setTimeout(() => {
-			this.form.controls.filter.setValue(this.filter);
-			if (!this.hideInputSearch) {
-				this.form.controls.query.setValue(this.queryValue);
-			}
+		this.route.queryParams.subscribe(param => {
+			this.filterInput.value = param.filter || FilterStatusOptions.ACTIVE;
+			this.query.value = param.query || '';
+			this.filterInput = { ...this.filterInput };
+			this.form.controls.filter.setValue(this.filterInput.value);
+			this.form.controls.query.setValue(this.query.value);
 			if (this.showRangeFrom) {
-				this.form.controls.rangeFrom.setValue(this.rangeFromValue);
+				this.form.controls.rangeFrom.setValue(this.rangeFrom.value);
 			}
 			if (this.showRangeTo) {
-				this.form.controls.rangeTo.setValue(this.rangeToValue);
+				this.form.controls.rangeTo.setValue(this.rangeTo.value);
 			}
 		});
+		this.filterInput.options =
+			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
 	}
 	ngOnChange(changes: SimpleChanges): void {
 		if (changes.filter?.currentValue) {

@@ -199,10 +199,4 @@ export class SalaryRangeComponent implements OnInit {
 		this.paginateService.changePage(event);
 		this.paginateService.updateURL();
 	}
-
-	submitSearch({ query, rangeFrom, rangeTo }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.rangeFrom = rangeFrom;
-		this.searchQuery.rangeTo = rangeTo;
-	}
 }

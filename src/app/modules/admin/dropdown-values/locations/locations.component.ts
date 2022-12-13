@@ -69,11 +69,6 @@ export class LocationsComponent implements OnInit {
 		this.paginateService.updateURL();
 	}
 
-	submitSearch(event: any): void {
-		this.searchQuery.name = event.query;
-		this.searchQuery.status = event.filter;
-	}
-
 	openAddNewLocationModal(location?: LocationGetModel): void {
 		const modalReference = this.modalService.open(LocationFormComponent, { size: 'lg' });
 		if (location) {

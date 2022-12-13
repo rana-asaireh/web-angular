@@ -69,11 +69,6 @@ export class StagesBuilderListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-	}
-
 	loadStages(): void {
 		this.stagesBuilderService
 			.getList({
