@@ -82,13 +82,17 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
 				let filePath = '';
+				let isUploadedDoc = false;
 				fullComment = comment?.comment?.map(word => {
+					if (word === 'talent_acquisition.uploaded_document') {
+						isUploadedDoc = true;
+					}
 					return this.translateService.instant(word);
 				});
 				if (this.lang === LANGUAGE.AR.toUpperCase()) {
 					fullComment.reverse();
 				}
-				if (!!comment?.reason) {
+				if (!!comment?.reason && isUploadedDoc) {
 					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
 				}
 				const commentAction = fullComment.join(' ');
@@ -102,7 +106,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 						date: commentActionDate,
 						time: commentActionTime,
 					}),
-					...(isNotNullable(comment?.reason) && { file: filePath }),
+					...(isNotNullable(filePath) && { file: filePath }),
 					...(isNotNullable(comment?.by) && {
 						action_by: comment?.by?.first_name + ' ' + comment?.by?.last_name,
 					}),
