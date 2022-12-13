@@ -22,7 +22,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FILE_UPLOAD_LABEL_REGEX, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -420,7 +420,13 @@ export class JobSubmitComponent implements OnInit {
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
-			let controlInputValues = formInputValue?.[field.label];
+			// checking if the label contain special characters to handle HYR-4918 issue for file upload extra field
+			let controlInputValues =
+				formInputValue?.[
+					field.type === INPUT_BUILDER_TYPES.UPLOAD
+						? field.label?.replace(FILE_UPLOAD_LABEL_REGEX, '')
+						: field.label
+				];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
 					// change time object to String
