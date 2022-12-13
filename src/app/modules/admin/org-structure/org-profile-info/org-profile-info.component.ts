@@ -8,7 +8,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 })
 export class OrgProfileInfoComponent {
 	@Input() orgItem: OrgStructure | null | undefined;
-	@Input() steps?: any[] = [];
+	@Input() steps?: { name: string }[];
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Input() clickableUpToIndex = -1;

@@ -16,17 +16,15 @@
 					[clickableUpToIndex]="0"
 					(stepSelected)="orgLevelSelected($event)"
 				></hyr-org-profile-info>
-				<div class="d-flex">
-					<div class="mx-1">
-						<hyr-button
-							type="btn-outline-dark"
-							size="btn-sm"
-							[routerLink]="'/admin/org-structure/update/' + orgStructureId"
-							icon="ri-pencil-fill"
-							*ngIf="canUpdate"
-						>
-						</hyr-button>
-					</div>
+				<div class="d-flex mx-1">
+					<hyr-button
+						type="btn-outline-dark"
+						size="btn-sm"
+						[routerLink]="'/admin/org-structure/update/' + orgStructureId"
+						icon="ri-pencil-fill"
+						*ngIf="canUpdate"
+					>
+					</hyr-button>
 				</div>
 			</div>
 		</ng-template>

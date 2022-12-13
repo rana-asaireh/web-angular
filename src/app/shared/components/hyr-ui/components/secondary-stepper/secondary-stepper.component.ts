@@ -6,7 +6,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 	styleUrls: ['./secondary-stepper.component.scss'],
 })
 export class secondaryStepperComponent {
-	@Input() steps?: any[];
+	@Input() steps?: { name: string }[];
 	@Input() title = '';
 	@Input() highlightedStep = -1;
 	@Input() clickableUpToIndex = -1;

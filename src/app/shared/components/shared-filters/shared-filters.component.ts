@@ -8,7 +8,6 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { ActivatedRoute, Router } from '@angular/router';
-// import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-shared-filters',
@@ -74,9 +73,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes);
 		if (changes.filter?.currentValue) {
-			console.log(changes);
 			this.filterInput.value = changes.filter?.currentValue;
 			this.filterInput = { ...this.filterInput };
 		}
@@ -85,11 +82,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.activatedRoute.queryParams.subscribe(param => {
-				if (param.status) {
-					this.filterInput.value = param.status;
-				} else {
-					this.filterInput.value = 'active';
-				}
+				this.filterInput.value = param.status || 'active';
 				this.filterInput = { ...this.filterInput };
 			});
 		}

@@ -108,6 +108,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	submitCountriesSearch({ term, status }: any): void {
+		console.log(term);
 		if (term !== undefined) {
 			this.countrySearchQuery.name = term;
 		}
@@ -174,6 +175,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 	submitCitiesSearch({ term, status }: any): void {
+		console.log(term);
 		if (term !== undefined) {
 			this.citySearchQuery.name = term;
 		}

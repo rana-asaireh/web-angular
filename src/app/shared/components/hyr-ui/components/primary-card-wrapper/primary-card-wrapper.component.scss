@@ -1,6 +1,6 @@
 ::ng-deep {
 	hyr-primary-card-wrapper {
-		#card-body-container > * {
+		#card-body-container > *:first-child {
 			border-radius: 0.5rem !important;
 		}
 	}

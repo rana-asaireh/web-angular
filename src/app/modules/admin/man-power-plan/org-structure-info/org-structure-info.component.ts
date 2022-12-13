@@ -11,28 +11,28 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 export class OrgStructureInfoComponent implements OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() lang = '';
-	hiringMgrStr: string[] = [];
-	recruiterStr: string[] = [];
+	hiringManagers: string[] = [];
+	recruiters: string[] = [];
 
 	constructor(public translateService: TranslateService) {}
 
 	ngOnChanges(change: SimpleChanges) {
 		if (change.jobPost) {
-			this.formatHiringMgrStr();
-			this.formatRecruiterStr();
+			this.fillHiringMangers();
+			this.fillRecruiters();
 		}
 	}
 
-	formatRecruiterStr(): void {
+	fillRecruiters(): void {
 		const fullNamePipe = new FullNamePipe();
 		const arr =
 			this?.jobPost?.basic_details?.recruiters?.map((rec: any) => {
 				return fullNamePipe.transform(rec as any);
 			}) || [];
-		this.recruiterStr = arr;
+		this.recruiters = arr;
 	}
 
-	formatHiringMgrStr(): void {
+	fillHiringMangers(): void {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
 		for (const mgr of this.jobPost.basic_details.hiring_managers) {
@@ -43,6 +43,6 @@ export class OrgStructureInfoComponent implements OnChanges {
 				}
 			}
 		}
-		this.hiringMgrStr = arr;
+		this.hiringManagers = arr;
 	}
 }

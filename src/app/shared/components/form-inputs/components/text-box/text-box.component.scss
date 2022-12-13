@@ -1,14 +1,15 @@
+@import 'src/app/styles/variables';
 .sm {
-	height: 1.7rem !important;
+	height: $input-sm !important;
 	font-size: 16px;
 	border-radius: 0.25rem;
 }
 
 .md {
-	height: 2.2rem !important;
+	height: $input-md !important;
 	border-radius: 0.25rem;
 }
 .lg {
-	height: 2.7rem !important;
+	height: $input-lg !important;
 	border-radius: 0.25rem;
 }

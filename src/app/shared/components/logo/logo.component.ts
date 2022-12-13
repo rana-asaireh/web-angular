@@ -27,7 +27,4 @@ export class LogoComponent implements OnInit {
 			});
 		}
 	}
-	log(error: any): void {
-		console.log(error);
-	}
 }

@@ -891,7 +891,9 @@
             "delete_unit_confirmation_header": "احذف الوحدة",
             "unit.deleted_successfully": "تم حذف الوحدة بنجاح",
             "unit.updated_successfully": "تم تحديث الوحدة بنجاح",
-            "at_least_one_level_required": "مطلوب مستوى واحد على الأقل"
+            "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
+            "no_hiring_managers": "لا يوجد مدراء تسجيل",
+            "no_approvers": "لا يوجد معتمدين"
         },
         "offer_settings": {
             "benefit_languages": "لغات العرض",

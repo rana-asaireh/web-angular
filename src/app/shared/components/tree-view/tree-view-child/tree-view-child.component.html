@@ -23,8 +23,8 @@
 				>
 				</hyr-button>
 			</div>
-			<div class="d-md-flex flex-md-column item-container p-3 w-100 rounded-lg">
-				<div class="d-flex justify-content-between w-100 mb-3">
+			<div class="d-flex flex-column item-container p-3 w-100 rounded-lg">
+				<div class="d-flex justify-content-between w-100 mb-3 mb-md-0">
 					<label class="fs-14 font-weight-bold text-primary text-left">
 						{{ listItem.name }}
 					</label>
@@ -43,7 +43,7 @@
 						></hyr-button>
 					</div>
 				</div>
-				<label class="d-flex flex-wrap align-items-center fs-14 gap-1 row-gap-1">
+				<label class="d-flex flex-wrap align-items-center fs-14 gap-1 row-gap-1 m-0">
 					<span class="text-capitalize text-headings">{{
 						'settings.org_structure.hiring_managers' | translate
 					}}</span>
@@ -54,7 +54,7 @@
 							size="fs-14"
 						></hyr-name-container>
 					</ng-container>
-					<span class="fs-12" *ngIf="!listItem.hiring_managers.length">
+					<span class="fs-14" *ngIf="!listItem.hiring_managers.length">
 						{{ 'settings.org_structure.no_hiring_managers' | translate }}
 					</span>
 				</label>
@@ -69,7 +69,7 @@
 							size="fs-14"
 						></hyr-name-container>
 					</ng-container>
-					<span class="fs-12" *ngIf="!listItem.approvers.length">
+					<span class="fs-14" *ngIf="!listItem.approvers.length">
 						{{ 'settings.org_structure.no_approvers' | translate }}
 					</span>
 				</label>
@@ -79,7 +79,7 @@
 		<ul
 			class="
 		"
-			*ngIf="listItem.children?.length > 0"
+			*ngIf="listItem.children?.length"
 		>
 			<ng-container *ngTemplateOutlet="recursiveListTmpl; context: { list: listItem.children }"></ng-container>
 		</ul>

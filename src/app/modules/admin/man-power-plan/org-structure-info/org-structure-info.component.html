@@ -17,6 +17,8 @@
 
 
 
+
+
 			}}<span *ngIf="index !== jobPost?.basic_details?.org_structure_units?.length! - 1" class="mr-1">,</span>
 		</span>
 	</div>
@@ -25,15 +27,15 @@
 	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
 	class="border-bottom"
 ></div>
-<div class="pt-2 text-left" *ngIf="recruiterStr.length">
+<div class="pt-2 text-left" *ngIf="recruiters.length">
 	<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
 		'man_power_plan.recruiters' | translate
 	}}</span>
-	<hyr-name-container [names]="recruiterStr" background="bg-primary-100"></hyr-name-container>
+	<hyr-name-container [names]="recruiters" background="bg-primary-100"></hyr-name-container>
 </div>
 <div class="pb-3 text-left">
-	<div *ngIf="hiringMgrStr.length" class="text-capitalize text-heading font-weight-bolder fs-16 py-2">
+	<div *ngIf="hiringManagers.length" class="text-capitalize text-heading font-weight-bolder fs-16 py-2">
 		{{ 'man_power_plan.hiring_managers' | translate }}:
 	</div>
-	<hyr-name-container [names]="hiringMgrStr" background="bg-success-100"></hyr-name-container>
+	<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 </div>
