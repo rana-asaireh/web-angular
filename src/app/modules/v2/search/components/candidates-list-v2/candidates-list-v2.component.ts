@@ -112,9 +112,12 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	}
 
 	addTags(event: any, candidate: JobSeeker): void {
-		if (event.tags.length && typeof event.tags[0] === 'string') {
-			event.tags = event.tags.map((tag: string) => {
-				return { label: tag };
+		if (event.tags.length) {
+			event.tags = event.tags.map((tag: any) => {
+				if (typeof tag === 'string') {
+					return { label: tag };
+				}
+				return tag;
 			});
 		}
 		const tags = this.tagsService.concatenateTags(event, candidate);
@@ -126,6 +129,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
 			});
+			this.searchSubmitted.emit();
 		});
 	}
 }

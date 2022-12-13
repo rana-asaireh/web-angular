@@ -5,6 +5,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { Tag } from '@shared/models/tag.model';
+import { JobSeeker } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-candidate-tags-modal',
@@ -16,6 +17,7 @@ export class TagsModalComponent implements OnInit {
 
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	@Input() jobSeekerData!: JobSeeker;
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
 	tags: InputBase<string> | undefined;
@@ -26,6 +28,11 @@ export class TagsModalComponent implements OnInit {
 
 	initTagsInput(): void {
 		this.tagsService.get().subscribe(tags => {
+			// for merging system tags and job seeker tags into dropdown menu options
+			// and to prevent duplication
+			const tagsNames = new Set(tags.map((d: Tag) => d.name));
+			const allTags: any = [...tags, ...this.jobSeekerData.tags.filter(d => !tagsNames.has(d.name))];
+
 			this.tags = new Dropdown({
 				key: 'tags',
 				label: 'job_seeker.tags_label',
@@ -40,7 +47,7 @@ export class TagsModalComponent implements OnInit {
 					addTag: true,
 					canClearAll: false,
 				},
-				options: tags.map((tag: Tag) => {
+				options: allTags.map((tag: Tag) => {
 					return {
 						_id: tag._id,
 						key: tag.name,
