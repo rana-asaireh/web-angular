@@ -20,7 +20,13 @@
 						currentWorkExperience?.company
 					}}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience"
-						>{{ currentWorkExperience?.city?.job_seeker }},
+						>{{ currentWorkExperience?.city?.job_seeker }}
+						<span
+							*ngIf="
+								currentWorkExperience?.city?.job_seeker && currentWorkExperience?.country?.job_seeker
+							"
+							>,</span
+						>
 						{{ currentWorkExperience?.country?.job_seeker }}</span
 					>
 					<span>{{ fields?.registration_form?.name }}</span>
