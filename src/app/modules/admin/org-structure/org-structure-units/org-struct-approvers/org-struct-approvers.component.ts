@@ -21,7 +21,7 @@ export class OrgUnitExtraApproversComponent implements OnInit {
 		title: !this.currentFinalApprovers.length
 			? 'settings.org_structure.unit.add_extra_approvers'
 			: 'settings.org_structure.unit.edit_extra_approvers',
-		submitLabel: 'others.ok',
+		submitLabel: 'others.add_now',
 	};
 
 	constructor(
@@ -40,11 +40,16 @@ export class OrgUnitExtraApproversComponent implements OnInit {
 		this.modal.close();
 	}
 
-	submitExtraApprovers(approvers: FinalApprovers[]): void {
+	updateApprovers(approvers: FinalApprovers[]): void {
+		this.currentFinalApprovers = approvers;
+	}
+
+	submitExtraApprovers(): void {
 		this.orgStructureService
-			.patch({ final_approvers: approvers }, this.orgStructureId)
+			.patch({ final_approvers: this.currentFinalApprovers }, this.orgStructureId)
 			.subscribe((orgStruct: OrgStructure) => {
 				this.currentFinalApprovers = orgStruct.final_approvers;
+				this.closeModal();
 				this.toastService.show(
 					this.translateService.instant('settings.org_structure.org_structure_form_updated_successfully'),
 					{

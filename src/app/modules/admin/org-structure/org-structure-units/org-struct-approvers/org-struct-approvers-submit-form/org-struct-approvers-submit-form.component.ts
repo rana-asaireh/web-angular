@@ -19,7 +19,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 })
 export class OrgUnitExtraApproversFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() approversUpdated = new EventEmitter<any>();
 	@Input() currentFinalApprovers: FinalApprovers[] = [];
 	adminOptions: DropDownValue[] = [];
 	selectedUsers: string[] = [];
@@ -130,6 +130,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			this.adminsDropdown.options.length,
 			...this.adminOptions.filter(option => !this.selectedUsers.includes(option?.key)),
 		);
+		this.updateApprovers();
 	}
 
 	get levels(): FormArray {
@@ -162,10 +163,10 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		this.levels.removeAt(this.levels.length - 1);
 	}
 
-	onSubmit(): void {
+	updateApprovers(): void {
 		this.formGroup.value.currentFinalApprovers.forEach((level: { order: number }, index: number) => {
 			level.order = index + 1;
 		});
-		this.formSubmitted.emit(this.formGroup.controls.currentFinalApprovers.value);
+		this.approversUpdated.emit(this.formGroup.controls.currentFinalApprovers.value);
 	}
 }

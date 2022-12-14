@@ -16,6 +16,9 @@
 							unit.name
 
 
+
+
+
 			}}<span *ngIf="index !== jobPost?.basic_details?.org_structure_units?.length! - 1" class="mr-1">,</span>
 		</span>
 	</div>
@@ -24,37 +27,15 @@
 	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
 	class="border-bottom"
 ></div>
-<div class="pt-2 text-left" *ngIf="jobPost?.basic_details?.recruiters?.length">
+<div class="pt-2 text-left" *ngIf="recruiters.length">
 	<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
 		'man_power_plan.recruiters' | translate
 	}}</span>
-	<div class="d-flex pt-2">
-		<div
-			class="name-container py-1 px-2 bg-primary-100 fs-16 text-capitalize mr-1"
-			*ngFor="let recruiter of jobPost?.basic_details?.recruiters"
-		>
-			{{ recruiter.first_name }} {{ recruiter.last_name }}
-		</div>
-	</div>
+	<hyr-name-container [names]="recruiters" background="bg-primary-100"></hyr-name-container>
 </div>
 <div class="pb-3 text-left">
-	<div
-		*ngIf="jobPost?.basic_details?.hiring_managers?.length"
-		class="text-capitalize text-heading font-weight-bolder fs-16 py-2"
-	>
+	<div *ngIf="hiringManagers.length" class="text-capitalize text-heading font-weight-bolder fs-16 py-2">
 		{{ 'man_power_plan.hiring_managers' | translate }}:
 	</div>
-	<!-- ::TODO convert it to a component -->
-	<div class="py-2" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
-		<span class="d-flex hiring-manager-container flex-wrap">
-			<span *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
-				<span
-					class="name-container bg-success-100 fs-16 text-capitalize py-1 px-2 mr-1"
-					*ngFor="let admin of hiring_manager?.admins"
-				>
-					{{ admin.first_name }} {{ admin.last_name }}
-				</span>
-			</span>
-		</span>
-	</div>
+	<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 </div>

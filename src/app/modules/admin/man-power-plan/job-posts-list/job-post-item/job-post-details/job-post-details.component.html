@@ -45,12 +45,14 @@
 		</ng-template>
 	</div>
 	<div *ngIf="jobPost.created_at || jobPost.basic_details.title" class="border-bottom p-2"></div>
-	<div class="text-capitalize text-heading font-weight-bolder fs-16 pt-4">
+	<div *ngIf="levels.length" class="text-capitalize text-heading font-weight-bolder fs-16 pt-4 mb-2">
 		{{ 'man_power_plan.org_structure_levels' | translate }}
 	</div>
-	<div class="position-relative">
-		<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level" class="mt-3"></hyr-secondary-stepper>
-	</div>
+	<hyr-secondary-stepper
+		*ngIf="levels.length"
+		[steps]="levels"
+		title="talent_acquisition.level"
+	></hyr-secondary-stepper>
 	<div class="my-3 border-bottom">
 		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>
 	</div>

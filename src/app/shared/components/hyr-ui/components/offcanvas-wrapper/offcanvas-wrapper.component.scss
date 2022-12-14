@@ -58,3 +58,11 @@ aside {
 	width: 100%;
 	@extend .transform-none;
 }
+
+@media (max-width: $sm) {
+	.canvas-sm,
+	.canvas-md,
+	.canvas-lg {
+		width: 100%;
+	}
+}

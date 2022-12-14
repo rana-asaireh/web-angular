@@ -1,11 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
 	selector: 'hyr-tree-view-child',
 	templateUrl: './tree-view-child.component.html',
 	styleUrls: ['./tree-view-child.component.scss'],
 })
-export class TreeViewChildComponent implements OnInit {
+export class TreeViewChildComponent {
 	@Input() itemsList: any;
 	@Output() toggleBtnClicked = new EventEmitter<any>();
 	@Output() editBtnClicked = new EventEmitter<any>();
@@ -13,15 +13,18 @@ export class TreeViewChildComponent implements OnInit {
 
 	constructor() {}
 
-	ngOnInit(): void {}
-
 	activateItemsRoute(id: string): void {
 		const parentItem = document.querySelector(id) as HTMLElement;
 		if (parentItem) {
 			const childrenItems = parentItem.querySelector('.item-container') as HTMLElement;
 
 			if (childrenItems) {
-				childrenItems.style.backgroundColor = '#f0f5ff';
+				childrenItems.style.backgroundColor = 'var(--primary-100)';
+				const nameContainers = childrenItems.querySelectorAll<HTMLElement>('.name-container');
+
+				nameContainers.forEach(nameContainer => {
+					nameContainer.style.setProperty('background-color', 'var(--primary-100)', 'important');
+				});
 			}
 		}
 	}
@@ -32,7 +35,12 @@ export class TreeViewChildComponent implements OnInit {
 			const childrenItems = parentItem.querySelector('.item-container') as HTMLElement;
 
 			if (childrenItems) {
-				childrenItems.style.backgroundColor = '#f4f7fc';
+				childrenItems.style.backgroundColor = '';
+				const nameContainers = childrenItems.querySelectorAll<HTMLElement>('.name-container');
+
+				nameContainers.forEach(nameContainer => {
+					nameContainer.style.removeProperty('background-color');
+				});
 			}
 		}
 	}

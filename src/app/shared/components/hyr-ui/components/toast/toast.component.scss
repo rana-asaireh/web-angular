@@ -1,8 +1,11 @@
+@import 'src/app/styles/variables';
+
 ::ng-deep {
 	hyr-toasts-container {
-		position: absolute;
+		position: fixed;
 		bottom: 20px;
 		right: 10px;
+		z-index: $zindex-toast;
 	}
 	.toast-body {
 		padding: 0 !important;

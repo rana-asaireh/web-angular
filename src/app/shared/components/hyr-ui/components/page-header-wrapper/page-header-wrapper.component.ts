@@ -9,8 +9,9 @@ export class PageHeaderWrapperComponent {
 	@ContentChild('item') itemTemplateRef!: TemplateRef<any>;
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
+	@Input() functionProvided = false;
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
-
+	@Output() TermUpdated = new EventEmitter();
 	constructor() {}
 }
