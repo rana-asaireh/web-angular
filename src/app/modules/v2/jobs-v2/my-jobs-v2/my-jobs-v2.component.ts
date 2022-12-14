@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { Applicants } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -35,7 +35,7 @@ export class MyJobsV2Component implements OnInit {
 		private jobsService: JobsService,
 		private userService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 	) {}
@@ -45,9 +45,8 @@ export class MyJobsV2Component implements OnInit {
 			this.websiteSettings = websiteSettings;
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.loadMyJobs(this.paginateService.pagination.page);
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadMyJobs(this.paginationService.pagination.page);
 		});
 	}
 
@@ -61,17 +60,17 @@ export class MyJobsV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.myJobsList = this.filtersV2Service.formatElasticHits(data.hits);
-			this.paginateService.setPagination(
-				this.paginateService.pagination?.page,
+			this.paginationService.setPagination(
+				this.paginationService.pagination?.page,
 				data?.hits?.total?.value,
-				this.paginateService.pagination.pageSize,
+				this.paginationService.pagination.pageSize,
 			);
 		});
 	}
 
 	changePage(page: number): void {
-		this.paginateService.changePage(page);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	reset(event: FormGroup): void {

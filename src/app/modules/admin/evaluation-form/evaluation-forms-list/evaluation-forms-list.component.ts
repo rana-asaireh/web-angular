@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -41,7 +41,7 @@ export class EvaluationFormsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,8 +53,8 @@ export class EvaluationFormsListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getEvaluationFormsList();
 		});
 		this.initRoles();
@@ -69,14 +69,14 @@ export class EvaluationFormsListComponent implements OnInit {
 	getEvaluationFormsList(): void {
 		this.evaluationForms
 			.getAll({
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
 			})
 			.subscribe(
 				(forms: EvaluationForms) => {
-					this.paginateService.setPagination(
-						this.paginateService.pagination.page,
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
 						forms.totalDocs,
 						forms.limit,
 					);
@@ -101,8 +101,8 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 		this.loading = true;
 	}
 
@@ -138,7 +138,7 @@ export class EvaluationFormsListComponent implements OnInit {
 						() => {
 							// TODO :: this is duplicated should be in method @abumusa
 							this.evaluationForms.getAll({ page: 1 }).subscribe((res: EvaluationForms) => {
-								this.paginateService.setPagination(1, res.totalDocs, res.limit);
+								this.paginationService.setPagination(1, res.totalDocs, res.limit);
 								this.forms = res;
 							});
 							this.loading = false;

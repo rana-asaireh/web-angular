@@ -14,7 +14,7 @@ import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -41,7 +41,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -51,8 +51,8 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.query = queryParams?.query || '';
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadScaleLevels();
 		});
 		this.initRoles();
@@ -84,7 +84,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			.getSalaryScaleUnitsByLevel(this.selectedLevelId, params.page, this.selectedFilter, this.query)
 			.subscribe(
 				(data: SalaryScaleUnitsModel) => {
-					this.paginateService.setPagination(params.page || 1, data.totalDocs, data.limit);
+					this.paginationService.setPagination(params.page || 1, data.totalDocs, data.limit);
 					this.units = data;
 				},
 				() => {},
@@ -182,8 +182,8 @@ export class SalaryScaleUnitsComponent implements OnInit {
 
 	changePage(event: any): void {
 		if (event > 0) {
-			this.paginateService.changePage(event);
-			this.paginateService.updateURL();
+			this.paginationService.changePage(event);
+			this.paginationService.updateURL();
 		}
 	}
 

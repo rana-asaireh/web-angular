@@ -27,7 +27,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -74,7 +74,7 @@ export class JobSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private modalService: NgbModal,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -372,7 +372,7 @@ export class JobSubmitComponent implements OnInit {
 							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
-									page: this.paginateService.getSelectedPage(),
+									page: this.paginationService.getSelectedPage(),
 								},
 							});
 						}, REDIRECT_AFTER_TIME);
@@ -392,7 +392,7 @@ export class JobSubmitComponent implements OnInit {
 						this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
-								page: this.paginateService.getSelectedPage(),
+								page: this.paginationService.getSelectedPage(),
 							},
 						});
 					}, REDIRECT_AFTER_TIME);
@@ -403,7 +403,7 @@ export class JobSubmitComponent implements OnInit {
 					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
-							page: this.paginateService.getSelectedPage(),
+							page: this.paginationService.getSelectedPage(),
 						},
 					});
 				}, REDIRECT_AFTER_TIME);

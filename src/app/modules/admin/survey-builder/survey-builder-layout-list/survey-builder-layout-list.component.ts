@@ -10,7 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../service/survey-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-survey-builder-layout-list',
@@ -33,7 +33,7 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -43,9 +43,9 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.query = queryParams?.query || '';
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.getAllLayouts(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllLayouts(this.paginationService.pagination.page);
 		});
 	}
 
@@ -60,7 +60,7 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
 			.subscribe(data => {
 				this.layoutList = data;
-				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -108,8 +108,8 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {

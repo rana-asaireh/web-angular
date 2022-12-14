@@ -10,7 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -36,7 +36,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		private jobQuestionsService: JobQuestionsService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -46,9 +46,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { name: queryParams?.query || '' };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.getJobQuestionGroupsList(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobQuestionGroupsList(this.paginationService.pagination.page);
 		});
 	}
 
@@ -64,7 +64,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	): void {
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {
-				this.paginateService.setPagination(page, data.totalDocs, data.limit);
+				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 				this.loaded = true;
 				this.jobQuestionGroupsList = data;
 			},
@@ -79,8 +79,8 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	deleteModal(form: JobQuestionsGroup): void {

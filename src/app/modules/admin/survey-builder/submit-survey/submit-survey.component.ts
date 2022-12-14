@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CreateSurveySubmitModel, SurveyGetModel } from '@shared/models/survey.model';
 import { SurveyService } from '../service/survey.service';
 import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-submit-survey',
 	templateUrl: './submit-survey.component.html',
@@ -23,7 +23,7 @@ export class SubmitSurveyComponent implements OnInit {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private router: Router,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 	) {
 		// Get survey id
 		this.surveyId = this.activatedRoute.snapshot.paramMap.get('id');
@@ -72,7 +72,7 @@ export class SubmitSurveyComponent implements OnInit {
 							this.router.navigate(['/admin/survey-builder'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
-									page: this.paginateService.getSelectedPage(),
+									page: this.paginationService.getSelectedPage(),
 								},
 							});
 						}, REDIRECT_AFTER_TIME);

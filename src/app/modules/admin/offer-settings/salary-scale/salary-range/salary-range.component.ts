@@ -12,7 +12,7 @@ import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -42,7 +42,7 @@ export class SalaryRangeComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateFieldService: TranslateFieldService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,8 +72,8 @@ export class SalaryRangeComponent implements OnInit {
 					rangeFrom: queryParams?.rangeFrom,
 					rangeTo: queryParams?.rangeTo,
 				};
-				const newSelectedPageInUrl = +(params.get('page') || '1');
-				this.paginateService.pagination.page = newSelectedPageInUrl;
+
+				this.paginationService.pagination.page = +(params.get('page') || '1');
 				this.loadSalaryRanges();
 			});
 		});
@@ -84,7 +84,7 @@ export class SalaryRangeComponent implements OnInit {
 		this.loading = true;
 		this.salaryRangeService
 			.getSalaryRanges({
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				name: this.searchQuery.name,
 				rangeFrom: this.searchQuery.rangeFrom,
 				rangeTo: this.searchQuery.rangeTo,
@@ -96,7 +96,7 @@ export class SalaryRangeComponent implements OnInit {
 					this.rows = this.salaryRangesList.docs.map((salaryRange: SalaryRange) => {
 						return this.buildRow(salaryRange);
 					});
-					this.paginateService.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
+					this.paginationService.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
 					if (salaryRanges.docs.length === 0) {
 						this.noResultsFound = true;
 					}
@@ -196,7 +196,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

@@ -18,7 +18,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -45,7 +45,7 @@ export class DictionaryListComponent implements OnInit {
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
 		private leftNavService: LeftNavService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -61,9 +61,9 @@ export class DictionaryListComponent implements OnInit {
 				// read selected filter or search query from url if exist
 				const queryParams = this.route.snapshot.queryParams;
 				this.searchQuery = queryParams?.query || '';
-				const newSelectedPageInUrl = +(params.get('page') || '1');
-				this.paginateService.pagination.page = newSelectedPageInUrl;
-				this.loadDictionaryItems(this.paginateService.pagination.page);
+
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.loadDictionaryItems(this.paginationService.pagination.page);
 			});
 		});
 		this.getAllLanguages();
@@ -125,7 +125,7 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadDictionaryItems(this.paginateService.pagination.page);
+			this.loadDictionaryItems(this.paginationService.pagination.page);
 			this.refreshTranslations();
 		});
 	}
@@ -152,7 +152,7 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadDictionaryItems(this.paginateService.pagination.page);
+			this.loadDictionaryItems(this.paginationService.pagination.page);
 			this.refreshTranslations();
 		});
 	}
@@ -175,7 +175,7 @@ export class DictionaryListComponent implements OnInit {
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.loadDictionaryItems(this.paginateService.pagination.page);
+						this.loadDictionaryItems(this.paginationService.pagination.page);
 						this.refreshTranslations();
 					});
 				},
@@ -191,13 +191,13 @@ export class DictionaryListComponent implements OnInit {
 			.subscribe(res => {
 				this.dictionaryItemsList = res;
 				this.noResultsFound = !res.docs.length;
-				this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 			});
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	syncTranslations(): void {

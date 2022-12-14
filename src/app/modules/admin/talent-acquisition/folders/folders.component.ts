@@ -12,7 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-folders',
@@ -45,14 +45,13 @@ export class FoldersComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getFolders();
 		});
 		this.initRoles();
@@ -65,9 +64,9 @@ export class FoldersComponent implements OnInit {
 	}
 
 	getFolders(): void {
-		this.talentAcquisitionService.getFolders(this.paginateService.pagination).subscribe(data => {
+		this.talentAcquisitionService.getFolders(this.paginationService.pagination).subscribe(data => {
 			this.folderList = data;
-			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -149,7 +148,7 @@ export class FoldersComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

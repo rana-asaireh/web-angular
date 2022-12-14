@@ -15,7 +15,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-offer-letters-list',
@@ -50,7 +50,7 @@ export class OfferLettersListComponent implements OnInit {
 		private router: Router,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -61,8 +61,8 @@ export class OfferLettersListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			// get offer list list
 			this.getAllList();
 		});
@@ -75,15 +75,15 @@ export class OfferLettersListComponent implements OnInit {
 	getAllList(): any {
 		this.offerLetterService
 			.getAll({
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
 			})
 			.subscribe(
 				data => {
 					this.offerLettersList = data;
-					this.paginateService.setPagination(
-						this.paginateService.pagination.page,
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
 						data.totalDocs,
 						data.limit,
 					);
@@ -99,8 +99,8 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	onDelete(form: any): void {

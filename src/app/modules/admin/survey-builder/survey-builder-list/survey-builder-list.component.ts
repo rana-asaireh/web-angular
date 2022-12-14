@@ -12,7 +12,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',
@@ -40,7 +40,7 @@ export class SurveyBuilderListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -52,8 +52,8 @@ export class SurveyBuilderListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getSurveysList();
 		});
 		this.initRoles();
@@ -68,14 +68,14 @@ export class SurveyBuilderListComponent implements OnInit {
 	getSurveysList(): void {
 		this.surveyService
 			.getAll({
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name,
 			})
 			.subscribe(
 				(forms: Surveys) => {
-					this.paginateService.setPagination(
-						this.paginateService.pagination.page,
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
 						forms.totalDocs,
 						forms.limit,
 					);
@@ -101,8 +101,8 @@ export class SurveyBuilderListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 		this.loading = true;
 	}
 

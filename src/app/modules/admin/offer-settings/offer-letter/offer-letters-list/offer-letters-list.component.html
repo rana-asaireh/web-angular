@@ -26,7 +26,6 @@
 					[isLoading]="false"
 					[form]="form"
 					[filter]="searchQuery.status"
-					[queryValue]="searchQuery.name"
 				></hyr-search-bar>
 				<hyr-button
 					classes="btn-primary"
@@ -58,9 +57,9 @@
 			*ngIf="offerLettersList.docs && offerLettersList.totalDocs"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="paginateService.pagination.page"
-			[collectionSize]="paginateService.pagination.collectionSize"
-			[pageSize]="paginateService.pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>

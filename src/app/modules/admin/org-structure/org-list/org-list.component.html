@@ -22,12 +22,7 @@
 				{{ 'settings.org_structure.project_based_structure' | translate }}
 			</h2>
 			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-				<hyr-search-bar
-					class="mr-1"
-					[isLoading]="false"
-					[filter]="searchFilter.filter"
-					[queryValue]="searchFilter.name"
-				></hyr-search-bar>
+				<hyr-search-bar class="mr-1" [isLoading]="false" [filter]="searchFilter.filter"></hyr-search-bar>
 				<hyr-button
 					classes="btn-primary mt-2 mt-md-0"
 					routerLink="./create"
@@ -75,9 +70,9 @@
 		<hyr-pagination
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="paginateService.pagination.page"
-			[collectionSize]="paginateService.pagination.collectionSize"
-			[pageSize]="paginateService.pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>

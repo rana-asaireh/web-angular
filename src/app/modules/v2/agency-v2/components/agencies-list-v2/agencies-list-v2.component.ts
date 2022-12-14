@@ -18,7 +18,7 @@ import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { agenciesSchema } from '@v2/search/schemas/agencies-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 @Component({
 	selector: 'hyr-agencies-list-v2',
@@ -48,7 +48,7 @@ export class AgenciesListV2Component implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
@@ -56,8 +56,8 @@ export class AgenciesListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedFilter = params.get('filter') || FilterStatusOptions.ACTIVE;
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAgenciesList();
 		});
 		this.initRoles();
@@ -80,7 +80,7 @@ export class AgenciesListV2Component implements OnInit {
 		this.selectedFilter = FilterStatusOptions.ACTIVE;
 		this.filtersV2Service.resetFilters(event);
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
-			this.paginateService.updateURL();
+			this.paginationService.updateURL();
 		}
 	}
 
@@ -98,10 +98,10 @@ export class AgenciesListV2Component implements OnInit {
 				this.agenciesList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.searchLoading = false;
-				this.paginateService.setPagination(
-					this.paginateService.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.paginateService.pagination.pageSize,
+					this.paginationService.pagination.pageSize,
 				);
 			});
 	}
@@ -156,7 +156,7 @@ export class AgenciesListV2Component implements OnInit {
 	}
 
 	changePage(page: number): void {
-		this.paginateService.changePage(page);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 }

@@ -16,7 +16,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -57,7 +57,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	defaultGradingSystem = '100';
 
 	constructor(
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
@@ -74,7 +74,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.paginateService.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 	}
 
 	formatFilter(): void {

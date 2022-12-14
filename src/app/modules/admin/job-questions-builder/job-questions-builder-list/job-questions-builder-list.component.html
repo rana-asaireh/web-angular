@@ -4,7 +4,7 @@
 			{{ 'settings.job_questions.questionnaires' | translate }}
 		</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar class="mr-1" [filter]="selectedFilter" [queryValue]="searchQuery.query"></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="selectedFilter"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary rounded px-4 my-1"
 				label="others.create"
@@ -43,9 +43,9 @@
 		*ngIf="jobQuestionGroupsList.totalPages > 1"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="paginateService.pagination.page"
-		[collectionSize]="paginateService.pagination.collectionSize"
-		[pageSize]="paginateService.pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

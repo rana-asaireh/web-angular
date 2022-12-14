@@ -16,7 +16,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -72,7 +72,7 @@ export class UsersListComponent implements OnInit {
 		private route: ActivatedRoute,
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -86,8 +86,8 @@ export class UsersListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadUsers();
 		});
 		this.initFilters();
@@ -97,13 +97,13 @@ export class UsersListComponent implements OnInit {
 
 	loadUsers(): void {
 		this.loading = true;
-		this.usersService.getUsersList({ page: this.paginateService.pagination.page, ...this.searchQuery }).subscribe(
+		this.usersService.getUsersList({ page: this.paginationService.pagination.page, ...this.searchQuery }).subscribe(
 			(res: UsersList) => {
 				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
 				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
-				this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
 				this.loading = false;
@@ -182,8 +182,8 @@ export class UsersListComponent implements OnInit {
 							this.usersService
 								.getUsersList({ page: 1, status: this.searchQuery.status })
 								.subscribe((res: UsersList) => {
-									this.paginateService.setPagination(
-										this.paginateService.pagination.page,
+									this.paginationService.setPagination(
+										this.paginationService.pagination.page,
 										res.totalDocs,
 										res.limit,
 									);
@@ -199,9 +199,9 @@ export class UsersListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.searchQuery.page = this.paginateService.pagination.page;
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.searchQuery.page = this.paginationService.pagination.page;
+		this.paginationService.updateURL();
 	}
 
 	submitSearch($event: any): void {

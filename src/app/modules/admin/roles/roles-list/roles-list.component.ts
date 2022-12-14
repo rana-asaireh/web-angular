@@ -10,7 +10,7 @@ import { RolesService } from '../services/roles.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-roles-list',
@@ -37,7 +37,7 @@ export class RolesListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -48,8 +48,8 @@ export class RolesListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getRoles();
 		});
 		this.initRoles();
@@ -57,7 +57,7 @@ export class RolesListComponent implements OnInit {
 
 	getRoles(): void {
 		this.rolesService
-			.get({ page: this.paginateService.pagination.page, status: this.searchQuery.status })
+			.get({ page: this.paginationService.pagination.page, status: this.searchQuery.status })
 			.subscribe(
 				roles => {
 					this.loaded = true;
@@ -72,8 +72,8 @@ export class RolesListComponent implements OnInit {
 											?.name || role.name,
 							  };
 					});
-					this.paginateService.setPagination(
-						this.paginateService.pagination.page,
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
 						roles.totalDocs,
 						roles.limit,
 					);
@@ -91,8 +91,8 @@ export class RolesListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 		this.loading = true;
 	}
 	onDelete(role: Role): void {
@@ -126,7 +126,7 @@ export class RolesListComponent implements OnInit {
 							this.rolesService
 								.get({ page: 1, status: this.searchQuery.status })
 								.subscribe((res: Roles) => {
-									this.paginateService.setPagination(1, res.totalDocs, res.limit);
+									this.paginationService.setPagination(1, res.totalDocs, res.limit);
 									this.roles = res;
 								});
 							this.loading = false;

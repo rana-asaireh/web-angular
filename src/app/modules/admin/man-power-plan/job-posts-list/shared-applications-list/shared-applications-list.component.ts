@@ -7,7 +7,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { getPaginationInitials } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -26,14 +26,13 @@ export class SharedApplicationsListComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.loadSharedApplications(this.paginateService.pagination.page);
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadSharedApplications(this.paginationService.pagination.page);
 		});
 		this.getActiveLayout();
 	}
@@ -51,13 +50,13 @@ export class SharedApplicationsListComponent implements OnInit {
 	loadSharedApplications(page: number = 1): void {
 		this.talentAcquisitionService.getSharedApplications({ page }).subscribe(response => {
 			this.sharedApplicationsList = response;
-			this.paginateService.setPagination(response.page, response.totalDocs, response.limit);
+			this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
 		});
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
+		this.paginationService.changePage(event);
 		scrollTo();
-		this.paginateService.updateURL();
+		this.paginationService.updateURL();
 	}
 }

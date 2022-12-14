@@ -11,7 +11,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-locations',
@@ -35,7 +35,7 @@ export class LocationsComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,9 +49,9 @@ export class LocationsComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.loadLocationList(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadLocationList(this.paginationService.pagination.page);
 		});
 	}
 
@@ -60,13 +60,13 @@ export class LocationsComponent implements OnInit {
 			.getLocationsList({ page, status: this.searchQuery.status, name: this.searchQuery.name })
 			.subscribe(data => {
 				this.locationList = data;
-				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	openAddNewLocationModal(location?: LocationGetModel): void {
@@ -104,7 +104,7 @@ export class LocationsComponent implements OnInit {
 				this.translateService.instant('settings.dropdown_values.locations.created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadLocationList(this.paginateService.pagination.page);
+			this.loadLocationList(this.paginationService.pagination.page);
 		});
 	}
 
@@ -115,7 +115,7 @@ export class LocationsComponent implements OnInit {
 				this.translateService.instant('settings.dropdown_values.locations.updated_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadLocationList(this.paginateService.pagination.page);
+			this.loadLocationList(this.paginationService.pagination.page);
 		});
 	}
 

@@ -13,7 +13,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -30,7 +30,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -48,8 +48,8 @@ export class SalaryBenefitsListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getSalaryBenefits();
 		});
 		this.initRoles();
@@ -70,15 +70,15 @@ export class SalaryBenefitsListComponent implements OnInit {
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
 		this.salaryBenefitsService.getSalaryBenefits(status, this.pagination.page).subscribe((data: any) => {
-			this.paginateService.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 			this.benefitsList = data;
 			this.searchLoading = false;
 		});
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	showConfirmDeleteRestoreModal(benefit: any, index: number): void {

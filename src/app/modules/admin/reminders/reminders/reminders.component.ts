@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-reminders',
@@ -29,13 +29,12 @@ export class RemindersComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getRemindersList();
 		});
 		this.initRoles();
@@ -50,7 +49,7 @@ export class RemindersComponent implements OnInit {
 	getRemindersList(page: number = 1): void {
 		this.remindersService.getAllReminders(page).subscribe((data: Reminders) => {
 			this.remindersList = data;
-			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -81,8 +80,8 @@ export class RemindersComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	getReminderAction(reminder: Reminder): string {

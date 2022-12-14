@@ -18,7 +18,7 @@ import {
 	LIMIT_10,
 	LIMIT_1000,
 } from '@shared/constants/inputs';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-list',
@@ -65,7 +65,7 @@ export class ListComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 	ngOnChanges(): void {
 		if (this.loadItem) {
@@ -83,8 +83,8 @@ export class ListComponent implements OnInit, OnChanges {
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { status: this.selectedFilter, name: queryParams?.query || '' };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadItems();
 		});
 		this.initRoles();
@@ -107,7 +107,7 @@ export class ListComponent implements OnInit, OnChanges {
 			.getList(
 				this.apiPathsObject,
 				{
-					page: this.paginateService.pagination.page || 1,
+					page: this.paginationService.pagination.page || 1,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
@@ -127,7 +127,7 @@ export class ListComponent implements OnInit, OnChanges {
 							return 0;
 						}),
 					};
-					this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
@@ -357,13 +357,13 @@ export class ListComponent implements OnInit, OnChanges {
 
 								//load data from the previous page if the deleted element was the last one in the current page
 								if (
-									this.paginateService.pagination.page > 1 &&
-									this.paginateService.pagination.collectionSize ===
-										this.paginateService.pagination.pageSize *
-											this.paginateService.pagination.page -
-											(this.paginateService.pagination.pageSize - 1)
+									this.paginationService.pagination.page > 1 &&
+									this.paginationService.pagination.collectionSize ===
+										this.paginationService.pagination.pageSize *
+											this.paginationService.pagination.page -
+											(this.paginationService.pagination.pageSize - 1)
 								) {
-									this.paginateService.pagination.page = this.paginateService.pagination.page - 1;
+									this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
 								}
 								this.loadItems();
 							},
@@ -376,8 +376,8 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	onDrop(event: DndDropEvent, list?: any[]): void {
@@ -410,7 +410,7 @@ export class ListComponent implements OnInit, OnChanges {
 
 	letterSelected(letter: string): void {
 		this.startWith = letter;
-		this.paginateService.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.loadItems();
 	}
 }

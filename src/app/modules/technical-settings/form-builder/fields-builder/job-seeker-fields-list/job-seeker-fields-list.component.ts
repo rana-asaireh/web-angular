@@ -14,7 +14,7 @@ import { FormGroup } from '@angular/forms';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',
@@ -39,7 +39,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,8 +49,8 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.filterStatus = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = queryParams?.query || '';
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobSeekerFieldsList();
 		});
 	}
@@ -72,8 +72,8 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
 			this.jobSeekerFieldsList = data;
 			this.noResultsFound = !data.docs.length;
-			this.paginateService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
-			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -191,7 +191,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

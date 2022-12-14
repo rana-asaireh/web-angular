@@ -8,7 +8,7 @@ import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-fo
 import { jobsInterviewsSchema } from '@v2/search/schemas/jobs-interviews-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -29,15 +29,14 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadInterviews();
 		});
 		this.getActiveLayout();
@@ -64,21 +63,21 @@ export class ScheduledInterviewsV2Component implements OnInit {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.interviewList = this.filtersV2Service.formatElasticHits(data.hits);
-				this.paginateService.setPagination(
-					this.paginateService.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.paginateService.pagination.pageSize,
+					this.paginationService.pagination.pageSize,
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
 			});
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.paginateService.pagination.page);
+		this.loadInterviews(this.paginationService.pagination.page);
 	}
 
 	changePage(event: number): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

@@ -5,7 +5,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -29,7 +29,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private router: Router,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 	) {
 		this.orgItemId = this.activatedRoute.snapshot.paramMap.get('id');
 	}
@@ -86,7 +86,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 					this.router.navigate(['admin/org-structure'], {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
-							page: this.paginateService.getSelectedPage(),
+							page: this.paginationService.getSelectedPage(),
 						},
 					});
 				},

@@ -7,7 +7,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { VisaManagementService } from '../service/visa-management.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-visa-management-list',
@@ -26,7 +26,7 @@ export class VisaManagementListComponent implements OnInit {
 		private visaManagementService: VisaManagementService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -36,9 +36,9 @@ export class VisaManagementListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = queryParams?.query || '';
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.getAllVisas(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllVisas(this.paginationService.pagination.page);
 		});
 	}
 
@@ -53,13 +53,13 @@ export class VisaManagementListComponent implements OnInit {
 			.getAllVisas({ page, visa_number: this.searchQuery, status: this.searchFilter })
 			.subscribe(response => {
 				this.visaList = response;
-				this.paginateService.setPagination(response.page || 1, response.totalDocs, response.limit);
+				this.paginationService.setPagination(response.page || 1, response.totalDocs, response.limit);
 			});
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted({ query, filter }: any): void {

@@ -12,7 +12,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-suggested-candidates',
@@ -35,19 +35,18 @@ export class SuggestedCandidatesComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		private tagsService: TagsService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
 					this.jobTitle = response.basic_details.title;
 				});
-				this.getSuggestedCandidates(this.jobId, this.paginateService.pagination.page);
+				this.getSuggestedCandidates(this.jobId, this.paginationService.pagination.page);
 			});
 		});
 
@@ -63,13 +62,13 @@ export class SuggestedCandidatesComponent implements OnInit {
 	getSuggestedCandidates(jobId: string, page = 1): void {
 		this.talentAcquisitionService.getSuggestedCandidates(jobId, page).subscribe(response => {
 			this.suggestedCandidates = response;
-			this.paginateService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
+			this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
 		});
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {

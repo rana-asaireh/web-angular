@@ -18,7 +18,7 @@ import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -49,7 +49,7 @@ export class JobTemplatesListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -60,9 +60,9 @@ export class JobTemplatesListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.getJobTemplates(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobTemplates(this.paginationService.pagination.page);
 		});
 		this.initForm();
 	}
@@ -133,7 +133,7 @@ export class JobTemplatesListComponent implements OnInit {
 	getJobTemplates(page = 1, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
 			(templates: any) => {
-				this.paginateService.setPagination(page, templates.totalDocs, templates.limit);
+				this.paginationService.setPagination(page, templates.totalDocs, templates.limit);
 				this.templates = templates;
 				this.noResultsFound = !templates.docs.length;
 			},
@@ -142,8 +142,8 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	changePage(page: any): void {
-		this.paginateService.changePage(page);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	deleteModal(template: any): void {
@@ -178,7 +178,7 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	onEdit(templateId: string): void {
-		this.router.navigate([`/admin/job-templates/update/${templateId}`]);
+		this.router.navigate([`/admin/job-templates/${templateId}`]);
 	}
 
 	validateJobTemplateFile($event: any): void {

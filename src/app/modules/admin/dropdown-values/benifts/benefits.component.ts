@@ -12,7 +12,7 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -43,7 +43,7 @@ export class BenefitsComponent implements OnInit {
 		private listService: ListService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,8 +54,8 @@ export class BenefitsComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = { name: queryParams?.query, status: queryParams?.filter || FilterStatusOptions.ACTIVE };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadBenefits();
 		});
 		this.initRoles();
@@ -75,7 +75,7 @@ export class BenefitsComponent implements OnInit {
 			.getList(
 				apiPaths.admin.dropdownValues.benefits,
 				{
-					page: this.paginateService.pagination.page,
+					page: this.paginationService.pagination.page,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					sort: '_id: asc, createdAt: asc',
@@ -85,7 +85,7 @@ export class BenefitsComponent implements OnInit {
 			.subscribe(
 				(res: List) => {
 					this.benefitsList = res;
-					this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
@@ -222,7 +222,7 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

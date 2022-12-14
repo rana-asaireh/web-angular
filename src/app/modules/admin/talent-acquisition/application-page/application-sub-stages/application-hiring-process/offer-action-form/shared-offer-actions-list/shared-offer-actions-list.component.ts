@@ -24,7 +24,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { combineLatest } from 'rxjs';
 import { ApplicantDocument } from '@shared/models/applicant';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -107,16 +107,15 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private talentAcquistionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.param.page = this.paginateService.pagination.page;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.param.page = this.paginationService.pagination.page;
 			this.getSharedOffersList(this.param);
 		});
 		this.jobTitleList();
@@ -141,7 +140,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	getSharedOffersList(param: object): void {
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
-			this.paginateService.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
 			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
@@ -250,9 +249,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.param = { ...this.param, page: this.paginateService.pagination.page };
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.param = { ...this.param, page: this.paginationService.pagination.page };
+		this.paginationService.updateURL();
 	}
 
 	changeQuery(event: any): void {

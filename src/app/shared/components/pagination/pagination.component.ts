@@ -2,7 +2,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { Component, Input, OnChanges, OnDestroy, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { getPaginationInitials } from '@shared/constants/general';
-import { PaginateService } from './paginate.service';
+import { PaginationService } from './pagination.service';
 
 @Component({
 	selector: 'hyr-pagination',
@@ -18,7 +18,7 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 
 	@Output() valueChange = new EventEmitter();
 
-	constructor(private paginateService: PaginateService) {}
+	constructor(private paginationService: PaginationService) {}
 
 	ngOnChanges(): void {}
 
@@ -31,6 +31,6 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.paginateService.resetPage();
+		this.paginationService.resetPage();
 	}
 }

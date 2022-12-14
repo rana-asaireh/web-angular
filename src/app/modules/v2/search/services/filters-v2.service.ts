@@ -11,7 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,7 +32,7 @@ export class FiltersV2Service {
 		private http: HttpClient,
 		private router: Router,
 		private route: ActivatedRoute,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 	) {}
 
 	// method for get Dynamic Filter Fields
@@ -163,7 +163,7 @@ export class FiltersV2Service {
 	}
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
-		this.paginateService.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams:
@@ -171,13 +171,13 @@ export class FiltersV2Service {
 					? {
 							...searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
-								page: this.paginateService.pagination.page,
+								page: this.paginationService.pagination.page,
 							}),
 					  }
 					: {
 							[searchQuery.key]: searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
-								page: this.paginateService.pagination.page,
+								page: this.paginationService.pagination.page,
 							}),
 					  },
 			queryParamsHandling: 'merge',
@@ -189,7 +189,7 @@ export class FiltersV2Service {
 	resetFilters(event: FormGroup): void {
 		event.reset();
 		this.latestActiveFilter = '';
-		this.paginateService.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
 	}
 
@@ -272,13 +272,13 @@ export class FiltersV2Service {
 	}
 
 	submitSearchBar(searchQuery: { [key: string]: string }): void {
-		this.paginateService.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams: {
 				...searchQuery,
 				...(this.route.snapshot.queryParamMap.get('page') && {
-					page: this.paginateService.pagination.page,
+					page: this.paginationService.pagination.page,
 				}),
 			},
 		});

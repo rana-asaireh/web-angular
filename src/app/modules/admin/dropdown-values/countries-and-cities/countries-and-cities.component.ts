@@ -14,7 +14,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -60,7 +60,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,12 +72,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.countriesSelectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: queryParams?.query };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.countriesPagination.page = newSelectedPageInUrl;
+
+			this.countriesPagination.page = +(params.get('page') || '1');
 			this.citiesPagination.page =
 				this.citiesList?.docs?.length &&
-				this.citiesList.docs.length / this.citiesPagination.pageSize >= newSelectedPageInUrl
-					? (this.citiesPagination.page = newSelectedPageInUrl)
+				this.citiesList.docs.length / this.citiesPagination.pageSize >= +(params.get('page') || '1')
+					? (this.citiesPagination.page = +(params.get('page') || '1'))
 					: 1;
 			this.loadCountries();
 		});
@@ -137,7 +137,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesPagination.collectionSize,
 			this.countriesPagination.pageSize,
 		);
-		this.paginateService.updateURL(this.countriesPagination.page);
+		this.paginationService.updateURL(this.countriesPagination.page);
 	}
 
 	selectCountry(country: Country): void {

@@ -9,7 +9,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
 
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -34,7 +34,7 @@ export class AllJobsV2Component implements OnInit {
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 	) {}
@@ -44,9 +44,8 @@ export class AllJobsV2Component implements OnInit {
 			this.webSiteSettings = webSiteSettings;
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.getJobsList(this.paginateService.pagination.page);
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobsList(this.paginationService.pagination.page);
 		});
 	}
 
@@ -61,17 +60,17 @@ export class AllJobsV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.jobPosts = this.filtersV2Service.formatElasticHits(data.hits);
-			this.paginateService.setPagination(
-				this.paginateService.pagination?.page,
+			this.paginationService.setPagination(
+				this.paginationService.pagination?.page,
 				data?.hits?.total?.value,
-				this.paginateService.pagination.pageSize,
+				this.paginationService.pagination.pageSize,
 			);
 		});
 	}
 
 	changePage(page: number): void {
-		this.paginateService.changePage(page);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	reset(event: FormGroup): void {

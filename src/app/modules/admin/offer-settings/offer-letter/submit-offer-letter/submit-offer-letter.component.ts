@@ -5,7 +5,7 @@ import { OfferLetter } from '@shared/models/offer-letter';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -29,7 +29,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		private router: Router,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 	) {
 		// Get offer letter id
 		this.offerLetterId = this.activatedRoute.snapshot.paramMap.get('id');
@@ -99,7 +99,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 						this.router.navigate(['/admin/offer-settings/offer-letter'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
-								page: this.paginateService.getSelectedPage(),
+								page: this.paginationService.getSelectedPage(),
 							},
 						});
 					}, REDIRECT_AFTER_TIME);

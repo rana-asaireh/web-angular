@@ -6,7 +6,7 @@ import { Pagination } from '@shared/models/pagination.model';
 @Injectable({
 	providedIn: 'root',
 })
-export class PaginateService {
+export class PaginationService {
 	selectedPage!: number;
 	PAGE = 1;
 	PAGE_LIMIT = 10;

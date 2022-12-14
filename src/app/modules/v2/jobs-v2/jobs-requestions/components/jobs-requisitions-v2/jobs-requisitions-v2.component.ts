@@ -22,7 +22,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
@@ -67,7 +67,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
@@ -89,8 +89,8 @@ export class JobsRequisitionsV2Component implements OnInit {
 					? false
 					: true;
 			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadPosts();
 		});
 		this.getWebsiteSettings();
@@ -200,7 +200,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
 			.subscribe((data: any) => {
@@ -210,10 +210,10 @@ export class JobsRequisitionsV2Component implements OnInit {
 				if (this.selectAllJobs) {
 					this.setAllSelected();
 				}
-				this.paginateService.setPagination(
-					this.paginateService.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.paginateService.pagination.pageSize,
+					this.paginationService.pagination.pageSize,
 				);
 			});
 	}
@@ -226,8 +226,8 @@ export class JobsRequisitionsV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	orgStructureChange(event: any): void {
@@ -242,7 +242,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 
 	resetFormData(): void {
 		this.params = [];
-		this.paginateService.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.selectAllJobs = false;
 	}
 

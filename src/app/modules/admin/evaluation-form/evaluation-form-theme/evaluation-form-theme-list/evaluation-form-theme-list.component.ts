@@ -10,7 +10,7 @@ import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layo
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationFormThemeService } from '../evaluation-form-theme.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-theme-list',
@@ -32,7 +32,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 		private toastService: ToastService,
 		private evluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,9 +41,9 @@ export class EvaluationFormThemeListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.query = queryParams?.query || '';
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.getAllThemes(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllThemes(this.paginationService.pagination.page);
 		});
 	}
 
@@ -59,7 +59,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
 			.subscribe(data => {
 				this.themeList = data;
-				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -139,8 +139,8 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {

@@ -10,6 +10,7 @@ import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { ActivatedRoute } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -135,10 +136,16 @@ export class SearchBarComponent implements OnInit {
 			]);
 		}
 		if (!this.showRangeFrom && !this.showRangeTo) {
-			this.filtersV2Service.addSearchBarValuesToUrl([
-				{ key: 'filter', value: this.formData.filter },
-				{ key: 'query', value: this.formData.query },
-			]);
+			if (this.formData.filter && !isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
+			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
+			} else {
+				this.filtersV2Service.addSearchBarValuesToUrl([
+					{ key: 'filter', value: this.formData.filter },
+					{ key: 'query', value: this.formData.query },
+				]);
+			}
 		}
 		this.formSubmitted.emit(this.formData);
 	}

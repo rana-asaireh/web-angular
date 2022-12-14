@@ -27,7 +27,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 @Component({
 	selector: 'hyr-stages-v2',
@@ -111,15 +111,14 @@ export class StagesV2Component implements OnInit {
 		public modalService: NgbModal,
 		private permissionsService: PermissionsService,
 		private currentUserService: CurrentUserService,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
 	) {}
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				if (this.jobId) {
@@ -138,7 +137,7 @@ export class StagesV2Component implements OnInit {
 			this.getApplicantsList(
 				this.jobId,
 				this.activeStage?._id,
-				this.paginateService.pagination.page,
+				this.paginationService.pagination.page,
 				this.urlParams,
 			);
 		});
@@ -203,7 +202,6 @@ export class StagesV2Component implements OnInit {
 
 	stageSelected(stage: Stage): void {
 		this.stageUpdated = true;
-		//const oldStage = this.activeStage;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
 		this.selectionActions = [];
@@ -228,7 +226,7 @@ export class StagesV2Component implements OnInit {
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
 		this.searchQuery = {
-			page: page || this.paginateService.pagination.page || 1,
+			page: page || this.paginationService.pagination.page || 1,
 			limit: this.applicationsLimits,
 			job_post: jobId || '',
 			...(this.questionnaireFilters?.filters.length && {
@@ -254,8 +252,8 @@ export class StagesV2Component implements OnInit {
 				if (this.selectedAll) {
 					this.setAllSelected(true);
 				}
-				this.paginateService.setPagination(
-					this.paginateService.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
 					this.applicationsLimits,
 				);
@@ -271,14 +269,14 @@ export class StagesV2Component implements OnInit {
 			this.applicationsLimits = LIMIT_10;
 		}
 		if (this.applicationsLimits > LIMIT_10) {
-			this.paginateService.pagination.page = 1;
+			this.paginationService.pagination.page = 1;
 		}
 		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
 	changePage(page: number): void {
-		this.paginateService.changePage(page);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	cvUploaded(formData: any): void {
@@ -304,7 +302,7 @@ export class StagesV2Component implements OnInit {
 					this.getApplicantsList(
 						this.jobId,
 						this.activeStage?._id,
-						this.paginateService.pagination.page,
+						this.paginationService.pagination.page,
 						this.urlParams,
 					);
 				},
@@ -318,7 +316,12 @@ export class StagesV2Component implements OnInit {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.getApplicantsList(this.jobId, this.activeStage?._id, this.paginateService.pagination.page, this.urlParams);
+		this.getApplicantsList(
+			this.jobId,
+			this.activeStage?._id,
+			this.paginationService.pagination.page,
+			this.urlParams,
+		);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {

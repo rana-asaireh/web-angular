@@ -11,7 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-routing-docs-list',
@@ -37,7 +37,7 @@ export class RoutingDocsListComponent implements OnInit {
 		private router: Router,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -48,12 +48,12 @@ export class RoutingDocsListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllList({
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 			});
 		});
 		this.initRoles();
@@ -69,12 +69,12 @@ export class RoutingDocsListComponent implements OnInit {
 		query: { name?: string; status?: string; page?: number } = {
 			name: this.searchQuery.name,
 			status: this.searchQuery.status,
-			page: this.paginateService.pagination.page,
+			page: this.paginationService.pagination.page,
 		},
 	): any {
 		this.routingDocService.getAll(query).subscribe(data => {
 			this.routingDocsList = data;
-			this.paginateService.setPagination(this.paginateService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -83,8 +83,8 @@ export class RoutingDocsListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	onDelete(routingDoc: RoutingDoc): void {

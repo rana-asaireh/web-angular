@@ -14,7 +14,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
@@ -45,7 +45,7 @@ export class StagesBuilderListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -56,8 +56,8 @@ export class StagesBuilderListComponent implements OnInit {
 				const queryParams = this.activatedRoute.snapshot.queryParams;
 				this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
 				this.templateId = param.get('templateId') || '';
-				const newSelectedPageInUrl = +(params.get('page') || '1');
-				this.paginateService.pagination.page = newSelectedPageInUrl;
+
+				this.paginationService.pagination.page = +(params.get('page') || '1');
 				this.loadStages();
 			});
 		});
@@ -94,7 +94,7 @@ export class StagesBuilderListComponent implements OnInit {
 					}
 
 					this.list = res;
-					this.paginateService.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
@@ -102,8 +102,8 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	createNew(): void {

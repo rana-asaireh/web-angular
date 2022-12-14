@@ -10,7 +10,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -40,7 +40,7 @@ export class DropdownListComponent implements OnInit {
 		private dictionaryService: DictionaryService,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -52,9 +52,9 @@ export class DropdownListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
-			this.loadItems(this.paginateService.pagination.page);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadItems(this.paginationService.pagination.page);
 		});
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -76,7 +76,7 @@ export class DropdownListComponent implements OnInit {
 			})
 			.subscribe(data => {
 				this.list = data;
-				this.paginateService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -172,7 +172,7 @@ export class DropdownListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

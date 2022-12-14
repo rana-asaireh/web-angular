@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
@@ -34,7 +34,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnDestroy(): void {
@@ -51,8 +51,8 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				query: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAssessments();
 		});
 
@@ -68,12 +68,12 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	getAssessments(): void {
 		const subScription = this.assessmentService
 			.getAssessments({
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				...this.filter,
 			})
 			.subscribe((res: AssessmentList) => {
 				this.assessmentList = res;
-				this.paginateService.setPagination(this.paginateService.pagination.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(this.paginationService.pagination.page, res.totalDocs, res.limit);
 			});
 		this.subScriptions.push(subScription);
 	}
@@ -123,7 +123,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

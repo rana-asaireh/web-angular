@@ -15,7 +15,7 @@
 			[applicantData]="applicantData"
 			[jobDetails]="applicantData.job_post"
 			[defaultCurrency]="defaultCurrency"
-			(reloadApplication)="getApplicantsList(paginateService.pagination.page)"
+			(reloadApplication)="getApplicantsList(paginationService.pagination.page)"
 			[openApplicationDetails]="false"
 			[hideTags]="true"
 			[showJobTitle]="true"
@@ -30,9 +30,9 @@
 			*ngIf="applicantsList && applicantsList.totalPages > 1"
 			class="d-flex align-items-end justify-content-end flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="paginateService.pagination.page"
-			[collectionSize]="paginateService.pagination.collectionSize"
-			[pageSize]="paginateService.pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>

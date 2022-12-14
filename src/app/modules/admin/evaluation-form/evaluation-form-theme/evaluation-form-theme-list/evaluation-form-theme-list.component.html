@@ -4,13 +4,7 @@
 			{{ 'settings.evaluation_form.theme.header_text' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar
-				class="mr-1"
-				filter=""
-				[queryValue]="query"
-				[hideFilter]="true"
-				(formSubmitted)="searchSubmitted($event)"
-			></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [hideFilter]="true" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
 			<hyr-button
 				*ngIf="canCreate"
 				classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -58,9 +52,9 @@
 	<hyr-pagination
 		*ngIf="themeList && themeList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="paginateService.pagination.page"
-		[collectionSize]="paginateService.pagination.collectionSize"
-		[pageSize]="paginateService.pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		[maxSize]="2"
 	></hyr-pagination>

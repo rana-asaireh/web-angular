@@ -10,7 +10,7 @@ import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-agency-employees',
@@ -32,7 +32,7 @@ export class AgencyEmployeesComponent implements OnInit {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,24 +41,24 @@ export class AgencyEmployeesComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = { status: queryParams?.filter, query: queryParams?.query || '' };
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadEmployees();
 		});
 	}
 
 	loadEmployees(): void {
 		this.searchQuery.parent = this.agencyId;
-		this.searchQuery.page = this.paginateService.pagination.page;
+		this.searchQuery.page = this.paginationService.pagination.page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
-			this.paginateService.setPagination(data.page, data.docs.length, data.limit);
+			this.paginationService.setPagination(data.page, data.docs.length, data.limit);
 		});
 	}
 
 	changePage(page: number): void {
-		this.paginateService.changePage(page);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {

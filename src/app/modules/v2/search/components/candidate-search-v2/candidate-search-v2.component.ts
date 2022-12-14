@@ -7,7 +7,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -29,7 +29,7 @@ export class CandidateSearchV2Component implements OnInit {
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
-		private paginateService: PaginateService,
+		private paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
 		public route: ActivatedRoute,
 		private router: Router,
@@ -37,8 +37,7 @@ export class CandidateSearchV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
 	}
@@ -52,7 +51,7 @@ export class CandidateSearchV2Component implements OnInit {
 
 	loadCandidates(listCandidates: boolean): any {
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
-		this.searchQuery.page = this.paginateService.pagination?.page;
+		this.searchQuery.page = this.paginationService.pagination?.page;
 		Object.keys(this.searchQuery).forEach((prop: string) => {
 			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
 				delete this.searchQuery[prop];
@@ -82,13 +81,13 @@ export class CandidateSearchV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	setCardsLimits(limit: number): void {
 		if (limit > LIMIT_10) {
-			this.paginateService.pagination.page = 1;
+			this.paginationService.pagination.page = 1;
 		}
 		this.numberOfCardsToShow = limit;
 		this.loadCandidates(true);

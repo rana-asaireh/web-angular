@@ -10,7 +10,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { PaginateService } from '@shared/components/pagination/paginate.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -37,7 +37,7 @@ export class OrgListComponent implements OnInit {
 		public translateService: TranslateService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
-		public paginateService: PaginateService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -48,8 +48,8 @@ export class OrgListComponent implements OnInit {
 				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				query: queryParams?.query || '',
 			};
-			const newSelectedPageInUrl = +(params.get('page') || '1');
-			this.paginateService.pagination.page = newSelectedPageInUrl;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			// get org list
 			this.getAllList();
 		});
@@ -67,15 +67,15 @@ export class OrgListComponent implements OnInit {
 			.getAll({
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
-				page: this.paginateService.pagination.page,
+				page: this.paginationService.pagination.page,
 				sort: 'createdAt:desc',
 			})
 			.subscribe(
 				data => {
 					this.organizationList = data;
 					this.noResultsFound = !this.organizationList.docs.length;
-					this.paginateService.setPagination(
-						this.paginateService.pagination.page,
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
 						data.totalDocs,
 						data.limit,
 					);
@@ -89,8 +89,8 @@ export class OrgListComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginateService.changePage(event);
-		this.paginateService.updateURL();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	deleteModal(orgItem: OrgStructure): void {

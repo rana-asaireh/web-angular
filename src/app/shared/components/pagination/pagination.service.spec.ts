@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PaginateService } from './paginate.service';
+import { PaginationService } from './pagination.service';
 
-describe('PaginateService', () => {
-	let service: PaginateService;
+describe('PaginationService', () => {
+	let service: PaginationService;
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({});
-		service = TestBed.inject(PaginateService);
+		service = TestBed.inject(PaginationService);
 	});
 
 	it('should be created', () => {
