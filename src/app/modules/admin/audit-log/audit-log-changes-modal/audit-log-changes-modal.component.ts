@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { AuditLog, Changes } from '@shared/models/audit-log.model';
+import { AUDIT_ARRAY_INDEX_REGEX } from '@shared/constants/general';
+import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
 
 @Component({
 	selector: 'hyr-audit-log-changes-modal',
@@ -9,7 +10,8 @@ import { AuditLog, Changes } from '@shared/models/audit-log.model';
 })
 export class AuditLogChangesModalComponent implements OnInit {
 	@Input() auditLog!: AuditLog;
-	changes: Changes[] = [];
+	modelChanges: LogChangeItem[] = [];
+
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {
@@ -17,7 +19,7 @@ export class AuditLogChangesModalComponent implements OnInit {
 	}
 
 	formatChanges(changes: { before: any; after: any }): void {
-		this.changes = [];
+		this.modelChanges = [];
 		if (!changes.before) {
 			changes.before = {};
 		}
@@ -64,8 +66,8 @@ export class AuditLogChangesModalComponent implements OnInit {
 		});
 	}
 
-	addChange(change: Changes): void {
-		change.key = change.key.replace(/\_[0-9]+/g, '');
-		this.changes.push(change);
+	addChange(change: LogChangeItem): void {
+		change.key = change.key.replace(AUDIT_ARRAY_INDEX_REGEX, '');
+		this.modelChanges.push(change);
 	}
 }

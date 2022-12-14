@@ -9,6 +9,7 @@ import { AuditLog } from '@shared/models/audit-log.model';
 export class AuditLogTableComponent implements OnInit {
 	@Input() data: AuditLog[] = [];
 	@Output() viewChangesClicked: EventEmitter<AuditLog> = new EventEmitter();
+
 	constructor() {}
 
 	ngOnInit(): void {}

@@ -4,8 +4,8 @@ export interface AuditLog {
 	object_name: string;
 	object_id: string;
 	changes: {
-		before: any;
-		after: any;
+		before: string | Date | boolean | number | undefined;
+		after: string | Date | boolean | number | undefined;
 	};
 	user: Admin;
 	operation: string;
@@ -21,7 +21,7 @@ export interface AuditLogList {
 	totalPages: number;
 }
 
-export interface Changes {
+export interface LogChangeItem {
 	mode: string;
 	key: string;
 	indexes: string[] | undefined;

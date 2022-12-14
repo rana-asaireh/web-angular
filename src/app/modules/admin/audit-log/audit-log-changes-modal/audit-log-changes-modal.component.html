@@ -1,6 +1,6 @@
 <div class="modal-body font-weight-bold">
 	<div *ngIf="auditLog?.changes">
-		<div class="p-2 border-bottom" *ngFor="let change of changes">
+		<div class="p-2 border-bottom" *ngFor="let change of modelChanges">
 			<div class="mb-3">
 				{{ change.key }} <span *ngIf="change.indexes?.length">@{{ change.indexes }}</span>
 			</div>
@@ -9,7 +9,7 @@
 					{{ change.before }}
 				</div>
 				<div
-					*ngIf="change.before !== undefined && change.mode !== ''"
+					*ngIf="change.before !== undefined && change.mode"
 					class="mr-2 p-2 word-break-all"
 					[ngClass]="{ 'text-danger': change.mode }"
 				>
@@ -18,7 +18,7 @@
 					</del>
 				</div>
 				<div
-					*ngIf="change.after !== undefined && change.mode !== ''"
+					*ngIf="change.after !== undefined && change.mode"
 					class="mr-2 p-2 word-break-all"
 					[ngClass]="{ 'added-change rounded text-success': change.mode }"
 				>
