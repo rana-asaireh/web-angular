@@ -6,7 +6,6 @@ import { DownloadProcessLogs, ProcessLogs } from '@shared/models/process-logs.mo
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
-import { isNotNullable } from '@shared/utilities/object';
 import { downloadFile } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -66,17 +65,14 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'h:mm a'));
 			const stageComment = {
 				is_stage: true,
+				date: stageActionDate,
+				time: stageActionTime,
 				action: stageAction.toString(),
-				...(isNotNullable(stage?.at) && {
-					date: stageActionDate,
-					time: stageActionTime,
-				}),
-				...(isNotNullable(stage?.by) && {
-					action_by:
-						stage?.stage?.name === APPLICATION_STAGES.APPLIED
-							? ''
-							: stage?.by?.first_name + ' ' + stage?.by?.last_name,
-				}),
+				file: '',
+				action_by:
+					stage?.stage?.name === APPLICATION_STAGES.APPLIED
+						? ''
+						: stage?.by?.first_name + ' ' + stage?.by?.last_name,
 			};
 			processLogs.push(stageComment);
 			stage?.comments?.forEach(comment => {
@@ -102,14 +98,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				const payloadComment = {
 					is_stage: false,
 					action: commentAction.toString(),
-					...(isNotNullable(comment?.at) && {
-						date: commentActionDate,
-						time: commentActionTime,
-					}),
-					...(isNotNullable(filePath) && { file: filePath }),
-					...(isNotNullable(comment?.by) && {
-						action_by: comment?.by?.first_name + ' ' + comment?.by?.last_name,
-					}),
+					date: commentActionDate,
+					time: commentActionTime,
+					file: filePath,
+					action_by: comment?.by?.first_name + ' ' + comment?.by?.last_name,
 				};
 				processLogs.push(payloadComment);
 			});
