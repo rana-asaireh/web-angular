@@ -106,7 +106,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {
-		this.router.navigate([`jobs/details/${this.jobPost._id}`]);
+		this.activeModal.close({ action: 'openModal', jobPost: this.jobPost });
 	}
 
 	shareToAgency(): void {

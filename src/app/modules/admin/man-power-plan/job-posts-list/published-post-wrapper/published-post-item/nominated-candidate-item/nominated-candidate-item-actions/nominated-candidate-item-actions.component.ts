@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -21,6 +21,8 @@ export class nominatedCandidateItemActionsComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	@Input() jobPostId = '';
 	@Input() websiteSettings!: WebsiteSettings;
+
+	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
 
 	actions!: { key: string; label: string; icon: string }[];
 
@@ -105,7 +107,7 @@ export class nominatedCandidateItemActionsComponent implements OnInit {
 							classname: 'bg-success text-light',
 						},
 					);
-					// this.nominatedCandidateUpdate.emit();
+					this.nominatedCandidateUpdate.emit();
 				});
 			},
 			() => {},

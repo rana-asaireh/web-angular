@@ -53,5 +53,8 @@ export class NominatedCandidateItemComponent implements OnInit {
 		modal.componentInstance.nominatedCandidate = this.nominatedCandidate;
 		modal.componentInstance.jobPostId = this.jobPostId;
 		modal.componentInstance.websiteSettings = this.websiteSettings;
+		modal.componentInstance.nominatedCandidateUpdate.subscribe(() => {
+			this.nominatedCandidateUpdate.emit();
+		});
 	}
 }
