@@ -23,15 +23,15 @@
 	&.curve {
 		border-radius: 50%;
 		&.btn-sm {
-			width: 1.7rem;
+			width: $input-sm;
 			font-size: 0.8rem;
 		}
 		&.btn-md {
-			width: 2.2rem;
+			width: $input-md;
 			font-size: 1.25rem;
 		}
 		&.btn-lg {
-			width: 2.7rem;
+			width: $input-lg;
 			font-size: 1.5rem;
 		}
 	}
@@ -101,18 +101,27 @@ $types: primary, success, danger, warning, dark;
 //btn-sizes
 // TODO: to inhance later
 .btn-sm {
-	height: 1.7rem;
-	font-size: 0.6rem;
+	height: $input-sm;
+	font-size: 16px;
 	border-radius: 0.25rem;
+	&.icon-button {
+		width: $input-sm;
+	}
 }
 
 .btn-md {
-	height: 2.2rem;
+	height: $input-md;
 	border-radius: 0.25rem;
+	&.icon-button {
+		width: $input-md;
+	}
 }
 .btn-lg {
-	height: 2.7rem;
+	height: $input-lg;
 	border-radius: 0.25rem;
+	&.icon-button {
+		width: $input-lg;
+	}
 }
 
 .xs-sm-d-none {

@@ -10,6 +10,8 @@ import { LocationFormComponent } from './location-form/location-form.component';
 import { LocationsService } from './locations.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-locations',
@@ -33,13 +35,19 @@ export class LocationsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.LOCATIONS_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.LOCATIONS_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.LOCATIONS_DELETE);
-		this.loadLocationList();
+		this.route.queryParams.subscribe(params => {
+			this.searchQuery.name = params.term ?? '';
+			this.searchQuery.status = params.status ?? 'active';
+			this.loadLocationList();
+		});
 	}
 
 	loadLocationList(page = 1): void {
@@ -149,5 +157,11 @@ export class LocationsComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = 'active';
+		this.searchQuery = { ...this.searchQuery };
+		this.router.navigate([], { queryParams: {} });
 	}
 }

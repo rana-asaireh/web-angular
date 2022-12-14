@@ -154,6 +154,7 @@
         "experience_levels": "مستويات الخبرة",
         "study_majors": "التخصصات الدراسية",
         "education_levels": "مستويات التعليم",
+        "education_level.click_and_hold_to_change_the_order_of_values":"انقر باستمرار لتغيير ترتيب القيم",
         "cities": "المدن",
         "countries": "الدول",
         "functional_areas": "الاماكن العاملة",
@@ -240,7 +241,8 @@
         "rejection_reasons": "أسباب الرفض",
         "hospitals": "المستشفيات",
         "email": "الإيميل",
-        "contract_types": "نوع العقود"
+        "contract_types": "نوع العقود",
+        "countries_and_cities_are_ranked_alphabetically":"يتم ترتيب البلدان والمدن أبجديًا"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -880,6 +882,7 @@
             "unit.created_successfully": "تم إنشاؤه بنجاح",
             "add_new_unit": "إضافة منظمة جديدة",
             "organization": "منظمة {{name}}",
+            "organization_details":"تفاصيل المنظمة",
             "approvers": "المعتمدين:",
             "hiring_managers": "مديري التوظيف:",
             "preview": "معاينة",
@@ -888,7 +891,9 @@
             "delete_unit_confirmation_header": "احذف الوحدة",
             "unit.deleted_successfully": "تم حذف الوحدة بنجاح",
             "unit.updated_successfully": "تم تحديث الوحدة بنجاح",
-            "at_least_one_level_required": "مطلوب مستوى واحد على الأقل"
+            "at_least_one_level_required": "مطلوب مستوى واحد على الأقل",
+            "no_hiring_managers": "لا يوجد مدراء تسجيل",
+            "no_approvers": "لا يوجد معتمدين"
         },
         "offer_settings": {
             "benefit_languages": "لغات العرض",

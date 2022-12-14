@@ -2,6 +2,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
+import { fileUpload } from './file-upload.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -86,6 +87,7 @@ export interface DynamicInputConfigs {
 	filterStyle?: boolean;
 	isFlat?: boolean;
 	relatedRangeFilterKey?: string;
+	fileUploadType?: fileUpload;
 }
 
 export interface Validations {

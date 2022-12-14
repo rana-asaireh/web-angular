@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-back',
@@ -8,15 +9,18 @@ import { Router } from '@angular/router';
 	styleUrls: ['./back.component.scss'],
 })
 export class BackComponent implements OnInit {
-	constructor(private location: Location, private router: Router) {}
+	constructor(private location: Location, private router: Router, private currentUserService: CurrentUserService) {}
 	@Input() url: { link?: string; id?: string; query?: any } = {
 		link: '',
 		id: '',
 		query: '',
 	};
+	currentLang = '';
 
 	@Input() isArrow = false;
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	goBack(): void {
 		if (this.url.link) {

@@ -3,6 +3,7 @@
 .steps {
 	width: 172px;
 	height: 63px;
+	outline: 1px solid #e5e5e5;
 }
 
 .triangle {
@@ -10,12 +11,13 @@
 	height: 18px;
 	width: 18px;
 	background-color: inherit;
-	border: inherit;
 	right: -5%;
-	clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
 	transform: rotate(-45deg);
 	border-radius: 0;
 	z-index: 10;
+	border-width: 0px 1px 1px 0px;
+	border-style: solid;
+	border-color: #e5e5e5;
 }
 
 .last-step {
@@ -23,9 +25,13 @@
 		display: none;
 	}
 }
-.left-arrow {
-	z-index: 11;
+.step-name-container {
+	width: 100px;
 }
-.right-arrow {
-	right: 0%;
+:host-context([dir='rtl']) {
+	.triangle {
+		right: inherit;
+		left: -5%;
+		transform: rotate(135deg);
+	}
 }

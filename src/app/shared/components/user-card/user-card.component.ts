@@ -38,14 +38,6 @@ export class UserCardComponent implements OnInit {
 					'';
 				//TODO : role user with ...
 				this.userRole = this.userRole.substr(0, this.userRole.indexOf(','));
-
-				this.userLogo = apiPaths.files.getFile.replace(
-					'{file_key}',
-					encodeURIComponent(currentUser.profile_picture),
-				);
-				if (currentUser?.profile_picture !== '' && this.userLogoLoadingError) {
-					this.userLogoLoadingError = false;
-				}
 			}
 		});
 

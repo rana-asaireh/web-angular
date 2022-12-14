@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -8,14 +8,13 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { ActivatedRoute, Router } from '@angular/router';
-// import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-shared-filters',
 	templateUrl: './shared-filters.component.html',
 	styleUrls: ['./shared-filters.component.scss'],
 })
-export class SharedFiltersComponent implements OnInit {
+export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() hideFilter = false;
 	@Input() hasReset = false;
@@ -28,6 +27,7 @@ export class SharedFiltersComponent implements OnInit {
 	@Input() searchLabel = '';
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
+	@Input() functionProvided = false;
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
@@ -42,6 +42,7 @@ export class SharedFiltersComponent implements OnInit {
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
+			isSearchable: false,
 		},
 		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
@@ -71,14 +72,20 @@ export class SharedFiltersComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 	) {}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.filter?.currentValue) {
+			this.filterInput.value = changes.filter?.currentValue;
+			this.filterInput = { ...this.filterInput };
+		}
+	}
+
 	ngOnInit(): void {
-		this.activatedRoute.queryParams.subscribe(param => {
-			if (param.status) {
-				this.filterInput.value = param.status;
-			} else {
-				this.filterInput.value = 'active';
-			}
-		});
+		if (!this.functionProvided) {
+			this.activatedRoute.queryParams.subscribe(param => {
+				this.filterInput.value = param.status || 'active';
+				this.filterInput = { ...this.filterInput };
+			});
+		}
 		this.addFormInputs();
 		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
 			item.value = `settings.admin.status.${item.key}`;
@@ -86,11 +93,6 @@ export class SharedFiltersComponent implements OnInit {
 		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-	}
-	ngOnChange(changes: SimpleChanges): void {
-		if (changes.filter?.currentValue) {
-			this.form.controls.filter?.setValue(changes.filter?.currentValue);
-		}
 	}
 	onSubmit(): void {
 		this.trimQuery();
@@ -125,6 +127,9 @@ export class SharedFiltersComponent implements OnInit {
 	}
 
 	dropdownChanged($event: any): void {
+		if (this.functionProvided) {
+			return this.onSubmit();
+		}
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
 			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id },

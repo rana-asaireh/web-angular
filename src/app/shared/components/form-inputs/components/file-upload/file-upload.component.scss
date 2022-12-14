@@ -135,7 +135,7 @@
 		}
 		.upload-buttons {
 			top: 28% !important;
-			left: 12% !important;
+			right: -101% !important;
 		}
 		.action-buttons hyr-button .btn-light,
 		.btn-light:hover,
@@ -202,6 +202,10 @@
 			}
 			.with-button file-preview-container {
 				flex-direction: row !important;
+				width: 120px !important;
+				justify-content: center;
+				margin-left: 4px;
+				margin-bottom: 16px;
 			}
 			.file-upload-percentage,
 			.file-preview-actions {
@@ -249,6 +253,18 @@
 			background: none !important;
 			border: none !important;
 			padding: 2px !important;
+		}
+	}
+
+	.file-preview-thumbnail .img-preview-thumbnail img {
+		object-fit: scale-down !important;
+		padding: 10px;
+	}
+
+	[dir='rtl'] {
+		.upload-buttons {
+			right: 101% !important;
+			left: -82%;
 		}
 	}
 }

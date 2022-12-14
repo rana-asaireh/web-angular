@@ -5,6 +5,8 @@
 			[canShowSearch]="canShowSearch"
 			(resetSearch)="resetSearch.emit($event)"
 			(filterClicked)="filterClicked.emit()"
+			[functionProvided]="functionProvided"
+			(TermUpdated)="TermUpdated.emit($event)"
 		></hyr-search-input>
 	</div>
 	<div
