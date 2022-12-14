@@ -150,6 +150,7 @@
 			(open)="opened($event)"
 			(add)="addTag.emit($event)"
 			[markFirst]="!input?.config?.addTag"
+			[searchTerm]="searchBar.value"
 		>
 			<ng-template #searchBox ng-header-tmp>
 				<div class="input-group" [formGroup]="form">

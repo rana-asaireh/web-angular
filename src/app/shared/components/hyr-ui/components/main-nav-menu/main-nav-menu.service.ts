@@ -82,6 +82,17 @@ export class MainNavMenuService {
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin(),
+						children: [
+							{
+								title: 'fields_list.upcoming_interviews',
+								link: '/admin/man-power-plan/interviews',
+								hasPermission:
+									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							},
+						],
 					},
 					{
 						title: 'fields_list.shared_profiles',

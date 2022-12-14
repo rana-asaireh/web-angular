@@ -202,7 +202,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	itemsList: any;
 	viewPortItems: NgOption[] = [];
-	searchTerm: any;
+	@Input() searchTerm: any;
 	dropdownId = newId();
 	element: HTMLElement;
 	focused: any;
@@ -304,6 +304,10 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 		if (changes.isOpen) {
 			this._manualOpen = isDefined(changes.isOpen.currentValue);
+		}
+		if (changes.searchTerm) {
+			console.log(changes.searchTerm);
+			this.filter(changes.searchTerm.currentValue);
 		}
 	}
 

@@ -235,6 +235,10 @@
         "filter":"Filter",
         "default": "Default",
         "remark": "Remark",
-        "job": "Job"
+        "job": "Job",
+        "upcoming_interviews":"Upcoming Interviews",
+        "scheduled_interviews":"Upcoming Interviews",
+        "completed_interviews":"Completed Interviews",
+        "cancelled_interviews":"Cancelled Interviews"
     }
 }

@@ -1,4 +1,41 @@
-<div class="bg-white primary-border primary-radius">
+<hyr-primary-card-wrapper>
+	<ng-template #headerTemplate>
+		<div class="d-flex flex-column gap-1 text-left">
+			<div>
+				<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
+					interview.job_application.jobseeker | fullName
+				}}</span>
+				<span class="ml-1 text-primary text-underlined">{{
+					'talent_acquisition.view_profile' | translate
+				}}</span>
+			</div>
+			<div>
+				<span class="text-black-50"
+					>{{ 'talent_acquisition.for_the_position_of' | translate }}:
+					<span class="text-info">
+						{{ interview?.job_application?.job_post?.basic_details?.title }}</span
+					></span
+				>
+			</div>
+			<span class="text-black-50">
+				{{ 'fields_list.reference_id_number' | translate }}:
+				<span class="text-color">{{
+					interview?.job_application?.jobseeker?.job_seeker_sequential_id
+				}}</span></span
+			>
+		</div>
+		<div class="d-flex flex-column gap-1 text-left">
+			<div class="d-flex">
+				<hyr-countdown-timer
+					*ngIf="interview?.details?.time"
+					[time]="interview?.details?.time"
+				></hyr-countdown-timer>
+			</div>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate> test </ng-template>
+</hyr-primary-card-wrapper>
+<!-- <div class="bg-white primary-border primary-radius">
 	<div class="d-md-flex justify-content-between p-3 border-bottom">
 		<hyr-applicant-main-info
 			*ngIf="interview.job_application?.jobseeker"
@@ -194,4 +231,4 @@
 			</div>
 		</div>
 	</div>
-</div>
+</div> -->
