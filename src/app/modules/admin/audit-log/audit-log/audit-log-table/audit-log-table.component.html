@@ -39,7 +39,7 @@
 				{{ auditLog.ip }}
 			</td>
 			<td class="row-cell py-3 px-2">
-				{{ auditLog.operation }}
+				{{ 'audit_log.' + auditLog.operation | translate }}
 			</td>
 			<td class="row-cell py-3 px-2">
 				{{ auditLog.object_name }}

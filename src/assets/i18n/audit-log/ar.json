@@ -4,7 +4,7 @@
         "date_and_time": "التاريخ والوقت",
         "user_type": "نوع المستخدم",
         "user_name": "اسم المستخدم",
-        "ip_address": "IP address",
+        "ip_address": "عنوان بروتوكول الانترنت",
         "action_type": "نوع الإجراء",
         "module": "الوحدة",
         "changes": "التعديلات",
@@ -13,6 +13,10 @@
         "after": "بعد",
         "date_from": "من تاريخ",
         "date_to": "إلى تاريخ",
-        "no_changes_found": "لم يتم العثور على تعديلات"
+        "no_changes_found": "لم يتم العثور على تعديلات",
+        "UPDATE": "تعديل",
+        "CREATE": "إنشاء",
+        "DELETE": "حذف",
+        "RESTORE": "إستعادة"
     }
 }

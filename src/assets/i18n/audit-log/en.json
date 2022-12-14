@@ -13,6 +13,10 @@
         "after": "After",
         "date_from": "Date from",
         "date_to": "Date to",
-        "no_changes_found": "No Changes Found"
+        "no_changes_found": "No Changes Found",
+        "UPDATE": "Update",
+        "CREATE": "Create",
+        "DELETE": "Delete",
+        "RESTORE": "Restore"
     }
 }
