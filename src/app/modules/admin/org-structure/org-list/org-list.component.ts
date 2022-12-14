@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -10,7 +10,7 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
-
+import { FormGroup } from '@angular/forms';
 @Component({
 	selector: 'hyr-organizations-list',
 	templateUrl: './org-list.component.html',
@@ -20,8 +20,8 @@ export class OrgListComponent implements OnInit {
 	organizationList: OrgStructureDocs | null = null;
 	pagination: Pagination = getPaginationInitials();
 	searchFilter: any = {
-		query: '',
-		filter: 'active',
+		name: '',
+		status: 'active',
 	};
 	loading = false;
 	canCreate = false;
@@ -36,11 +36,16 @@ export class OrgListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		// get org list
-		this.getAllList();
+		this.activatedRoute.queryParams.subscribe(params => {
+			this.searchFilter.name = params.name ?? '';
+			this.searchFilter.status = params.status ?? 'active';
+			// get org list
+			this.getAllList(params?.term ?? '', params?.status ?? this.searchFilter.status);
+		});
 		this.initRoles();
 	}
 
@@ -50,11 +55,11 @@ export class OrgListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
 	}
 
-	getAllList(): any {
+	getAllList(name = this.searchFilter.name, status = this.searchFilter.filter): any {
 		this.orgStructureService
 			.getAll({
-				name: this.searchFilter.query,
-				status: this.searchFilter.filter,
+				name,
+				status,
 				page: this.pagination.page,
 				sort: 'createdAt:desc',
 			})
@@ -72,11 +77,15 @@ export class OrgListComponent implements OnInit {
 		this.router.navigate([`admin/org-structure/units/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
+	submitSearch({ term, status }: any): void {
 		this.loading = true;
-		this.searchFilter.query = query;
-		this.searchFilter.filter = filter;
-		this.orgStructureService.getAll({ name: query, status: filter, sort: 'createdAt:desc' }).subscribe(res => {
+		if (term) {
+			this.searchFilter.query = term;
+		}
+		if (status) {
+			this.searchFilter.filter = status;
+		}
+		this.orgStructureService.getAll({ name: term, status, sort: 'createdAt:desc' }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.organizationList = res;
 			this.noResultsFound = !this.organizationList.docs.length;
@@ -135,5 +144,12 @@ export class OrgListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchFilter.status = 'active';
+		this.searchFilter = { ...this.searchFilter };
+		this.router.navigate([], { queryParams: {} });
 	}
 }

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
+import { formInputSize } from '@shared/models/form-input.model';
 @Component({
 	selector: 'hyr-checkbox',
 	templateUrl: './checkbox.component.html',
@@ -13,6 +14,7 @@ export class CheckboxComponent implements OnChanges {
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+	@Input() size: formInputSize = 'md';
 	imageLoadError = false;
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];

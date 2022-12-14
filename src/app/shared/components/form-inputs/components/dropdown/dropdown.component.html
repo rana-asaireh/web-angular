@@ -38,7 +38,7 @@
 			[dropdownPosition]="input.config?.dropdownPosition ? input.config?.dropdownPosition : 'dropdownPosition'"
 			[markFirst]="!input?.config?.addTag"
 		>
-			<ng-template #searchBox ng-header-tmp>
+			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
 					<input
 						[formControl]="searchBar"
@@ -152,7 +152,7 @@
 			[markFirst]="!input?.config?.addTag"
 			[searchTerm]="searchBar.value"
 		>
-			<ng-template #searchBox ng-header-tmp>
+			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
 					<input
 						[formControl]="searchBar"

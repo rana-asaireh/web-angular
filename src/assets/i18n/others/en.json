@@ -120,6 +120,7 @@
         "notification" :"Notification",
         "side_filter":"Side Filter",
         "by":"by",
-        "on":"on"
+        "on":"on",
+        "add_now":"Add now"
     }
 }

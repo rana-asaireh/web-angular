@@ -572,7 +572,7 @@
         "last_modified_by":"Last Modified by",
         "created_at":"Created at",
         "last_modified_at":"Last Modified at",
-        "for_the_position_of":"For the Position of"
-
+        "for_the_position_of":"For the Position of",
+        "total_no_of_levels":"Total No. of levels"
     }
 }
