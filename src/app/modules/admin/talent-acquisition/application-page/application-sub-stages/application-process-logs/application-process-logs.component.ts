@@ -6,6 +6,7 @@ import { DownloadProcessLogs, ProcessLogs } from '@shared/models/process-logs.mo
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
+import { isNotNullable } from '@shared/utilities/object';
 import { downloadFile } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -65,14 +66,11 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'h:mm a'));
 			const stageComment = {
 				is_stage: true,
-				date: stageActionDate,
-				time: stageActionTime,
 				action: stageAction.toString(),
+				time: isNotNullable(stage?.at) ? stageActionTime : '',
+				date: isNotNullable(stage?.at) ? stageActionDate : '',
 				file: '',
-				action_by:
-					stage?.stage?.name === APPLICATION_STAGES.APPLIED
-						? ''
-						: stage?.by?.first_name + ' ' + stage?.by?.last_name,
+				action_by: isNotNullable(stage?.by) ? stage?.by?.first_name + ' ' + stage?.by?.last_name : '',
 			};
 			processLogs.push(stageComment);
 			stage?.comments?.forEach(comment => {
@@ -98,10 +96,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				const payloadComment = {
 					is_stage: false,
 					action: commentAction.toString(),
-					date: commentActionDate,
-					time: commentActionTime,
-					file: filePath,
-					action_by: comment?.by?.first_name + ' ' + comment?.by?.last_name,
+					time: isNotNullable(comment?.at) ? commentActionTime : '',
+					date: isNotNullable(comment?.at) ? commentActionDate : '',
+					file: isNotNullable(filePath) ? filePath : '',
+					action_by: isNotNullable(comment?.by) ? comment?.by?.first_name + ' ' + comment?.by?.last_name : '',
 				};
 				processLogs.push(payloadComment);
 			});
