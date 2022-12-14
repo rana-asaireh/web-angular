@@ -1,8 +1,11 @@
 <div class="h-100 light-shadow bg-white">
 	<header class="page-head">
-		<h2 class="fs-20 m-0">
-			{{ 'audit_log.audit_log' | translate }}
-		</h2>
+		<div>
+			<h2 class="fs-20 m-0">
+				{{ 'audit_log.audit_log' | translate }}
+			</h2>
+			<span class="text-warning fs-12">{{ 'audit_log.data_will_be_saved_for_three_months' | translate }}</span>
+		</div>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 			<hyr-search-bar
 				class="mr-1"

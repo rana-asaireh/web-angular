@@ -11,6 +11,9 @@
 				{{ 'audit_log.user_name' | translate }}
 			</th>
 			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
+				{{ 'audit_log.user_email' | translate }}
+			</th>
+			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
 				{{ 'audit_log.ip_address' | translate }}
 			</th>
 			<th class="column-header py-3 px-2 page-heading-bg-color text-headings">
@@ -34,6 +37,9 @@
 			</td>
 			<td class="row-cell py-3 px-2">
 				{{ auditLog.user?.full_name }}
+			</td>
+			<td class="row-cell py-3 px-2">
+				{{ auditLog.user?.email }}
 			</td>
 			<td class="row-cell py-3 px-2">
 				{{ auditLog.ip }}

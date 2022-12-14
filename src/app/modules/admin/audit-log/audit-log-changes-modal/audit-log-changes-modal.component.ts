@@ -1,6 +1,7 @@
+import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { AUDIT_ARRAY_INDEX_REGEX } from '@shared/constants/general';
+import { AUDIT_ARRAY_INDEX_REGEX, DATE_VALIDATION_REGEX } from '@shared/constants/general';
 import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
 
 @Component({
@@ -12,7 +13,7 @@ export class AuditLogChangesModalComponent implements OnInit {
 	@Input() auditLog!: AuditLog;
 	modelChanges: LogChangeItem[] = [];
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private datePipe: DatePipe) {}
 
 	ngOnInit(): void {
 		this.formatChanges(this.auditLog?.changes);
@@ -38,8 +39,8 @@ export class AuditLogChangesModalComponent implements OnInit {
 				this.addChange({
 					mode: 'added',
 					key,
-					before: changes.before[key],
-					after: changes.after[key],
+					before: this.formatDate(changes.before[key]),
+					after: this.formatDate(changes.after[key]),
 					indexes,
 				});
 			} else if (
@@ -50,20 +51,31 @@ export class AuditLogChangesModalComponent implements OnInit {
 				this.addChange({
 					mode: 'removed',
 					key,
-					before: changes.before[key],
-					after: changes.after[key],
+					before: this.formatDate(changes.before[key]),
+					after: this.formatDate(changes.after[key]),
 					indexes,
 				});
 			} else if (changes.before[key] !== changes.after[key]) {
 				this.addChange({
 					mode: 'modified',
 					key,
-					before: changes.before[key],
-					after: changes.after[key],
+					before: this.formatDate(changes.before[key]),
+					after: this.formatDate(changes.after[key]),
 					indexes,
 				});
 			}
 		});
+	}
+
+	formatDate(data?: string | number): string | number | null {
+		if (!data) {
+			return data || '';
+		}
+
+		if (typeof data === 'string' && data.match(DATE_VALIDATION_REGEX)) {
+			return this.datePipe.transform(data, 'medium');
+		}
+		return data;
 	}
 
 	addChange(change: LogChangeItem): void {

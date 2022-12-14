@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '@shared/shared.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -11,5 +11,6 @@ import { AuditLogChangesModalComponent } from './audit-log-changes-modal/audit-l
 @NgModule({
 	declarations: [AuditLogComponent, AuditLogTableComponent, AuditLogChangesModalComponent],
 	imports: [CommonModule, AuditLogRoutingModule, SharedModule, CommonModule, ReactiveFormsModule, NgbModule],
+	providers: [DatePipe],
 })
 export class AuditLogModule {}

@@ -4,6 +4,7 @@
         "date_and_time": "التاريخ والوقت",
         "user_type": "نوع المستخدم",
         "user_name": "اسم المستخدم",
+        "user_email": "User Email",
         "ip_address": "عنوان بروتوكول الانترنت",
         "action_type": "نوع الإجراء",
         "module": "الوحدة",
@@ -17,6 +18,7 @@
         "UPDATE": "تعديل",
         "CREATE": "إنشاء",
         "DELETE": "حذف",
-        "RESTORE": "إستعادة"
+        "RESTORE": "إستعادة",
+        "data_will_be_saved_for_three_months": "سيتم حفظ هذه المعلومات لمدة ثلاثة اشهر فقط"
     }
 }
