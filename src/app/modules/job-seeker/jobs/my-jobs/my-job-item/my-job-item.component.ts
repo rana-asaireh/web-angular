@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Applicant, Stage2 } from '@shared/models/applicant';
+import { Applicant, JobOffer, Stage2 } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -12,7 +12,6 @@ import { USER_TYPES } from '@shared/constants/users';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
-import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -28,6 +27,7 @@ export class MyJobItemComponent implements OnInit {
 	canSeeAllUploadedDocuments = true;
 	candidateCanUpdateJoiningDate = true;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
+	lastOffer!: JobOffer | undefined;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -36,7 +36,6 @@ export class MyJobItemComponent implements OnInit {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,6 +44,9 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage?._id;
 			}) || null;
+		this.lastOffer = this.jobItem.job_offers?.[
+			this.jobItem.job_offers?.findIndex(offer => offer.approved_by_jobseeker.joining_date)
+		];
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
@@ -114,38 +116,32 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	openUpdateJoiningDateModal(): void {
-		const offerId = this.jobItem.job_offers?.[this.jobItem.job_offers?.length - 1]._id || '';
-		this.applicationDetailService
-			.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
-			.subscribe(data => {
-				const modalReference = this.modalService.open(UpdateJoiningDateComponent, {
-					ariaLabelledBy: 'modal-basic-title',
-					centered: true,
-				});
-				if (data.joining_date) {
-					modalReference.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
-				}
-				modalReference.componentInstance.jobItem = this.jobItem;
-				modalReference.componentInstance.joiningDateChanged.subscribe((value: any) => {
-					this.jobSeekerJobService
-						.updateJobSeekerJoiningDate({
-							joining_date: value.joiningDate,
-							offerId,
-						})
-						.subscribe(
-							(_: any) => {
-								this.toastService.show('job_seeker.joining_date_updated_successfuly', {
-									classname: 'bg-success text-light',
-								});
-								this.offerUpdated.emit();
-							},
-							err => {
-								this.toastService.show(err.error.error, {
-									classname: 'bg-danger text-light',
-								});
-							},
-						);
-				});
-			});
+		const offerId = this.lastOffer?._id || '';
+		const modalReference = this.modalService.open(UpdateJoiningDateComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.jobItem = this.jobItem;
+		modalReference.componentInstance.activeOffer = this.lastOffer;
+		modalReference.componentInstance.joiningDateChanged.subscribe((value: any) => {
+			this.jobSeekerJobService
+				.updateJobSeekerJoiningDate({
+					joining_date: value.joiningDate,
+					offerId,
+				})
+				.subscribe(
+					(_: any) => {
+						this.toastService.show('job_seeker.joining_date_updated_successfuly', {
+							classname: 'bg-success text-light',
+						});
+						this.offerUpdated.emit();
+					},
+					err => {
+						this.toastService.show(err.error.error, {
+							classname: 'bg-danger text-light',
+						});
+					},
+				);
+		});
 	}
 }

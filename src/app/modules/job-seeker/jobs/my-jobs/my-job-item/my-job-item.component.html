@@ -21,14 +21,15 @@
 				class="fs-14 d-flex align-items-center"
 				[title]="'job_seeker.update_joining_date' | translate"
 				*ngIf="
-					jobItem.job_offers?.length &&
-					jobItem.job_offers?.[jobItem.job_offers?.length! - 1]?.approved_by_jobseeker?.joining_date &&
-					!(isStage(stageActions.UNSUCCESSFUL) || isStage(stageActions.SUCCESSFUL)) &&
+					lastOffer &&
+					lastOffer?.approved_by_jobseeker?.joining_date &&
+					currentStage?.actions?.length &&
+					jobItem?.job_offers?.length &&
 					candidateCanUpdateJoiningDate
 				"
 				(click)="openUpdateJoiningDateModal()"
 				>{{ 'job_seeker.joining_date' | translate }}:
-				{{ jobItem.job_offers?.[jobItem.job_offers?.length! - 1]?.approved_by_jobseeker?.joining_date | localizedDate: 'd MMM, y' }}
+				{{ lastOffer?.approved_by_jobseeker?.joining_date | localizedDate: 'd MMM, y' }}
 				<div class="d-flex align-items-center">
 					<span class="material-icons fs-18 cursor-pointer mx-1 text-primary">event</span>
 					<span class="fs-14 text-primary cursor-pointer">{{ 'job_seeker.change' | translate }}</span>
