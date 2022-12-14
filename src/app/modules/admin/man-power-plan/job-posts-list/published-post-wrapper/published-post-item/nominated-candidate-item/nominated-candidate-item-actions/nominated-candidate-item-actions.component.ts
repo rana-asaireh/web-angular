@@ -22,13 +22,14 @@ export class nominatedCandidateItemActionsComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() websiteSettings!: WebsiteSettings;
 
-	actions: any;
+	actions!: { key: string; label: string; icon: string }[];
 
+	// TODO: handel Update action
 	actionsCallObj = {
 		[NOMINATED_CANDIDATE_ACTIONS.Apply]: () => this.openApplyToJobModal(),
 		[NOMINATED_CANDIDATE_ACTIONS.INVITE]: () => this.inviteNominatedCandidate(),
 		[NOMINATED_CANDIDATE_ACTIONS.VIEW_CV]: () => this.downloadCandidateCV(),
-		[NOMINATED_CANDIDATE_ACTIONS.UPDATE]: () => this.openApplyToJobModal(),
+		[NOMINATED_CANDIDATE_ACTIONS.UPDATE]: () => this.update(),
 	};
 
 	constructor(
@@ -68,7 +69,6 @@ export class nominatedCandidateItemActionsComponent implements OnInit {
 		}_${this.translateService.instant('man_power_plan.cv')}`;
 
 		if (!fileKey) {
-			console.log('aas');
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
 			});
@@ -137,6 +137,8 @@ export class nominatedCandidateItemActionsComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+
+	update() {}
 
 	performAction(action: { key: string }): void {
 		this.actionsCallObj[action.key]();
