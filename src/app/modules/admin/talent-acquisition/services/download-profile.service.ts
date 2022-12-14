@@ -219,18 +219,34 @@ export class DownloadProfileService {
 							if (key === 'current_country_of_residence') {
 								const country =
 									jobSeeker?.current_country_of_residence?.translations?.[currentLang].job_seeker;
-								customFieldValue +=
-									translate.instant('fields_list.' + key) +
-									`<br/>${country ? country : 'd-none'} <br/><br/>`;
+								if (country) {
+									customFieldValue +=
+										translate.instant('fields_list.' + key) + `<br/>${country} <br/><br/>`;
+								}
 							} else if (key === 'current_city_of_residence') {
 								const city =
 									jobSeeker?.current_city_of_residence?.translations?.[currentLang].job_seeker;
-								customFieldValue +=
-									translate.instant('fields_list.' + key) +
-									`<br/>${city ? city : 'd-none'} <br/><br/>`;
+								if (city) {
+									customFieldValue +=
+										translate.instant('fields_list.' + key) + `<br/>${city} <br/><br/>`;
+								}
+							} else if (key === 'skills') {
+								customFieldValue += this.getSkills(jobSeeker);
+							} else if (key === 'certificates') {
+								customFieldValue += this.getCertificates(jobSeeker);
+							} else if (key === 'education_information') {
+								customFieldValue += this.getEducations(jobSeeker);
+							} else if (key === 'work_experiences') {
+								customFieldValue += this.getExperiences(jobSeeker);
+							} else if (key === 'tags') {
+								customFieldValue += this.getTags(jobSeeker);
+							} else if (key === 'languages') {
+								customFieldValue += this.getLanguages(jobSeeker);
 							} else {
-								customFieldValue +=
-									translate.instant('fields_list.' + key) + `<br/>${value} <br/><br/>`;
+								if (value) {
+									customFieldValue +=
+										translate.instant('fields_list.' + key) + `<br/>${value} <br/><br/>`;
+								}
 							}
 						}
 					});
