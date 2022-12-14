@@ -24,62 +24,65 @@
 		<div class="d-flex flex-column flex-lg-row">
 			<div class="col-12 col-md-12 col-lg-4 py-3 text-black-50 font-weight-bold text-left">
 				<div
-					class="fit-width-content"
+					class="fit-width-content pb-2"
 					[ngClass]="{
 						'border-bottom':
 							jobPost?.basic_details?.recruiters?.length ||
 							jobPost?.basic_details?.hiring_managers?.length
 					}"
 				>
-					<div>
+					<div class="mb-1">
 						{{ 'man_power_plan.posted_on' | translate }}
 						{{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
-					<!-- // TODO: convert it to name container when org structure is merged -->
-					<div class="my-2 text-capitalize">
-						{{ 'others.by' | translate }} {{ jobPost?.created_by?.full_name }}
+
+					<div class="d-flex align-items-center text-capitalize">
+						<span class="mr-1"> {{ 'others.by' | translate }} </span>
+						<hyr-name-container
+							background="bg-light-gold"
+							[names]="[jobPost?.created_by?.full_name]"
+						></hyr-name-container>
 					</div>
-					<div class="my-2">
+
+					<div class="my-1">
 						{{ 'man_power_plan.relates_to' | translate }} {{ jobPost?.basic_details?.org_structure?.name }}
 					</div>
-					<div class="my-2">
+					<div>
 						{{ 'man_power_plan.expires_on' | translate }}
 						{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
 				</div>
 				<div>
-					<div class="pt-2 text-left" *ngIf="jobPost?.basic_details?.recruiters?.length">
-						<span class="text-capitalize text-heading font-weight-bolder fs-16 py-1">{{
-							'man_power_plan.recruiters' | translate
-						}}</span>
-						<div class="d-flex pt-2">
-							<div
-								class="name-container py-1 px-2 bg-primary-100 fs-16 text-capitalize mr-1"
-								*ngFor="let recruiter of jobPost?.basic_details?.recruiters"
-							>
-								{{ recruiter.first_name }} {{ recruiter.last_name }}
+					<div class="d-flex flex-column text-left" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+						<div class="text-capitalize text-heading font-weight-bolder fs-16 my-2">
+							{{ 'man_power_plan.hiring_managers' | translate }}
+						</div>
+						<!-- ::TODO convert it to a component -->
+						<div>
+							<div class="d-flex flex-wrap row-gap-1">
+								<div *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
+									<div *ngFor="let admin of hiring_manager?.admins" class="mb-1">
+										<hyr-name-container
+											background="bg-success-100"
+											[names]="[admin.first_name + ' ' + admin.last_name]"
+										></hyr-name-container>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
-					<div class="pb-3 text-left">
-						<div
-							*ngIf="jobPost?.basic_details?.hiring_managers?.length"
-							class="text-capitalize text-heading font-weight-bolder fs-16 py-2"
-						>
-							{{ 'man_power_plan.hiring_managers' | translate }}:
+
+					<div class="text-left mt-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
+						<div class="text-capitalize text-heading font-weight-bolder fs-16 mt-3 mb-2">
+							{{ 'man_power_plan.recruiters' | translate }}
 						</div>
-						<!-- ::TODO convert it to a component -->
-						<div class="py-2" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
-							<span class="d-flex hiring-manager-container flex-wrap">
-								<span *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
-									<span
-										class="name-container bg-success-100 fs-16 text-capitalize py-1 px-2 mr-1"
-										*ngFor="let admin of hiring_manager?.admins"
-									>
-										{{ admin.first_name }} {{ admin.last_name }}
-									</span>
-								</span>
-							</span>
+						<div class="d-flex">
+							<div *ngFor="let recruiter of jobPost?.basic_details?.recruiters">
+								<hyr-name-container
+									background="bg-primary-100"
+									[names]="[recruiter.first_name + ' ' + recruiter.last_name]"
+								></hyr-name-container>
+							</div>
 						</div>
 					</div>
 				</div>
