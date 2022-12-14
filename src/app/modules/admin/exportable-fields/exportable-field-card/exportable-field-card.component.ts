@@ -12,6 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ExportableFieldCardComponent implements OnInit {
 	@Input() field!: ExportableField;
 	@Input() canReorder = false;
+	@Input() type!: string;
 	@Output() moveUp = new EventEmitter();
 	@Output() moveDown = new EventEmitter();
 	@Output() moveFirst = new EventEmitter();

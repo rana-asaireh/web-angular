@@ -29,6 +29,7 @@
     },
     "exportable_fields": {
         "extra": "حقل اضافي",
+        "custom":"حقل مخصص",
         "exportable_fields_menu_item": "الحقول المصدرة الى قائمة اكسل",
         "exportable_fields": "الحقول المصّدرة",
         "not_exportable_fields": "الحقول المستثناة",
