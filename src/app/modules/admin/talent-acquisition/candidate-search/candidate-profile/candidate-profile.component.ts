@@ -70,10 +70,13 @@ export class CandidateProfileComponent implements OnInit {
 		});
 	}
 
-	addTags(event: any): void {
-		if (event.tags.length && !event.tags[0].label) {
-			event.tags = event.tags.map((tag: string) => {
-				return { label: tag };
+	addTags(event: { tags: (string | { label: string })[] }): void {
+		if (event.tags.length) {
+			event.tags = event.tags.map(tag => {
+				if (typeof tag === 'string') {
+					return { label: tag };
+				}
+				return tag;
 			});
 		}
 		const tags = this.tagsService.concatenateTags(event, this.profile);

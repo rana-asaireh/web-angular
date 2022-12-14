@@ -111,9 +111,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		this.cardLimitUpdated.emit(selectedNumber);
 	}
 
-	addTags(event: any, candidate: JobSeeker): void {
+	addTags(event: { tags: (string | { label: string })[] }, candidate: JobSeeker): void {
 		if (event.tags.length) {
-			event.tags = event.tags.map((tag: any) => {
+			event.tags = event.tags.map(tag => {
 				if (typeof tag === 'string') {
 					return { label: tag };
 				}
