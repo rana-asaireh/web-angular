@@ -20,9 +20,9 @@ export class TreeViewChildComponent {
 
 			if (childrenItems) {
 				childrenItems.style.backgroundColor = 'var(--primary-100)';
-				const nameContainers = childrenItems.querySelectorAll('.name-container');
+				const nameContainers = childrenItems.querySelectorAll<HTMLElement>('.name-container');
 
-				nameContainers.forEach((nameContainer: any) => {
+				nameContainers.forEach(nameContainer => {
 					nameContainer.style.setProperty('background-color', 'var(--primary-100)', 'important');
 				});
 			}
@@ -35,10 +35,10 @@ export class TreeViewChildComponent {
 			const childrenItems = parentItem.querySelector('.item-container') as HTMLElement;
 
 			if (childrenItems) {
-				childrenItems.style.backgroundColor = '#f4f7fc';
-				const nameContainers = childrenItems.querySelectorAll('.name-container');
+				childrenItems.style.backgroundColor = '';
+				const nameContainers = childrenItems.querySelectorAll<HTMLElement>('.name-container');
 
-				nameContainers.forEach((nameContainer: any) => {
+				nameContainers.forEach(nameContainer => {
 					nameContainer.style.removeProperty('background-color');
 				});
 			}
