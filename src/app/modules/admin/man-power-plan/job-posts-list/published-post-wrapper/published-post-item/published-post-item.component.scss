@@ -1,6 +1,19 @@
+@import 'src/app/styles/variables';
+
 .name-container {
 	border-radius: 25px;
+	white-space: nowrap;
 }
 .hiring-manager-container {
 	row-gap: 1rem;
+}
+
+.grey-border {
+	border-top: 0px;
+	border-left: 1px solid $border-color;
+
+	@media (max-width: $lg) {
+		border-top: 1px solid $border-color;
+		border-left: 0px;
+	}
 }
