@@ -48,6 +48,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	withDynamicFilter = false;
 	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
 	type = JOBS_TABS.BUDGETED_VACANCIES;
+	MATH = Math;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -82,9 +83,15 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		});
 	}
 
-	loadOrganizationStructures(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
-			this.userOrgStructures = data;
+	loadOrganizationStructures(page = 1, keepOldValues = false): void {
+		this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
+			if (keepOldValues) {
+				data.forEach(field => {
+					this.userOrgStructures?.push(field);
+				});
+			} else {
+				this.userOrgStructures = data;
+			}
 			this.initUserOrgStructuresDropdown();
 		});
 	}
@@ -134,7 +141,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 
 	loadPosts(): void {
 		this.params = {
-			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
+			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
 			planned: true,
 		};
