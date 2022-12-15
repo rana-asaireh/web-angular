@@ -87,13 +87,15 @@ export class EvaluationFormsListComponent implements OnInit {
 		this.loading = true;
 		this.searchQuery.name = $event.query;
 		this.searchQuery.status = $event.filter;
-		this.evaluationForms.getAll({ name: $event.query, status: $event.filter }).subscribe((res: EvaluationForms) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.forms = res;
-			this.noResultsFound = !this.forms.docs.length;
+		this.evaluationForms
+			.getAll({ name: encodeURIComponent($event.query), status: $event.filter })
+			.subscribe((res: EvaluationForms) => {
+				this.setPagination(1, res.totalDocs, res.limit);
+				this.forms = res;
+				this.noResultsFound = !this.forms.docs.length;
 
-			this.loading = false;
-		});
+				this.loading = false;
+			});
 	}
 
 	changePage(event: any): void {
