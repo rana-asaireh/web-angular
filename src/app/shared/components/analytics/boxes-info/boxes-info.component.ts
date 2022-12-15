@@ -9,6 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class BoxesInfoComponent implements OnInit {
 	@Input() list: any[] = [];
 	currentUserLanguage = '';
+
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
