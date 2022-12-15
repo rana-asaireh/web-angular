@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-box-info',
@@ -7,8 +8,10 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class BoxesInfoComponent implements OnInit {
 	@Input() list: any[] = [];
+	currentUserLanguage = '';
+	constructor(private currentUserService: CurrentUserService) {}
 
-	constructor() {}
-
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 }
