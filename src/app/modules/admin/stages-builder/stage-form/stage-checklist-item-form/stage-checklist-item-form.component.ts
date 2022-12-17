@@ -926,9 +926,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 					value: officer?.full_name || officer.first_name,
 				});
 			});
+			this.dropDownOptions = this.removeDuplicates(this.dropDownOptions);
 			this.inchargeOfficers.options = this.dropDownOptions;
 			this.officerApprovers.options = this.dropDownOptions;
 			resolve();
+		});
+	}
+
+	removeDuplicates(options: DropDownValue[]): DropDownValue[] {
+		return options.filter((option, position, arr) => {
+			return arr.map(theOption => theOption?.key).indexOf(option?.key) === position;
 		});
 	}
 }
