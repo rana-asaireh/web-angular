@@ -218,14 +218,14 @@
 
 				<div [ngbNavOutlet]="nav" class="mt-2"></div>
 
-				<h6 class="my-3" *ngIf="!isOfferEditModeActive && calculatedBenefits">
+				<h6 class="my-3" *ngIf="!isOfferEditModeActive && isThereBenefits">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>
 				<span class="text-warning fs-14 my-2" *ngIf="noBenefits">
 					{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
 				</span>
 				<div
-					*ngIf="!isOfferEditModeActive && calculatedBenefits"
+					*ngIf="!isOfferEditModeActive && isThereBenefits"
 					#benefitsEditor
 					class="p-4 primary-border primary-radius benefits-area"
 					contenteditable
