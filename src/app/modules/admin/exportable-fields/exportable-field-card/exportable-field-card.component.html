@@ -1,18 +1,18 @@
 <div class="d-flex flex-wrap justify-content-between w-100">
 	<div class="d-flex">
 		<div class="d-flex w-auto align-items-center mx-2 mx-md-0">
-			<div *ngIf="field?.extra && type === 'job-application'; else pre">
-				{{ 'fields_list.' + field.translations['EN']?.name | translate }}
+			<div *ngIf="field?.extra && type === JOP_APPLICATION; else predefineField">
+				{{ 'fields_list.' + field.translations[language].name | translate }}
 			</div>
-			<ng-template #pre>
+			<ng-template #predefineField>
 				{{ field.translations[lang]?.name || field.name }}
 			</ng-template>
 		</div>
-		<div class="fs-9 text-info mb-2" *ngIf="field?.extra && type !== 'job-application'">
+		<div class="fs-9 text-info mb-2" *ngIf="field?.extra && type !== JOP_APPLICATION">
 			* {{ 'settings.exportable_fields.extra' | translate }}
 		</div>
 
-		<div *ngIf="field?.extra && type === 'job-application'" class="fs-9 text-muted mb-2">
+		<div *ngIf="field?.extra && type === JOP_APPLICATION" class="fs-9 text-muted mb-2">
 			* {{ 'settings.exportable_fields.custom' | translate }}
 		</div>
 	</div>
