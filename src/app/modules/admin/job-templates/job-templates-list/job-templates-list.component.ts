@@ -64,6 +64,7 @@ export class JobTemplatesListComponent implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobTemplates(this.paginationService.pagination.page);
 		});
+		this.initRoles();
 		this.initForm();
 	}
 
