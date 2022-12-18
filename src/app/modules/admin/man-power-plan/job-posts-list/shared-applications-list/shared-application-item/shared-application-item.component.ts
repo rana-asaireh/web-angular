@@ -16,7 +16,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PROFILE_SHARE_STATUS, SHARED_ACTION_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { Router } from '@angular/router';
 
@@ -52,7 +52,6 @@ export class SharedApplicationItemComponent implements OnInit {
 	isApproveReasonRequired = false;
 	sharedProfileAction = '';
 	approverName = '';
-	SHARED_ACTION_STATUS = SHARED_ACTION_STATUS;
 	document = document;
 
 	constructor(
@@ -135,7 +134,7 @@ export class SharedApplicationItemComponent implements OnInit {
 					}
 				});
 			}
-			if (this.application.shared_status?.last_action !== 2) {
+			if (this.application.shared_status?.accepted !== undefined) {
 				this.approverName = this.getHiringManagerName(this.shared[this.shared.length - 1]?.by);
 			}
 			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));

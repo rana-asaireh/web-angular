@@ -105,9 +105,3 @@ export const SUBMISSION_STATUS = {
 	STARTED: 'started',
 	COMPLETED: 'completed',
 };
-
-export const SHARED_ACTION_STATUS = {
-	PENDING: 2,
-	ACCEPTED: 1,
-	REJECTED: 0,
-};

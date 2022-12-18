@@ -12,7 +12,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 })
 export class SharedFilterActionsComponent implements OnInit {
 	@Output() queryChanges = new EventEmitter();
-	@Output() restore = new EventEmitter();
+	@Output() resetFilter = new EventEmitter();
 	@Input() isSharedProfile = false;
 	formGroup = new FormGroup({});
 	OfferStatus = OFFER_STATUS;
@@ -87,6 +87,6 @@ export class SharedFilterActionsComponent implements OnInit {
 	resetForm(): void {
 		this.formGroup.reset();
 		this.formGroup.patchValue({ status: 'Pending' });
-		this.restore.emit();
+		this.resetFilter.emit();
 	}
 }
