@@ -919,23 +919,20 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	fillOfficersDropDownOptions(): Promise<void> {
 		return new Promise(resolve => {
-			this.officers.forEach((officer, index) => {
-				this.dropDownOptions?.push({
-					id: index,
-					key: officer._id,
-					value: officer?.full_name || officer.first_name,
+			this.dropDownOptions = this.officers
+				.map((officer, index) => {
+					return {
+						id: index,
+						key: officer._id,
+						value: officer?.full_name || officer.first_name,
+					};
+				})
+				.filter((option, position, arr) => {
+					return arr.map(theOption => theOption?.key).indexOf(option?.key) === position;
 				});
-			});
-			this.dropDownOptions = this.removeDuplicates(this.dropDownOptions);
 			this.inchargeOfficers.options = this.dropDownOptions;
 			this.officerApprovers.options = this.dropDownOptions;
 			resolve();
-		});
-	}
-
-	removeDuplicates(options: DropDownValue[]): DropDownValue[] {
-		return options.filter((option, position, arr) => {
-			return arr.map(theOption => theOption?.key).indexOf(option?.key) === position;
 		});
 	}
 }
