@@ -67,7 +67,7 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettings = settings;
 			this.canSeeStages = settings.job_seeker_can_see_stages;
 			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
