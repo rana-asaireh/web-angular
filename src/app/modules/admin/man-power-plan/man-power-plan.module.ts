@@ -40,6 +40,7 @@ import { OrgStructureInfoComponent } from './org-structure-info/org-structure-in
 import { JobApproversSectionComponent } from './job-posts-list/job-post-item/job-approvers-section/job-approvers-section.component';
 import { JobApproversModalComponent } from './job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
 import { MainJobPostActionComponent } from './main-job-post-action/main-job-post-action.component';
+import { InterviewReminderFormFormComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/interview-reminder-form/interview-reminder-form.component';
 const components = [
 	JobApproversModalComponent,
 	JobApproversSectionComponent,
@@ -76,6 +77,7 @@ const components = [
 	AcceptProfileModalComponent,
 	OrgStructureInfoComponent,
 	MainJobPostActionComponent,
+	InterviewReminderFormFormComponent,
 ];
 
 @NgModule({

@@ -37,7 +37,7 @@
 	}
 }
 
-$types: primary, success, danger, warning, dark;
+$types: primary, success, danger, warning, dark, gold;
 
 @each $type in $types {
 	.btn-outline-#{$type} {
@@ -57,6 +57,13 @@ $types: primary, success, danger, warning, dark;
 
 .btn-outline-dark {
 	border-color: $gray-300 !important ;
+}
+
+.btn-outline-gold {
+	border-color: mix(white, $gold, 50) !important ;
+	i {
+		color: mix(white, $gold, 50) !important ;
+	}
 }
 
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,

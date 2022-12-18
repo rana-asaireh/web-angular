@@ -22,6 +22,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
+import { InterviewReminderFormFormComponent } from './interview-reminder-form/interview-reminder-form.component';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -119,6 +120,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
+
 		if (
 			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
 			!this.evaluationFilled
@@ -361,5 +363,15 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			return (this.currentEvaluation.score / 100.0) * this.scoreFullMark;
 		}
 		return undefined;
+	}
+
+	openReminderFormModal(): void {
+		this.modalService.open(InterviewReminderFormFormComponent, { centered: true });
+	}
+
+	redirectToProfile(): void {
+		this.router.navigate([
+			'admin/talent-acquisition/candidate-search/profile/' + this.interview.job_application.jobseeker._id,
+		]);
 	}
 }
