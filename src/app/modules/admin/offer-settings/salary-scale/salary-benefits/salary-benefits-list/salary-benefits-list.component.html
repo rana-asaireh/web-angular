@@ -6,7 +6,7 @@
 				class="mr-0 mr-sm-1"
 				[isLoading]="searchLoading"
 				[form]="formGroup"
-				filter="active"
+				[filter]="searchQuery.status"
 				[hideInputSearch]="true"
 			></hyr-search-bar>
 			<hyr-button

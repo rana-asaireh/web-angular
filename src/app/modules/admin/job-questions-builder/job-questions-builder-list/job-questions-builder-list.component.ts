@@ -60,7 +60,10 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 
 	getJobQuestionGroupsList(
 		page: number = 1,
-		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
+		searchQuery: any = {
+			query: this.searchQuery.name || '',
+			filter: this.selectedFilter || FilterStatusOptions.ACTIVE,
+		},
 	): void {
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {

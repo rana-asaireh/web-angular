@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
-import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -10,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
@@ -34,7 +33,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 	) {}
 
 	benefitsList!: JobBenefit;
-	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	canCreate = false;
 	canUpdate = false;
@@ -50,7 +48,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getSalaryBenefits();
+			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE);
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
@@ -69,11 +67,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 	}
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
-		this.salaryBenefitsService.getSalaryBenefits(status, this.pagination.page).subscribe((data: any) => {
-			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
-			this.benefitsList = data;
-			this.searchLoading = false;
-		});
+		this.salaryBenefitsService
+			.getSalaryBenefits(status, this.paginationService.pagination.page)
+			.subscribe((data: any) => {
+				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
+				this.benefitsList = data;
+				this.searchLoading = false;
+			});
 	}
 
 	changePage(event: any): void {

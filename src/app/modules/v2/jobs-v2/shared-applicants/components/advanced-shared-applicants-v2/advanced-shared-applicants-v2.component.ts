@@ -51,6 +51,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.getWebsiteSettings();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchQuery.page = this.paginationService.pagination.page;
 			this.getApplicantsList();
 		});
 	}

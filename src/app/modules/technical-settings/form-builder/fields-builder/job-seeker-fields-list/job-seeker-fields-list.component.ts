@@ -63,10 +63,10 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	getJobSeekerFieldsList(
 		$event: { page?: number; limit?: number; query?: string; filter?: FilterStatusOptions } = {
-			page: 1,
+			page: this.paginationService.pagination.page,
 			limit: 10,
-			query: '',
-			filter: this.filterStatus,
+			query: this.searchQuery || '',
+			filter: this.filterStatus || FilterStatusOptions.ACTIVE,
 		},
 	): void {
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
