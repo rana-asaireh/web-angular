@@ -43,6 +43,5 @@ export class PaginationService {
 
 	resetPage(): void {
 		this.pagination.page = 1;
-		this.selectedPage = 1;
 	}
 }

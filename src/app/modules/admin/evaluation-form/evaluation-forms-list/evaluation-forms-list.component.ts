@@ -136,11 +136,7 @@ export class EvaluationFormsListComponent implements OnInit {
 							this.loading = false;
 						},
 						() => {
-							// TODO :: this is duplicated should be in method @abumusa
-							this.evaluationForms.getAll({ page: 1 }).subscribe((res: EvaluationForms) => {
-								this.paginationService.setPagination(1, res.totalDocs, res.limit);
-								this.forms = res;
-							});
+							this.getEvaluationFormsList();
 							this.loading = false;
 						},
 					);

@@ -119,6 +119,9 @@ export class StagesV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
+			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
+			this.selectedStageInUrl = newSelectedStageInUrl;
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				if (this.jobId) {

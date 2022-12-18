@@ -45,7 +45,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { name: queryParams?.query || '' };
+			this.searchQuery = { query: queryParams?.query || '', filter: this.selectedFilter };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobQuestionGroupsList(this.paginationService.pagination.page);
@@ -58,14 +58,8 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
 	}
 
-	getJobQuestionGroupsList(
-		page: number = 1,
-		searchQuery: any = {
-			query: this.searchQuery.name || '',
-			filter: this.selectedFilter || FilterStatusOptions.ACTIVE,
-		},
-	): void {
-		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
+	getJobQuestionGroupsList(page: number = 1): void {
+		this.jobQuestionsService.getAll(page, this.searchQuery).subscribe(
 			(data: JobQuestions) => {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 				this.loaded = true;
@@ -110,7 +104,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 						},
 						() => {},
 						() => {
-							this.getJobQuestionGroupsList(1, this.searchQuery);
+							this.getJobQuestionGroupsList(this.paginationService.pagination.page);
 						},
 					);
 				}

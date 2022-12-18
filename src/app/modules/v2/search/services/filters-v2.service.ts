@@ -182,7 +182,7 @@ export class FiltersV2Service {
 					  },
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,
-			replaceUrl: true,
+			replaceUrl: false,
 		});
 	}
 

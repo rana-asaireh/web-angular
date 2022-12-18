@@ -57,7 +57,11 @@ export class RolesListComponent implements OnInit {
 
 	getRoles(): void {
 		this.rolesService
-			.get({ page: this.paginationService.pagination.page, status: this.searchQuery.status })
+			.get({
+				page: this.paginationService.pagination.page,
+				status: this.searchQuery.status,
+				name: this.searchQuery.name,
+			})
 			.subscribe(
 				roles => {
 					this.loaded = true;
