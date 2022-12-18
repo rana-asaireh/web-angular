@@ -102,7 +102,7 @@ export class JobSubmitComponent implements OnInit {
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.jobExtraFieldsService.findOne(),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
-			this.orgStructureList = currentUserOrgStructures;
+			this.orgStructureList = currentUserOrgStructures.docs;
 			this.admins = admins;
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;

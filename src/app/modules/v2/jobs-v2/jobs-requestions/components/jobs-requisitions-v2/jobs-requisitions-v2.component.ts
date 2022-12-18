@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -27,7 +27,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	templateUrl: './jobs-requisitions-v2.component.html',
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
-export class JobsRequisitionsV2Component implements OnInit {
+export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -56,7 +56,8 @@ export class JobsRequisitionsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsRequestionsSchema = jobsRequisitionsSchema;
 	type = JOBS_TABS.JOB_REQUISITIONS;
-	MATH = Math;
+	CURRENT_PAGE = 1;
+	isOrgStructureLastPage = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -113,16 +114,23 @@ export class JobsRequisitionsV2Component implements OnInit {
 	}
 
 	loadOrganizationStructures(page = 1, keepOldValues = false): void {
-		this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
-			if (keepOldValues) {
-				data.forEach(field => {
-					this.userOrgStructures?.push(field);
-				});
-			} else {
-				this.userOrgStructures = data;
-			}
-			this.initUserOrgStructuresDropdown();
-		});
+		if (!this.isOrgStructureLastPage) {
+			this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
+				if (keepOldValues) {
+					data.docs.forEach(field => {
+						this.userOrgStructures?.push(field);
+					});
+				} else {
+					this.userOrgStructures = data.docs;
+				}
+				if (data?.hasNextPage) {
+					this.CURRENT_PAGE = data?.nextPage;
+				} else {
+					this.isOrgStructureLastPage = true;
+				}
+				this.initUserOrgStructuresDropdown();
+			});
+		}
 	}
 
 	reset(event: FormGroup): void {
@@ -323,5 +331,9 @@ export class JobsRequisitionsV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	ngOnDestroy(): void {
+		this.isOrgStructureLastPage = false;
 	}
 }
