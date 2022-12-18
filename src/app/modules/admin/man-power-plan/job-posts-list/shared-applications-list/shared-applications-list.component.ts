@@ -6,6 +6,7 @@ import { TalentAcquisitionService } from '../../../talent-acquisition/services/t
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { getPaginationInitials } from '@shared/constants/general';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -19,6 +20,7 @@ export class SharedApplicationsListComponent implements OnInit {
 	sharedApplicationsList: SharedApplicationsList | null = null;
 	pagination: Pagination = getPaginationInitials();
 	evaluationFormLayoutContent = '';
+	params = { page: 1, status: 2 };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -26,7 +28,7 @@ export class SharedApplicationsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadSharedApplications(1);
+		this.loadSharedApplications(this.params);
 		this.getActiveLayout();
 	}
 
@@ -40,8 +42,8 @@ export class SharedApplicationsListComponent implements OnInit {
 		this.filterChanged.emit(formGroupValue);
 	}
 
-	loadSharedApplications(page: number): void {
-		this.talentAcquisitionService.getSharedApplications({ page }).subscribe(response => {
+	loadSharedApplications(params: object): void {
+		this.talentAcquisitionService.getSharedApplications(params).subscribe(response => {
 			this.sharedApplicationsList = response;
 			this.setPagination(response.page, response.totalDocs, response.limit);
 		});
@@ -50,7 +52,8 @@ export class SharedApplicationsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		scrollTo();
-		this.loadSharedApplications(this.pagination.page);
+		this.params.page = this.pagination.page;
+		this.loadSharedApplications(this.params);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -59,5 +62,23 @@ export class SharedApplicationsListComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		}
+	}
+	changeQuery(event: any): void {
+		/* This if statement is used to make sure that status is deleted from
+			the query parameters since it has a validation on the backend side to have values
+			from 0 to 4 and clearing the value without removing it from the parameters
+			will send undefined to the backend side which will cause validation error
+		*/
+		if (!event?.event?.id && !event.event.date) {
+			delete this.params[event.input.key];
+		} else {
+			this.params = { ...this.params, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
+		}
+		this.loadSharedApplications(this.params);
+	}
+
+	reset(): void {
+		this.params = { page: 1, status: 2 };
+		this.loadSharedApplications(this.params);
 	}
 }

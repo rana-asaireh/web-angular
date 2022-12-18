@@ -121,35 +121,13 @@
 					</hyr-button>
 				</div>
 			</div>
-			<div class="d-flex flex-wrap mt-2 col-12 p-0 py-2 border-top">
-				<hyr-button
-					[label]="'talent_acquisition.view_cv' | translate"
-					classes="btn-outline-primary btn-sm mr-2 my-1"
-					(clicked)="downloadCv(sharedOffer.job_seeker.cvs[0].file)"
-				></hyr-button>
-				<hyr-button
-					[label]="'talent_acquisition.view_profile' | translate"
-					classes=" btn-outline-primary btn-sm mr-2 my-1"
-					(clicked)="viewProfile(sharedOffer.job_seeker._id)"
-				></hyr-button>
-				<hyr-button
-					[label]="'talent_acquisition.view_job_details' | translate"
-					classes=" btn-outline-primary btn-sm mr-2 my-1"
-					(clicked)="viewJobDetails(sharedOffer.job_post._id)"
-				></hyr-button>
-				<hyr-button
-					*ngIf="canViewEvaluationForms"
-					label="talent_acquisition.view_evaluation_forms"
-					classes="btn-outline-primary btn-sm mr-2 my-1"
-					(clicked)="viewEvaluationForms(sharedOffer.job_application._id)"
-				></hyr-button>
-				<hyr-button
-					*ngIf="canViewApplicationDocuments"
-					label="talent_acquisition.view_uploaded_documents"
-					classes="btn-outline-primary btn-sm mr-2 my-1"
-					(clicked)="viewUploadedDocuments(sharedOffer.job_application._id)"
-				></hyr-button>
-			</div>
+			<hyr-shared-buttons
+				class="d-flex flex-wrap mt-2 col-12 p-0 py-2 border-top"
+				[jobPost]="sharedOffer.job_post"
+				[jobApplication]="sharedOffer.job_application"
+				[jobSeeker]="sharedOffer.job_seeker"
+				[canViewEvaluationForms]="true"
+			></hyr-shared-buttons>
 		</div>
 	</div>
 </div>

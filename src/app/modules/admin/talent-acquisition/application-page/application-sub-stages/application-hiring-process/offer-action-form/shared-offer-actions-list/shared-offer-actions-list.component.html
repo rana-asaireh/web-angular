@@ -1,45 +1,10 @@
 <hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
 <div *ngIf="sharedOffersList">
 	<div class="d-flex flex-wrap">
-		<div class="p-1 mb-1">
-			<div class="d-flex flex-wrap">
-				<hyr-dynamic-input-painter
-					[inputData]="dateFrom"
-					[formGroup]="formGroup"
-					(dateChanged)="changeQuery($event)"
-					class="col-12 col-lg-auto p-lg-0"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="dateTo"
-					[formGroup]="formGroup"
-					class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0"
-					(dateChanged)="changeQuery($event)"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="jobTitle"
-					[formGroup]="formGroup"
-					class="mr-2 col-12 col-lg-auto p-lg-0"
-					(dropDownChanged)="changeQuery($event)"
-					(dropDownSearch)="jobTitleList($event)"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="status"
-					[formGroup]="formGroup"
-					(dropDownChanged)="changeQuery($event)"
-					class="col-12 col-lg-auto p-lg-0"
-				></hyr-dynamic-input-painter>
-				<hyr-button
-					type="button"
-					class="mb-1 mt-2 mt-lg-0 align-self-end col-12 col-lg-auto"
-					classes="btn-primary material-icons w-100 w-sm-auto col-12 col-lg-auto"
-					icon="restart_alt"
-					(clicked)="reset()"
-					[ngbTooltip]="'others.reset' | translate"
-				>
-				</hyr-button>
-			</div>
-		</div>
+		<hyr-shared-search-filters (queryChanges)="changeQuery($event)" (restore)="reset()">
+		</hyr-shared-search-filters>
 		<hyr-shared-offer-action-item
+			class="flex-grow-1"
 			[sharedOffers]="sharedOffers"
 			[websiteSettings]="websiteSettings"
 			(viewMoreClicked)="viewMoreClicked($event)"

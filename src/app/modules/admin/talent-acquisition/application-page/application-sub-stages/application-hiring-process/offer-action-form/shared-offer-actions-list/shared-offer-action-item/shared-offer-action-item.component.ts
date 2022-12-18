@@ -1,22 +1,15 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ApplicantDocument } from '@shared/models/applicant';
-import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobOffers, SharedOffersModel } from '@shared/models/shared-offers.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { combineLatest } from 'rxjs';
-import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
 
 @Component({
@@ -49,10 +42,6 @@ export class SharedOfferActionItemComponent implements OnInit {
 	page = 1;
 
 	constructor(
-		private router: Router,
-		private talentAcquistionService: TalentAcquisitionService,
-		private interviewService: InterviewService,
-		private processFilterService: ProcessFiltersService,
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -73,37 +62,6 @@ export class SharedOfferActionItemComponent implements OnInit {
 		this.canViewApplicationDocuments = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
-	}
-
-	viewProfile(userId: string): void {
-		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
-	}
-
-	viewJobDetails(jobId: string): void {
-		this.router.navigateByUrl(`/jobs/details/${jobId}`);
-	}
-
-	downloadCv(fileName: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
-	}
-
-	viewEvaluationForms(jobApplication: string): void {
-		combineLatest([
-			this.talentAcquistionService.getInterviews({ view_all: true }, jobApplication),
-			this.talentAcquistionService.getApplicationById(jobApplication),
-		]).subscribe(([interviewsData, application]) => {
-			const interviews = this.processFilterService.parseResponse({ data: interviewsData, page: 1 }).responseData
-				.docs as InterviewGETModel[];
-			this.interviewService.openEvaluationFormsModal(application, interviews);
-		});
-	}
-
-	viewUploadedDocuments(jobApplication: string): void {
-		this.talentAcquistionService
-			.getApplicationDocuments(jobApplication)
-			.subscribe((documents: ApplicantDocument[]) => {
-				this.talentAcquistionService.openApplicantDocumentsService(documents);
-			});
 	}
 
 	previewOffer(fileName: string): void {

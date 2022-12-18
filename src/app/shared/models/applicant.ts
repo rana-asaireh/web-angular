@@ -199,6 +199,9 @@ export interface Applicant {
 	rating_count: number;
 	documents_count: number;
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
+	org_structure?: string;
+	recruiter?: string[];
+	shared_status?: { last_action: number; last_shared_at: Date; last_action_at: Date };
 }
 
 export interface UploadedBy {

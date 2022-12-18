@@ -1,0 +1,89 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
+import { Router } from '@angular/router';
+import { combineLatest } from 'rxjs';
+import { downloadFile } from '@shared/utilities/download-file';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+	selector: 'hyr-shared-buttons',
+	templateUrl: './shared-buttons.component.html',
+	styleUrls: ['./shared-buttons.component.scss'],
+})
+export class SharedButtonsComponent implements OnInit {
+	@Input() jobSeeker!: JobSeeker;
+	@Input() jobPost!: JobPost | JobPostGETModel;
+	@Input() jobApplication!: Applicant;
+	@Input() isSharedProfile = false;
+	@Input() canViewEvaluationForms = false;
+	canViewApplicationDocuments = false;
+	constructor(
+		private router: Router,
+		private talentAcquistionService: TalentAcquisitionService,
+		private processFilterService: ProcessFiltersService,
+		private interviewService: InterviewService,
+		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
+
+	ngOnInit(): void {
+		this.loadPermissions();
+	}
+
+	loadPermissions(): void {
+		this.canViewEvaluationForms =
+			this.canViewEvaluationForms &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_VIEW_EVALUATION_FORMS);
+		this.canViewApplicationDocuments = this.currentUserService.hasPermission(
+			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
+		);
+	}
+
+	viewProfile(userId: string): void {
+		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
+	}
+
+	viewJobDetails(jobId: string): void {
+		this.router.navigateByUrl(`/jobs/details/${jobId}`);
+	}
+
+	downloadCv(fileName: string): void {
+		if (fileName) {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+		} else {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+			});
+		}
+	}
+
+	viewEvaluationForms(jobApplication: string): void {
+		combineLatest([
+			this.talentAcquistionService.getInterviews({ view_all: true }, jobApplication),
+			this.talentAcquistionService.getApplicationById(jobApplication),
+		]).subscribe(([interviewsData, application]) => {
+			const interviews = this.processFilterService.parseResponse({ data: interviewsData, page: 1 }).responseData
+				.docs as InterviewGETModel[];
+			this.interviewService.openEvaluationFormsModal(application, interviews);
+		});
+	}
+
+	viewUploadedDocuments(jobApplication: string): void {
+		this.talentAcquistionService
+			.getApplicationDocuments(jobApplication)
+			.subscribe((documents: ApplicantDocument[]) => {
+				this.talentAcquistionService.openApplicantDocumentsService(documents);
+			});
+	}
+}
