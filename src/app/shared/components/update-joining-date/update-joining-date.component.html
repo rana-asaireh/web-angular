@@ -4,7 +4,11 @@
 <div class="modal-body">
 	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
 		<div class="d-flex flex-column w-100">
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="joiningDate"></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				*ngIf="joiningDate"
+				[formGroup]="form"
+				[inputData]="joiningDate"
+			></hyr-dynamic-input-painter>
 		</div>
 	</form>
 </div>

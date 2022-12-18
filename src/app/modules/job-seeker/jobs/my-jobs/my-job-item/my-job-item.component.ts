@@ -131,7 +131,7 @@ export class MyJobItemComponent implements OnInit {
 				})
 				.subscribe(
 					(_: any) => {
-						this.toastService.show('job_seeker.joining_date_updated_successfuly', {
+						this.toastService.show('job_seeker.joining_date_updated_successfully', {
 							classname: 'bg-success text-light',
 						});
 						this.offerUpdated.emit();

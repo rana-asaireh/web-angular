@@ -186,10 +186,11 @@ const components = [
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
 	ConvertScorePipe,
+	UpdateJoiningDateComponent,
 ];
 
 @NgModule({
-	declarations: [components, UpdateJoiningDateComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
