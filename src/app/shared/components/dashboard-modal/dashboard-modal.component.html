@@ -1,7 +1,12 @@
-<div class="page-head">
+<div class="page-head flex-row">
 	{{ title | translate }}
 	<div class="d-flex align-items-center">
-		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="searchInput"></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="searchInput"
+			[formGroup]="formGroup"
+			[inputData]="searchInput"
+			(textBoxChanged)="searchChanged.emit(formGroup.value.search)"
+		></hyr-dynamic-input-painter>
 		<hyr-button icon="close" (clicked)="modal.close()"></hyr-button>
 	</div>
 </div>
@@ -9,20 +14,35 @@
 	<table class="w-100">
 		<thead class="w-100 border-bottom border-primary">
 			<tr>
-				<th *ngFor="let column of columns" class="column-header text-center p-3 text-headings">
-					{{ column }}
+				<th *ngFor="let column of columns" class="column-header text-center p-3 text-headings fs-12">
+					{{ column | translate }}
 				</th>
 			</tr>
 		</thead>
 		<tbody>
 			<tr *ngFor="let currentRowArray of rows">
-				<td class="p-3 text-center" *ngFor="let row of currentRowArray">
-					<span *ngIf="!row.isButton"> {{ row }}</span>
-					<div *ngIf="row.isButton" class="d-flex justify-content-center">
-						<hyr-button class="border" [icon]="row.icon"></hyr-button>
-					</div>
+				<td class="p-3 text-center fs-12" *ngFor="let row of currentRowArray">
+					<span *ngIf="!row?.isButton"> {{ row }}</span>
+					<hyr-button
+						*ngIf="row?.isButton"
+						classes="border btn-sm"
+						[icon]="row.icon"
+						(clicked)="row.clicked()"
+					></hyr-button>
 				</td>
+			</tr>
+			<tr *ngIf="!rows.length">
+				<td class="p-3 text-center" [attr.colspan]="columns.length">No Records Found</td>
 			</tr>
 		</tbody>
 	</table>
+	<hyr-pagination
+		*ngIf="rows.length"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

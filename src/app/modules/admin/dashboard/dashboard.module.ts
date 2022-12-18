@@ -9,6 +9,8 @@ import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AcquisitionStatisticsComponent } from './dashboard-wrapper/acquisition-statistics/acquisition-statistics.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobDetailsComponent } from './dashboard-wrapper/job-details/job-details.component';
+import { ApplicationDetailsComponent } from './dashboard-wrapper/application-details/application-details.component';
+import { AgePipe } from '@shared/pipes/age.pipe';
 
 @NgModule({
 	declarations: [
@@ -16,6 +18,7 @@ import { JobDetailsComponent } from './dashboard-wrapper/job-details/job-details
 		AdvancedSearchComponent,
 		AcquisitionStatisticsComponent,
 		JobDetailsComponent,
+		ApplicationDetailsComponent,
 	],
 	imports: [
 		CommonModule,
@@ -25,5 +28,6 @@ import { JobDetailsComponent } from './dashboard-wrapper/job-details/job-details
 		AnalyticsModule,
 		NgbTooltipModule,
 	],
+	providers: [AgePipe],
 })
 export class DashboardModule {}

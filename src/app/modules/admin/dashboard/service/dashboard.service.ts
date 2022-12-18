@@ -5,9 +5,12 @@ import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { AnalysisItem } from '@shared/models/dashboard-data.model';
+import { AnalysisItem, ApplicationDetailsList, StageCount } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { JobPostList } from '@shared/models/job-post-item.model';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +20,7 @@ export class DashboardService {
 		private http: HttpClient,
 		private translateFieldService: TranslateFieldService,
 		private currentUserService: CurrentUserService,
+		private modalRefrance: NgbModal,
 	) {}
 
 	getAdvancedFiltersData(query: any): Observable<any> {
@@ -91,5 +95,64 @@ export class DashboardService {
 			}
 		}
 		return queryString;
+	}
+
+	getStagesCount(params: { stage_template?: string }): Observable<StageCount[]> {
+		return this.http
+			.get<StageCount[]>(apiPaths.dashboard.getStagesCount, { params })
+			.pipe(
+				map((stagesCount: StageCount[]) => {
+					const currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase() || 'EN';
+					stagesCount.forEach(stageCount => {
+						if (stageCount.translations?.[currentLang]?.name) {
+							stageCount.name = stageCount.translations[currentLang].name;
+						}
+					});
+					return stagesCount;
+				}),
+			);
+	}
+
+	getJobsDetails(
+		status: string,
+		params: { [key: string]: string | number },
+		dashboardFilterQueryString: string,
+	): Observable<JobPostList> {
+		return this.http.get<JobPostList>(
+			`${apiPaths.dashboard.getJobDetails.replace('{status}', status)}?${dashboardFilterQueryString}`,
+			{
+				params,
+			},
+		);
+	}
+
+	openJobApplicationsModal(title: string): NgbModalRef {
+		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		modal.componentInstance.title = title;
+		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
+		modal.componentInstance.columns = [
+			'dashboard.ref_number',
+			'dashboard.candidate_name',
+			'dashboard.candidate_email',
+			'dashboard.years_of_expierence',
+			'dashboard.nationality',
+			'dashboard.gender',
+			'dashboard.age',
+			'dashboard.phone_number',
+			'dashboard.highest_education',
+			'dashboard.job_title',
+			'dashboard.candidate_profile',
+		];
+		return modal;
+	}
+
+	getApplicationsDetails(
+		params: { [key: string]: string | number | boolean },
+		dashboardFilterQueryString: string,
+	): Observable<ApplicationDetailsList> {
+		return this.http.get<ApplicationDetailsList>(
+			`${apiPaths.dashboard.getApplicationsDetails}?${dashboardFilterQueryString}`,
+			{ params },
+		);
 	}
 }

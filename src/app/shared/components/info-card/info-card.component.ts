@@ -9,6 +9,7 @@ export class InfoCardComponent implements OnInit {
 	@Input() icon = '';
 	@Input() title = '';
 	@Input() count = 0;
+	@Input() classes = '';
 
 	constructor() {}
 
