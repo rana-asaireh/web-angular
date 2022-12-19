@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
@@ -23,7 +23,7 @@ import { DashboardService } from '../../service/dashboard.service';
 	templateUrl: './application-details.component.html',
 	styleUrls: ['./application-details.component.scss'],
 })
-export class ApplicationDetailsComponent implements OnInit {
+export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	@Input() analytics!: DashboardDataModel;
 	@Input() dashboardFormGroup!: FormGroup;
 	modal?: NgbModalRef;
@@ -51,6 +51,12 @@ export class ApplicationDetailsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadWebsiteSettings();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.analytics.currentValue) {
+			this.loadData();
+		}
 	}
 
 	loadWebsiteSettings(): void {
@@ -87,8 +93,12 @@ export class ApplicationDetailsComponent implements OnInit {
 	}
 
 	loadData(): void {
+		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.dashboardService
-			.getStagesCount({ stage_template: this.formGroup.value.stage_template || '' })
+			.getStagesCount(
+				{ stage_template: this.formGroup.value.stage_template || '' },
+				dashboardFilterQueryString.toString(),
+			)
 			.subscribe((data: StageCount[]) => {
 				this.stagesCount = data;
 			});

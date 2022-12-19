@@ -97,9 +97,9 @@ export class DashboardService {
 		return queryString;
 	}
 
-	getStagesCount(params: { stage_template?: string }): Observable<StageCount[]> {
+	getStagesCount(params: { stage_template?: string }, query: string): Observable<StageCount[]> {
 		return this.http
-			.get<StageCount[]>(apiPaths.dashboard.getStagesCount, { params })
+			.get<StageCount[]>(apiPaths.dashboard.getStagesCount + '?' + query, { params })
 			.pipe(
 				map((stagesCount: StageCount[]) => {
 					const currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase() || 'EN';
