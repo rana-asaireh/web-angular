@@ -696,6 +696,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							),
 						});
 					}
+				} else {
+					const inputIndex = this.hiringManagerInputs.findIndex(input => input.key === level._id);
+					this.hiringManagersFormGroup.get(this.hiringManagerInputs[inputIndex]?.key)?.reset();
+					this.approversFormGroup.get(this.approverInputs[inputIndex]?.key)?.reset();
 				}
 			}
 		});
