@@ -33,6 +33,8 @@ export class SearchBarComponent implements OnInit {
 	@Input() searchLabel = '';
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
+	// for cities search bar because search bar used twice in countries and cities page
+	@Input() isExtraSearchBarInSamePage = false;
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
@@ -102,8 +104,10 @@ export class SearchBarComponent implements OnInit {
 			this.rangeFrom.value = param?.rangeFrom || '0';
 			this.rangeTo.value = param?.rangeTo || '0';
 			this.filterInput = { ...this.filterInput };
-			this.form.controls.filter.setValue(this.filterInput.value);
-			this.form.controls.query.setValue(this.query.value);
+			if (!this.isExtraSearchBarInSamePage) {
+				this.form.controls.filter.setValue(this.filterInput.value);
+				this.form.controls.query.setValue(this.query.value);
+			}
 			if (this.showRangeFrom) {
 				this.form.controls.rangeFrom.setValue(this.rangeFrom.value);
 			}
@@ -140,7 +144,7 @@ export class SearchBarComponent implements OnInit {
 				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
 			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
 				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
-			} else {
+			} else if (!this.isExtraSearchBarInSamePage) {
 				this.filtersV2Service.addSearchBarValuesToUrl([
 					{ key: 'filter', value: this.formData.filter },
 					{ key: 'query', value: this.formData.query },

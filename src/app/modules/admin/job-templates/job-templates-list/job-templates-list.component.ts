@@ -163,7 +163,7 @@ export class JobTemplatesListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.jobTemplateService.delete(template._id, template.deleted || false).subscribe(() => {
-						this.getJobTemplates();
+						this.getJobTemplates(this.paginationService.pagination.page);
 						this.toastService.show(
 							this.translateService.instant(
 								template.deleted

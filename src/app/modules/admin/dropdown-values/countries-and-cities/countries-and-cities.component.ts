@@ -125,11 +125,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 
-	submitCountriesSearch({ query, filter }: any): void {
-		this.countrySearchQuery.name = query;
-		this.countrySearchQuery.status = filter;
-	}
-
 	changeCountriesPage(event: any): void {
 		this.setPagination(
 			this.countriesPagination,
@@ -142,10 +137,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 
 	selectCountry(country: Country): void {
 		this.selectedCountry = country;
-		this.loadCountyCities();
+		this.loadCountryCities();
 	}
 
-	loadCountyCities(): void {
+	loadCountryCities(): void {
 		if (this.selectedCountry) {
 			this.loading = true;
 			let observable: Observable<CountriesList>;
@@ -188,6 +183,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 	submitCitiesSearch({ query, filter }: any): void {
 		this.citySearchQuery.name = query;
 		this.citySearchQuery.status = filter;
+		this.citiesPagination.page = 1;
+		this.loadCountryCities();
 	}
 
 	changeCitiesPage(event: any): void {
@@ -417,7 +414,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									},
 								);
 								this.loading = false;
-								this.loadCountyCities();
+								this.loadCountryCities();
 							},
 							() => {
 								this.loading = false;
@@ -485,7 +482,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								},
 							);
 							this.loading = false;
-							this.loadCountyCities();
+							this.loadCountryCities();
 						},
 						() => {
 							this.loading = false;
@@ -534,7 +531,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.loadCountyCities();
+							this.loadCountryCities();
 						},
 						() => {
 							this.loading = false;

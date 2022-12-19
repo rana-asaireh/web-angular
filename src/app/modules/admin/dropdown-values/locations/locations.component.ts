@@ -145,7 +145,7 @@ export class LocationsComponent implements OnInit {
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
 					}
-					this.loadLocationList();
+					this.loadLocationList(this.paginationService.pagination.page);
 				});
 			},
 			() => {},
