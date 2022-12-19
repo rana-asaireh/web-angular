@@ -4,12 +4,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { getPaginationInitials, OFFER_STATUS } from '@shared/constants/general';
+import { OFFER_STATUS } from '@shared/constants/general';
 import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -23,7 +24,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 	acceptOfferModalReference: NgbModalRef | null = null;
 	canAcceptRejectOffer: boolean[][] = [];
 	offerIdToBeAcceptedOrRejected = '';
-	pagination: Pagination = getPaginationInitials();
 	isSuperAdmin = false;
 	formGroup = new FormGroup({});
 	OfferStatus = OFFER_STATUS;
@@ -34,11 +34,17 @@ export class SharedOfferActionsListComponent implements OnInit {
 		public translateService: TranslateService,
 		private userService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		public paginationService: PaginationService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.getSharedOffersList(this.param);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.param.page = this.paginationService.pagination.page;
+			this.getSharedOffersList(this.param);
+		});
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
 	}
@@ -51,7 +57,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	getSharedOffersList(param: object): void {
 		this.applicationDetailService.sharedOffersList(param).subscribe((data: SharedOffersModels) => {
-			this.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
 			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
 		});
@@ -71,18 +77,10 @@ export class SharedOfferActionsListComponent implements OnInit {
 		return canAcceptOrRejectOffer2D;
 	}
 
-	setPagination(page: number = 1, collectionSize: number = 0, pageSize: number = 0): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.param = { ...this.param, page: this.pagination.page };
-		this.getSharedOffersList(this.param);
+		this.paginationService.changePage(event);
+		this.param = { ...this.param, page: this.paginationService.pagination.page };
+		this.paginationService.updateURL();
 	}
 
 	changeQuery(event: any): void {

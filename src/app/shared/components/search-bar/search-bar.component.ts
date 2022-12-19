@@ -7,6 +7,10 @@ import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
+import { ActivatedRoute } from '@angular/router';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-search-bar',
@@ -22,16 +26,20 @@ export class SearchBarComponent implements OnInit {
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Input() filterPlaceHolder = '';
-	@Input() filter = '';
+	@Input() filter? = FilterStatusOptions.ACTIVE as string;
+	@Input() queryValue? = '';
+	@Input() rangeToValue = 0;
+	@Input() rangeFromValue = 0;
 	@Input() searchLabel = '';
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
+	// for cities search bar because search bar used twice in countries and cities page
+	@Input() isExtraSearchBarInSamePage = false;
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
 	@Output() extraFilterSearch = new EventEmitter<any>();
-
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
 
@@ -44,6 +52,7 @@ export class SearchBarComponent implements OnInit {
 			classes: 'form-control-md',
 		},
 		validation: { required: false },
+		value: this.queryValue || '',
 	});
 
 	filterInput: Dropdown = new Dropdown({
@@ -75,7 +84,12 @@ export class SearchBarComponent implements OnInit {
 		},
 		validation: { required: false },
 	});
-	constructor(private inputsGenerator: InputsGeneratorService, public translateService: TranslateService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		public translateService: TranslateService,
+		private route: ActivatedRoute,
+		private filtersV2Service: FiltersV2Service,
+	) {}
 
 	ngOnInit(): void {
 		this.addFormInputs();
@@ -84,9 +98,25 @@ export class SearchBarComponent implements OnInit {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
 		});
+		this.route.queryParams.subscribe(param => {
+			this.filterInput.value = param?.filter || FilterStatusOptions.ACTIVE;
+			this.query.value = param?.query || '';
+			this.rangeFrom.value = param?.rangeFrom || '0';
+			this.rangeTo.value = param?.rangeTo || '0';
+			this.filterInput = { ...this.filterInput };
+			if (!this.isExtraSearchBarInSamePage) {
+				this.form.controls.filter.setValue(this.filterInput.value);
+				this.form.controls.query.setValue(this.query.value);
+			}
+			if (this.showRangeFrom) {
+				this.form.controls.rangeFrom.setValue(this.rangeFrom.value);
+			}
+			if (this.showRangeTo) {
+				this.form.controls.rangeTo.setValue(this.rangeTo.value);
+			}
+		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-		setTimeout(() => this.form.controls.filter.setValue(this.filter));
 	}
 	ngOnChange(changes: SimpleChanges): void {
 		if (changes.filter?.currentValue) {
@@ -96,6 +126,31 @@ export class SearchBarComponent implements OnInit {
 	onSubmit(): void {
 		this.trimQuery();
 		this.formData = this.form.value;
+		const rangeQuery = [];
+		if (this.showRangeFrom) {
+			rangeQuery.push({ key: 'rangeFrom', value: this.formData.rangeFrom });
+		}
+		if (this.showRangeTo) {
+			rangeQuery.push({ key: 'rangeTo', value: this.formData.rangeTo });
+		}
+		if (rangeQuery.length) {
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'query', value: this.formData.query },
+				...rangeQuery,
+			]);
+		}
+		if (!this.showRangeFrom && !this.showRangeTo) {
+			if (this.formData.filter && !isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
+			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
+			} else if (!this.isExtraSearchBarInSamePage) {
+				this.filtersV2Service.addSearchBarValuesToUrl([
+					{ key: 'filter', value: this.formData.filter },
+					{ key: 'query', value: this.formData.query },
+				]);
+			}
+		}
 		this.formSubmitted.emit(this.formData);
 	}
 

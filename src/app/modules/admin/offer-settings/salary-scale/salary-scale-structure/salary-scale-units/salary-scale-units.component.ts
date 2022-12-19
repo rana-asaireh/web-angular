@@ -8,12 +8,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale-units-submit/salary-scale-units-submit.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SalaryScaleUnit, SalaryScaleUnitsModel } from '@shared/models/salary-scale-units.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -30,7 +31,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	pagination: Pagination = getPaginationInitials();
 	form: FormGroup = new FormGroup({});
 	availableLanguages: Language[] = [];
 
@@ -40,11 +40,21 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.getAvailableSystemLanguages();
-		this.loadScaleLevels();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.query = queryParams?.query || '';
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadScaleLevels();
+		});
 		this.initRoles();
 	}
 
@@ -67,7 +77,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.getSalaryScaleUnitsByLevel();
 	}
 
 	getSalaryScaleUnitsByLevel(params: any = {}): void {
@@ -75,7 +84,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			.getSalaryScaleUnitsByLevel(this.selectedLevelId, params.page, this.selectedFilter, this.query)
 			.subscribe(
 				(data: SalaryScaleUnitsModel) => {
-					this.setPagination(params.page || 1, data.totalDocs, data.limit);
+					this.paginationService.setPagination(params.page || 1, data.totalDocs, data.limit);
 					this.units = data;
 				},
 				() => {},
@@ -171,18 +180,10 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		this.getSalaryScaleUnitsByLevel();
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
 		if (event > 0) {
-			this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-			this.getSalaryScaleUnitsByLevel({ page: event });
+			this.paginationService.changePage(event);
+			this.paginationService.updateURL();
 		}
 	}
 

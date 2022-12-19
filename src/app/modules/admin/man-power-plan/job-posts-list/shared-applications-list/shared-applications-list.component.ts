@@ -6,6 +6,8 @@ import { TalentAcquisitionService } from '../../../talent-acquisition/services/t
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
@@ -25,10 +27,16 @@ export class SharedApplicationsListComponent implements OnInit {
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadSharedApplications(this.params);
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.params.page = this.paginationService.pagination.page;
+			this.loadSharedApplications(this.params);
+		});
 		this.getActiveLayout();
 	}
 
@@ -45,23 +53,14 @@ export class SharedApplicationsListComponent implements OnInit {
 	loadSharedApplications(params: object): void {
 		this.talentAcquisitionService.getSharedApplications(params).subscribe(response => {
 			this.sharedApplicationsList = response;
-			this.setPagination(response.page, response.totalDocs, response.limit);
+			this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
 		});
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.paginationService.changePage(event);
 		scrollTo();
-		this.params.page = this.pagination.page;
-		this.loadSharedApplications(this.params);
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.paginationService.updateURL();
 	}
 	changeQuery(event: any): void {
 		/* This if statement is used to make sure that status is deleted from

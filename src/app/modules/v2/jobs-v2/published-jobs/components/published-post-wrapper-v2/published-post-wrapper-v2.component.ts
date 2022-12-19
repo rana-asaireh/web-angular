@@ -6,13 +6,14 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-published-post-wrapper-v2',
@@ -35,6 +36,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 		private modalService: NgbModal,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
@@ -43,7 +45,9 @@ export class PublishedPostWrapperV2Component implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
-		this.activatedRoute.queryParams.subscribe(_ => {
+
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadPublishedPosts();
 		});
 	}
@@ -51,7 +55,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	loadPublishedPosts(params = []): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginationService.pagination.page,
 				...params,
 				...this.activatedRoute?.snapshot?.queryParams,
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
@@ -62,10 +66,10 @@ export class PublishedPostWrapperV2Component implements OnInit {
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.jobPostsList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.postCount = data?.hits?.total?.value;
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.paginationService.pagination.pageSize,
 				);
 			});
 	}
@@ -78,8 +82,8 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadPublishedPosts(this.params);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

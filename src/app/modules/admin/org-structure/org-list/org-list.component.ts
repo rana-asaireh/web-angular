@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
-import { Pagination } from '@shared/models/pagination.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -18,10 +19,9 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class OrgListComponent implements OnInit {
 	organizationList: OrgStructureDocs | null = null;
-	pagination: Pagination = getPaginationInitials();
 	searchFilter: any = {
 		query: '',
-		filter: 'active',
+		filter: FilterStatusOptions.ACTIVE,
 	};
 	loading = false;
 	canCreate = false;
@@ -36,11 +36,23 @@ export class OrgListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		// get org list
-		this.getAllList();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchFilter = {
+				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				query: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			// get org list
+			this.getAllList();
+		});
 		this.initRoles();
 	}
 
@@ -55,14 +67,18 @@ export class OrgListComponent implements OnInit {
 			.getAll({
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
-				page: this.pagination.page,
+				page: this.paginationService.pagination.page,
 				sort: 'createdAt:desc',
 			})
 			.subscribe(
 				data => {
 					this.organizationList = data;
 					this.noResultsFound = !this.organizationList.docs.length;
-					this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
+						data.totalDocs,
+						data.limit,
+					);
 				},
 				() => {},
 			);
@@ -72,29 +88,9 @@ export class OrgListComponent implements OnInit {
 		this.router.navigate([`admin/org-structure/units/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.loading = true;
-		this.searchFilter.query = query;
-		this.searchFilter.filter = filter;
-		this.orgStructureService.getAll({ name: query, status: filter, sort: 'createdAt:desc' }).subscribe(res => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.organizationList = res;
-			this.noResultsFound = !this.organizationList.docs.length;
-			this.loading = false;
-		});
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllList();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	deleteModal(orgItem: OrgStructure): void {

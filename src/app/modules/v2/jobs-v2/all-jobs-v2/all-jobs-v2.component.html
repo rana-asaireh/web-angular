@@ -14,7 +14,7 @@
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
 			<hyr-job-list-item
 				[jobPost]="jobPost"
-				[isPublic]="true"
+				[isPublic]="false"
 				class="d-flex w-100"
 				*ngFor="let jobPost of jobPosts.docs"
 			>
@@ -29,9 +29,9 @@
 			*ngIf="jobPosts && jobPosts.totalPages > 1"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="filtersV2Service.pagination.page"
-			[collectionSize]="filtersV2Service.pagination.collectionSize"
-			[pageSize]="filtersV2Service.pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>
