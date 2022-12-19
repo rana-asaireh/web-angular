@@ -82,6 +82,7 @@ export interface DynamicInputConfigs {
 	is_birth_date?: boolean;
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
+	relatedRangeFilterKey?: string;
 }
 
 export interface Validations {
@@ -95,6 +96,7 @@ export interface Validations {
 	isBoolean?: boolean;
 	pattern?: RegExp;
 	minAge?: number;
+	isInteger?: boolean;
 }
 
 export interface Option {
@@ -136,7 +138,8 @@ export interface FilterConfig {
 	if not passed as true the filter will not check for
 	website settings value and will always show the section/options
 	*/
-	checkForWebsiteSettingKeys?: boolean;
+	fieldVisibiltyDependsOn?: string;
+	affectedFiltersToReset?: string[];
 	min?: number;
 	max?: number;
 }

@@ -4,7 +4,12 @@
 	</header>
 	<div class="p-4">
 		<form [formGroup]="formGroup">
-			<hyr-form-input [form]="formGroup" [input]="uploadInput" (fileUpdated)="onFileUpdated($event)">
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="uploadInput"
+				(fileUpdated)="onFileUpdated($event)"
+				(fileRemoved)="onFileUpdated('')"
+			>
 			</hyr-form-input>
 		</form>
 	</div>

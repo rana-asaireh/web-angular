@@ -1,5 +1,11 @@
 {
     "fields_list": {
+        "education_grading_system_range": "Grading System Range",
+        "candidate_type": "Candidate Type",
+        "internal": "Internal",
+        "external": "External",
+        "org_structure_levels": "Org Structure Levels",
+        "no_data": "There is no data",
         "performance_measurement_from": "Performance Measurement From",
         "performance_measurement_to": "Performance Measurement To",
         "profile_pic": "Profile Picture",
@@ -143,7 +149,7 @@
         "maximum_upload_5_mb": "Maximum Upload Size 5 MB",
         "skills_update_success": "skills updated successfully",
         "education_update_success": "Education updated successfully",
-        "work_experiences_update_success": "Work experiences updated successfully",
+        "work_experiences_update_success": "Work Experiences updated successfully",
         "tags_update_success": "Tags updated successfully",
         "tags_label": "Tags",
         "tags_placeholder": "Enter tags",
@@ -224,6 +230,9 @@
         "Document": "Document",
         "Preferred Currency": "Preferred Currency",
         "minimum_age_is":"Minimum age is",
-        "contract_type":"Contract type"
+        "contract_type":"Contract type",
+        "default": "Default",
+        "remark": "Remark",
+        "job": "Job"
     }
 }

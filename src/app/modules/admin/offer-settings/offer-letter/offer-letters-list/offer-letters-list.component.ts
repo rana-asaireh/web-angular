@@ -61,7 +61,7 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	getAllList(): any {
-		this.offerLetterService.getAll().subscribe(
+		this.offerLetterService.getAll({ status: this.searchQuery.status }).subscribe(
 			data => {
 				this.offerLettersList = data;
 				this.setPagination(1, data.totalDocs, data.limit);
@@ -149,7 +149,6 @@ export class OfferLettersListComponent implements OnInit {
 						},
 						() => {
 							// set search bar filter to active
-							this.form.controls.filter.setValue('active');
 							this.getAllList();
 							this.loading = false;
 						},
