@@ -64,28 +64,40 @@ export class SharedFilterActionsComponent implements OnInit {
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
-		this.jobListService
-			.getJobTitles({ term: event?.data?.term || '', is_profile: this.isSharedProfile })
-			.subscribe((data: { docs: { title: string }[] }) => {
-				if (data.docs.length) {
-					this.jobTitle = {
-						key: 'job_title',
-						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-						label: 'talent_acquisition.job_title',
-						options: data.docs.map((option: { title: string }) => {
-							return {
-								_id: option.title,
-								option: option.title,
-							};
-						}),
-					};
-				}
-			});
+		if (!this.isSharedProfile) {
+			this.jobListService
+				.getOfferJobTitles({ term: event?.data?.term || '' })
+				.subscribe((data: { docs: { title: string }[] }) => {
+					this.initJobTitles(data);
+				});
+		} else {
+			this.jobListService
+				.getProfileJobTitles({ term: event?.data?.term || '' })
+				.subscribe((data: { docs: { title: string }[] }) => {
+					this.initJobTitles(data);
+				});
+		}
 	}
 
 	resetForm(): void {
 		this.formGroup.reset();
 		this.formGroup.patchValue({ status: 'Pending' });
 		this.resetFilter.emit();
+	}
+
+	initJobTitles(data: { docs: { title: string }[] }): void {
+		if (data.docs.length) {
+			this.jobTitle = {
+				key: 'job_title',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				label: 'talent_acquisition.job_title',
+				options: data.docs.map((option: { title: string }) => {
+					return {
+						_id: option.title,
+						option: option.title,
+					};
+				}),
+			};
+		}
 	}
 }
