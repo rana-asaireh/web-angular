@@ -15,11 +15,13 @@
 		</ng-template>
 	</hyr-offcanvas-wrapper>
 	<div class="w-100">
-		<hyr-search-input
+		<hyr-page-header-wrapper
 			[canShowFilter]="true"
-			[canShowSearch]="false"
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
 			(filterClicked)="isFilterShown = true"
-		></hyr-search-input>
+		></hyr-page-header-wrapper>
+
 		<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		</div>

@@ -560,7 +560,9 @@
         "set_reminder":"ضبط تذكير",
          "time_to_interview":"باقي وقت للمقابلة",
          "fill_evaluation_toolTip_msg":"يمكنك تعبئة  نموذج التقييم يوم المقابلة.",
-         "upcoming_interviews":"المقابلات القادمة"
-
+         "upcoming_interviews":"المقابلات القادمة",
+        "day_and_time":"اليوم والتاريخ",
+        "interview_location":"مكان المقابلة",
+        "view_job":"عرض الوظيفة"
     }
 }

@@ -9,6 +9,7 @@ export interface OnlineMeeting {
 	passcode: string;
 	created_at: Date;
 	updated_at: Date;
+	type: string;
 }
 
 export interface Response {

@@ -12,11 +12,13 @@ export class MapComponent implements OnInit, OnChanges {
 	@Input() placeToSearchFor = '/';
 	@Input() width = '';
 	@Input() height = '';
+	// Needed to show as a modal on interview page and as a regular component on location page
+	@Input() isModalMode = false;
 	apiKey = environment.googleMapsApiKey;
 	srcUrl: any;
 	errorOcurred = false;
 	iframeElement: HTMLElement | null = null;
-	modalSchema: ModalWrapper = { title: 'others.maps.error_msg', isSubmitButtonShown: false, type: 'info' };
+	modalSchema: ModalWrapper = { title: 'others.interview_location_map', isSubmitButtonShown: false, type: 'info' };
 
 	constructor(private sanitizer: DomSanitizer) {}
 
@@ -24,6 +26,7 @@ export class MapComponent implements OnInit, OnChanges {
 		this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
 			`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 		);
+		this.modalSchema.type = this.isModalMode ? 'submit' : 'info';
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

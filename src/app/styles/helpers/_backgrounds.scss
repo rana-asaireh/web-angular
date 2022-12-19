@@ -23,6 +23,10 @@
 .bg-body {
 	background-color: $gray-100;
 }
-.bg-light-gold {
+
+.bg-purple-100 {
+	background-color: mix(white, $purple, 90);
+}
+.bg-gold-100 {
 	background-color: mix(white, $gold, 90);
 }

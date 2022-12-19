@@ -8,6 +8,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { jobsInterviewsSchema } from '@v2/search/schemas/jobs-interviews-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -76,5 +77,8 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	changePage(event: number): void {
 		this.filtersV2Service.changePage(event);
 		this.loadInterviews(this.filtersV2Service.pagination.page);
+	}
+	reset($event: FormGroup) {
+		this.filtersV2Service.resetFilters($event);
 	}
 }

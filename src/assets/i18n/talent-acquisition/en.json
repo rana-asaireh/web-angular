@@ -577,7 +577,9 @@
         "set_reminder":"Set Rreminder",
         "time_to_interview":"Time To interview",
         "fill_evaluation_toolTip_msg":"You can fill the evaluation form on the day of the interview.",
-        "upcoming_interviews":"Upcoming Interviews"
-
+        "upcoming_interviews":"Upcoming Interviews",
+        "day_and_time":"Day & Time",
+        "interview_location":"Interview Location",
+        "view_job":"View Job"
     }
 }

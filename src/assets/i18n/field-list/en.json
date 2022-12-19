@@ -237,7 +237,7 @@
         "remark": "Remark",
         "job": "Job",
         "upcoming_interviews":"Upcoming Interviews",
-        "scheduled_interviews":"Upcoming Interviews",
+        "scheduled_interviews":"Scheduled Interviews",
         "completed_interviews":"Completed Interviews",
         "cancelled_interviews":"Cancelled Interviews"
     }

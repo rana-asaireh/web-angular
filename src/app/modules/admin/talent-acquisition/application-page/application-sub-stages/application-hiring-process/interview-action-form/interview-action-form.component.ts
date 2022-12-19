@@ -34,7 +34,7 @@ import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TIME_ZONES, URL_REGEX } from '@shared/constants/general';
+import { SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -509,28 +509,28 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/svg/zoom-meet.svg',
+						imageSrc: SVG_PATH.ZOOM,
 					},
 					{
 						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/svg/microsoft-teams.svg',
+						imageSrc: SVG_PATH.MICROSOFT_TEAMS,
 					},
 					{
 						value: MEETING_LINK_TYPES.GOOGLE_MEET,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/svg/google-meet.svg',
+						imageSrc: SVG_PATH.GOOGLE_MEET,
 					},
 					{
 						value: MEETING_LINK_TYPES.WEBEX,
 						label: '',
 						classes: 'mr-2',
 						imageClasses: 'img-sm',
-						imageSrc: 'assets/images/meeting-links-logo/webex-logo.png',
+						imageSrc: SVG_PATH.WEBEX,
 					},
 					{
 						value: MEETING_LINK_TYPES.OTHER,
