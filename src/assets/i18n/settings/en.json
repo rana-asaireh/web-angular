@@ -97,7 +97,14 @@
         "will_start": "Will Start",
         "will_repeat": "ًWill Repeat",
         "every": "Every",
-        "will_run_only": "Will Run Only"
+        "will_run_only": "Will Run Only",
+        "hour/_day/_month":"Hour / Day / Month",
+          "will_start_after": "Will Start After",
+        "will_repeat_every": "ًWill Repeat Every",
+        "repeat":"Repeat",
+        "set_interview_reminder":"Set Interview Reminder",
+        "warning_msg":"When the jobseeker is invited to an interview, the job seeker should after a reminder before time to accept the interview."
+
     },
     "questions_builder": {
         "questions_builder": "Questions Builder"
