@@ -2,6 +2,7 @@
 	<div
 		class="m-2 overflow-x-hidden"
 		[ngClass]="activeStage.name === stage.name ? 'active-stage' : ''"
+		[ngbTooltip]="stage?.translations?.[CURRENT_LANGUAGE]?.name || (stage.name | translate)"
 		*ngFor="let stage of stagesList"
 	>
 		<div [ngClass]="getStageHeadClass(stage.fixed_name || '')" class="stage-head float-right"></div>

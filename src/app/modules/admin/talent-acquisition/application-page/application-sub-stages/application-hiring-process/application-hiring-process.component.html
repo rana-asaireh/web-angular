@@ -95,7 +95,7 @@
 							"
 							type="button"
 							classes="btn-primary mr-md-2"
-							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage.name }"
+							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[LANGUAGE].name || previousStage.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
 						>
@@ -122,7 +122,7 @@
 							"
 							type="button"
 							classes="btn-primary mr-2"
-							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
+							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[LANGUAGE].name || nextStage.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
 						>

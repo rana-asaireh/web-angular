@@ -23,9 +23,9 @@
 					activatePrevious && i <= activeStepIndex ? 'text-white' : '',
 					size === 'lg' ? 'fs-14' : 'fs-13'
 				]"
-				[title]="step.name"
+				[title]="step.translations?.[LANGUAGE]?.name || step.name"
 			>
-				{{ step.translations?.[LANGUAGE]?.name || (step.name | translate) }}
+				{{ step.translations?.[LANGUAGE]?.name || step.name }}
 			</span>
 		</div>
 	</li>
