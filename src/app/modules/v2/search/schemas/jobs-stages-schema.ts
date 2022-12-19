@@ -78,7 +78,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
