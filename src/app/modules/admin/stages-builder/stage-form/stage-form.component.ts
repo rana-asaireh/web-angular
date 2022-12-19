@@ -35,7 +35,7 @@ export class StageFormComponent implements OnInit {
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.stage_name',
+		label: 'settings.stages_builder.en_stage_name',
 		placeholder: 'settings.stages_builder.enter_stage_name',
 		validation: {
 			required: true,
