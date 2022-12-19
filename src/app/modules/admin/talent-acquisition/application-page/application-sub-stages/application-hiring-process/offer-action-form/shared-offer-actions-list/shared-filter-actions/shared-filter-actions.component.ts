@@ -16,7 +16,6 @@ export class SharedFilterActionsComponent implements OnInit {
 	@Input() isSharedProfile = false;
 	formGroup = new FormGroup({});
 	OfferStatus = OFFER_STATUS;
-
 	dateFrom: DynamicInput = {
 		key: 'date_from',
 		type: INPUT_BUILDER_TYPES.DATE,
@@ -40,12 +39,12 @@ export class SharedFilterActionsComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'status',
 		options: Object.entries(this.OfferStatus)
-			.filter((_, val) => {
-				return val !== this.OfferStatus.WAITING;
+			.filter((_: [string, number], value: number) => {
+				return value !== this.OfferStatus.WAITING;
 			})
-			.map(([key, val]) => {
+			.map(([key, value]: [string, number]) => {
 				return {
-					_id: `${val}`,
+					_id: `${value}`,
 					option: key.toLowerCase(),
 				};
 			}),

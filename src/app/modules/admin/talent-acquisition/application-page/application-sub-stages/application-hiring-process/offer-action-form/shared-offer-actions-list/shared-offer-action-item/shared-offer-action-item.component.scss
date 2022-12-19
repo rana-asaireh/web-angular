@@ -1,6 +1,6 @@
 @import 'src/app/styles/variables';
 .grey-border {
-	border-bottom: 0px;
+	border-bottom: 0;
 	border-left: 1px solid $border-color;
 	border-right: 1px solid $border-color;
 }
@@ -9,8 +9,8 @@
 	.grey-border {
 		border-bottom: 1px solid $border-color;
 		border-top: 1px solid $border-color;
-		border-left: 0px;
-		border-right: 0px;
+		border-left: 0;
+		border-right: 0;
 	}
 }
 

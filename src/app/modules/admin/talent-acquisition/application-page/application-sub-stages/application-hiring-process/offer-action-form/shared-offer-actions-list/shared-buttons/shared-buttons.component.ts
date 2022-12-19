@@ -27,9 +27,10 @@ export class SharedButtonsComponent implements OnInit {
 	@Input() isSharedProfile = false;
 	@Input() canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
+
 	constructor(
 		private router: Router,
-		private talentAcquistionService: TalentAcquisitionService,
+		private talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private currentUserService: CurrentUserService,
@@ -38,10 +39,10 @@ export class SharedButtonsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadPermissions();
+		this.initRoles();
 	}
 
-	loadPermissions(): void {
+	initRoles(): void {
 		this.canViewEvaluationForms =
 			this.canViewEvaluationForms &&
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_OFFER_VIEW_EVALUATION_FORMS);
@@ -70,8 +71,8 @@ export class SharedButtonsComponent implements OnInit {
 
 	viewEvaluationForms(jobApplication: string): void {
 		combineLatest([
-			this.talentAcquistionService.getInterviews({ view_all: true }, jobApplication),
-			this.talentAcquistionService.getApplicationById(jobApplication),
+			this.talentAcquisitionService.getInterviews({ view_all: true }, jobApplication),
+			this.talentAcquisitionService.getApplicationById(jobApplication),
 		]).subscribe(([interviewsData, application]) => {
 			const interviews = this.processFilterService.parseResponse({ data: interviewsData, page: 1 }).responseData
 				.docs as InterviewGETModel[];
@@ -80,10 +81,10 @@ export class SharedButtonsComponent implements OnInit {
 	}
 
 	viewUploadedDocuments(jobApplication: string): void {
-		this.talentAcquistionService
+		this.talentAcquisitionService
 			.getApplicationDocuments(jobApplication)
 			.subscribe((documents: ApplicantDocument[]) => {
-				this.talentAcquistionService.openApplicantDocumentsService(documents);
+				this.talentAcquisitionService.openApplicantDocumentsService(documents);
 			});
 	}
 }

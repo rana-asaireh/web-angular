@@ -557,6 +557,7 @@
         "view_profile":"View Profile",
         "moved_to_offer_date":"Moved To Offer Stage Date",
         "moved_to_profile_date":"Moved To Profile Stage Date",
+        "stage_name" : "Stage Name",
         "action_date" : "Action Date",
         "skipped" : "Skipped",
         "generated_offer_date":"Generated Offer Date",
