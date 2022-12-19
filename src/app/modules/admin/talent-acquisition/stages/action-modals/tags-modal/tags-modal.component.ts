@@ -59,4 +59,18 @@ export class TagsModalComponent implements OnInit {
 			this.formGroup.addControl('tags', this.inputsGeneratorService.generateFormControl(this.tags));
 		});
 	}
+
+	autoTagsSearch(event: any): void {
+		this.tagsService.get({ name: event?.data?.term }).subscribe(data => {
+			if (this.tags?.options) {
+				this.tags.options = data.map((tag: Tag) => {
+					return {
+						_id: tag._id,
+						key: tag.name,
+						value: tag.name,
+					};
+				});
+			}
+		});
+	}
 }
