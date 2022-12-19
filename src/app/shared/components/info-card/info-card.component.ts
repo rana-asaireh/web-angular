@@ -1,17 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
 	selector: 'hyr-info-card',
 	templateUrl: './info-card.component.html',
 	styleUrls: ['./info-card.component.scss'],
 })
-export class InfoCardComponent implements OnInit {
+export class InfoCardComponent {
 	@Input() icon = '';
 	@Input() title = '';
 	@Input() count = 0;
 	@Input() classes = '';
-
-	constructor() {}
-
-	ngOnInit(): void {}
 }

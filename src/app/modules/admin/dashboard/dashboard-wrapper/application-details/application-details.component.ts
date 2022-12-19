@@ -3,18 +3,10 @@ import { FormGroup } from '@angular/forms';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import {
-	ApplicationDetails,
-	ApplicationDetailsList,
-	DashboardDataModel,
-	StageCount,
-} from '@shared/models/dashboard-data.model';
+import { ApplicationDetailsList, DashboardDataModel, StageCount } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { AgePipe } from '@shared/pipes/age.pipe';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
 import { DashboardService } from '../../service/dashboard.service';
 
@@ -26,9 +18,9 @@ import { DashboardService } from '../../service/dashboard.service';
 export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	@Input() analytics!: DashboardDataModel;
 	@Input() dashboardFormGroup!: FormGroup;
+	@Input() websiteSettings!: WebsiteSettings;
 	modal?: NgbModalRef;
 	pagination = getPaginationInitials();
-	websiteSettings!: WebsiteSettings;
 	formGroup: FormGroup = new FormGroup({});
 	stageTemplateInput: DynamicInput = {
 		key: 'stage_template',
@@ -41,33 +33,24 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	};
 	stagesCount: StageCount[] = [];
 
-	constructor(
-		private dashboardService: DashboardService,
-		private websiteSettingsService: WebsiteSettingsService,
-		private stagesBuilderService: StagesBuilderService,
-		private agePipe: AgePipe,
-		private currentUserService: CurrentUserService,
-	) {}
+	constructor(private dashboardService: DashboardService, private stagesBuilderService: StagesBuilderService) {}
 
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
+		this.loadData();
+	}
+
+	loadData(): void {
+		if (this.websiteSettings.stage_templates_enabled) {
+			this.loadStageTemplates();
+		} else {
+			this.loadStagesCount();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.analytics.currentValue) {
-			this.loadData();
+			this.loadStagesCount();
 		}
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-			if (!this.websiteSettings.stage_templates_enabled) {
-				this.loadData();
-			} else {
-				this.loadStageTemplates();
-			}
-		});
 	}
 
 	loadStageTemplates(searchText = ''): void {
@@ -92,7 +75,7 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 		this.loadStageTemplates('');
 	}
 
-	loadData(): void {
+	loadStagesCount(): void {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.dashboardService
 			.getStagesCount(
@@ -122,32 +105,9 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
 			.subscribe((data: ApplicationDetailsList) => {
 				if (this.modal) {
-					const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
-					this.modal.componentInstance.rows = data.docs.map((applicant: ApplicationDetails) => {
-						return [
-							applicant.jobseeker.job_seeker_sequential_id,
-							applicant.jobseeker.full_name,
-							applicant.jobseeker.email,
-							applicant.jobseeker.years_of_experience,
-							applicant.nationality?.[currentLang]?.job_post,
-							applicant.gender?.[currentLang]?.job_post,
-							applicant.jobseeker.date_of_birth
-								? this.agePipe.transform(applicant.jobseeker.date_of_birth + '')
-								: '',
-							applicant.jobseeker.mobile_number,
-							applicant.highest_education?.[currentLang]?.job_post,
-							applicant.job_title,
-							{
-								isButton: true,
-								icon: 'visibility',
-								clicked: () => {
-									window.open(
-										`/admin/talent-acquisition/candidate-search/profile/${applicant.jobseeker._id}`,
-									);
-								},
-							},
-						];
-					});
+					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
+						data.docs,
+					);
 					this.pagination.page = data.page;
 					this.pagination.collectionSize = data.totalDocs;
 					this.pagination.pageSize = data.limit;

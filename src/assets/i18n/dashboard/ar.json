@@ -109,7 +109,7 @@
         "ref_number": "الرقم المرجعي",
         "candidate_name": "إسم المرشح",
         "candidate_email": "ايميل المرشح",
-        "years_of_expierence": "سنوات الخبرة",
+        "years_of_experience": "سنوات الخبرة",
         "nationality": "الجنسية",
         "gender": "الجنس",
         "age": "العمر",
@@ -117,6 +117,7 @@
         "highest_education": "أعلى تعليم",
         "transfer_applications": "الطلبات المحولة",
         "search_by_email": "البحث بالايميل",
-        "search_by_job_title":"البحث بعنوان الوظيفة"
+        "search_by_job_title":"البحث بعنوان الوظيفة",
+        "no_records_found": "لا يوجد بيانات"
     }
 }

@@ -11,6 +11,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobDetailsComponent } from './dashboard-wrapper/job-details/job-details.component';
 import { ApplicationDetailsComponent } from './dashboard-wrapper/application-details/application-details.component';
 import { AgePipe } from '@shared/pipes/age.pipe';
+import { DashboardService } from './service/dashboard.service';
 
 @NgModule({
 	declarations: [
@@ -28,6 +29,6 @@ import { AgePipe } from '@shared/pipes/age.pipe';
 		AnalyticsModule,
 		NgbTooltipModule,
 	],
-	providers: [AgePipe],
+	providers: [AgePipe, DashboardService],
 })
 export class DashboardModule {}

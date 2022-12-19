@@ -188,10 +188,11 @@ const components = [
 	AddCategoryFormComponent,
 	ConvertScorePipe,
 	InfoCardComponent,
+	DashboardModalComponent,
 ];
 
 @NgModule({
-	declarations: [components, DashboardModalComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

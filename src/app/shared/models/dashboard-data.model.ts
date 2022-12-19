@@ -120,3 +120,18 @@ export interface ApplicationDetailsList {
 	totalDocs: number;
 	limit: number;
 }
+
+export interface DashboardTableColumn {
+	header: string;
+	key: string;
+}
+
+export interface DashboardTableRow {
+	[key: string]: string | number | DashboardTableButton;
+}
+
+export interface DashboardTableButton {
+	isButton: boolean;
+	icon: string;
+	clicked: () => void;
+}

@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DashboardTableColumn } from '@shared/models/dashboard-data.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -13,7 +14,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class DashboardModalComponent implements OnInit {
 	@Input() title = '';
 	@Input() searchLabel = '';
-	@Input() columns = [];
+	@Input() columns: DashboardTableColumn[] = [];
+	// the rows are type of DashboardTableRow, used any to prevent compilation error
 	@Input() rows: any[] = [];
 	@Input() pagination = getPaginationInitials();
 	@Output() pageChanged: EventEmitter<number> = new EventEmitter();

@@ -1,4 +1,4 @@
-<div class="page-head flex-row">
+<div class="page-head flex-row rounded-top">
 	{{ title | translate }}
 	<div class="d-flex align-items-center">
 		<hyr-dynamic-input-painter
@@ -11,28 +11,30 @@
 	</div>
 </div>
 <div class="p-3">
-	<table class="w-100">
-		<thead class="w-100 border-bottom border-primary">
+	<table class="w-100 table">
+		<thead>
 			<tr>
-				<th *ngFor="let column of columns" class="column-header text-center p-3 text-headings fs-12">
-					{{ column | translate }}
+				<th *ngFor="let column of columns" class="text-center p-3 text-headings fs-12">
+					{{ column.header | translate }}
 				</th>
 			</tr>
 		</thead>
 		<tbody>
-			<tr *ngFor="let currentRowArray of rows">
-				<td class="p-3 text-center fs-12" *ngFor="let row of currentRowArray">
-					<span *ngIf="!row?.isButton"> {{ row }}</span>
+			<tr *ngFor="let row of rows">
+				<td class="text-center fs-12 p-2 align-middle" *ngFor="let column of columns">
+					<span *ngIf="!row[column.key]?.isButton"> {{ row[column.key] }}</span>
 					<hyr-button
-						*ngIf="row?.isButton"
+						*ngIf="row[column.key]?.isButton"
 						classes="border btn-sm"
-						[icon]="row.icon"
-						(clicked)="row.clicked()"
+						[icon]="row[column.key].icon"
+						(clicked)="row[column.key].clicked()"
 					></hyr-button>
 				</td>
 			</tr>
 			<tr *ngIf="!rows.length">
-				<td class="p-3 text-center" [attr.colspan]="columns.length">No Records Found</td>
+				<td class="p-3 text-center" [attr.colspan]="columns.length">
+					{{ 'dashboard.no_records_found' | translate }}
+				</td>
 			</tr>
 		</tbody>
 	</table>
