@@ -82,7 +82,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
-	@Input() nominatedCandidatesCVsUploaded!: boolean[];
+	@Input() nominatedCandidatesCVsUploaded: boolean[] = [];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() jobHiringManagers: HiringManager[] | undefined;
@@ -465,6 +465,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'yearsOfExperience',
 			groupLabel: 'years_of_experience',
 			groupClasses: 'col-md-3 mb-3',
 			children: [
@@ -508,6 +509,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'monthly_salary_range',
 			groupLabel: 'monthly_salary_range',
 			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
@@ -537,6 +539,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-3',
 		},
 		{
+			key: 'joining_date',
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isJoiningDateVisible',
@@ -784,6 +787,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectionCriteria: JobPostField[] = [
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
@@ -791,6 +795,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
@@ -798,6 +803,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'yearsOfExperience',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
@@ -805,6 +811,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
@@ -812,6 +819,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
@@ -819,6 +827,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
@@ -826,6 +835,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,
@@ -833,6 +843,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
 				hideTopLabel: true,
@@ -840,6 +851,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
 				hideTopLabel: true,
@@ -847,7 +859,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'sector',
+			key: 'criteriaSector',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'functionalArea',
+			key: 'criteriaFunctionArea',
 			configs: {
 				hideTopLabel: true,
 			},
@@ -2967,6 +2996,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				year: date.getFullYear(),
 			};
 		}
+	}
+
+	canShowCriteria(dependentFormKey: string): boolean {
+		const fieldValue =
+			this.form.get(dependentFormKey)?.value ||
+			this.form.get(dependentFormKey + 'From')?.value ||
+			this.form.get(dependentFormKey + 'To')?.value;
+		if (Array.isArray(fieldValue) && !fieldValue.length) {
+			return false;
+		}
+		return dependentFormKey && fieldValue;
 	}
 
 	targetedOrgStructureSearch($event: SearchEvent): void {

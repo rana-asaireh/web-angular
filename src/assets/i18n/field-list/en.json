@@ -1,6 +1,10 @@
 {
     "fields_list": {
         "education_grading_system_range": "Grading System Range",
+        "candidate_type": "Candidate Type",
+        "internal": "Internal",
+        "external": "External",
+        "org_structure_levels": "Org Structure Levels",
         "no_data": "There is no data",
         "performance_measurement_from": "Performance Measurement From",
         "performance_measurement_to": "Performance Measurement To",

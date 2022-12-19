@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "criteriaSector": "معيار القطاع",
+        "criteriaFunctionArea": "معيار المجال الوظيفي",
         "org_structure_unit" : "وحدة الهيكل التنظيمي",
         "job_name" : "اسم الوظيفة",
         "job_org_str_name" : "اسم الهيكل التنظيمي للوظيفة",
