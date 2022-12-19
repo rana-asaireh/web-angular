@@ -24,10 +24,10 @@
 					>{{ application.recruiter?.join(',') }}</span
 				>
 			</div>
-			<div class="d-flex flex-md-column py-2">
+			<div class="d-flex flex-md-column py-2" *ngIf="application.shared_status?.shared_at">
 				<span class="text-headings">{{ 'talent_acquisition.moved_to_profile_date' | translate }} </span>
 				<span class="ml-2 ml-md-0">{{
-					application.shared_status?.last_shared_at | localizedDate: 'd MMM, y h:mm:ss a'
+					application.shared_status?.shared_at | localizedDate: 'd MMM, y h:mm:ss a'
 				}}</span>
 			</div>
 		</div>
@@ -41,10 +41,7 @@
 					{{ 'talent_acquisition.rejected' | translate }}
 				</span>
 			</div>
-			<div
-				class="d-flex align-items-center pl-1 justify-content-end"
-				*ngIf="application.shared_status?.accepted === true"
-			>
+			<div class="d-flex align-items-center pl-1 justify-content-end" *ngIf="application.shared_status?.accepted">
 				<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
 				<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
 			</div>
@@ -82,7 +79,12 @@
 			</div>
 			<div
 				class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"
-				*ngIf="shared.length <= 1 && isActionButtonsShown && !actionSubmitted"
+				*ngIf="
+					shared.length <= 1 &&
+					isActionButtonsShown &&
+					!actionSubmitted &&
+					application.shared_status?.accepted === undefined
+				"
 			>
 				<hyr-button
 					*ngIf="websiteSettings?.must_view_profile_before_action"

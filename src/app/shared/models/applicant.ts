@@ -201,7 +201,7 @@ export interface Applicant {
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
 	org_structure?: string;
 	recruiter?: string[];
-	shared_status?: { accepted?: boolean; last_shared_at: Date; at?: Date };
+	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: string };
 }
 
 export interface UploadedBy {
