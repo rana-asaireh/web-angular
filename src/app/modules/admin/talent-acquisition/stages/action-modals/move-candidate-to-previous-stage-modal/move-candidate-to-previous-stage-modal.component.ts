@@ -25,7 +25,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	warningMessage = '';
 	previousStage!: Stage;
 	isLoading = false;
-	LANGUAGE = '';
+	cuurentLanguage = '';
 
 	constructor(
 		private translateService: TranslateService,
@@ -42,7 +42,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	getPreviousStage(): void {
 		let currentStageIndex = -1;
-		this.LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.applicantData) {
 			currentStageIndex = this.jobDetails.stages_clone.findIndex(
 				stage => stage._id === this.applicantData.current_stage.stage._id,
@@ -60,10 +60,10 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
-			next_stage: this.previousStage?.translations?.[this.LANGUAGE].name || this.previousStage.name,
+			next_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
-			next_stage: this.previousStage?.translations?.[this.LANGUAGE].name || this.previousStage.name,
+			next_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
 		});
 		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');
 	}

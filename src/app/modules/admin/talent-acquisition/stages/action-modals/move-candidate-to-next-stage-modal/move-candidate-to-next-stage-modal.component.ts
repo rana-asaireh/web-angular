@@ -33,7 +33,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
-	LANGUAGE = '';
+	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -48,7 +48,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		let cuurentStageIndex = -1;
-		this.LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.applicantData) {
 			cuurentStageIndex = this.jobDetails.stages_clone.findIndex(
 				stage => stage._id === this.applicantData.current_stage.stage._id,
@@ -89,10 +89,10 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
-			next_stage: this.nextStage?.translations?.[this.LANGUAGE].name || this.nextStage.name,
+			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_body', {
-			next_stage: this.nextStage?.translations?.[this.LANGUAGE].name || this.nextStage.name,
+			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
 	}
 

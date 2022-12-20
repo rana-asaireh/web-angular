@@ -106,7 +106,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	activeAssessment?: AssessmentSubmission;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
-	LANGUAGE = '';
+	cuurentLanguage = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -138,7 +138,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			this.previousStage = this.getPreviousStage(this.application, this.stages);
