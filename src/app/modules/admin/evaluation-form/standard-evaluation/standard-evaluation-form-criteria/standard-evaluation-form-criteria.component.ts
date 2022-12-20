@@ -1,12 +1,15 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -20,14 +23,17 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() index = 0;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
+	@Input() canSkipQuestion!: boolean;
+	@Input() evaluationFormScore!: number;
 	@Output() criterionValueChanged = new EventEmitter<any>();
 	@Output() freeQuestionNameChanged = new EventEmitter<any>();
 	isFreeQuestion = false;
+	criterionSkipValue!: DynamicInput;
 	criterionValue!: InputBase<string | boolean>;
 	criterionName!: InputBase<string>;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(private inputsGeneratorService: InputsGeneratorService, private convertScore: ConvertScorePipe) {}
 
 	ngOnInit(): void {
 		this.isFreeQuestion = this.criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
@@ -35,6 +41,20 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			this.addCriterionNameToForm();
 		}
 		this.addCriteriaValueToForm();
+		this.addCriteriaSkipToForm();
+	}
+
+	addCriteriaSkipToForm(): void {
+		const inputKey = this.criterion?._id + 'skip';
+		this.criterionSkipValue = {
+			key: inputKey,
+			label: 'settings.evaluation_form.skip',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				isReadOnly: this.isPreview,
+				hideTopLabel: true,
+			},
+		};
 	}
 
 	addCriteriaValueToForm(): void {
@@ -49,17 +69,17 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
 			},
-			validation: { required: !this.isFreeQuestion },
+			validation: { required: !this.criterion?.not_calculated },
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criterionValue));
 	}
 
 	addCriterionNameToForm(): void {
-		this.criterionName = new TextBox({
+		this.criterionName = new TextArea({
 			key: 'display_name',
 			label: '',
 			validation: {
-				required: !this.isFreeQuestion,
+				required: !this.criterion?.not_calculated,
 			},
 			config: {
 				hideTopLabel: true,
@@ -77,11 +97,15 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	}
 
 	criterionValueUpdated(event: any): void {
-		if (this.isFreeQuestion) {
-			this.form.get(this.criterionName.key)?.setValidators(Validators.required);
-			this.form.get(this.criterionName.key)?.updateValueAndValidity();
+		if (this.isFreeQuestion && this.criterionName) {
+			this.form.get(this.criterionName?.key)?.setValidators(Validators.required);
+			this.form.get(this.criterionName?.key)?.updateValueAndValidity();
 		}
-		this.criterionValueChanged.emit({ criterion: this.criterion, value: event.value });
+		this.criterionValueChanged.emit({
+			criterion: this.criterion,
+			value: event.value,
+			not_calculated: !!this.form.get(this.criterion._id + 'skip')?.value,
+		});
 	}
 
 	getValues(type: string): any[] {
@@ -95,7 +119,10 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			values = this.markingCriteria.map(markingCriterion => {
 				return {
 					value: markingCriterion.value,
-					label: `${markingCriterion.value}% ` + markingCriterion.name,
+					label:
+						this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
+						(this.evaluationFormScore === 100 ? ' % ' : ' ') +
+						markingCriterion.name,
 				};
 			});
 		}
@@ -104,14 +131,22 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 
 	criterionNameChanged(event: any): void {
 		if (this.isFreeQuestion) {
-			if (event.control.value) {
-				this.form.get(this.criterionValue.key)?.setValidators(Validators.required);
-				this.form.get(this.criterionValue.key)?.updateValueAndValidity();
-			} else {
-				this.form.get(this.criterionValue.key)?.clearValidators();
-				this.form.get(this.criterionValue.key)?.updateValueAndValidity();
-			}
 			this.freeQuestionNameChanged.emit({ id: this.criterion?._id, value: event.control.value });
 		}
+	}
+
+	skipCheckboxUpdated(event: any): void {
+		const displayNameForm = this.form.get('display_name_' + this.criterion._id);
+		const valueForm = this.form.get(this.criterion._id);
+		!event.event?.control?.value
+			? (displayNameForm?.setValidators(Validators.required), valueForm?.setValidators(Validators.required))
+			: (displayNameForm?.clearValidators(), valueForm?.clearValidators());
+
+		this.form.get(this.criterion._id)?.updateValueAndValidity();
+		this.criterionValueChanged.emit({
+			criterion: this.criterion,
+			value: this.form.get(this.criterion._id)?.value || 0,
+			not_calculated: !!event.event.control.value,
+		});
 	}
 }

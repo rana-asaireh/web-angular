@@ -27,7 +27,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
-import { SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	SERVICE_PROVIDER_GROUPS,
+	TOAST_DEFAULT_DELAY,
+	URL_REGEX,
+} from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 @Component({
@@ -38,6 +43,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	meetingSetting: OnlineMeetingOption | object = {};
+	showEnableLineScoreEvaluationForm!: boolean;
 	socialMediaFormGroupValue: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -225,21 +231,10 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 9, key: 'criteriaApplicantNationality', value: 'criteriaApplicantNationality' },
 			{ id: 10, key: 'date_of_birth', value: 'date_of_birth' },
 			{ id: 11, key: 'marital_status', value: 'marital_status' },
+			{ id: 12, key: 'drivingLicense', value: 'drivingLicense' },
 		],
 	});
-	msTeamsEnabled: DynamicInput = {
-		key: 'msteams_enabled',
-		label: 'technical_settings.microsoft_teams.enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		validations: {
-			exists: true,
-		},
-		config: {
-			isSwitch: true,
-			switchSize: 'sm',
-			hideTopLabel: true,
-		},
-	};
+
 	showRoutingDocs: DynamicInput = {
 		key: 'show_routing_docs',
 		label: 'technical_settings.show_routing_docs',
@@ -251,14 +246,6 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	msTeamsApiLink: DynamicInput = {
-		key: 'msteams_api_link',
-		label: 'technical_settings.microsoft_teams.api_link',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
 	currencyExchangeServiceUrl: DynamicInput = {
 		key: 'currency_exchange_url',
 		label: 'technical_settings.currency_exchange_url',
@@ -267,14 +254,7 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
-	msTeamsClientId: DynamicInput = {
-		key: 'msteams_client_id',
-		label: 'technical_settings.microsoft_teams.client_id',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
+
 	addJob: DynamicInput = {
 		key: 'add_job',
 		label: 'technical_settings.add_job',
@@ -430,6 +410,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	stageTemplatesEnabled: DynamicInput = {
+		key: 'stage_templates_enabled',
+		label: 'technical_settings.stage_templates_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	canSeeAllUploadedDocuments = new Checkbox({
 		key: 'show_candidate_document',
@@ -454,6 +445,17 @@ export class SettingsFormComponent implements OnInit {
 	interviewEvaluationApprovalEnabled: DynamicInput = {
 		key: 'interview_evaluation_approval_enabled',
 		label: 'technical_settings.interview_evaluation_approval_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	canFillEvaluationBeforeTime: DynamicInput = {
+		key: 'can_fill_evaluation_before_time',
+		label: 'technical_settings.can_fill_evaluation_before_time',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -526,6 +528,158 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',
+		},
+	};
+	defaultNumberOfVacancies: DynamicInput = {
+		key: 'number_of_vacancies',
+		label: 'technical_settings.default_number_of_vacancies',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+		},
+		validations: {
+			isFloat: true,
+			min: 1,
+		},
+	};
+	editJobOnPublish: DynamicInput = {
+		key: 'edit_job_on_publish',
+		label: 'technical_settings.edit_job_on_publish',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	enableVisibilityOfContractType: DynamicInput = {
+		key: 'enable_contract_type',
+		label: 'technical_settings.enable_visibility_of_contract_type',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	uncheckNotifyCandidateCheckBox: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'technical_settings.uncheck_notify_candidate_checkbox',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	enableEditJobRequestForHiringManager: DynamicInput = {
+		key: 'edit_job_on_request',
+		label: 'technical_settings.edit_job_on_request',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	enableCommentOnJobRequestForHiringManager: DynamicInput = {
+		key: 'comment_on_request_job',
+		label: 'technical_settings.comment_on_request_job',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	NationalIdLength: DynamicInput = {
+		key: 'national_id_length',
+		label: 'technical_settings.national_id_length',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			isFloat: true,
+			min: 1,
+			max: 50,
+		},
+	};
+	allowSkipEvaluationQuestion: DynamicInput = {
+		key: 'allow_skip_evaluation_question',
+		label: 'technical_settings.enable_skip_evaluation_question',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	enableFivePointsEvaluationQuestionFields: DynamicInput = {
+		key: 'enable_line_score_evaluation_form',
+		label: 'technical_settings.line_score_from_5_points',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	mustViewProfileBeforeAction: DynamicInput = {
+		key: 'must_view_profile_before_action',
+		label: 'technical_settings.must_view_profile_before_action',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	matchingScoreEnabled: DynamicInput = {
+		key: 'matching_score_enabled',
+		label: 'technical_settings.matching_score_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	connectOrgStructureWithJobTemplate: DynamicInput = {
+		key: 'connect_org_structure_with_job_template',
+		label: 'technical_settings.connect_org_structure_with_job_template',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	numberOfDecimalsDigitsForBenefits: DynamicInput = {
+		key: 'number_of_decimals_digits_for_benefits',
+		label: 'technical_settings.number_of_decimals_digits_for_benefits',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			classes: 'mb-2',
+		},
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+			max: 50,
 		},
 	};
 
@@ -643,6 +797,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.zoom_enabled = !!websiteSettings.zoom_settings?.enabled;
+			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
+			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
+			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
@@ -664,18 +822,39 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
+			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
+			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
 			formValue.enable_salary_range = websiteSettings.enable_salary_range;
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
+			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
+			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
+			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
+			formValue.enable_contract_type = websiteSettings.enable_contract_type;
+			formValue.notify_candidate = websiteSettings.notify_candidate;
+			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
+			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
+			formValue.must_view_profile_before_action = websiteSettings.must_view_profile_before_action;
+			formValue.enable_line_score_evaluation_form = websiteSettings.enable_line_score_evaluation_form;
+			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
+			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
+			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
+			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
+			this.numberOfDecimalsDigitsForBenefits.answer = [
+				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
+			];
+			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
 			}
+			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
@@ -819,6 +998,10 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
+				zoom_enabled: this.formGroup.value.zoom_enabled,
+				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
+				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
+				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
 				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.head_scripts && {
 					head_scripts: this.formGroup.value.head_scripts,
@@ -845,12 +1028,35 @@ export class SettingsFormComponent implements OnInit {
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
-				evaluation_form_score: this.formGroup.value.evaluation_form_score,
+				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
+				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
+				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
 				show_org_structure_unit: this.formGroup.value.show_org_structure_unit,
+				notify_candidate: this.formGroup.value.notify_candidate,
+				enable_contract_type: this.formGroup.value.enable_contract_type,
+				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
+				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
+					? !!this.formGroup.value.enable_line_score_evaluation_form
+					: false,
+				...(!!this.formGroup.value.number_of_vacancies && {
+					number_of_vacancies: this.formGroup.value.number_of_vacancies,
+				}),
+				comment_on_request_job: this.formGroup.value.comment_on_request_job,
+				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
+				matching_score_enabled: this.formGroup.value.matching_score_enabled,
+				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
+				edit_job_on_request: this.formGroup.value.edit_job_on_request,
+				...(!!this.formGroup.value.national_id_length && {
+					national_id_length: this.formGroup.value.national_id_length,
+				}),
+				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
+					? this.formGroup.value.number_of_decimals_digits_for_benefits
+					: 2,
+				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -944,17 +1150,6 @@ export class SettingsFormComponent implements OnInit {
 				this.jobPostSector,
 			) as any;
 		}
-		this.msTeamsEnabledChanged(websiteSettings.msteams_settings?.enabled);
-	}
-
-	msTeamsEnabledChanged(value: boolean): void {
-		if (value) {
-			this.formGroup.get(this.msTeamsApiLink.key)?.enable();
-			this.formGroup.get(this.msTeamsClientId.key)?.enable();
-		} else {
-			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
-			this.formGroup.get(this.msTeamsClientId.key)?.disable();
-		}
 	}
 
 	assignCurrencyExchangeSettings(currencyExchangeService: ActiveService): void {
@@ -976,5 +1171,9 @@ export class SettingsFormComponent implements OnInit {
 			delete this.meetingSetting[$event.key];
 		}
 		this.isMeetingFormValid = $event.valid;
+	}
+
+	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
+		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
 	}
 }

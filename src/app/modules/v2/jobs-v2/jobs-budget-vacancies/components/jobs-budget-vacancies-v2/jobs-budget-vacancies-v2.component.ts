@@ -1,0 +1,267 @@
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { OrgStructure } from '@shared/models/org-structure';
+import { FormGroup } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TranslateService } from '@ngx-translate/core';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { jobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { isNotNullable } from '@shared/utilities/object';
+
+@Component({
+	selector: 'hyr-jobs-budget-vacancies-v2',
+	templateUrl: './jobs-budget-vacancies-v2.component.html',
+	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
+})
+export class JobsBudgetVacanciesV2Component implements OnInit {
+	userOrgStructures: OrgStructure[] = [];
+	websiteSettings!: WebsiteSettings;
+	jobPostList: any = {};
+	form: FormGroup = new FormGroup({});
+	postsFormGroup: FormGroup = new FormGroup({});
+	orgStructDropdown: any;
+	selectedOrgStructId = '';
+	received = false;
+	params = {};
+	selectedJobs: string[] = [];
+	selectAllJobs = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	casAssignRecruiterJobsCount = 0;
+	searchData!: ElasticResponse;
+	withDynamicFilter = false;
+	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
+	type = JOBS_TABS.BUDGETED_VACANCIES;
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private translate: TranslateService,
+		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		private activatedRoute: ActivatedRoute,
+		public filtersV2Service: FiltersV2Service,
+		private modalService: NgbModal,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private orgStructureService: OrgStructureService,
+	) {}
+
+	ngOnInit(): void {
+		this.loadOrganizationStructures();
+		this.activatedRoute.queryParams.subscribe(_ => {
+			this.loadPosts();
+		});
+
+		this.getWebsiteSettings();
+		this.initRoles();
+		scrollTo({ top: 0 });
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
+	}
+
+	loadOrganizationStructures(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
+			this.userOrgStructures = data;
+			this.initUserOrgStructuresDropdown();
+		});
+	}
+
+	reset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadPosts();
+		}
+	}
+
+	initRoles(): void {
+		this.canCreate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canUpdate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canDelete =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+	}
+
+	initUserOrgStructuresDropdown(): void {
+		this.orgStructDropdown = new Dropdown({
+			key: JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
+			label: 'man_power_plan.org_structure',
+			options: this.userOrgStructures.map((value: any, index: any) => {
+				return {
+					id: index,
+					key: value._id,
+					value: value.name,
+				};
+			}),
+		});
+		this.form.addControl(
+			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
+			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
+		);
+		this.ref.detectChanges();
+	}
+
+	loadPosts(): void {
+		this.params = {
+			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
+			...this.activatedRoute?.snapshot?.queryParams,
+			planned: true,
+		};
+		this.jobSeekerJobsService
+			.getPublicJobsList({
+				...this.params,
+				page: this.filtersV2Service.pagination.page,
+				sort: JOB_POST_GENERAL.CREATED_AT,
+			})
+			.subscribe((data: any) => {
+				this.searchData = data;
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
+				if (this.selectAllJobs) {
+					this.setAllSelected();
+				}
+				this.filtersV2Service.setPagination(
+					this.filtersV2Service.pagination?.page,
+					data?.hits?.total?.value,
+					this.filtersV2Service.pagination.pageSize,
+				);
+			});
+	}
+
+	setAllSelected(): void {
+		// set all jobs with status Request pending as selected by default if use click on select all pages
+		this.jobPostList?.docs
+			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			.map((job: JobPost) => (job.jobSelected = true));
+	}
+
+	changePage(event: number): void {
+		this.filtersV2Service.changePage(event);
+		this.loadPosts();
+	}
+
+	orgStructureChange(event: any): void {
+		this.params = [];
+		if (event.id === undefined) {
+			this.selectedOrgStructId = '';
+			this.loadPosts();
+			return;
+		}
+		this.selectedOrgStructId = event.id;
+		this.loadPosts();
+	}
+
+	resetFormData(): void {
+		this.params = [];
+		this.filtersV2Service.pagination.page = 1;
+		this.selectAllJobs = false;
+	}
+
+	addBudgetedVacancies(): void {
+		this.router.navigate(['admin/man-power-plan/add-vacancy']);
+	}
+
+	openJobPostSubmit(id: string, requestJob: boolean = false): void {
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
+			queryParams: { requestJob: String(!!requestJob) },
+		});
+	}
+
+	deleteJobPostItem(jobPostId: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.delete_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.delete_job_post_confirmation_body',
+		);
+		modalReference.result.then(
+			() => {
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
+					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.loadPosts();
+				});
+			},
+			() => {},
+		);
+	}
+
+	jobPostUpdated(): void {
+		this.loadPosts();
+	}
+
+	jobPostSelectionUpdated(id: string): void {
+		if (this.selectAllJobs) {
+			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
+			id = 'EX-' + id;
+		}
+		const index = this.selectedJobs.indexOf(id);
+		if (index === -1) {
+			this.selectedJobs.push(id);
+		} else {
+			this.selectedJobs.splice(index, 1);
+		}
+		// to force onchange in selection component, we need to change ref
+		this.selectedJobs = [...this.selectedJobs];
+	}
+
+	onSelectAllPages(): void {
+		this.selectAllJobs = !this.selectAllJobs;
+		this.selectedJobs = [];
+		this.setAllSelected();
+	}
+
+	onSelectFirstPage(event: boolean): void {
+		this.selectAllJobs = false;
+		this.casAssignRecruiterJobsCount = 0;
+		this.selectedJobs = [];
+		this.jobPostList.docs.forEach((job: JobPost) => {
+			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
+					this.casAssignRecruiterJobsCount++;
+				}
+				job.jobSelected = event;
+				this.selectedJobs.push(job._id);
+			} else {
+				job.jobSelected = false;
+			}
+		});
+		if (!event) {
+			this.selectedJobs = [];
+		}
+	}
+}

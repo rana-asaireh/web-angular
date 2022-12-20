@@ -11,7 +11,6 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	@Input() step = 1;
 	@Input() min: undefined | number = 0;
 	@Input() max: undefined | number = 10000;
-	@Input() showPlusOnMax = false;
 	@Input() fromValue: number | undefined;
 	@Input() toValue: number | undefined;
 	@Input() from: undefined | number = 0;
@@ -23,7 +22,13 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.fromValue && this.fromValue !== null && this.fromValue !== undefined && this.min) {
+		if (
+			changes.fromValue &&
+			this.fromValue !== null &&
+			this.fromValue !== undefined &&
+			this.min !== undefined &&
+			this.min !== null
+		) {
 			if (this.fromValue < this.min) {
 				this.from = this.min;
 			} else {

@@ -144,6 +144,7 @@
         "users.job_title": "User Job Title"
     },
     "dropdown_values": {
+        "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",
         "specialty_level": "Specialty Level",
         "job_type": "Job Type",
@@ -248,7 +249,8 @@
         "specialties-levels": "Specialties Levels",
         "rejection_reasons": "Rejection Reasons",
         "hospitals": "Hospitals",
-        "email": "Email"
+        "email": "Email",
+        "contract_types":"Contract Types"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -578,10 +580,23 @@
         "visaManagement_list": "Visa Management - List",
         "timeZones_list": "Time Zones - List",
         "timeZones": "Time Zones",
+        "hospitals":"Hospitals",
+        "hospitals_list":"Hospital - List",
+        "hospital":"Hospital",
+        "hospital_create":"Hospital - Create",
+        "hospitals_update":"Hospital - Update",
+        "hospitals_delete":"Hospital - Delete",
+        "stageTemplate_list":"Stage Template - List",
+        "stageTemplate_create":"Stage Template - Create",
+        "stageTemplate_update":"Stage Template - Update",
+        "stageTemplate_delete":"Stage Template - Delete",
+        "stageTemplate":"Stage Template",
         "Hiring Manager": "Hiring Manager",
         "Recruiter": "Recruiter",
         "Interviewer": "Interviewer",
         "jobPost": "Job Post",
+        "jobPost_report":"Job Post - Report",
+        "jobPost_recruiter_can_see_all_jobs":"Job Post - Recruiter Can See All Jobs",
         "jobApplication": "Job Application",
         "interview": "Interview",
         "stageBuilder": "Stage Builder",
@@ -684,9 +699,18 @@
         "exportableFields_list": "Exportable Fields List",
         "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
-        "jobApplication_share_with_agency":"Job Applications - Share with Agency"
+        "jobApplication_share_with_agency":"Job Applications - Share with Agency",
+        "contractType":"Contract Types",
+        "contractType_create":"Contract Types Create",
+        "contractType_update":"Contract Types Update",
+        "contractType_delete":"Contract Types Delete",
+        "jobPost_shared_applicants_view_evaluation_form":"Shared Applications - Show Evaluation Form",
+        "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
+        "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents"
     },
     "evaluation_form": {
+        "skip" : "Skip",
+        "this_question_was_not_included" : "This question was not included in the calculation of the total score",
         "select_category": "Select Category",
         "add_new": "Add New",
         "excellent": "Excellent",
@@ -704,9 +728,9 @@
         "create_new_evaluation_form": "Create New Evaluation Form",
         "create": "Create New Evaluation Form",
         "update": "Update Evaluation Form",
-        "total_category_weight_should_equal_100": "Total category weights should be 100",
-        "inner_weights_should_equal_100": "Inner weight sum should be 100 in categories with no free questions",
-        "inner_weights_should_be_less_than_100": "Inner weight sum should be less than 100 in categories with free questions",
+        "total_category_weight_should_equal": "Total category weights should be {{score}}",
+        "inner_weights_should_equal": "Inner weight sum should be {{score}} in categories with no free questions",
+        "inner_weights_should_be_less_than": "Inner weight sum should be less than {{score}} in categories with free questions",
         "at_least_one_category_should_be_selected": "At least one category should be selected",
         "add_new_category": "Add new category",
         "new_evaluation_form_added_successfully": "New evaluation form has been added successfully",
@@ -1050,6 +1074,7 @@
 
     },
     "email_templates": {
+        "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
         "reset": "Reset",
@@ -1059,6 +1084,7 @@
         "reset_all_emails_confirmation_header": "Reset All Email Templates",
         "reset_all_emails_confirmation_body": "Are you sure you want to reset all email templates?",
         "email_templates": "Email Templates",
+        "alert_templates": "Alert Templates",
         "template_editor": "Template Editor",
         "template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
         "update": "Update",
@@ -1078,6 +1104,12 @@
         "agency_emails": "Agency emails",
         "job_applications": "Job applications",
         "sla_reminders": "Sla reminders"
+    },
+    "notification_templates": {
+        "notification_templates": "Notification Templates",
+        "notification_template_updated_successfully": "Notification template updated successfully",
+        "template_editor_hint": "Template Variables that can be used in the Notification: Example: ${variable}",
+        "notification_title": "Title"
     },
     "sms_templates": {
         "sms_templates": "SMS Templates",
@@ -1176,7 +1208,22 @@
         "cc_stakeholders_on_reject": "CC Stakeholders on reject",
         "on_site_candidate_signature": "on-site candidate signature",
         "allowed_joining_days": "Allowed Joining Dates",
-        "is_hospital": "Is Hospital"
+        "is_hospital": "Is Hospital",
+        "templates": {
+            "header": "Stage Templates",
+            "create": "Create new template",
+            "update": "Update Template",
+            "template_created_msg": "New template was created succesfully!",
+            "template_updated_msg": "Template was updated succesfully!",
+            "delete_template_confirmation_title": "Delete template",
+            "delete_template_confirmation_body": "Are you sure you want to delete this template?",
+            "template_delete_successfully": "Template Deleted Successfully",
+            "restore_template_confirmation_title": "Restore template",
+            "restore_template_confirmation_body": "Are you sure you want to restore this template?",
+            "template_restore_successfully": "Template Restored Successfully",
+            "ar_name": "Template name in Arabic",
+            "en_name": "Template name in English"
+        }
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
@@ -1339,7 +1386,9 @@
         "dynamic_document": "Dynamic Document",
         "accept_custom_values":"Accept custom values",
         "minimum_age":"Minimum Age",
-        "is_birth_date":"Is Birth Date"
+        "is_birth_date":"Is Birth Date",
+        "are_you_sure_you_want_to_copy_this_registration_form": "Are you sure you want to copy this registration form?",
+        "registration_form_copied_successfully": "Registration form copied successfully!"
     },
     "dictionary": {
         "Agency": "Agency",
@@ -1398,7 +1447,8 @@
         "Sectors": "Sectors",
         "Studymajors": "Studymajors",
         "Universities": "Universities",
-        "Visastatuses": "Visastatuses"
+        "Visastatuses": "Visastatuses",
+        "Default":"Default"
     },
     "job_templates": {
         "download_job_templates": "Download Job Templates",
@@ -1462,5 +1512,9 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
-    }
+    },
+    "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
+    "restore_value_success": "{{value}} was restored successfully",
+    "delete_value_modal_text": "are you sure you want to delete {{value}}?",
+    "delete_value_success": "{{value}} was deleted successfully"
 }}

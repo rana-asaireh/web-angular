@@ -27,6 +27,9 @@ import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ApplicantAction } from '@shared/models/applicant-action';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewService } from '../../../services/interview.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -46,6 +49,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private downloadProfileService: DownloadProfileService,
+		private talentAcquistionService: TalentAcquisitionService,
+		private proccessFilterService: ProcessFiltersService,
+		private interviewService: InterviewService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -179,7 +185,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
 				icon: 'format_align_justify',
-				title: 'talent_acquisition.SHOW_HISTORY',
+				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
@@ -264,6 +270,18 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				},
 				title: 'candidate_search.show_job_details',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+				icon: 'grading',
+				type: 'custom',
+				action: () => {
+					this.openEvaluationFormsModal();
+				},
+				title: 'talent_acquisition.show_evaluation_form',
+				isAllowed: this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM,
+				),
 			},
 		];
 
@@ -617,7 +635,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
 		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
 			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
-				console.log('download => ', data);
 				downloadFile(
 					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
 					data.file_key,
@@ -687,5 +704,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.rejectCandidate(reason);
 			})
 			.catch(() => {});
+	}
+
+	openEvaluationFormsModal(): void {
+		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
+			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
+				.docs as InterviewGETModel[];
+			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
+		});
 	}
 }

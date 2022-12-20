@@ -20,7 +20,7 @@
 				*ngIf="field.value"
 				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
 			>
-				<div class="pr-2 w-100">
+				<div class="pr-2 col-11">
 					<label class="text-capitalize text-headings d-block" *ngIf="!field.flat_field">{{
 						'fields_list.' + field.label | translate
 					}}</label>
@@ -42,12 +42,17 @@
 						>
 							<span
 								*ngIf="
-									field.type === inputBuilderTypes.DROPDOWN_LIST ||
-									field.type === inputBuilderTypes.MULTIPLE_CHOICES ||
+									(field.type === inputBuilderTypes.DROPDOWN_LIST && !field.multiple) ||
 									field.type === inputBuilderTypes.SINGLE_CHOICES
 								"
 							>
 								{{ 'fields_list.' + profileData.custom_fields[field.key] | translate }}
+							</span>
+							<span *ngIf="field.type === inputBuilderTypes.MULTIPLE_CHOICES">
+								{{ profileData.custom_fields[field.key] }}
+							</span>
+							<span *ngIf="field.type === inputBuilderTypes.DROPDOWN_LIST && field.multiple">
+								{{ profileData.custom_fields[field.key] | joinArray: 'job_seeker':',' }}
 							</span>
 							<span
 								*ngIf="
@@ -56,7 +61,15 @@
 									field.type !== inputBuilderTypes.SINGLE_CHOICES
 								"
 							>
-								{{ profileData.custom_fields[field.key] }}
+								<a
+									[href]="profileData.custom_fields[field.key]"
+									*ngIf="isDataUrl(profileData?.custom_fields[field.key]); else notLink"
+									target="_blank"
+									>{{ profileData?.custom_fields?.[field.key] }}
+								</a>
+								<ng-template #notLink>
+									<span>{{ profileData?.custom_fields?.[field.key] }}</span></ng-template
+								>
 							</span>
 						</span>
 						<span *ngIf="!profileData.custom_fields[field.key]?._id && field.type === 'date'">

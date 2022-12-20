@@ -5,13 +5,13 @@ import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -24,6 +24,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
@@ -39,6 +40,7 @@ export class EvaluationFormsListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,7 +56,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	getEvaluationFormsList(): void {
-		this.evaluationForms.getAll({}).subscribe(
+		this.evaluationForms.getAll({ status: this.searchQuery.status }).subscribe(
 			(forms: EvaluationForms) => {
 				this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
@@ -83,24 +85,28 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.loading = true;
-		this.searchQuery.query = $event.query;
+		this.searchQuery.name = $event.query;
 		this.searchQuery.status = $event.filter;
-		this.evaluationForms.getAll({ name: $event.query, status: $event.filter }).subscribe((res: EvaluationForms) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.forms = res;
-			this.noResultsFound = !this.forms.docs.length;
+		this.evaluationForms
+			.getAll({ name: encodeURIComponent($event.query), status: $event.filter })
+			.subscribe((res: EvaluationForms) => {
+				this.setPagination(1, res.totalDocs, res.limit);
+				this.forms = res;
+				this.noResultsFound = !this.forms.docs.length;
 
-			this.loading = false;
-		});
+				this.loading = false;
+			});
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.evaluationForms.getAll({ page: event, name: this.searchQuery.name }).subscribe((res: EvaluationForms) => {
-			this.forms = res;
-			this.loading = false;
-		});
+		this.evaluationForms
+			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
+			.subscribe((res: EvaluationForms) => {
+				this.forms = res;
+				this.loading = false;
+			});
 	}
 
 	deleteModal(form: EvaluationForm): void {
@@ -108,9 +114,10 @@ export class EvaluationFormsListComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.body = this.translateService.instant(
-			'settings.evaluation_form.delete_form_modal_text',
+			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+
 			{
-				form: name,
+				value: name,
 			},
 		);
 
@@ -120,15 +127,16 @@ export class EvaluationFormsListComponent implements OnInit {
 					this.loading = true;
 					this.evaluationForms.delete(form._id, form.deleted || false).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant(
-								'settings.evaluation_form.delete_form_success',
-								{ form: name },
+							this.toastService.show(
+								this.translateService.instant(
+									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: form.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
-						(error: HttpErrorResponse) => {
+						() => {
 							this.loading = false;
-							this.alertType = ALERT_TYPES.ERROR;
-							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
 							// TODO :: this is duplicated should be in method @abumusa

@@ -9,7 +9,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { Admin, AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
@@ -58,7 +58,7 @@ import { CurrenciesService } from '@shared/services/currencies/currencies.servic
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
-import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
@@ -69,6 +69,7 @@ import {
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -81,7 +82,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
-	@Input() nominatedCandidatesCVsUploaded!: boolean[];
+	@Input() nominatedCandidatesCVsUploaded: boolean[] = [];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() jobHiringManagers: HiringManager[] | undefined;
@@ -92,12 +93,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
+	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
+	registrationFormsData: RegistrationForm[] = [];
+	isPublish = false;
+	canEditOnPublish = true;
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
 	today = new Date();
+	dayOfTommorow = this.today.getDate() + 1;
 	filterByOrg = false;
 	hideSalaryScale = false;
+	editorConfig = {
+		allowedContent: true,
+		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
+		autoGrow_minHeight: 250,
+		autoGrow_maxHeight: 800,
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
+	};
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -150,7 +163,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.number_of_vacancies',
 		validation: {
 			required: true,
-			min: 0,
+			min: 1,
 		},
 		config: {
 			inputClasses: 'mb-3',
@@ -160,12 +173,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
 		value: false,
-		label: '',
+		label: 'man_power_plan.budgeted',
 		config: {
 			values: [
-				{ value: true, label: 'man_power_plan.budgeted' },
-				{ value: false, label: 'man_power_plan.not_budgeted' },
+				{ value: true, label: '.yes' },
+				{ value: false, label: '.no' },
 			],
+			classes: 'flex-grow-0',
 		},
 		validation: { required: true },
 	});
@@ -192,6 +206,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'jobRequestEndDate',
 		label: 'to',
 		placeholder: '',
+		value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
+		validation: {},
 		config: {
 			isDisabled: !this.jobPostSubmitService.canEditJobRequestTimeFrame,
 			defaultEmpty: true,
@@ -202,6 +218,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
+	isDisabled = false;
 	// fields that will have visibility option on job seeker side
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
@@ -298,10 +315,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
 			classes: 'col-md-3 mb-3',
-			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
+			value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			validation: {
 				required: true,
-				min: generateDateObject(new Date()),
+				min: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			},
 			configs: { defaultEmpty: true },
 		},
@@ -455,6 +472,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'yearsOfExperience',
 			groupLabel: 'years_of_experience',
 			groupClasses: 'col-md-3 mb-3',
 			children: [
@@ -498,6 +516,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'monthly_salary_range',
 			groupLabel: 'monthly_salary_range',
 			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
@@ -527,6 +546,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-3',
 		},
 		{
+			key: 'joining_date',
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isJoiningDateVisible',
@@ -774,6 +794,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectionCriteria: JobPostField[] = [
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
@@ -781,6 +802,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
@@ -788,6 +810,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'yearsOfExperience',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
@@ -795,6 +818,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
@@ -802,6 +826,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
@@ -809,6 +834,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
@@ -816,6 +842,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,
@@ -823,6 +850,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
 				hideTopLabel: true,
@@ -830,6 +858,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
 				hideTopLabel: true,
@@ -837,7 +866,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'sector',
+			key: 'criteriaSector',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-md-3 mb-3',
+			dependentFormKey: 'functionalArea',
+			key: 'criteriaFunctionArea',
 			configs: {
 				hideTopLabel: true,
 			},
@@ -866,8 +912,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
-	stageList!: Stage[];
+	stageList: Stage[] = [];
 	registrationForms: RegistrationForm[] = [];
+	contractTypesInfo!: { contractTypeList: List; term: string };
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -984,15 +1031,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
 			this.loadJobQuestionGroups();
 		},
+		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
+			this.loadContractTypes(1, false);
+		},
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
 	targetedOrgStructureEnabled = false;
+	stageTemplatesEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
 
 	constructor(
+		private route: ActivatedRoute,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
@@ -1011,7 +1063,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private usersService: UsersService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
@@ -1019,6 +1071,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.isPublish = !!this.route?.snapshot?.queryParams?.publish;
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -1068,12 +1121,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.loadWebsiteSettings();
 	}
 
-	loadWebsiteSettings(): void {
+	loadWebsiteSettings(): any {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.hideSalaryScale = websiteSettings.hide_salary_scale;
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
+			this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
+			websiteSettings.enable_contract_type
+				? this.extraDetailsFields.push({
+						classes: 'col-md-6 mb-3',
+						key: 'contract_type',
+						label: 'contract_type',
+						// its important to define options here so the field take it when you edit on it
+						options: [],
+						dropDownSearch: (event: any, field: JobPostField) => {
+							field.lastRequestedPage = 0;
+							this.loadContractTypes(1, false, event.data.term);
+						},
+						dropdownScrolledToEnd: (field: JobPostField) => {
+							if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
+								return;
+							}
+							if (this.contractTypesInfo.contractTypeList.nextPage) {
+								field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
+								this.loadContractTypes(
+									this.contractTypesInfo.contractTypeList.nextPage,
+									true,
+									this.contractTypesInfo.term,
+								);
+							}
+						},
+						lastRequestedPage: 0,
+						lastScroll: 0,
+						validation: {
+							required: true,
+						},
+				  })
+				: '';
+			this.websiteSettings = websiteSettings;
+			this.isDisabled =
+				this.currentUserService.isHiringManager() &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.websiteSettings?.edit_job_on_request &&
+				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish);
 		});
 	}
 
@@ -1090,17 +1183,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				id: index,
 			};
 		});
-		this.targetedOrgStructures = {
-			...this.targetedOrgStructures,
-			options: this.orgStructureList
-				.filter((org: OrgStructure) => !org.deleted)
-				.map(orgStructure => {
-					return {
-						_id: orgStructure._id,
-						option: orgStructure.name,
-					};
-				}),
-		};
 	}
 
 	getRegistrationForms(): void {
@@ -1345,8 +1427,34 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.isDisabled) {
+			this.form?.disable();
+			this.isFormDisabled.emit({ value: true });
+		}
+
+		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
+			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
+			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
+				this.form?.disable();
+				this.canEditOnPublish = false;
+			} else {
+				// Basic will be disabled if  full details is not filled
+				this.form?.get('job_code')?.disable();
+				this.form?.get('job_template')?.disable();
+				this.form?.get('orgStructure')?.disable();
+				this.form?.get('recruiters')?.disable();
+				this.form?.get('numberOfVacancies')?.disable();
+				this.form?.get('budgeted')?.disable();
+				this.canEditOnPublish = true;
+			}
+		}
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
+		}
+		if (changes?.formInitialValue?.currentValue?.jobseeker_registration_form) {
+			this.registrationFormsData = [...this.formInitialValue?.jobseeker_registration_form];
+			this.formInitialValue.jobseeker_registration_form = (this.formInitialValue
+				?.jobseeker_registration_form as Array<RegistrationForm>).map(registrationForm => registrationForm._id);
 		}
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
@@ -1398,15 +1506,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);
 
-				if (jobExpiryDate < new Date()) {
-					this.formInitialValue.jobExpiryDate = generateDateObject(new Date(), true);
+				if (jobExpiryDate <= new Date()) {
+					this.formInitialValue.jobExpiryDate = generateDateObject(new Date().setDate(this.dayOfTommorow));
 				}
 			}
 			if (this.formInitialValue?.joiningDate) {
 				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
 				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
 			}
-
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
@@ -1479,6 +1586,49 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				monthlySalaryRange.visibilityField = 'false';
 			}
 		}
+		if (this.formInitialValue?.targetedOrgStructuresItems) {
+			const currentOption = this.formInitialValue.targetedOrgStructuresItems?.map(
+				(orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				},
+			);
+			this.targetedOrgStructures = {
+				...this.targetedOrgStructures,
+				config: {
+					...this.targetedOrgStructures.config,
+					currentOption,
+				},
+			};
+		}
+		// in case if the value is outside of dropdown values scope
+		if (this.formInitialValue?.jobseeker_registration_form && this.registrationFormsData) {
+			this.registrationFormsDropdown = {
+				...this.registrationFormsDropdown,
+				config: {
+					...this.registrationFormsDropdown?.config,
+					currentOption: this.registrationFormsData.map(registrationForm => {
+						return {
+							id: -1,
+							key: registrationForm._id,
+							value: registrationForm.name,
+						};
+					}),
+				},
+			};
+		}
+	}
+	checkIfCantEditBeforePublish(): boolean {
+		return (
+			this.currentUserService.isRecruiter() &&
+			!this.currentUserService.isSuperAdmin() &&
+			this.isPublish &&
+			!this.websiteSettings.edit_job_on_publish &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+		);
 	}
 
 	assignOrgStructure(): void {
@@ -1697,8 +1847,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.extraDetailsFields.forEach(field => this.loadDropdownByFieldName(field.key));
 			this.getRegistrationForms();
 			this.loadBenefits();
-			this.getStages();
 			this.loadCurrencies({ loadDefault: true });
+			this.loadTargetedOrgStructures();
+		}
+		if (!this.stageTemplatesEnabled) {
+			this.getStages();
 		}
 	}
 
@@ -1739,6 +1892,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.addLevelApproversFormGroup();
 					this.setRecruitersInDropdown(fromTemplate);
 					this.addLevelHiringManagersFormGroup();
+					if (this.isDisabled) {
+						this.form?.disable();
+					}
+					if (this.checkIfCantEditBeforePublish()) {
+						this.form?.get('orgStructureLevelApprovers')?.disable();
+						this.form?.get('orgStructureLevelHiringManagers')?.disable();
+						this.form?.get('orgStructureVisibilityLevels')?.disable();
+						this.form?.get('orgStructureLevels')?.disable();
+						this.form?.get('recruiters')?.disable();
+					}
 					subscriber.next();
 				});
 			} else {
@@ -1858,7 +2021,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.formInitialValue?.hiringManagersItem?.forEach((hiringManagerItem: any) => {
 				hiringManagerItem?.admins?.forEach((admin: any, index: number) => {
 					this.hiringManagersOptions.push({
-						id: this.hiringManagersList?.docs.length || 0 + index,
+						id: this.hiringManagersList?.docs.length || index,
 						key: admin._id,
 						value: admin.full_name,
 					});
@@ -2326,7 +2489,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.experienceLevels,
-				{ name: term, page },
+				{ name: term, page, sort: 'order:asc' },
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
@@ -2336,7 +2499,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	loadSkills(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
-			.getList(apiPaths.admin.dropdownValues.skills, { name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getList(
+				apiPaths.admin.dropdownValues.skills,
+				{ name: term, page, sort: term ? '_score:desc' : '' },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.skillsInfo = { skillsList: response as any, term: term || '' };
 				this.populateDropdownValues(response, 'skills', keepOldValues);
@@ -2406,7 +2573,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.educationLevels,
-				{ name: term, page },
+				{ name: term, page, sort: 'order:asc' },
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
@@ -2464,13 +2631,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadContractTypes(page: number, keepOldValues: boolean, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.contract_types,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.contractTypesInfo = { contractTypeList: response as any, term: term || '' };
+				this.populateDropdownValues(response, 'contract_type', keepOldValues);
+			});
+	}
+
 	get benefitsFormGroup(): FormGroup {
 		return this.form.controls.benefitsFormGroup as FormGroup;
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
 		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
-
 		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
@@ -2526,7 +2705,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
-		const fieldValue = this.form.value[fieldName];
+		const fieldValue = this.form.getRawValue()?.[fieldName];
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {
@@ -2590,27 +2769,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form.controls.jobRequestStartDate.setValidators(Validators.required);
 			this.form.controls.jobRequestStartDate.updateValueAndValidity();
 			this.form.controls.jobRequestEndDate.setValidators([Validators.required]);
-			this.form.controls.jobRequestEndDate.setValidators((c: AbstractControl): {
-				[key: string]: any;
-			} | null => {
-				const value = c.value;
-				const minDate = fromNgbDateToDate(
-					this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
-				);
-				minDate.setDate(minDate.getDate() + 1);
-				if (value) {
-					const date = fromNgbDateToDate(value);
-					return date.getTime() >= minDate.getTime()
-						? null
-						: {
-								custom: {
-									jobRequestEndDate:
-										'man_power_plan.job_request_end_date_greater_than_job_request_start',
-								},
-						  };
-				}
-				return null;
-			});
+			const minDate = fromNgbDateToDate(
+				this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
+			);
+			minDate.setDate(minDate.getDate() + 1);
+			this.changeValidationMinOnSchema(this.jobRequestEndDateSchema, minDate);
 			this.form.controls.jobRequestEndDate.markAsTouched();
 			this.form.controls.jobRequestEndDate.updateValueAndValidity();
 		} else {
@@ -2707,7 +2870,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
 				minDate > new Date()
 					? this.changeValidationMinOnSchema(this.jobExpiryDateSchema, minDate)
-					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date());
+					: this.changeValidationMinOnSchema(this.jobExpiryDateSchema, new Date(this.dayOfTommorow));
 			}
 		} else if (field.key === 'jobExpiryDate') {
 			const expiryDateValue = fromNgbDateToDate(event.date);
@@ -2840,5 +3003,50 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				year: date.getFullYear(),
 			};
 		}
+	}
+
+	canShowCriteria(dependentFormKey: string): boolean {
+		const fieldValue =
+			this.form.get(dependentFormKey)?.value ||
+			this.form.get(dependentFormKey + 'From')?.value ||
+			this.form.get(dependentFormKey + 'To')?.value;
+		if (Array.isArray(fieldValue) && !fieldValue.length) {
+			return false;
+		}
+		return dependentFormKey && fieldValue;
+	}
+
+	targetedOrgStructureSearch($event: SearchEvent): void {
+		this.orgStructureService
+			.getAll({ name: $event?.data?.term || '' })
+			.subscribe((orgStructures: OrgStructureDocs) => {
+				$event.input.options = orgStructures?.docs?.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			});
+	}
+
+	loadTargetedOrgStructures(): void {
+		this.orgStructureService.getAll().subscribe((orgStructures: OrgStructureDocs) => {
+			this.targetedOrgStructures = {
+				...this.targetedOrgStructures,
+				options: orgStructures.docs
+					?.filter((org: OrgStructure) => !org.deleted)
+					.map(orgStructure => {
+						return {
+							_id: orgStructure._id,
+							option: orgStructure.name,
+						};
+					}),
+			};
+		});
+	}
+
+	targetedOrgStructureClear($event: { event: { input: InputBase } }): void {
+		this.targetedOrgStructureSearch({ data: { term: '' }, input: $event.event.input });
 	}
 }

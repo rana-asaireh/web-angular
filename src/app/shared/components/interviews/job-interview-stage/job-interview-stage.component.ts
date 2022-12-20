@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Applicant, InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
+import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,6 +22,7 @@ import { DAYS_OF_WEEK, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
+import { Admin } from '@shared/models/job-post.model';
 @Component({
 	selector: 'hyr-job-interview-stage',
 	templateUrl: './job-interview-stage.component.html',
@@ -31,7 +32,10 @@ import spacetime from 'spacetime';
 export class JobInterviewStageComponent implements OnInit {
 	@Input() jobItem!: Applicant;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
-	interview!: InterviewGETModel;
+	@Input() approver!: Admin | JobSeeker;
+	@Input() interviewSlot!: InterviewSlotGET;
+	@Input() interview!: InterviewGETModel;
+	@Input() easyApproval = false;
 	interviewEndTime!: Date;
 	reasonForm: FormGroup = new FormGroup({});
 	slotForm: FormGroup = new FormGroup({});
@@ -59,7 +63,6 @@ export class JobInterviewStageComponent implements OnInit {
 		},
 	});
 	localizedDatePipe: LocalizedDatePipe;
-	interviewSlot!: InterviewSlotGET;
 	timeZoneOffset?: string;
 
 	constructor(
@@ -77,22 +80,35 @@ export class JobInterviewStageComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
-		if (this.jobItem?.interview_slot) {
-			const interviewSlotId: string = (this.jobItem.interview_slot as Slot)?._id
-				? (this.jobItem.interview_slot as Slot)?._id
-				: (this.jobItem.interview_slot as string);
-			this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
-				if (!data.docs?.length) {
-					return;
-				}
-				this.fillInterviewDetails(data);
-			});
+		this.fillData();
+	}
+
+	fillData(): void {
+		if (!this.easyApproval) {
+			this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+			if (this.jobItem?.interview_slot) {
+				const interviewSlotId: string = (this.jobItem.interview_slot as Slot)?._id
+					? (this.jobItem.interview_slot as Slot)?._id
+					: (this.jobItem.interview_slot as string);
+				this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
+					if (!data.docs?.length) {
+						return;
+					}
+					this.interviewSlot = data.docs[0] as InterviewSlotGET;
+					this.fillInterviewDetails();
+				});
+			}
+		} else {
+			if (this.interview) {
+				this.fillInterviewData();
+			}
+			if (this.interviewSlot) {
+				this.fillInterviewDetails();
+			}
 		}
 	}
 
-	fillInterviewDetails(data: InterviewSlots): void {
-		this.interviewSlot = data.docs[0] as InterviewSlotGET;
+	fillInterviewDetails(): void {
 		this.interviewAvailableTime.options = this.interviewSlot.time_slots?.map((time, index) => {
 			return {
 				id: index,
@@ -123,44 +139,43 @@ export class JobInterviewStageComponent implements OnInit {
 				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
 				this.interview = responseData.docs[0];
 				if (this.interview) {
-					const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
-					this.timeZoneOffset =
-						interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
-					this.interviewEndTime = new Date(this.interview.details.time);
-					this.interviewEndTime.setMinutes(
-						this.interviewEndTime.getMinutes() + this.interview.details.duration,
-					);
-					this.slots = this.interview.slots.sort(
-						(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
-					);
-					if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
-						this.slotsRadio = new Radio({
-							key: 'slotsRadio',
-							value: false,
-							label: '',
-							config: {
-								classes: 'flex-column',
-								values: this.slots.map((slot: Slot) => {
-									return {
-										value: slot._id,
-										label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
-									};
-								}),
-							},
-							validation: { required: true },
-						});
-						this.slotForm.addControl(
-							'slotsRadio',
-							this.inputsGeneratorService.generateFormControl(this.slotsRadio),
-						);
-						this.selectedSlot = this.formatSlotTime(
-							this.interview.details.time,
-							this.interview.details.duration,
-							this.interview.details.timezone,
-						);
-					}
+					this.fillInterviewData();
 				}
 			});
+	}
+
+	fillInterviewData(): void {
+		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
+		this.timeZoneOffset =
+			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
+		this.interviewEndTime = new Date(this.interview.details.time);
+		this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
+		this.slots = this.interview.slots.sort(
+			(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
+		);
+		if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
+			this.slotsRadio = new Radio({
+				key: 'slotsRadio',
+				value: false,
+				label: '',
+				config: {
+					classes: 'flex-column',
+					values: this.slots.map((slot: Slot) => {
+						return {
+							value: slot._id,
+							label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
+						};
+					}),
+				},
+				validation: { required: true },
+			});
+			this.slotForm.addControl('slotsRadio', this.inputsGeneratorService.generateFormControl(this.slotsRadio));
+			this.selectedSlot = this.formatSlotTime(
+				this.interview.details.time,
+				this.interview.details.duration,
+				this.interview.details.timezone,
+			);
+		}
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
@@ -179,11 +194,14 @@ export class JobInterviewStageComponent implements OnInit {
 	}
 
 	acceptOrRejectInterview(action: string, selectedSlot: string, reason: string): void {
-		let body = {};
+		let body: any = {};
 		if (!selectedSlot) {
 			body = { action, reason };
 		} else {
 			body = { action, selected_slot: selectedSlot, reason };
+		}
+		if (this.easyApproval) {
+			body.jobseeker = this.approver?._id;
 		}
 
 		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(data => {
@@ -196,7 +214,9 @@ export class JobInterviewStageComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				if (!this.easyApproval) {
+					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				}
 			}
 			this.actionClicked.emit();
 		});
@@ -256,7 +276,9 @@ export class JobInterviewStageComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				const body = {
-					interview_slot: (this.jobItem.interview_slot as Slot)?._id
+					interview_slot: this.easyApproval
+						? this.interviewSlot._id
+						: (this.jobItem.interview_slot as Slot)?._id
 						? (this.jobItem.interview_slot as Slot)?._id
 						: (this.jobItem.interview_slot as string),
 					interview_time: this.slotForm.controls.interviewAvailableTime.value,
@@ -264,6 +286,10 @@ export class JobInterviewStageComponent implements OnInit {
 					jobseeker: this.jobItem.jobseeker,
 				};
 				this.talentAcquisitionService.bookAnInterview(body, {}).subscribe(_ => {
+					this.toastService.show(this.translate.instant('job_seeker.interview_accepted_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
 					window.location.reload();
 				});
 			})
@@ -276,7 +302,9 @@ export class JobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const body = {
-					interview_slot: (this.jobItem.interview_slot as Slot)?._id
+					interview_slot: this.easyApproval
+						? this.interviewSlot._id
+						: (this.jobItem.interview_slot as Slot)?._id
 						? (this.jobItem.interview_slot as Slot)?._id
 						: (this.jobItem.interview_slot as string),
 					job_application: this.jobItem._id,
@@ -284,6 +312,10 @@ export class JobInterviewStageComponent implements OnInit {
 					reason: this.reasonForm.value.reason,
 				};
 				this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(_ => {
+					this.toastService.show(this.translate.instant('job_seeker.interview_rejected_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
 					window.location.reload();
 				});
 			})

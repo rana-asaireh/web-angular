@@ -72,7 +72,7 @@
 			</div>
 		</div>
 		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3">
-			<div class="d-flex flex-column col-md-5 px-0" *ngIf="profile.skills.length && !jobseekerSkills.length">
+			<div class="d-flex flex-column col-md-5 px-0" *ngIf="profile.skills?.length && !jobseekerSkills?.length">
 				<span class="fs-14 text-headings">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of profile.skills.slice(0, 3)" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
@@ -84,7 +84,7 @@
 					<hyr-skill-item height="5px" [field]="skill"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="px-md-3 fs-12 text-center" *ngIf="showScore">
+			<div class="px-md-3 fs-12 text-center" *ngIf="showScore && websiteSettings?.matching_score_enabled">
 				<hyr-circle-progress-bar [value]="score || 0"></hyr-circle-progress-bar>
 				<span class="text-black font-weight-bold">{{ 'talent_acquisition.matching_score' | translate }}</span>
 			</div>

@@ -9,6 +9,7 @@ export function getPaginationInitials(): Pagination {
 		maxSize: 100,
 	};
 }
+export const DEFAULT_EVALUATION_FORM_SCORE = 100;
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
@@ -87,12 +88,15 @@ export const INPUT_ACTION = {
 	CREATE: 'create',
 	UPDATE: 'update',
 };
-export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9\-]{6,}$/;
+export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
+	ACCEPT_OFFER: 'accept-offer',
+	REJECT_OFFER: 'reject-offer',
+	SHARE_OFFER: 'share-offer',
 };
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
@@ -109,6 +113,17 @@ export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const EXPORTABLE_FIELD_TYPE = {
 	JOB_POST: 'job-post',
 	JOB_APPLICATION: 'job-application',
+};
+export const JOB_POST_GENERAL = {
+	ORG_STRUCT_DROPDOWN: 'orgStructDropdown',
+	CREATED_AT: 'created_at:-1',
+	PUBLISHED: 'published',
+	SHOW_PROFILE: 'show_profile',
+	SHOW_JOB_DETAILS: 'show_job_details',
+	SORT_APPLICATION_BY: 'sort_applicants_by',
+	TERM: 'term',
+	SENT: 'sent',
+	RECEIVED: 'received',
 };
 export const OFFER_STATUS = {
 	REJECTED: 0,

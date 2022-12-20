@@ -16,6 +16,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -40,6 +41,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showVertical = true;
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
+	@Input() disableOnEdit = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -426,6 +428,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		if (this.showWithCheckbox && this.defaultCheckboxLabel) {
 			this.withCheckbox.label = this.defaultCheckboxLabel;
 		}
+
+		if (this.disableOnEdit && this.inputData?._id) {
+			this.formGroup.get(this.inputTypes.key)?.disable();
+			this.formGroup.get(this.isFloat.key)?.disable();
+		}
 	}
 
 	removeAllControls(): void {
@@ -453,13 +460,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	updateMinDate($event: any): void {
 		!$event.event.control.value
 			? this.formGroup.patchValue({ min: null })
-			: this.formGroup.patchValue({ min: 'now' });
+			: this.formGroup.patchValue({ min: generateDateObject(new Date()) });
 	}
 
 	updateMaxDate($event: any): void {
 		!$event.event.control.value
 			? this.formGroup.patchValue({ max: null })
-			: this.formGroup.patchValue({ max: 'now' });
+			: this.formGroup.patchValue({ max: generateDateObject(new Date()) });
 	}
 
 	multipleToggleUpdated(): void {

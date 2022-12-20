@@ -12,6 +12,8 @@ import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { isURL } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -48,6 +50,10 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file));
 	}
 
+	isDataUrl(data: string): boolean {
+		return isURL(data);
+	}
+
 	isImage(file: string): boolean {
 		return (
 			file?.slice(-4) === 'jpeg' ||
@@ -82,8 +88,13 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		inputConfigModalReference.componentInstance.activeFieldIndex = fieldIndex;
 		inputConfigModalReference.result.then(
 			(updatedField: any) => {
-				this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
 				this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+				if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && field.multiple) {
+					const options = updatedField.data as DropdownItem[];
+					this.profileData[updatedField.key] = options.map(option => option._id);
+				} else {
+					this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+				}
 				this.toastService.show(this.translate.instant('settings.form_builder.field_updated_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "criteriaSector": "Criteria Sector",
+        "criteriaFunctionArea": "Criteria Function Area",
         "job_name":"Job Name",
         "org_structure_unit": "Org structure unit",
         "job_org_str_name": "Job Org structure name",
@@ -25,8 +27,8 @@
         "no_budgeted_vacancies_found": "No Budgeted Vacancies Found",
         "salary_scale_levels": "Salary Scale Levels",
         "created_successfully": "Created Successfully",
-        "budgeted.yes": "yes",
-        "budgeted.no": "no",
+        "budgeted.yes": "Yes",
+        "budgeted.no": "No",
         "not_budgeted": "Not Budgeted",
         "show_full_form_details": "Show Full Form Details",
         "org_structure_levels": "Org Structure Levels",
@@ -301,6 +303,12 @@
         "requisition_type": "Requisition Type",
         "additional_information": "Additional Information",
         "targeted_org_structures": "Targeted organization structure",
-        "both":"Both"
+        "both":"Both",
+        "comment":"Comment",
+        "by":"by?",
+        "save_and_publish_job": "Save and publish job",
+        "job_post_published_successfully": "Job post was published successfully!",
+        "contract_type":"Contract Type",
+        "stage_template": "Stage Template"
     }
 }

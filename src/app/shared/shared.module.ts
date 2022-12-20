@@ -53,7 +53,6 @@ import { WizardNumberComponent } from './components/wizard-number/wizard-number.
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
 import { PeriodPipe } from './pipes/period.pipe';
-import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
@@ -90,7 +89,6 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 import { JoinArrayPipe } from './pipes/join-array.pipe';
-import { DynamicFiltersComponent } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filters.component';
 import { MarkingCriteriaFormComponent } from '@shared/components/survey-components/marking-criteria-form/marking-criteria-form.component';
 import { CriteriaFormComponent } from '@shared/components/survey-components/criteria-form/criteria-form.component';
 import { EvaluationRecommendationComponent } from '@shared/components/survey-components/evaluation-recommendation/evaluation-recommendation.component';
@@ -100,6 +98,8 @@ import { AddCategoryFormComponent } from '@shared/components/survey-components/s
 import { InterviewSlotDetailsComponent } from '@shared/components/interviews/interview-slot-details/interview-slot-details.component';
 import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
+import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
+import { ConvertScorePipe } from './pipes/convert-score.pipe';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -141,7 +141,6 @@ const components = [
 	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,
-	LeftSideFilterComponent,
 	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
@@ -178,16 +177,18 @@ const components = [
 	SignaturePadComponent,
 	OrgStructeSelectionModalComponent,
 	JoinArrayPipe,
-	DynamicFiltersComponent,
 	MarkingCriteriaFormComponent,
 	CriteriaFormComponent,
 	EvaluationRecommendationComponent,
 	SelectCategoryComponent,
 	FormTopSectionComponent,
+	NotificationPanelComponent,
+	AddCategoryFormComponent,
+	ConvertScorePipe,
 ];
 
 @NgModule({
-	declarations: [components, AddCategoryFormComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -205,7 +206,7 @@ const components = [
 		NgbCollapseModule,
 		AngularSignaturePadModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}

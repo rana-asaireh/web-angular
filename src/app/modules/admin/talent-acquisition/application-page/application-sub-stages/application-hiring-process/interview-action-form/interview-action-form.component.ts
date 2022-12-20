@@ -31,7 +31,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
@@ -191,23 +190,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	doActionOnInterview(): void {
-		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
-			size: 'lg',
-		});
-		modalReference.componentInstance.modalHeader = this.translateService.instant(
-			'job_seeker.accept_reject_interview_title',
-		);
-		modalReference.componentInstance.jobApplication = this.application;
-		modalReference.result.then(
-			(data: boolean) => {
-				if (data) {
-					this.refreshApplicant.emit();
-				}
-			},
-			() => {},
-		);
-	}
 	initializeSuggestedDate(): void {
 		this.suggestedDates = {
 			dates: [],
@@ -507,35 +489,34 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					{
 						value: MEETING_LINK_TYPES.ZOOM,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
+						classes: 'mr-2',
 						imageClasses: 'img-sm',
 						imageSrc: 'assets/svg/zoom-meet.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
+						classes: 'mr-2',
 						imageClasses: 'img-sm',
 						imageSrc: 'assets/svg/microsoft-teams.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.GOOGLE_MEET,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
+						classes: 'mr-2',
 						imageClasses: 'img-sm',
 						imageSrc: 'assets/svg/google-meet.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.WEBEX,
 						label: '',
-						classes: 'mr-2 d-flex align-items-center',
+						classes: 'mr-2',
 						imageClasses: 'img-sm',
 						imageSrc: 'assets/images/meeting-links-logo/webex-logo.png',
 					},
 					{
 						value: MEETING_LINK_TYPES.OTHER,
 						label: 'talent_acquisition.other',
-						classes: 'd-flex align-items-center',
 					},
 				],
 			},
@@ -930,13 +911,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
 		);
 	}
+	zoomIntegrationEnabled(): boolean {
+		return (
+			this.websiteSettings?.zoom_settings?.enabled &&
+			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.ZOOM
+		);
+	}
 
 	meetingTypeUpdated(): void {
-		if (!this.msteamsIntegrationEnabled()) {
+		if (!this.msteamsIntegrationEnabled() && !this.zoomIntegrationEnabled()) {
 			this.interviewForm.removeControl(this.meetingLinkSource.key);
 		}
 		if (
-			this.msteamsIntegrationEnabled() &&
+			(this.msteamsIntegrationEnabled() || this.zoomIntegrationEnabled()) &&
 			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewForm.get(this.interviewId.key)?.disable();

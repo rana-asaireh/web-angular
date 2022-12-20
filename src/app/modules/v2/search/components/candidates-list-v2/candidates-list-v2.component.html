@@ -1,0 +1,70 @@
+<div class="d-flex flex-column">
+	<!-- Search page header -->
+	<div class="d-flex flex-column">
+		<span class="font-weight-bold text-headings">
+			{{ searchTitle | translate }}
+		</span>
+		<hyr-search-input
+			[formGroup]="searchInputFormGroup"
+			[inputSchema]="inputSchema"
+			[inputValue]="searchInputValue"
+			(submitSearch)="searchSubmit($event)"
+			(resetSearch)="reset($event)"
+		></hyr-search-input>
+		<div *ngIf="candidates" class="text-headings mt-2">
+			<span>{{ 'candidate_search.results' | translate }}: </span>
+			<span>{{ candidates.totalDocs }}</span>
+		</div>
+	</div>
+	<hr />
+	<!-- Search page content -->
+	<div class="row">
+		<div class="col-12 col-lg-3 pl-3">
+			<hyr-search-schema-builder
+				#candidateSearchFilterBuilder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="candidateSearchSchema"
+				[isSearchInputVisible]="false"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</div>
+
+		<div class="col-12 col-lg-9">
+			<ng-container *ngIf="candidates?.docs?.length">
+				<hyr-candidate-card
+					*ngFor="let candidate of candidates?.docs"
+					[profile]="candidate"
+					[currency]="currency"
+					[websiteSettings]="websiteSettings"
+					[isCandidateSearch]="isCandidateSearch"
+					(movedToInternalDatabase)="searchSubmitted.emit()"
+				></hyr-candidate-card>
+				<div
+					class="row justify-content-between"
+					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
+				>
+					<hyr-dynamic-input-painter
+						class="d-flex align-items-start justify-content-start ml-3 mt-4"
+						[formGroup]="searchBarForm"
+						[inputData]="numberOfApplications"
+						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
+					></hyr-dynamic-input-painter>
+					<hyr-pagination
+						[page]="filtersV2Service.pagination.page || 1"
+						[collectionSize]="candidates.totalDocs || 1"
+						[pageSize]="numberOfSelectedCards || 1"
+						class="d-flex align-items-end justify-content-end text-capitalize"
+						[maxSize]="5"
+						(valueChange)="pageChanged.emit($event)"
+					>
+					</hyr-pagination>
+				</div>
+			</ng-container>
+			<hyr-no-results-found
+				[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
+				wraperClasses="min-vh-100"
+			></hyr-no-results-found>
+		</div>
+	</div>
+</div>

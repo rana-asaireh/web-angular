@@ -1,10 +1,15 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Stage } from '@shared/models/stages.model';
+import { Option } from '@shared/components/form-inputs/input-base';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-job-stage-list',
@@ -16,47 +21,117 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() stageList!: Stage[];
 	@Input() numberOfApplications!: number;
 	@Input() form: FormGroup = new FormGroup({});
-	stagesDropdown = new Dropdown({
+	@Input() stageTemplate?: string;
+	stagesDropdown: DynamicInput = {
 		key: 'stages',
-		value: '',
 		label: 'man_power_plan.select_the_stages_you_want_to_use',
-		options: [],
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
-			isSearchable: true,
 			multiple: true,
 			closeOnSelect: false,
 			withCheckboxes: true,
 		},
-		validation: { required: true },
-	});
+		options: [],
+		validations: {
+			exists: true,
+		},
+	};
+	stagesTemplate?: DynamicInput;
+	isCopy = false;
+	stageTemplateEnabled = false;
 
 	constructor(
-		private inputGeneratorService: InputsGeneratorService,
 		private translateService: TranslateService,
 		private router: Router,
+		private stagesBuilderService: StagesBuilderService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
+			if (websiteSettings.stage_templates_enabled) {
+				this.buildTemplatesInput();
+			}
+		});
+	}
+
+	buildTemplatesInput(): void {
+		this.stagesBuilderService.getTemplates().subscribe((templates: StageTemplateList) => {
+			this.stagesTemplate = {
+				key: 'stage_template',
+				label: 'man_power_plan.stage_template',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					classes: 'mb-2',
+				},
+				validations: {
+					exists: true,
+				},
+				options: templates.docs?.map((template: StageTemplate) => {
+					return {
+						_id: template._id || '',
+						option: template.name,
+					};
+				}),
+			};
+			if (!this.stageClone?.length) {
+				this.ref.detectChanges();
+				if (templates.docs?.length === 1) {
+					this.form.patchValue({
+						[this.stagesTemplate.key]: templates.docs[0]._id,
+					});
+					this.stageTemplateChanged(false);
+				}
+			}
+		});
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		const isCopy = this.router.url.includes('requisition_type');
-		if (changes.stageClone?.currentValue) {
-			this.initializeStageListAndStagesDropdown(isCopy);
+		this.isCopy = this.router.url.includes('requisition_type');
+		if (changes.stageTemplate?.currentValue) {
+			this.loadStages(this.stageTemplate || '');
+			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
+			if (!stageTemplateExists) {
+				this.stagesBuilderService
+					.getTemplateById(this.stageTemplate || '')
+					.subscribe((stageTemplateDoc: StageTemplate) => {
+						if (this.stagesTemplate) {
+							this.stagesTemplate = {
+								...this.stagesTemplate,
+								options: [
+									{
+										_id: stageTemplateDoc._id || '',
+										option: stageTemplateDoc.name || '',
+									},
+									...(this.stagesTemplate?.options || []),
+								],
+							};
+						}
+					});
+			}
 		}
-		if (changes.numberOfApplications && this.numberOfApplications && !isCopy) {
+		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
+			if (this.stageTemplateEnabled) {
+				this.stageTemplateChanged(false);
+			} else {
+				this.initializeStageListAndStagesDropdown(this.isCopy);
+			}
+		}
+		if (changes.numberOfApplications && this.numberOfApplications && !this.isCopy) {
 			this.form.get(this.stagesDropdown.key)?.disable();
 		}
 	}
 
-	initializeForm(stagesValue: any): void {
-		this.stagesDropdown.value = stagesValue;
-		if (this.form.get(this.stagesDropdown.key)) {
-			this.form.removeControl(this.stagesDropdown.key);
-		}
-		this.form.addControl(
-			this.stagesDropdown.key,
-			this.inputGeneratorService.generateFormControl(this.stagesDropdown),
-		);
+	initializeForm(stagesValue: string[]): void {
+		this.form.patchValue({
+			[this.stagesDropdown.key]: stagesValue,
+		});
 	}
 
 	initializeStageListAndStagesDropdown(isCopy: boolean): void {
@@ -78,18 +153,20 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			});
 			this.stageList = newStagesList;
 		}
-		this.stagesDropdown.options = this.stageList.map((stage, index) => {
-			let name = stage.name;
-			if (stage.translations && this.translateService.currentLang !== 'en') {
-				name = stage.translations[this.translateService.currentLang.toUpperCase()].name;
-			}
-			return {
-				id: index,
-				key: stage._id,
-				value: name,
-				disabled: stage.fixed,
-			};
-		});
+		this.stagesDropdown = {
+			...this.stagesDropdown,
+			options: this.stageList.map(stage => {
+				let name = stage.name;
+				if (stage.translations && this.translateService.currentLang !== LANGUAGE.EN) {
+					name = stage.translations[this.translateService.currentLang.toUpperCase()].name;
+				}
+				return {
+					_id: stage._id,
+					option: name,
+					disabled: stage.fixed,
+				};
+			}),
+		};
 		let selectedStagesIds: string[] = [];
 		if (this.stageClone.length && !isCopy) {
 			selectedStagesIds = this.stageClone.map(stage => stage._id);
@@ -99,12 +176,53 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		this.initializeForm(selectedStagesIds);
 	}
 
-	stagesChanged(event: any): void {
-		const selectedStages = event.id as any[];
+	stagesChanged(event: { event: { id: Option[] } }): void {
+		const selectedStages = event.event.id;
 		// keep the stages in the right order and keep the fixed stages
 		const orderedSelectedIds = this.stageList
 			.filter(stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed)
 			.map(stage => stage._id);
 		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);
+	}
+
+	stageTemplateCleared(event: { event: SearchEvent }): void {
+		this.stagesDropdown = {
+			...this.stagesDropdown,
+			options: [],
+		};
+		this.form.get(this.stagesDropdown.key)?.patchValue([]);
+		this.stageTemplateSearch(event.event);
+	}
+
+	stageTemplateChanged(clearClone = true): void {
+		if (this.form.value.stage_template) {
+			this.loadStages(this.form.value.stage_template, clearClone);
+		}
+	}
+
+	stageTemplateSearch(event: SearchEvent): void {
+		this.stagesBuilderService
+			.getTemplates({ query: event?.data?.term || '' })
+			.subscribe((stageTemplates: StageTemplateList) => {
+				event.input.options = stageTemplates.docs?.map((template: StageTemplate, index: number) => {
+					return {
+						id: index,
+						key: template._id || '',
+						value: template.name,
+					};
+				});
+			});
+	}
+
+	loadStages(stageTemplate: string, clearClone = false): void {
+		this.stagesBuilderService
+			.getList({ template: stageTemplate, sort: 'order:asc', limit: 4000 })
+			.subscribe((stages: StagesList) => {
+				this.stageList = stages.docs;
+				if (clearClone) {
+					this.stageClone = [];
+				}
+				this.initializeStageListAndStagesDropdown(false);
+			});
 	}
 }

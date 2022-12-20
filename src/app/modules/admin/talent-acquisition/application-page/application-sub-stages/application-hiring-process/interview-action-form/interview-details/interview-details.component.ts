@@ -7,8 +7,7 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
-import { listToHtmlTable } from '@shared/utilities/interview-utils';
-import { isObjectId } from '@shared/utilities/object';
+import { getClickableLink, listToHtmlTable } from '@shared/utilities/interview-utils';
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
@@ -19,6 +18,7 @@ import { TIME_ZONES } from '@shared/constants/general';
 	styleUrls: ['./interview-details.component.scss'],
 })
 export class InterviewDetailsComponent implements OnChanges {
+	@Input() stage?: string;
 	@Input() interview!: InterviewGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
@@ -29,7 +29,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
-
+	interviewLink?: string;
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
@@ -44,12 +44,11 @@ export class InterviewDetailsComponent implements OnChanges {
 			const interviewTimeZoneOffset = spacetime.now().offset() / 60;
 			this.timeZoneOffset =
 				interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
-			if (
-				this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-				this.interview.details.address &&
-				isObjectId(this.interview.details.address._id) // if this is an id, then load location else it's old data
-			) {
-				this.loadLocation(this.interview.details.address._id);
+			if (this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE && this.interview.details.address) {
+				this.interviewLocation = this.interview.details.address;
+			}
+			if (this.interview.details.online_meetings?.length) {
+				this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 			}
 		}
 	}
@@ -63,12 +62,6 @@ export class InterviewDetailsComponent implements OnChanges {
 			() => {},
 			() => {},
 		);
-	}
-
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
 	}
 
 	getInterviewTimeString(interview?: InterviewGETModel): string {

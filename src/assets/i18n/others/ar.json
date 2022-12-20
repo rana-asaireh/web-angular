@@ -1,5 +1,9 @@
 {
     "others": {
+        "accept": "موافقة",
+        "reject": "رفض",
+        "save_for_later" : "حفظ لوقت لاحق",
+        "submit_form" : "إرسال النموذج",
         "at": "في",
         "take_action_on_interview": "قبول / رفض المقابلة",
         "asc": "تصاعدي",

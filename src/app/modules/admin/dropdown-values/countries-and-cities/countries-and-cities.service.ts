@@ -19,17 +19,29 @@ export class CountriesAndCitiesService {
 		private processFilterService: ProcessFiltersService,
 	) {}
 
+	filterOptions(options: FilterOptions): FilterOptions {
+		Object.keys(options).forEach(key => {
+			if (!options[key]) {
+				delete options[key];
+			}
+		});
+		if (options.name) {
+			options.name = encodeURIComponent(options.name).toString();
+		}
+		if (!options.page) {
+			options.page = 1;
+		}
+		return options;
+	}
+
 	getCountriesList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CountriesList> {
 		return this.http
-			.get<CountriesList>(
-				`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.limit ? '&limit=' + options.limit : ''}`,
-			)
+			.get<CountriesList>(`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}`, {
+				params: this.filterOptions(options) as any,
+			})
 			.pipe(
 				map((data: any) => {
 					const response = this.processFilterService.parseResponse({
@@ -85,9 +97,8 @@ export class CountriesAndCitiesService {
 			.get<CitiesList>(
 				`${apiPaths.admin.dropdownValues.cities.list
 					.replace('{country_id}', countryId)
-					.replace('{type}', type)}&page=${options?.page || '1'}${
-					options.name ? '&name=' + encodeURIComponent(options.name) : ''
-				}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
+					.replace('{type}', type)}`,
+				{ params: this.filterOptions(options) as any },
 			)
 			.pipe(
 				map((data: any) => {

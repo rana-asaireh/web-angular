@@ -22,6 +22,8 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
+import { isNotNullable } from '@shared/utilities/object';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,11 +33,15 @@ export class JobPostSubmitService {
 	canEditApprovers = false;
 	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
+	isCreate = false;
+	isEditOnBudgetedVacancies = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
-	) {
+	) {}
+
+	initPermissions(): void {
 		this.canEditHiringManagers =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);
@@ -205,6 +211,7 @@ export class JobPostSubmitService {
 				}),
 				...(formData.certificates && { certifications: formData.certificates }),
 				...(formData.age_group && { age_group: formData.age_group }),
+				...(formData.contract_type && { contract_type: formData.contract_type }),
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -234,13 +241,25 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
-				age_group: !!formData.criteriaAgeGroup,
+				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
+				sector: !!formData.criteriaSector,
+				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates,
+			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+				return {
+					first_name: candidate.first_name,
+					last_name: candidate.last_name,
+					phone_number: candidate.phone_number,
+					email: candidate.email,
+					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
+				};
+			}),
+
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
+			stage_template: formData.stage_template,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 		} as JobPost;
 	}
@@ -330,7 +349,10 @@ export class JobPostSubmitService {
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
-					targetedOrgStructures: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructuresItems: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructures: jobPost.extra_details.targeted_org_structures?.map(
+						orgStructure => orgStructure?._id,
+					),
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
@@ -341,6 +363,8 @@ export class JobPostSubmitService {
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
+					contract_type: jobPost.extra_details.contract_type?._id,
+					contract_typeItem: jobPost.extra_details.contract_type,
 			  }
 			: null;
 		const preferable = jobPost.preferable
@@ -375,6 +399,8 @@ export class JobPostSubmitService {
 					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 					criteriaEducationLevel: !!jobPost.selection_criteria.education_level,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
+					criteriaSector: !!jobPost.selection_criteria.sector,
+					criteriaFunctionArea: !!jobPost.selection_criteria.functional_area,
 			  }
 			: null;
 		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;
@@ -427,6 +453,7 @@ export class JobPostSubmitService {
 			hiddenFields: jobPost.hidden_fields,
 			orgStructureVisibilityLevels,
 			// stages clone
+			stage_template: jobPost.stage_template,
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
 				? queryParams?.requisition_type

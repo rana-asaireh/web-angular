@@ -1,0 +1,107 @@
+import { FormControl, FormGroup } from '@angular/forms';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
+import { JobSeekers } from '@shared/models/applicant';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Router } from '@angular/router';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
+
+@Component({
+	selector: 'hyr-candidates-list-v2',
+	templateUrl: './candidates-list-v2.component.html',
+	styleUrls: ['./candidates-list-v2.component.scss'],
+})
+export class CandidatesListV2Component implements OnInit, OnChanges {
+	@Input() candidates!: JobSeekers | undefined;
+	@Input() searchTitle = '';
+	@Input() withDynamicFilter = true;
+	@Input() searchData!: ElasticResponse;
+	@Input() candidateSearchSchema: FiltersSchema[] = [];
+	@Output() searchSubmitted = new EventEmitter();
+	@Output() cardLimitUpdated = new EventEmitter();
+	@Output() pageChanged = new EventEmitter();
+	@Output() resetSearch = new EventEmitter();
+	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
+
+	inputSchema: InputBase = {
+		value: '',
+		controlType: CONTROLLER_TYPES.TEXTBOX,
+		key: JOB_POST_GENERAL.TERM,
+		label: '',
+		placeholder: 'fields_list.search',
+		validation: {},
+		type: '',
+		options: [],
+		config: {},
+	};
+	searchInputFormGroup = new FormGroup({
+		term: new FormControl(''),
+	});
+	searchInputValue = '';
+	numberOfApplications: DynamicInput = {
+		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		placeholder: 'talent_acquisition.number_of_candidates',
+		options: [
+			{ _id: '10', option: '10' },
+			{ _id: '25', option: '25' },
+			{ _id: '50', option: '50' },
+		],
+		config: {
+			hideTopLabel: true,
+			classes: 'w-100',
+		},
+	};
+	searchBarForm: FormGroup = new FormGroup({});
+	currency = '';
+	websiteSettings!: WebsiteSettings;
+	isCandidateSearch = false;
+	numberOfSelectedCards = LIMIT_10;
+
+	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
+		public filtersV2Service: FiltersV2Service,
+	) {}
+
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.currency = settings.default_currency;
+			this.websiteSettings = settings;
+		});
+		this.isCandidateSearch = this.router.url.includes('candidate-search');
+	}
+
+	ngOnChanges(): void {
+		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
+	}
+
+	searchSubmit(event: FormGroup): void {
+		if (!this.searchInputValue || this.searchInputValue === '') {
+			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
+		}
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+	}
+
+	reset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
+		this.candidateSearchFilterBuilder.reset();
+		this.resetSearch.emit(true);
+	}
+
+	numberOfCardsUpdated(selectedNumber: number): void {
+		if (Number.isNaN(selectedNumber) || selectedNumber === undefined) {
+			selectedNumber = LIMIT_10;
+		}
+		this.numberOfSelectedCards = selectedNumber;
+		this.cardLimitUpdated.emit(selectedNumber);
+	}
+}

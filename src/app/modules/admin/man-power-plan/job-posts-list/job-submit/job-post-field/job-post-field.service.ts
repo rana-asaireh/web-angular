@@ -41,6 +41,7 @@ export class JobPostFieldService {
 		'assessmentTestForCandidates',
 		'jobQuestionsGroups',
 		'salaryCurrency',
+		'contract_type',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [
@@ -57,6 +58,8 @@ export class JobPostFieldService {
 		'criteriaAgeGroup',
 		'criteriaEducationLevel',
 		'criteriaJobseekerRegistrationForm',
+		'criteriaSector',
+		'criteriaFunctionArea',
 	];
 	// TODO: make sure they render correctly after getting Ihab
 	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag', 'visibleToJobseeker'];

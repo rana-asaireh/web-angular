@@ -1,0 +1,10 @@
+<hyr-candidates-list-v2
+	searchTitle="candidate_search.all_candidates"
+	[candidates]="candidates"
+	[searchData]="searchData"
+	[withDynamicFilter]="withDynamicFilter"
+	[candidateSearchSchema]="candidateSearchSchema"
+	(resetSearch)="resetEventHandle($event)"
+	(cardLimitUpdated)="setCardsLimits($event)"
+	(pageChanged)="changePage($event)"
+></hyr-candidates-list-v2>

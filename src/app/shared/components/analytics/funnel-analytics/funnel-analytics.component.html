@@ -1,6 +1,16 @@
 <div class="" *ngIf="analysisItem">
-	<div class="page-head fs-16 font-weight-bold">
-		{{ (title | translate) || analysisItem.name }}
+	<div class="page-head fs-16 font-weight-bold d-flex justify-content-between">
+		<span>
+			{{ (title | translate) || analysisItem.name }}
+		</span>
+		<hyr-dynamic-input-painter
+			*ngIf="formGroup && stageTemplates"
+			[inputData]="stageTemplates"
+			[formGroup]="formGroup"
+			(dropDownChanged)="stageTemplateChanged()"
+			(dropDownSearch)="stageTemplateSearch($event)"
+			(dropDownCleared)="stageTemplateSearch($event.event)"
+		></hyr-dynamic-input-painter>
 	</div>
 	<div class="d-flex flex-column justify-content-between p-4">
 		<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of valuesToPopulate">
@@ -10,7 +20,7 @@
 				</div>
 				<div class="d-flex col-12" (click)="barClicked.emit(item)">
 					<label
-						class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
+						class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label cursor-pointer"
 					>
 						{{ item?.count ? item.count : item.total_applications }}
 					</label>

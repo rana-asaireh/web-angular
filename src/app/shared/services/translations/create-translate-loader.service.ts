@@ -23,7 +23,7 @@ function moduleHttpLoaderFactory(http: HttpClient) {
 	const pathTemplate = `{baseTranslateUrl}/{moduleName}/{language}`;
 	const options: IModuleTranslationOptions = {
 		version: Date.now(),
-		translateError: (error, path) => {
+		translateError: (error: any, path: any) => {
 			console.log('Ops! an error occurred: ', { error, path });
 		},
 		deepMerge: false,

@@ -1,0 +1,610 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Admin } from '@shared/models/admin.model';
+import { Stage } from '@shared/models/stages.model';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
+import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
+import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
+import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES } from '@shared/constants/roles';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
+import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
+@Component({
+	selector: 'hyr-stages-v2',
+	templateUrl: './stages-v2.component.html',
+	styleUrls: ['./stages-v2.component.scss'],
+})
+export class StagesV2Component implements OnInit {
+	stagesList: Stage[] = [];
+	actions: string[] = [];
+	applicantsList!: Applicants;
+	jobId = '';
+	jobDetails!: JobPost;
+	jobRecruiters: Admin[] = [];
+	formGroup: FormGroup = new FormGroup({});
+	defaultStage = {
+		_id: '',
+		name: APPLICATION_STAGES.APPLICATION,
+		total_job_applications: 0,
+		actions: [],
+		order: 0,
+		fixed_name: '',
+		fixed: false,
+		skippable: false,
+		deletable: false,
+		applications_count: 0,
+		deleted: false,
+		final_stage: false,
+		count: 0,
+	};
+	numberOfApplications: DynamicInput = {
+		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		placeholder: 'talent_acquisition.number_of_applications',
+		options: [
+			{ _id: '10', option: '10' },
+			{ _id: '25', option: '25' },
+			{ _id: '50', option: '50' },
+		],
+		config: {
+			hideTopLabel: true,
+			classes: 'w-100',
+		},
+	};
+	activeStage: Stage = this.defaultStage;
+	defaultCurrency = '';
+	selectedApplicantsIds: string[] = [];
+	selectedApplicantsIdsForBulkInterview: string[] = [];
+	searchQuery: {
+		page?: number;
+		job_post?: string;
+		stage?: string;
+		questionnaire_filters?: string;
+		limit?: number;
+		page_load?: boolean;
+	} = {};
+	websiteSettings!: WebsiteSettings;
+	questionnaireFilters: JobQuestionsFilterResult | undefined;
+	leftSideFilterFormValue: any = {};
+	urlParams: any = {};
+	isLoading = false;
+	selectedAll = false;
+	interviewStage = false;
+	selectionActions: SelectionAction[] = [];
+	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
+	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
+	searchData!: ElasticResponse;
+	selectedStageInUrl = '';
+	applicationsLimits = LIMIT_10;
+	stageUpdated = false;
+	jobsStagesSchema = [...jobsStagesSchema];
+	withDynamicFilter = true;
+	isSearchInputVisible = true;
+	lang!: string;
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		public route: ActivatedRoute,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		public modalService: NgbModal,
+		private permissionsService: PermissionsService,
+		private currentUserService: CurrentUserService,
+		public filtersV2Service: FiltersV2Service,
+		private interviewService: InterviewService,
+	) {}
+
+	ngOnInit(): void {
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.jobId = params.get('jobId') as string;
+			if (this.jobId) {
+				this.getJobDetails(this.jobId);
+			}
+		});
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.getWebsiteSettings();
+	}
+
+	getJobDetails(jobId: string): void {
+		this.talentAcquisitionService.getJobPostById(jobId).subscribe((data: JobPost) => {
+			this.jobDetails = data;
+			this.setupStagesList(data.stages_clone);
+			this.onPageLoadConfig();
+		});
+	}
+
+	onPageLoadConfig(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.urlParams = this.route.snapshot.queryParams;
+			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
+			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
+			const newSelectedPageInUrl = +(params.get('selected-page') || this.filtersV2Service.pagination.page || '1');
+			this.filtersV2Service.pagination.page = newSelectedPageInUrl;
+			this.selectedStageInUrl = newSelectedStageInUrl;
+			this.getApplicantsList(
+				this.jobId,
+				this.activeStage?._id,
+				this.filtersV2Service.pagination.page,
+				this.urlParams,
+			);
+		});
+	}
+
+	candidateMovedToNextStage(): void {
+		this.getJobDetails(this.jobId);
+	}
+
+	loadJobRecruiters(jobRecruiters: Admin[]): void {
+		this.jobRecruiters = jobRecruiters;
+		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
+		   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+		   access correctly */
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+			// this means this is the hiring manager of the job
+			// show only the download cv action
+			this.actions.push('show_applicant_cv');
+		} else {
+			this.actions = [];
+		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
+		});
+	}
+
+	setupStagesList(stages: any): void {
+		let totalCount = 0;
+		// always add new static stage at the beginning applications
+		stages?.forEach((stage: any) => {
+			totalCount += stage.applications_count;
+		});
+
+		stages?.unshift({
+			name: 'Applications',
+			applications_count: totalCount,
+			fixed_name: APPLICATION_STAGES.APPLICATION,
+		});
+
+		this.stagesList = stages;
+		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
+	}
+
+	getStage(actionName: string): Stage | null {
+		for (const stageObj of this.stagesList) {
+			if (stageObj.actions) {
+				for (const action of stageObj.actions) {
+					if (action.name === actionName) {
+						return stageObj;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	stageSelected(stage: Stage): void {
+		this.stageUpdated = true;
+		const oldStage = this.activeStage;
+		this.selectedApplicantsIds = [];
+		this.selectedApplicantsIdsForBulkInterview = [];
+		this.selectionActions = [];
+		this.activeStage = stage;
+		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
+		if (this.interviewStage) {
+			this.selectionActions.push({
+				key: BULK_ACTIONS.INTERVIEW,
+				label: 'talent_acquisition.bulk_interview',
+				roles: [FIXED_ROLES.recruiter.key],
+			});
+		}
+		this.updateURL(oldStage !== stage, this.urlParams);
+		// loading applications will happen in queryParamMap watcher
+	}
+
+	updateURL(isNewStage: boolean = false, params?: any): void {
+		// add stage to the url
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: {
+				...params,
+				'selected-stage': this.activeStage._id,
+				'selected-page': isNewStage ? 1 : this.filtersV2Service.pagination.page,
+			},
+		});
+	}
+
+	getApplicantsList(
+		jobId: string,
+		stageId: string = '',
+		page: number = 1,
+		params: { lang: string } = { lang: LANGUAGE.EN },
+	): void {
+		this.searchQuery = {
+			page: page || this.filtersV2Service.pagination.page || 1,
+			limit: this.applicationsLimits,
+			job_post: jobId || '',
+			...(this.questionnaireFilters?.filters.length && {
+				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
+			}),
+			...params,
+			...this.route.snapshot.queryParams,
+		};
+		if (stageId) {
+			this.searchQuery = {
+				...this.searchQuery,
+				stage: stageId,
+			};
+		}
+
+		this.talentAcquisitionService
+			.getApplicantsList({ ...this.searchQuery, page_load: this.stageUpdated })
+			.subscribe((data: any) => {
+				this.stageUpdated = false;
+				this.searchData = data;
+				this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				if (this.selectedAll) {
+					this.setAllSelected(true);
+				}
+				this.filtersV2Service.setPagination(
+					this.filtersV2Service.pagination?.page,
+					data?.hits?.total?.value,
+					this.applicationsLimits,
+				);
+			});
+		if (this.interviewStage) {
+			this.loadApplicationActiveInterview();
+		}
+	}
+
+	numberOfApplicationsToShow($event: any): void {
+		this.applicationsLimits = parseInt($event.event.id, 10);
+		if (Number.isNaN(this.applicationsLimits)) {
+			this.applicationsLimits = LIMIT_10;
+		}
+		if (this.applicationsLimits > LIMIT_10) {
+			this.filtersV2Service.pagination.page = 1;
+		}
+		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
+	}
+
+	changePage(page: number): void {
+		this.filtersV2Service.changePage(page);
+		this.updateURL(false, this.urlParams);
+	}
+
+	cvUploaded(formData: any): void {
+		if (this.jobId) {
+			const candidateCvData = {
+				jobseeker: formData,
+				job_post: this.jobId,
+			};
+			this.isLoading = true;
+			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
+				() => {
+					this.stagesList[0].applications_count++;
+					this.isLoading = false;
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+
+					this.closeModal();
+					this.updateURL(true, this.urlParams);
+				},
+				(_: any) => (this.isLoading = false),
+			);
+		}
+	}
+
+	sortApplicantsClicked($event: any): void {
+		this.urlParams = {
+			...this.urlParams,
+			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
+		};
+		this.updateURL(true, this.urlParams);
+	}
+
+	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
+		this.questionnaireFilters = questionnaireFilters;
+		if (this.leftSideFilterFormValue) {
+			this.leftSideFilterFormValue.isOnLoad = false;
+		}
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	applicantToggled(applicantData: string): void {
+		if (this.selectedAll) {
+			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
+			applicantData = 'EX-' + applicantData;
+		}
+
+		const selectedApplicationIndex = this.selectedApplicantsIds.findIndex((id: string) => {
+			return applicantData === id;
+		});
+
+		if (selectedApplicationIndex < 0) {
+			this.selectedApplicantsIds.push(applicantData);
+		} else {
+			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
+		}
+		this.selectedApplicantsIds = [...this.selectedApplicantsIds];
+	}
+
+	bulkFeedbackSubmitted($event: {
+		filter: string;
+		selectedStage: string;
+		selectionCriteria: string;
+		range: { from: number; to: number };
+		rejection_reason?: string;
+		reason?: string;
+		caused_by?: string;
+		notify_candidate?: boolean;
+	}): void {
+		const params = {};
+		if ($event.filter) {
+			params[`${$event.filter}_from`] = $event.range.from;
+			params[`${$event.filter}_to`] = $event.range.to;
+		}
+
+		if (
+			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			!this.selectedAll &&
+			!this.selectedApplicantsIds?.length
+		) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.please_select_applications_first'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+
+		const bulkFeedbackData = {
+			new_application_stage: $event.selectedStage,
+			current_application_stage: this.activeStage._id,
+			job_post: this.jobId,
+			selection_criteria: $event.selectionCriteria,
+			selected_applications: this.selectedApplicantsIds,
+			all_applications: !!this.selectedAll,
+			search_query: this.searchQuery,
+			rejection_reason: $event.rejection_reason,
+			reason: $event.reason,
+			caused_by: $event.caused_by,
+			notify_candidate: $event.notify_candidate,
+		};
+		this.closeModal();
+		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			// refresh the stages
+			this.getJobDetails(this.jobId);
+			this.formGroup.patchValue({
+				selectFirstPage: false,
+				selectAllPagesInput: false,
+			});
+			this.selectedApplicantsIds = [];
+		});
+	}
+
+	searchReset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
+		this.reset();
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
+		}
+	}
+
+	reset(): void {
+		this.applicationsLimits = 10;
+		this.selectedApplicantsIds = [];
+		this.selectedAll = false;
+		this.setAllSelected(false);
+		this.formGroup.reset();
+		this.urlParams = {};
+	}
+
+	onSelectFirstPage(event: { checked: boolean }): void {
+		this.selectedAll = false;
+		this.selectedApplicantsIds = [];
+		this.setAllSelected(event.checked);
+		if (!event.checked) {
+			this.selectedApplicantsIds = [];
+		}
+	}
+
+	onSelectAllPages(event: { checked: boolean }): void {
+		this.selectedAll = event.checked;
+		this.selectedApplicantsIds = [];
+		this.setAllSelected(event?.checked || false);
+	}
+
+	loadApplicationActiveInterview(): void {
+		this.applicantsList?.docs.forEach((application: Applicant) => {
+			const activeInterview = this.loadActiveInterviewAndEvaluationResults(
+				application._id,
+				application.current_stage.stage._id,
+			);
+			this.jobApplicationInterview.push({ application, activeInterview });
+		});
+	}
+
+	setAllSelected(selected: boolean): void {
+		this.applicantsList?.docs.forEach((application: Applicant) => {
+			if (selected && !this.selectedAll) {
+				this.selectedApplicantsIds.push(application._id);
+				if (
+					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
+					!application.interview_slot_object
+				) {
+					if (
+						!application.interview ||
+						application.current_stage.stage._id !== application.interview_object?.stage
+					) {
+						this.selectedApplicantsIdsForBulkInterview.push(application._id);
+					}
+				}
+			}
+			application.selected = selected;
+		});
+	}
+
+	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
+		let hasActiveInterview = false;
+		this.talentAcquisitionService
+			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
+			.subscribe((activeInterview: any) => {
+				hasActiveInterview = this.filtersV2Service.formatElasticHits(activeInterview).docs.length;
+			});
+		return hasActiveInterview;
+	}
+
+	selectionActionSubmit(event: { action: string; data: any }): void {
+		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
+		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
+		if (event.action === BULK_ACTIONS.INTERVIEW) {
+			if (!allowedSelectedIds) {
+				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			this.openBulkInterview(allowedSelectedIds);
+		}
+	}
+
+	openBulkInterview(allowedSelectedIds: number): void {
+		const modalReference = this.modalService.open(InterviewActionComponent, {
+			size: 'lg',
+			centered: true,
+		});
+		modalReference.componentInstance.editMode = true;
+		modalReference.componentInstance.bulkInterview = true;
+		modalReference.componentInstance.fullWidth = true;
+		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
+		modalReference.result
+			.then(interviewData => {
+				this.doBulkInterview({
+					interview_details: interviewData,
+					applications: this.selectedApplicantsIds,
+				});
+			})
+			.catch(() => {});
+	}
+
+	numberOfApplicationWithActiveInterview(applications: string[]): number {
+		let numberOfApplicationWithActiveInterview = 0;
+		applications.forEach(application => {
+			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
+			if (
+				(jobApplication?.interview &&
+					jobApplication.interview_object?.stage === jobApplication?.current_stage.stage._id) ||
+				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
+			) {
+				numberOfApplicationWithActiveInterview++;
+			}
+		});
+		return numberOfApplicationWithActiveInterview;
+	}
+
+	doBulkInterview(data: any): void {
+		if (
+			this.websiteSettings?.zoom_settings?.enabled &&
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+				if (accessToken) {
+					data.interview_details.access_token = accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
+		} else if (
+			this.websiteSettings?.msteams_settings?.enabled &&
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+				if (response) {
+					data.interview_details.access_token = response.accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
+		} else {
+			this.submitBulkInterview(data);
+		}
+	}
+
+	submitBulkInterview(data: any): void {
+		const endsAt = dateToTimeZoneUTC(
+			Date.UTC(
+				data.interview_details.toDate.year,
+				data.interview_details.toDate.month - 1,
+				data.interview_details.toDate.day,
+				data.interview_details.toTime.hour,
+				data.interview_details.toTime.minute,
+				0,
+			),
+			data.interview_details.timeZone,
+		);
+
+		const interview = {
+			type: data.interview_details.interviewTimeType,
+			interviewers: data.interview_details.interviewers,
+			slots: getInterviewPayloadSlots(data.interview_details),
+			ends_at: endsAt,
+		};
+		const body = {
+			applications: data.applications,
+			interview_details: interview,
+		};
+		const params = {
+			job_post: this.jobId,
+			stage: this.activeStage._id,
+		};
+		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
+			this.toastService.show('talent_acquisition.interview_created_successfully', {
+				classname: 'bg-success text-light',
+			});
+			this.reset();
+		});
+	}
+}
