@@ -74,17 +74,28 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		});
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
-		this.selectedFilter = $event.filter;
+	searchSubmitted(): void {
+		if (this.levels?.length) {
+			this.selectedLevelIndex = this.levels?.[0].index || 0;
+			this.selectedLevelId = this.levels?.[0]._id;
+		}
 	}
 
 	getSalaryScaleUnitsByLevel(params: any = {}): void {
 		this.salaryScaleService
-			.getSalaryScaleUnitsByLevel(this.selectedLevelId, params.page, this.selectedFilter, this.query)
+			.getSalaryScaleUnitsByLevel(
+				this.selectedLevelId,
+				this.paginationService.pagination.page,
+				this.selectedFilter,
+				this.query,
+			)
 			.subscribe(
 				(data: SalaryScaleUnitsModel) => {
-					this.paginationService.setPagination(params.page || 1, data.totalDocs, data.limit);
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page || params.page || 1,
+						data.totalDocs,
+						data.limit,
+					);
 					this.units = data;
 				},
 				() => {},
@@ -177,6 +188,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			this.selectedLevelIndex = level.index;
 		}
 		this.selectedLevelId = level._id;
+		this.paginationService.pagination.page = 1;
 		this.getSalaryScaleUnitsByLevel();
 	}
 

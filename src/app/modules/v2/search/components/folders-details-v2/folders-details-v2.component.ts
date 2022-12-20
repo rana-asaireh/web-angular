@@ -1,5 +1,5 @@
 import { Folder } from '@shared/models/folder.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -44,8 +44,9 @@ export class FoldersDetailsV2Component implements OnInit {
 		this.talentAcquisitionService.getFolderData(this.folderId).subscribe((data: Folder) => {
 			this.folderName = data.name || '';
 		});
-		this.route.queryParams.subscribe(params => {
-			Object.keys(params).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
 	}
 
@@ -91,7 +92,7 @@ export class FoldersDetailsV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.loadCandidates(true);
+		this.paginationService.updateURL();
 	}
 
 	setCardsLimits(limit: number): void {
