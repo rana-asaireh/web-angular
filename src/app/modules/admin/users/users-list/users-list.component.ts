@@ -8,15 +8,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ToastService } from '@shared/services/toast/toast.service';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -72,6 +72,7 @@ export class UsersListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		private orgStructureService: OrgStructureService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -157,30 +158,25 @@ export class UsersListComponent implements OnInit {
 					this.loading = true;
 					this.usersService.deleteUser(user._id, user.deleted).subscribe(
 						() => {
-							if (isRestore) {
-								this.alertMessage = this.translateService.instant(
-									'settings.admin.users.restored_user_success_body',
-									{ user: name },
-								);
-							} else {
-								this.alertMessage = this.translateService.instant(
-									'settings.admin.users.deleted_user_success_body',
-									{ user: name },
-								);
-							}
+							this.toastService.show(
+								this.translateService.instant(
+									isRestore ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
 						},
-						(error: HttpErrorResponse) => {
+						() => {
 							this.loading = false;
-							this.alertType = ALERT_TYPES.ERROR;
-							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
 							// set search bar filter to active
-							this.form.controls.filter.setValue('active');
-							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
-								this.setPagination(1, res.totalDocs, res.limit);
-								this.usersList = res;
-							});
+							this.usersService
+								.getUsersList({ page: 1, status: this.searchQuery.status })
+								.subscribe((res: UsersList) => {
+									this.setPagination(1, res.totalDocs, res.limit);
+									this.usersList = res;
+								});
 							this.loading = false;
 						},
 					);

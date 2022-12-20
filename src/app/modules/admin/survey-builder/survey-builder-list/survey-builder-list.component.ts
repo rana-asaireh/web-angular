@@ -23,6 +23,7 @@ export class SurveyBuilderListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
 	alertType = ALERT_TYPES.SUCCESS;
 	loaded = false;
@@ -53,7 +54,7 @@ export class SurveyBuilderListComponent implements OnInit {
 	}
 
 	getSurveysList(): void {
-		this.surveyService.getAll({}).subscribe(
+		this.surveyService.getAll({ status: this.searchQuery.status }).subscribe(
 			(forms: Surveys) => {
 				this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
@@ -99,10 +100,12 @@ export class SurveyBuilderListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.surveyService.getAll({ page: event, name: this.searchQuery.name }).subscribe((res: Surveys) => {
-			this.forms = res;
-			this.loading = false;
-		});
+		this.surveyService
+			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
+			.subscribe((res: Surveys) => {
+				this.forms = res;
+				this.loading = false;
+			});
 	}
 
 	deleteModal(form: Survey): void {
@@ -120,9 +123,10 @@ export class SurveyBuilderListComponent implements OnInit {
 					this.surveyService.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.toastService.show(
-								this.translateService.instant('settings.survey.delete_form_success', {
-									form: name,
-								}),
+								this.translateService.instant(
+									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: form.name },
+								),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},

@@ -1,6 +1,6 @@
 <div class="h-100">
 	<div
-		*ngIf="!offerLettersList.docs.length && !searchQuery.name"
+		*ngIf="!offerLettersList.docs.length && searchQuery.status !== 'deleted'"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
 	>
 		<div class="fs-20 mb-5 font-weight-bold text-headings">
@@ -14,8 +14,7 @@
 			></hyr-box-card>
 		</div>
 	</div>
-
-	<div *ngIf="offerLettersList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
+	<div *ngIf="offerLettersList?.docs?.length || searchQuery.status === 'deleted'" class="h-100 d-flex flex-column">
 		<div class="page-head">
 			<h2 class="fs-20 text-headings m-0">{{ 'settings.offer_settings.offer_letters' | translate }}</h2>
 			<div
@@ -49,9 +48,14 @@
 				(edit)="onEdit(form._id)"
 				[canEdit]="canEdit && !form.deleted"
 				[canDelete]="canDelete"
+				[canRestore]="canDelete"
 				[deleted]="form.deleted"
 			></hyr-list-card>
 		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!offerLettersList?.docs?.length && searchQuery.status === 'deleted'"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="offerLettersList.docs && offerLettersList.totalDocs"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

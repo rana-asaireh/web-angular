@@ -11,10 +11,10 @@ import { OfferLetterService } from '../service/offer-letter.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OfferLetters } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-offer-letters-list',
@@ -48,6 +48,7 @@ export class OfferLettersListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private router: Router,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -60,7 +61,7 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	getAllList(): any {
-		this.offerLetterService.getAll().subscribe(
+		this.offerLetterService.getAll({ status: this.searchQuery.status }).subscribe(
 			data => {
 				this.offerLettersList = data;
 				this.setPagination(1, data.totalDocs, data.limit);
@@ -79,7 +80,7 @@ export class OfferLettersListComponent implements OnInit {
 		this.loading = true;
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.offerLetterService.getAll({ name: query, status: filter }).subscribe(res => {
+		this.offerLetterService.getAll({ name: encodeURIComponent(query), status: filter }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.offerLettersList = res;
 			this.loading = false;
@@ -134,26 +135,20 @@ export class OfferLettersListComponent implements OnInit {
 					this.loading = true;
 					this.offerLetterService.delete(form._id, deleted).subscribe(
 						() => {
-							if (deleted) {
-								this.alertMessage = this.translateService.instant(
-									'settings.offer_settings.restore_form_success',
-									{ form: name },
-								);
-							} else {
-								this.alertMessage = this.translateService.instant(
-									'settings.offer_settings.delete_form_success',
-									{ form: name },
-								);
-							}
+							this.toastService.show(
+								this.translateService.instant(
+									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: form.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
 						},
-						(error: HttpErrorResponse) => {
+
+						() => {
 							this.loading = false;
-							this.alertType = ALERT_TYPES.ERROR;
-							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
 							// set search bar filter to active
-							this.form.controls.filter.setValue('active');
 							this.getAllList();
 							this.loading = false;
 						},

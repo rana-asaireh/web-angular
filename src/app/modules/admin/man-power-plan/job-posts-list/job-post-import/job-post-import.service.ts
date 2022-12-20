@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ExcelOrgStructureAdminsUnit } from '@shared/models/job-post.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import * as Excel from 'exceljs';
 
 @Injectable({
@@ -8,7 +9,7 @@ import * as Excel from 'exceljs';
 export class JobPostImportService {
 	constructor() {}
 
-	parseRow(row: Excel.Row, header?: Excel.Row): any {
+	parseRow(row: Excel.Row, header: Excel.Row, websiteSettings: WebsiteSettings): any {
 		const values: string[] = [];
 		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
 			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
@@ -83,9 +84,19 @@ export class JobPostImportService {
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
-			// if you want to add new field, must be added before firstExtraFieldValue
-			...extraValues
 		] = values;
+		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
+			['Selection Criteria - Applicant Language ?', 'معايير لغة المتقدم'].includes(col),
+		);
+		let stageTemplate!: string;
+		let extraValues!: string[];
+		if (websiteSettings.stage_templates_enabled) {
+			stageTemplate = values[selectionCriteriaApplicantLanguageIndex + 1];
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 2, values.length);
+		} else {
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 1, values.length);
+		}
+
 		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
 			orgUnitsData,
 		);
@@ -181,6 +192,7 @@ export class JobPostImportService {
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
+			stage_template: stageTemplate,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
 	}

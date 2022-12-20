@@ -4,13 +4,12 @@ import { Pagination } from '@shared/models/pagination.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { HttpErrorResponse } from '@angular/common/http';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -24,8 +23,6 @@ export class OrgListComponent implements OnInit {
 		query: '',
 		filter: 'active',
 	};
-	alertMessage = '';
-	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
 	canCreate = false;
 	canUpdateUnit = false;
@@ -38,6 +35,7 @@ export class OrgListComponent implements OnInit {
 		private router: Router,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -103,9 +101,9 @@ export class OrgListComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.body = this.translateService.instant(
-			'settings.evaluation_form.delete_form_modal_text',
+			!orgItem.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
 			{
-				form: orgItem.name,
+				value: orgItem.name,
 			},
 		);
 
@@ -113,17 +111,20 @@ export class OrgListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.orgStructureService.delete(orgItem._id).subscribe(
+					this.orgStructureService.delete(orgItem).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant(
-								'settings.org_structure.delete_form_success',
-								{ form: orgItem.name },
+							this.toastService.show(
+								this.translateService.instant(
+									orgItem.deleted
+										? 'settings.restore_value_success'
+										: 'settings.delete_value_success',
+									{ value: orgItem.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
-						(error: HttpErrorResponse) => {
+						() => {
 							this.loading = false;
-							this.alertType = ALERT_TYPES.ERROR;
-							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
 							this.getAllList();

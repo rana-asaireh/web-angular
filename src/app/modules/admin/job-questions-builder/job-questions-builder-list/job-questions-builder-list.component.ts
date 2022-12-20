@@ -9,7 +9,8 @@ import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -34,6 +35,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private jobQuestionsService: JobQuestionsService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -89,9 +91,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	deleteModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
-			'settings.job_questions.delete_questionnaire_modal_text',
+			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
 			{
-				group_name: form.name,
+				value: form.name,
 			},
 		);
 
@@ -99,10 +101,18 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.jobQuestionsService.delete(form._id, form.deleted).subscribe(
-						() => {},
+						() => {
+							this.toastService.show(
+								this.translateService.instant(
+									form.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									{ value: form.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
+						},
 						() => {},
 						() => {
-							this.getJobQuestionGroupsList();
+							this.getJobQuestionGroupsList(1, this.searchQuery);
 						},
 					);
 				}

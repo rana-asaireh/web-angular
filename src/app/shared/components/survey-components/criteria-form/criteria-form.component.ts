@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
@@ -19,21 +28,12 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails: any;
 	@Input() action = 'create';
+	@Input() evaluationFormScore!: number;
 	showWeightShouldBe100 = false;
 	showWeightShouldBeLessThan100 = false;
 	showCategoryWeightShouldBeZero = false;
 	questionTypes = EVALUATION_FORM_QUESTION_TYPES;
-	totalCriteriaWeight: InputBase<string> = new TextBox({
-		key: 'totalCriteriaWeight',
-		label: 'settings.evaluation_form.weight',
-		placeholder: 'settings.evaluation_form.weight',
-		type: 'number',
-		validation: {
-			required: true,
-			min: 0,
-			max: 100,
-		},
-	});
+	totalCriteriaWeight!: InputBase<string>;
 	criteriaCount = new Counter({
 		key: 'criteriaCount',
 		value: 1,
@@ -47,17 +47,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			min: 1,
 		},
 	});
-	criteriaWeight: InputBase<string> = new TextBox({
-		key: 'weight',
-		label: 'settings.evaluation_form.weight',
-		placeholder: 'settings.evaluation_form.weight',
-		type: 'number',
-		validation: {
-			required: true,
-			min: 1,
-			max: 100,
-		},
-	});
+	criteriaWeight!: InputBase<string>;
 	criteriaName: InputBase<string> = new TextArea({
 		key: 'name',
 		label: 'settings.evaluation_form.criteria_name',
@@ -101,15 +91,43 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	ngOnChanges(): void {
+	ngOnChanges(changes: SimpleChanges): void {
 		this.formGroup.addControl('criteriaForms', new FormGroup({}));
-
+		if (changes.evaluationFormScore && changes.evaluationFormScore?.currentValue !== undefined) {
+			this.initializeCriteriaFormvalue();
+		}
 		// generate and populate update form when evaluationFormDetails available
 		if (this.action === 'update') {
 			this.generateUpdateCriteriaForm();
 		} else {
 			this.initializeCriteriaForm();
 		}
+	}
+
+	initializeCriteriaFormvalue(): void {
+		this.totalCriteriaWeight = new TextBox({
+			key: 'totalCriteriaWeight',
+			label: 'settings.evaluation_form.weight',
+			placeholder: 'settings.evaluation_form.weight',
+			type: 'number',
+			validation: {
+				required: true,
+				min: 0,
+				max: this.evaluationFormScore,
+			},
+		});
+
+		this.criteriaWeight = new TextBox({
+			key: 'weight',
+			label: 'settings.evaluation_form.weight',
+			placeholder: 'settings.evaluation_form.weight',
+			type: 'number',
+			validation: {
+				required: true,
+				min: 1,
+				max: this.evaluationFormScore,
+			},
+		});
 	}
 
 	validateInnerWeights(): void {
@@ -133,10 +151,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			this.showWeightShouldBe100 = false;
 			this.showWeightShouldBeLessThan100 = false;
 			this.showCategoryWeightShouldBeZero = Number(this.totalCriteriaWeightControl.value) !== 0;
-		} else if (numberOfFreeQuestions && innerCriteriaWeights >= 100) {
+		} else if (numberOfFreeQuestions && innerCriteriaWeights >= this.evaluationFormScore) {
 			this.showWeightShouldBe100 = false;
 			this.showCategoryWeightShouldBeZero = false;
-		} else if (!numberOfFreeQuestions && innerCriteriaWeights !== 100) {
+		} else if (!numberOfFreeQuestions && innerCriteriaWeights !== this.evaluationFormScore) {
 			this.showWeightShouldBe100 = true;
 			this.showWeightShouldBeLessThan100 = false;
 			this.showCategoryWeightShouldBeZero = false;
@@ -149,7 +167,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 
 	// max total should be 100 and min = 0
 	totalCriteriaWeightUpdated(): void {
-		if (this.totalCriteriaWeightControl.value < 0 || this.totalCriteriaWeightControl.value > 100) {
+		if (
+			this.totalCriteriaWeightControl.value < 0 ||
+			this.totalCriteriaWeightControl.value > this.evaluationFormScore
+		) {
 			this.totalCriteriaWeightControl.patchValue(0);
 		}
 		if (this.showCategoryWeightShouldBeZero && Number(this.totalCriteriaWeightControl.value) === 0) {

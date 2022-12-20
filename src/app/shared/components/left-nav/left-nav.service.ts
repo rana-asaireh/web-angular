@@ -485,8 +485,8 @@ export class LeftNavService {
 						],
 					},
 					{
-						title: 'settings.email_templates.email_templates',
-						link: '/admin/email-templates',
+						title: 'settings.email_templates.alert_templates',
+						link: '/admin/alert-templates',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{

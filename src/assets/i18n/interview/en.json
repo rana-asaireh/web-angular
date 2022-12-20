@@ -2,6 +2,7 @@
     "interview": {
         "select_evaluation_form": "Select Evaluation Form",
         "multipe_forms_found_please_select": "Please select evaluation form to fill",
-        "no_interviewers_selected": "No Interviewers Selected"
+        "no_interviewers_selected": "No Interviewers Selected",
+        "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code"
     }
 }

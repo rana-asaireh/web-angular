@@ -15,8 +15,6 @@ import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
-import { AuthService } from 'src/app/modules/auth/auth.service';
-import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
@@ -24,6 +22,7 @@ import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
@@ -92,13 +91,12 @@ export class StagesV2Component implements OnInit {
 	interviewStage = false;
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
-	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
 	stageUpdated = false;
-	jobsStagesSchema = jobsStagesSchema;
+	jobsStagesSchema = [...jobsStagesSchema];
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
@@ -112,8 +110,8 @@ export class StagesV2Component implements OnInit {
 		public modalService: NgbModal,
 		private permissionsService: PermissionsService,
 		private currentUserService: CurrentUserService,
-		private authService: AuthService,
 		public filtersV2Service: FiltersV2Service,
+		private interviewService: InterviewService,
 	) {}
 
 	ngOnInit(): void {
@@ -137,6 +135,7 @@ export class StagesV2Component implements OnInit {
 
 	onPageLoadConfig(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.urlParams = this.route.snapshot.queryParams;
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			const newSelectedPageInUrl = +(params.get('selected-page') || this.filtersV2Service.pagination.page || '1');
@@ -225,7 +224,7 @@ export class StagesV2Component implements OnInit {
 				roles: [FIXED_ROLES.recruiter.key],
 			});
 		}
-		this.updateURL(oldStage !== stage);
+		this.updateURL(oldStage !== stage, this.urlParams);
 		// loading applications will happen in queryParamMap watcher
 	}
 
@@ -234,9 +233,9 @@ export class StagesV2Component implements OnInit {
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams: {
+				...params,
 				'selected-stage': this.activeStage._id,
 				'selected-page': isNewStage ? 1 : this.filtersV2Service.pagination.page,
-				...params,
 			},
 		});
 	}
@@ -247,10 +246,6 @@ export class StagesV2Component implements OnInit {
 		page: number = 1,
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			params.lang = this.currentUserService.getCurrentLanguage();
-		}
-
 		this.searchQuery = {
 			page: page || this.filtersV2Service.pagination.page || 1,
 			limit: this.applicationsLimits,
@@ -281,7 +276,7 @@ export class StagesV2Component implements OnInit {
 				this.filtersV2Service.setPagination(
 					this.filtersV2Service.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.applicationsLimits,
 				);
 			});
 		if (this.interviewStage) {
@@ -302,7 +297,7 @@ export class StagesV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.filtersV2Service.changePage(page);
-		this.updateURL();
+		this.updateURL(false, this.urlParams);
 	}
 
 	cvUploaded(formData: any): void {
@@ -432,6 +427,9 @@ export class StagesV2Component implements OnInit {
 	searchReset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
 		this.reset();
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
+		}
 	}
 
 	reset(): void {
@@ -549,27 +547,27 @@ export class StagesV2Component implements OnInit {
 
 	doBulkInterview(data: any): void {
 		if (
+			this.websiteSettings?.zoom_settings?.enabled &&
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.ZOOM &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			this.interviewService.sendZoomRequest(this.websiteSettings).subscribe((accessToken: string | undefined) => {
+				if (accessToken) {
+					data.interview_details.access_token = accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
+		} else if (
 			this.websiteSettings?.msteams_settings?.enabled &&
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
 			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
-			if (this.msalAuthSubscription) {
-				this.msalAuthSubscription.unsubscribe();
-			}
-			this.msalAuthSubscription = this.authService
-				.microsoftAuth(this.websiteSettings.msteams_settings.required_fields?.client_id)
-				.subscribe(
-					(response: { accessToken: string }) => {
-						data.interview_details.access_token = response.accessToken;
-						this.submitBulkInterview(data);
-					},
-					error => {
-						this.toastService.show(error?.message, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+			this.interviewService.sendMsRequest(this.websiteSettings).subscribe(response => {
+				if (response) {
+					data.interview_details.access_token = response.accessToken;
+					this.submitBulkInterview(data);
+				}
+			});
 		} else {
 			this.submitBulkInterview(data);
 		}
@@ -603,6 +601,9 @@ export class StagesV2Component implements OnInit {
 			stage: this.activeStage._id,
 		};
 		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe((_: any) => {
+			this.toastService.show('talent_acquisition.interview_created_successfully', {
+				classname: 'bg-success text-light',
+			});
 			this.reset();
 		});
 	}

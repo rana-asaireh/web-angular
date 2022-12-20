@@ -10,7 +10,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -25,6 +26,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -35,6 +37,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 	canDelete = false;
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
+	selectedStatus = '';
 
 	ngOnInit(): void {
 		this.getSalaryBenefits();
@@ -71,13 +74,15 @@ export class SalaryBenefitsListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.selectedStatus = $event.filter;
+		this.pagination.page = 1;
 		this.searchLoading = true;
 		this.getSalaryBenefits($event.filter);
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getSalaryBenefits();
+		this.getSalaryBenefits(this.selectedStatus);
 	}
 
 	showConfirmDeleteRestoreModal(benefit: any, index: number): void {
@@ -93,8 +98,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 				if (result) {
 					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe(() => {
 						this.benefitsList.docs.splice(index, 1);
-						this.getSalaryBenefits(
-							benefit.deleted ? FilterStatusOptions.DELETED : FilterStatusOptions.ACTIVE,
+						this.getSalaryBenefits(this.selectedStatus);
+						this.toastService.show(
+							this.translateService.instant(
+								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
+								{ value: 'Benefit' },
+							),
+							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
 					});
 				}
