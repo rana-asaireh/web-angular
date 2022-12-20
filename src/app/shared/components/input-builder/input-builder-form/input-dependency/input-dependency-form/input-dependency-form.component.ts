@@ -65,7 +65,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					return {
 						_id: field._id as string,
 						label: field.label,
-						option: field.label,
+						option: this.translate.instant('fields_list.' + field.label),
 					};
 				});
 			this.otherFieldToBeEqualed = {
@@ -240,7 +240,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 						return {
 							_id: field._id as string,
 							label: field.label,
-							option: this.translate.instant(field.label),
+							option: this.translate.instant('fields_list.' + field.label),
 						};
 					}),
 				] as Option[],
