@@ -47,34 +47,34 @@ export class SalaryRangeComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.defaultCurrency = settings.default_currency;
-		});
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result;
-			this.columns = result.map(level => {
-				return {
-					label: level.name,
-				};
-			});
-			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.range', {
-					currency: this.defaultCurrency,
-				}),
-			});
-			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.action'),
-			});
-			this.route.queryParamMap.subscribe((params: ParamMap) => {
-				// read selected filter or search query from url if exist
-				const queryParams = this.route.snapshot.queryParams;
-				this.searchQuery = {
-					name: queryParams?.query || '',
-					rangeFrom: queryParams?.rangeFrom,
-					rangeTo: queryParams?.rangeTo,
-				};
+			this.defaultCurrency = settings?.default_currency;
+			this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+				this.levels = result;
+				this.columns = result.map(level => {
+					return {
+						label: level.name,
+					};
+				});
+				this.columns.push({
+					label: this.translateService.instant('settings.internal_benchmarking.range', {
+						currency: this.defaultCurrency,
+					}),
+				});
+				this.columns.push({
+					label: this.translateService.instant('settings.internal_benchmarking.action'),
+				});
+				this.route.queryParamMap.subscribe((params: ParamMap) => {
+					// read selected filter or search query from url if exist
+					const queryParams = this.route.snapshot.queryParams;
+					this.searchQuery = {
+						name: queryParams?.query || '',
+						rangeFrom: queryParams?.rangeFrom,
+						rangeTo: queryParams?.rangeTo,
+					};
 
-				this.paginationService.pagination.page = +(params.get('page') || '1');
-				this.loadSalaryRanges();
+					this.paginationService.pagination.page = +(params.get('page') || '1');
+					this.loadSalaryRanges();
+				});
 			});
 		});
 	}
