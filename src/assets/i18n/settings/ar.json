@@ -133,6 +133,7 @@
         "users.job_title": "مسمى وظيفي"
     },
     "dropdown_values": {
+        "contract_type": "نوع العقود",
         "hospital": "مستشفى",
         "project_field": "مجال المشروع",
         "project_sub_field": "المشروع الفرعي",
