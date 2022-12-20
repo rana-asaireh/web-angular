@@ -125,7 +125,7 @@
 				<hyr-button
 					[label]="'talent_acquisition.view_cv' | translate"
 					classes="btn-outline-primary btn-sm mr-2 my-1"
-					(clicked)="downloadCv(sharedOffer.job_seeker.cvs[0].file)"
+					(clicked)="downloadCv(sharedOffer.job_seeker.cvs[0]?.file)"
 				></hyr-button>
 				<hyr-button
 					[label]="'talent_acquisition.view_profile' | translate"

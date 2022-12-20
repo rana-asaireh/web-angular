@@ -84,7 +84,13 @@ export class SharedOfferActionItemComponent implements OnInit {
 	}
 
 	downloadCv(fileName: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+		if (fileName) {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+		} else {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+			});
+		}
 	}
 
 	viewEvaluationForms(jobApplication: string): void {
