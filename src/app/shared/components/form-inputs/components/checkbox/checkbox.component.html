@@ -48,6 +48,7 @@
 				type="checkbox"
 				ngbButton
 				[formControlName]="input['key']"
+				[disabled]="input.config?.isReadOnly"
 				[id]="input['key']"
 				[value]="input['value']"
 				[ngClass]="input.config?.classes"

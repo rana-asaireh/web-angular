@@ -326,6 +326,22 @@
             "privacy_policy": "سياسة الخصوصية",
             "and": "و",
             "terms_use": "تعليمات الاستخدام"
+        },
+        "tabuk": {
+            "our_people": "Our people are our passion.",
+            "your_future": "Your future begins here",
+            "you_challenged": "You’ll be challenged",
+            "you_inspired": "You’ll be inspired",
+            "you_proud": "You’ll be proud",
+            "current_opening": "Current Opening",
+            "view_all_jobs": "View all jobs",
+            "thoughts_from": "Thoughts From Our Team",
+            "copy_info": "© Copyright 2022. all rights reserved"
+        },
+        "tadawul": {
+            "investor_relations": "Investor Relations",
+            "join_us": "Join Us",
+            "change_color_mode": "تغيير اللون"
         }
     }
 }

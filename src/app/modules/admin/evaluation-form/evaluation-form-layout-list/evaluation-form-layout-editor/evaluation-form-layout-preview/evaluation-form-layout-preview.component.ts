@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { DEFAULT_EVALUATION_FORM_SCORE } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -30,6 +31,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
+	evaluationFormScore!: number;
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		public modal: NgbActiveModal,
@@ -43,6 +45,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	loadData(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.scoreFullMark = settings.evaluation_form_score;
+			this.evaluationFormScore = settings.enable_line_score_evaluation_form
+				? this.scoreFullMark
+				: DEFAULT_EVALUATION_FORM_SCORE;
 			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 			this.content = this.content
 				.replace(/\$\{company_name\}/g, settings.company_name)
@@ -72,6 +77,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					interviewId: this.interviewId,
 					themeContent: this.themeContent,
 					scoreFullMark: this.scoreFullMark,
+					evaluationFormScore: this.evaluationFormScore,
 				},
 			};
 		});

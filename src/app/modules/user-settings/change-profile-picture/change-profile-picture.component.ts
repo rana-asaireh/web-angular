@@ -37,22 +37,34 @@ export class ChangeProfilePictureComponent implements OnInit {
 			showPreviewContainer: true,
 		},
 	});
-
 	ngOnInit(): void {
 		this.formGroup.addControl('uploadedFile', this.inputsGeneratorService.generateFormControl(this.uploadInput));
+		const userData = this.currentUserService.getUserData();
+		this.uploadInput.value = userData?.user?.profile_picture || '';
 	}
 
-	onFileUpdated($event: any): void {
-		const fileKey = $event.uploadResponse?.file_key;
-		if (fileKey) {
-			this.usersService.updateProfilePicture(fileKey).subscribe(() => {
-				this.currentUserService.setProfilePicture(fileKey);
+	onFileUpdated(data: any): void {
+		if (data === '') {
+			this.usersService.updateProfilePicture('').subscribe(() => {
+				this.currentUserService.setProfilePicture('');
 				this.toastService.show(
 					this.translateService.instant('settings.admin.users.profile_picture_updated_successfully'),
 					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 				);
 				this.formGroup.reset({});
 			});
+		} else {
+			const fileKey = data.uploadResponse?.file_key;
+			if (fileKey) {
+				this.usersService.updateProfilePicture(fileKey).subscribe(() => {
+					this.currentUserService.setProfilePicture(fileKey);
+					this.toastService.show(
+						this.translateService.instant('settings.admin.users.profile_picture_updated_successfully'),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.formGroup.reset({});
+				});
+			}
 		}
 	}
 }

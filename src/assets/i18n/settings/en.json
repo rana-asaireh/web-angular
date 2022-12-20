@@ -144,6 +144,7 @@
         "users.job_title": "User Job Title"
     },
     "dropdown_values": {
+        "contract_type":"Contract Types",
         "specialty_type": "Specialty Type",
         "specialty_level": "Specialty Level",
         "job_type": "Job Type",
@@ -579,10 +580,23 @@
         "visaManagement_list": "Visa Management - List",
         "timeZones_list": "Time Zones - List",
         "timeZones": "Time Zones",
+        "hospitals":"Hospitals",
+        "hospitals_list":"Hospital - List",
+        "hospital":"Hospital",
+        "hospital_create":"Hospital - Create",
+        "hospitals_update":"Hospital - Update",
+        "hospitals_delete":"Hospital - Delete",
+        "stageTemplate_list":"Stage Template - List",
+        "stageTemplate_create":"Stage Template - Create",
+        "stageTemplate_update":"Stage Template - Update",
+        "stageTemplate_delete":"Stage Template - Delete",
+        "stageTemplate":"Stage Template",
         "Hiring Manager": "Hiring Manager",
         "Recruiter": "Recruiter",
         "Interviewer": "Interviewer",
         "jobPost": "Job Post",
+        "jobPost_report":"Job Post - Report",
+        "jobPost_recruiter_can_see_all_jobs":"Job Post - Recruiter Can See All Jobs",
         "jobApplication": "Job Application",
         "interview": "Interview",
         "stageBuilder": "Stage Builder",
@@ -714,9 +728,9 @@
         "create_new_evaluation_form": "Create New Evaluation Form",
         "create": "Create New Evaluation Form",
         "update": "Update Evaluation Form",
-        "total_category_weight_should_equal_100": "Total category weights should be 100",
-        "inner_weights_should_equal_100": "Inner weight sum should be 100 in categories with no free questions",
-        "inner_weights_should_be_less_than_100": "Inner weight sum should be less than 100 in categories with free questions",
+        "total_category_weight_should_equal": "Total category weights should be {{score}}",
+        "inner_weights_should_equal": "Inner weight sum should be {{score}} in categories with no free questions",
+        "inner_weights_should_be_less_than": "Inner weight sum should be less than {{score}} in categories with free questions",
         "at_least_one_category_should_be_selected": "At least one category should be selected",
         "add_new_category": "Add new category",
         "new_evaluation_form_added_successfully": "New evaluation form has been added successfully",
@@ -1060,6 +1074,7 @@
 
     },
     "email_templates": {
+        "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
         "reset": "Reset",
@@ -1371,7 +1386,9 @@
         "dynamic_document": "Dynamic Document",
         "accept_custom_values":"Accept custom values",
         "minimum_age":"Minimum Age",
-        "is_birth_date":"Is Birth Date"
+        "is_birth_date":"Is Birth Date",
+        "are_you_sure_you_want_to_copy_this_registration_form": "Are you sure you want to copy this registration form?",
+        "registration_form_copied_successfully": "Registration form copied successfully!"
     },
     "dictionary": {
         "Agency": "Agency",
@@ -1430,7 +1447,8 @@
         "Sectors": "Sectors",
         "Studymajors": "Studymajors",
         "Universities": "Universities",
-        "Visastatuses": "Visastatuses"
+        "Visastatuses": "Visastatuses",
+        "Default":"Default"
     },
     "job_templates": {
         "download_job_templates": "Download Job Templates",

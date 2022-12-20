@@ -65,6 +65,7 @@ export const apiPaths = {
 			deleteRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 			updateRegistrationFormSelectionStatus: `${environment.apiPath}/job-seeker-registration-form/{id}/action/{action}`,
 			reorderRegistrationForms: `${environment.apiPath}/job-seeker-registration-form/reorder`,
+			copyRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}/copy`,
 		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,

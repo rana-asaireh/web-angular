@@ -122,7 +122,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			...this.activatedRoute.snapshot.queryParams,
 			...(this.agencyId && { agency: this.agencyId }),
 			...(jobPostId && { job_post: jobPostId }),
-			sort: 'createdAt:-1',
+			sort: 'application_date:-1',
 			page,
 			lang: this.currentUserService.getCurrentLanguage(),
 		};
