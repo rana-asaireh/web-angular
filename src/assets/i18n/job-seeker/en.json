@@ -1,6 +1,8 @@
 {
     "job_seeker": {
         "wrong_birth_date": "Please change birth date to be equal or less than today date",
+        "starts_on" : "Starts on:",
+        "started_on" : "Started on:",
         "major": "Major",
         "candidate_name": "Candidate Name",
         "gpa": "GPA",

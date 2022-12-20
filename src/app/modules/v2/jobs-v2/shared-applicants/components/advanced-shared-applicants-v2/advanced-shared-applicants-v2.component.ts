@@ -22,7 +22,7 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
 	defaultCurrency = '';
-	searchQuery: { page?: number; shared_with_officers?: boolean } = {};
+	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
@@ -64,6 +64,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		}
 		this.searchQuery = {
 			page: page || 1,
+			sort: 'shared_date:-1',
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
 			...params,

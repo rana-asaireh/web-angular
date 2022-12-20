@@ -549,6 +549,7 @@
         "show_evaluation_form":"عرض استمارة التقييم",
         "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح ",
         "view_uploaded_documents": "عرض الوثائق",
-        "view_more": "عرض المزيد"
+        "view_more": "عرض المزيد",
+        "profile_shared":"مشاركة الملف الشخصي"
     }
 }
