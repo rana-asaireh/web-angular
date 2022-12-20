@@ -592,6 +592,7 @@
         "offer_signed" : "The offer has been signed on behalf of the candidate by recruiter/admin",
         "offer_accept":"Offer has been accepted",
         "offer_reject":"Offer has been rejected",
+        "view_more": "View More",
         "profile_shared":"profile shared"
     }
 }

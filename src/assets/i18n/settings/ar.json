@@ -133,6 +133,7 @@
         "users.job_title": "مسمى وظيفي"
     },
     "dropdown_values": {
+        "contract_type": "نوع العقود",
         "hospital": "مستشفى",
         "project_field": "مجال المشروع",
         "project_sub_field": "المشروع الفرعي",
@@ -538,6 +539,8 @@
         "jobPost_cancel": "إلغاء إعلان وظيفة",
         "jobPost_publish": "نشر إعلان وظيفة",
         "jobPost_approve": "الموافقة على إعلان وظيفة",
+        "jobPost_re-open":"إعادة فتح إعلان الوظيفة",
+        "jobPost_copy":"نسخ إعلان الوظيفة",
         "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
         "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
         "jobApplication_stages_control": "التحكم في المراحل في طلبات التوظيف",
