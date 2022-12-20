@@ -120,6 +120,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 								this.unit?.translations?.[language.abbreviation].name
 									? this.unit?.translations?.[language.abbreviation].name
 									: '',
+								Validators.required,
 							),
 						}),
 					});
@@ -146,6 +147,9 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
 			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			validation: {
+				required: true,
+			},
 		});
 	}
 

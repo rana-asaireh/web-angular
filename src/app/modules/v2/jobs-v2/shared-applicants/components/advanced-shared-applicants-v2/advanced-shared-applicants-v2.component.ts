@@ -22,7 +22,7 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
 	defaultCurrency = '';
-	searchQuery: { page?: number; shared_with_officers?: boolean } = {};
+	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [
 		JOB_POST_GENERAL.SHOW_PROFILE,
@@ -62,9 +62,9 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}
-
 		this.searchQuery = {
 			page: page || 1,
+			sort: 'shared_date:-1',
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
 			...params,
@@ -75,7 +75,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.filtersV2Service.setPagination(
-				this.applicantsList.page,
+				this.filtersV2Service.pagination?.page,
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
 			);
@@ -89,5 +89,8 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getApplicantsList();
+		}
 	}
 }

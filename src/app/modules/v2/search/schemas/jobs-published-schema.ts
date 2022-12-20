@@ -1,3 +1,4 @@
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -63,6 +64,25 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				key: 'org_structure',
 				label: 'org_structure',
+				placeholder: 'fields_list.org_structure',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+				filterConfig: {
+					affectedFiltersToReset: ['org_structure_levels'],
+				},
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				filterConfig: {
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+				},
+				key: 'org_structure_levels',
+				label: 'org_structure_levels',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
@@ -80,7 +100,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
