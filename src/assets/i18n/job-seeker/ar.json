@@ -1,5 +1,11 @@
 {
     "job_seeker": {
+        "wrong_birth_date": "الرجاء تغيير تاريخ الميلاد ليكون مساوي أو أقل من تاريخ اليوم",
+        "current_employer_name": "اسم صاحب العمل الحالي",
+        "gpa" : "المعدل التراكمي",
+        "candidate_name" : "اسم المرشح",
+        "starts_on" : "يبدأ في",
+        "started_on" : "بدأ في",
         "view_job_details_button": "تفاصيل الوظيفة",
         "interview_details": "تفاصيل المقابلة",
         "contact_details": "معلومات التواصل",

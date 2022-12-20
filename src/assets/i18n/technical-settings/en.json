@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "number_of_decimals_digits_for_benefits" : "Number of decimal digits for benefits",
+        "line_score_from_5_points" : "Line score from 5 points",
         "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",
         "uncheck_notify_candidate_checkbox" : "Uncheck notify candidate checkbox",
         "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
@@ -19,6 +21,7 @@
         "default_values": "Default Values",
         "job_seeker": "Job Seeker",
         "job_post": "Job Post",
+        "job_template": "Job Templates",
         "sign_up": "Sign Up",
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
@@ -113,6 +116,8 @@
         "enable_visibility_of_contract_type": "Enable Contract Type",
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",
-        "must_view_profile_before_action": "Must view profile before action"
+        "must_view_profile_before_action": "Must view profile before action",
+        "matching_score_enabled": "Matching Score Enabled",
+        "connect_org_structure_with_job_template": "Connect org structure with job template"
     }
 }

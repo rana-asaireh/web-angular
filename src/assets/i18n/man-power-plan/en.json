@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "criteriaSector": "Criteria Sector",
+        "criteriaFunctionArea": "Criteria Function Area",
         "job_name":"Job Name",
         "org_structure_unit": "Org structure unit",
         "job_org_str_name": "Job Org structure name",
@@ -305,7 +307,7 @@
         "comment":"Comment",
         "by":"by?",
         "save_and_publish_job": "Save and publish job",
-        "job_post_published_successfully!": "Job post was published successfully!",
+        "job_post_published_successfully": "Job post was published successfully!",
         "contract_type":"Contract Type",
         "stage_template": "Stage Template"
     }

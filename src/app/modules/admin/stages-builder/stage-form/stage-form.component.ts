@@ -128,6 +128,7 @@ export class StageFormComponent implements OnInit {
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
+	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 
 	constructor(
 		private route: ActivatedRoute,
@@ -173,7 +174,7 @@ export class StageFormComponent implements OnInit {
 		}
 		this.setActionsDropdownOptions(actions);
 		this.form?.patchValue({
-			name: stageDetails.name,
+			name: stageDetails?.translations?.[this.lang].name || stageDetails.name,
 			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
 			skippable: stageDetails.skippable,
 			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
