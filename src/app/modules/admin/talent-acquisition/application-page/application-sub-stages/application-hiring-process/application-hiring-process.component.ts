@@ -146,7 +146,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView = currentStage;
 			}
 			this.canShowAddSurveysButton();
-
 			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
@@ -517,6 +516,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
+		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
 	}
