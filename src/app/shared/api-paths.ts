@@ -746,5 +746,6 @@ export const apiPaths = {
 	},
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
+		getById: `${environment.apiPath}/audit/{id}`,
 	},
 };

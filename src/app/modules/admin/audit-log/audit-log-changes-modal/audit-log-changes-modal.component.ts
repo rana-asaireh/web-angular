@@ -32,6 +32,11 @@ export class AuditLogChangesModalComponent implements OnInit {
 		keys.forEach(key => {
 			const indexes = key.match(/_[0-9]+/g)?.map(val => val.replace('_', ''));
 			if (
+				(changes.before[key] === undefined || changes.before[key] === null || changes.before[key] === '') &&
+				(changes.after[key] === undefined || changes.after[key] === null || changes.after[key] === '')
+			) {
+				return;
+			} else if (
 				(changes.before[key] === undefined || changes.before[key] === null) &&
 				changes.after[key] !== undefined &&
 				changes.after[key] !== null
@@ -67,11 +72,7 @@ export class AuditLogChangesModalComponent implements OnInit {
 		});
 	}
 
-	formatDate(data?: string | number): string | number | null {
-		if (!data) {
-			return data || '';
-		}
-
+	formatDate(data: string | number | null): string | number | null {
 		if (typeof data === 'string' && data.match(DATE_VALIDATION_REGEX)) {
 			return this.datePipe.transform(data, 'medium');
 		}

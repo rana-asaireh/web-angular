@@ -1,6 +1,7 @@
 import { Admin } from './admin.model';
 
 export interface AuditLog {
+	_id: string;
 	object_name: string;
 	object_id: string;
 	changes: {

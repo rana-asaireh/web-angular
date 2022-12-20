@@ -60,10 +60,12 @@ export class AuditLogComponent implements OnInit {
 	}
 
 	viewChanges(auditLog: AuditLog): void {
-		const modal = this.modalService.open(AuditLogChangesModalComponent, {
-			size: 'lg',
+		this.auditLogService.getLogById(auditLog._id).subscribe((auditLogWithChanges: AuditLog) => {
+			const modal = this.modalService.open(AuditLogChangesModalComponent, {
+				size: 'lg',
+			});
+			modal.componentInstance.auditLog = auditLogWithChanges;
 		});
-		modal.componentInstance.auditLog = auditLog;
 	}
 
 	changePage(event: any): void {
