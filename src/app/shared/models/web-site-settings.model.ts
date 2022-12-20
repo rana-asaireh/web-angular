@@ -39,6 +39,7 @@ export interface WebsiteSettings {
 	msteams_settings: ActiveService;
 	sso_settings: ActiveService;
 	job_seeker_can_see_stages: boolean;
+	job_seeker_can_see_current_process_stage: boolean;
 	can_assign_recruiter: boolean;
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
