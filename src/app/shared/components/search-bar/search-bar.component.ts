@@ -101,8 +101,8 @@ export class SearchBarComponent implements OnInit {
 		this.route.queryParams.subscribe(param => {
 			this.filterInput.value = param?.filter || FilterStatusOptions.ACTIVE;
 			this.query.value = param?.query || '';
-			this.rangeFrom.value = param?.rangeFrom || '0';
-			this.rangeTo.value = param?.rangeTo || '0';
+			this.rangeFrom.value = param?.rangeFrom || '';
+			this.rangeTo.value = param?.rangeTo || '';
 			this.filterInput = { ...this.filterInput };
 			if (this.shouldReflectOnUrl) {
 				this.form.controls.filter.setValue(this.filterInput.value);
