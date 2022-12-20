@@ -10,7 +10,6 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',
@@ -38,7 +37,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getPreviousStage();
-		this.getModalDataDependsOnLang();
+		this.getModalData();
 	}
 
 	getPreviousStage(): void {
@@ -59,20 +58,12 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		);
 	}
 
-	getModalDataDependsOnLang(): void {
-		if (this.cuurentLanguage === LANGUAGE.AR.toUpperCase()) {
-			this.getModalData('next_stage');
-		} else {
-			this.getModalData('previous_stage');
-		}
-	}
-
-	getModalData(stageKey: string): void {
+	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
-			[stageKey]: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
-			[stageKey]: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
 		});
 		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');
 	}
