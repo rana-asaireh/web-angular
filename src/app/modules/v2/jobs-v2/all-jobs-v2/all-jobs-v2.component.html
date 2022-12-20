@@ -14,7 +14,7 @@
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
 			<hyr-job-list-item
 				[jobPost]="jobPost"
-				[isPublic]="false"
+				[isPublic]="true"
 				class="d-flex w-100"
 				*ngFor="let jobPost of jobPosts.docs"
 			>
