@@ -24,6 +24,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -78,7 +79,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		});
 		this.getWebsiteSettings();
 		this.initRoles();
-		scrollTo({ top: 0 });
 	}
 
 	getWebsiteSettings(): void {
@@ -163,6 +163,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				scrollTo();
 			});
 	}
 

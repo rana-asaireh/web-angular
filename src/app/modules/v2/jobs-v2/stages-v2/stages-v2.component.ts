@@ -29,6 +29,7 @@ import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/ser
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -143,6 +144,7 @@ export class StagesV2Component implements OnInit {
 				this.paginationService.pagination.page,
 				this.urlParams,
 			);
+			scrollTo();
 		});
 	}
 

@@ -10,6 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -69,6 +70,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 					this.paginationService.pagination.pageSize,
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
+				scrollTo();
 			});
 	}
 

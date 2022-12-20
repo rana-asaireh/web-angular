@@ -126,6 +126,7 @@ export class FiltersV2Service {
 	}
 
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
+		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
 			filter.filterConfig = {
@@ -145,8 +146,8 @@ export class FiltersV2Service {
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
-			filter.keyReference = Math.random();
 		}
+		filter.keyReference = Math.random();
 	}
 
 	// for handle filter options count

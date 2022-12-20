@@ -15,6 +15,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -83,6 +84,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
 			);
+			scrollTo();
 		});
 	}
 

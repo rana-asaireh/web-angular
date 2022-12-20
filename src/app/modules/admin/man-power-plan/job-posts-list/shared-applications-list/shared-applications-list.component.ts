@@ -54,6 +54,7 @@ export class SharedApplicationsListComponent implements OnInit {
 		this.talentAcquisitionService.getSharedApplications(params).subscribe(response => {
 			this.sharedApplicationsList = response;
 			this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
+			scrollTo();
 		});
 	}
 

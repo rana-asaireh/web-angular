@@ -11,6 +11,7 @@ import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -65,6 +66,7 @@ export class AllJobsV2Component implements OnInit {
 				data?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
+			scrollTo();
 		});
 	}
 

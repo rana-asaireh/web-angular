@@ -24,6 +24,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -215,6 +216,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				scrollTo();
 			});
 	}
 

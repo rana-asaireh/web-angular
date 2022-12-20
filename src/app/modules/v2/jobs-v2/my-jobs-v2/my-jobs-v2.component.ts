@@ -7,6 +7,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 import { myJobsSchema } from '@v2/search/schemas/my-jobs-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
@@ -65,6 +66,7 @@ export class MyJobsV2Component implements OnInit {
 				data?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
+			scrollTo();
 		});
 	}
 

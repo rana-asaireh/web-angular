@@ -11,6 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -60,6 +61,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
 			this.canAcceptRejectOffer = this.canAcceptOrRejectOffer(this.sharedOffersList);
+			scrollTo();
 		});
 	}
 

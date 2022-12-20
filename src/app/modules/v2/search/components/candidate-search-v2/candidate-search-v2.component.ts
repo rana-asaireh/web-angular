@@ -9,6 +9,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-candidate-search-v2',
@@ -77,6 +78,7 @@ export class CandidateSearchV2Component implements OnInit {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
 					this.resetFlag = false;
 				}
+				scrollTo();
 			});
 	}
 

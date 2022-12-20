@@ -20,6 +20,7 @@ import { agenciesSchema } from '@v2/search/schemas/agencies-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-agencies-list-v2',
 	templateUrl: './agencies-list-v2.component.html',
@@ -103,6 +104,7 @@ export class AgenciesListV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				scrollTo();
 			});
 	}
 
