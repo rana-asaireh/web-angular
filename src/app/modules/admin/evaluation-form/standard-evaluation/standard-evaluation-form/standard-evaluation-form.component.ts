@@ -42,6 +42,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() interviewId = '';
 	@Input() themeContent = '';
 	@Input() scoreFullMark = 5;
+	@Input() evaluationFormScore!: number;
 	disableWhenSubmitting = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({

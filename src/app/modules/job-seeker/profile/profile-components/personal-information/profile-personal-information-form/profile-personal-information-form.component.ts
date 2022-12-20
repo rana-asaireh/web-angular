@@ -16,7 +16,9 @@ import { List } from '@shared/models/dropdown-values.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { HIDDEN_FIELDS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -128,12 +130,15 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		private fillFieldsService: FillFieldsService,
 		private listService: ListService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
 		this.getWebsiteSettings();
+		this.validateDateOfBirth();
 	}
 
 	convertHiddenFieldsIntoOptional(): void {
@@ -273,5 +278,22 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.websiteSettings = settings;
 		});
+	}
+
+	validateDateOfBirth(): void {
+		const formData = generateDateObject(
+			this.sectionFormData.find((section: any) => section.name === 'date_of_birth').value,
+		);
+		const todayDate = generateDateObject(new Date());
+		if (
+			formData.year > todayDate.year ||
+			(formData.year === todayDate.year && formData.month > todayDate.month) ||
+			(formData.year === todayDate.year && formData.month === todayDate.month && formData.day > todayDate.day)
+		) {
+			this.toastService.show(this.translateService.instant('job_seeker.wrong_birth_date'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		}
 	}
 }

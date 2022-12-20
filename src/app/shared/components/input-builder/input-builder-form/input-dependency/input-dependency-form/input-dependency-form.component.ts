@@ -59,13 +59,13 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 		if (this.formFields) {
 			const fieldsWithSameType = this.formFields
 				.filter((field: DynamicInput) => {
-					return field.type === this.formGroup.value?.inputTypes;
+					return field.type === this.formGroup.getRawValue()?.inputTypes;
 				})
 				.map((field: DynamicInput) => {
 					return {
 						_id: field._id as string,
 						label: field.label,
-						option: field.label,
+						option: this.translate.instant('fields_list.' + field.label),
 					};
 				});
 			this.otherFieldToBeEqualed = {
@@ -149,7 +149,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					label: this.inputDependencyActions.REQUIRED,
 					option: this.translate.instant('settings.form_builder.required'),
 				},
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+				...(this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DATE
 					? [
 							{
 								_id: this.inputDependencyActions.GREATER_THAN,
@@ -158,7 +158,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+				...(this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DATE
 					? [
 							{
 								_id: this.inputDependencyActions.LESS_THAN,
@@ -172,8 +172,8 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					label: this.inputDependencyActions.SET_VALUE,
 					option: this.translate.instant('settings.form_builder.set_value'),
 				},
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
-				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+				...(this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+				this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 					? [
 							{
 								_id: this.inputDependencyActions.MAX_IS_AFFECTING,
@@ -188,27 +188,27 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	}
 	initAffectingFieldControl(): void {
 		const showDropDownList =
-			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
-			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
+			this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+			this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 
 		this.affectingFieldValue = {
 			key: 'affecting_field_value',
 			label: 'settings.form_builder.affecting_field_values',
 			...((showDropDownList && { type: INPUT_BUILDER_TYPES.DROPDOWN_LIST }) ||
-				(this.formGroup.value?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+				(this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 					? { type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES }
 					: { type: INPUT_BUILDER_TYPES.DATE })),
 			...(showDropDownList && {
-				options: this.formGroup.value.inputValues
-					? (this.formGroup.value.inputValues?.map((value: any) => {
+				options: this.formGroup.getRawValue()?.inputValues
+					? (this.formGroup.getRawValue()?.inputValues?.map((value: any) => {
 							return {
 								_id:
-									this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+									this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
 										? value._id
 										: (value.choice as string),
 								label:
-									this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+									this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
 										? value._id
 										: value.choice,
 								option: this.translate.instant(value.choice),
@@ -240,7 +240,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 						return {
 							_id: field._id as string,
 							label: field.label,
-							option: this.translate.instant(field.label),
+							option: this.translate.instant('fields_list.' + field.label),
 						};
 					}),
 				] as Option[],
@@ -283,6 +283,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				keyReference: Math.random(),
 				config: {
 					...affectedField?.config,
+					translationsPrefix: '',
 				},
 			};
 		});

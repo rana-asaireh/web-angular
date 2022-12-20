@@ -185,7 +185,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
 				icon: 'format_align_justify',
-				title: 'talent_acquisition.SHOW_HISTORY',
+				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
