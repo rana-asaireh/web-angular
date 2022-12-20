@@ -566,6 +566,7 @@
         "accept_reason" : "Acceptance Reason",
         "view_profile_and_take_action": "View profile & take action",
         "view_uploaded_documents": "View Uploaded Documents",
+        "view_more": "View More",
         "profile_shared":"profile shared"
     }
 }
