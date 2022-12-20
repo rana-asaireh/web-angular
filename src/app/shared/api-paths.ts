@@ -623,6 +623,7 @@ export const apiPaths = {
 		},
 	},
 	jobSeeker: {
+		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
 		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,

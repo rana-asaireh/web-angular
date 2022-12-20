@@ -1,6 +1,9 @@
 {
     "job_seeker": {
         "reason_is_required": "السبب مطلوب",
+        "change": "تغيير",
+        "joining_date_updated_successfully": "تم تحديث تاريخ الانضمام بنجاح",
+        "update_joining_date": "تحديث تاريخ الانضمام",
         "wrong_birth_date": "الرجاء تغيير تاريخ الميلاد ليكون مساوي أو أقل من تاريخ اليوم",
         "current_employer_name": "اسم صاحب العمل الحالي",
         "gpa" : "المعدل التراكمي",
