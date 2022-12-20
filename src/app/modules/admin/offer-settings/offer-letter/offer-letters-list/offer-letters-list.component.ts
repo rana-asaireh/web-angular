@@ -80,7 +80,7 @@ export class OfferLettersListComponent implements OnInit {
 		this.loading = true;
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.offerLetterService.getAll({ name: query, status: filter }).subscribe(res => {
+		this.offerLetterService.getAll({ name: encodeURIComponent(query), status: filter }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.offerLettersList = res;
 			this.loading = false;
