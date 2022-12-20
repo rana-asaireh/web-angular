@@ -8,6 +8,7 @@ import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',
@@ -21,7 +22,17 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	@Input() action = 'create';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-
+	availableInputTypes = [
+		INPUT_BUILDER_TYPES.TEXT_INPUT,
+		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		INPUT_BUILDER_TYPES.UPLOAD,
+		INPUT_BUILDER_TYPES.PHONE,
+		INPUT_BUILDER_TYPES.FREE_TEXT,
+		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		INPUT_BUILDER_TYPES.DATE,
+	];
 	isExportable: InputBase<string | boolean> = new Checkbox({
 		key: 'is_exportable',
 		label: 'settings.extra_fields.is_exportable',
