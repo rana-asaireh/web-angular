@@ -171,11 +171,12 @@ export class UsersListComponent implements OnInit {
 						},
 						() => {
 							// set search bar filter to active
-							this.form.controls.filter.setValue('active');
-							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
-								this.setPagination(1, res.totalDocs, res.limit);
-								this.usersList = res;
-							});
+							this.usersService
+								.getUsersList({ page: 1, status: this.searchQuery.status })
+								.subscribe((res: UsersList) => {
+									this.setPagination(1, res.totalDocs, res.limit);
+									this.usersList = res;
+								});
 							this.loading = false;
 						},
 					);

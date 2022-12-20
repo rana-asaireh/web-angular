@@ -1,3 +1,4 @@
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -191,7 +192,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
 				key: 'grading_system',
 				label: 'Grading System',
 				options: [
@@ -219,31 +220,11 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-		] as DynamicInput[],
-	},
-
-	{
-		key: 'grade',
-		label: 'Grade',
-		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
-				key: 'education_grade_from',
-				label: 'education_grade_from',
-				placeholder: 'fields_list.education_grade_from',
-				validations: { isFloat: true },
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				answer: [],
-			},
-			{
-				config: { hideTopLabel: true },
-				key: 'education_grade_to',
-				label: 'education_grade_to',
-				placeholder: 'fields_list.education_grade_to',
-				validations: { isFloat: true },
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				config: { min: 0, max: 100, hideTopLabel: true },
+				key: 'education_grade',
+				label: 'education_grading_system_range',
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -395,7 +376,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 						label: 'fields_list.inactive',
 						filterConfig: {
 							dependsOnWebsiteSettingKeys: ['show_unconfirmed_candidates'],
-							checkForWebsiteSettingKeys: true,
+							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 						},
 					},
 				],

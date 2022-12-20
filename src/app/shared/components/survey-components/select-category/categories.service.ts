@@ -4,12 +4,13 @@ import { Observable, of } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CategoriesService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private translateService: TranslateService) {}
 
 	/**
 	 * get list of checkbox schema from categories
@@ -21,7 +22,9 @@ export class CategoriesService {
 				return categories.map((item: any) => {
 					return new Checkbox({
 						key: item.name.replace(/ /g, ''),
-						label: item.name,
+						label: item.translations
+							? item.translations[this.translateService.currentLang.toUpperCase()].name
+							: item.name,
 						value: false,
 						config: {
 							hideTopLabel: true,

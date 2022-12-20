@@ -94,10 +94,7 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 		}
 
 		if (title && field?.percentage) {
-			title =
-				currentLang === 'EN'
-					? `${title} ${field.percentage.toFixed(2)}%`
-					: `%${title} ${field.percentage.toFixed(2)}`;
+			title = `${title} ${field.percentage.toFixed(2)}%`;
 		}
 		return title;
 	}
