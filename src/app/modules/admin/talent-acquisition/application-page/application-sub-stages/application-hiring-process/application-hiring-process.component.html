@@ -163,7 +163,7 @@
 					<hyr-button
 						type="button"
 						classes="btn-outline-primary"
-						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage].name || unsuccessfulStage.name }"
 						(clicked)="openMoveToUnsuccessfulModal()"
 						*ngIf="
 							unsuccessfulStage &&
