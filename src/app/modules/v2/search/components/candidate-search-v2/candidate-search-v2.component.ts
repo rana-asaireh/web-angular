@@ -26,6 +26,8 @@ export class CandidateSearchV2Component implements OnInit {
 	candidateSearchSchema = candidateSearchSchema;
 	resetFlag = false;
 	withDynamicFilter = true;
+	// to handle the last checked back button to reload default data
+	wasHaveData = false;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -70,9 +72,10 @@ export class CandidateSearchV2Component implements OnInit {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 
-				// to load data after reset
-				if (this.router.url.includes('?')) {
+				// to load data after reset or after back from last check
+				if (this.router.url.includes('?') || this.wasHaveData) {
 					listCandidates = true;
+					this.wasHaveData = true;
 				}
 				if (listCandidates || this.resetFlag) {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
