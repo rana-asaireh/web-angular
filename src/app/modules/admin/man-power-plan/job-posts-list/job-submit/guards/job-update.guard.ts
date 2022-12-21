@@ -13,7 +13,6 @@ export class JobUpdateGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_COPY) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin()
