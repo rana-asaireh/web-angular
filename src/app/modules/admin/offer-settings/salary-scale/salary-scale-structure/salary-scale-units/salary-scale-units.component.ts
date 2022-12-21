@@ -68,20 +68,24 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe((levels: ScaleLevel[]) => {
 			this.levels = levels;
 			if (levels.length) {
-				this.selectedLevelId = levels[0]._id;
+				this.selectedLevelId = this.selectedLevelId || levels[0]._id;
 				this.getSalaryScaleUnitsByLevel();
 			}
 		});
 	}
 
 	searchSubmitted(): void {
+		this.resetOrgStructureLevels();
+	}
+
+	resetOrgStructureLevels(): void {
 		if (this.levels?.length) {
-			this.selectedLevelIndex = this.levels?.[0].index || 0;
-			this.selectedLevelId = this.levels?.[0]._id;
+			this.selectedLevelIndex = 0;
+			this.selectedLevelId = this.levels?.[0]?._id;
 		}
 	}
 
-	getSalaryScaleUnitsByLevel(params: any = {}): void {
+	getSalaryScaleUnitsByLevel(): void {
 		this.salaryScaleService
 			.getSalaryScaleUnitsByLevel(
 				this.selectedLevelId,
@@ -92,7 +96,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			.subscribe(
 				(data: SalaryScaleUnitsModel) => {
 					this.paginationService.setPagination(
-						this.paginationService.pagination.page || params.page || 1,
+						this.paginationService.pagination.page || 1,
 						data.totalDocs,
 						data.limit,
 					);
@@ -188,7 +192,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			this.selectedLevelIndex = level.index;
 		}
 		this.selectedLevelId = level._id;
-		this.paginationService.pagination.page = 1;
+		this.paginationService.resetPage();
 		this.getSalaryScaleUnitsByLevel();
 	}
 
