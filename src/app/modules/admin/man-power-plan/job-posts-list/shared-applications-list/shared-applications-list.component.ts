@@ -6,6 +6,9 @@ import { TalentAcquisitionService } from '../../../talent-acquisition/services/t
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { getPaginationInitials } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -19,14 +22,21 @@ export class SharedApplicationsListComponent implements OnInit {
 	sharedApplicationsList: SharedApplicationsList | null = null;
 	pagination: Pagination = getPaginationInitials();
 	evaluationFormLayoutContent = '';
+	params = { page: 1, status: 2 };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadSharedApplications(1);
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.params.page = this.paginationService.pagination.page;
+			this.loadSharedApplications(this.params);
+		});
 		this.getActiveLayout();
 	}
 
@@ -40,24 +50,35 @@ export class SharedApplicationsListComponent implements OnInit {
 		this.filterChanged.emit(formGroupValue);
 	}
 
-	loadSharedApplications(page: number): void {
-		this.talentAcquisitionService.getSharedApplications({ page }).subscribe(response => {
+	loadSharedApplications(params: object): void {
+		this.talentAcquisitionService.getSharedApplications(params).subscribe(response => {
 			this.sharedApplicationsList = response;
-			this.setPagination(response.page, response.totalDocs, response.limit);
+			this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
+			scrollTo();
 		});
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.paginationService.changePage(event);
 		scrollTo();
-		this.loadSharedApplications(this.pagination.page);
+		this.paginationService.updateURL();
+	}
+	changeQuery(event: any): void {
+		/* This if statement is used to make sure that status is deleted from
+			the query parameters since it has a validation on the backend side to have values
+			from 0 to 4 and clearing the value without removing it from the parameters
+			will send undefined to the backend side which will cause validation error
+		*/
+		if (!event?.event?.id && !event.event.date) {
+			delete this.params[event.input.key];
+		} else {
+			this.params = { ...this.params, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
+		}
+		this.changePage(1);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+	reset(): void {
+		this.params = { page: 1, status: 2 };
+		this.loadSharedApplications(this.params);
 	}
 }

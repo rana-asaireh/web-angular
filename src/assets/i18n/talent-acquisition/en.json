@@ -556,6 +556,10 @@
         "view_cv": "View CV",
         "view_profile":"View Profile",
         "moved_to_offer_date":"Moved To Offer Stage Date",
+        "moved_to_profile_date":"Moved To Profile Stage Date",
+        "stage_name" : "Stage Name",
+        "action_date" : "Action Date",
+        "skipped" : "Skipped",
         "generated_offer_date":"Generated Offer Date",
         "interview_shared_with_approvers": "The interview has been shared with approvers successfully!",
         "approved_by": "Approved by",
@@ -565,6 +569,7 @@
         "no_evaluation_forms_for_this_candidate":"No Evaluation Forms For This Candidate",
         "accept_reason" : "Acceptance Reason",
         "view_profile_and_take_action": "View profile & take action",
-        "view_uploaded_documents": "View Uploaded Documents"
+        "view_uploaded_documents": "View Uploaded Documents",
+        "view_more": "View More"
     }
 }

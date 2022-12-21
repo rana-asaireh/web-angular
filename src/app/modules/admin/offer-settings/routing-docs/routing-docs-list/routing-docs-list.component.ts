@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Pagination } from '@shared/models/pagination.model';
 import { TranslateService } from '@ngx-translate/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
@@ -10,7 +9,9 @@ import { RoutingDoc, RoutingDocs } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../service/routing-doc.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-routing-docs-list',
@@ -19,10 +20,9 @@ import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/ge
 })
 export class RoutingDocsListComponent implements OnInit {
 	routingDocsList: RoutingDocs | undefined = undefined;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
-		status: 'active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	canCreate = false;
 	canEdit = false;
@@ -36,10 +36,26 @@ export class RoutingDocsListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.getAllList();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllList({
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+				page: this.paginationService.pagination.page,
+			});
+		});
 		this.initRoles();
 	}
 
@@ -50,11 +66,15 @@ export class RoutingDocsListComponent implements OnInit {
 	}
 
 	getAllList(
-		query: { name?: string; status?: string; page?: number } = { name: '', status: 'active', page: 1 },
+		query: { name?: string; status?: string; page?: number } = {
+			name: this.searchQuery.name,
+			status: this.searchQuery.status,
+			page: this.paginationService.pagination.page,
+		},
 	): any {
 		this.routingDocService.getAll(query).subscribe(data => {
 			this.routingDocsList = data;
-			this.setPagination(data.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -62,23 +82,9 @@ export class RoutingDocsListComponent implements OnInit {
 		this.router.navigate([`admin/offer-settings/routing-docs/update/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-		this.getAllList({ name: query, status: filter });
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllList({ page: event, name: this.searchQuery.name, status: this.searchQuery.status });
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	onDelete(routingDoc: RoutingDoc): void {
@@ -131,7 +137,7 @@ export class RoutingDocsListComponent implements OnInit {
 						},
 						() => {
 							// set search bar filter to active
-							this.formGroup.controls.filter.setValue('active');
+							this.formGroup.controls.filter.setValue(FilterStatusOptions.ACTIVE);
 							this.getAllList();
 						},
 					);

@@ -537,6 +537,10 @@
         "view_cv": "مشاهدة ملف CV",
         "view_profile":"مشاهدة الملف الشخصي",
         "moved_to_offer_date":" الوقت الذي تم فيه الانتقال الى مرحلة العرض الوظيفي ",
+        "moved_to_profile_date":" الوقت الذي تم فيه الانتقال الى مرحلة موافقة الملفات الشخصية ",
+        "stage_name" : "اسم المرحلة",
+        "action_date" : "تاريخ الإجراء",
+        "skipped" : "تم تخطي المرحلة",
         "generated_offer_date":"الوقت الذي تم فيه انشاء العرض الوظيفي",
         "interview_shared_with_approvers": "تم مشاركة المقابلة بنجاح!",
         "your_feedback_already_submitted": "شكرا لتقديم ردك",
@@ -548,6 +552,7 @@
         "accept_reason" : "سبب الموافقة",
         "show_evaluation_form":"عرض استمارة التقييم",
         "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح ",
-        "view_uploaded_documents": "عرض الوثائق"
+        "view_uploaded_documents": "عرض الوثائق",
+        "view_more": "عرض المزيد"
     }
 }

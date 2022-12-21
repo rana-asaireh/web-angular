@@ -499,7 +499,8 @@ export const apiPaths = {
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
 			exportApplications: `${environment.apiPath}/job-post/export`,
-			getJobTitles: `${environment.apiPath}/job-post/job-title`,
+			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
+			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
