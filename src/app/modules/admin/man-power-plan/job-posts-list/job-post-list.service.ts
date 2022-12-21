@@ -93,7 +93,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
 			label: 'man_power_plan.cancel_job',
-			roles: [],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
 			icon: 'remove',
 			permission: ADMIN_ROLES.JOB_POST_CANCEL,
@@ -101,7 +101,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
 			label: 'man_power_plan.close_job',
-			roles: [],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
 			icon: 'close',
 			permission: ADMIN_ROLES.JOB_POST_CLOSE,
@@ -109,9 +109,8 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
 			label: 'man_power_plan.open_job',
-			roles: [],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
-			permission: ADMIN_ROLES.JOB_POST_OPEN,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
@@ -122,10 +121,9 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
 			label: 'man_power_plan.copy_job',
-			roles: [],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.copy_job',
 			icon: 'content_copy',
-			permission: ADMIN_ROLES.JOB_POST_COPY,
 		},
 	];
 
