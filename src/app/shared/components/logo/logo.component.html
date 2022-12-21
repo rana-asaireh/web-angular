@@ -1,4 +1,4 @@
-<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex mx-3">
+<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex">
 	<img [src]="logoFullPath" (error)="failedToLoadImage.emit({ error: true })" />
 </a>
 <span *ngIf="!clickable || clickable === 'false'" class="d-flex">

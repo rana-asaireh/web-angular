@@ -1,0 +1,60 @@
+@import 'src/app/styles/helpers';
+@import 'src/app/styles/variables';
+
+:host {
+	.icon {
+		width: 36px;
+		height: 36px;
+	}
+
+	.aa {
+		width: 9px;
+		height: 9px;
+	}
+	.benefit-icon {
+		width: 24px;
+		height: 24px;
+		img {
+			width: 100%;
+			height: 100%;
+		}
+	}
+	.extra-fields,
+	.basic-fields {
+		.field {
+			width: calc(50% - calc(16px / 2));
+		}
+	}
+	.benefit-item {
+		height: 140px;
+		max-width: 300px;
+		width: 100%;
+	}
+
+	@include mq($sm) {
+		.benefit-item {
+			width: calc(100% / 2 - calc(16px / 2));
+		}
+	}
+
+	@include mq($md) {
+		.date-card,
+		.benefit-item {
+			width: calc(100% / 3 - calc(32px / 3));
+		}
+		.role-card {
+			width: calc(100% / 2 - calc(16px / 2));
+		}
+
+		.basic-info {
+			width: calc(65% - calc(16px / 2));
+		}
+
+		.basic-fields {
+			width: calc(35% - calc(16px / 2));
+			.field {
+				width: 100%;
+			}
+		}
+	}
+}

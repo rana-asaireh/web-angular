@@ -63,6 +63,7 @@
         "job_information": "Job Information",
         "job_description": "Job description",
         "job_requirements": "Job Requirements",
+        "required_skills":"Required Skills",
         "criteriaApplicantLocation": "Criteria Applicant Location",
         "criteriaAge": "Criteria Age",
         "criteriaApplicantCity": "Criteria Applicant City",
