@@ -11,6 +11,7 @@ import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-folders-details-v2',
@@ -87,6 +88,7 @@ export class FoldersDetailsV2Component implements OnInit {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
 					this.resetFlag = false;
 				}
+				scrollTo();
 			});
 	}
 

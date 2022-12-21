@@ -15,6 +15,8 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -42,6 +44,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -51,6 +54,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.query = queryParams?.query || '';
+			this.selectedLevelId = queryParams?.levelId || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadScaleLevels();
@@ -68,6 +72,10 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe((levels: ScaleLevel[]) => {
 			this.levels = levels;
 			if (levels.length) {
+				if (isNotNullable(this.selectedLevelId)) {
+					const selectedLevel = levels.find(level => level?._id === this.selectedLevelId);
+					this.selectedLevelIndex = selectedLevel && selectedLevel?.order ? selectedLevel?.order - 1 : 0;
+				}
 				this.selectedLevelId = this.selectedLevelId || levels[0]._id;
 				this.getSalaryScaleUnitsByLevel();
 			}
@@ -191,9 +199,8 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		if (level.index) {
 			this.selectedLevelIndex = level.index;
 		}
-		this.selectedLevelId = level._id;
-		this.paginationService.resetPage();
-		this.getSalaryScaleUnitsByLevel();
+		this.selectedLevelId = level?._id;
+		this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'levelId', value: level?._id }]);
 	}
 
 	changePage(event: any): void {
