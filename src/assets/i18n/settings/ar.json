@@ -538,6 +538,8 @@
         "jobPost_cancel": "إلغاء إعلان وظيفة",
         "jobPost_publish": "نشر إعلان وظيفة",
         "jobPost_approve": "الموافقة على إعلان وظيفة",
+        "jobPost_re-open":"إعادة فتح إعلان الوظيفة",
+        "jobPost_copy":"نسخ إعلان الوظيفة",
         "jobPost_change_hiring_managers": "تعديل مدراء التوظيف في إعلان الوظيفة",
         "jobPost_change_approvers": "تعديل المعتمدين على التعيينات الوظيفية",
         "jobApplication_stages_control": "التحكم في المراحل في طلبات التوظيف",
