@@ -1,6 +1,14 @@
 <div class="text-headings bg-white fs-14">
-	<div class="page-head fs-16 text-headings">
+	<div class="d-flex page-head fs-16 text-headings">
 		{{ 'talent_acquisition.logs' | translate }}
+		<hyr-button
+			*ngIf="logs"
+			type="button"
+			classes="btn-sm p-1 m-1 border text-primary"
+			[ngbTooltip]="'talent_acquisition.download' | translate"
+			icon="download"
+			(clicked)="downloadProcessLogs()"
+		></hyr-button>
 	</div>
 
 	<div *ngIf="logs" class="p-3 scroll custom-scroll-bar">
