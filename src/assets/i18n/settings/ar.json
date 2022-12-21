@@ -1118,6 +1118,8 @@
             "create_new": "انشاء جديد",
             "back": "عودة",
             "stage_name": "اسم المرحلة",
+            "en_stage_name": "اسم المرحلة بالانجليزية",
+            "ar_stage_name": "اسم المرحلة بالعربية",
             "enter_stage_name": "أدخل اسم المرحلة",
             "can_be_skipped": "يمكن تخطيها",
             "inform_candidate_to_resign": "إبلاغ المرشح بالاستقالة",
