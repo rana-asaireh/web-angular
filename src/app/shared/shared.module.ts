@@ -101,6 +101,8 @@ import { JobInterviewStageComponent } from '@shared/components/interviews/job-in
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
+import { InfoCardComponent } from './components/info-card/info-card.component';
+import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -186,6 +188,8 @@ const components = [
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
 	ConvertScorePipe,
+	InfoCardComponent,
+	DashboardModalComponent,
 	UpdateJoiningDateComponent,
 ];
 

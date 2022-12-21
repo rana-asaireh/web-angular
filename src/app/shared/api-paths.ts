@@ -718,6 +718,9 @@ export const apiPaths = {
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
+		getStagesCount: `${environment.apiPath}/dashboard/stages-count`,
+		getJobDetails: `${environment.apiPath}/dashboard/job-post-details/{status}`,
+		getApplicationsDetails: `${environment.apiPath}/dashboard/job-applications-details`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
