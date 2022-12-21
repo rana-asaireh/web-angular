@@ -431,6 +431,7 @@ export const apiPaths = {
 			teamFeeds: `${environment.apiPath}/job-applications/{applicationId}/team-feeds`,
 			applicantProfile: `${environment.apiPath}/job-seeker/profile/{id}`,
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
+			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
@@ -623,6 +624,7 @@ export const apiPaths = {
 		},
 	},
 	jobSeeker: {
+		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
 		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,

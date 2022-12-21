@@ -31,3 +31,12 @@ export interface ProcessLogs {
 	current_stage: CurrentStage;
 	stages: StageObj[];
 }
+
+export interface DownloadProcessLogs {
+	action: string;
+	action_by?: string;
+	date?: string;
+	time?: string;
+	file?: string;
+	is_stage?: boolean;
+}

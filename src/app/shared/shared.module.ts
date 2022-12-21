@@ -100,6 +100,7 @@ import { InterviewActionDetailsComponent } from '@shared/components/interview-ac
 import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
 import { NotificationPanelComponent } from './components/notification-panel/notification-panel.component';
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
+import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -185,6 +186,7 @@ const components = [
 	NotificationPanelComponent,
 	AddCategoryFormComponent,
 	ConvertScorePipe,
+	UpdateJoiningDateComponent,
 ];
 
 @NgModule({

@@ -148,6 +148,8 @@ export const ADMIN_ROLES = {
 	JOB_POST_DELETE: 'jobPost_delete',
 	JOB_POST_REQUEST_JOB: 'jobPost_request',
 	JOB_POST_CLOSE: 'jobPost_close',
+	JOB_POST_OPEN: 'jobPost_re-open',
+	JOB_POST_COPY: 'jobPost_copy',
 	JOB_POST_CANCEL: 'jobPost_cancel',
 	JOB_POST_ON_HOLD: 'jobPost_on_hold',
 	JOB_POST_PUBLISH: 'jobPost_publish',

@@ -72,6 +72,12 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		this.jobQuestionsService.getItem(questionGroupId).subscribe((data: JobQuestionsGroup) => {
 			this.questionGroupNameControl.patchValue(data.name);
 			data.questions.forEach((question: DynamicInput) => {
+				if (question.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+					question.config = {
+						...question.config,
+						hideTopLabel: false,
+					};
+				}
 				this.questionsList.push(question);
 			});
 		});
@@ -95,6 +101,12 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 
 		this.inputBuilderModalReference.result.then(
 			(question: any) => {
+				if (question.value.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+					question.value.config = {
+						...question.value.config,
+						hideTopLabel: false,
+					};
+				}
 				// update question
 				if (index >= 0) {
 					this.questionsList[index] = question.value;

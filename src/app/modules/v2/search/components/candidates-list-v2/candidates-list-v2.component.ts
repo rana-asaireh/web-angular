@@ -20,7 +20,7 @@ import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-sc
 })
 export class CandidatesListV2Component implements OnInit, OnChanges {
 	@Input() candidates!: JobSeekers | undefined;
-	@Input() title = '';
+	@Input() searchTitle = '';
 	@Input() withDynamicFilter = true;
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
