@@ -19,8 +19,10 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 		if (change.time.currentValue) {
 			this.setIntervalId = setInterval(() => {
 				const total = Date.parse(change.time.currentValue.toString()) - Date.parse(new Date().toString());
-				this.hideCountdown.emit();
-				this.hours = String(Math.floor((total / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+				if (total < 0) {
+					this.hideCountdown.emit();
+				}
+				this.hours = String(Math.floor(total / (1000 * 60 * 60))).padStart(2, '0');
 				this.minutes = String(Math.floor((total / 1000 / 60) % 60)).padStart(2, '0');
 				this.seconds = String(Math.floor((total / 1000) % 60)).padStart(2, '0');
 			}, 1000);

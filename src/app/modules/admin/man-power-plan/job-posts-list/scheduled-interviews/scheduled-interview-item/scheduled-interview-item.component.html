@@ -30,6 +30,27 @@
 				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters"
 			>
 				<div class="d-flex justify-content-lg-end flex-wrap row col-12 no-gutters p-0 row-gap-1">
+					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
+						<hyr-button
+							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
+							label="talent_acquisition.reject"
+							type="btn-danger"
+							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div
+						class="header-btn px-md-1"
+						*ngIf="currentApprover && allSubmitted && interview.shared_with_approvers"
+					>
+						<hyr-button
+							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
+							label="talent_acquisition.accept"
+							type="btn-success"
+							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
+							[block]="true"
+						></hyr-button>
+					</div>
 					<div
 						class="header-btn px-md-1"
 						placement="top"
@@ -63,7 +84,7 @@
 					<div
 						class="header-btn"
 						[ngbPopover]="popoverContent"
-						placement="bottom"
+						placement="bottom auto"
 						triggers="mouseenter:mouseleave"
 						container="body"
 						popoverClass="popover-sm"
@@ -154,14 +175,12 @@
 				</div>
 
 				<div class="my-3" *ngIf="recruiters.length">
-					<span class="text-capitalize font-weight-bold">{{ 'man_power_plan.recruiters' | translate }}</span>
+					<span class="font-weight-bold">{{ 'man_power_plan.recruiter(s)' | translate }}</span>
 					<hyr-name-container [names]="recruiters" background="bg-purple-100"></hyr-name-container>
 				</div>
 
 				<div class="my-3" *ngIf="hiringManagers.length">
-					<span class="text-capitalize font-weight-bold">{{
-						'man_power_plan.hiring_managers' | translate
-					}}</span>
+					<span class="font-weight-bold">{{ 'man_power_plan.hiring_manager(s)' | translate }}</span>
 					<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 				</div>
 				<div class="my-3" *ngIf="interviewers.length">
@@ -187,14 +206,16 @@
 						{{ interview?.details?.duration }} {{ 'talent_acquisition.min' | translate }}
 					</p>
 				</div>
-				<div class="my-3">
+				<div class="my-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.interview_type' | translate
 					}}</span>
 
-					<p class="pt-1 text-black-50">{{ interview?.details?.type }}</p>
+					<p class="pt-1" [ngClass]="{ 'text-black-50': !evaluationFilled }">
+						{{ interview?.details?.type }}
+					</p>
 				</div>
-				<div class="my-3">
+				<div class="my-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
 					<ng-container *ngIf="interview?.details?.type === interviewChannel.ONLINE">
 						<span class="text-capitalize font-weight-bold">{{
 							'talent_acquisition.interview_link' | translate
@@ -210,11 +231,14 @@
 							</div>
 						</ng-container>
 						<a
-							class="pt-1 text-black-50 d-block text-info"
+							*ngIf="!evaluationFilled && interview?.details?.online_meetings?.[0]?.link"
+							class="pt-1 d-block text-info"
+							[ngClass]="{ 'text-black-50': !evaluationFilled }"
 							target="_blank"
-							[href]="getClickableLink(interview?.details?.online_meetings?.[0]?.link??'')"
+							[href]="getClickableLink(interview?.details?.online_meetings?.[0]?.link ??'')"
 							>{{ 'talent_acquisition.click_here' | translate }}</a
 						>
+						<p *ngIf="evaluationFilled">{{ 'talent_acquisition.click_here' | translate }}</p>
 					</ng-container>
 					<ng-container *ngIf="interview?.details?.type === interviewChannel.FACE_TO_FACE">
 						<span class="text-capitalize font-weight-bold">{{
@@ -229,36 +253,28 @@
 						</div>
 					</ng-container>
 				</div>
-				<div class="my-3" *ngIf="interview?.details?.online_meetings?.[0]?.passcode">
+				<div
+					class="my-3"
+					*ngIf="interview?.details?.online_meetings?.[0]?.passcode"
+					[ngClass]="{ 'opacity-50': evaluationFilled }"
+				>
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.interview_pass_code' | translate
 					}}</span>
 
-					<p class="pt-1 text-black-50">{{ interview?.details?.online_meetings?.[0]?.passcode }}</p>
+					<p class="pt-1" [ngClass]="{ 'text-black-50': !evaluationFilled }">
+						{{ interview?.details?.online_meetings?.[0]?.passcode }}
+					</p>
 				</div>
 			</div>
 		</div>
 	</ng-template>
 
-	<!-- <div>
-			<hyr-button
-				*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
-				label="talent_acquisition.view_evaluation_form"
-				(clicked)="viewEvaluation()"
-			></hyr-button>
-		</div>
-
-		<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
-			<hyr-button
-				label="talent_acquisition.accept"
-				(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
-				*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
-			></hyr-button>
-
-			<hyr-button
-				label="talent_acquisition.reject"
-				(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
-				*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
-			></hyr-button>
-		</div> -->
+	<div>
+		<hyr-button
+			*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
+			label="talent_acquisition.view_evaluation_form"
+			(clicked)="viewEvaluation()"
+		></hyr-button>
+	</div>
 </hyr-primary-card-wrapper>

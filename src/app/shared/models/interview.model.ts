@@ -117,3 +117,4 @@ export interface InterviewGETModel {
 export interface InterviewGETModelPaginated extends PaginatedResponse {
 	docs: InterviewGETModel[];
 }
+export type interviewType = 'upcoming' | 'scheduled' | 'completed' | 'cancelled';

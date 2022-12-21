@@ -2,7 +2,6 @@
 	*ngFor="let toast of toastService.toasts"
 	class="shadow-lg"
 	[class]="toast.classname"
-	[delay]="3434000"
 	(hidden)="toastService.remove(toast)"
 	[autohide]="toast.autohide"
 >

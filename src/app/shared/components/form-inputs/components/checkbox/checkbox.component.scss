@@ -26,7 +26,9 @@
 		}
 		&.custom-control-input:checked ~ .switch.custom-control-label::before {
 			background-color: $white;
-			left: calc(-2.25rem + -4px);
+		}
+		&.custom-control-input:checked ~ .switch.custom-control-label::after {
+			left: -1.9rem !important;
 		}
 	}
 }
@@ -42,6 +44,39 @@
 	left: 19.6rem !important;
 }
 :host-context([dir='rtl']) {
+	.custom-switch {
+		.custom-control-input:checked ~ .custom-control-label::after {
+			background-color: var(--primary);
+		}
+		.custom-control-label {
+			&::before {
+				left: inherit !important;
+				right: 2.25rem;
+				width: 2rem;
+				top: 0.11rem;
+			}
+		}
+		.switch {
+			&.custom-control-input[disabled] ~ .switch.custom-control-label::before,
+			&.custom-control-input:disabled ~ .switch.custom-control-label::before {
+				background-color: rgba($text-color, 0.1) !important;
+			}
+			&.custom-control-input ~ .switch.custom-control-label::before {
+				background-color: $white;
+				left: inherit !important;
+				right: 1.7rem;
+			}
+			&.custom-control-input ~ .switch.custom-control-label::after {
+				left: inherit !important;
+				right: 2.9rem;
+			}
+			&.custom-control-input:checked ~ .switch.custom-control-label::after {
+				left: inherit !important;
+				right: 2.6rem;
+			}
+		}
+	}
+
 	.custom-checkbox {
 		padding-right: 1.5rem;
 	}

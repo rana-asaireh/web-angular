@@ -4,7 +4,9 @@
 }
 .custom-control-filter {
 	padding-left: 0px !important;
-	padding-bottom: 1rem;
+	&:not(:last-child) {
+		padding-bottom: 1rem;
+	}
 }
 .custom-control-label-filter::before {
 	left: 19.6rem !important;
@@ -12,7 +14,16 @@
 .custom-control-label-filter::after {
 	left: 19.6rem !important;
 }
+
 :host-context([dir='rtl']) {
+	.custom-control-label-filter::before {
+		left: inherit !important;
+		right: 19.6rem !important;
+	}
+	.custom-control-label-filter::after {
+		left: inherit !important;
+		right: 19.6rem !important;
+	}
 	.custom-control-label::before {
 		left: inherit;
 		right: -1.5rem;

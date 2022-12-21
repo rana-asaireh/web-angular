@@ -21,6 +21,9 @@ export class FiltersV2Component implements OnInit {
 		if (this.searchData.config) {
 			this.searchData.config.filterStyle = true;
 		}
+		if (this.searchData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES && this.searchData.config) {
+			this.searchData.config.vertical = true;
+		}
 	}
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);

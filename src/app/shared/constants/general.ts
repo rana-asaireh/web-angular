@@ -162,3 +162,10 @@ export const SVG_PATH = {
 	WEBEX: 'assets/images/meeting-links-logo/webex-logo.png',
 	GOOGLE_MAPS: 'assets/svg/map.svg',
 };
+
+export const INTERVIEW_TYPES = {
+	UPCOMING: 'upcoming',
+	SCHEDULED: 'scheduled',
+	COMPLETED: 'completed',
+	CANCELLED: 'cancelled',
+};

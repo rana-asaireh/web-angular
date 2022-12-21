@@ -264,6 +264,8 @@
         "total_budgeted_vacancies":"الوظائف الشاغرة في الميزانية",
         "vacancies_filled":"تم شغل الوظائف الشاغرة",
         "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
-        "stage_template": "قالب المراحل"
+        "stage_template": "قالب المراحل",
+        "recruiter(s)":"مسؤول(ين) التوظيف",
+        "hiring_manager(s)":"مدير(ي) التوظيف"
     }
 }
