@@ -74,7 +74,9 @@ export class SharedApplicationsListComponent implements OnInit {
 		} else {
 			this.params = { ...this.params, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
 		}
-		this.changePage(1);
+		this.paginationService.resetPage();
+		this.params.page = 1;
+		this.loadSharedApplications(this.params);
 	}
 
 	reset(): void {

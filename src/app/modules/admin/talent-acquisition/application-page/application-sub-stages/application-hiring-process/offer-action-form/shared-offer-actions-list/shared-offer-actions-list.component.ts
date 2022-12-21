@@ -96,7 +96,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 		} else {
 			this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
 		}
-		this.changePage(1);
+		this.paginationService.resetPage();
+		this.param.page = 1;
+		this.getSharedOffersList(this.param);
 	}
 
 	reset(): void {
