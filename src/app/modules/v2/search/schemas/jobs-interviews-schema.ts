@@ -32,6 +32,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
+					isFilterField: true,
 				},
 				key: 'status',
 				label: 'status',
