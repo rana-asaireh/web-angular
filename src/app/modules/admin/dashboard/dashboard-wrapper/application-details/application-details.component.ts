@@ -19,7 +19,7 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	@Input() analytics!: DashboardDataModel;
 	@Input() dashboardFormGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
-	modal?: NgbModalRef;
+	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
 	formGroup: FormGroup = new FormGroup({});
 	stageTemplateInput: DynamicInput = {
@@ -101,6 +101,7 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 
 	loadApplications(params: { stage: string; page?: number; email?: string }): void {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
 			.subscribe((data: ApplicationDetailsList) => {
@@ -108,6 +109,7 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
 						data.docs,
 					);
+					this.modal.componentInstance.loading = false;
 					this.pagination.page = data.page;
 					this.pagination.collectionSize = data.totalDocs;
 					this.pagination.pageSize = data.limit;

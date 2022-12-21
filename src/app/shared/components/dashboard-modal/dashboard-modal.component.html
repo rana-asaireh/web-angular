@@ -23,17 +23,23 @@
 			<tr *ngFor="let row of rows">
 				<td class="text-center fs-12 p-2 align-middle" *ngFor="let column of columns">
 					<span *ngIf="!row[column.key]?.isButton"> {{ row[column.key] }}</span>
-					<hyr-button
-						*ngIf="row[column.key]?.isButton"
-						classes="border btn-sm"
-						[icon]="row[column.key].icon"
-						(clicked)="row[column.key].clicked()"
-					></hyr-button>
+					<div class="d-flex justify-content-center" *ngIf="row[column.key]?.isButton">
+						<hyr-button
+							classes="border btn-sm"
+							[icon]="row[column.key].icon"
+							(clicked)="row[column.key].clicked()"
+						></hyr-button>
+					</div>
 				</td>
 			</tr>
-			<tr *ngIf="!rows.length">
+			<tr *ngIf="!loading && !rows.length">
 				<td class="p-3 text-center" [attr.colspan]="columns.length">
 					{{ 'dashboard.no_records_found' | translate }}
+				</td>
+			</tr>
+			<tr *ngIf="loading">
+				<td [attr.colspan]="columns.length" class="text-center">
+					<hyr-btn-spinner></hyr-btn-spinner>
 				</td>
 			</tr>
 		</tbody>

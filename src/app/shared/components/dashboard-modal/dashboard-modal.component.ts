@@ -18,6 +18,7 @@ export class DashboardModalComponent implements OnInit {
 	// the rows are type of DashboardTableRow, used any to prevent compilation error
 	@Input() rows: any[] = [];
 	@Input() pagination = getPaginationInitials();
+	@Input() loading = true;
 	@Output() pageChanged: EventEmitter<number> = new EventEmitter();
 	@Output() searchChanged: EventEmitter<string> = new EventEmitter();
 	formGroup = new FormGroup({});

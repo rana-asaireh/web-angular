@@ -22,7 +22,7 @@ export class JobDetailsComponent implements OnInit {
 	@Input() dashboardFormGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 	DASHBOARD_JOB_STATUS = DASHBOARD_JOB_STATUS;
-	modal?: NgbModalRef;
+	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
 	currentLang!: string;
 
@@ -110,6 +110,7 @@ export class JobDetailsComponent implements OnInit {
 
 	loadApplications(params: { stage?: string; page?: number; email?: string; internal: boolean }): void {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
 			.subscribe((data: ApplicationDetailsList) => {
@@ -117,6 +118,7 @@ export class JobDetailsComponent implements OnInit {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
 						data.docs,
 					);
+					this.modal.componentInstance.loading = false;
 					this.pagination.page = data.page;
 					this.pagination.collectionSize = data.totalDocs;
 					this.pagination.pageSize = data.limit;
@@ -126,6 +128,7 @@ export class JobDetailsComponent implements OnInit {
 
 	loadJobsDetails(status: string, params: { page?: number; name?: string } = {}): void {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getJobsDetails(status, params, dashboardFilterQueryString.toString())
 			.subscribe((data: JobPostList) => {
@@ -150,11 +153,12 @@ export class JobDetailsComponent implements OnInit {
 								isButton: true,
 								icon: 'visibility',
 								clicked: () => {
-									window.open(`/admin/man-power-plan/details;jobPostId=${jobPost._id}`);
+									window.open(`/jobs/details/${jobPost._id}`);
 								},
 							},
 						};
 					});
+					this.modal.componentInstance.loading = false;
 					this.pagination.page = data.page;
 					this.pagination.collectionSize = data.totalDocs;
 					this.pagination.pageSize = data.limit;
