@@ -43,14 +43,14 @@
 					class="flex-column align-items-start dnd-list"
 					[dndDropzone]
 					[dndHorizontal]="false"
-					dndEffectAllowed="move"
+					[dndEffectAllowed]="dndEffectAllowed"
 					(dndDrop)="onDrop($event, list.docs)"
 				>
 					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
 					<div
 						class="d-flex align-items-center w-100 bg-white mb-2 pl-3"
 						*ngFor="let item of list.docs; index as i"
-						dndEffectAllowed="move"
+						[dndEffectAllowed]="dndEffectAllowed"
 						[dndDraggable]="item"
 						(dndMoved)="onDragged(item, list.docs, 'move')"
 						(dndCanceled)="onDragged(item, list.docs, 'none')"

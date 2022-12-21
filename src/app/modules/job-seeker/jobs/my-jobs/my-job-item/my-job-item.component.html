@@ -37,6 +37,8 @@
 			</span>
 		</div>
 		<div class="d-flex flex-column align-items-md-end">
+			<label class="text-primary text-capitalize fs-14 font-weight-bold">{{
+				currentStage && currentStage.translations?.[language]?.name || currentStage?.name}}</label>
 			<label *ngIf="canSeeCurrentProcessStage" class="text-primary text-capitalize fs-14 font-weight-bold">{{
 				currentStage && currentStage.name
 			}}</label>

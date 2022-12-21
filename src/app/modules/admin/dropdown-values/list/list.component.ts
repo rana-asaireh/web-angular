@@ -6,7 +6,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
 import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
-import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { DndDropEvent, DropEffect, EffectAllowed } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
@@ -42,6 +42,9 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() loadItem = false;
 	@Output() itemActionClicked = new EventEmitter<any>();
 
+	dndEffectAllowed: EffectAllowed = 'move';
+	newItemIndex: number | undefined;
+	objectToSave!: Item;
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
@@ -354,7 +357,7 @@ export class ListComponent implements OnInit, OnChanges {
 									},
 								);
 
-								//load data from the previous page if the deleted element was the last one in the current page
+								// load data from the previous page if the deleted element was the last one in the current page
 								if (
 									this.pagination.page > 1 &&
 									this.pagination.collectionSize ===
@@ -384,31 +387,48 @@ export class ListComponent implements OnInit, OnChanges {
 		this.loadItems();
 	}
 
-	onDrop(event: DndDropEvent, list?: any[]): void {
+	onDrop(event: DndDropEvent, list?: Item[]): void {
 		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
-			let index = event.index;
-
-			if (typeof index === 'undefined') {
-				index = list.length;
+			this.newItemIndex = event.index;
+			if (typeof this.newItemIndex === 'undefined') {
+				this.newItemIndex = list.length;
 			}
 
-			list.splice(index, 0, event.data);
-			if (list[index]) {
-				const item = list[index];
-				const objectToSave = {
-					...item,
-					name: item[this.type],
-					order: index,
-				};
-				this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(() => {});
-			}
+			list.splice(this.newItemIndex, 0, event.data);
 		}
 	}
 
-	onDragged(item: any, list: any[], effect: DropEffect): void {
+	// in DND Events ,onDragged(dndmoved) is called after OnDrop call .
+	// Note : previous comment is tested manually
+	onDragged(item: Item, list: any[], effect: DropEffect): void {
 		if (effect === 'move') {
-			const index = list.indexOf(item);
-			list.splice(index, 1);
+			const oldItemIndex = list.indexOf(item);
+			list.splice(oldItemIndex, 1);
+
+			if (typeof this.newItemIndex === 'undefined') {
+				this.newItemIndex = list.length;
+			}
+			console.log(item);
+			// handled ordering with it's special cases
+			this.objectToSave = {
+				...item,
+				name: item[this.type],
+				order:
+					this.newItemIndex > oldItemIndex
+						? this.newItemIndex
+						: oldItemIndex - this.newItemIndex === 1
+						? oldItemIndex
+						: this.newItemIndex + 1,
+			};
+
+			this.listService.updateItem(this.apiPathsObject, item._id, this.type, this.objectToSave).subscribe(
+				() => {
+					this.dndEffectAllowed = 'move';
+				},
+				() => {
+					this.dndEffectAllowed = 'move';
+				},
+			);
 		}
 	}
 
