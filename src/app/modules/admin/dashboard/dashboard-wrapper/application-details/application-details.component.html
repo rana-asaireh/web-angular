@@ -6,7 +6,7 @@
 		*ngIf="websiteSettings?.stage_templates_enabled"
 		[inputData]="stageTemplateInput"
 		[formGroup]="formGroup"
-		(dropDownChanged)="loadData()"
+		(dropDownChanged)="loadStagesCount()"
 		(dropDownSearch)="searchTemplates($event)"
 		(dropDownCleared)="stageTemplateSearch()"
 	></hyr-dynamic-input-painter>
