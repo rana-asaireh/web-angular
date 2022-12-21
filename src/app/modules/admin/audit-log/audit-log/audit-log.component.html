@@ -14,6 +14,7 @@
 				[hasReset]="true"
 				[extraFilters]="filters"
 				(searchReset)="submitSearch({})"
+				[shouldReflectOnUrl]="false"
 			></hyr-search-bar>
 		</div>
 	</header>
@@ -28,9 +29,9 @@
 		<hyr-pagination
 			*ngIf="auditLogList && auditLogList.totalPages > 1"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="2"
 		></hyr-pagination>

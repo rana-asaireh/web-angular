@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuditLog, AuditLogList } from '@shared/models/audit-log.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { AuditLogChangesModalComponent } from '../audit-log-changes-modal/audit-log-changes-modal.component';
 import { AuditLogService } from '../services/audit-log.service';
@@ -16,7 +15,6 @@ import { AuditLogService } from '../services/audit-log.service';
 })
 export class AuditLogComponent implements OnInit {
 	auditLogList!: AuditLogList;
-	pagination: Pagination = getPaginationInitials();
 	filters: DynamicInput[] = [
 		{
 			key: 'date_from',
@@ -37,7 +35,11 @@ export class AuditLogComponent implements OnInit {
 	];
 	searchParams: { [key: string]: string } = {};
 
-	constructor(private auditLogService: AuditLogService, private modalService: NgbModal) {}
+	constructor(
+		private auditLogService: AuditLogService,
+		private modalService: NgbModal,
+		public paginationService: PaginationService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadData();
@@ -45,7 +47,7 @@ export class AuditLogComponent implements OnInit {
 
 	loadData(): void {
 		this.auditLogService
-			.getLogsList({ page: this.pagination.page, sort: 'created_at:-1', ...this.searchParams })
+			.getLogsList({ page: this.paginationService.pagination.page, sort: 'created_at:-1', ...this.searchParams })
 			.subscribe((data: AuditLogList) => {
 				this.auditLogList = data;
 				this.setPagination(data.page, data.totalDocs, data.limit);
@@ -55,7 +57,9 @@ export class AuditLogComponent implements OnInit {
 	submitSearch($event: any): void {
 		$event.date_from = $event.date_from ? yearMonthDay($event.date_from) : '';
 		$event.date_to = $event.date_to ? yearMonthDay($event.date_to) : '';
+		$event.query = $event.query || '';
 		this.searchParams = $event;
+		this.paginationService.pagination.page = 1;
 		this.loadData();
 	}
 
@@ -68,16 +72,16 @@ export class AuditLogComponent implements OnInit {
 		});
 	}
 
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+	changePage(event: number): void {
+		this.paginationService.pagination.page = event;
 		this.loadData();
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
+		if (this.paginationService.pagination) {
+			this.paginationService.pagination.page = page;
+			this.paginationService.pagination.collectionSize = collectionSize;
+			this.paginationService.pagination.pageSize = pageSize;
 		}
 	}
 }
