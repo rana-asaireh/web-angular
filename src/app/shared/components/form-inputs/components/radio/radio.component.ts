@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-radio',
@@ -42,7 +43,10 @@ export class RadioComponent implements OnChanges {
 			});
 		}
 		// to match formControl value with input answer value
-		if (this.form.value?.[this.input.key] !== this.input?.value) {
+		if (
+			isNotNullable(this.form.value?.[this.input.key]) &&
+			this.form.value?.[this.input.key] !== this.input?.value
+		) {
 			this.form.controls?.[this.input.key]?.setValue(this.input.value);
 		}
 	}
