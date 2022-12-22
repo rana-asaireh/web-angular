@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "can_see_current_process_stage":"Can see current process stage",
+        "can_update_joining_date": "Can update joining date",
         "number_of_decimals_digits_for_benefits" : "Number of decimal digits for benefits",
         "line_score_from_5_points" : "Line score from 5 points",
         "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",

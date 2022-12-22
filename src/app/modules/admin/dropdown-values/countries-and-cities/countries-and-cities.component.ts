@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -13,6 +13,8 @@ import { DictionaryService } from '../../dictionary/services/dictionary.service'
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -29,15 +31,15 @@ export class CountriesAndCitiesComponent implements OnInit {
 	citiesList: CitiesList | null = null;
 	countrySearchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	citySearchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	countriesSelectedFilter = 'active';
-	citiesSelectedFilter = 'active';
+	countriesSelectedFilter = FilterStatusOptions.ACTIVE;
+	citiesSelectedFilter = FilterStatusOptions.ACTIVE;
 	canCreateCountry = false;
 	canUpdateCountry = false;
 	canDeleteCountry = false;
@@ -57,13 +59,28 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private universitiesService: UniversitiesService,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
+		private activatedRoute: ActivatedRoute,
+		private paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.loadCountries();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.countriesSelectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: queryParams?.query };
+
+			this.countriesPagination.page = +(params.get('page') || '1');
+			this.citiesPagination.page =
+				this.citiesList?.docs?.length &&
+				this.citiesList.docs.length / this.citiesPagination.pageSize >= +(params.get('page') || '1')
+					? (this.citiesPagination.page = +(params.get('page') || '1'))
+					: 1;
+			this.loadCountries();
+		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -108,13 +125,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 
-	submitCountriesSearch({ query, filter }: any): void {
-		this.countrySearchQuery.name = query;
-		this.countrySearchQuery.status = filter;
-		this.countriesPagination.page = 1;
-		this.loadCountries();
-	}
-
 	changeCountriesPage(event: any): void {
 		this.setPagination(
 			this.countriesPagination,
@@ -122,15 +132,15 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesPagination.collectionSize,
 			this.countriesPagination.pageSize,
 		);
-		this.loadCountries();
+		this.paginationService.updateURL(this.countriesPagination.page);
 	}
 
 	selectCountry(country: Country): void {
 		this.selectedCountry = country;
-		this.loadCountyCities();
+		this.loadCountryCities();
 	}
 
-	loadCountyCities(): void {
+	loadCountryCities(): void {
 		if (this.selectedCountry) {
 			this.loading = true;
 			let observable: Observable<CountriesList>;
@@ -173,8 +183,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 	submitCitiesSearch({ query, filter }: any): void {
 		this.citySearchQuery.name = query;
 		this.citySearchQuery.status = filter;
-		this.citiesPagination.pageSize = 1;
-		this.loadCountyCities();
+		this.citiesPagination.page = 1;
+		this.loadCountryCities();
 	}
 
 	changeCitiesPage(event: any): void {
@@ -404,7 +414,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									},
 								);
 								this.loading = false;
-								this.loadCountyCities();
+								this.loadCountryCities();
 							},
 							() => {
 								this.loading = false;
@@ -472,7 +482,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								},
 							);
 							this.loading = false;
-							this.loadCountyCities();
+							this.loadCountryCities();
 						},
 						() => {
 							this.loading = false;
@@ -521,7 +531,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.loadCountyCities();
+							this.loadCountryCities();
 						},
 						() => {
 							this.loading = false;

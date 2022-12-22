@@ -155,6 +155,7 @@ export interface Stage2 {
 export interface ApprovedByJobSeeker {
 	approved: number;
 	shared_at: Date;
+	joining_date: Date;
 }
 
 export interface JobOffer {
@@ -199,6 +200,9 @@ export interface Applicant {
 	rating_count: number;
 	documents_count: number;
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
+	org_structure?: string;
+	recruiter?: string[];
+	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage };
 }
 
 export interface UploadedBy {

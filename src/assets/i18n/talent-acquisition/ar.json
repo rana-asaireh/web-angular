@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "joining_date_changed": "تاريخ الانضمام تغير من",
+        "is_set": "تم تعيينه",
         "candidate_information": "معلومات المرشح",
         "job_information" : "معلومات الوظيفة",
         "view_candidate_details" : "عرض تفاصيل المرشح",
@@ -182,6 +184,7 @@
         "press_enter_to_post": "للنشر إضغط على إدخال",
         "post": "انشر",
         "logs": "السجلات",
+        "download":"تنزيل",
         "moved_to": "انتقل الى",
         "comment_posted_successfully": "تم نشر التعليق بنجاح!",
         "success_ratio": "نسبة النجاح",
@@ -537,6 +540,10 @@
         "view_cv": "مشاهدة ملف CV",
         "view_profile":"مشاهدة الملف الشخصي",
         "moved_to_offer_date":" الوقت الذي تم فيه الانتقال الى مرحلة العرض الوظيفي ",
+        "moved_to_profile_date":" الوقت الذي تم فيه الانتقال الى مرحلة موافقة الملفات الشخصية ",
+        "stage_name" : "اسم المرحلة",
+        "action_date" : "تاريخ الإجراء",
+        "skipped" : "تم تخطي المرحلة",
         "generated_offer_date":"الوقت الذي تم فيه انشاء العرض الوظيفي",
         "interview_shared_with_approvers": "تم مشاركة المقابلة بنجاح!",
         "your_feedback_already_submitted": "شكرا لتقديم ردك",
@@ -548,6 +555,8 @@
         "show_evaluation_form":"عرض استمارة التقييم",
         "no_evaluation_forms_for_this_candidate":" لا يوجد استمارات تقييم لهذا المرشح ",
         "view_uploaded_documents": "عرض الوثائق",
+        "view_more": "عرض المزيد",
+        "profile_shared":"مشاركة الملف الشخصي",
         "interview_created_successfully": "تمّ إنشاء المقابلة بنجاح",
         "updated_approvers":"تمّ تحديث المعتمدين",
         "moved_from":"تمّ النّقل من",
@@ -573,8 +582,6 @@
         "approver_offer_rejected" : "تمّ رفض العرض الوظيفي، سبب الرّفض: ",
         "offer_signed" : "تمّ توقيع العرض الوظيفي بدلًا عن المتقدّم للوظيفة بواسطة المستخدم الرّئيسي/ مسؤول التّوظيف",
         "offer_accept":"تمّ الموافقة على العرض الوظيفي",
-        "offer_reject":"تمّ رفض العرض الوظيفي",
-        "view_more": "عرض المزيد",
-        "profile_shared":"مشاركة الملف الشخصي"
+        "offer_reject":"تمّ رفض العرض الوظيفي"
     }
 }

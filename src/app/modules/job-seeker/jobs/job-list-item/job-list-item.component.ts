@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
@@ -25,6 +26,7 @@ export class JobListItemComponent implements OnInit {
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -70,5 +72,11 @@ export class JobListItemComponent implements OnInit {
 	}
 	translateField(item: any, key: string, language: string): string {
 		return item.translations?.[language]?.[key] || item.name;
+	}
+
+	navigateToJobDetails(): void {
+		this.router.navigateByUrl(
+			this.isPublic ? 'details/' + this.jobPost._id : '/job-seeker/jobs/details/' + this.jobPost._id,
+		);
 	}
 }

@@ -30,9 +30,9 @@
 		<hyr-pagination
 			*ngIf="suggestedCandidates && suggestedCandidates.totalPages > 1"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
 			[maxSize]="2"
 		></hyr-pagination>

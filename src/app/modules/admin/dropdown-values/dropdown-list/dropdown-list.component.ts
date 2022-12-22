@@ -1,14 +1,16 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { DropdownListService } from './dropdown-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ALL_OPTIONS_ID, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -19,11 +21,10 @@ export class DropdownListComponent implements OnInit {
 	@Input() dropdownType = '';
 	@Input() title = '';
 
-	pagination: Pagination = getPaginationInitials();
 	list!: DropdownItems;
 	searchQuery: any = {
 		name: '',
-		status: 'active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	canCreate = false;
 	canUpdate = false;
@@ -38,11 +39,23 @@ export class DropdownListComponent implements OnInit {
 		private toastService: ToastService,
 		private dictionaryService: DictionaryService,
 		private currentUserService: CurrentUserService,
+		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.loadItems();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadItems(this.paginationService.pagination.page);
+		});
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
 		});
@@ -63,16 +76,8 @@ export class DropdownListComponent implements OnInit {
 			})
 			.subscribe(data => {
 				this.list = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
 	}
 
 	openCreatePopup(item?: DropdownItem): void {
@@ -166,15 +171,8 @@ export class DropdownListComponent implements OnInit {
 		);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-		this.pagination.page = 1;
-		this.loadItems();
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadItems(event);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

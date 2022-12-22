@@ -7,12 +7,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { AggregationBucket, Aggregations, ElasticResponse, Hit, Hits } from '@shared/models/elastic.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { getPaginationInitials } from '@shared/constants/general';
-import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,13 +23,17 @@ export class FiltersV2Service {
 	PAGE = 1;
 	PAGE_LIMIT = 10;
 	EXTENDE_INPUT_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
-	pagination: Pagination = getPaginationInitials();
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
 
-	constructor(private http: HttpClient, private router: Router, private route: ActivatedRoute) {}
+	constructor(
+		private http: HttpClient,
+		private router: Router,
+		private route: ActivatedRoute,
+		private paginationService: PaginationService,
+	) {}
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
@@ -123,6 +126,7 @@ export class FiltersV2Service {
 	}
 
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
+		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
 			filter.filterConfig = {
@@ -142,8 +146,8 @@ export class FiltersV2Service {
 				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
-			filter.keyReference = Math.random();
 		}
+		filter.keyReference = Math.random();
 	}
 
 	// for handle filter options count
@@ -160,50 +164,38 @@ export class FiltersV2Service {
 	}
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
-		this.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams:
 				searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
-							...(this.route.snapshot.queryParamMap.get('selected-page') && {
-								'selected-page': this.pagination.page,
+							...(this.route.snapshot.queryParamMap.get('page') && {
+								page: this.paginationService.pagination.page,
 							}),
 					  }
 					: {
 							[searchQuery.key]: searchQuery.value,
-							...(this.route.snapshot.queryParamMap.get('selected-page') && {
-								'selected-page': this.pagination.page,
+							...(this.route.snapshot.queryParamMap.get('page') && {
+								page: this.paginationService.pagination.page,
 							}),
 					  },
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,
-			replaceUrl: true,
+			replaceUrl: false,
 		});
 	}
 
 	resetFilters(event: FormGroup): void {
 		event.reset();
 		this.latestActiveFilter = '';
-		this.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
 	}
 
 	setSearchInputValue(): string {
 		return this.route.snapshot.queryParams?.term ? this.route.snapshot.queryParams?.term : '';
-	}
-
-	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
-	changePage(page: number): void {
-		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
 	}
 
 	formatElasticHits(hits: Hits): any {
@@ -278,5 +270,26 @@ export class FiltersV2Service {
 
 	checkEmptyRoutes(): boolean {
 		return !!Object.keys(this.route.snapshot.queryParams).length;
+	}
+
+	submitSearchBar(searchQuery: { [key: string]: string }): void {
+		this.paginationService.pagination.page = 1;
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: {
+				...searchQuery,
+				...(this.route.snapshot.queryParamMap.get('page') && {
+					page: this.paginationService.pagination.page,
+				}),
+			},
+		});
+	}
+
+	addSearchBarValuesToUrl(searchQuery: { key: string; value?: string }[]): void {
+		const queryArray = {};
+		searchQuery.forEach(query => {
+			queryArray[query.key] = query.value;
+		});
+		this.submitSearchBar(queryArray);
 	}
 }

@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Pagination } from '@shared/models/pagination.model';
 
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -13,8 +12,10 @@ import { OfferLetters } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-offer-letters-list',
@@ -30,10 +31,9 @@ export class OfferLettersListComponent implements OnInit {
 		limit: 0,
 	};
 	loading = false;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
-		status: 'active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
@@ -49,11 +49,23 @@ export class OfferLettersListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		// get offer list list
-		this.getAllList();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			// get offer list list
+			this.getAllList();
+		});
 
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
@@ -61,51 +73,34 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	getAllList(): any {
-		this.offerLetterService.getAll({ status: this.searchQuery.status }).subscribe(
-			data => {
-				this.offerLettersList = data;
-				this.setPagination(1, data.totalDocs, data.limit);
-			},
-			() => {
-				this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
-			},
-		);
+		this.offerLetterService
+			.getAll({
+				page: this.paginationService.pagination.page,
+				status: this.searchQuery.status,
+				name: this.searchQuery.name || '',
+			})
+			.subscribe(
+				data => {
+					this.offerLettersList = data;
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
+						data.totalDocs,
+						data.limit,
+					);
+				},
+				() => {
+					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
+				},
+			);
 	}
 
 	onEdit(id: string): void {
 		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.loading = true;
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-		this.offerLetterService.getAll({ name: encodeURIComponent(query), status: filter }).subscribe(res => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.offerLettersList = res;
-			this.loading = false;
-		});
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-
-		this.offerLetterService
-			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
-			.subscribe(
-				data => {
-					this.offerLettersList = data;
-				},
-				() => {},
-			);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	onDelete(form: any): void {
