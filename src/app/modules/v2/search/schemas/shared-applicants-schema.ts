@@ -192,7 +192,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
 				key: 'grading_system',
 				label: 'Grading System',
 				options: [

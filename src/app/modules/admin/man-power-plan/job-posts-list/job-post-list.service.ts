@@ -587,7 +587,11 @@ export class JobPostListService {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.jobPosting.exportApplications, { params });
 	}
 
-	getJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
-		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getJobTitles, { params });
+	getOfferJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
+		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getOfferJobTitles, { params });
+	}
+
+	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
+		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
 }

@@ -32,7 +32,7 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar class="mr-1" [isLoading]="false" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="searchQuery.status" [isLoading]="false"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
 				label="settings.admin.users.create_new"
@@ -61,9 +61,9 @@
 		*ngIf="forms.docs && forms.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

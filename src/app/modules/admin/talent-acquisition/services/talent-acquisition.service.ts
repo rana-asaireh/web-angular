@@ -675,12 +675,10 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getSharedApplications(options: any): Observable<SharedApplicationsList> {
-		return this.http.get<SharedApplicationsList>(
-			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${
-				options?.page || '1'
-			}&sort=updatedAt:-1,_id:1`,
-		);
+	getSharedApplications(params: any = {}): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(`${apiPaths.admin.talentAcquisition.sharedJobApplications}`, {
+			params,
+		});
 	}
 
 	/**

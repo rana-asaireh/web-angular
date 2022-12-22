@@ -70,7 +70,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
-		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage._id) {
+		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
 		}
 	}
@@ -96,7 +96,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	setCurrentStage(): void {
 		this.currentStageName = this.applicantData.job_post.stages_clone.find(
-			(stage: Stage) => stage._id === this.applicantData.current_stage.stage._id,
+			(stage: Stage) => stage?._id === this.applicantData.current_stage.stage?._id,
 		);
 	}
 

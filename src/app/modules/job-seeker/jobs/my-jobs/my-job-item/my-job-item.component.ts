@@ -45,7 +45,7 @@ export class MyJobItemComponent implements OnInit {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
-				return stage._id === this.jobItem.current_stage.stage?._id;
+				return stage?._id === this.jobItem.current_stage.stage?._id;
 			}) || null;
 		this.lastOffer = this.jobItem.job_offers?.[
 			this.jobItem.job_offers?.findIndex(offer => offer.approved_by_jobseeker.joining_date)
