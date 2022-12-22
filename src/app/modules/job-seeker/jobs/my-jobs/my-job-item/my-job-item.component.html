@@ -37,11 +37,8 @@
 			</span>
 		</div>
 		<div class="d-flex flex-column align-items-md-end">
-			<label class="text-primary text-capitalize fs-14 font-weight-bold">{{
+			<label class="text-primary text-capitalize fs-14 font-weight-bold" *ngIf="canSeeCurrentProcessStage">{{
 				currentStage && currentStage.translations?.[language]?.name || currentStage?.name}}</label>
-			<label *ngIf="canSeeCurrentProcessStage" class="text-primary text-capitalize fs-14 font-weight-bold">{{
-				currentStage && currentStage.name
-			}}</label>
 			<hyr-job-post-pretty-status
 				*ngIf="jobItem.job_post?.latest_status?.status"
 				[status]="jobItem.job_post.latest_status.status"
