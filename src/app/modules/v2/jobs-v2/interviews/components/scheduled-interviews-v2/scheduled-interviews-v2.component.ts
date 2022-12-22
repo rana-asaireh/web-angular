@@ -49,8 +49,8 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.route.queryParams.subscribe(test => {
-			console.log(test);
+		this.route.queryParams.subscribe(_ => {
+			this.loadInterviews();
 		});
 		this.route.paramMap.subscribe(param => {
 			const interviewTypeParam = param.get('interviewType');

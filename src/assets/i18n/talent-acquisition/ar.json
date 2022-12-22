@@ -563,6 +563,10 @@
          "upcoming_interviews":"المقابلات القادمة",
         "day_and_time":"اليوم والتاريخ",
         "interview_location":"مكان المقابلة",
-        "view_job":"عرض الوظيفة"
+        "view_job":"عرض الوظيفة",
+        "days_later":" بعد   {{days}}  يوم/ايام",
+        "hr_and_min_later":"بعد {{hrs}} ساعة/ات و {{mins}} دقيقة/دقائق",
+        "hr_later":"بعد {{hrs}} ساعة/ساعات",
+        "min_later":"بعد {{mins}} دقيقة/دقائق"
     }
 }

@@ -27,9 +27,9 @@
 			</div>
 
 			<div
-				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters"
+				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
 			>
-				<div class="d-flex justify-content-lg-end flex-wrap row col-12 no-gutters p-0 row-gap-1">
+				<div class="d-flex justify-content-lg-end flex-wrap row col-12 no-gutters p-0 row-gap-1 gap-1">
 					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
@@ -39,10 +39,7 @@
 							[block]="true"
 						></hyr-button>
 					</div>
-					<div
-						class="header-btn px-md-1"
-						*ngIf="currentApprover && allSubmitted && interview.shared_with_approvers"
-					>
+					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
 							label="talent_acquisition.accept"
@@ -52,7 +49,7 @@
 						></hyr-button>
 					</div>
 					<div
-						class="header-btn px-md-1"
+						class="header-btn"
 						placement="top"
 						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
 						*ngIf="interview?.details?.time"
@@ -63,7 +60,7 @@
 							(hideCountdown)="showTimer = false"
 						></hyr-countdown-timer>
 					</div>
-					<div class="header-btn px-md-1">
+					<div class="header-btn">
 						<hyr-button
 							label="talent_acquisition.set_reminder"
 							icon="ri-notification-3-line"
@@ -72,7 +69,7 @@
 							[block]="true"
 						></hyr-button>
 					</div>
-					<div class="header-btn px-md-2">
+					<div class="header-btn">
 						<hyr-button
 							label="talent_acquisition.view_job_details"
 							type="btn-outline-dark"
@@ -83,7 +80,7 @@
 
 					<div
 						class="header-btn"
-						[ngbPopover]="popoverContent"
+						[ngbPopover]="canFillEvaluation && hasPermission ? '' : popoverContent"
 						placement="bottom auto"
 						triggers="mouseenter:mouseleave"
 						container="body"
@@ -97,9 +94,11 @@
 							[block]="true"
 						></hyr-button>
 					</div>
-					<div class="header-btn">
+					<div
+						class="header-btn"
+						*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
+					>
 						<hyr-button
-							*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
 							label="talent_acquisition.view_evaluation_form"
 							(clicked)="viewEvaluation()"
 							[block]="true"
@@ -124,24 +123,65 @@
 					</div>
 				</ng-template>
 
-				<div class="d-flex justify-content-md-end col-xl-12">
-					<span class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">{{
+				<div class="d-flex flex-column row-gap-1 justify-content-md-end align-items-lg-end w-100">
+					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
 						'talent_acquisition.completed' | translate
 					}}</span>
 
-					<span class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission"
+					<span
+						class="font-weight-bold text-warning"
+						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.UPCOMING"
 						>{{ 'talent_acquisition.upcoming_interviews' | translate }}
 					</span>
+					<span
+						class="font-weight-bold text-warning"
+						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.SCHEDULED"
+						>{{ 'talent_acquisition.pending' | translate }}
+					</span>
 
-					<span class="fs-14" *ngIf="daysUntilInterview"
-						>({{
-							'talent_acquisition.in_number_of_days'
+					<p class="fs-14" *ngIf="daysUntilInterview >= 1; else hrs_and_min">
+						{{
+							'talent_acquisition.days_later'
 								| translate
 									: {
 											days: daysUntilInterview
 									  }
-						}})</span
-					>
+						}}
+					</p>
+					<ng-template #hrs_and_min>
+						<p class="fs-14" *ngIf="hoursUntilInterview && minutesUntilInterview; else hrs">
+							{{
+								'talent_acquisition.hr_and_min_later'
+									| translate
+										: {
+												hrs: hoursUntilInterview,
+												mins: minutesUntilInterview
+										  }
+							}}
+						</p>
+					</ng-template>
+					<ng-template #hrs>
+						<p class="fs-14" *ngIf="hoursUntilInterview; else min">
+							{{
+								'talent_acquisition.hr_later'
+									| translate
+										: {
+												hrs: hoursUntilInterview
+										  }
+							}}
+						</p>
+					</ng-template>
+					<ng-template #min>
+						<p class="fs-14" *ngIf="minutesUntilInterview">
+							{{
+								'talent_acquisition.min_later'
+									| translate
+										: {
+												mins: minutesUntilInterview
+										  }
+							}}
+						</p>
+					</ng-template>
 				</div>
 			</div>
 		</div>
@@ -220,13 +260,13 @@
 						<span class="text-capitalize font-weight-bold">{{
 							'talent_acquisition.interview_link' | translate
 						}}</span>
-						<ng-container *ngIf="currentMeetlingLinkType !== -1">
+						<ng-container *ngIf="currentMeetingLinkType !== -1">
 							<div class="d-flex align-items-center py-1">
 								<img
-									[class]="MEETING_LINK_TYPES[currentMeetlingLinkType].imageClasses"
-									[src]="MEETING_LINK_TYPES[currentMeetlingLinkType].imageSrc"
+									[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
+									[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
 								/><span class="text-black-50">{{
-									MEETING_LINK_TYPES[currentMeetlingLinkType].value
+									MEETING_LINK_TYPES[currentMeetingLinkType].value
 								}}</span>
 							</div>
 						</ng-container>

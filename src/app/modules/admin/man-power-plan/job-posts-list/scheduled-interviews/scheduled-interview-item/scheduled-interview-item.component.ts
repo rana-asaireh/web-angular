@@ -5,10 +5,16 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import {
+	InterviewApprover,
+	Evaluation,
+	Interviewer,
+	InterviewGETModel,
+	interviewType,
+} from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { getDifferenceInDays } from '@shared/utilities/dates';
+import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -17,7 +23,13 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { DAYS_OF_WEEK, EVALUATION_APPROVAL_STATUS, NUMBER_ROUND_2_DIGITS, SVG_PATH } from '@shared/constants/general';
+import {
+	DAYS_OF_WEEK,
+	EVALUATION_APPROVAL_STATUS,
+	INTERVIEW_TYPES,
+	NUMBER_ROUND_2_DIGITS,
+	SVG_PATH,
+} from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
@@ -35,12 +47,15 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
+	@Input() interviewType!: interviewType;
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewers: string[] = [];
 	interviewTimeStr = '';
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
+	hoursUntilInterview = 0;
+	minutesUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
 	evaluator = '';
 	evaluationFilled = false;
@@ -79,11 +94,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			imageSrc: SVG_PATH.WEBEX,
 		},
 	];
-	currentMeetlingLinkType = -1;
+	currentMeetingLinkType = -1;
 	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
 	showTimer = true;
+	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,
@@ -108,6 +124,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkIfMeetingTypeExists(this.interview?.details?.online_meetings?.[0]?.type);
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
+		console.log(this.recruiters);
 	}
 
 	loadWebsiteSettings(): void {
@@ -165,9 +182,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
-		} else if (this.interviewDate >= now) {
+		}
+		if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
+			const differenceInMSeconds = getDifferenceInMS(this.interviewDate, now);
 			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
+			this.hoursUntilInterview = getHours(differenceInMSeconds);
+			this.minutesUntilInterview = getMinutes(differenceInMSeconds);
 		}
 	}
 
@@ -414,7 +435,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	checkIfMeetingTypeExists(meeting?: string): void {
-		this.currentMeetlingLinkType = this.MEETING_LINK_TYPES.findIndex(meet => {
+		this.currentMeetingLinkType = this.MEETING_LINK_TYPES.findIndex(meet => {
 			return meet.value === meeting;
 		});
 	}

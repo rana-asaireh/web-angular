@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
+import { getDays, getMinutes, getSeconds } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-countdown-timer',
@@ -18,13 +19,13 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.time.currentValue) {
 			this.setIntervalId = setInterval(() => {
-				const total = Date.parse(change.time.currentValue.toString()) - Date.parse(new Date().toString());
-				if (total < 0) {
+				const difference = Date.parse(change.time.currentValue.toString()) - Date.parse(new Date().toString());
+				if (difference < 0) {
 					this.hideCountdown.emit();
 				}
-				this.hours = String(Math.floor(total / (1000 * 60 * 60))).padStart(2, '0');
-				this.minutes = String(Math.floor((total / 1000 / 60) % 60)).padStart(2, '0');
-				this.seconds = String(Math.floor((total / 1000) % 60)).padStart(2, '0');
+				this.hours = String(getDays(difference, true)).padStart(2, '0');
+				this.minutes = String(getMinutes(difference)).padStart(2, '0');
+				this.seconds = String(getSeconds(difference)).padStart(2, '0');
 			}, 1000);
 		}
 	}

@@ -580,6 +580,11 @@
         "upcoming_interviews":"Upcoming Interviews",
         "day_and_time":"Day & Time",
         "interview_location":"Interview Location",
-        "view_job":"View Job"
+        "view_job":"View Job",
+        "days_later":"{{days}} Days Later",
+        "hr_and_min_later":"{{hrs}} Hr and {{mins}} Min Later",
+        "hr_later":"{{hrs}} Hour Later",
+        "min_later":"{{mins}} Min Later"
+        
     }
 }
