@@ -11,11 +11,11 @@
 				<span class="text-headings">{{ 'talent_acquisition.job_title' | translate }}</span>
 				<span class="ml-2 ml-md-0">{{ application.job_post.basic_details.title }}</span>
 			</div>
-			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application.shared_status?.stage?.name">
+			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application.shared_status?.stage?.[0]?.name">
 				<span class="text-headings">{{ 'talent_acquisition.stage_name' | translate }}</span>
 				<span
 					class="ml-2 ml-md-0"
-					>{{application.shared_status?.stage?.translations?.[language]?.name  || application.shared_status?.stage?.name }}</span
+					>{{application.shared_status?.stage?.[0]?.translations?.[language]?.name  || application.shared_status?.stage?.[0]?.name }}</span
 				>
 			</div>
 			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application.org_structure">
@@ -70,8 +70,8 @@
 			<span
 				class="d-flex align-items-center pl-1 pt-2 justify-content-end cursor-pointer fs-13 text-primary font-weight-bold"
 				[placement]="document.dir === 'rtl' ? 'bottom-left' : 'bottom-right'"
-				[ngbTooltip]="shared[shared.length - 1]?.reason"
-				*ngIf="shared[shared.length - 1]?.reason"
+				[ngbTooltip]="application.shared_status?.reason"
+				*ngIf="application.shared_status?.reason"
 			>
 				{{ 'talent_acquisition.reason?' | translate }}
 			</span>

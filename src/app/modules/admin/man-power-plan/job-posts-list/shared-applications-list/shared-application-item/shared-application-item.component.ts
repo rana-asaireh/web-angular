@@ -68,7 +68,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.language = this.currentUserService.getCurrentLanguage();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getWebsiteSettings();
 		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.application?.current_stage?.actions?.some(
@@ -138,8 +138,8 @@ export class SharedApplicationItemComponent implements OnInit {
 					}
 				});
 			}
-			if (this.application.shared_status?.accepted !== undefined) {
-				this.approverName = this.getHiringManagerName(this.shared[this.shared.length - 1]?.by);
+			if (this.application.shared_status?.accepted !== undefined && this.application.shared_status?.by) {
+				this.approverName = this.getHiringManagerName(this.application.shared_status?.by);
 			}
 			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
 		}
