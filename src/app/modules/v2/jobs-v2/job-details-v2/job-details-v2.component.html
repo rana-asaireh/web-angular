@@ -9,7 +9,7 @@
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column flex-md-row justify-content-between">
-				<div class="mb-2">
+				<div class="mb-3 mb-md-0">
 					<div class="p2 rounded border fit-width-content">
 						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
 					</div>
@@ -17,7 +17,7 @@
 					<div class="mb-2 font-weight-bolder fs-24">{{ jobDetails?.basic_details?.title }}</div>
 
 					<div class="d-flex">
-						<i [ngClass]="['ri-map-pin-line']" class="text-info"></i>
+						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
 
 						<span class="text-color ml-1">{{
 							(jobDetails?.extra_details?.job_city?.length
@@ -26,8 +26,10 @@
 						}}</span>
 					</div>
 					<div class="d-flex my-2">
-						<i [ngClass]="['ri-calendar-event-line']" class="text-info"></i>
-						<span class="text-headings mx-1">{{ 'man_power_plan.job_posted_by' | translate }}</span>
+						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+						<span class="text-headings mx-1 font-weight-bold">{{
+							'man_power_plan.posted_by' | translate
+						}}</span>
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
 					<div class="d-flex align-content-center fit-width-content bg-success-100 py-2 px-3 rounded-pill">
@@ -36,15 +38,40 @@
 							[showInRow]="true"
 						></hyr-job-post-pretty-status>
 					</div>
+					<div class="d-flex align-items-center mt-3">
+						<hyr-button
+							label="job_seeker.apply_now"
+							[loading]="isLoading"
+							[disabled]="isLoading"
+							(clicked)="applyJob()"
+							*ngIf="
+								canApply &&
+								(!currentUserService.isCurrentUserLoggedIn() ||
+									(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))
+							"
+						></hyr-button>
+
+						<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails.applied">{{
+							'job_seeker.applied' | translate
+						}}</label>
+
+						<div class="ml-1">
+							<hyr-button
+								*ngIf="canShare"
+								icon="ri-share-fill"
+								(clicked)="openSocialSharePopup()"
+							></hyr-button>
+						</div>
+					</div>
 				</div>
 
 				<div class="d-flex flex-column flex-md-row justify-content-between">
-					<div class="mb-3 mb-md-0 mr-md-3">
+					<div class="mb-3 mb-md-0 mr-md-3 info-card">
 						<hyr-info-section-card
 							[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
 						></hyr-info-section-card>
 					</div>
-					<div>
+					<div class="info-card">
 						<hyr-info-section-card
 							[cardInfoSchema]="numberOfApplicantsCardInfoSchema"
 						></hyr-info-section-card>
@@ -60,7 +87,7 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 p-3 rounded">
-							<i [ngClass]="['ri-calendar-event-line']" class="text-info"></i>
+							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						</div>
 						<div class="ml-3">
 							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
@@ -81,7 +108,7 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 p-3 rounded">
-							<i [ngClass]="['ri-calendar-check-fill']" class="text-info"></i>
+							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
 						</div>
 						<div class="ml-3">
 							<div class="font-weight-bolder mb-1">
@@ -99,12 +126,12 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="date-card mb-3 mb-md-0">
+		<div class="date-card">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 p-3 rounded">
-							<i [ngClass]="['ri-calendar-event-line']" class="text-info"></i>
+							<img src="/assets/svg/calendar-close.svg" alt="calendar-close" />
 						</div>
 						<div class="ml-3">
 							<div class="font-weight-bolder mb-1">
@@ -121,7 +148,9 @@
 	</div>
 
 	<div>
-		<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+		<hyr-primary-card-wrapper [showHeader]="false">
+			<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+		</hyr-primary-card-wrapper>
 	</div>
 
 	<div class="d-flex flex-column flex-md-row justify-content-between my-3">
@@ -135,7 +164,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="role-card mb-3 mb-md-0">
+		<div class="role-card">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">
@@ -156,6 +185,9 @@
 					<ng-template #itemTemplate>
 						<div class="d-flex justify-content-between">
 							<div>
+								<div class="mb-2 font-weight-bolder">
+									{{ 'man_power_plan.current_requisition_status' | translate }}
+								</div>
 								<hyr-job-post-approvers
 									[approvers]="jobDetails?.basic_details?.approvers"
 									[isModal]="true"
@@ -195,7 +227,7 @@
 								{{ 'man_power_plan.required_skills' | translate }}
 							</div>
 							<div class="d-flex align-items-center" *ngFor="let skill of jobDetails.preferable.skills">
-								<div class="aa mr-2 rounded-circle bg-primary"></div>
+								<div class="bullets mr-2 rounded-circle bg-primary"></div>
 								<div class="text-color">{{ skill?.job_post }}</div>
 							</div>
 						</div>

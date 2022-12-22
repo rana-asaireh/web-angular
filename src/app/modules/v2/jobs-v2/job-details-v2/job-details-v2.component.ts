@@ -147,10 +147,17 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 			bgColor: 'bg-white',
 		};
 		this.numberOfApplicantsCardInfoSchema = {
-			label: 'man_power_plan.no_of_applications',
+			label: 'man_power_plan.no_of_applicants',
 			value: this.jobDetails?.applicants_count,
 			labelColor: 'text-color',
 			bgColor: 'bg-white',
+			action: {
+				label: 'man_power_plan.view_applicants',
+				classes: 'text-primary text-decoration-underline fs-12',
+				onClick: () => {
+					this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
+				},
+			},
 		};
 
 		const jobPostOrgStructure = this.userOrgStructures.find(

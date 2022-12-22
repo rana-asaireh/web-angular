@@ -153,6 +153,7 @@
         "by_users": "من قبل المستخدمين",
         "orgStructures": "الهياكل التنظيمية",
         "job_posted_by": "تم نشر الوظيفة بواسطة",
+        "posted_by":"تم النشر بواسطة",
         "reason_for_rejection_title": "سبب الرفض",
         "save": "حفظ",
         "immediately": "فورا",
@@ -265,6 +266,10 @@
         "total_budgeted_vacancies":"الوظائف الشاغرة في الميزانية",
         "vacancies_filled":"تم شغل الوظائف الشاغرة",
         "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
-        "stage_template": "قالب المراحل"
+        "stage_template": "قالب المراحل",
+        "view_applicants":"عرض المتقدمين",
+        "no_of_applicants":"عدد المتقدمين"
+
+
     }
 }

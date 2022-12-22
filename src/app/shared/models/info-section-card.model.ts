@@ -6,4 +6,9 @@ export interface InfoSectionCard {
 	valueColor?: textColor;
 	labelColor?: textColor;
 	bgColor?: string;
+	action?: {
+		label: string;
+		classes: string;
+		onClick: () => void;
+	};
 }

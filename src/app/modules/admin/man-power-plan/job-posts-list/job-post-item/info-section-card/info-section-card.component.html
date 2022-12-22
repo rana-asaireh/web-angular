@@ -1,15 +1,27 @@
 <div
-	class="d-flex flex-column align-items-center justify-content-center card-container rounded-lg p-3 w-100 h-100 border"
+	class="d-flex flex-column align-items-center justify-content-between card-container rounded-lg p-3 w-100 h-100 border"
 	[ngClass]="[cardInfoSchema.bgColor]"
 >
-	<span
-		*ngIf="cardInfoSchema.value !== undefined && cardInfoSchema.value !== null"
-		class="font-weight-bolder pb-2 fs-30"
-		[ngClass]="[cardInfoSchema.valueColor]"
+	<div class="d-flex flex-column align-items-center justify-content-center h-75">
+		<div
+			*ngIf="cardInfoSchema.value !== undefined && cardInfoSchema.value !== null"
+			class="font-weight-bolder pb-2 fs-30"
+			[ngClass]="[cardInfoSchema.valueColor]"
+		>
+			{{ cardInfoSchema.value }}
+		</div>
+		<div *ngIf="cardInfoSchema.label" [ngClass]="[cardInfoSchema.labelColor]">
+			{{ cardInfoSchema.label | translate }}
+		</div>
+	</div>
+	<div
+		*ngIf="cardInfoSchema.action"
+		[ngClass]="[cardInfoSchema.action.classes]"
+		class="d-flex flex-column justify-content-end cursor-pointer text-capitalize h-25"
+		(click)="cardInfoSchema.action.onClick()"
 	>
-		{{ cardInfoSchema.value }}
-	</span>
-	<span *ngIf="cardInfoSchema.label" [ngClass]="[cardInfoSchema.labelColor]">
-		{{ cardInfoSchema.label | translate }}
-	</span>
+		<span>
+			{{ cardInfoSchema.action.label | translate }}
+		</span>
+	</div>
 </div>

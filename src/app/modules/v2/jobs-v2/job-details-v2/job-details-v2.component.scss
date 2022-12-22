@@ -2,15 +2,20 @@
 @import 'src/app/styles/variables';
 
 :host {
+	.info-card {
+		height: 160px;
+	}
+
 	.icon {
 		width: 36px;
 		height: 36px;
 	}
 
-	.aa {
+	.bullets {
 		width: 9px;
 		height: 9px;
 	}
+
 	.benefit-icon {
 		width: 24px;
 		height: 24px;
@@ -22,7 +27,7 @@
 	.extra-fields,
 	.basic-fields {
 		.field {
-			width: calc(50% - calc(16px / 2));
+			width: calc(50% - calc(8px / 2));
 		}
 	}
 	.benefit-item {
