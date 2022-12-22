@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { InterviewGETModelPaginated, interviewType } from '@shared/models/interview.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ActivatedRoute } from '@angular/router';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
+import { TalentAcquisitionService } from '../../../../../admin/talent-acquisition/services/talent-acquisition.service';
+import { EvaluationFormLayoutService } from '../../../../../admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { jobsInterviewsSchema } from '@v2/search/schemas/jobs-interviews-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -12,11 +12,11 @@ import { FormGroup } from '@angular/forms';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
 
 @Component({
-	selector: 'hyr-scheduled-interviews-v2',
-	templateUrl: './scheduled-interviews-v2.component.html',
-	styleUrls: ['./scheduled-interviews-v2.component.scss'],
+	selector: 'hyr-interviews-v2',
+	templateUrl: './interviews-v2.component.html',
+	styleUrls: ['./interviews-v2.component.scss'],
 })
-export class ScheduledInterviewsV2Component implements OnInit {
+export class InterviewsV2Component implements OnInit {
 	interviewList!: InterviewGETModelPaginated;
 	noResultsFound = false;
 	evaluationFormLayoutContent = '';

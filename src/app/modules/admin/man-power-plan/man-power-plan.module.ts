@@ -12,7 +12,7 @@ import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-
 import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
 import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
-import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/scheduled-interview-item.component';
+import { InterviewItemComponent } from './job-posts-list/scheduled-interviews/interview-item/interview-item.component';
 import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
 import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
@@ -40,7 +40,7 @@ import { OrgStructureInfoComponent } from './org-structure-info/org-structure-in
 import { JobApproversSectionComponent } from './job-posts-list/job-post-item/job-approvers-section/job-approvers-section.component';
 import { JobApproversModalComponent } from './job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
 import { MainJobPostActionComponent } from './main-job-post-action/main-job-post-action.component';
-import { InterviewReminderFormFormComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/interview-reminder-form/interview-reminder-form.component';
+import { InterviewReminderFormFormComponent } from './job-posts-list/scheduled-interviews/interview-item/interview-reminder-form/interview-reminder-form.component';
 const components = [
 	JobApproversModalComponent,
 	JobApproversSectionComponent,
@@ -55,7 +55,7 @@ const components = [
 	PublishedPostItemComponent,
 	JobPostDetailsPageComponent,
 	ReasonForRejectionComponent,
-	ScheduledInterviewItemComponent,
+	InterviewItemComponent,
 	SharedApplicationsListComponent,
 	SharedApplicationItemComponent,
 	JobPostNominationFormComponent,

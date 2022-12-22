@@ -15,14 +15,14 @@ import {
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
-import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
-import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { EvaluationFormService } from '../../../../evaluation-form/service/evaluation-form.service';
+import { EvaluationFormLayoutPreviewComponent } from '../../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { Option } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { InterviewService } from '../../../../talent-acquisition/services/interview.service';
 import {
 	DAYS_OF_WEEK,
 	EVALUATION_APPROVAL_STATUS,
@@ -32,19 +32,19 @@ import {
 } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
-import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
+import { LocationsService } from '../../../../dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { InterviewReminderFormFormComponent } from './interview-reminder-form/interview-reminder-form.component';
 import { getClickableLink } from '@shared/utilities/interview-utils';
-import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 
 @Component({
-	selector: 'hyr-scheduled-interview-item',
-	templateUrl: './scheduled-interview-item.component.html',
-	styleUrls: ['./scheduled-interview-item.component.scss'],
+	selector: 'hyr-interview-item',
+	templateUrl: './interview-item.component.html',
+	styleUrls: ['./interview-item.component.scss'],
 	providers: [DatePipe],
 })
-export class ScheduledInterviewItemComponent implements OnInit {
+export class InterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
