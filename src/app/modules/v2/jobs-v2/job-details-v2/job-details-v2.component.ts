@@ -136,6 +136,7 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
 		this.findActiveStatus(this.jobDetails);
+		this.loadOrganizationStructures();
 
 		this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
@@ -159,16 +160,6 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 				},
 			},
 		};
-
-		const jobPostOrgStructure = this.userOrgStructures.find(
-			org => this.jobDetails.basic_details.org_structure._id === org._id,
-		);
-		if (jobPostOrgStructure?.levels.length) {
-			for (const level of jobPostOrgStructure.levels) {
-				this.levels.push({ name: level.name, id: level._id, selectedUnits: [], unitsStr: '' });
-			}
-			this.addSelectedUnits();
-		}
 	}
 
 	ngOnInit(): void {}
@@ -236,6 +227,16 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	loadOrganizationStructures(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
 			this.userOrgStructures = data;
+
+			const jobPostOrgStructure = data.find(org => this.jobDetails.basic_details.org_structure._id === org._id);
+
+			if (jobPostOrgStructure?.levels.length) {
+				for (const level of jobPostOrgStructure.levels) {
+					this.levels.push({ name: level.name, id: level._id, selectedUnits: [], unitsStr: '' });
+				}
+				this.addSelectedUnits();
+			}
+			console.log(this.levels);
 		});
 	}
 
@@ -263,12 +264,12 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		this.metaService.updateMeta([
 			{
 				name: META_TAGS_NAMES.DESCRIPTION,
-				content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				content: data?.extra_details?.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
-			{ property: 'og:' + META_TAGS_NAMES.TITLE, content: data.basic_details.title },
+			{ property: 'og:' + META_TAGS_NAMES.TITLE, content: data?.basic_details?.title },
 			{
 				property: 'og:' + META_TAGS_NAMES.DESCRIPTION,
-				content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				content: data?.extra_details?.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
@@ -425,7 +426,7 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	}
 	getOrgStructureUnitsName(): string {
 		let orgStructureUnits = '';
-		this.jobDetails.basic_details?.org_structure_units?.forEach(unit => {
+		this.jobDetails?.basic_details?.org_structure_units?.forEach(unit => {
 			if (this.jobDetails.hidden_fields?.org_structure_units?.includes(unit._id)) {
 				orgStructureUnits += unit?.name + ' , ';
 			}
