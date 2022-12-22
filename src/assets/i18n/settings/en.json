@@ -29,6 +29,7 @@
     },
     "exportable_fields": {
         "extra": "Extra Field",
+        "custom":"Custom Field",
         "exclude_all": "Exclude all",
         "include_all": "Include all",
         "include_selected": "Include Selected",
