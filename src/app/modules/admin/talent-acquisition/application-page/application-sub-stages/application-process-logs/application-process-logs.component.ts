@@ -24,7 +24,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
-	lang?: string;
+	lang = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -40,6 +40,8 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	getProcessLogs(applicationId: string): void {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
+			console.log(this.logs);
+
 			this.logs.stages.reverse();
 		});
 	}
