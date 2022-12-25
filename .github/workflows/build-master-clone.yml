@@ -32,7 +32,7 @@ jobs:
               id: build-image
               env:
                   ECR_REGISTRY: 896854566326.dkr.ecr.us-east-1.amazonaws.com
-                  ECR_REPOSITORY: master-clone/web/staging
+                  ECR_REPOSITORY: master-design/web/staging
                   IMAGE_TAG: ${{github.event.number}}-${{ github.event.pull_request.head.sha }}
               run: |
                   # Build a docker container and
