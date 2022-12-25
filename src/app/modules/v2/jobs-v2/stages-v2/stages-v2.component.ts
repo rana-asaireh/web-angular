@@ -303,12 +303,7 @@ export class StagesV2Component implements OnInit {
 					);
 
 					this.closeModal();
-					this.getApplicantsList(
-						this.jobId,
-						this.activeStage?._id,
-						this.paginationService.pagination.page,
-						this.urlParams,
-					);
+					this.getJobDetails(this.jobId);
 				},
 				(_: any) => (this.isLoading = false),
 			);
