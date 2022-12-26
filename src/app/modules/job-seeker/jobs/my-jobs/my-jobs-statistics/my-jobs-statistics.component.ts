@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { StatisticsItem } from '@shared/models/my-jobs-statistics.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobsService } from '../../services/jobs.service';
 
 @Component({
@@ -8,12 +8,14 @@ import { JobsService } from '../../services/jobs.service';
 	styleUrls: ['./my-jobs-statistics.component.scss'],
 })
 export class MyJobsStatisticsComponent implements OnInit {
-	statistics: StatisticsItem[] = [];
-
-	constructor(private jobsService: JobsService) {}
+	statistics: any = [];
+	currentUserLanguage = '';
+	
+	constructor(private jobsService: JobsService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.getStatistics();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getStatistics(): void {
