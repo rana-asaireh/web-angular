@@ -41,6 +41,7 @@ export class CandidateSearchV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.numberOfCardsToShow = +(params.get('candidatesNumber') || LIMIT_10);
 			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
 	}
@@ -88,13 +89,5 @@ export class CandidateSearchV2Component implements OnInit {
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
-	}
-
-	setCardsLimits(limit: number): void {
-		if (limit > LIMIT_10) {
-			this.paginationService.pagination.page = 1;
-		}
-		this.numberOfCardsToShow = limit;
-		this.loadCandidates(true);
 	}
 }

@@ -3,7 +3,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
@@ -73,9 +73,15 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		private router: Router,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
+			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
+			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
+		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 			this.websiteSettings = settings;
@@ -105,6 +111,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 			selectedNumber = LIMIT_10;
 		}
 		this.numberOfSelectedCards = selectedNumber;
-		this.cardLimitUpdated.emit(selectedNumber);
+		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });
+		//this.cardLimitUpdated.emit(selectedNumber);
 	}
 }
