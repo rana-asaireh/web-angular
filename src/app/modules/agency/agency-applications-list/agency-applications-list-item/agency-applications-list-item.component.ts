@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Applicant } from '@shared/models/applicant';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list-item',
@@ -13,14 +14,18 @@ export class AgencyApplicationsListItemComponent implements OnInit {
 	@Input() isSharedApplication = false;
 	isInOnboardingStage = false;
 	currentStageName = '';
+	LANGAUGE = '';
 
-	constructor(private router: Router) {}
+	constructor(private router: Router, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.LANGAUGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isInOnboardingStage = this.applicant.current_stage.actions.some(
 			action => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
-		this.currentStageName = this.applicant.current_stage.stage.name;
+		this.currentStageName =
+			this.applicant.current_stage.stage?.translations?.[this.LANGAUGE].name ||
+			this.applicant.current_stage.stage?.name;
 	}
 
 	moveToApplication(): void {

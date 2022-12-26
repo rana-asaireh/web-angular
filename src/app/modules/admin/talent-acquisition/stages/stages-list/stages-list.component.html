@@ -2,6 +2,7 @@
 	<div
 		class="m-2 overflow-x-hidden"
 		[ngClass]="activeStage.name === stage.name ? 'active-stage' : ''"
+		[ngbTooltip]="stage?.translations?.[CURRENT_LANGUAGE]?.name || (stage.name | translate)"
 		*ngFor="let stage of stagesList"
 	>
 		<div [ngClass]="getStageHeadClass(stage.fixed_name || '')" class="stage-head float-right"></div>
@@ -14,12 +15,14 @@
 				{{ stage.applications_count }}
 			</span>
 			<span
-				class="text-capitalize"
+				class="text-capitalize text-truncate stage-name px-2"
 				[ngClass]="{
 					'font-weight-bold': activeStage.name === stage.name,
 					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
 				}"
-				>{{ stage.name }}</span
+			>
+				<!--we do this condition to handle [Object Object issue]-->
+				{{ stage?.translations ? stage.translations?.[CURRENT_LANGUAGE]?.name : stage.fixed_name === APPLICATION_STAGES.APPLICATION ? (stage.name | translate) : stage.name }}</span
 			>
 		</button>
 	</div>

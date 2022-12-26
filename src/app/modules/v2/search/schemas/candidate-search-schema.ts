@@ -1,3 +1,4 @@
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -66,7 +67,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -120,6 +121,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 				key: 'current_job_type',
 				label: 'current_job_type',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					hideTopLabel: true,
+				},
+				key: 'candidate_type',
+				label: 'candidate_type',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
@@ -195,7 +207,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
 				key: 'grading_system',
 				label: 'grading_system',
 				options: [
@@ -223,31 +235,11 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
-		] as DynamicInput[],
-	},
-
-	{
-		key: 'grade',
-		label: 'Grade',
-		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
-				key: 'education_grade_from',
-				label: 'education_grade_from',
-				placeholder: 'fields_list.education_grade_from',
-				validations: { isFloat: true },
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				answer: [],
-			},
-			{
-				config: { hideTopLabel: true },
-				key: 'education_grade_to',
-				label: 'education_grade_to',
-				placeholder: 'fields_list.education_grade_to',
-				validations: { isFloat: true },
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				config: { min: 0, max: 100, hideTopLabel: true },
+				key: 'education_grade',
+				label: 'education_grading_system_range',
+				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -440,7 +432,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 				filterConfig: {
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -459,7 +451,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -472,7 +464,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -485,7 +477,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -499,7 +491,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -513,7 +505,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -525,11 +517,11 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -548,7 +540,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -566,7 +558,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -578,7 +570,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],
@@ -599,7 +591,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -614,7 +606,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database', 'performance_measurement_enabled'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 		] as DynamicInput[],

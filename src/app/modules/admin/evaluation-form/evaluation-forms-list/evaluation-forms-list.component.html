@@ -32,12 +32,7 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar
-				class="mr-1"
-				[isLoading]="false"
-				(formSubmitted)="submitSearch($event)"
-				[filter]="searchQuery.status"
-			></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [isLoading]="false" [filter]="searchQuery.status"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
 				label="settings.admin.users.create_new"
@@ -52,7 +47,7 @@
 		<hyr-list-card
 			class="p-1 w-100 d-block"
 			*ngFor="let form of forms.docs; index as i"
-			[label]="form.name"
+			[label]="form.translations ? form.translations[translateService.currentLang.toUpperCase()].name : form.name"
 			[id]="form._id"
 			(delete)="deleteModal(form)"
 			(edit)="onEdit(form._id)"
@@ -67,9 +62,9 @@
 		*ngIf="forms.docs && forms.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

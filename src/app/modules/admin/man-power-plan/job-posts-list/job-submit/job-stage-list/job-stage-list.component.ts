@@ -86,7 +86,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 					this.form.patchValue({
 						[this.stagesTemplate.key]: templates.docs[0]._id,
 					});
-					this.stageTemplateChanged();
+					this.stageTemplateChanged(false);
 				}
 			}
 		});
@@ -96,10 +96,29 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		this.isCopy = this.router.url.includes('requisition_type');
 		if (changes.stageTemplate?.currentValue) {
 			this.loadStages(this.stageTemplate || '');
+			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
+			if (!stageTemplateExists) {
+				this.stagesBuilderService
+					.getTemplateById(this.stageTemplate || '')
+					.subscribe((stageTemplateDoc: StageTemplate) => {
+						if (this.stagesTemplate) {
+							this.stagesTemplate = {
+								...this.stagesTemplate,
+								options: [
+									{
+										_id: stageTemplateDoc._id || '',
+										option: stageTemplateDoc.name || '',
+									},
+									...(this.stagesTemplate?.options || []),
+								],
+							};
+						}
+					});
+			}
 		}
 		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
 			if (this.stageTemplateEnabled) {
-				this.stageTemplateChanged();
+				this.stageTemplateChanged(false);
 			} else {
 				this.initializeStageListAndStagesDropdown(this.isCopy);
 			}
@@ -175,9 +194,9 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		this.stageTemplateSearch(event.event);
 	}
 
-	stageTemplateChanged(): void {
+	stageTemplateChanged(clearClone = true): void {
 		if (this.form.value.stage_template) {
-			this.loadStages(this.form.value.stage_template, true);
+			this.loadStages(this.form.value.stage_template, clearClone);
 		}
 	}
 

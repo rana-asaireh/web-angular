@@ -130,3 +130,10 @@ export interface SharedWith {
 	at: Date;
 	_id: string;
 }
+
+export interface JobPostList {
+	docs: JobPost[];
+	page: number;
+	totalDocs: number;
+	limit: number;
+}

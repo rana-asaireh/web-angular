@@ -17,7 +17,7 @@
 			<hyr-back
 				class="mt-3 mt-md-0"
 				[url]="{
-					link: selectedStageInUrl ? undefined : 'admin/man-power-plan?selected-tab=published_jobs'
+					link: selectedStageInUrl ? undefined : 'admin/man-power-plan/published-jobs'
 				}"
 			></hyr-back>
 		</div>
@@ -80,10 +80,11 @@
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
 			[defaultCurrency]="defaultCurrency"
-			(reloadApplication)="getApplicantsList(jobId, activeStage._id, filtersV2Service.pagination.page)"
+			(reloadApplication)="getApplicantsList(jobId, activeStage._id, paginationService.pagination.page)"
 			(candidateMovedToNextStage)="candidateMovedToNextStage()"
 			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"
+			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 		<hyr-no-results-found
@@ -100,9 +101,9 @@
 			<hyr-pagination
 				class="d-flex align-items-end justify-content-end flex-fill"
 				(valueChange)="changePage($event)"
-				[page]="filtersV2Service.pagination.page"
-				[collectionSize]="filtersV2Service.pagination.collectionSize"
-				[pageSize]="filtersV2Service.pagination.pageSize"
+				[page]="paginationService.pagination.page"
+				[collectionSize]="paginationService.pagination.collectionSize"
+				[pageSize]="paginationService.pagination.pageSize"
 				[maxSize]="5"
 			></hyr-pagination>
 		</div>

@@ -189,6 +189,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	hiringManagersFormGroup = new FormGroup({});
 	filteredHiringManagers: { [key: string]: string } = {};
 	filterByOrg = false;
+	disableHiringManagersAndApprovers = false;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -320,6 +321,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getSkillList();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.filterByOrg = websiteSettings?.filter_by_org;
+			this.disableHiringManagersAndApprovers = websiteSettings?.connect_org_structure_with_job_template;
 		});
 	}
 
@@ -576,6 +578,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				]).subscribe(([adminsList, hiringManagersList, recruitersList]) => {
 					this.hiringManagerInputs = [];
 					this.approverInputs = [];
+					this.resetHiringManagersAndApproversFormGroup();
 					this.hiringManagers = this.convertAdminsListToOptions(hiringManagersList?.docs);
 					const recruiters: Option[] = this.convertAdminsListToOptions(recruitersList?.docs);
 					const approvers: Option[] = this.convertAdminsListToOptions(adminsList?.docs);
@@ -617,9 +620,17 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelSchemas = [];
 				this.hiringManagerInputs = [];
 				this.approverInputs = [];
+				this.resetHiringManagersAndApproversFormGroup();
 				subscriber.next();
 			}
 		});
+	}
+
+	resetHiringManagersAndApproversFormGroup(): void {
+		this.hiringManagersFormGroup = new FormGroup({});
+		this.formGroup.setControl('hiring_managers', this.hiringManagersFormGroup);
+		this.approversFormGroup = new FormGroup({});
+		this.formGroup.setControl('approvers', this.approversFormGroup);
 	}
 
 	onOrgStructureLevelUnitRemoved(index: number): void {
@@ -634,7 +645,64 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
-		this.orgStructureLevelUnitSelectedObservable(level, firstCall).subscribe(() => {});
+		this.orgStructureLevelUnitSelectedObservable(level, firstCall).subscribe(() => {
+			if (!firstCall) {
+				const selectedUnitId = this.orgStructureLevelControlLevels.get(level._id)?.value;
+				const selectedUnit = (level.units as Array<Unit>).find(unit => {
+					return unit._id === selectedUnitId;
+				});
+				if (selectedUnit) {
+					const hiringManagerInputIndex = this.hiringManagerInputs.findIndex(
+						input => input.key === level._id,
+					);
+					if (hiringManagerInputIndex !== -1) {
+						this.hiringManagerInputs[hiringManagerInputIndex] = {
+							...this.hiringManagerInputs[hiringManagerInputIndex],
+							config: {
+								...this.hiringManagerInputs[hiringManagerInputIndex].config,
+								currentOption: selectedUnit.hiring_managers?.map(
+									(hiringManager: Admin, index: number) => {
+										return {
+											id: index,
+											key: hiringManager._id,
+											value: hiringManager.full_name,
+										};
+									},
+								),
+							},
+						};
+						this.approverInputs[hiringManagerInputIndex] = {
+							...this.approverInputs[hiringManagerInputIndex],
+							config: {
+								...this.approverInputs[hiringManagerInputIndex].config,
+								currentOption: selectedUnit.approvers?.map((approver: Admin, index: number) => {
+									return {
+										id: index,
+										key: approver._id,
+										value: approver.full_name,
+									};
+								}),
+							},
+						};
+						this.ref.detectChanges();
+						this.hiringManagersFormGroup.patchValue({
+							[this.hiringManagerInputs[hiringManagerInputIndex].key]: selectedUnit.hiring_managers?.map(
+								(hiringManager: Admin) => hiringManager._id,
+							),
+						});
+						this.approversFormGroup.patchValue({
+							[this.approverInputs[hiringManagerInputIndex].key]: selectedUnit.approvers?.map(
+								(approver: Admin) => approver._id,
+							),
+						});
+					}
+				} else {
+					const inputIndex = this.hiringManagerInputs.findIndex(input => input.key === level._id);
+					this.hiringManagersFormGroup.get(this.hiringManagerInputs[inputIndex]?.key)?.reset();
+					this.approversFormGroup.get(this.approverInputs[inputIndex]?.key)?.reset();
+				}
+			}
+		});
 	}
 
 	orgStructureLevelUnitSelectedObservable(level: Level, firstCall?: boolean): Observable<void> {

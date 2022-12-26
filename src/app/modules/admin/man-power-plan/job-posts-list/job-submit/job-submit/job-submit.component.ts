@@ -27,6 +27,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -73,6 +74,7 @@ export class JobSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private modalService: NgbModal,
+		private paginationService: PaginationService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -165,13 +167,6 @@ export class JobSubmitComponent implements OnInit {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (!this.allNominatedCandidatesCVsUploaded()) {
-				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				return;
-			}
 			const formData = this.form.getRawValue();
 			if (extraData?.comment) {
 				formData.comment = extraData.comment;
@@ -374,7 +369,12 @@ export class JobSubmitComponent implements OnInit {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/man-power-plan']);
+							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+								queryParams: {
+									...this.activatedRoute.snapshot.queryParams,
+									page: this.paginationService.getSelectedPage(),
+								},
+							});
 						}, REDIRECT_AFTER_TIME);
 					});
 			} else if (this.isPublish) {
@@ -389,13 +389,23 @@ export class JobSubmitComponent implements OnInit {
 					);
 
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
+						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: this.paginationService.getSelectedPage(),
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				});
 			} else {
 				resolve({});
 				setTimeout(() => {
-					this.router.navigate(['/admin/man-power-plan']);
+					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+						queryParams: {
+							...this.activatedRoute.snapshot.queryParams,
+							page: this.paginationService.getSelectedPage(),
+						},
+					});
 				}, REDIRECT_AFTER_TIME);
 			}
 		});

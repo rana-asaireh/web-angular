@@ -4,13 +4,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { AgencyEmployee, AgencyEmployeeFilter, PaginatedEmployeesResponse } from '@shared/models/agency.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute } from '@angular/router';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-agency-employees',
@@ -20,7 +20,6 @@ import { ActivatedRoute } from '@angular/router';
 export class AgencyEmployeesComponent implements OnInit {
 	agencyId = '';
 	employees: Partial<PaginatedEmployeesResponse> = { docs: [], limit: 10 };
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: AgencyEmployeeFilter = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -33,40 +32,33 @@ export class AgencyEmployeesComponent implements OnInit {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.loadEmployees();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.searchQuery = { status: queryParams?.filter, query: queryParams?.query || '' };
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadEmployees();
+		});
 	}
 
 	loadEmployees(): void {
 		this.searchQuery.parent = this.agencyId;
-		this.searchQuery.page = this.pagination.page;
+		this.searchQuery.page = this.paginationService.pagination.page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
-			this.setPagination(data.page, data.docs.length, data.limit);
+			this.paginationService.setPagination(data.page, data.docs.length, data.limit);
 		});
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-		this.pagination.page = 1;
-		this.loadEmployees();
-	}
-
 	changePage(page: number): void {
-		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadEmployees();
-	}
-
-	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {

@@ -20,6 +20,7 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -119,6 +120,7 @@ export class UserDetailComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
+		private paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -254,7 +256,12 @@ export class UserDetailComponent implements OnInit {
 							this.translateService.instant('settings.admin.users.create.user_created_success'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.router.navigate(['/admin/users']);
+						this.router.navigate(['/admin/users'], {
+							queryParams: {
+								...this.route.snapshot.queryParams,
+								page: this.paginationService.getSelectedPage(),
+							},
+						});
 					},
 					() => {
 						this.loading = false;
@@ -268,7 +275,12 @@ export class UserDetailComponent implements OnInit {
 							this.translateService.instant('settings.admin.users.create.user_updated_success'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.router.navigate(['/admin/users']);
+						this.router.navigate(['/admin/users'], {
+							queryParams: {
+								...this.route.snapshot.queryParams,
+								page: this.paginationService.getSelectedPage(),
+							},
+						});
 						this.loading = false;
 						this.setUserData(result);
 					},

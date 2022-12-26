@@ -15,10 +15,11 @@
 			[applicantData]="applicantData"
 			[jobDetails]="applicantData.job_post"
 			[defaultCurrency]="defaultCurrency"
-			(reloadApplication)="getApplicantsList(filtersV2Service.pagination.page)"
+			(reloadApplication)="getApplicantsList(paginationService.pagination.page)"
 			[openApplicationDetails]="false"
 			[hideTags]="true"
 			[showJobTitle]="true"
+			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 		<hyr-no-results-found
@@ -29,9 +30,9 @@
 			*ngIf="applicantsList && applicantsList.totalPages > 1"
 			class="d-flex align-items-end justify-content-end flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="filtersV2Service.pagination.page"
-			[collectionSize]="filtersV2Service.pagination.collectionSize"
-			[pageSize]="filtersV2Service.pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>

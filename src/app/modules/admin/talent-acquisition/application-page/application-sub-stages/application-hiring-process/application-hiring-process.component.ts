@@ -106,6 +106,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	activeAssessment?: AssessmentSubmission;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
+	cuurentLanguage = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -137,6 +138,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			this.previousStage = this.getPreviousStage(this.application, this.stages);
@@ -146,7 +148,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView = currentStage;
 			}
 			this.canShowAddSurveysButton();
-
 			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
@@ -491,30 +492,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return null;
 	}
 
-	checkStageToViewActionVisible(action: string, stage: Stage): boolean {
-		if (
-			!!stage?.actions?.find((act: StageAction) => act.name === action) ||
-			stage.fixed_name?.toLowerCase() === action.toLowerCase() ||
-			stage.name?.toLowerCase() === action.toLowerCase()
-		) {
-			return (
-				this.isCurrentUseAJobPostRecruiter() ||
-				this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
-				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
-					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
-			);
-		}
-		return false;
-	}
-
 	checkActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
 		if (this.editableMode) {
-			if (
-				!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
-				currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase() ||
-				currentStage.stage.name?.toLowerCase() === action.toLowerCase()
-			) {
+			if (!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action)) {
 				return (
 					this.isCurrentUseAJobPostRecruiter() ||
 					this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
@@ -537,6 +518,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
+		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
 	}
@@ -759,7 +741,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	openMoveToUnsuccessfulModal(): void {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 		modalReference.componentInstance.enableNotifyCandidate = true;
-		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
+		modalReference.componentInstance.stage =
+			this.unsuccessfulStage?.translations?.[this.cuurentLanguage].name || this.unsuccessfulStage?.name;
 		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
 		modalReference.result.then(
 			(rejectionReason: {

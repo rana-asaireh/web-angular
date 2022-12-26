@@ -3,14 +3,21 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { CONTROLLER_TYPES, EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	CONTROLLER_TYPES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	SLIDER_INITIAL_VALUES,
+} from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -43,13 +50,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	formGroup: FormGroup = new FormGroup({});
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
-	INPUTS_TYPE_MULTIPLE_CHOICES = INPUT_BUILDER_TYPES.MULTIPLE_CHOICES;
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
+	defaultGradingSystem = '100';
 
 	constructor(
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
@@ -66,7 +74,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.filtersV2Service.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 	}
 
 	formatFilter(): void {
@@ -94,6 +102,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 					filterInput.isShowMore = false;
 					filterInput.keyReference = Math.random();
+				}
+				if (filterInput?.config?.relatedRangeFilterKey) {
+					this.updateRelatedSliderFilter(filter, filterInput.config.relatedRangeFilterKey, filterInput);
+				}
+				/*for resitting affected filters on case of hide condition*/
+				if (!filterInput.answer?.length && filterInput?.filterConfig?.affectedFiltersToReset?.length) {
+					filterInput?.filterConfig?.affectedFiltersToReset.forEach(filterKey => {
+						this.filtersV2Service.deleteQueryParameterFromCurrentRoute(filterKey);
+					});
 				}
 			});
 		});
@@ -225,5 +242,38 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			};
 		});
 		filterInput.keyReference = Math.random();
+	}
+
+	updateRelatedSliderFilter(filter: FiltersSchema, filterRangeKey: string, filterInput: DynamicInput): void {
+		// to get affected filter section
+		const affectedFilterSection = filter.filter_inputs?.find(section => section.key === filterRangeKey);
+		const filterAnswer = filterInput.answer;
+
+		if (filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
+			affectedFilterSection.config.max = Number(filterAnswer[filterAnswer.length - 1]);
+			filterInput.answer = [filterAnswer?.[filterAnswer?.length - 1]];
+		} else if (!filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
+			affectedFilterSection.config.max = 100;
+		}
+		//for change url param if new range have been selected
+		const routeParam = this.route.snapshot.queryParams;
+		if (
+			filterAnswer?.[filterAnswer.length - 1] &&
+			filterAnswer?.[filterAnswer.length - 1] !== this.defaultGradingSystem &&
+			(routeParam[affectedFilterSection?.key + '_from'] || routeParam[affectedFilterSection?.key + '_to'])
+		) {
+			// give the new min/max values on url depened on affecting field value
+			this.filtersV2Service.submitSearch({
+				key: '',
+				value: {
+					[affectedFilterSection?.key + '_from']: SLIDER_INITIAL_VALUES.MIN,
+					[affectedFilterSection?.key + '_to']: affectedFilterSection?.config?.max,
+				},
+				type: this.filtersV2Service.queryKeyTypes.RANGE,
+			});
+		}
+		if (filterAnswer) {
+			this.defaultGradingSystem = filterAnswer[0];
+		}
 	}
 }
