@@ -40,7 +40,7 @@
 			type="text"
 			class="form-control"
 			id="candidateNationality"
-			[value]="jobSeeker.nationality.job_post"
+			[value]="jobSeeker.nationality?.translations?.[currentUserLanguage]?.job_post"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseekerAge">
