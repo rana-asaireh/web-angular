@@ -1144,6 +1144,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "officer" : "Officer",
         "candidate_approve_tooltip": "Available when the document is available for job seeker only",
         "officers": "Officers",
         "onboarding_officer": "Onboarding officer",

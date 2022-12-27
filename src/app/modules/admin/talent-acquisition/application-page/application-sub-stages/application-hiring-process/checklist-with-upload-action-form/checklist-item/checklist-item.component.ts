@@ -169,6 +169,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getInchargePendingMessage(): string {
+		const inchargeTranslation = this.item.incharge.map(incharge =>
+			this.translateService.instant(`settings.stages_builder.${incharge.toLowerCase()}`),
+		);
 		const separator = ` ${this.translateService.instant('talent_acquisition.or')} `;
 		const inchargeOfficers =
 			this.currentCategory?.check_list?.find(list => list?._id === this.item?._id)?.incharge_officers || [];
@@ -176,7 +179,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (message) {
 			message += ', ' + this.translateService.instant('talent_acquisition.with_roles');
 		}
-		message += ': ' + this.item.incharge.join(separator);
+		message += ': ' + inchargeTranslation.join(separator);
 		return message;
 	}
 
@@ -525,7 +528,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (role === IN_CHARGE.OFFICER) {
 			return this.item?.incharge_officers?.map(officer => officer.full_name).join(', ') || role;
 		}
-		return role;
+		if (!role) {
+			return role;
+		}
+		return this.translateService.instant(
+			`settings.stages_builder.${this.inchargeSortedByPriority[this.lastAction ? 1 : 0]?.toLowerCase()}`,
+		);
 	}
 
 	canApproveReject(): boolean {
