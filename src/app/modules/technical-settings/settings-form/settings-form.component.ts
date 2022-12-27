@@ -205,6 +205,18 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	enableClickingOnNumberOfApplication: DynamicInput = {
+		key: 'show_applications_by_hiring_manager',
+		label: 'technical_settings.can_click_on_number_of_application',
+		value: true,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	preventApplyForMoreThanOneJob = new Checkbox({
 		key: 'prevent_candidate_from_apply_more_than_job',
 		label: 'technical_settings.prevent_apply_for_more_than_one_job',
@@ -814,6 +826,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.job_seeker_can_update_joining_date = websiteSettings.job_seeker_can_update_joining_date;
+			formValue.show_applications_by_hiring_manager = websiteSettings.show_applications_by_hiring_manager;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
 			formValue.prevent_candidate_from_apply_more_than_job =
 				websiteSettings.prevent_candidate_from_apply_more_than_job;
@@ -1018,6 +1031,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_current_process_stage:
 					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
 				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
+				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
