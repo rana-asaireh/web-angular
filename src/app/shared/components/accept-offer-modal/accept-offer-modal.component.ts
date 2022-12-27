@@ -89,7 +89,7 @@ export class AcceptOfferModalComponent implements OnInit {
 						!this.isJoiningDateRequired))) &&
 			this.formGroup.valid
 		) {
-			if (!isNotNullable(this.formGroup.value?.reason)) {
+			if (!isNotNullable(this.formGroup.value?.reason) && this.isApproveReasonRequired) {
 				this.toastService.show(this.translateService.instant('job_seeker.reason_is_required'), {
 					classname: 'bg-danger text-light',
 				});
