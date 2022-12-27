@@ -105,7 +105,10 @@ export class FoldersComponent implements OnInit {
 		this.openCreateNewFolder();
 	}
 
-	openCreateNewFolder(): void {
+	openCreateNewFolder(createClicked?: boolean): void {
+		if (createClicked) {
+			this.form.controls.folderName.setValue('');
+		}
 		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
 	}
 
