@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { Pagination } from '@shared/models/pagination.model';
 import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -10,8 +9,11 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+
 @Component({
 	selector: 'hyr-salary-range',
 	templateUrl: './salary-range.component.html',
@@ -23,9 +25,10 @@ export class SalaryRangeComponent implements OnInit {
 	salaryRangesList: SalaryRangesList | null = null;
 	loading = false;
 	levels: SalaryScaleLevel[] = [];
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
+		rangeFrom: 0,
+		rangeTo: 0,
 	};
 	noResultsFound = false;
 	defaultCurrency = '';
@@ -38,12 +41,18 @@ export class SalaryRangeComponent implements OnInit {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateFieldService: TranslateFieldService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.defaultCurrency = settings.default_currency;
+			this.defaultCurrency = settings?.default_currency;
+			this.getSalaryScaleLevels();
 		});
+	}
+
+	getSalaryScaleLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
 			this.levels = result;
 			this.columns = result.map(level => {
@@ -59,8 +68,18 @@ export class SalaryRangeComponent implements OnInit {
 			this.columns.push({
 				label: this.translateService.instant('settings.internal_benchmarking.action'),
 			});
+			this.route.queryParamMap.subscribe((params: ParamMap) => {
+				// read selected filter or search query from url if exist
+				const queryParams = this.route.snapshot.queryParams;
+				this.searchQuery = {
+					name: queryParams?.query || '',
+					rangeFrom: queryParams?.rangeFrom,
+					rangeTo: queryParams?.rangeTo,
+				};
 
-			this.loadSalaryRanges();
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.loadSalaryRanges();
+			});
 		});
 	}
 
@@ -69,7 +88,7 @@ export class SalaryRangeComponent implements OnInit {
 		this.loading = true;
 		this.salaryRangeService
 			.getSalaryRanges({
-				page: this.pagination.page,
+				page: this.paginationService.pagination.page,
 				name: this.searchQuery.name,
 				rangeFrom: this.searchQuery.rangeFrom,
 				rangeTo: this.searchQuery.rangeTo,
@@ -81,7 +100,7 @@ export class SalaryRangeComponent implements OnInit {
 					this.rows = this.salaryRangesList.docs.map((salaryRange: SalaryRange) => {
 						return this.buildRow(salaryRange);
 					});
-					this.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
+					this.paginationService.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
 					if (salaryRanges.docs.length === 0) {
 						this.noResultsFound = true;
 					}
@@ -181,23 +200,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadSalaryRanges();
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
-	submitSearch({ query, rangeFrom, rangeTo }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.rangeFrom = rangeFrom;
-		this.searchQuery.rangeTo = rangeTo;
-		this.pagination.page = 1;
-		this.loadSalaryRanges();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

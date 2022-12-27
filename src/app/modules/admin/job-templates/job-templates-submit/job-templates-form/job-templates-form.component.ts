@@ -578,6 +578,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				]).subscribe(([adminsList, hiringManagersList, recruitersList]) => {
 					this.hiringManagerInputs = [];
 					this.approverInputs = [];
+					this.resetHiringManagersAndApproversFormGroup();
 					this.hiringManagers = this.convertAdminsListToOptions(hiringManagersList?.docs);
 					const recruiters: Option[] = this.convertAdminsListToOptions(recruitersList?.docs);
 					const approvers: Option[] = this.convertAdminsListToOptions(adminsList?.docs);
@@ -619,9 +620,17 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelSchemas = [];
 				this.hiringManagerInputs = [];
 				this.approverInputs = [];
+				this.resetHiringManagersAndApproversFormGroup();
 				subscriber.next();
 			}
 		});
+	}
+
+	resetHiringManagersAndApproversFormGroup(): void {
+		this.hiringManagersFormGroup = new FormGroup({});
+		this.formGroup.setControl('hiring_managers', this.hiringManagersFormGroup);
+		this.approversFormGroup = new FormGroup({});
+		this.formGroup.setControl('approvers', this.approversFormGroup);
 	}
 
 	onOrgStructureLevelUnitRemoved(index: number): void {
@@ -687,6 +696,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							),
 						});
 					}
+				} else {
+					const inputIndex = this.hiringManagerInputs.findIndex(input => input.key === level._id);
+					this.hiringManagersFormGroup.get(this.hiringManagerInputs[inputIndex]?.key)?.reset();
+					this.approversFormGroup.get(this.approverInputs[inputIndex]?.key)?.reset();
 				}
 			}
 		});

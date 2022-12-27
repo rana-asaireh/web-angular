@@ -1,14 +1,15 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Stage } from '@shared/models/stages.model';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-stages-list',
 	templateUrl: './stages-list.component.html',
 	styleUrls: ['./stages-list.component.scss'],
 })
-export class StagesListComponent implements OnInit {
-	constructor() {}
+export class StagesListComponent {
+	constructor(private currentUserService: CurrentUserService) {}
 
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
@@ -29,8 +30,7 @@ export class StagesListComponent implements OnInit {
 	@Output() stageSelected = new EventEmitter();
 
 	APPLICATION_STAGES = APPLICATION_STAGES;
-
-	ngOnInit(): void {}
+	CURRENT_LANGUAGE = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 
 	getStageHeadClass(stage: string = ''): string {
 		if (stage === APPLICATION_STAGES.JUNK) {

@@ -4,7 +4,7 @@
 			{{ 'assessment_builder.assessments' | translate }}
 		</h2>
 		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="filter.filter"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary"
 				label="assessment_builder.assessment.add_new"
@@ -35,9 +35,9 @@
 	<hyr-pagination
 		*ngIf="assessmentList && assessmentList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		[maxSize]="2"
 	></hyr-pagination>
