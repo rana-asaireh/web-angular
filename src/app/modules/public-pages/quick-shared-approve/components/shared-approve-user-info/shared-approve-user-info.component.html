@@ -55,7 +55,7 @@
 			class="form-control"
 			id="candidateGender"
 			placeholder="Enter"
-			[value]="jobSeeker.gender.translations?.[currentUserLanguage].job_post ? jobSeeker.gender.translations?.[currentUserLanguage].job_post : jobSeeker.gender.job_post"
+			[value]="jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_post ? jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_post : jobSeeker?.gender?.job_post"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.highest_education">
@@ -65,7 +65,7 @@
 			type="text"
 			class="form-control"
 			id="candidateEmail"
-			[value]="jobSeeker.highest_education?.translations?.[currentUserLanguage].job_post ? jobSeeker.highest_education?.translations?.[currentUserLanguage].job_post : jobSeeker.highest_education?.job_post"
+			[value]="jobSeeker?.highest_education?.translations?.[currentUserLanguage]?.job_post ? jobSeeker?.highest_education?.translations?.[currentUserLanguage]?.job_post : jobSeeker?.highest_education?.job_post"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.education_information[0]?.field_of_study">
@@ -75,7 +75,7 @@
 			type="text"
 			class="form-control"
 			id="candidateEducation"
-			[value]="jobSeeker.education_information[0]?.field_of_study?.translations?.[currentUserLanguage].job_seeker ? jobSeeker.education_information[0]?.field_of_study?.translations?.[currentUserLanguage].job_seeker : jobSeeker.education_information[0]?.field_of_study?.job_seeker"
+			[value]="jobSeeker.education_information[0]?.field_of_study?.translations?.[currentUserLanguage]?.job_seeker ? jobSeeker.education_information[0]?.field_of_study?.translations?.[currentUserLanguage]?.job_seeker : jobSeeker.education_information[0]?.field_of_study?.job_seeker"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.education_information[0]?.grade">
