@@ -18,7 +18,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() showActions = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLast!: boolean;
-
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
 
 	constructor(private modalService: NgbModal) {}

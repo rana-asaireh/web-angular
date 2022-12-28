@@ -24,7 +24,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
 	actions!: { key: string; label: string; icon: string }[];
 	// TODO: handel Update action
-	nominatedCandidateactionsCall = {
+	nominatedCandidateActions = {
 		[NOMINATED_CANDIDATE_ACTIONS.Apply]: () => this.openApplyToJobModal(),
 		[NOMINATED_CANDIDATE_ACTIONS.INVITE]: () => this.inviteNominatedCandidate(),
 		[NOMINATED_CANDIDATE_ACTIONS.VIEW_CV]: () => this.downloadCandidateCV(),
@@ -137,6 +137,6 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	}
 
 	performAction(action: { key: string }): void {
-		this.nominatedCandidateactionsCall[action.key]();
+		this.nominatedCandidateActions[action.key]();
 	}
 }
