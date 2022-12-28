@@ -31,12 +31,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
-
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
-
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-
 	status!: Status;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
@@ -50,10 +47,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	lastStage = '';
 	canSeeApplications = false;
 	lang!: string;
-
 	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
 	numberOfClosedVacanciesCardInfoSchema!: InfoSectionCard;
-
 	numberOfViewsCardInfoSchema!: InfoSectionCard;
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	ApplicationRatioCardInfoSchema!: InfoSectionCard;
@@ -80,38 +75,38 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 		this.numberOfVacanciesCardInfoSchema = {
 			label: 'man_power_plan.no_of_vacancies',
-			value: this.jobPost.basic_details.number_of_vacancies,
-			bgColor: 'bg-fade',
+			value: this.jobPost?.basic_details?.number_of_vacancies || 0,
+			isFade: true,
 		};
 		this.numberOfClosedVacanciesCardInfoSchema = {
 			label: 'man_power_plan.closed_vacancies',
 			value: this.jobPost?.closed_vacancies || 0,
-			bgColor: 'bg-fade',
+			isFade: true,
 		};
 
 		this.numberOfViewsCardInfoSchema = {
 			label: 'man_power_plan.no_of_views',
 			value: this.jobPost?.views || 0,
-			bgColor: 'bg-fade',
+			isFade: true,
 		};
 
 		this.numberOfApplicationsCardInfoSchema = {
 			label: 'man_power_plan.no_of_applications',
 			value: this.jobPost?.applicants_count || 0,
 			isActive: this.canSeeApplications,
-			bgColor: 'bg-fade',
+			isFade: !this.canSeeApplications,
 		};
 
 		this.ApplicationRatioCardInfoSchema = {
 			label: 'man_power_plan.application_ratio',
 			value: this.jobPost?.closed_vacancies || 0,
-			bgColor: 'bg-fade',
+			isFade: true,
 		};
 
 		this.numberOfDaysOpenCardInfoSchema = {
 			label: 'man_power_plan.no_of_days_open',
 			value: this.numberOfDaysOpen,
-			bgColor: 'bg-fade',
+			isFade: true,
 		};
 	}
 
@@ -282,15 +277,5 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.type = JOBS_TABS.PUBLISHED_JOBS;
 		modal.componentInstance.jobPost = jobPost;
 		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.result.then((result: { action: string; jobPost: JobPost; requestJob: boolean }) => {
-			if (result.action === 'update') {
-				this.jobPostUpdated();
-			} else if (result.action === 'editJob') {
-				this.openJobPostSubmit();
-			}
-			// else if (result?.action === 'openModal' && result.jobPost) {
-			// 	this.openDetails(result.jobPost);
-			// }
-		});
 	}
 }

@@ -14,6 +14,7 @@ export class InfoSectionCardComponent implements OnInit {
 		bgColor: 'bg-primary-100',
 		labelColor: 'text-color',
 		isActive: false,
+		isFade: false,
 	};
 
 	constructor() {}

@@ -7,4 +7,5 @@ export interface InfoSectionCard {
 	labelColor?: textColor;
 	bgColor?: string;
 	isActive?: boolean;
+	isFade?: boolean;
 }
