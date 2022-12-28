@@ -40,7 +40,7 @@
 			type="text"
 			class="form-control"
 			id="candidateNationality"
-			[value]="jobSeeker.nationality?.translations?.[currentUserLanguage]?.job_post"
+			[value]="jobSeeker.nationality?.translations?.[currentUserLanguage]?.job_seeker"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseekerAge">
@@ -55,7 +55,7 @@
 			class="form-control"
 			id="candidateGender"
 			placeholder="Enter"
-			[value]="jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_post ? jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_post : jobSeeker?.gender?.job_post"
+			[value]="jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_seeker ? jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_seeker : jobSeeker?.gender?.job_seeker"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.highest_education">
