@@ -44,6 +44,7 @@
         "hidden_fields": "Hidden Fields",
         "job_application": "Job Application",
         "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "can_click_on_number_of_application": "Enable show applications",
         "prevent_apply_for_more_than_one_job": "Prevent apply for more than active job",
         "nationalities": "nationalities",
         "nationality": "nationality",
