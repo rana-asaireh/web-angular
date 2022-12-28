@@ -108,6 +108,10 @@
 		left: 0;
 	}
 
+	.bg-fade {
+		background: linear-gradient(-90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
+	}
+
 	.justify-content-end {
 		justify-content: start !important;
 	}

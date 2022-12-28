@@ -131,7 +131,7 @@
         "no_of_applications": "عدد طلبات التوظيف",
         "no_of_vacancies": "عدد الوظائف الشاغرة",
         "closed_vacancies": "وظائف شاغرة مغلقة",
-        "no_of_days_open": "عدد أيام التقديم للتوظيفة",
+        "no_of_days_open": "عدد أيام التقديم للوظيفة",
         "vacancies": "الشواغر",
         "vacancy_details": "تفاصيل الوظيفة الشاغرة",
         "status": "الحالة",
@@ -264,6 +264,12 @@
         "total_budgeted_vacancies":"الوظائف الشاغرة في الميزانية",
         "vacancies_filled":"تم شغل الوظائف الشاغرة",
         "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
-        "stage_template": "قالب المراحل"
+        "stage_template": "قالب المراحل",
+        "relates_to":"متعلقة في",
+        "expires_on" :"تنتهي في",
+        "posted_on":"نشرت في",
+        "application_ratio":"معدل النموذج",
+        "vacancies_stats":"احصائيات الوظائف الشاغرة",
+        "jobs_Stats":"احصائيات الوظائف"
     }
 }

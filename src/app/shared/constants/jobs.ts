@@ -74,3 +74,10 @@ export const JOB_CURRENCY = {
 	JOB_POST_CURRENCY: 'JOB_POST',
 	SYSTEM_CURRENCY: 'SYSTEM',
 };
+
+export const NOMINATED_CANDIDATE_ACTIONS = {
+	INVITE: 'invite',
+	Apply: 'apply',
+	VIEW_CV: 'view_cv',
+	UPDATE: 'update',
+};

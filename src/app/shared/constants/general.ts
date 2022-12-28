@@ -154,3 +154,9 @@ export enum EXTERNAL_PAGES_CONSTANTS {
 	PASSWORD = 'password',
 	MULTIFACTOR = 'multi-factor code',
 }
+
+export const MODAL_TYPE = {
+	INFO: 'info',
+	DANGER: 'danger',
+	SUBMIT: 'submit',
+};
