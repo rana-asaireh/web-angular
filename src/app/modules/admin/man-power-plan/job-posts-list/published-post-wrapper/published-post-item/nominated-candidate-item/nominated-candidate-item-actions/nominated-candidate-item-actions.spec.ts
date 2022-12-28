@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { nominatedCandidateItemActionsComponent } from './nominated-candidate-item-actions.component';
+import { NominatedCandidateItemActionsComponent } from './nominated-candidate-item-actions.component';
 
-describe('nominatedCandidateItemActionsComponent', () => {
-	let component: nominatedCandidateItemActionsComponent;
-	let fixture: ComponentFixture<nominatedCandidateItemActionsComponent>;
+describe('NominatedCandidateItemActionsComponent', () => {
+	let component: NominatedCandidateItemActionsComponent;
+	let fixture: ComponentFixture<NominatedCandidateItemActionsComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [nominatedCandidateItemActionsComponent],
+			declarations: [NominatedCandidateItemActionsComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(nominatedCandidateItemActionsComponent);
+		fixture = TestBed.createComponent(NominatedCandidateItemActionsComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

@@ -17,21 +17,17 @@ import { JobPostListService } from '../../../../job-post-list.service';
 	templateUrl: './nominated-candidate-item-actions.component.html',
 	styleUrls: ['./nominated-candidate-item-actions.component.scss'],
 })
-export class nominatedCandidateItemActionsComponent implements OnInit {
+export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	@Input() jobPostId = '';
 	@Input() websiteSettings!: WebsiteSettings;
-
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
-
 	actions!: { key: string; label: string; icon: string }[];
-
 	// TODO: handel Update action
-	actionsCallObj = {
+	nominatedCandidateactionsCall = {
 		[NOMINATED_CANDIDATE_ACTIONS.Apply]: () => this.openApplyToJobModal(),
 		[NOMINATED_CANDIDATE_ACTIONS.INVITE]: () => this.inviteNominatedCandidate(),
 		[NOMINATED_CANDIDATE_ACTIONS.VIEW_CV]: () => this.downloadCandidateCV(),
-		[NOMINATED_CANDIDATE_ACTIONS.UPDATE]: () => this.update(),
 	};
 
 	constructor(
@@ -140,9 +136,7 @@ export class nominatedCandidateItemActionsComponent implements OnInit {
 			.finally();
 	}
 
-	update() {}
-
 	performAction(action: { key: string }): void {
-		this.actionsCallObj[action.key]();
+		this.nominatedCandidateactionsCall[action.key]();
 	}
 }

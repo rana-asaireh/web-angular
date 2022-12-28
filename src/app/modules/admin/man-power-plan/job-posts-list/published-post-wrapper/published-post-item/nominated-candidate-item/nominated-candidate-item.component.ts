@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { nominatedCandidateItemActionsComponent } from './nominated-candidate-item-actions/nominated-candidate-item-actions.component';
+import { NominatedCandidateItemActionsComponent } from './nominated-candidate-item-actions/nominated-candidate-item-actions.component';
 
 @Component({
 	selector: 'hyr-nominated-candidate-item',
@@ -49,7 +49,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 	}
 
 	openModal(): void {
-		const modal = this.modalService.open(nominatedCandidateItemActionsComponent, { size: 'sm' });
+		const modal = this.modalService.open(NominatedCandidateItemActionsComponent, { size: 'sm' });
 		modal.componentInstance.nominatedCandidate = this.nominatedCandidate;
 		modal.componentInstance.jobPostId = this.jobPostId;
 		modal.componentInstance.websiteSettings = this.websiteSettings;

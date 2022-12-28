@@ -1,7 +1,7 @@
 import { Component, ContentChild, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-
+import { MODAL_TYPE } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-modal-wrapper',
 	templateUrl: './modal-wrapper.component.html',
@@ -13,6 +13,7 @@ export class ModalWrapperComponent implements OnInit {
 	@Output() closeButtonClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	@ContentChild('buttonsTemplate') buttonsTemplateRef!: TemplateRef<any>;
+	MODAL_TYPE = MODAL_TYPE;
 
 	constructor(public activeModal: NgbActiveModal) {}
 

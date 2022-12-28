@@ -81,43 +81,36 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.numberOfVacanciesCardInfoSchema = {
 			label: 'man_power_plan.no_of_vacancies',
 			value: this.jobPost.basic_details.number_of_vacancies,
-			alignItems: 'align-items-start',
 			bgColor: 'bg-fade',
 		};
 		this.numberOfClosedVacanciesCardInfoSchema = {
 			label: 'man_power_plan.closed_vacancies',
 			value: this.jobPost?.closed_vacancies || 0,
-			alignItems: 'align-items-start',
 			bgColor: 'bg-fade',
 		};
 
 		this.numberOfViewsCardInfoSchema = {
 			label: 'man_power_plan.no_of_views',
 			value: this.jobPost?.views || 0,
-			alignItems: 'align-items-start',
 			bgColor: 'bg-fade',
 		};
 
 		this.numberOfApplicationsCardInfoSchema = {
 			label: 'man_power_plan.no_of_applications',
 			value: this.jobPost?.applicants_count || 0,
-			alignItems: 'align-items-start',
-			bgColor: this.canSeeApplications ? 'bg-primary' : 'bg-fade',
-			labelColor: this.canSeeApplications ? 'text-white' : 'text-color',
-			valueColor: this.canSeeApplications ? 'text-white' : 'text-color',
+			isActive: this.canSeeApplications,
+			bgColor: 'bg-fade',
 		};
 
 		this.ApplicationRatioCardInfoSchema = {
 			label: 'man_power_plan.application_ratio',
 			value: this.jobPost?.closed_vacancies || 0,
-			alignItems: 'align-items-start',
 			bgColor: 'bg-fade',
 		};
 
 		this.numberOfDaysOpenCardInfoSchema = {
 			label: 'man_power_plan.no_of_days_open',
 			value: this.numberOfDaysOpen,
-			alignItems: 'align-items-start',
 			bgColor: 'bg-fade',
 		};
 	}

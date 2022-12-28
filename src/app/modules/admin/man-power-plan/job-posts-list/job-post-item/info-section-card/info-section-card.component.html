@@ -1,15 +1,19 @@
 <div
-	class="d-flex flex-column justify-content-center card-container rounded-lg p-3 w-100 h-100"
-	[ngClass]="[cardInfoSchema.bgColor, cardInfoSchema.alignItems]"
+	class="d-flex flex-column align-items-cente justify-content-center card-container rounded-lg p-4 w-100 h-100"
+	[ngClass]="[cardInfoSchema.isActive ? 'bg-primary' : cardInfoSchema.bgColor]"
 >
 	<span
 		*ngIf="cardInfoSchema.value !== undefined && cardInfoSchema.value !== null"
 		class="font-weight-bolder pb-2 fs-18"
-		[ngClass]="[cardInfoSchema.valueColor]"
+		[ngClass]="[cardInfoSchema.isActive ? 'text-white' : cardInfoSchema.valueColor]"
 	>
 		{{ cardInfoSchema.value }}
 	</span>
-	<span class="fs-14" *ngIf="cardInfoSchema.label" [ngClass]="[cardInfoSchema.labelColor]">
+	<span
+		class="fs-14"
+		*ngIf="cardInfoSchema.label"
+		[ngClass]="[cardInfoSchema.isActive ? 'text-white' : cardInfoSchema.labelColor]"
+	>
 		{{ cardInfoSchema.label | translate }}
 	</span>
 </div>
