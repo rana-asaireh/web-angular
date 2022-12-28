@@ -5,7 +5,7 @@
 	<div *ngFor="let approverStatus of approversStatus; let i = index">
 		<div class="d-flex p-3 justify-content-between border-bottom">
 			<div>
-				<h2 class="fs-16 text-heading mb-0">{{ 'Approver ' + (i + 1) }}</h2>
+				<h2 class="fs-16 text-heading mb-0">{{ 'man_power_plan.approver' | translate }} {{ i + 1 }}</h2>
 				<span class="fs-14">{{ approverStatus.apprverName }}</span>
 			</div>
 			<div
@@ -14,7 +14,7 @@
 					'text-success': approverStatus.status === doneStatusTranslations
 				}"
 			>
-				{{ approverStatus.status }}
+				{{ 'others.' + approverStatus.status | translate }}
 			</div>
 		</div>
 	</div>
