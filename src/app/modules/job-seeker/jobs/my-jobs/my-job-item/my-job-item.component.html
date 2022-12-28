@@ -105,6 +105,7 @@
 					[jobItem]="jobItem"
 					[currentStage]="currentStage"
 					(offerUpdated)="offerUpdated.emit()"
+					[websiteSettings]="websiteSettings"
 				></hyr-my-job-offer-stage>
 			</div>
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
