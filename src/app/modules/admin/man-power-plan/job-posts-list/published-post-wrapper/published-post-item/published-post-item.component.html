@@ -106,9 +106,8 @@
 			<div class="text-body f-14">{{ 'man_power_plan.no_of_views' | translate }}</div>
 		</div>
 		<div
-			class="border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center {{
-				canSeeApplications ? 'cursor-pointer border-primary' : ''
-			}} rounded w-100"
+			[ngClass]="{ 'cursor-pointer border-primary': canSeeApplications }"
+			class="border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
 			[routerLink]="canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []"
 		>
 			<div [ngClass]="{ 'text-primary': canSeeApplications }" class="font-weight-bold fs-20">
