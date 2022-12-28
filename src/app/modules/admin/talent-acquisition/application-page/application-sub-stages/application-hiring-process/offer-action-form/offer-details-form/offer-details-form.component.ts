@@ -240,9 +240,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	getHiringManagers(): string {
 		let hiringManagersNames = '';
 		const orgUnits = this.jobPost?.basic_details?.org_structure_units;
-		const managers = this.jobPost?.basic_details?.hiring_managers;
+		const hiringManagers = this.jobPost?.basic_details?.hiring_managers;
 		const jobHiringManagersIds = orgUnits[orgUnits.length - 1].hiring_managers;
-		managers[managers.length - 1].admins.forEach(hiringManager => {
+		hiringManagers[hiringManagers.length - 1]?.admins?.forEach(hiringManager => {
 			if (jobHiringManagersIds.includes(hiringManager?._id)) {
 				hiringManagersNames += hiringManager?.full_name + ', ';
 			}
