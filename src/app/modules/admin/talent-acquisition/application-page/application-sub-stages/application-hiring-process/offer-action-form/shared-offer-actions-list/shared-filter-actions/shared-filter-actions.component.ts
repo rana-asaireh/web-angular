@@ -1,7 +1,7 @@
 import { Component, OnInit, EventEmitter, Output, Input, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -18,7 +18,7 @@ export class SharedFilterActionsComponent implements OnInit, AfterViewInit {
 	@Output() resetFilter = new EventEmitter();
 	@Input() isSharedProfile = false;
 	formGroup = new FormGroup({});
-	OfferStatus = OFFER_STATUS;
+	OfferStatus = SHARED_ITEM_STATUS;
 	dateFrom: DynamicInput = {
 		key: 'date_from',
 		type: INPUT_BUILDER_TYPES.DATE,
@@ -63,37 +63,26 @@ export class SharedFilterActionsComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.jobTitleList();
-		this.status.answer = [this.OfferStatus.PENDING + ''];
 	}
 
 	ngAfterViewInit(): void {
 		this.route.queryParams.subscribe(param => {
-			this.status.answer = param?.status || this.OfferStatus.PENDING;
-			if (this.jobTitle) {
-				this.jobTitle.answer = param?.job_title || '';
-			}
-			this.dateFrom.answer = param?.date_from || '';
-			this.dateTo.answer = param?.date_to || '';
 			if (this.formGroup.controls) {
 				if (param?.status) {
-					this.formGroup.controls.status.patchValue(param?.status);
-				} else {
-					this.formGroup.controls.status.patchValue(this.OfferStatus.PENDING + '');
+					this.formGroup.controls.status.patchValue(param?.status ? param?.status : this.OfferStatus.PENDING);
 				}
 				if (this.jobTitle && param?.job_title) {
-					this.formGroup.controls.job_title.patchValue(param?.job_title);
-				} else if (this.jobTitle && !param?.job_title) {
-					this.formGroup.controls.job_title.patchValue('');
+					this.formGroup.controls.job_title.patchValue(param?.job_title ? param?.job_title : '');
 				}
 				if (param?.date_from) {
-					this.formGroup.controls.date_from.patchValue(generateDateObject(param?.date_from));
-				} else {
-					this.formGroup.controls.date_from.patchValue('');
+					this.formGroup.controls.date_from.patchValue(
+						param?.date_from ? generateDateObject(param?.date_from) : '',
+					);
 				}
 				if (param?.date_to) {
-					this.formGroup.controls.date_to.patchValue(generateDateObject(param?.date_to));
-				} else {
-					this.formGroup.controls.date_to.patchValue('');
+					this.formGroup.controls.date_to.patchValue(
+						param?.date_to ? generateDateObject(param?.date_to) : '',
+					);
 				}
 			}
 		});

@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
@@ -27,8 +27,8 @@ export class SharedOfferActionsListComponent implements OnInit {
 	offerIdToBeAcceptedOrRejected = '';
 	isSuperAdmin = false;
 	formGroup = new FormGroup({});
-	OfferStatus = OFFER_STATUS;
-	param = { page: 1, status: 2 };
+	OfferStatus = SHARED_ITEM_STATUS;
+	param = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		public modalService: NgbModal,
@@ -42,19 +42,21 @@ export class SharedOfferActionsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.param = { page: 1, status: 2 };
+			this.param = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.param.page = this.paginationService.pagination.page;
-			const status = params.get('status') || '2';
+			const status = params.get('status') || SHARED_ITEM_STATUS.PENDING + '';
 			if (status) {
 				this.param.status = parseInt(status, 10);
 			}
-			const query = {
-				...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
-				...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
-				...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+			this.param = {
+				...this.param,
+				...{
+					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
+					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
+					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+				},
 			};
-			this.param = { ...this.param, ...query };
 			this.getSharedOffersList(this.param);
 		});
 		this.currentUserId = this.userService.getUserData().user._id;

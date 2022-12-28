@@ -5,7 +5,7 @@ import { SharedApplicationsList } from '@shared/models/shared-application.model'
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
@@ -22,7 +22,7 @@ export class SharedApplicationsListComponent implements OnInit {
 	sharedApplicationsList: SharedApplicationsList | null = null;
 	pagination: Pagination = getPaginationInitials();
 	evaluationFormLayoutContent = '';
-	params = { page: 1, status: 2 };
+	params = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -33,19 +33,21 @@ export class SharedApplicationsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.params = { page: 1, status: 2 };
+			this.params = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.params.page = this.paginationService.pagination.page;
-			const status = params.get('status') || '2';
+			const status = params.get('status') || SHARED_ITEM_STATUS.PENDING + '';
 			if (status) {
 				this.params.status = parseInt(status, 10);
 			}
-			const query = {
-				...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
-				...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
-				...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+			this.params = {
+				...this.params,
+				...{
+					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
+					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
+					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+				},
 			};
-			this.params = { ...this.params, ...query };
 			this.loadSharedApplications(this.params);
 		});
 		this.getActiveLayout();

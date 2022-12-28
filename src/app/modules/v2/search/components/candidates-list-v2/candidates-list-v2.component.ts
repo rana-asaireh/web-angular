@@ -112,6 +112,5 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		}
 		this.numberOfSelectedCards = selectedNumber;
 		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });
-		//this.cardLimitUpdated.emit(selectedNumber);
 	}
 }
