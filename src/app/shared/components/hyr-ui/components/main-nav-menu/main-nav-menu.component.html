@@ -8,7 +8,7 @@
 				'd-flex': activeSection && activeSection.children && activeSection.children.length
 			}"
 		></i>
-		<div class="menu-bar">
+		<div class="menu-bar position-sticky top-main-sidebar">
 			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none pl-0" [activeId]="activeSection?.id">
 				<ng-container *ngFor="let section of mainNavSections; index as i">
 					<li
@@ -53,6 +53,6 @@
 		<div class="d-inline d-sm-none p-1">
 			<hyr-button [curve]="true" type="btn-light" icon="ri-close-line" (clicked)="toggleSlider()"></hyr-button>
 		</div>
-		<div [ngbNavOutlet]="nav"></div>
+		<div class="position-sticky top-main-sidebar" [ngbNavOutlet]="nav"></div>
 	</div>
 </div>

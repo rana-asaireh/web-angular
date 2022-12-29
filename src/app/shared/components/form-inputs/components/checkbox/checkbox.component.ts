@@ -76,4 +76,7 @@ export class CheckboxComponent implements OnChanges {
 
 		this.inputChanged(e.target.value);
 	}
+	generateUniqueId(key: string): string {
+		return key + new Date();
+	}
 }

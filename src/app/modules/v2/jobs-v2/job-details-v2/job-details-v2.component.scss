@@ -24,42 +24,15 @@
 			height: 100%;
 		}
 	}
-	.extra-fields,
-	.basic-fields {
-		.field {
-			width: calc(50% - calc(8px / 2));
-		}
-	}
 	.benefit-item {
 		height: 140px;
-		max-width: 300px;
+		min-width: 246px;
 		width: 100%;
 	}
+}
 
-	@include mq($sm) {
-		.benefit-item {
-			width: calc(100% / 2 - calc(16px / 2));
-		}
-	}
-
-	@include mq($md) {
-		.date-card,
-		.benefit-item {
-			width: calc(100% / 3 - calc(32px / 3));
-		}
-		.role-card {
-			width: calc(100% / 2 - calc(16px / 2));
-		}
-
-		.basic-info {
-			width: calc(65% - calc(16px / 2));
-		}
-
-		.basic-fields {
-			width: calc(35% - calc(16px / 2));
-			.field {
-				width: 100%;
-			}
-		}
+::ng-deep {
+	.paragraph-container * {
+		margin: 0 !important;
 	}
 }

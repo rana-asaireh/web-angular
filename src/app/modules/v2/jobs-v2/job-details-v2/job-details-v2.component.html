@@ -8,13 +8,13 @@
 
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex flex-column flex-md-row justify-content-between">
+			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
 				<div class="mb-3 mb-md-0">
 					<div class="p2 rounded border fit-width-content">
 						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
 					</div>
 					<div class="text-color mt-3">{{ '#' + jobDetails?.job_post_number }}</div>
-					<div class="mb-2 font-weight-bolder fs-24">{{ jobDetails?.basic_details?.title }}</div>
+					<div class="mb-2 font-weight-bolder fs-24 text-wrap">{{ jobDetails?.basic_details?.title }}</div>
 
 					<div class="d-flex">
 						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
@@ -38,7 +38,7 @@
 							[showInRow]="true"
 						></hyr-job-post-pretty-status>
 					</div>
-					<div class="d-flex align-items-center mt-3">
+					<div class="d-flex align-items-center mt-3 gap-1">
 						<hyr-button
 							label="job_seeker.apply_now"
 							[loading]="isLoading"
@@ -56,18 +56,24 @@
 							'job_seeker.applied' | translate
 						}}</label>
 
-						<div class="ml-1">
-							<hyr-button
-								*ngIf="canShare"
-								icon="ri-share-fill"
-								(clicked)="openSocialSharePopup()"
-							></hyr-button>
-						</div>
+						<hyr-button
+							label="man_power_plan.edit_job"
+							type="btn-outline-dark"
+							(clicked)="openJobPostSubmit()"
+						>
+						</hyr-button>
+
+						<hyr-button
+							*ngIf="canShare"
+							type="btn-outline-dark"
+							icon="ri-share-forward-line"
+							(clicked)="openSocialSharePopup()"
+						></hyr-button>
 					</div>
 				</div>
 
-				<div class="d-flex flex-column flex-md-row justify-content-between">
-					<div class="mb-3 mb-md-0 mr-md-3 info-card">
+				<div class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap">
+					<div class="info-card">
 						<hyr-info-section-card
 							[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
 						></hyr-info-section-card>
@@ -82,8 +88,8 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div class="d-flex flex-column flex-md-row justify-content-between my-3">
-		<div class="date-card mb-3 mb-md-0">
+	<div class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
+		<div class="col-12 col-md-4 p-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -104,7 +110,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="date-card mb-3 mb-md-0">
+		<div class="col-12 col-md-4 p-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -127,7 +133,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="date-card">
+		<div class="col-12 col-md-4 p-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -150,62 +156,70 @@
 
 	<div>
 		<hyr-primary-card-wrapper [showHeader]="false">
-			<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+			<ng-template #itemTemplate>
+				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
+				<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
 
-	<div class="d-flex flex-column flex-md-row justify-content-between my-3">
-		<div class="role-card mb-3 mb-md-0">
+	<div class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
+		<div class="col-12 col-md-6 mb-3 mb-md-0 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters' | translate }}</div>
-					<div>
+					<div *ngIf="recruiters?.length">
 						<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
 					</div>
+					<p *ngIf="!recruiters?.length" class="py-2 m-0">
+						{{ 'man_power_plan.no_ recruiter_for_job' | translate }}
+					</p>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="role-card">
+		<div class="col-12 col-md-6 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">
 						{{ 'man_power_plan.hiring_managers' | translate }}
 					</div>
-					<div>
+					<div *ngIf="hiringManagers?.length">
 						<hyr-name-container background="bg-success-100" [names]="hiringManagers"> </hyr-name-container>
 					</div>
+					<p *ngIf="!hiringManagers?.length" class="py-2 m-0">
+						{{ 'man_power_plan.no_hiring_manager_for_job' | translate }}
+					</p>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
 	</div>
 
-	<div class="d-flex flex-column-reverse flex-md-row justify-content-between">
-		<div class="basic-info">
-			<div>
-				<hyr-primary-card-wrapper [showHeader]="false">
-					<ng-template #itemTemplate>
-						<div class="d-flex justify-content-between">
-							<div>
-								<div class="mb-2 font-weight-bolder">
-									{{ 'man_power_plan.current_requisition_status' | translate }}
-								</div>
-								<hyr-job-post-approvers
-									[approvers]="jobDetails?.basic_details?.approvers"
-									[isModal]="true"
-								></hyr-job-post-approvers>
+	<div class="d-flex flex-column-reverse flex-md-row justify-content-between mx-n3">
+		<div class="col-12 col-md-9 fit-height-content">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex justify-content-between">
+						<div>
+							<div class="mb-2 font-weight-bolder">
+								{{ 'man_power_plan.current_requisition_status' | translate }}
 							</div>
-
-							<div>
-								<hyr-job-post-pretty-status
-									[status]="jobDetails?.latest_status?.status"
-									[showInRow]="true"
-									[showLeftLabel]="false"
-								></hyr-job-post-pretty-status>
-							</div>
+							<hyr-job-post-approvers
+								[jobPost]="jobDetails"
+								[approvers]="jobDetails?.basic_details?.approvers"
+								[isModal]="true"
+							></hyr-job-post-approvers>
 						</div>
-					</ng-template>
-				</hyr-primary-card-wrapper>
-			</div>
+
+						<div>
+							<hyr-job-post-pretty-status
+								[status]="jobDetails?.latest_status?.status"
+								[showInRow]="true"
+								[showLeftLabel]="false"
+							></hyr-job-post-pretty-status>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 
 			<div class="my-3">
 				<hyr-primary-card-wrapper [showHeader]="false">
@@ -214,13 +228,19 @@
 							<div class="mb-3 font-weight-bolder">
 								{{ 'man_power_plan.job_description' | translate }}
 							</div>
-							<div class="text-color" [innerHTML]="jobDetails?.extra_details?.job_description"></div>
+							<div
+								class="text-color paragraph-container"
+								[innerHTML]="jobDetails?.extra_details?.job_description"
+							></div>
 						</div>
 						<div class="pb-4 mb-3 border-bottom">
 							<div class="mb-4 font-weight-bolder">
 								{{ 'man_power_plan.job_requirements' | translate }}
 							</div>
-							<div class="text-color" [innerHTML]="jobDetails?.extra_details?.job_requirements"></div>
+							<div
+								class="text-color paragraph-container"
+								[innerHTML]="jobDetails?.extra_details?.job_requirements"
+							></div>
 						</div>
 
 						<div class="pb-4 mb-4 border-bottom" *ngIf="jobDetails?.preferable?.skills?.length">
@@ -242,7 +262,7 @@
 								class="row no-gutters row-gap-3 d-flex flex-column align-items-center flex-sm-row justify-content-between flex-wrap"
 							>
 								<div
-									class="d-flex flex-column align-items-center justify-content-center benefit-item border p-4"
+									class="col-12 col-md-3 d-flex flex-column align-items-center justify-content-center benefit-item border p-4"
 									*ngFor="let benefit of jobDetails?.extra_details?.benefits; let last = last"
 								>
 									<div class="mb-3 benefit-icon" *ngIf="benefit.icon">
@@ -267,10 +287,10 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 
-				<div class="extra-fields mt-4" *ngIf="extraFields?.length">
-					<div class="mb-4 font-weight-bolder">{{ 'man_power_plan.extra_fields' | translate }}</div>
-					<div class="d-flex flex-wrap justify-content-between">
-						<div class="mb-3 field" *ngFor="let extraField of extraFields">
+				<div class="mt-4" *ngIf="extraFields?.length">
+					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.extra_fields' | translate }}</div>
+					<div class="d-flex flex-wrap no-gutters mx-n2">
+						<div class="col-12 col-md-6 p-2" *ngFor="let extraField of extraFields">
 							<hyr-primary-card-wrapper [showHeader]="false">
 								<ng-template #itemTemplate>
 									<div class="mb-2 font-weight-bolder">
@@ -278,21 +298,49 @@
 									</div>
 
 									<div class="text-color">
-										<!-- <hyr-dynamic-input-painter
-											*ngIf="extraField.type === inputBuilderTypes.UPLOAD"
-											[inputData]="extraField"
-											[disabled]="true"
-										></hyr-dynamic-input-painter> -->
 										<span
 											class="text-capitalize"
 											*ngIf="extraField.type !== inputBuilderTypes.UPLOAD"
 										>
-											<div class="text-color" *ngFor="let value of extraField.values">
-												{{ value.value }}
+											<span
+												class="text-color"
+												*ngFor="let value of extraField.values; let index = index"
+											>
+												{{ value.value
+												}}<span
+													*ngIf="
+														extraField?.values?.length &&
+														index !== (extraField?.values)!.length - 1
+													"
+													>,</span
+												>
 												<div class="px-2" *ngIf="value.comment">
 													{{ value.comment }}
 												</div>
-											</div>
+											</span>
+										</span>
+										<span
+											class="text-capitalize"
+											*ngIf="extraField.type === inputBuilderTypes.UPLOAD"
+										>
+											<span
+												class="text-primary"
+												*ngFor="let value of extraField.values; let index = index"
+											>
+												<span class="cursor-pointer" (click)="downloadFile(value.value)">{{
+													value.value
+												}}</span
+												><span
+													*ngIf="
+														extraField?.values?.length &&
+														index !== (extraField?.values)!.length - 1
+													"
+													>,</span
+												>
+												<div class="px-2" *ngIf="value.comment">
+													{{ value.comment }}
+												</div>
+											</span>
 										</span>
 									</div>
 								</ng-template>
@@ -304,12 +352,12 @@
 		</div>
 
 		<div
-			class="basic-fields d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3"
+			class="col-12 col-md-3 d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3 fit-height-content no-gutters"
 			*ngIf="jobDetails?.extra_details"
 		>
 			<ng-container *ngFor="let item of mainInfoList">
 				<div
-					class="mb-2 field"
+					class="mb-2 col-12"
 					*ngIf="checkFieldIfExists(item) && !websiteSettingsService.isHiddenField(item.label)"
 				>
 					<hyr-primary-card-wrapper [showHeader]="false">

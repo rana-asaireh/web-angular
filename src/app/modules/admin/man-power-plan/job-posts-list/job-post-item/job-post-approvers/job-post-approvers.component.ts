@@ -4,6 +4,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -12,7 +13,7 @@ import { Approver } from '@shared/models/approver.model';
 })
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: Approver[] | undefined;
-	@Input() jobPost!: JobPost;
+	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() isModal = false;
 	@Input() showStepper = true;
 
