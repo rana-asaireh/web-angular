@@ -68,22 +68,16 @@ export class SharedFilterActionsComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.route.queryParams.subscribe(param => {
 			if (this.formGroup.controls) {
-				if (param?.status) {
-					this.formGroup.controls.status.patchValue(param?.status ? param?.status : this.OfferStatus.PENDING);
-				}
-				if (this.jobTitle && param?.job_title) {
+				this.formGroup.controls.status.patchValue(
+					param?.status ? param?.status : this.OfferStatus.PENDING + '',
+				);
+				if (this.jobTitle) {
 					this.formGroup.controls.job_title.patchValue(param?.job_title ? param?.job_title : '');
 				}
-				if (param?.date_from) {
-					this.formGroup.controls.date_from.patchValue(
-						param?.date_from ? generateDateObject(param?.date_from) : '',
-					);
-				}
-				if (param?.date_to) {
-					this.formGroup.controls.date_to.patchValue(
-						param?.date_to ? generateDateObject(param?.date_to) : '',
-					);
-				}
+				this.formGroup.controls.date_from.patchValue(
+					param?.date_from ? generateDateObject(param?.date_from) : '',
+				);
+				this.formGroup.controls.date_to.patchValue(param?.date_to ? generateDateObject(param?.date_to) : '');
 			}
 		});
 	}
