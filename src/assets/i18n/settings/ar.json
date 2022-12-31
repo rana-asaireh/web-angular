@@ -908,6 +908,10 @@
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل"
         },
         "offer_settings": {
+            "only_ar" : " فقط لا غير",
+            "only_en" : " only and nothing else",
+            "monthly_in_words" : "شهريا بالكلمات",
+            "yearly_in_words" : "سنويا بالكلمات",
             "benefit_languages": "لغات العرض",
             "offer_type": "صيغة العرض",
             "offer_letter_document": "ملف العرض (docx)",

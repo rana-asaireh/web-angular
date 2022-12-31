@@ -25,7 +25,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
-import { CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -39,7 +39,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
-
+import convertNumberToWords from '@shared/utilities/convertNumberToWords';
+import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -84,6 +85,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
+	benefitsListInWords = {
+		benefitsListInArabicWords: '',
+		benefitsListInEnglishWords: '',
+	};
 	isOfferEditModeActive = false;
 	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
 	offerLettersInput = new Dropdown({
@@ -174,6 +179,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";}</style>';
 	cellBorder = 'style="border: 1px solid #DCDBD4;"';
 	generatedCurrency?: string;
+	generatedCurrencyInWords?: Translation;
 	offerBenefitsModal!: NgbModalRef;
 	benefit: InputBase<string> = new TextBox({
 		key: 'benefit',
@@ -201,6 +207,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				[currency: string]: {
 					change: () => void;
 					convertedCurrency: string | undefined;
+					convertedCurrencyInWords: Translation | undefined;
 				};
 		  }
 		| undefined;
@@ -226,12 +233,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						this.formGroup.controls?.[JOB_CURRENCY.JOB_SEEKER_CURRENCY]?.patchValue(false);
 					},
 					convertedCurrency: this.application?.job_post?.extra_details?.salary_currency?.abbreviation,
+					convertedCurrencyInWords: this.application?.job_post?.extra_details?.salary_currency?.translations,
 				},
 				[JOB_CURRENCY.JOB_SEEKER_CURRENCY]: {
 					change: () => {
 						this.formGroup?.controls?.[JOB_CURRENCY.JOB_POST_CURRENCY]?.patchValue(false);
 					},
 					convertedCurrency: this.application?.jobseeker?.preferred_currency?.abbreviation,
+					convertedCurrencyInWords: this.application?.jobseeker?.preferred_currency?.translations,
 				},
 			};
 		}
@@ -387,12 +396,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			use_preferred_currency: this.preferredCurrency,
 		};
 		this.benefitsList = '';
+		this.benefitsListInWords = {
+			benefitsListInArabicWords: '',
+			benefitsListInEnglishWords: '',
+		};
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
+				this.generatedCurrencyInWords =
+					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrencyInWords ??
+					this.websiteSettings.default_currency_obj.translations;
+
 				if (data.all_benefits.length === 0) {
 					this.assignBenefits({
 						_id: null,
@@ -425,124 +442,213 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const benefits = calculatedBenefits.benefits;
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
-
 		if (!this.noBenefits) {
-			const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
+			this.benefitsList = this.initiateBenefitsTable(benefits, false);
+			this.benefitsListInWords.benefitsListInArabicWords = this.initiateBenefitsTable(
+				benefits,
+				true,
+				LANGUAGE.AR,
+			);
+			this.benefitsListInWords.benefitsListInEnglishWords = this.initiateBenefitsTable(
+				benefits,
+				true,
+				LANGUAGE.EN,
+			);
+		}
+		this.formGroup.controls.benefitsInput.patchValue(this.benefitsListInWords.benefitsListInArabicWords);
+	}
+
+	formatBenefitNumber(value: number, isNumberToWords: boolean, lanuage?: string): string {
+		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
+
+		if (!isNumberToWords) {
+			return fixedValue + ' ' + this.generatedCurrency;
+		} else {
+			//  coverted fixedValue to number using + , because we need the decimal value
+			fixedValue = +fixedValue;
+			if (lanuage === LANGUAGE.EN) {
+				return (
+					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.EN) +
+					' ' +
+					this.generatedCurrencyInWords?.EN?.name +
+					this.translateService.instant('settings.offer_settings.only_en')
+				);
+			} else {
+				return (
+					convertNumberToWords(fixedValue, NUMBER_TO_WORD_LOCALE_CODE.AR) +
+					' ' +
+					this.generatedCurrencyInWords?.AR?.name +
+					this.translateService.instant('settings.offer_settings.only_ar')
+				);
+			}
+		}
+	}
+
+	initiateBenefitsTable(benefits: CalculatedBenefit[], isNumberToWords: boolean, language?: string): string {
+		let benefitsTable = '';
+		let mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
                                 <tr ${this.cellBorder}>
                                 <!--we need to keep this in english always for ltr-->
                                 <th ${this.cellBorder} class="ltr">${this.translateService.instant(
-				'settings.offer_settings.salary_benefits_en',
-			)}</th>
+			'settings.offer_settings.salary_benefits_en',
+		)}</th>
                                 <th ${this.cellBorder}>${this.translateService.instant(
-				'settings.offer_settings.monthly',
-			)}</th>
+			'settings.offer_settings.monthly',
+		)}</th>
                                 `;
+		const monthlyInWords = isNumberToWords
+			? `<th ${this.cellBorder}>${this.translateService.instant('settings.offer_settings.monthly_in_words')}</th>`
+			: '';
+		mainHeaders += monthlyInWords;
+		// show yearly header
+		let yearlyHeader = '';
+		let yearlyInWordsHeader = '';
+		if (this.formGroup.value.showYearlyBenefits) {
+			yearlyHeader = `<th ${this.cellBorder}>${this.translateService.instant(
+				'settings.offer_settings.yearly',
+			)}</th>`;
 
-			// show yearly header
-			let yearlyHeader = '';
-			if (this.formGroup.value.showYearlyBenefits) {
-				yearlyHeader = `<th ${this.cellBorder}>${this.translateService.instant(
-					'settings.offer_settings.yearly',
-				)}</th>`;
-			}
-			// we need to keep this in arabic always for rtl
-			const arabicBenefit = `<th ${this.cellBorder} class="rtl"><strong>
+			yearlyInWordsHeader = isNumberToWords
+				? `<th ${this.cellBorder}>${this.translateService.instant(
+						'settings.offer_settings.yearly_in_words',
+				  )}</th>`
+				: '';
+		}
+		// we need to keep this in arabic always for rtl
+		const arabicBenefit = `<th ${this.cellBorder} class="rtl"><strong>
                                         ${this.translateService.instant('settings.offer_settings.salary_benefits_ar')}
                                  </th>`;
-			this.benefitsList = mainHeaders + yearlyHeader + arabicBenefit + '</tr>';
+		benefitsTable = mainHeaders + yearlyHeader + yearlyInWordsHeader + arabicBenefit + '</tr>';
 
-			benefits.forEach((benefit: any) => {
-				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
-                        <td ${this.cellBorder}> ${
-					benefit.value
-						? parseFloat(benefit?.value).toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency
-						: ''
-				}
+		benefits.forEach((benefit: any) => {
+			let salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
+                        <td ${this.cellBorder}> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
                     </td>
                      `;
-
-				let yearlyBenefits = '';
-				// show yearly benefits
-				if (this.formGroup.value.showYearlyBenefits) {
-					yearlyBenefits = `
+			salaryBenefits += isNumberToWords
+				? ` <td ${this.cellBorder}> ${
+						benefit.value ? this.formatBenefitNumber(benefit?.value, isNumberToWords, language) : ''
+				  }
+							</td>`
+				: '';
+			let yearlyBenefits = '';
+			// show yearly benefits
+			if (this.formGroup.value.showYearlyBenefits) {
+				yearlyBenefits = `
                         <td ${this.cellBorder}> ${
-						benefit.value
-							? parseFloat(String(benefit?.value * 12)).toFixed(this.numberOfDecimalDigits) +
-							  ' ' +
-							  this.generatedCurrency
-							: ''
-					}
+					benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false) : ''
+				}
                     </td>`;
-				}
-
-				this.benefitsList +=
-					salaryBenefits +
-					yearlyBenefits +
-					`<td ${this.cellBorder} class="rtl">${benefit?.translations?.AR.name}</td>` +
-					'</tr>';
-
-				// sub benefits
-				if (benefit.sub_benefits && benefit.sub_benefits.length) {
-					benefit.sub_benefits.forEach((info: any) => {
-						const subBenefit = `<tr>
-                        <td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>  <td ${
-							this.cellBorder
-						}>${parseFloat(info?.value).toFixed(this.numberOfDecimalDigits)} ${this.generatedCurrency}</td>
-                        `;
-						let yearlySubBenefit = '';
-						// show sub yearly Benefits
-						if (this.formGroup.value.showYearlyBenefits) {
-							yearlySubBenefit = `<td ${this.cellBorder} style="font-weight: bold;"><strong>${parseFloat(
-								String(info?.value * 12),
-							).toFixed(this.numberOfDecimalDigits)} ${this.generatedCurrency}</strong></td>`;
-						}
-						this.benefitsList +=
-							subBenefit +
-							yearlySubBenefit +
-							`<td ${this.cellBorder} class="rtl">${info?.translations?.AR.name}</td>` +
-							`</tr>`;
-					});
-				}
-			});
-
-			if (this.totalBenefitsValue) {
-				const totalBenefits = `<tr>
-                <td ${this.cellBorder} class="ltr"> <strong>${this.translateService.instant(
-					'settings.offer_settings.salary_to_be_offered_en',
-				)}</strong></td>
-                <td ${this.cellBorder}><strong>${
-					this.totalBenefitsValue.toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency
-				}</strong></td> `;
-
-				let totalYearlyBenefits = '';
-				// show total yearly Benefits
-				if (this.formGroup.value.showYearlyBenefits) {
-					totalYearlyBenefits = ` <td ${this.cellBorder}><strong>${
-						(this.totalBenefitsValue * 12).toFixed(this.numberOfDecimalDigits) +
-						' ' +
-						this.generatedCurrency
-					}</strong></td>`;
-				}
-
-				this.benefitsList +=
-					totalBenefits +
-					totalYearlyBenefits +
-					`<td ${this.cellBorder} class="rtl"> <strong>${this.translateService.instant(
-						'settings.offer_settings.salary_to_be_offered_ar',
-					)}</strong></td></tr>`;
+				yearlyBenefits += isNumberToWords
+					? `<td ${this.cellBorder}> ${
+							benefit.value
+								? this.formatBenefitNumber(benefit?.value * 12, isNumberToWords, language)
+								: ''
+					  }
+                    </td>`
+					: '';
 			}
 
-			this.benefitsList += `</tbody>
-                </tbody></table>`;
+			benefitsTable +=
+				salaryBenefits +
+				yearlyBenefits +
+				`<td ${this.cellBorder} class="rtl">${benefit?.translations?.AR.name}</td>` +
+				'</tr>';
+
+			// sub benefits
+			if (benefit.sub_benefits && benefit.sub_benefits.length) {
+				benefit.sub_benefits.forEach((info: any) => {
+					let subBenefit = `<tr>
+                        <td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>  <td ${
+						this.cellBorder
+					}>${this.formatBenefitNumber(info?.value, false)}</td>
+                        `;
+					subBenefit += isNumberToWords
+						? `<td ${this.cellBorder}>${this.formatBenefitNumber(
+								info?.value,
+								isNumberToWords,
+								language,
+						  )}</td>`
+						: '';
+					let yearlySubBenefit = '';
+					// show sub yearly Benefits
+					if (this.formGroup.value.showYearlyBenefits) {
+						yearlySubBenefit = `<td ${
+							this.cellBorder
+						} style="font-weight: bold;"><strong>${this.formatBenefitNumber(
+							info?.value * 12,
+							false,
+						)}</strong></td>`;
+						yearlySubBenefit += isNumberToWords
+							? `<td ${this.cellBorder} style="font-weight: bold;"><strong>${this.formatBenefitNumber(
+									info?.value * 12,
+									isNumberToWords,
+									language,
+							  )}</strong></td>`
+							: '';
+					}
+					benefitsTable +=
+						subBenefit +
+						yearlySubBenefit +
+						`<td ${this.cellBorder} class="rtl">${info?.translations?.AR.name}</td>` +
+						`</tr>`;
+				});
+			}
+		});
+
+		if (this.totalBenefitsValue) {
+			let totalBenefits = `<tr>
+                <td ${this.cellBorder} class="ltr"> <strong>${this.translateService.instant(
+				'settings.offer_settings.salary_to_be_offered_en',
+			)}</strong></td>
+                <td ${this.cellBorder}><strong>${this.formatBenefitNumber(
+				this.totalBenefitsValue,
+				false,
+			)}</strong></td> `;
+			totalBenefits += isNumberToWords
+				? `</td>
+			<td ${this.cellBorder}><strong>${this.formatBenefitNumber(
+						this.totalBenefitsValue,
+						isNumberToWords,
+						language,
+				  )}</strong></td>`
+				: '';
+
+			let totalYearlyBenefits = '';
+			// show total yearly Benefits
+			if (this.formGroup.value.showYearlyBenefits) {
+				totalYearlyBenefits = ` <td ${this.cellBorder}><strong>${this.formatBenefitNumber(
+					this.totalBenefitsValue * 12,
+					false,
+				)}</strong></td>`;
+				totalYearlyBenefits += isNumberToWords
+					? `<td ${this.cellBorder}><strong>${this.formatBenefitNumber(
+							this.totalBenefitsValue * 12,
+							isNumberToWords,
+							language,
+					  )}</strong></td>`
+					: '';
+			}
+
+			benefitsTable +=
+				totalBenefits +
+				totalYearlyBenefits +
+				`<td ${this.cellBorder} class="rtl"> <strong>${this.translateService.instant(
+					'settings.offer_settings.salary_to_be_offered_ar',
+				)}</strong></td></tr>`;
 		}
-		this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
+
+		benefitsTable += `</tbody>
+                </tbody></table>`;
+
+		return benefitsTable;
 	}
 
 	// format benefit table based on benefit variable
-	formatBenefitsTable(className: string = ''): string {
+	formatBenefitsTable(benefitsTable: string, className: string = ''): string {
 		if (className) {
 			const parser = new DOMParser();
-			const generatedDomElement = parser.parseFromString(this.benefitsList, 'text/html');
+			const generatedDomElement = parser.parseFromString(benefitsTable, 'text/html');
 			const elements = generatedDomElement.body.getElementsByClassName(className) as any;
 			while (elements.length > 0) {
 				elements[0].parentNode.removeChild(elements[0]);
@@ -550,7 +656,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return generatedDomElement.body.innerHTML;
 		}
 
-		return this.benefitsList;
+		return benefitsTable;
 	}
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
@@ -791,12 +897,27 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
-				value: this.totalBenefitsValue.toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency,
+				value: this.formatBenefitNumber(this.totalBenefitsValue, false),
 			},
 			{
 				name: '${Yearly_Salary}',
-				value:
-					(this.totalBenefitsValue * 12).toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency,
+				value: this.formatBenefitNumber(this.totalBenefitsValue * 12, false),
+			},
+			{
+				name: '${Monthly_Salary_Arabic_Word}',
+				value: this.formatBenefitNumber(this.totalBenefitsValue, true, LANGUAGE.AR),
+			},
+			{
+				name: '${Yearly_Salary_Arabic_Word}',
+				value: this.formatBenefitNumber(this.totalBenefitsValue * 12, true, LANGUAGE.AR),
+			},
+			{
+				name: '${Monthly_Salary_English_Word}',
+				value: this.formatBenefitNumber(this.totalBenefitsValue, true, LANGUAGE.EN),
+			},
+			{
+				name: '${Yearly_Salary_English_Word}',
+				value: this.formatBenefitNumber(this.totalBenefitsValue * 12, true, LANGUAGE.EN),
 			},
 			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
@@ -834,9 +955,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					?.join(', '),
 			},
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
-			{ name: '${Benefits}', value: this.formatBenefitsTable() },
-			{ name: '${Benefits_Ltr}', value: this.formatBenefitsTable('rtl') },
-			{ name: '${Benefits_Rtl}', value: this.formatBenefitsTable('ltr') },
+			{ name: '${Benefits}', value: this.formatBenefitsTable(this.benefitsList) },
+			{ name: '${Benefits_Ltr}', value: this.formatBenefitsTable(this.benefitsList, 'rtl') },
+			{ name: '${Benefits_Rtl}', value: this.formatBenefitsTable(this.benefitsList, 'ltr') },
+			{
+				name: '${Benefits_English_Word}',
+				value: this.formatBenefitsTable(this.benefitsListInWords.benefitsListInEnglishWords),
+			},
+			{
+				name: '${Benefits_Arabic_Word}',
+				value: this.formatBenefitsTable(this.benefitsListInWords.benefitsListInArabicWords),
+			},
+			{
+				name: '${Benefits_Ltr_Word}',
+				value: this.formatBenefitsTable(this.benefitsListInWords.benefitsListInArabicWords, 'ltr'),
+			},
+			{
+				name: '${Benefits_Rtl_Word}',
+				value: this.formatBenefitsTable(this.benefitsListInWords.benefitsListInEnglishWords, 'rtl'),
+			},
 			{
 				name: '${Candidate_Gender}',
 				value: this.application.jobseeker?.gender?.job_seeker

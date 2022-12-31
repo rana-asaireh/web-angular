@@ -923,6 +923,10 @@
         "organization_settings": "Organization Settings"
     },
     "offer_settings": {
+        "only_ar" : " فقط لا غير",
+        "only_en" : " only and nothing else",
+        "monthly_in_words" : "Monthly In Words",
+        "yearly_in_words" : "Yearly In Words",
         "benefit_languages": "Offer Languages",
         "offer_settings": "Offer Settings",
         "routing_docs": "Routing Docs",
