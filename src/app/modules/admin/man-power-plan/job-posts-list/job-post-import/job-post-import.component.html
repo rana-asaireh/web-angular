@@ -5,7 +5,8 @@
 		(clicked)="downloadBulkJobPostTemplate()"
 		size="btn-lg"
 		type="btn-secondary"
-		hideLabelOn="lg-xl-d-none xl-xxl-d-none"
+		[ngbTooltip]="'man_power_plan.download_template_new' | translate"
+		hideLabelOn="lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none"
 	></hyr-button>
 	<hyr-button
 		icon="ri-upload-line"
@@ -13,6 +14,7 @@
 		(clicked)="openJobPostImportModal()"
 		size="btn-lg"
 		type="btn-secondary"
-		hideLabelOn="lg-xl-d-none xl-xxl-d-none"
+		[ngbTooltip]="'man_power_plan.import_jobs_new' | translate"
+		hideLabelOn="lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none"
 	></hyr-button>
 </div>
