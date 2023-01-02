@@ -169,3 +169,9 @@ export const INTERVIEW_TYPES = {
 	COMPLETED: 'completed',
 	CANCELLED: 'cancelled',
 };
+
+export const MODAL_TYPE = {
+	INFO: 'info',
+	DANGER: 'danger',
+	SUBMIT: 'submit',
+};
