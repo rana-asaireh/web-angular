@@ -110,15 +110,15 @@ export class MainNavMenuService {
 									this.currentUserService.isSuperAdmin() ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
 							},
-							{
-								title: 'fields_list.cancelled_interviews',
-								link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.CANCELLED}`,
-								hasPermission:
-									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
-							},
+							// {
+							// 	title: 'fields_list.cancelled_interviews',
+							// 	link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.CANCELLED}`,
+							// 	hasPermission:
+							// 		this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							// 		this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							// 		this.currentUserService.isSuperAdmin() ||
+							// 		this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							// },
 						],
 					},
 					{
