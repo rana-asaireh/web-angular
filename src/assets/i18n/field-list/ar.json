@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "contract_periods":"مدة العقود",
         "education_grading_system_range": "مستوى العلامات",
         "candidate_type": "نوع المرشح",
         "internal": "داخلي",

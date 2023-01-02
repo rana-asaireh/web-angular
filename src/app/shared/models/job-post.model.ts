@@ -274,6 +274,7 @@ export interface ExtraDetailsPopulated {
 	similar_job_titles?: string[];
 	similar_majors?: string[];
 	contract_type: DropdownItem;
+	contract_period?: DropdownItem;
 }
 
 export interface PreferablePopulated {

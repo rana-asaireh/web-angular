@@ -294,6 +294,35 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
+			key: 'contractPeriod',
+			label: 'contract_periods',
+			classes: 'col-md-3 mb-3',
+			options: [],
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
+				this.loadContractPeriods(1, false, event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				this.loadContractPeriods(1, false, event.id);
+			},
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.contractPeriodsInfo.contractPeriodList.nextPage) {
+					return;
+				}
+				if (this.contractPeriodsInfo.contractPeriodList.nextPage) {
+					field.lastRequestedPage = this.contractPeriodsInfo.contractPeriodList.nextPage;
+					this.loadContractPeriods(
+						this.contractPeriodsInfo.contractPeriodList.nextPage,
+						true,
+						this.contractPeriodsInfo.term,
+					);
+				}
+			},
+			validation: { required: false },
+			lastRequestedPage: 0,
+			lastScroll: 0,
+		},
+		{
 			key: 'jobStartDate',
 			label: 'job_start_date',
 			classes: 'col-md-3 mb-3',
@@ -915,6 +944,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	stageList: Stage[] = [];
 	registrationForms: RegistrationForm[] = [];
 	contractTypesInfo!: { contractTypeList: List; term: string };
+	contractPeriodsInfo!: { contractPeriodList: List; term: string };
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -989,6 +1019,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
+		},
+		[DROPDOWN_VALUES.COTRACT_PERIOD]: () => {
+			this.loadContractPeriods(1, false);
 		},
 		[DROPDOWN_VALUES.SECTOR]: () => {
 			this.loadSectors(1, true);
@@ -1155,9 +1188,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						},
 						lastRequestedPage: 0,
 						lastScroll: 0,
-						validation: {
-							required: true,
-						},
 				  })
 				: '';
 			this.websiteSettings = websiteSettings;
@@ -2567,6 +2597,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			.subscribe(response => {
 				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
+			});
+	}
+	loadContractPeriods(page: number, keepOldValues: boolean, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.contract_periods,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.contractPeriodsInfo = { contractPeriodList: response, term: term || '' };
+				this.populateDropdownValues(response, 'contractPeriod', keepOldValues);
 			});
 	}
 	loadMinimumEducation(page: number, keepOldValues: boolean, term?: string): void {

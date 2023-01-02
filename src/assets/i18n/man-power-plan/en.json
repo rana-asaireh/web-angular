@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",
         "criteriaFunctionArea": "Criteria Function Area",
         "applications": "Applications",

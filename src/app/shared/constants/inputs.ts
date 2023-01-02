@@ -114,6 +114,7 @@ export enum DROPDOWN_VALUES {
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
 	JOBTYPE = 'jobType',
+	COTRACT_PERIOD = 'contractPeriod',
 	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
 	MINIMUM_EDUCATION = 'minimumEducation',
