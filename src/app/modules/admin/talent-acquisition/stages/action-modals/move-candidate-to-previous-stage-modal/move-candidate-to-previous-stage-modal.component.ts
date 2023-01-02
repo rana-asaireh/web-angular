@@ -9,6 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',
@@ -31,6 +32,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,11 +47,12 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	}
 
 	getModalData(): void {
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
-			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
-			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
 		});
 		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');
 	}
