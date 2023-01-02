@@ -32,6 +32,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		INPUT_BUILDER_TYPES.DATE,
+		INPUT_BUILDER_TYPES.TIME_PICKER,
 	];
 	isExportable: InputBase<string | boolean> = new Checkbox({
 		key: 'is_exportable',
