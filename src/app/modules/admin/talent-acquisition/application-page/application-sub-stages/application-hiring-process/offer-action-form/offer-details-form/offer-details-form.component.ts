@@ -455,7 +455,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				LANGUAGE.EN,
 			);
 		}
-		this.formGroup.controls.benefitsInput.patchValue(this.benefitsListInWords.benefitsListInArabicWords);
+		this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
 	}
 
 	formatBenefitNumber(value: number, isNumberToWords: boolean, lanuage?: string): string {
