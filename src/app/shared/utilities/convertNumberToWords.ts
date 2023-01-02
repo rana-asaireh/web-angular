@@ -431,8 +431,7 @@ function thousandsTrillions(one: any, two: any, three: any, eleven: any, diff: a
 	/**
 	 * جلب المنازل المتبقية
 	 */
-	other = parseInt(other);
-	other = tafqeet(other);
+	other = tafqeet(parseInt(other));
 
 	/**
 	 * إذا كان المتبقي يساوي صفر
@@ -500,18 +499,7 @@ function thousandsTrillions(one: any, two: any, three: any, eleven: any, diff: a
 					th = eleven;
 					break;
 			}
-			switch (tens) {
-				case ((100 <= tens) as any) <= 199:
-					value = hundred(hundreds) + ' ' + th + ' و' + other;
-					break;
-				case ((200 <= tens) as any) <= 299:
-					value = hundred(hundreds) + ' ' + th + ' و' + other;
-					break;
-				default:
-					value = hundred(hundreds) + ' ' + th + ' و' + other;
-					break;
-			}
-			break;
+			value = hundred(hundreds) + ' ' + th + ' و' + other;
 	}
 
 	return value;

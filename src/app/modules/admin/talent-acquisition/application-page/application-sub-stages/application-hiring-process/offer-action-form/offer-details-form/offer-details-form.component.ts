@@ -85,10 +85,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
-	benefitsListInWords = {
-		benefitsListInArabicWords: '',
-		benefitsListInEnglishWords: '',
-	};
 	isOfferEditModeActive = false;
 	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
 	offerLettersInput = new Dropdown({
@@ -396,10 +392,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			use_preferred_currency: this.preferredCurrency,
 		};
 		this.benefitsList = '';
-		this.benefitsListInWords = {
-			benefitsListInArabicWords: '',
-			benefitsListInEnglishWords: '',
-		};
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
@@ -603,7 +595,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (!isNumberToWords) {
 			return fixedValue + ' ' + this.generatedCurrency;
 		} else {
-			//  coverted fixedValue to number using + , because we need the decimal value
+			//  converted fixedValue to number using + , because we need the decimal value
 			fixedValue = +fixedValue;
 			if (lanuage === LANGUAGE.EN) {
 				return (
