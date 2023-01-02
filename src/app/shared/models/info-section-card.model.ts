@@ -8,4 +8,5 @@ export interface InfoSectionCard {
 	bgColor?: string;
 	isActive?: boolean;
 	isFade?: boolean;
+	isCenter?: boolean;
 }
