@@ -1,7 +1,7 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column flex-xl-row justify-content-between w-100 no-gutters row-gap-2">
-			<div class="d-flex flex-column col-12 col-xl-3 mb-3 row-gap-1 text-left">
+			<div class="d-flex flex-column col-12 col-xl-3 row-gap-1 text-left">
 				<div>
 					<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
 						interview.job_application.jobseeker | fullName
@@ -57,7 +57,7 @@
 						<hyr-countdown-timer
 							*ngIf="showTimer && interview?.details?.time"
 							[time]="interview?.details?.time"
-							(hideCountdown)="showTimer = false"
+							(countdownTimerVisibilityChanged)="countdownTimerVisibilityChanged($event)"
 						></hyr-countdown-timer>
 					</div>
 					<div class="header-btn">

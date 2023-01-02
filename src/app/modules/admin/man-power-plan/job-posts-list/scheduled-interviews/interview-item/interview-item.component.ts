@@ -98,7 +98,7 @@ export class InterviewItemComponent implements OnInit {
 	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
-	showTimer = true;
+	showTimer = false;
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	constructor(
 		private datePipe: DatePipe,
@@ -438,5 +438,9 @@ export class InterviewItemComponent implements OnInit {
 		this.currentMeetingLinkType = this.MEETING_LINK_TYPES.findIndex(meet => {
 			return meet.value === meeting;
 		});
+	}
+
+	countdownTimerVisibilityChanged($event: { show: boolean }): void {
+		this.showTimer = $event.show;
 	}
 }

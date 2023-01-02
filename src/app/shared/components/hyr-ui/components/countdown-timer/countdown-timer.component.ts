@@ -12,16 +12,19 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 	seconds = '';
 	setIntervalId!: NodeJS.Timeout;
 	@Input() time?: Date = new Date();
-	@Output() hideCountdown = new EventEmitter();
+	@Output() countdownTimerVisibilityChanged = new EventEmitter();
 
 	constructor() {}
 
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.time.currentValue) {
+			if (Date.parse(change.time.currentValue.toString()) - Date.parse(new Date().toString()) >= 0) {
+				this.countdownTimerVisibilityChanged.emit({ show: TextTrackCueList });
+			}
 			this.setIntervalId = setInterval(() => {
 				const difference = Date.parse(change.time.currentValue.toString()) - Date.parse(new Date().toString());
 				if (difference < 0) {
-					this.hideCountdown.emit();
+					this.countdownTimerVisibilityChanged.emit({ show: false });
 				}
 				this.hours = String(getDays(difference, true)).padStart(2, '0');
 				this.minutes = String(getMinutes(difference)).padStart(2, '0');
