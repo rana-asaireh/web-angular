@@ -673,6 +673,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	salaryScaleLevelChanged(): void {
+		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
 		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
 			.map((selectedUnit: any) => selectedUnit.name)
@@ -683,7 +684,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (this.formGroup.value.salaryToBeOffer) {
 			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
 		}
-		this.resetOfferOnChangeAfterReplacement();
 	}
 
 	generatedCurrencyChanged($event: any): void {
