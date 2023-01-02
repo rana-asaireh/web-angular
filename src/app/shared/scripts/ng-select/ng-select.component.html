@@ -130,7 +130,7 @@
 		</div>
 
 		<div
-			class="ng-option"
+			class="ng-option fs-15 px-1"
 			[class.ng-option-marked]="!itemsList.markedItem"
 			(mouseover)="itemsList.unmarkItem()"
 			role="option"
@@ -154,7 +154,7 @@
 
 	<ng-container *ngIf="showNoItemsFound()">
 		<ng-template #defaultNotFoundTemplate>
-			<div class="ng-option ng-option-disabled">{{ notFoundText }}</div>
+			<div class="ng-option ng-option-disabled fs-15 px-3">{{ notFoundText }}</div>
 		</ng-template>
 
 		<ng-template

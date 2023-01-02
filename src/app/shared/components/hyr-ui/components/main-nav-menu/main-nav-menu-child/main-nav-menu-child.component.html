@@ -6,7 +6,6 @@
 			(click)="toggleChild($event, child)"
 			[ngClass]="{
 				'sub-item font-weight-bold': !isSubChild,
-				'active-child': activeChild?.title === child.title,
 				'active-link': isActiveChild(child)
 			}"
 			*ngIf="child.hasPermission"
