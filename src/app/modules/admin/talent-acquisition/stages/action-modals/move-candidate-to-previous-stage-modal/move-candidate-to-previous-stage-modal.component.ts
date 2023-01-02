@@ -9,7 +9,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-previous-stage-modal',
@@ -19,11 +18,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
+	@Input() previousStage!: Stage;
 	@Output() closeModal = new EventEmitter<any>();
 	modalHeader = '';
 	modalBody = '';
 	warningMessage = '';
-	previousStage!: Stage;
 	isLoading = false;
 	cuurentLanguage = '';
 
@@ -32,23 +31,10 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
-		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.getPreviousStage();
 		this.getModalData();
-	}
-
-	getPreviousStage(): void {
-		let currentStageIndex = -1;
-		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		if (this.applicantData) {
-			currentStageIndex = this.jobDetails.stages_clone.findIndex(
-				stage => stage._id === this.applicantData.current_stage.stage._id,
-			);
-			this.previousStage = this.jobDetails.stages_clone[currentStageIndex - 1];
-		}
 	}
 
 	canMoveCandidate(): boolean {
