@@ -124,7 +124,6 @@ export class InterviewItemComponent implements OnInit {
 		this.checkIfMeetingTypeExists(this.interview?.details?.online_meetings?.[0]?.type);
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
-		console.log(this.recruiters);
 	}
 
 	loadWebsiteSettings(): void {
@@ -139,11 +138,13 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	formatInterviewerStr(): void {
-		const arr: string[] = [];
+		const interviewrs: string[] = [];
 		this.interview.interviewers.forEach(interviewer => {
-			interviewer.interviewer ? arr.push(this.fullNamePipe.transform(interviewer.interviewer)) : null;
+			if (interviewer.interviewer) {
+				interviewrs.push(this.fullNamePipe.transform(interviewer.interviewer));
+			}
 		});
-		this.interviewers = arr;
+		this.interviewers = interviewrs;
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
@@ -155,10 +156,6 @@ export class InterviewItemComponent implements OnInit {
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		const atKeyWord = this.translate.instant('others.at');
 		let slotStr = '';
-		// Old format for refrence
-		// if (startTime && endTime && date) {
-		// 	slotStr = `${dayOfWeek} ${startTime} - ${endTime} (${timezone}) ${date}`;
-		// }
 		if (startTime && endTime && date) {
 			slotStr = `${dayOfWeek} ${date} ${atKeyWord} ${startTime}  (${timezone})`;
 		}
@@ -425,7 +422,7 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	openReminderFormModal(): void {
-		this.modalService.open(InterviewReminderFormFormComponent, { centered: true });
+		this.modalService.open(InterviewReminderFormFormComponent);
 	}
 
 	redirectToProfile(): void {

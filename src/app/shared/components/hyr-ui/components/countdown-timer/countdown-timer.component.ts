@@ -32,6 +32,7 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 			}, 1000);
 		}
 	}
+
 	ngOnDestroy(): void {
 		clearInterval(this.setIntervalId);
 	}

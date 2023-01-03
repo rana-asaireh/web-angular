@@ -33,15 +33,15 @@
 	}
 }
 .custom-control-filter {
-	padding-left: 3px !important;
+	padding-left: 0 !important;
 	padding-bottom: 1rem;
 }
 
 .custom-control-label-filter::before {
-	left: 19.6rem !important;
+	left: 20rem !important;
 }
 .custom-control-label-filter::after {
-	left: 19.6rem !important;
+	left: 20rem !important;
 }
 :host-context([dir='rtl']) {
 	.custom-switch {
@@ -93,11 +93,11 @@
 	}
 	.custom-control-label-filter::before {
 		left: initial;
-		right: 19.6rem !important;
+		right: 20rem !important;
 	}
 	.custom-control-label-filter::after {
 		left: initial;
-		right: 19.6rem !important;
+		right: 20rem !important;
 	}
 }
 .word-break {

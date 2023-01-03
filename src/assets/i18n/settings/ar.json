@@ -89,7 +89,7 @@
         "will_repeat": "سوف تتكرر",
         "every": "كل",
         "will_run_only": "سوف تعمل فقط",
-        "hour/_day/_month":"ساعة / يوم / شهر",
+        "hour_day_month":"ساعة / يوم / شهر",
          "will_start_after": "سوف يبدأ بعد",
         "will_repeat_every": "سوف تتكرر كل",
         "repeat":"تتكرر",

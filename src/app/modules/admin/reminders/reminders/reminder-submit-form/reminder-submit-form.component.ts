@@ -22,7 +22,6 @@ import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 })
 export class ReminderSubmitFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-
 	reminder!: Reminder;
 	selectedAction: ReminderActionModel | undefined = { when: 'After' } as ReminderActionModel;
 	description = '';

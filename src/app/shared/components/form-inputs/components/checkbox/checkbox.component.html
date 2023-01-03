@@ -62,7 +62,7 @@
 	>
 		<input
 			type="checkbox"
-			class="custom-control-input"
+			class="custom-control-input d-none"
 			[disabled]="input.config?.isDisabled || form.disabled"
 			(change)="onCheckboxChange($event)"
 			[name]="checkBox['key'] + input['key']"
@@ -72,7 +72,7 @@
 			[ngClass]="input.config?.isSwitch ? 'switch' : ''"
 		/>
 		<label
-			class="custom-control-label fs-16"
+			class="custom-control-label fs-16 position-relative"
 			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="input.config?.isSwitch ? 'switch' : ''"
 			[for]="checkBox['key'] + input['key']"
