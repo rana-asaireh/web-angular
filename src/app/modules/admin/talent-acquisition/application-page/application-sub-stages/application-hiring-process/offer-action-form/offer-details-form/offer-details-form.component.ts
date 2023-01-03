@@ -439,21 +439,33 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			<tr ${this.cellBorder}>
 			<!--we need to keep this in english always for ltr-->
 			<th ${this.cellBorder} class="ltr">${this.translateService.instant('settings.offer_settings.salary_benefits_en')}</th>
-			<th ${this.cellBorder}>${this.translateService.instant('settings.offer_settings.monthly')}</th>
-			<th ${this.cellBorder}class="in-words" >${this.translateService.instant(
-				'settings.offer_settings.monthly_in_words',
-			)}</th>                       `;
+			<th ${this.cellBorder} class="default" >${this.translateService.instant('settings.offer_settings.monthly')}</th>
+			<th ${this.cellBorder} class="arabic-words" >${this.translateService.instant('settings.offer_settings.monthly_ar')}</th>
+			<th ${this.cellBorder} class="english-words" >${this.translateService.instant(
+				'settings.offer_settings.monthly_en',
+			)}</th>
+			<th ${this.cellBorder}class="arabic-words" >${this.translateService.instant(
+				'settings.offer_settings.monthly_in_words_ar',
+			)}</th> 
+			<th ${this.cellBorder}class="english-words" >${this.translateService.instant(
+				'settings.offer_settings.monthly_in_words_en',
+			)}</th>                      `;
 
 			// show yearly header
 			let yearlyHeader = '';
 			let yearlyInWordsHeader = '';
 			if (this.formGroup.value.showYearlyBenefits) {
-				yearlyHeader = `<th ${this.cellBorder}>${this.translateService.instant(
+				yearlyHeader = `<th ${this.cellBorder} class="default" >${this.translateService.instant(
 					'settings.offer_settings.yearly',
-				)}</th>`;
+				)}</th>
+				<th ${this.cellBorder} class="arabic-words">${this.translateService.instant('settings.offer_settings.yearly_ar')}</th>
+				<th ${this.cellBorder}class="english-words">${this.translateService.instant('settings.offer_settings.yearly_en')}</th>`;
 
-				yearlyInWordsHeader = `<th ${this.cellBorder}  class="in-words" >${this.translateService.instant(
-					'settings.offer_settings.yearly_in_words',
+				yearlyInWordsHeader = `<th ${this.cellBorder}  class="arabic-words" >${this.translateService.instant(
+					'settings.offer_settings.yearly_in_words_ar',
+				)}</th>
+				<th ${this.cellBorder}  class="english-words" >${this.translateService.instant(
+					'settings.offer_settings.yearly_in_words_en',
 				)}</th>`;
 			}
 			// we need to keep this in arabic always for rtl
@@ -929,30 +941,30 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					?.join(', '),
 			},
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
-			{ name: '${Benefits}', value: this.formatBenefitsTable(['arabic-words', 'english-words', 'in-words']) },
+			{ name: '${Benefits}', value: this.formatBenefitsTable(['arabic-words', 'english-words']) },
 			{
 				name: '${Benefits_Ltr}',
-				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'english-words', 'in-words']),
+				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'english-words']),
 			},
 			{
 				name: '${Benefits_Rtl}',
-				value: this.formatBenefitsTable(['ltr', 'arabic-words', 'english-words', 'in-words']),
+				value: this.formatBenefitsTable(['ltr', 'arabic-words', 'english-words']),
 			},
 			{
 				name: '${Benefits_English_Word}',
-				value: this.formatBenefitsTable(['arabic-words']),
+				value: this.formatBenefitsTable(['arabic-words', 'default']),
 			},
 			{
 				name: '${Benefits_Arabic_Word}',
-				value: this.formatBenefitsTable(['english-words']),
+				value: this.formatBenefitsTable(['english-words', 'default']),
 			},
 			{
 				name: '${Benefits_Ltr_Word}',
-				value: this.formatBenefitsTable(['rtl', 'arabic-words']),
+				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'default']),
 			},
 			{
 				name: '${Benefits_Rtl_Word}',
-				value: this.formatBenefitsTable(['ltr', 'english-words']),
+				value: this.formatBenefitsTable(['ltr', 'english-words', 'default']),
 			},
 			{
 				name: '${Candidate_Gender}',
