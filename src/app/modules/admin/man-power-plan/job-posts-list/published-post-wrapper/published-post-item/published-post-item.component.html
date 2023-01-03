@@ -2,7 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column row-gap-1 text-left">
 			<div class="text-color">{{ '#' + jobPost?.job_post_number }}</div>
-			<div class="text-headings font-weight-bolder fs-16 text-capitalize">
+			<div class="text-links font-weight-bolder fs-16 text-capitalize cursor-pointer" (click)="showDetails()">
 				{{ jobPost?.basic_details?.title }}
 			</div>
 		</div>
