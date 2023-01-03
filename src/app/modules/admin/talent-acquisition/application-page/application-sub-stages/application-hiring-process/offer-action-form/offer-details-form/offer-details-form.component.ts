@@ -780,9 +780,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{
 				name: '${Project_Location}',
-				value: `${this.jobPost.extra_details?.job_city
-					?.map((jobCity: City) => jobCity.job_post)
-					?.join(', ')} - ${this.jobPost.extra_details?.job_country?.job_post}`,
+				value:
+					this.jobPost.extra_details?.job_city && this.jobPost.extra_details?.job_country
+						? `${this.jobPost.extra_details?.job_city
+								?.map((jobCity: City) => jobCity.job_post)
+								?.join(', ')} - ${this.jobPost.extra_details?.job_country?.job_post}`
+						: '',
 			},
 			{
 				name: '${Date}',
