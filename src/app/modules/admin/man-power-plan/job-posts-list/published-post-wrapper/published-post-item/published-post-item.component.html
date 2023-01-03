@@ -33,23 +33,23 @@
 							jobPost?.basic_details?.hiring_managers?.length
 					}"
 				>
-					<div class="mb-1">
+					<div class="mb-1 text-color">
 						{{ 'man_power_plan.posted_on' | translate }}
 						{{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
 
 					<div class="d-flex align-items-center text-capitalize">
-						<span class="mr-1"> {{ 'others.by' | translate }} </span>
+						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
 						<hyr-name-container
 							background="bg-light-gold"
 							[names]="[jobPost?.created_by?.full_name]"
 						></hyr-name-container>
 					</div>
 
-					<div class="my-1">
+					<div class="my-1 text-color">
 						{{ 'man_power_plan.relates_to' | translate }} {{ jobPost?.basic_details?.org_structure?.name }}
 					</div>
-					<div>
+					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
 						{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
