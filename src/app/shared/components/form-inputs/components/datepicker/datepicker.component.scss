@@ -154,7 +154,7 @@
 	.datepicker-lg {
 		height: $input-lg;
 		padding: 0.5rem 1rem;
-		font-size: $font-size-md;
+		font-size: 1rem !important;
 		line-height: $line-height-lg;
 		border-radius: 0.375rem;
 	}

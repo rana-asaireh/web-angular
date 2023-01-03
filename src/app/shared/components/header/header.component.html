@@ -1,6 +1,8 @@
 <nav class="py-2" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div class="d-flex justify-content-between align-items-center w-100">
-		<hyr-logo></hyr-logo>
+		<div class="logo-container">
+			<hyr-logo></hyr-logo>
+		</div>
 		<div class="d-flex align-items-center">
 			<hyr-language-selector class="d-sm-block d-none shadow-none"></hyr-language-selector>
 			<div class="d-inline-flex justify-content-end position-relative fs-22 ml-4" *ngIf="isAuthenticated">

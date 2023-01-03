@@ -40,7 +40,7 @@ export class FormInputComponent implements OnInit {
 	@Output() DateSchemaCreated = new EventEmitter();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
-	@Input() size: formInputSize = 'md';
+	@Input() size: formInputSize = 'lg';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
