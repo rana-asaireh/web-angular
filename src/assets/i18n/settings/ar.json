@@ -84,6 +84,7 @@
         "hour/s": "ساعة",
         "day/s": "يوم",
         "month/s": "شهر",
+        "year/s": "سنة",
         "enabled": "فعال",
         "start_from_value": "وقت البدء",
         "will_start": "سوف يبدأ",
