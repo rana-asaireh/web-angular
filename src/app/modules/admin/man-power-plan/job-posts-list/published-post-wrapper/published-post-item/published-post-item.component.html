@@ -1,8 +1,10 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column row-gap-1 text-left">
-			<div class="text-body">{{ '#' + jobPost?.job_post_number }}</div>
-			<div class="text-headings font-weight-bold fs-16">{{ jobPost?.basic_details?.title }}</div>
+			<div class="text-color">{{ '#' + jobPost?.job_post_number }}</div>
+			<div class="text-links font-weight-bolder fs-16 text-capitalize cursor-pointer" (click)="showDetails()">
+				{{ jobPost?.basic_details?.title }}
+			</div>
 		</div>
 		<div class="d-flex flex-column align-items-end row-gap-1">
 			<hyr-button
@@ -22,7 +24,7 @@
 
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column flex-lg-row">
-			<div class="col-12 col-lg-4 py-3 text-black-50 font-weight-bold text-left">
+			<div class="col-12 col-lg-4 py-3 text-left">
 				<div
 					class="fit-width-content pb-2"
 					[ngClass]="{
@@ -31,30 +33,30 @@
 							jobPost?.basic_details?.hiring_managers?.length
 					}"
 				>
-					<div class="mb-1">
+					<div class="mb-1 text-color">
 						{{ 'man_power_plan.posted_on' | translate }}
 						{{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
 
 					<div class="d-flex align-items-center text-capitalize">
-						<span class="mr-1"> {{ 'others.by' | translate }} </span>
+						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
 						<hyr-name-container
 							background="bg-light-gold"
 							[names]="[jobPost?.created_by?.full_name]"
 						></hyr-name-container>
 					</div>
 
-					<div class="my-1">
+					<div class="my-1 text-color">
 						{{ 'man_power_plan.relates_to' | translate }} {{ jobPost?.basic_details?.org_structure?.name }}
 					</div>
-					<div>
+					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
 						{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
 				</div>
 				<div>
 					<div class="d-flex flex-column text-left" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
-						<div class="text-capitalize text-heading font-weight-bolder fs-16 my-2">
+						<div class="text-capitalize font-weight-bold fs-16 my-2">
 							{{ 'man_power_plan.hiring_managers' | translate }}
 						</div>
 						<!-- ::TODO convert it to a component -->
@@ -73,7 +75,7 @@
 					</div>
 
 					<div class="text-left mt-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
-						<div class="text-capitalize text-heading font-weight-bolder fs-16 mt-3 mb-2">
+						<div class="text-capitalize font-weight-bold fs-16 mt-3 mb-2">
 							{{ 'man_power_plan.recruiters' | translate }}
 						</div>
 						<div class="d-flex">

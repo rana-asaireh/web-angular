@@ -221,7 +221,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
+		this.router.navigate([`admin/man-power-plan/job-details/${this.jobPost._id}`]);
 	}
 
 	getAgenciesString(jobPost: JobPost): string {
