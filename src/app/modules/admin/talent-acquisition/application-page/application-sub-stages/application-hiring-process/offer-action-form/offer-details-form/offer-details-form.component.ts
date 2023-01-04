@@ -444,10 +444,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			<th ${this.cellBorder} class="english-words" >${this.translateService.instant(
 				'settings.offer_settings.monthly_en',
 			)}</th>
-			<th ${this.cellBorder}class="arabic-words" >${this.translateService.instant(
+			<th ${this.cellBorder} class="arabic-words" >${this.translateService.instant(
 				'settings.offer_settings.monthly_in_words_ar',
-			)}</th> 
-			<th ${this.cellBorder}class="english-words" >${this.translateService.instant(
+			)}</th>
+			<th ${this.cellBorder} class="english-words" >${this.translateService.instant(
 				'settings.offer_settings.monthly_in_words_en',
 			)}</th>                      `;
 
@@ -459,9 +459,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					'settings.offer_settings.yearly',
 				)}</th>
 				<th ${this.cellBorder} class="arabic-words">${this.translateService.instant('settings.offer_settings.yearly_ar')}</th>
-				<th ${this.cellBorder}class="english-words">${this.translateService.instant('settings.offer_settings.yearly_en')}</th>`;
+				<th ${this.cellBorder} class="english-words">${this.translateService.instant(
+					'settings.offer_settings.yearly_en',
+				)}</th>`;
 
-				yearlyInWordsHeader = `<th ${this.cellBorder}  class="arabic-words" >${this.translateService.instant(
+				yearlyInWordsHeader = `<th ${this.cellBorder} class="arabic-words" >${this.translateService.instant(
 					'settings.offer_settings.yearly_in_words_ar',
 				)}</th>
 				<th ${this.cellBorder}  class="english-words" >${this.translateService.instant(
@@ -516,8 +518,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						<td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>  <td ${
 							this.cellBorder
 						}>${this.formatBenefitNumber(info?.value, false)}</td>
-						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>    
-						<td ${this.cellBorder}class="english-words> "${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
+						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>
+						<td ${this.cellBorder} class="english-words> "${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
 
 						let yearlySubBenefit = '';
 						// show sub yearly Benefits
@@ -553,7 +555,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					<td ${this.cellBorder} class="ltr"> <strong>${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered_en',
 				)}</strong></td>
-					<td ${this.cellBorder}><strong>${this.formatBenefitNumber(this.totalBenefitsValue, false)}</strong></td> 
+					<td ${this.cellBorder}><strong>${this.formatBenefitNumber(this.totalBenefitsValue, false)}</strong></td>
 					<td ${this.cellBorder}  class="arabic-words"><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					true,
@@ -572,12 +574,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						this.totalBenefitsValue * 12,
 						false,
 					)}</strong></td>
-<td ${this.cellBorder}  class="arabic-words"  ><strong>${this.formatBenefitNumber(
+<td ${this.cellBorder}  class="arabic-words"><strong>${this.formatBenefitNumber(
 						this.totalBenefitsValue * 12,
 						true,
 						LANGUAGE.AR,
 					)}</strong></td>
-<td ${this.cellBorder}class="english-words"><strong>${this.formatBenefitNumber(
+<td ${this.cellBorder} class="english-words"><strong>${this.formatBenefitNumber(
 						this.totalBenefitsValue * 12,
 						true,
 						LANGUAGE.EN,
