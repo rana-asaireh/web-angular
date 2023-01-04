@@ -7,3 +7,9 @@
 .label-max-width {
 	max-width: calc(100% - 30px);
 }
+.image-container {
+	height: 45px;
+	img {
+		height: 100%;
+	}
+}
