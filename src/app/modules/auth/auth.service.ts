@@ -10,6 +10,8 @@ import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import { throwError } from 'rxjs';
+import * as crypto from 'crypto';
+
 @Injectable({
 	providedIn: 'root',
 })
@@ -422,5 +424,21 @@ export class AuthService {
 			.pipe(data => {
 				return data;
 			});
+	}
+
+	decrypt(text: any) {
+		const algorithm = 'aes-256-ctr';
+		const ENCRYPTION_KEY = Buffer.from('FoCKvdLslUuB4y3EZlKate7XGottHski1LmyqJHvUhs=', 'base64');
+		const textParts = text.split(':');
+		const iv = Buffer.from(textParts.shift(), 'hex');
+		const encryptedText = Buffer.from(textParts.join(':'), 'hex');
+		const decipher = crypto.createDecipheriv(algorithm, ENCRYPTION_KEY, iv);
+		let decrypted = decipher.update(encryptedText);
+		decrypted = Buffer.concat([decrypted, decipher.final()]);
+		return decrypted.toString();
+	}
+
+	parseJwt(token: string) {
+		return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());
 	}
 }
