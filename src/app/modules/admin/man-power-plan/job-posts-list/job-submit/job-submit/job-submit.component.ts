@@ -467,17 +467,14 @@ export class JobSubmitComponent implements OnInit {
 			this.jobExtraFields = [];
 			return;
 		}
+		// keeps the old extra fields if the extra fields are deleted
+		this.jobExtraFields = jobExtraFieldsFromJobPost;
 		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
 			// find index from JobPostExtraFields, if field from JobExtraFields is exists
 			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (index > -1) {
-				// if exists, fill answered data from jobpost details
-				field.answer = jobExtraFieldsFromJobPost[index]?.answer;
-				field.comment = jobExtraFieldsFromJobPost[index]?.comment;
-				field.options = jobExtraFieldsFromJobPost[index]?.options;
-				// if you want more details from JobPostExtraFields you can use this.jobExtraFields({...field, ...jobExtraFieldsFromJobPost[index]})
+			if (index === -1) {
+				this.jobExtraFields.push(field);
 			}
-			this.jobExtraFields.push(field);
 		});
 	}
 
