@@ -44,6 +44,7 @@ export class AuthService {
 			)
 			.pipe(
 				map((userData: any) => {
+					userData = this.prepareUserData(userData);
 					return { userData, rememberMe: loginData.rememberMe };
 				}),
 			);
@@ -193,6 +194,7 @@ export class AuthService {
 	linkedinLogin(code: string): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
 			map((userData: UserData) => {
+				userData = this.prepareUserData(userData);
 				this.currentUser.setUserData(userData, true);
 				return userData;
 			}),
@@ -236,6 +238,7 @@ export class AuthService {
 	facebookLogin(data: { access_token: string; email?: string }): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.facebook, data, this.httpOptions).pipe(
 			map((userData: UserData) => {
+				userData = this.prepareUserData(userData);
 				if (userData.user.confirmed) {
 					this.currentUser.setUserData(userData, true);
 				}
@@ -273,6 +276,7 @@ export class AuthService {
 						.post<UserData>(apiPaths.auth.ssoLogin, { access_token: accessToken }, this.httpOptions)
 						.pipe(
 							map((userData: UserData) => {
+								userData = this.prepareUserData(userData);
 								this.currentUser.setUserData(userData, true);
 								return userData;
 							}),
@@ -426,6 +430,7 @@ export class AuthService {
 			});
 	}
 
+	// Decryption for the incoming user data after login
 	decrypt(text: any) {
 		const algorithm = 'aes-256-ctr';
 		const ENCRYPTION_KEY = Buffer.from('FoCKvdLslUuB4y3EZlKate7XGottHski1LmyqJHvUhs=', 'base64');
@@ -438,7 +443,10 @@ export class AuthService {
 		return decrypted.toString();
 	}
 
-	parseJwt(token: string) {
-		return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());
+	//Prepare the data after recieve the token and load as how the system need the data recieved
+	prepareUserData(data: any): UserData {
+		const userData = JSON.parse(this.decrypt(data.user));
+		data.user = userData;
+		return data;
 	}
 }

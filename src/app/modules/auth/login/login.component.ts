@@ -131,7 +131,6 @@ export class LoginComponent implements OnInit {
 		this.authService.login(loginData).subscribe(
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
-				data = this.preprateUserData(data);
 				if (!this.checkMFA(data)) {
 					this.setUserData(data.userData, data.rememberMe);
 				}
@@ -290,12 +289,5 @@ export class LoginComponent implements OnInit {
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUser.setUserData(data, rememberMe);
 		this.onLoginPassed();
-	}
-
-	preprateUserData(data: { userData: any; rememberMe: boolean }): any {
-		const token = this.authService.decrypt(data.userData.token);
-		const payloadData = this.authService.parseJwt(token);
-		data.userData = { user: { ...payloadData, ...data.userData }, token };
-		return data;
 	}
 }
