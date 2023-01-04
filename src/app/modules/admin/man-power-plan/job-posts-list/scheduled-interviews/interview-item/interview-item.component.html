@@ -1,0 +1,306 @@
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<div class="d-flex flex-column flex-xl-row justify-content-between w-100 no-gutters row-gap-2">
+			<div class="d-flex flex-column col-12 col-xl-3 row-gap-1 text-left">
+				<div>
+					<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
+						interview.job_application.jobseeker | fullName
+					}}</span>
+					<span (click)="redirectToProfile()" class="ml-1 text-primary text-underlined cursor-pointer">{{
+						'talent_acquisition.view_profile' | translate
+					}}</span>
+				</div>
+				<div>
+					<span class="text-color"
+						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
+						<span class="text-info text-capitalize">
+							{{ interview?.job_application?.job_post?.basic_details?.title }}</span
+						></span
+					>
+				</div>
+				<span class="text-color">
+					{{ 'fields_list.reference_id_number' | translate }}:
+					<span class="text-color">{{
+						interview?.job_application?.jobseeker?.job_seeker_sequential_id
+					}}</span></span
+				>
+			</div>
+
+			<div
+				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
+			>
+				<div class="d-flex justify-content-lg-end flex-wrap col-12 no-gutters p-0 row-gap-1 gap-1">
+					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
+						<hyr-button
+							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
+							label="talent_acquisition.reject"
+							type="btn-danger"
+							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
+						<hyr-button
+							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
+							label="talent_acquisition.accept"
+							type="btn-success"
+							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div
+						class="header-btn"
+						placement="top"
+						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
+						*ngIf="showTimer && interview?.details?.time"
+					>
+						<hyr-countdown-timer
+							*ngIf="showTimer && interview?.details?.time"
+							[time]="interview?.details?.time"
+							(countdownTimerVisibilityChanged)="countdownTimerVisibilityChanged($event)"
+						></hyr-countdown-timer>
+					</div>
+					<div class="header-btn">
+						<hyr-button
+							label="talent_acquisition.set_reminder"
+							icon="ri-notification-3-line"
+							type="btn-outline-dark"
+							(clicked)="openReminderFormModal()"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div class="header-btn">
+						<hyr-button
+							label="talent_acquisition.view_job_details"
+							type="btn-outline-dark"
+							(clicked)="redirectToJobDetails()"
+							[block]="true"
+						></hyr-button>
+					</div>
+
+					<div
+						class="header-btn"
+						[ngbPopover]="canFillEvaluation && hasPermission ? '' : popoverContent"
+						placement="bottom auto"
+						triggers="mouseenter:mouseleave"
+						container="body"
+						popoverClass="popover-sm"
+						*ngIf="canFillEvaluation && hasPermission"
+					>
+						<hyr-button
+							label="talent_acquisition.fill_evaluation"
+							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-fill' }}"
+							(clicked)="openEvaluationFormModal()"
+							[block]="true"
+						></hyr-button>
+					</div>
+					<div
+						class="header-btn"
+						*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
+					>
+						<hyr-button
+							label="talent_acquisition.view_evaluation_form"
+							(clicked)="viewEvaluation()"
+							[block]="true"
+						></hyr-button>
+					</div>
+				</div>
+				<ng-template #popoverContent>
+					<div class="text-left">
+						<div class="d-flex">
+							<i class="text-primary ri-lock-2-fill" [class.font-weight-bolder]="true"></i>
+							<span class="text-black font-weight-bold fs-16 ml-1">{{
+								'talent_acquisition.evaluation_form' | translate
+							}}</span>
+						</div>
+						<div class="mt-3 text-color fs-14">
+							{{ 'talent_acquisition.fill_evaluation_toolTip_msg' | translate }}
+						</div>
+					</div>
+				</ng-template>
+
+				<div class="d-flex flex-column row-gap-1 justify-content-md-end align-items-lg-end w-100">
+					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
+						'talent_acquisition.completed' | translate
+					}}</span>
+
+					<span
+						class="font-weight-bold text-warning"
+						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.UPCOMING"
+						>{{ 'talent_acquisition.upcoming_interviews' | translate }}
+					</span>
+					<span
+						class="font-weight-bold text-warning"
+						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.SCHEDULED"
+						>{{ 'talent_acquisition.pending' | translate }}
+					</span>
+
+					<p class="fs-14" *ngIf="daysUntilInterview >= 1; else hrs_and_min">
+						{{
+							'talent_acquisition.days_later'
+								| translate
+									: {
+											days: daysUntilInterview
+									  }
+						}}
+					</p>
+					<ng-template #hrs_and_min>
+						<p class="fs-14" *ngIf="hoursUntilInterview && minutesUntilInterview; else hrs">
+							{{
+								'talent_acquisition.hr_and_min_later'
+									| translate
+										: {
+												hrs: hoursUntilInterview,
+												mins: minutesUntilInterview
+										  }
+							}}
+						</p>
+					</ng-template>
+					<ng-template #hrs>
+						<p class="fs-14" *ngIf="hoursUntilInterview; else min">
+							{{
+								'talent_acquisition.hr_later'
+									| translate
+										: {
+												hrs: hoursUntilInterview
+										  }
+							}}
+						</p>
+					</ng-template>
+					<ng-template #min>
+						<p class="fs-14" *ngIf="minutesUntilInterview">
+							{{
+								'talent_acquisition.min_later'
+									| translate
+										: {
+												mins: minutesUntilInterview
+										  }
+							}}
+						</p>
+					</ng-template>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap text-left py-4">
+			<div class="col-12 col-md-6 col-border-seperator">
+				<h5 class="mb-4">{{ 'talent_acquisition.job_details' | translate }}</h5>
+				<div class="my-3">
+					<span class="text-capitalize font-weight-bold">{{
+						'talent_acquisition.position' | translate
+					}}</span>
+
+					<p class="pt-1 text-color">
+						{{ interview?.job_application?.job_post?.basic_details?.title }}
+						<span
+							class="ml-1 text-primary cursor-pointer text-underlined"
+							(click)="redirectToJobDetails()"
+							>{{ 'talent_acquisition.view_job' | translate }}</span
+						>
+					</p>
+				</div>
+				<div class="my-3" *ngIf="interview?.job_application?.job_post?.basic_details?.org_structure?.name">
+					<span class="text-capitalize font-weight-bold">{{
+						'man_power_plan.org_structure' | translate
+					}}</span>
+
+					<p class="pt-1 text-color">
+						{{ interview?.job_application?.job_post?.basic_details?.org_structure?.name }}
+					</p>
+				</div>
+
+				<div class="my-3" *ngIf="recruiters.length">
+					<span class="font-weight-bold">{{ 'man_power_plan.recruiter(s)' | translate }}</span>
+					<hyr-name-container [names]="recruiters" background="bg-purple-100"></hyr-name-container>
+				</div>
+
+				<div class="my-3" *ngIf="hiringManagers.length">
+					<span class="font-weight-bold">{{ 'man_power_plan.hiring_manager(s)' | translate }}</span>
+					<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
+				</div>
+				<div class="my-3" *ngIf="interviewers.length">
+					<span class="font-weight-bold">{{ 'talent_acquisition.interviewer' | translate }}</span>
+					<hyr-name-container [names]="interviewers" background="bg-gold-100"></hyr-name-container>
+				</div>
+			</div>
+			<div class="col-12 col-md-6 py-4 py-md-0 pl-md-5">
+				<h5 class="mb-4 text-capitalize">{{ 'talent_acquisition.interview_details' | translate }}</h5>
+				<div class="my-3">
+					<span class="text-capitalize font-weight-bold">{{
+						'talent_acquisition.day_and_time' | translate
+					}}</span>
+
+					<p class="pt-1 text-color">{{ interviewTimeStr }}</p>
+				</div>
+				<div class="my-3">
+					<span class="text-capitalize font-weight-bold">{{
+						'talent_acquisition.duration' | translate
+					}}</span>
+
+					<p class="pt-1 text-color">
+						{{ interview?.details?.duration }} {{ 'talent_acquisition.min' | translate }}
+					</p>
+				</div>
+				<div class="my-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
+					<span class="text-capitalize font-weight-bold">{{
+						'talent_acquisition.interview_type' | translate
+					}}</span>
+
+					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }">
+						{{ interview?.details?.type }}
+					</p>
+				</div>
+				<div class="my-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
+					<ng-container *ngIf="interview?.details?.type === interviewChannel.ONLINE">
+						<span class="text-capitalize font-weight-bold">{{
+							'talent_acquisition.interview_link' | translate
+						}}</span>
+						<ng-container *ngIf="currentMeetingLinkType !== -1">
+							<div class="d-flex align-items-center py-1">
+								<img
+									[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
+									[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
+								/><span class="text-color">{{ MEETING_LINK_TYPES[currentMeetingLinkType].value }}</span>
+							</div>
+						</ng-container>
+						<a
+							*ngIf="!evaluationFilled && interview?.details?.online_meetings?.[0]?.link"
+							class="pt-1 d-block text-info"
+							[ngClass]="{ 'text-color': !evaluationFilled }"
+							target="_blank"
+							[href]="getClickableLink(interview?.details?.online_meetings?.[0]?.link ??'')"
+							>{{ 'talent_acquisition.click_here' | translate }}</a
+						>
+						<p *ngIf="evaluationFilled">{{ 'talent_acquisition.click_here' | translate }}</p>
+					</ng-container>
+					<ng-container *ngIf="interview?.details?.type === interviewChannel.FACE_TO_FACE">
+						<span class="text-capitalize font-weight-bold">{{
+							'talent_acquisition.interview_location' | translate
+						}}</span>
+						<div
+							class="d-flex align-items-center py-1 cursor-pointer"
+							*ngIf="interview.details.address && interview.details.address?.show_on_map"
+							(click)="locationsService.openLocationOnMap(interview.details.address)"
+						>
+							<img class="mr-1" [src]="GOOGLE_MAP_SVG" /><span class="text-info">Google Map</span>
+						</div>
+					</ng-container>
+				</div>
+				<div
+					class="my-3"
+					*ngIf="interview?.details?.online_meetings?.[0]?.passcode"
+					[ngClass]="{ 'opacity-50': evaluationFilled }"
+				>
+					<span class="text-capitalize font-weight-bold">{{
+						'talent_acquisition.interview_pass_code' | translate
+					}}</span>
+
+					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }">
+						{{ interview?.details?.online_meetings?.[0]?.passcode }}
+					</p>
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

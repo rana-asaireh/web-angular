@@ -17,9 +17,16 @@ export class FiltersV2Component implements OnInit {
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 
 	constructor(private filtersV2Service: FiltersV2Service) {}
-	ngOnInit() {
+	ngOnInit(): void {
 		if (this.searchData.config) {
 			this.searchData.config.filterStyle = true;
+		}
+		if (
+			(this.searchData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
+				this.searchData.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) &&
+			this.searchData.config
+		) {
+			this.searchData.config.vertical = true;
 		}
 	}
 	dateUpdated($event: any): void {

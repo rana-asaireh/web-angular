@@ -3,6 +3,7 @@
 @import 'app/styles/reboot-extend.scss';
 // /* Importing Font files. */
 @import 'assets/fonts/roboto/roboto.css';
+@import 'assets/fonts/arabic-fonts/arabic-font-faces.css';
 // // @import 'assets/fonts/arabic-fonts/arabic-font-faces.css';
 // // @import 'assets/fonts/ubuntu/ubuntu-font-faces.css';
 // @import 'assets/fonts/material-icons/material-icons-font-face.css';
@@ -17,7 +18,7 @@
 // /* Importing Bootstrap SCSS file. */
 @import '~bootstrap/scss/bootstrap';
 
-// @import 'app/styles/customization.scss';
+@import 'app/styles/customization.scss';
 
 // @import 'app/styles/animation.scss';
 

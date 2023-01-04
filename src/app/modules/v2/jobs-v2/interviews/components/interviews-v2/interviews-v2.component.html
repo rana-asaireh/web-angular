@@ -14,12 +14,14 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
-	<div class="col-md-8 col-lg-9">
-		<hyr-search-input
+	<div class="w-100">
+		<hyr-page-header-wrapper
 			[canShowFilter]="true"
-			[canShowSearch]="false"
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
 			(filterClicked)="isFilterShown = true"
-		></hyr-search-input>
+		></hyr-page-header-wrapper>
+
 		<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		</div>
@@ -28,12 +30,13 @@
 
 		<div *ngIf="interviewList">
 			<div class="mt-2" *ngFor="let interview of interviewList.docs">
-				<hyr-scheduled-interview-item
+				<hyr-interview-item
 					[interview]="interview"
 					[evaluationFormLayoutContent]="evaluationFormLayoutContent"
 					(evaluationFormSubmitted)="evaluationFormSubmitted()"
+					[interviewType]="interviewType"
 				>
-				</hyr-scheduled-interview-item>
+				</hyr-interview-item>
 			</div>
 		</div>
 

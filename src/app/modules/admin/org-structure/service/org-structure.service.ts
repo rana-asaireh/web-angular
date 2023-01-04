@@ -5,6 +5,8 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -106,5 +108,29 @@ export class OrgStructureService {
 				unit.name = unit.translations?.[currentLanguage]?.name || unit.name;
 			});
 		});
+	}
+
+	fillRecruiters(jobPost: JobPostGETModel): string[] {
+		const fullNamePipe = new FullNamePipe();
+		const recruiters: Set<string> = new Set();
+		jobPost?.basic_details?.recruiters?.forEach((rec: any) => {
+			recruiters.add(fullNamePipe.transform(rec));
+		});
+		return Array.from(recruiters);
+	}
+
+	fillHiringMangers(jobPost: JobPostGETModel): string[] {
+		const hiringManagers: Set<string> = new Set();
+		const fullNamePipe = new FullNamePipe();
+		if (!jobPost?.basic_details?.hiring_managers?.length) {
+			return [];
+		}
+		for (const mgr of jobPost?.basic_details?.hiring_managers) {
+			for (const admin of mgr.admins) {
+				const adminSt = fullNamePipe.transform(admin as any);
+				hiringManagers.add(adminSt);
+			}
+		}
+		return Array.from(hiringManagers);
 	}
 }

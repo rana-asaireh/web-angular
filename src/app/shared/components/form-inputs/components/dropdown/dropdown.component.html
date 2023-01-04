@@ -7,7 +7,7 @@
 			#select
 			[class.d-block]="input.options?.length || isLoaderHidden"
 			class="select-input w-100 d-none"
-			[ngClass]="[input.config?.ngSelectInputSize || '', input.config?.isFlat ? 'is-flat' : '']"
+			[ngClass]="['select-input-' + size, input.config?.isFlat ? 'is-flat' : '']"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
@@ -82,7 +82,7 @@
 		<ng-select
 			#select
 			class="select-input w-100"
-			[ngClass]="[input.config?.ngSelectInputSize || '']"
+			[ngClass]="['select-input-' + size]"
 			[bindLabel]="input?.config?.can_accept_custom_values ? 'value' : 'name'"
 			[bindValue]="input?.config?.can_accept_custom_values ? 'key' : ''"
 			[items]="input.options || tagsList"
@@ -121,7 +121,7 @@
 		<ng-select
 			#select
 			class="select-input w-100"
-			[ngClass]="[input.config?.ngSelectInputSize || '']"
+			[ngClass]="['select-input-' + size]"
 			bindLabel="value"
 			bindValue="key"
 			[items]="input.options || []"
@@ -150,6 +150,7 @@
 			(open)="opened($event)"
 			(add)="addTag.emit($event)"
 			[markFirst]="!input?.config?.addTag"
+			[searchTerm]="searchBar.value"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">

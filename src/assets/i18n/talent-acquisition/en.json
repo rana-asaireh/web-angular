@@ -572,6 +572,19 @@
         "last_modified_by":"Last Modified by",
         "created_at":"Created at",
         "last_modified_at":"Last Modified at",
-        "total_no_of_levels":"Total No. of levels"
+        "for_the_position_of":"For the Position of",
+        "total_no_of_levels":"Total No. of levels",
+        "set_reminder":"Set Reminder",
+        "time_to_interview":"Time To interview",
+        "fill_evaluation_toolTip_msg":"You can fill the evaluation form on the day of the interview.",
+        "upcoming_interviews":"Upcoming Interviews",
+        "day_and_time":"Day & Time",
+        "interview_location":"Interview Location",
+        "view_job":"View Job",
+        "days_later":"{{days}} Days Later",
+        "hr_and_min_later":"{{hrs}} Hr and {{mins}} Min Later",
+        "hr_later":"{{hrs}} Hour Later",
+        "min_later":"{{mins}} Min Later"
+        
     }
 }

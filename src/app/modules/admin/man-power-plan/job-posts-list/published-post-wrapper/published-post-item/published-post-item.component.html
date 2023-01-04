@@ -2,7 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column row-gap-1 text-left">
 			<div class="text-color">{{ '#' + jobPost?.job_post_number }}</div>
-			<div class="text-links font-weight-bolder fs-16 text-capitalize cursor-pointer" (click)="showDetails()">
+			<div class="font-weight-bolder fs-16 text-capitalize cursor-pointer" (click)="showDetails()">
 				{{ jobPost?.basic_details?.title }}
 			</div>
 		</div>
@@ -41,7 +41,7 @@
 					<div class="d-flex align-items-center text-capitalize">
 						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
 						<hyr-name-container
-							background="bg-light-gold"
+							background="bg-gold-100"
 							[names]="[jobPost?.created_by?.full_name]"
 						></hyr-name-container>
 					</div>

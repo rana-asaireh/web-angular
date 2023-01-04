@@ -27,7 +27,7 @@
 }
 
 .cursor-select {
-	cursor: auto;
+	cursor: default;
 }
 
 //Print
@@ -60,4 +60,8 @@
 	&::-webkit-scrollbar {
 		display: none;
 	}
+}
+
+.opacity-50 {
+	opacity: 0.5;
 }

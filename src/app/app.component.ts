@@ -76,8 +76,9 @@ export class AppComponent implements OnInit {
 	}
 
 	loadToolTipConfig(): void {
-		this.toolTipConfig.placement =
-			this.currentUserService.getCurrentLanguage().toUpperCase() === 'AR' ? 'left' : 'right';
+		this.toolTipConfig.placement = `${
+			this.currentUserService.getCurrentLanguage().toUpperCase() === 'AR' ? 'left' : 'right'
+		} auto`;
 		// used to make sure the ngToolTip overflow over an element
 		this.toolTipConfig.container = 'body';
 	}

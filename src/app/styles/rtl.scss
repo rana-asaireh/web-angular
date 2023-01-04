@@ -4,7 +4,11 @@
 @function neg($val) {
 	@return $val * -1;
 }
+
 [dir='rtl'] {
+	body {
+		font-family: FS-Albert-Arabic-Web;
+	}
 	.text-left {
 		text-align: right !important;
 	}

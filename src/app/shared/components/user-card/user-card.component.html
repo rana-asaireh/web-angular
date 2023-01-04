@@ -24,7 +24,7 @@
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="dropdownManual">
 			<button
 				ngbDropdownItem
-				class="d-flex flex-row align-items-center px-0"
+				class="d-flex flex-row align-items-center px-0 py-2"
 				*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 				[routerLink]="currentUserService.getUserDefaultPage()"
 			>
@@ -33,16 +33,16 @@
 			</button>
 			<button
 				ngbDropdownItem
-				class="d-flex flex-row align-items-center px-0"
+				class="d-flex flex-row align-items-center px-0 py-2"
 				*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
 				[routerLink]="currentUserService.getUserDefaultPage()"
 			>
-				<i class="ri-briefcase-4-fill fs-16 px-2"></i>
+				<i class="ri-briefcase-4-fill fs-16 px-2 py-2"></i>
 				<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
 			</button>
 			<button
 				ngbDropdownItem
-				class="d-flex flex-row align-items-center px-0"
+				class="d-flex flex-row align-items-center px-0 py-2"
 				*ngIf="
 					currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER
 				"
@@ -51,7 +51,7 @@
 				<i class="ri-settings-4-line fs-16 px-2"></i>
 				<span class="fs-16 text-body px-2">{{ 'others.settings' | translate }}</span>
 			</button>
-			<button ngbDropdownItem class="fs-16 d-flex flex-row align-items-center px-0" (click)="logout()">
+			<button ngbDropdownItem class="fs-16 d-flex flex-row align-items-center px-0 py-2" (click)="logout()">
 				<i class="ri-logout-circle-line px-2"></i>
 				<span class="fs-16 text-body px-2">{{ 'others.sign_out' | translate }}</span>
 			</button>

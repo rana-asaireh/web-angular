@@ -24,10 +24,17 @@
 	background-color: $gray-100;
 }
 
+.bg-purple-100 {
+	background-color: mix(white, $purple, 90);
+}
+.bg-gold-100 {
+	background-color: mix(white, $gold, 90);
+}
+
 .bg-fade {
 	background: linear-gradient(90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
 }
 
-.bg-light-gold {
-	background-color: mix(white, $gold, 90);
+.bg-gray-light {
+	background-color: $gray-100;
 }

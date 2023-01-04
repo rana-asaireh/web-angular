@@ -197,6 +197,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	reset(event?: FormGroup): void {
+		if (event) {
+			this.filtersV2Service.resetFilters(event);
+		}
 		this.formGroup.reset();
 		this.resetSearch.emit(event);
 	}

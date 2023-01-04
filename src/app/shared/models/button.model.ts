@@ -16,6 +16,8 @@ export type buttonType =
 	| 'btn-outline-warning'
 	| 'btn-outline-info'
 	| 'btn-outline-light'
-	| 'btn-outline-dark';
+	| 'btn-outline-dark'
+	| 'btn-outline-gold';
+
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg';
 export type buttonBlockOn = 'none' | 'sm' | 'md' | 'lg';

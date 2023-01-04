@@ -320,6 +320,8 @@
         "vacancies_filled":"Vacancies Filled",
         "vacancies_still_open":"Vacancies Still Open",
         "stage_template": "Stage Template",
+        "recruiter(s)":"Recruiter(s)",
+        "hiring_manager(s)":"Hiring Manager(s)",
         "relates_to":"Relates to",
         "expires_on" :"Expires on",
         "posted_on":"Posted on",
