@@ -11,4 +11,7 @@ export interface InfoSectionCard {
 		classes: string;
 		onClick: () => void;
 	};
+	isActive?: boolean;
+	isFade?: boolean;
+	isCenter?: boolean;
 }

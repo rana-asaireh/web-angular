@@ -13,6 +13,7 @@ import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { formInputSize } from '@shared/models/form-input.model';
 
 @Component({
 	selector: 'hyr-datepicker',
@@ -24,6 +25,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	@Input() input: InputBase<string | number[]>;
 	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() size: formInputSize = 'md';
 	@Output() dateSelected = new EventEmitter<any>();
 	@Output() inputUpdated = new EventEmitter<any>();
 	minErrorMsg = false;

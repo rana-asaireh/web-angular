@@ -121,6 +121,7 @@
         "side_filter":"Side Filter",
         "by":"by",
         "on":"on",
-        "add_now":"Add now"
+        "add_now":"Add now",
+        "interview_location_map":"Interview Location Map"
     }
 }

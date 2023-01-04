@@ -9,6 +9,7 @@ export interface OnlineMeeting {
 	passcode: string;
 	created_at: Date;
 	updated_at: Date;
+	type: string;
 }
 
 export interface Response {
@@ -116,3 +117,4 @@ export interface InterviewGETModel {
 export interface InterviewGETModelPaginated extends PaginatedResponse {
 	docs: InterviewGETModel[];
 }
+export type interviewType = 'upcoming' | 'scheduled' | 'completed' | 'cancelled';

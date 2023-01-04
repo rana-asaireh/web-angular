@@ -88,7 +88,15 @@
         "will_start": "سوف يبدأ",
         "will_repeat": "سوف تتكرر",
         "every": "كل",
-        "will_run_only": "سوف تعمل فقط"
+        "will_run_only": "سوف تعمل فقط",
+        "hour_day_month":"ساعة / يوم / شهر",
+         "will_start_after": "سوف يبدأ بعد",
+        "will_repeat_every": "سوف تتكرر كل",
+        "repeat":"تتكرر",
+        "set_interview_reminder":"ضبط تذكير المقابلة",
+        "warning_msg":"عندما يُدعى الباحث عن عمل إلى مقابلة ، يجب على الباحث عن العمل بعد التذكير و قبل الموعد بقبول المقابلة."
+
+
     },
     "questions_builder": {
         "questions_builder": "منشئ الأسئلة"

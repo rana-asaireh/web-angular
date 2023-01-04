@@ -235,6 +235,10 @@
         "remark": "ملاحظة",
         "job": "الوظيفة",
         "show_all":"... عرض الكل",
-        "filter":"تصنيف"
+        "filter":"تصنيف",
+        "upcoming_interviews":"المقابلات القادمة",
+        "scheduled_interviews":"المقابلات المجدولة",
+        "completed_interviews":"المقابلات المنتهية",
+        "cancelled_interviews":"المقابلات الملغية"
 }
 }

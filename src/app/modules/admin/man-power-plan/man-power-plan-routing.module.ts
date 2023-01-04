@@ -12,7 +12,7 @@ import { JobsBudgetVacanciesV2Component } from '@v2/jobs-v2/jobs-budget-vacancie
 import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
 import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/components/jobs-requisitions-v2/jobs-requisitions-v2.component';
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
-import { ScheduledInterviewsV2Component } from '@v2/jobs-v2/interviews/components/scheduled-interviews-v2/scheduled-interviews-v2.component';
+import { InterviewsV2Component } from '@v2/jobs-v2/interviews/components/interviews-v2/interviews-v2.component';
 import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
 
 const routes: Routes = [
@@ -25,7 +25,7 @@ const routes: Routes = [
 			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component },
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
-			{ path: 'interviews', component: ScheduledInterviewsV2Component },
+			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
 			{ path: 'shared-profiles', component: SharedApplicationsListComponent },
 			{ path: 'shared-offers', component: SharedOfferActionsListComponent },
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },

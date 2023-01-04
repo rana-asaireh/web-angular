@@ -132,7 +132,7 @@
         "no_of_applications": "عدد طلبات التوظيف",
         "no_of_vacancies": "عدد الوظائف الشاغرة",
         "closed_vacancies": "وظائف شاغرة مغلقة",
-        "no_of_days_open": "عدد أيام التقديم للتوظيفة",
+        "no_of_days_open": "عدد أيام التقديم للوظيفة",
         "vacancies": "الشواغر",
         "vacancy_details": "تفاصيل الوظيفة الشاغرة",
         "status": "الحالة",
@@ -270,9 +270,14 @@
         "view_applicants":"عرض المتقدمين",
         "no_of_applicants":"عدد المتقدمين",
         "no_hiring_manager_for_job": "لا يوجد مدراء توظيف لهذه الوظيفة",
-        "no_ recruiter_for_job": "لا يوجد مسؤولين توظيف لهذه الوظيفة"
-
-
-
+        "no_ recruiter_for_job": "لا يوجد مسؤولين توظيف لهذه الوظيفة",
+        "recruiter(s)":"مسؤول(ين) التوظيف",
+        "hiring_manager(s)":"مدير(ي) التوظيف",
+        "relates_to":"متعلقة في",
+        "expires_on" :"تنتهي في",
+        "posted_on":"نشرت في",
+        "application_ratio":"معدل النموذج",
+        "vacancies_stats":"احصائيات الوظائف الشاغرة",
+        "jobs_Stats":"احصائيات الوظائف"
     }
 }

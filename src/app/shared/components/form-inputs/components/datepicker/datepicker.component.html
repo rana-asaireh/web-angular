@@ -1,6 +1,6 @@
 <div
 	class="input-group datepicker date border single"
-	[ngClass]="[input.config?.datePickerSize || '']"
+	[ngClass]="'datepicker-' + size"
 	*ngIf="input.config?.dateType === 'single' || !input.config?.dateType"
 	[formGroup]="form"
 >

@@ -11,6 +11,7 @@
 		(phoneChanged)="phoneUpdated($event)"
 		(sliderRangeChanged)="sliderRangeUpdated($event, searchData)"
 		[keyReference]="searchData.keyReference"
+		size="lg"
 	></hyr-dynamic-input-painter>
 
 	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">

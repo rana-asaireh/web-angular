@@ -6,7 +6,7 @@ import { distinctUntilChanged } from 'rxjs/operators';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
-import { EXPORTABLE_FIELD_TYPE } from '@shared/constants/general';
+import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -78,10 +78,48 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'fields_list.interviews',
-						link: '/admin/man-power-plan/interviews',
+						link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.UPCOMING}`,
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 							this.currentUserService.isSuperAdmin(),
+						children: [
+							{
+								title: 'fields_list.upcoming_interviews',
+								link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.UPCOMING}`,
+								hasPermission:
+									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							},
+							{
+								title: 'fields_list.scheduled_interviews',
+								link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.SCHEDULED}`,
+								hasPermission:
+									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							},
+							{
+								title: 'fields_list.completed_interviews',
+								link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.COMPLETED}`,
+								hasPermission:
+									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							},
+							// {
+							// 	title: 'fields_list.cancelled_interviews',
+							// 	link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.CANCELLED}`,
+							// 	hasPermission:
+							// 		this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+							// 		this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+							// 		this.currentUserService.isSuperAdmin() ||
+							// 		this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+							// },
+						],
 					},
 					{
 						title: 'fields_list.shared_profiles',

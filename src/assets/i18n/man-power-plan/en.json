@@ -322,10 +322,19 @@
         "vacancies_filled":"Vacancies Filled",
         "vacancies_still_open":"Vacancies Still Open",
         "stage_template": "Stage Template",
-         "view_applicants":"View Applicants",
-         "no_of_applicants":"No. Of Applicants",
-         "no_hiring_manager_for_job": "There are no hiring managers for this job",
-         "no_ recruiter_for_job": "There are no recruiters for this job"
+        "view_applicants":"View Applicants",
+        "no_of_applicants":"No. Of Applicants",
+        "no_hiring_manager_for_job": "There are no hiring managers for this job",
+        "no_ recruiter_for_job": "There are no recruiters for this job",
+        "recruiter(s)":"Recruiter(s)",
+        "hiring_manager(s)":"Hiring Manager(s)",
+        "relates_to":"Relates to",
+        "expires_on" :"Expires on",
+        "posted_on":"Posted on",
+        "application_ratio":"Application Ratio",
+        "vacancies_stats":"Vacancies Stats",
+        "jobs_Stats":"Jobs Stats"
+
 
     }
 }

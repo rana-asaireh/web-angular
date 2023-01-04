@@ -1,23 +1,23 @@
 @import 'src/app/styles/variables.scss';
 
-.select-input {
-	height: calc(1.5em + 1rem + 0px);
+.select-input-md {
+	height: $input-md;
 	font-size: $font-size-md;
 	line-height: $line-height-lg;
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 0.75rem + 4px);
+			height: $input-md;
 		}
 	}
 }
 
 .select-input-lg {
-	height: calc(1.5em + 1rem + 2px);
-	font-size: $font-size-md;
+	height: $input-lg;
+	font-size: 1rem;
 	line-height: $line-height-lg;
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 1rem + 6px) !important;
+			height: $input-lg;
 		}
 		.ng-dropdown-panel {
 			border-radius: $border-radius-lg !important;
@@ -25,12 +25,12 @@
 	}
 }
 .select-input-sm {
-	height: calc(1.5em + 0.5rem + 2px);
+	height: $input-sm;
 	font-size: $font-size-sm;
 	line-height: $line-height-lg;
 	::ng-deep {
 		.ng-select-container {
-			height: calc(1.5em + 0.5rem + 2px) !important;
+			height: $input-sm;
 		}
 		.ng-dropdown-panel {
 			border-radius: $border-radius-sm !important;

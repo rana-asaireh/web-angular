@@ -90,3 +90,19 @@ export function UTCToTimezone(
 		(addTimezone ? ` ${timeZone}` : '')
 	);
 }
+
+export function getDays(ms: number, daysInHour: boolean): number {
+	if (daysInHour) {
+		return Math.floor(ms / (1000 * 60 * 60));
+	}
+	return Math.floor(ms / (1000 * 60 * 60 * 24));
+}
+export function getHours(ms: number): number {
+	return Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+}
+export function getMinutes(ms: number): number {
+	return Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+}
+export function getSeconds(ms: number): number {
+	return Math.floor((ms / 1000) % 60);
+}

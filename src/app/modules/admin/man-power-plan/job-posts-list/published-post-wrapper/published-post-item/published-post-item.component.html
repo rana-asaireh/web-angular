@@ -1,156 +1,164 @@
-<div class="bg-white light-shadow primary-radius m-2 text-headings fs-14">
-	<div class="page-head border-bottom p-2 justify-content-end">
-		<div class="d-flex action-container">
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<div class="d-flex flex-column row-gap-1 text-left">
+			<div class="text-color">{{ '#' + jobPost?.job_post_number }}</div>
+			<div class="font-weight-bolder fs-16 text-capitalize cursor-pointer" (click)="showDetails()">
+				{{ jobPost?.basic_details?.title }}
+			</div>
+		</div>
+		<div class="d-flex flex-column align-items-end row-gap-1">
 			<hyr-button
-				*ngFor="let action of actions; last as last"
-				[label]="(action.icon ? '' : action.label) | translate"
-				[ngbTooltip]="action.label | translate"
-				[placement]="last ? (document.dir === 'rtl' ? 'right' : 'left') : 'bottom'"
-				[icon]="action.icon"
-				(clicked)="performAction(action)"
-			></hyr-button>
+				icon="ri-more-2-fill"
+				type="btn-outline-dark"
+				size="btn-sm"
+				[isIconBold]="true"
+				(clicked)="openModal(jobPost)"
+			>
+			</hyr-button>
+			<hyr-job-post-pretty-status
+				[status]="jobPost.latest_status.status"
+				[showInRow]="true"
+			></hyr-job-post-pretty-status>
 		</div>
-	</div>
-	<div class="d-md-flex justify-content-md-between p-3">
-		<div class="w-50 fs-14">
-			<div class="text-body">{{ '#' + jobPost.job_post_number }}</div>
-			<div class="text-headings font-weight-bold fs-16">{{ jobPost.basic_details.title }}</div>
-			<div class="text-body fs-14">
-				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
-			</div>
-			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
-				<span class="text-headings fs-14">{{ 'man_power_plan.units' | translate }}:</span>
-				<span
-					class="mr-2 text-body fs-14"
-					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
-				>
-					{{ unit?.translations?.[lang]?.name  || 	 unit?.name }}
-					<span *ngIf="!last">,</span>
-				</span>
-			</div>
-			<div *ngIf="jobPost.extra_details?.sector" class="text-body fs-14">
-				{{ jobPost.extra_details?.sector?.job_post || '' }}
-			</div>
-			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
-				{{
-					(jobPost.extra_details.job_city?.length
-						? (jobPost.extra_details.job_city | joinArray) + ', '
-						: '') + jobPost.extra_details.job_country?.job_post
-				}}
-			</div>
-			<div class="d-flex">
-				<span class="text-headings mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
-				<span class="text-body fs-14">{{ jobPost.created_by | fullName }}</span>
-			</div>
-			<div class="d-flex" *ngIf="jobPost.shared_with && jobPost.shared_with.length">
-				<span class="text-headings mr-1">{{ 'agency.agencies' | translate }}:</span>
-				<span class="text-body fs-14">{{ agenciesString }}</span>
-			</div>
-			<div class="d-flex" *ngIf="jobPost.external_shares?.length">
-				<span class="text-headings mr-1">{{ 'man_power_plan.external_shares' | translate }}:</span>
-				<ul class="px-4 text-body fs-14">
-					<li *ngFor="let service of jobPost.external_shares">
-						<span class="mr-1">{{ service.with }}</span>
-						<span class="font-italic fs-12"
-							>({{
-								(service.action === 'undo'
-									? 'man_power_plan.share_removed_at'
-									: 'man_power_plan.latest_share_at'
-								) | translate
-							}}
-							{{ service.at | localizedDate: 'd MMMM y, h:mm a' }})</span
-						>
-					</li>
-				</ul>
-			</div>
-		</div>
-		<div>
-			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
-			<div *ngIf="jobPost.last_stage">
-				<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
-				<span class="text-body fs-14">{{ lastStage }}</span>
-			</div>
-		</div>
-	</div>
-	<div
-		class="d-flex justify-content-between align-items-center border-top border-bottom p-3"
-		*ngIf="jobPost.nominated_candidates.length"
-	>
-		<div class="font-weight-bold fs-14">{{ 'man_power_plan.nominated_candidates' | translate }}</div>
-		<hyr-button
-			[icon]="nominationSectionCollapsed ? 'add' : 'remove'"
-			(click)="collapse.toggle()"
-			[attr.aria-expanded]="!nominationSectionCollapsed"
-			aria-controls="collapseExample"
-		></hyr-button>
-	</div>
-	<div #collapse="ngbCollapse" [(ngbCollapse)]="nominationSectionCollapsed" class="w-100">
-		<hyr-nominated-candidate-item
-			*ngFor="let nominatedCandidate of jobPost.nominated_candidates"
-			[nominatedCandidate]="nominatedCandidate"
-			[jobPostId]="jobPost._id"
-			[websiteSettings]="websiteSettings"
-			(nominatedCandidateUpdate)="reloadJobPost.emit()"
-		></hyr-nominated-candidate-item>
-	</div>
-	<div class="d-md-flex p-3 mx-n1">
-		<div
-			class="primary-border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
-		>
-			<div class="text-headings font-weight-bold fs-20">{{ jobPost.views }}</div>
-			<div class="text-body f-14">{{ 'man_power_plan.no_of_views' | translate }}</div>
-		</div>
-		<div
-			class="border border-primary mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center {{
-				canSeeApplications ? 'cursor-pointer' : ''
-			}} rounded w-100"
-			[routerLink]="canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []"
-		>
-			<div class="text-primary font-weight-bold fs-20">{{ jobPost.applicants_count }}</div>
-			<div class="text-body fs-14">{{ 'man_power_plan.no_of_applications' | translate }}</div>
-		</div>
-		<div
-			class="primary-border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
-		>
-			<div class="text-headings font-weight-bold fs-20">{{ jobPost.basic_details.number_of_vacancies }}</div>
-			<div class="text-body fs-14">{{ 'man_power_plan.no_of_vacancies' | translate }}</div>
-		</div>
-		<div
-			class="text-headings primary-border mx-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
-		>
-			<div class="font-weight-bold fs-20">{{ closedVacancies }}</div>
-			<div class="text-body fs-14">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
-		</div>
-		<div
-			class="primary-border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
-		>
-			<div class="text-headings font-weight-bold fs-20">{{ numberOfDaysOpen }}</div>
-			<div class="text-body fs-14">{{ 'man_power_plan.no_of_days_open' | translate }}</div>
-		</div>
-	</div>
-</div>
+	</ng-template>
 
-<ng-template #expiryDateModal let-modal>
-	<div>
-		<div class="modal-header">
-			<h4 class="modal-title" id="modal-basic-title">
-				{{ 'man_power_plan.select_expiry_date' | translate }}
-			</h4>
-			<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
-				<span class="material-icons" aria-hidden="true"> close </span>
-			</button>
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column flex-lg-row">
+			<div class="col-12 col-lg-4 py-3 text-left">
+				<div
+					class="fit-width-content pb-2"
+					[ngClass]="{
+						'border-bottom':
+							jobPost?.basic_details?.recruiters?.length ||
+							jobPost?.basic_details?.hiring_managers?.length
+					}"
+				>
+					<div class="mb-1 text-color">
+						{{ 'man_power_plan.posted_on' | translate }}
+						{{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
+					</div>
+
+					<div class="d-flex align-items-center text-capitalize">
+						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
+						<hyr-name-container
+							background="bg-gold-100"
+							[names]="[jobPost?.created_by?.full_name]"
+						></hyr-name-container>
+					</div>
+
+					<div class="my-1 text-color">
+						{{ 'man_power_plan.relates_to' | translate }} {{ jobPost?.basic_details?.org_structure?.name }}
+					</div>
+					<div class="text-color">
+						{{ 'man_power_plan.expires_on' | translate }}
+						{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
+					</div>
+				</div>
+				<div>
+					<div class="d-flex flex-column text-left" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+						<div class="text-capitalize font-weight-bold fs-16 my-2">
+							{{ 'man_power_plan.hiring_managers' | translate }}
+						</div>
+						<!-- ::TODO convert it to a component -->
+						<div>
+							<div class="d-flex flex-wrap row-gap-1">
+								<div *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
+									<div *ngFor="let admin of hiring_manager?.admins" class="mb-1">
+										<hyr-name-container
+											background="bg-success-100"
+											[names]="[admin.first_name + ' ' + admin.last_name]"
+										></hyr-name-container>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="text-left mt-3" *ngIf="jobPost?.basic_details?.recruiters?.length">
+						<div class="text-capitalize font-weight-bold fs-16 mt-3 mb-2">
+							{{ 'man_power_plan.recruiters' | translate }}
+						</div>
+						<div class="d-flex">
+							<div *ngFor="let recruiter of jobPost?.basic_details?.recruiters">
+								<hyr-name-container
+									background="bg-primary-100"
+									[names]="[recruiter.first_name + ' ' + recruiter.last_name]"
+								></hyr-name-container>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-12 col-md-12 col-lg-4 no-gutters px-3 py-3 job-card-border text-left">
+				<div class="mb-3 font-weight-bold">{{ 'man_power_plan.vacancies_stats' | translate }}</div>
+				<div class="row gap-2">
+					<hyr-info-section-card
+						class="col-12"
+						[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
+					></hyr-info-section-card>
+					<hyr-info-section-card
+						class="col-12"
+						[cardInfoSchema]="numberOfClosedVacanciesCardInfoSchema"
+					></hyr-info-section-card>
+				</div>
+			</div>
+
+			<div class="col-12 col-md-12 col-lg-4 no-gutters d-flex flex-column px-2 py-3 job-card-border text-left">
+				<div class="mb-3 px-2 font-weight-bold">{{ 'man_power_plan.jobs_Stats' | translate }}</div>
+				<div class="d-flex flex-row flex-wrap no-gutters row-gap-2">
+					<div class="col-6 col-lg-12 col-xxl-6 px-2">
+						<hyr-info-section-card [cardInfoSchema]="numberOfViewsCardInfoSchema"></hyr-info-section-card>
+					</div>
+					<div
+						class="col-6 col-lg-12 col-xxl-6 px-2"
+						[ngClass]="{ 'cursor-pointer': canSeeApplications }"
+						[routerLink]="
+							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []
+						"
+					>
+						<hyr-info-section-card
+							[cardInfoSchema]="numberOfApplicationsCardInfoSchema"
+						></hyr-info-section-card>
+					</div>
+					<div class="col-6 col-lg-12 col-xxl-6 px-2">
+						<hyr-info-section-card
+							[cardInfoSchema]="ApplicationRatioCardInfoSchema"
+						></hyr-info-section-card>
+					</div>
+					<div class="col-6 col-lg-12 col-xxl-6 px-2">
+						<hyr-info-section-card
+							[cardInfoSchema]="numberOfDaysOpenCardInfoSchema"
+						></hyr-info-section-card>
+					</div>
+				</div>
+			</div>
 		</div>
-		<form [formGroup]="expiryDateForm">
-			<div class="modal-body">
-				<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
-			</div>
-			<div class="modal-footer">
-				<hyr-button
-					label="man_power_plan.save"
-					[disabled]="expiryDateForm.invalid"
-					(clicked)="modal.close()"
-				></hyr-button>
-			</div>
-		</form>
-	</div>
-</ng-template>
+
+		<div
+			class="d-flex justify-content-between align-items-center border-top border-bottom p-3 mt-3"
+			*ngIf="jobPost.nominated_candidates.length"
+		>
+			<div class="font-weight-bold fs-14 text-color">{{ 'man_power_plan.nominated_candidates' | translate }}</div>
+			<i
+				class="cursor-pointer"
+				[ngClass]="nominationSectionCollapsed ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
+				(click)="collapse.toggle()"
+				[attr.aria-expanded]="!nominationSectionCollapsed"
+				aria-controls="collapseExample"
+				[class.font-weight-bolder]="true"
+			></i>
+		</div>
+
+		<div #collapse="ngbCollapse" [(ngbCollapse)]="nominationSectionCollapsed" class="w-100 pb-2">
+			<hyr-nominated-candidate-item
+				*ngFor="let nominatedCandidate of jobPost.nominated_candidates; let isLast = last"
+				[nominatedCandidate]="nominatedCandidate"
+				[jobPostId]="jobPost._id"
+				[websiteSettings]="websiteSettings"
+				(nominatedCandidateUpdate)="reloadJobPost.emit()"
+				[isLast]="isLast"
+			></hyr-nominated-candidate-item>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

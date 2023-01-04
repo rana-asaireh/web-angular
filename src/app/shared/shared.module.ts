@@ -109,6 +109,7 @@ import { ActionsSheetModalComponent } from './components/hyr-ui/components/actio
 import { SearchInputComponent } from '@v2/search/components/search-input/search-input.component';
 import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-header-wrapper/page-header-wrapper.component';
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
+import { CountdownTimerComponent } from './components/hyr-ui/components/countdown-timer/countdown-timer.component';
 import { NameContainerComponent } from './components/hyr-ui/components/name-container/name-container.component';
 const components = [
 	secondaryStepperComponent,
@@ -205,6 +206,7 @@ const components = [
 	SearchInputComponent,
 	PageHeaderWrapperComponent,
 	ConvertScorePipe,
+	CountdownTimerComponent,
 	NameContainerComponent,
 ];
 

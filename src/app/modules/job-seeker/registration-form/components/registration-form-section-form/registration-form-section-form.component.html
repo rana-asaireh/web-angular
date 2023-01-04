@@ -29,6 +29,7 @@
 				[keyReference]="field.keyReference"
 				translationsPrefix="fields_list"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
+				[disabled]="field?.config?.isReadOnly ? field!.config!.isReadOnly! : false"
 			></hyr-dynamic-input-painter>
 		</div>
 
@@ -102,7 +103,7 @@
 				<div
 					class="composite-section"
 					[ngClass]="{
-						'bg-light p-3 my-3 d-flex flex-wrap': !field.isCard,
+						'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
 						'col-sm-6 col-md-5 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
 					}"
 					*ngFor="
