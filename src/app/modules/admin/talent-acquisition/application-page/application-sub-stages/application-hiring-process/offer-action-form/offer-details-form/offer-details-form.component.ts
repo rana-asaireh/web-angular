@@ -172,7 +172,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	currentRoutingDoc!: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
 	tableStyle =
-		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";}</style>';
+		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} </style>';
 	cellBorder = 'style="border: 1px solid #DCDBD4;"';
 	generatedCurrency?: string;
 	generatedCurrencyInWords?: Translation;
@@ -478,8 +478,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 			benefits.forEach((benefit: any) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
-				<td ${this.cellBorder}> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
-				</td>
+				<td ${this.cellBorder} class="default"> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
+				</td>	
+				<td ${this.cellBorder} class="arabic-words"> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
+				</td>	
+				<td ${this.cellBorder} class="english-words"> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
+				</td>	
 				<td ${this.cellBorder} class="arabic-words"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, true, LANGUAGE.AR) : ''
 				}
@@ -493,7 +497,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				// show yearly benefits
 				if (this.formGroup.value.showYearlyBenefits) {
 					yearlyBenefits = `
-				<td ${this.cellBorder}> ${benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false) : ''}
+				<td ${this.cellBorder} class="default"> ${benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false) : ''}
+				</td>
+				<td ${this.cellBorder} class="arabic-words"> ${
+						benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false) : ''
+					}
+				</td>
+				<td ${this.cellBorder} class="english-words"> ${
+						benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false) : ''
+					}
 				</td>
 				<td ${this.cellBorder} class="arabic-words"> ${
 						benefit.value ? this.formatBenefitNumber(benefit?.value * 12, true, LANGUAGE.AR) : ''
@@ -515,10 +527,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
 						const subBenefit = `<tr>
-						<td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>  <td ${
-							this.cellBorder
-						}>${this.formatBenefitNumber(info?.value, false)}</td>
-						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>
+						<td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>
+						<td ${this.cellBorder} class="default">${this.formatBenefitNumber(info?.value, false)}</td>
+						<td ${this.cellBorder} class="arabic-words">${this.formatBenefitNumber(info?.value, false)}</td>
+						<td ${this.cellBorder} class="english-words">${this.formatBenefitNumber(info?.value, false)}</td>
+						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>    
 						<td ${this.cellBorder} class="english-words> "${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
 
 						let yearlySubBenefit = '';
@@ -526,7 +539,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						if (this.formGroup.value.showYearlyBenefits) {
 							yearlySubBenefit = `<td ${
 								this.cellBorder
-							} style="font-weight: bold;"><strong>${this.formatBenefitNumber(
+							} class="default" style="font-weight: bold;"><strong>${this.formatBenefitNumber(
+								info?.value * 12,
+								false,
+							)}</strong></td>
+							<td ${this.cellBorder} class="arabic-words" style="font-weight: bold;"><strong>${this.formatBenefitNumber(
+								info?.value * 12,
+								false,
+							)}</strong></td>
+							<td ${this.cellBorder} class="english-words" style="font-weight: bold;"><strong>${this.formatBenefitNumber(
 								info?.value * 12,
 								false,
 							)}</strong></td>
@@ -555,7 +576,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					<td ${this.cellBorder} class="ltr"> <strong>${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered_en',
 				)}</strong></td>
-					<td ${this.cellBorder}><strong>${this.formatBenefitNumber(this.totalBenefitsValue, false)}</strong></td>
+					<td ${this.cellBorder} class="default" ><strong>${this.formatBenefitNumber(
+					this.totalBenefitsValue,
+					false,
+				)}</strong></td>
+					<td ${this.cellBorder} class="arabic-words" ><strong>${this.formatBenefitNumber(
+					this.totalBenefitsValue,
+					false,
+				)}</strong></td>
+					<td ${this.cellBorder} class="english-words" ><strong>${this.formatBenefitNumber(
+					this.totalBenefitsValue,
+					false,
+				)}</strong></td> 
 					<td ${this.cellBorder}  class="arabic-words"><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					true,
@@ -570,7 +602,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				let totalYearlyBenefits = '';
 				// show total yearly Benefits
 				if (this.formGroup.value.showYearlyBenefits) {
-					totalYearlyBenefits = ` <td ${this.cellBorder}><strong>${this.formatBenefitNumber(
+					totalYearlyBenefits = ` 
+					<td ${this.cellBorder}  class="default" ><strong>${this.formatBenefitNumber(
+						this.totalBenefitsValue * 12,
+						false,
+					)}</strong></td>
+					<td ${this.cellBorder} class="arabic-words" ><strong>${this.formatBenefitNumber(
+						this.totalBenefitsValue * 12,
+						false,
+					)}</strong></td>
+					<td ${this.cellBorder} class="english-words" ><strong>${this.formatBenefitNumber(
 						this.totalBenefitsValue * 12,
 						false,
 					)}</strong></td>
@@ -598,9 +639,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.benefitsList += `</tbody>
 </tbody></table>`;
 		}
-		this.formGroup.controls.benefitsInput.patchValue(
-			this.formatBenefitsTable(['arabic-words', 'english-words', 'in-words']),
-		);
+		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
 
 	formatBenefitNumber(value: number, isNumberToWords: boolean, lanuage?: string): string {
@@ -641,7 +680,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				}
 			});
 
-			return generatedDomElement.body.innerHTML;
+			// TODO: the returned value should be always generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML
+			// Since we styles the offers manually , i can't find a solution to not affect the manual style for old offers.
+			// So i kept the benefits variables as how it was , but any benefit contains words or the old benefits lists will accept the style
+			// for ALL THE OFFER.
+			if (classNames.includes('arabic-words') && classNames.includes('english-words')) {
+				// added this condition because the old benefits list was accepting style
+				if (classNames.length === 2) {
+					return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
+				}
+				return generatedDomElement.body.innerHTML;
+			} else {
+				return generatedDomElement.head.innerHTML + generatedDomElement.body.innerHTML;
+			}
 		}
 
 		return this.benefitsList;
