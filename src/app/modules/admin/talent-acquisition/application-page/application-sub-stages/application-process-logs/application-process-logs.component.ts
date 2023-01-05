@@ -12,6 +12,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -40,10 +41,31 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	getProcessLogs(applicationId: string): void {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
-			console.log(this.logs);
-
+			this.translateCommentStageName();
 			this.logs.stages.reverse();
 		});
+	}
+
+	// to translate the stages name back with stage comments in proccess logs
+	translateCommentStageName(): void {
+		this.logs.stages.forEach(stage => {
+			stage.comments.forEach(stageComment => {
+				if (stageComment?.by) {
+					const stage1 = stageComment.comment?.[1];
+					const stage2 = stageComment.comment?.[3];
+					if (stageComment?.comment) {
+						stageComment.comment[1] = this.getStage(stage1)?.translations?.[this.lang].name;
+						if (stage2) {
+							stageComment.comment[3] = this.getStage(stage2)?.translations?.[this.lang].name;
+						}
+					}
+				}
+			});
+		});
+	}
+
+	getStage(stageName: string): Stage | undefined {
+		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
 	downloadProcessLogs(): void {
