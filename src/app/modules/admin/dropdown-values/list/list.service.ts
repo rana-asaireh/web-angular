@@ -117,4 +117,15 @@ export class ListService {
 
 		return list;
 	}
+
+	getData(param: { limit: string; listName: string }): Observable<any> {
+		return this.http.get(
+			`${apiPaths.admin.dropdownValues.landingPageList
+				.replace('{list}', param.listName)
+				.replace('{limit}', param.limit)}`,
+			{
+				params: { activity_status: 'published' },
+			},
+		);
+	}
 }

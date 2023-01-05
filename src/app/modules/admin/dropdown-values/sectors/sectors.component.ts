@@ -28,7 +28,7 @@ export class SectorsComponent implements OnInit {
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 			label: 'settings.dropdown_values.icon',
 			validations: {
-				exists: true,
+				exists: false,
 			},
 		};
 	}
