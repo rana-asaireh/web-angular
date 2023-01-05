@@ -52,11 +52,13 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			stage.comments.forEach(stageComment => {
 				if (stageComment?.by) {
 					const stage1 = stageComment.comment?.[1];
-					const stage2 = stageComment.comment?.[3];
+					const stage2 = stageComment.comment?.[stageComment.comment.length - 1];
 					if (stageComment?.comment) {
 						stageComment.comment[1] = this.getStage(stage1)?.translations?.[this.lang].name;
 						if (stage2) {
-							stageComment.comment[3] = this.getStage(stage2)?.translations?.[this.lang].name;
+							stageComment.comment[stageComment.comment.length - 1] = this.getStage(
+								stage2,
+							)?.translations?.[this.lang].name;
 						}
 					}
 				}
