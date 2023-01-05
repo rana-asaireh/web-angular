@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -55,6 +56,17 @@ export class FormInputComponent implements OnInit {
 			options: [],
 			config: {},
 		};
+	}
+
+	// to get input label specially radio input
+	getInputLabel(): string {
+		let label = '';
+		if (this.input.controlType === 'radio') {
+			label = isNotNullable(this.input.label) ? this.input?.label : this.input?.config?.mainRadioLabel;
+		} else {
+			label = this.input?.label;
+		}
+		return label;
 	}
 
 	isFormValid(): boolean {

@@ -148,5 +148,5 @@ export function convertNameToVariable(name: string): string {
 
 export function isURL(url: string): boolean {
 	const isUrl = new RegExp(URL_REGEX);
-	return !!url.match(isUrl);
+	return !!url.toString().match(isUrl);
 }
