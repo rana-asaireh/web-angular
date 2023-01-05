@@ -12,6 +12,7 @@
 			<span *ngIf="!item.icon" class="material-icons fs-50"> image </span>
 			<img
 				*ngIf="item.icon"
+				class="w-100 h-100"
 				[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(item.icon))"
 				alt=""
 			/>
