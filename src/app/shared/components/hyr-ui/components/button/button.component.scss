@@ -1,5 +1,21 @@
 @use "sass:map";
 @import 'src/app/styles/variables';
+::ng-deep {
+	.input-group-append {
+		button {
+			border-top-left-radius: 0 !important;
+			border-bottom-left-radius: 0 !important;
+		}
+		:host-context([dir='rtl']) {
+			button {
+				border-top-right-radius: initial !important;
+				border-bottom-right-radius: initial !important;
+				border-top-left-radius: 0 !important;
+				border-bottom-left-radius: 0 !important;
+			}
+		}
+	}
+}
 .btn {
 	font-size: inherit;
 

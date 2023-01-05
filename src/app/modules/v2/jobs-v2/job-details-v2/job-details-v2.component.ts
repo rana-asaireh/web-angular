@@ -1,10 +1,9 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
 import { USER_TYPES } from '@shared/constants/users';
@@ -12,7 +11,6 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { Language } from '@shared/models/languages.model';
@@ -26,6 +24,8 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-questionnaire-modal/job-questionnaire-modal.component';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 import { downloadFile } from '@shared/utilities/download-file';
+import { FIXED_ROLES } from '@shared/constants/roles';
+import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -42,10 +42,11 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		public websiteSettingsService: WebsiteSettingsService,
 		public orgStructureService: OrgStructureService,
+		public route: ActivatedRoute,
 	) {}
-
 	@Input() jobDetails!: JobPostGETModel;
-
+	@Input() isJobDetailsProvided = false;
+	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
 	isLoading = false;
@@ -62,107 +63,120 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
 	recruiters: any;
 	hiringManagers: any;
-	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
-	numberOfApplicantsCardInfoSchema!: InfoSectionCard;
 	userOrgStructures: OrgStructure[] = [];
 	activeStatus: any = {};
-
+	canShowDetails = false;
 	encodeURIComponent = encodeURIComponent;
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.jobDetails.currentValue) {
-			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-				this.websiteSettingsData = settings;
-				this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-			});
-
-			this.formatExtraFields();
-			// translate main sections
-			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-				Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
-					if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
-						this.jobDetails.preferable.languages.forEach((language: Language) => {
-							translateDropDownField(language);
-						});
-					} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
-						this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
-							translateDropDownField(jobCity);
-						});
-					} else if (this.jobDetails.extra_details[value]) {
-						translateDropDownField(this.jobDetails.extra_details[value]);
-					}
-				});
-
-				// translate benefits
-				this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
-					translateDropDownField(benefit);
-				});
-				// translate skills
-				this.jobDetails?.preferable?.skills.forEach(skill => {
-					translateDropDownField(skill);
-				});
-			}
-			const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-			this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
-				orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', currentLanguage);
-			});
-
-			this.jobSeekerJobsService.resetMainInfoArray();
-
-			if (this.jobDetails?.extra_details) {
-				// generate main job info details
-				[
-					'sector',
-					'functional_area',
-					'experience_level',
-					'years_of_experience',
-					'monthly_salary_range',
-					'minimum_education',
-					'languages',
-					'gender',
-					'job_type',
-					'joining_date',
-					'driving_license',
-					'marital_status',
-				].forEach(value => {
-					this.jobSeekerJobsService.generateMainInfoData(
-						value,
-						this.jobDetails.extra_details,
-						this.jobDetails.preferable,
-					);
-				});
-				this.getMainInfoList();
-			}
-			this.updateMeta(this.jobDetails);
-			this.initRoles();
-			this.findActiveStatus(this.jobDetails);
-			this.fillOrgStructureLevels();
-			this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
-			this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
-
-			this.numberOfVacanciesCardInfoSchema = {
-				label: 'man_power_plan.number_of_vacancies',
-				value: this.jobDetails?.basic_details?.number_of_vacancies,
-				labelColor: 'text-color',
-				bgColor: 'bg-white',
-			};
-			this.numberOfApplicantsCardInfoSchema = {
-				label: 'man_power_plan.no_of_applicants',
-				value: this.jobDetails?.applicants_count,
-				labelColor: 'text-color',
-				bgColor: 'bg-white',
-				action: {
-					label: 'man_power_plan.view_applicants',
-					classes: 'text-primary text-decoration-underline fs-12',
-					onClick: () => {
-						this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
-					},
-				},
-			};
+		if (changes?.jobDetails?.currentValue) {
+			this.init();
 		}
 	}
 
-	ngOnInit(): void {}
+	init(): void {
+		this.canShowDetails =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.isSuperAdmin();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettingsData = settings;
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+		});
+
+		this.formatExtraFields();
+		// translate main sections
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
+				if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
+					this.jobDetails.preferable.languages.forEach((language: Language) => {
+						translateDropDownField(language);
+					});
+				} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
+					this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
+						translateDropDownField(jobCity);
+					});
+				} else if (this.jobDetails.extra_details[value]) {
+					translateDropDownField(this.jobDetails.extra_details[value]);
+				}
+			});
+
+			// translate benefits
+			this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
+				translateDropDownField(benefit);
+			});
+			// translate skills
+			this.jobDetails?.preferable?.skills.forEach(skill => {
+				translateDropDownField(skill);
+			});
+		}
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
+			orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', currentLanguage);
+		});
+
+		this.jobSeekerJobsService.resetMainInfoArray();
+
+		if (this.jobDetails?.extra_details) {
+			// generate main job info details
+			[
+				'sector',
+				'functional_area',
+				'experience_level',
+				'years_of_experience',
+				'monthly_salary_range',
+				'minimum_education',
+				'languages',
+				'gender',
+				'job_type',
+				'joining_date',
+				'driving_license',
+				'marital_status',
+			].forEach(value => {
+				this.jobSeekerJobsService.generateMainInfoData(
+					value,
+					this.jobDetails.extra_details,
+					this.jobDetails.preferable,
+				);
+			});
+			this.getMainInfoList();
+		}
+		this.updateMeta(this.jobDetails);
+		this.initRoles();
+		this.findActiveStatus(this.jobDetails);
+		this.fillOrgStructureLevels();
+		this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
+		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
+
+		// this.numberOfVacanciesCardInfoSchema = {
+		// 	label: 'man_power_plan.number_of_vacancies',
+		// 	value: this.jobDetails?.basic_details?.number_of_vacancies,
+		// 	labelColor: 'text-color',
+		// 	bgColor: 'bg-white',
+		// 	isCenter:true,
+		// 	withBorder:true
+		// };
+		// this.numberOfApplicantsCardInfoSchema = {
+		// 	label: 'man_power_plan.no_of_applicants',
+		// 	value: this.jobDetails?.applicants_count,
+		// 	labelColor: 'text-color',
+		// 	bgColor: 'bg-white',
+		// 	action: {
+		// 		label: 'man_power_plan.view_applicants',
+		// 		onClick: () => {
+		// 			this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
+		// 		},
+		// 	},
+		// 	isCenter:true,
+		// 	withBorder:true
+		// };
+	}
+
+	ngOnInit(): void {
+		if (!this.isJobDetailsProvided) {
+			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
+			this.getJobDetails(this.jobId);
+		}
+	}
 
 	formatExtraFields(): void {
 		this.extraFields = this.jobDetails?.job_extra_fields?.map(field => {
@@ -346,7 +360,7 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	}
 
 	openSocialSharePopup(): void {
-		const modal = this.modalService.open(SocialButtonsComponent, { centered: true });
+		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
 		modal.componentInstance.jobPostId = this.jobDetails._id;
 
@@ -430,7 +444,22 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	openJobPostSubmit(): void {
 		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', this.jobDetails._id]);
 	}
+
 	downloadFile(key: string): void {
 		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(key)), key);
+	}
+
+	getJobDetails(id: null | string): any {
+		this.jobSeekerJobsService.getJobDetails(id).subscribe(
+			(data: any) => {
+				this.jobDetails = data as JobPostGETModel;
+				this.init();
+			},
+			() => {},
+		);
+	}
+
+	routeToViewApplicants(): void {
+		this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
 	}
 }

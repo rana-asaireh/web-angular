@@ -186,7 +186,7 @@
 		<div class="d-flex flex-wrap text-left py-4">
 			<div class="col-12 col-md-6 col-border-seperator">
 				<h5 class="mb-4">{{ 'talent_acquisition.job_details' | translate }}</h5>
-				<div class="my-3">
+				<div class="mt-3">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.position' | translate
 					}}</span>
@@ -200,7 +200,7 @@
 						>
 					</p>
 				</div>
-				<div class="my-3" *ngIf="interview?.job_application?.job_post?.basic_details?.org_structure?.name">
+				<div class="mt-3" *ngIf="interview?.job_application?.job_post?.basic_details?.org_structure?.name">
 					<span class="text-capitalize font-weight-bold">{{
 						'man_power_plan.org_structure' | translate
 					}}</span>
@@ -210,30 +210,30 @@
 					</p>
 				</div>
 
-				<div class="my-3" *ngIf="recruiters.length">
-					<span class="font-weight-bold">{{ 'man_power_plan.recruiter(s)' | translate }}</span>
+				<div class="mt-3" *ngIf="recruiters.length">
+					<p class="font-weight-bold mb-2">{{ 'man_power_plan.recruiter(s)' | translate }}</p>
 					<hyr-name-container [names]="recruiters" background="bg-purple-100"></hyr-name-container>
 				</div>
 
-				<div class="my-3" *ngIf="hiringManagers.length">
-					<span class="font-weight-bold">{{ 'man_power_plan.hiring_manager(s)' | translate }}</span>
+				<div class="mt-3" *ngIf="hiringManagers.length">
+					<p class="font-weight-bold mb-2">{{ 'man_power_plan.hiring_manager(s)' | translate }}</p>
 					<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 				</div>
-				<div class="my-3" *ngIf="interviewers.length">
-					<span class="font-weight-bold">{{ 'talent_acquisition.interviewer' | translate }}</span>
+				<div class="mt-3" *ngIf="interviewers.length">
+					<p class="font-weight-bold mb-2">{{ 'talent_acquisition.interviewer' | translate }}</p>
 					<hyr-name-container [names]="interviewers" background="bg-gold-100"></hyr-name-container>
 				</div>
 			</div>
 			<div class="col-12 col-md-6 py-4 py-md-0 pl-md-5">
 				<h5 class="mb-4 text-capitalize">{{ 'talent_acquisition.interview_details' | translate }}</h5>
-				<div class="my-3">
+				<div class="mt-3">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.day_and_time' | translate
 					}}</span>
 
 					<p class="pt-1 text-color">{{ interviewTimeStr }}</p>
 				</div>
-				<div class="my-3">
+				<div class="mt-3">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.duration' | translate
 					}}</span>
@@ -242,7 +242,7 @@
 						{{ interview?.details?.duration }} {{ 'talent_acquisition.min' | translate }}
 					</p>
 				</div>
-				<div class="my-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
+				<div class="mt-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.interview_type' | translate
 					}}</span>
@@ -251,13 +251,13 @@
 						{{ interview?.details?.type }}
 					</p>
 				</div>
-				<div class="my-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
+				<div class="mt-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
 					<ng-container *ngIf="interview?.details?.type === interviewChannel.ONLINE">
 						<span class="text-capitalize font-weight-bold">{{
 							'talent_acquisition.interview_link' | translate
 						}}</span>
 						<ng-container *ngIf="currentMeetingLinkType !== -1">
-							<div class="d-flex align-items-center py-1">
+							<div class="d-flex align-items-center mt-1">
 								<img
 									[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
 									[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
@@ -279,7 +279,7 @@
 							'talent_acquisition.interview_location' | translate
 						}}</span>
 						<div
-							class="d-flex align-items-center py-1 cursor-pointer"
+							class="d-flex align-items-center mt-1 cursor-pointer"
 							*ngIf="interview.details.address && interview.details.address?.show_on_map"
 							(click)="locationsService.openLocationOnMap(interview.details.address)"
 						>
@@ -288,7 +288,7 @@
 					</ng-container>
 				</div>
 				<div
-					class="my-3"
+					class="mt-3"
 					*ngIf="interview?.details?.online_meetings?.[0]?.passcode"
 					[ngClass]="{ 'opacity-50': evaluationFilled }"
 				>

@@ -28,6 +28,7 @@ $danger-color-light: rgba($red, 0.4);
 $success-color: $green;
 $light-bg: #ecf0f4e1;
 $light-bg2: rgb(206, 211, 234);
+$light-bg3: #f6f7fb;
 $half-dark: #b6cdcb; //TODO: to talk about this color
 $transparent: transparent;
 $theme-colors: () !default;
@@ -92,6 +93,7 @@ $zindex-modal: 1055;
 $zindex-offCanvas: 1038;
 $zindex-sidebar: 5000;
 $zindex-toast: 6000;
+$zindex-sidebar-arrow: 1016;
 
 //breakpoints
 

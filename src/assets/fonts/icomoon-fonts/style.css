@@ -1,16 +1,16 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('icomoon.eot?agiqzl');
-  src:  url('icomoon.eot?agiqzl#iefix') format('embedded-opentype'),
-    url('icomoon.ttf?agiqzl') format('truetype'),
-    url('icomoon.woff?agiqzl') format('woff'),
-    url('icomoon.svg?agiqzl#icomoon') format('svg');
+  src:  url('./icomoon.eot?d6mzly');
+  src:  url('./icomoon.eot?d6mzly#iefix') format('embedded-opentype'),
+    url('./icomoon.ttf?d6mzly') format('truetype'),
+    url('./icomoon.woff?d6mzly') format('woff'),
+    url('./icomoon.svg?d6mzly#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
 }
 
-[class^="icon-"], [class*=" icon-"] {
+[class^="icomoon-"], [class*=" icomoon-"] {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'icomoon' !important;
   speak: never;
@@ -25,10 +25,38 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-graduation-cap:before {
+.icomoon-graduation-cap:before {
   content: "\e900";
 }
-.icon-graduation-cap1:before {
-  content: "\e901";
+.icomoon-facebook:before {
+  content: "\ea90";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+    top: 50%;
 }
-
+.icomoon-whatsapp:before {
+  content: "\ea93";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+    top: 50%;
+}
+.icomoon-twitter:before {
+  content: "\ea96";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+    top: 50%;
+}
+.icomoon-linkedin2:before {
+  content: "\eaca";
+  position: absolute;
+   top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+    top: 50%;
+}

@@ -10,6 +10,9 @@
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
 		></div>
+		<label *ngIf="input?.label">
+			{{ input.label }}
+		</label>
 		<ngx-awesome-uploader
 			#uploader
 			[adapter]="adapter"

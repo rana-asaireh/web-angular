@@ -80,166 +80,338 @@
 		</ng-container>
 
 		<!-- composite fields input -->
-		<div
-			*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
-			[ngClass]="{
-				'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
-				'col-12 mt-md-3': field.flat_field,
-				'd-flex flex-column': field.isCard
-			}"
-			class="text-left"
-		>
-			<h5
+		<ng-container *ngIf="!field.isCard; else fieldCard">
+			<div
+				*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
 				[ngClass]="{
-					'mb-3': !field.isCard
+					'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
+					'col-12 mt-md-3': field.flat_field,
+					'd-flex flex-column': field.isCard
 				}"
-				class="text-capitalize fs-16 text-left"
-				*ngIf="showMainTitles && !field.flat_field"
+				class="text-left"
 			>
-				{{ 'fields_list.' + field.label | translate }}
-			</h5>
-			<!-- composite fields groups -->
-			<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
-				<div
-					class="composite-section"
+				<h5
 					[ngClass]="{
-						'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
-						'col-sm-6 col-md-5 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
+						'mb-3': !field.isCard
 					}"
-					*ngFor="
-						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
-						let mainCompositeFieldIndex = index
-					"
+					class="text-capitalize fs-16 text-left"
+					*ngIf="showMainTitles && !field.flat_field"
 				>
+					{{ 'fields_list.' + field.label | translate }}
+				</h5>
+				<!-- composite fields groups -->
+				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
 					<div
+						class="composite-section"
 						[ngClass]="{
-							'd-flex w-100 align-items-center justify-content-end': !field.isCard,
-							'position-absolute delete-btn-position': field.isCard
+							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
+							'col-12 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
 						}"
-						class="delete-btn px-3"
-					>
-						<hyr-button
-							[curve]="true"
-							size="btn-sm"
-							type="btn-danger-light"
-							icon="ri-close-line"
-							(click)="
-								deleteCompositeField(
-									field,
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex,
-									field.key
-								)
-							"
-							*ngIf="
-								field.multiple &&
-								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
-							"
-						></hyr-button>
-					</div>
-					<div
-						class="d-flex flex-wrap w-100"
-						[ngClass]="{
-							'py-3': showCompositeWrapper && !field.flat_field && !field.isCard
-						}"
+						*ngFor="
+							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
+								?.controls;
+							let mainCompositeFieldIndex = index
+						"
 					>
 						<div
-							class="d-flex align-items-center"
 							[ngClass]="{
-								'flex-wrap': !field.isCard,
-								'px-0': showCompositeWrapper && !field.flat_field,
-								'col-md-12': !field.flat_field && !field.isCard,
-								'flex-grow-1': field.flat_field,
-								'card-inputs-body':
-									field.isCard &&
+								'd-flex w-100 align-items-center justify-content-end': !field.isCard,
+								'position-absolute delete-btn-position': field.isCard
+							}"
+							class="delete-btn px-3"
+						>
+							<hyr-button
+								[curve]="true"
+								size="btn-sm"
+								type="btn-danger-light"
+								icon="ri-close-line"
+								(click)="
+									deleteCompositeField(
+										field,
+										sectionIndex,
+										fieldIndex,
+										mainCompositeFieldIndex,
+										field.key
+									)
+								"
+								*ngIf="
+									field.multiple &&
 									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1,
-								'w-100':
-									field.isCard &&
-									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length < 2
+									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
+								"
+							></hyr-button>
+						</div>
+						<div
+							class="d-flex flex-wrap w-100"
+							[ngClass]="{
+								'py-3': showCompositeWrapper && !field.flat_field && !field.isCard
 							}"
 						>
 							<div
+								class="d-flex align-items-center"
 								[ngClass]="{
-									'w-100': field.flat_field,
-									'col-md-6': !field.flat_field,
-									'mb-3': !field.isCard,
-									'd-none':
-										isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
-										subField.isHidden
+									'flex-wrap': !field.isCard,
+									'px-0': showCompositeWrapper && !field.flat_field,
+									'col-md-12': !field.flat_field && !field.isCard,
+									'flex-grow-1': field.flat_field,
+									'card-inputs-body':
+										field.isCard &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1,
+									'w-100':
+										field.isCard &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length < 2
 								}"
-								*ngFor="let subField of field.children; let subIndex = index"
 							>
-								<ng-container
-									*ngIf="
-										!isCompositeFieldHidden(mainCompositeField.value, subField.key) &&
-										!subField.isHidden
-									"
+								<div
+									[ngClass]="{
+										'w-100': field.flat_field,
+										'col-md-6': !field.flat_field,
+										'mb-3': !field.isCard,
+										'd-none':
+											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
+											subField.isHidden
+									}"
+									*ngFor="let subField of field.children; let subIndex = index"
 								>
-									<hyr-dynamic-input-painter
-										[formGroup]="
-											subFieldGroup(
-												sectionIndex,
-												fieldIndex,
-												mainCompositeFieldIndex,
-												field.key ? field.key : '',
-												subField.key ? subField.key : ''
-											)
+									<ng-container
+										*ngIf="
+											!isCompositeFieldHidden(mainCompositeField.value, subField.key) &&
+											!subField.isHidden
 										"
-										[inputData]="
-											generateSubFieldInput(
-												sectionIndex,
-												fieldIndex,
-												subField,
-												field.key,
-												subField.key,
-												mainCompositeFieldIndex
-											)
-										"
-										[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
-										[selectedCountry]="
-											getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
-										"
-										translationsPrefix="fields_list"
-										[renderCountryWithCity]="false"
-										[keyReference]="subField.keyReference"
-										(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
-										(dropDownChanged)="
-											dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)
-										"
-										(dateChanged)="
-											dateUpdated(
-												$event,
-												sectionIndex,
-												fieldIndex,
-												mainCompositeFieldIndex,
-												subIndex
-											)
-										"
-										(uploadStarted)="uploadStarted.emit()"
-										(uploadEnded)="uploadEnded.emit()"
-									></hyr-dynamic-input-painter>
-								</ng-container>
+									>
+										<hyr-dynamic-input-painter
+											[formGroup]="
+												subFieldGroup(
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex,
+													field.key ? field.key : '',
+													subField.key ? subField.key : ''
+												)
+											"
+											[inputData]="
+												generateSubFieldInput(
+													sectionIndex,
+													fieldIndex,
+													subField,
+													field.key,
+													subField.key,
+													mainCompositeFieldIndex
+												)
+											"
+											[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
+											[selectedCountry]="
+												getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
+											"
+											translationsPrefix="fields_list"
+											[renderCountryWithCity]="false"
+											[keyReference]="subField.keyReference"
+											(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
+											(dropDownChanged)="
+												dropDownChanged(
+													$event,
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex
+												)
+											"
+											(dateChanged)="
+												dateUpdated(
+													$event,
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex,
+													subIndex
+												)
+											"
+											(uploadStarted)="uploadStarted.emit()"
+											(uploadEnded)="uploadEnded.emit()"
+										></hyr-dynamic-input-painter>
+									</ng-container>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+				<a
+					class="text-primary cursor-pointer fit-width-content"
+					[class.mt-3]="field.isCard"
+					(click)="addMoreFields(sectionIndex, fieldIndex, field.key)"
+					*ngIf="field.multiple"
+				>
+					{{
+						subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
+							? ('others.add_more' | translate) + ' ' + ('fields_list.' + field.label | translate)
+							: ('others.add' | translate)
+					}}</a
+				>
 			</div>
-			<a
-				class="text-primary cursor-pointer fit-width-content"
-				[class.mt-3]="field.isCard"
-				(click)="addMoreFields(sectionIndex, fieldIndex, field.key)"
-				*ngIf="field.multiple"
+		</ng-container>
+		<ng-template #fieldCard>
+			<div
+				*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
+				[ngClass]="{
+					'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
+					'col-12 mt-md-3': field.flat_field,
+					'd-flex flex-column': field.isCard
+				}"
+				class="text-left"
 			>
-				{{
-					subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
-						? ('others.add_more' | translate) + ' ' + ('fields_list.' + field.label | translate)
-						: ('others.add' | translate)
-				}}</a
-			>
-		</div>
+				<h5
+					[ngClass]="{
+						'mb-3': !field.isCard
+					}"
+					class="text-capitalize fs-16 text-left"
+					*ngIf="showMainTitles && !field.flat_field"
+				>
+					{{ 'fields_list.' + field.label | translate }}
+				</h5>
+				<!-- composite fields groups -->
+				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
+					<div
+						class="composite-section"
+						[ngClass]="{
+							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
+							'col-12 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
+						}"
+						*ngFor="
+							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
+								?.controls;
+							let mainCompositeFieldIndex = index
+						"
+					>
+						<div
+							class="d-flex flex-wrap w-100"
+							[ngClass]="{
+								'py-3': showCompositeWrapper && !field.flat_field && !field.isCard
+							}"
+						>
+							<div
+								class="d-flex align-items-center"
+								[ngClass]="{
+									'flex-wrap': !field.isCard,
+									'px-0': showCompositeWrapper && !field.flat_field,
+									'col-md-12': !field.flat_field && !field.isCard,
+									'flex-grow-1': field.flat_field,
+									'card-inputs-body':
+										field.isCard &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1,
+									'w-100':
+										field.isCard &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length < 2
+								}"
+							>
+								<div
+									[ngClass]="{
+										'w-100': field.flat_field,
+										'col-md-6': !field.flat_field,
+										'mb-3': !field.isCard,
+										'd-none':
+											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
+											subField.isHidden
+									}"
+									*ngFor="let subField of field.children; let subIndex = index"
+								>
+									<ng-container
+										*ngIf="
+											!isCompositeFieldHidden(mainCompositeField.value, subField.key) &&
+											!subField.isHidden
+										"
+									>
+										<hyr-dynamic-input-painter
+											[formGroup]="
+												subFieldGroup(
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex,
+													field.key ? field.key : '',
+													subField.key ? subField.key : ''
+												)
+											"
+											[inputData]="
+												generateSubFieldInput(
+													sectionIndex,
+													fieldIndex,
+													subField,
+													field.key,
+													subField.key,
+													mainCompositeFieldIndex
+												)
+											"
+											[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
+											[selectedCountry]="
+												getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
+											"
+											translationsPrefix="fields_list"
+											[renderCountryWithCity]="false"
+											[keyReference]="subField.keyReference"
+											(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
+											(dropDownChanged)="
+												dropDownChanged(
+													$event,
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex
+												)
+											"
+											(dateChanged)="
+												dateUpdated(
+													$event,
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex,
+													subIndex
+												)
+											"
+											(uploadStarted)="uploadStarted.emit()"
+											(uploadEnded)="uploadEnded.emit()"
+										></hyr-dynamic-input-painter>
+									</ng-container>
+								</div>
+								<div class="delete-btn px-3">
+									<hyr-button
+										[curve]="true"
+										size="btn-sm"
+										type="btn-danger-light"
+										icon="ri-close-line"
+										(click)="
+											deleteCompositeField(
+												field,
+												sectionIndex,
+												fieldIndex,
+												mainCompositeFieldIndex,
+												field.key
+											)
+										"
+										*ngIf="
+											field.multiple &&
+											subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+											subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length >
+												1
+										"
+									></hyr-button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<a
+					class="text-primary cursor-pointer fit-width-content"
+					[class.mt-3]="field.isCard"
+					(click)="addMoreFields(sectionIndex, fieldIndex, field.key)"
+					*ngIf="field.multiple"
+				>
+					{{
+						subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
+							? ('others.add_more' | translate) + ' ' + ('fields_list.' + field.label | translate)
+							: ('others.add' | translate)
+					}}</a
+				>
+			</div>
+		</ng-template>
 	</div>
 </div>

@@ -12,6 +12,7 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() hideTopLabel = false;
 	@Input() isModal = false;
+	@Input() showStepper = true;
 	approvers: any[] = [];
 	constructor() {}
 
@@ -22,13 +23,11 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.jobPost) {
 			this.initApproverArr();
-			console.log(changes.jobPost?.currentValue, 'adsdadads');
 		}
 	}
 
 	initApproverArr(): void {
 		this.approvers = [];
-		console.log(this.jobPost?.basic_details, 'adsdadads');
 
 		this.jobPost?.basic_details?.approvers?.forEach(approver => {
 			this.approvers.push({ status: this.getStatus(approver) });

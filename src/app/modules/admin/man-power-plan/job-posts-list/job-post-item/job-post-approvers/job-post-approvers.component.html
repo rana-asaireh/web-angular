@@ -18,7 +18,7 @@
 				<span class="text-capitalize" [class]="getStatusColor(approver?.status?.status?.name ?? 'pending')">{{
 					displayApproverStatus(approver?.status?.status?.name ?? '')
 				}}</span>
-				<span *ngif="approver?.status?.at">
+				<span *ngIf="approver?.status?.at">
 					on {{ approver?.status?.at | localizedDate: 'd MMMM y, h:mm a' }}</span
 				>
 			</div>

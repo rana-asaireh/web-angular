@@ -1,12 +1,16 @@
 <div class="d-flex flex-column w-100 fs-14">
 	<div
 		*ngIf="!hideTopLabel"
-		class="d-flex font-weight-bold mb-1"
+		class="d-flex font-weight-bold mb-1 fit-width-content"
 		[ngClass]="isModal ? 'justify-content-start' : 'justify-content-end'"
 	>
-		{{ 'man_power_plan.current_requisition_status' | translate }}
+		<span class="w-100 text-left">{{ 'man_power_plan.current_requisition_status' | translate }}</span>
 	</div>
-	<div class="d-flex mb-3" [ngClass]="isModal ? 'justify-content-start' : 'justify-content-end'">
+	<div
+		class="d-flex mb-2"
+		[ngClass]="isModal ? 'justify-content-start' : 'justify-content-end'"
+		*ngIf="approvers.length && showStepper"
+	>
 		<hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper>
 	</div>
 </div>

@@ -15,6 +15,10 @@
 	}
 }
 
+.sidebar-arrow {
+	z-index: $zindex-sidebar-arrow;
+}
+
 .navbar-container {
 	min-height: 100vh;
 }

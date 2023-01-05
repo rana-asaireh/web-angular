@@ -13,6 +13,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -22,6 +23,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class ShareWithJobProvidersModalComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() jobExternalShares: ExternalShare[] | undefined;
+	isLoggedIn = false;
 	form: FormGroup = new FormGroup({});
 	email: DynamicInput = {
 		key: 'email',
@@ -31,8 +33,8 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		config: { hideTopLabel: true },
 	};
-	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
 	socialMediaSettings: SocialMediaSettings = {
@@ -53,6 +55,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		private modalService: NgbModal,
 		private websiteSettingsService: WebsiteSettingsService,
 		public currentUserService: CurrentUserService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -61,6 +64,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 			this.socialMediaSettings = settings.social_media;
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
+		this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 	}
 
 	getJobPostingProviders(): void {
@@ -132,5 +136,25 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
+	}
+	onEmailShareClicked(): void {
+		this.form.markAllAsTouched();
+		if (this.form.invalid) {
+			return;
+		}
+		this.isLoading = true;
+		this.jobPostListService
+			.shareJobViaEmail({ email: (this.form.controls.email.value as string).trim(), jobId: this.jobPostId })
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
+						classname: 'bg-success text-light',
+					});
+					this.activeModal.dismiss();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 }

@@ -3,14 +3,14 @@
 		<div>
 			<hyr-back [isArrow]="true"></hyr-back>
 		</div>
-		<div class="ml-1">{{ 'man_power_plan.vacancy_details' | translate }}</div>
+		<div class="ml-1">{{ title! | translate }}</div>
 	</div>
 
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
 				<div class="mb-3 mb-md-0">
-					<div class="p2 rounded border fit-width-content">
+					<div class="p-2 rounded border fit-width-content">
 						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
 					</div>
 					<div class="text-color mt-3">{{ '#' + jobDetails?.job_post_number }}</div>
@@ -25,14 +25,17 @@
 								: '') + jobDetails?.extra_details?.job_country?.job_post
 						}}</span>
 					</div>
-					<div class="d-flex my-2">
+					<div *ngIf="canShowDetails" class="d-flex my-2">
 						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						<span class="text-headings mx-1 font-weight-bold">{{
 							'man_power_plan.posted_by' | translate
 						}}</span>
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
-					<div class="d-flex align-content-center fit-width-content bg-success-100 py-2 px-3 rounded-pill">
+					<div
+						*ngIf="canShowDetails"
+						class="d-flex align-content-center fit-width-content bg-success-100 py-2 px-3 rounded-pill"
+					>
 						<hyr-job-post-pretty-status
 							[status]="jobDetails?.latest_status?.status"
 							[showInRow]="true"
@@ -57,6 +60,7 @@
 						}}</label>
 
 						<hyr-button
+							*ngIf="canShowDetails"
 							label="man_power_plan.edit_job"
 							type="btn-outline-dark"
 							(clicked)="openJobPostSubmit()"
@@ -72,28 +76,38 @@
 					</div>
 				</div>
 
-				<div class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap">
-					<div class="info-card">
-						<hyr-info-section-card
-							[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
-						></hyr-info-section-card>
+				<div
+					class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap"
+					*ngIf="canShowDetails"
+				>
+					<div
+						class="info-card border d-flex justify-content-center align-items-center flex-column rounded-lg"
+					>
+						<span class="fs-24">{{ this.jobDetails?.basic_details?.number_of_vacancies }}</span>
+						<span class="text-color mt-2">{{ 'man_power_plan.number_of_vacancies' | translate }}</span>
 					</div>
-					<div class="info-card">
-						<hyr-info-section-card
-							[cardInfoSchema]="numberOfApplicantsCardInfoSchema"
-						></hyr-info-section-card>
+					<div
+						class="info-card border d-flex justify-content-center align-items-center flex-column position-relative rounded-lg"
+					>
+						<span class="fs-24">{{ this.jobDetails?.basic_details?.number_of_vacancies }}</span>
+						<span class="text-color mt-2">{{ 'man_power_plan.no_of_applicants' | translate }}</span>
+						<span
+							class="text-primary fs-12 position-absolute link cursor-pointer"
+							(click)="routeToViewApplicants()"
+							>{{ 'man_power_plan.view_applicants' | translate }}</span
+						>
 					</div>
 				</div>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
+	<div class="d-flex flex-column flex-md-row justify-content-between my-2 mx-n2">
 		<div class="col-12 col-md-4 p-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
-						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 p-3 rounded">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						</div>
 						<div class="ml-3">
@@ -114,7 +128,7 @@
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
-						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 p-3 rounded">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
 						</div>
 						<div class="ml-3">
@@ -137,8 +151,23 @@
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
-						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 p-3 rounded">
-							<img src="/assets/svg/calendar-close.svg" alt="calendar-close" />
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<svg
+								width="14"
+								height="14"
+								viewBox="0 0 14 14"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M5.00065 0.666016V1.99935H9.00065V0.666016H10.334V1.99935H13.0007C13.1775 1.99935 13.347 2.06959 13.4721 2.19461C13.5971 2.31964 13.6673 2.4892 13.6673 2.66602V13.3327C13.6673 13.5095 13.5971 13.6791 13.4721 13.8041C13.347 13.9291 13.1775 13.9993 13.0007 13.9993H1.00065C0.82384 13.9993 0.654271 13.9291 0.529247 13.8041C0.404222 13.6791 0.333984 13.5095 0.333984 13.3327V2.66602C0.333984 2.4892 0.404222 2.31964 0.529247 2.19461C0.654271 2.06959 0.82384 1.99935 1.00065 1.99935H3.66732V0.666016H5.00065ZM12.334 5.33268H1.66732V12.666H12.334V5.33268Z"
+									class="svg-fill"
+								/>
+								<path
+									d="M7 8.55563L8.55563 7L9 7.44437L7.44437 9L9 10.5556L8.55563 11L7 9.44437L5.44437 11L5 10.5556L6.55563 9L5 7.44437L5.44437 7L7 8.55563Z"
+									class="svg-fill"
+								/>
+							</svg>
 						</div>
 						<div class="ml-3">
 							<div class="font-weight-bolder mb-1">
@@ -154,16 +183,16 @@
 		</div>
 	</div>
 
-	<div>
+	<ng-container *ngIf="canShowDetails">
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
 				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
 				<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>
-	</div>
+	</ng-container>
 
-	<div class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
+	<div *ngIf="canShowDetails" class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
 		<div class="col-12 col-md-6 mb-3 mb-md-0 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
@@ -177,7 +206,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-md-6 px-2">
+		<div *ngIf="canShowDetails" class="col-12 col-md-6 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">
@@ -195,32 +224,33 @@
 	</div>
 
 	<div class="d-flex flex-column-reverse flex-md-row justify-content-between mx-n3">
-		<div class="col-12 col-md-9 fit-height-content">
-			<hyr-primary-card-wrapper [showHeader]="false">
-				<ng-template #itemTemplate>
-					<div class="d-flex justify-content-between">
-						<div>
-							<div class="mb-2 font-weight-bolder">
-								{{ 'man_power_plan.current_requisition_status' | translate }}
+		<div class="col-12 col-md-8 fit-height-content pr-md-2">
+			<ng-container *ngIf="canShowDetails">
+				<hyr-primary-card-wrapper [showHeader]="false">
+					<ng-template #itemTemplate>
+						<div class="d-flex justify-content-between">
+							<div>
+								<div class="mb-2 font-weight-bolder">
+									{{ 'man_power_plan.current_requisition_status' | translate }}
+								</div>
+								<hyr-job-post-approvers
+									[jobPost]="jobDetails"
+									[approvers]="jobDetails?.basic_details?.approvers"
+									[isModal]="false"
+								></hyr-job-post-approvers>
 							</div>
-							<hyr-job-post-approvers
-								[jobPost]="jobDetails"
-								[approvers]="jobDetails?.basic_details?.approvers"
-								[isModal]="true"
-							></hyr-job-post-approvers>
-						</div>
 
-						<div>
-							<hyr-job-post-pretty-status
-								[status]="jobDetails?.latest_status?.status"
-								[showInRow]="true"
-								[showLeftLabel]="false"
-							></hyr-job-post-pretty-status>
+							<div>
+								<hyr-job-post-pretty-status
+									[status]="jobDetails?.latest_status?.status"
+									[showInRow]="true"
+									[showLeftLabel]="false"
+								></hyr-job-post-pretty-status>
+							</div>
 						</div>
-					</div>
-				</ng-template>
-			</hyr-primary-card-wrapper>
-
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</ng-container>
 			<div class="my-3">
 				<hyr-primary-card-wrapper [showHeader]="false">
 					<ng-template #itemTemplate>
@@ -262,7 +292,7 @@
 								class="row no-gutters row-gap-3 d-flex flex-column align-items-center flex-sm-row justify-content-between flex-wrap"
 							>
 								<div
-									class="col-12 col-md-3 d-flex flex-column align-items-center justify-content-center benefit-item border p-4"
+									class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-center benefit-item border p-4"
 									*ngFor="let benefit of jobDetails?.extra_details?.benefits; let last = last"
 								>
 									<div class="mb-3 benefit-icon" *ngIf="benefit.icon">
@@ -352,7 +382,7 @@
 		</div>
 
 		<div
-			class="col-12 col-md-3 d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3 fit-height-content no-gutters"
+			class="col-12 col-md-4 d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3 fit-height-content no-gutters"
 			*ngIf="jobDetails?.extra_details"
 		>
 			<ng-container *ngFor="let item of mainInfoList">
