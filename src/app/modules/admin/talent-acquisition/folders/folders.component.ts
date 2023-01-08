@@ -57,8 +57,8 @@ export class FoldersComponent implements OnInit {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			const term = params.get('term') || '';
-			this.getFolders(term);
+			const query = params.get('query') || '';
+			this.getFolders(query);
 		});
 		this.initRoles();
 	}

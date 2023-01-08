@@ -45,7 +45,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	formData: any = {};
 
 	filterInput: Dropdown = new Dropdown({
-		key: 'status',
+		key: 'filter',
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
@@ -84,7 +84,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.activatedRoute.queryParams.subscribe(param => {
-				this.filterInput.value = param.status || 'active';
+				this.filterInput.value = param.filter || 'active';
 				this.filterInput = { ...this.filterInput };
 			});
 		}
@@ -159,7 +159,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	}
 
 	addFormInputs(): void {
-		this.form.addControl('status', this.inputsGenerator.generateFormControl(this.filterInput));
+		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filterInput));
 		if (this.showRangeFrom) {
 			this.form.addControl('rangeFrom', this.inputsGenerator.generateFormControl(this.rangeFrom));
 		}
