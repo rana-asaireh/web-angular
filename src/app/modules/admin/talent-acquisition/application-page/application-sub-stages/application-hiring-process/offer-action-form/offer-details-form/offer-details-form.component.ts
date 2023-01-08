@@ -435,7 +435,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 		if (!this.noBenefits) {
-			const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
+			const mainHeaders = `${
+				this.tableStyle
+			}<table class="main-table" style="border-collapse: collapse;" > <tbody>
 			<tr ${this.cellBorder}>
 			<!--we need to keep this in english always for ltr-->
 			<th ${this.textAlignment('ltr')} class="ltr">${this.translateService.instant(
