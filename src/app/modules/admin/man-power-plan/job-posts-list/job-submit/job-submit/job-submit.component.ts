@@ -472,7 +472,12 @@ export class JobSubmitComponent implements OnInit {
 		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
 			// find index from JobPostExtraFields, if field from JobExtraFields is exists
 			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (index === -1) {
+			if (
+				index === -1 &&
+				!this.router.url.includes('requestJob') &&
+				!this.router.url.includes('publish') &&
+				!this.router.url.includes('edit-vacancy')
+			) {
 				this.jobExtraFields.push(field);
 			}
 		});
