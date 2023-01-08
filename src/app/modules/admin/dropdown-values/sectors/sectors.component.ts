@@ -13,6 +13,7 @@ export class SectorsComponent implements OnInit {
 	apiPathsObject = apiPaths.admin.dropdownValues.sectors;
 	extraFields: DynamicInput[] = [];
 	isIconCard = false;
+
 	constructor(private route: Router) {}
 
 	ngOnInit(): void {

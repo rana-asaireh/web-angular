@@ -7,7 +7,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES_SECTION_TYPES, LIMIT_10 } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
@@ -118,9 +118,9 @@ export class ListService {
 		return list;
 	}
 
-	getData(param: { limit: string; listName: string }): Observable<any> {
+	getData(param: { limit: string; listName: DROPDOWN_VALUES }): Observable<any> {
 		return this.http.get(
-			`${apiPaths.admin.dropdownValues.landingPageList
+			`${apiPaths.admin.dropdownValues.dropdownListContainsJobs
 				.replace('{list}', param.listName)
 				.replace('{limit}', param.limit)}`,
 			{
