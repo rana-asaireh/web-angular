@@ -243,6 +243,9 @@
         "Country of issue": "بلد الاصدار",
         "default": "الوضع الإفتراضي",
         "remark": "ملاحظة",
-        "job": "الوظيفة"
+        "job": "الوظيفة",
+        "registration_date_to": "تاريخ التسجيل إلى",
+        "registration_date_from": "تاريخ التسجيل من",
+        "sign_up_date": "تاريخ التسجيل"
     }
 }

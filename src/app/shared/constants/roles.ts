@@ -282,6 +282,11 @@ export const ADMIN_ROLES = {
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
 	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
 	AUDIT_LOG_LIST: 'auditLog_list',
+	CAREER_FAIR_EVENTS_LIST: 'careerFairEvents_list',
+	CAREER_FAIR_EVENTS_CREATE: 'careerFairEvents_create',
+	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvents_update',
+	CAREER_FAIR_EVENTS_DELETE: 'careerFairEvents_delete',
+	CAREER_FAIR_EVENTS_DETAILS: 'careerFairEvents_details',
 };
 
 export const FIXED_ROLES = {

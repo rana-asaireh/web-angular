@@ -22,7 +22,7 @@ export class CandidateSearchService {
 		private processFilterService: ProcessFiltersService,
 	) {}
 
-	get(params: { lang: string } = { lang: 'en' }): Observable<any> {
+	get(params: { [key: string]: string | number } = { lang: 'en' }): Observable<any> {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}

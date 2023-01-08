@@ -713,7 +713,13 @@
         "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
         "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents",
         "auditLog_list": "Audit Log - List",
-        "auditLog": "Audit Log"
+        "auditLog": "Audit Log",
+        "careerFairEvent": "Career Fair Events",
+        "careerFairEvent_list": "Career Fair Events - List",
+        "careerFairEvent_create": "Career Fair Events - Create",
+        "careerFairEvent_update": "Career Fair Events - Update",
+        "careerFairEvent_delete": "Career Fair Events - Delete",
+        "careerFairEvent_details": "Career Fair Events - Details"
     },
     "evaluation_form": {
         "skip" : "Skip",

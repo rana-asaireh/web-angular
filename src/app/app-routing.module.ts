@@ -166,6 +166,13 @@ const routes: Routes = [
 				path: 'audit-log',
 				loadChildren: () => import('./modules/admin/audit-log/audit-log.module').then(m => m.AuditLogModule),
 			},
+			{
+				path: 'career-fair-events',
+				loadChildren: () =>
+					import('./modules/admin/career-fair-events/career-fair-events.module').then(
+						m => m.CareerFairEventsModule,
+					),
+			},
 		],
 	},
 	{

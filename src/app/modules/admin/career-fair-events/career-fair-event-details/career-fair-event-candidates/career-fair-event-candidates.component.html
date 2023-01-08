@@ -1,0 +1,11 @@
+<hyr-no-results-found [noResultsFound]="!candidates?.docs?.length"></hyr-no-results-found>
+<div *ngIf="candidates?.docs?.length">
+	<p class="text-primary fs-18">
+		{{ 'career_fair_events.applied_candidates' | translate }}
+	</p>
+	<hyr-career-fari-event-candidate-item
+		*ngFor="let jobseeker of candidates.docs"
+		[jobseeker]="jobseeker"
+		[displayFields]="displayFields"
+	></hyr-career-fari-event-candidate-item>
+</div>

@@ -89,4 +89,8 @@ export class ProfileService {
 	updateCustomField(data: any): Observable<any> {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}
+
+	eventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
+		return this.http.post<{ message: string }>(apiPaths.jobSeeker.eventSignUp.replace('{id}', id), data);
+	}
 }

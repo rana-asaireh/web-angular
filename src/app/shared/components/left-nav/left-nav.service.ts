@@ -500,6 +500,13 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
+						title: 'career_fair_events.career_fair_events',
+						link: '/admin/career-fair-events',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
+							websiteSettings?.career_fair_enabled,
+					},
+					{
 						title: 'settings.dynamic_document.header_text',
 						link: '/admin/dynamic-documents',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
