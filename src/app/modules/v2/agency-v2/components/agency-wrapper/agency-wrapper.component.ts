@@ -1,7 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import {
+	ActivatedRoute,
+	ParamMap,
+	PRIMARY_OUTLET,
+	Router,
+	UrlSegment,
+	UrlSegmentGroup,
+	UrlTree,
+} from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -39,7 +47,14 @@ export class AgencyWrapperComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private router: Router,
-	) {}
+	) {
+		this.router.events.subscribe(() => {
+			const tree: UrlTree = this.router.parseUrl(this.router.url);
+			const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
+			const segments: UrlSegment[] = segmentsGroup.segments;
+			this.activeId = segments[segments.length - 1].path;
+		});
+	}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {

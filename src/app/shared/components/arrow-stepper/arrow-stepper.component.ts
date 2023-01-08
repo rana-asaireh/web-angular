@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-arrow-stepper',
@@ -14,8 +15,9 @@ export class ArrowStepperComponent implements OnInit {
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Output() stepSelected = new EventEmitter();
+	LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {}
 

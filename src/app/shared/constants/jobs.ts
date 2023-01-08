@@ -81,3 +81,14 @@ export const NOMINATED_CANDIDATE_ACTIONS = {
 	VIEW_CV: 'view_cv',
 	UPDATE: 'update',
 };
+
+export const DASHBOARD_JOB_STATUS = {
+	PUBLISHED: 'published',
+	SUCCESSFUL: 'successful',
+	REQUESTED: 'requested',
+	HOLD: 'hold',
+	CANCELED: 'canceled',
+	TRANSFER: 'transfer',
+	SOURCING: 'sourcing',
+	BALANCE: 'balance',
+};

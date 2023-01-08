@@ -14,11 +14,10 @@ import { combineLatest, Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -32,7 +31,6 @@ export class DictionaryListComponent implements OnInit {
 	canSync = false;
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
 	form: FormGroup = new FormGroup({});
 	noResultsFound = false;
@@ -46,6 +44,7 @@ export class DictionaryListComponent implements OnInit {
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
 		private leftNavService: MainNavMenuService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,19 +52,24 @@ export class DictionaryListComponent implements OnInit {
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
 		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			this.category = params.get('category') as string;
-			this.searchQuery = '';
+
+		this.route.paramMap.subscribe((param: ParamMap) => {
+			this.category = param.get('category') as string;
 			this.form.reset();
-			this.loadDictionaryItems();
+			this.route.queryParamMap.subscribe((params: ParamMap) => {
+				// read selected filter or search query from url if exist
+				const queryParams = this.route.snapshot.queryParams;
+				this.searchQuery = queryParams?.query || '';
+
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.loadDictionaryItems(this.paginationService.pagination.page);
+			});
 		});
 		this.getAllLanguages();
 	}
 
 	searchSubmitted({ query }: any): void {
 		this.searchQuery = query;
-		this.pagination.page = 1;
-		this.loadDictionaryItems();
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
@@ -120,7 +124,7 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
 				{ classname: 'bg-success text-light' },
 			);
-			this.loadDictionaryItems(this.pagination.page);
+			this.loadDictionaryItems(this.paginationService.pagination.page);
 			this.refreshTranslations();
 		});
 	}
@@ -147,7 +151,7 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
 				{ classname: 'bg-success text-light' },
 			);
-			this.loadDictionaryItems(this.pagination.page);
+			this.loadDictionaryItems(this.paginationService.pagination.page);
 			this.refreshTranslations();
 		});
 	}
@@ -170,7 +174,7 @@ export class DictionaryListComponent implements OnInit {
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
 							{ classname: 'bg-success text-light' },
 						);
-						this.loadDictionaryItems(this.pagination.page);
+						this.loadDictionaryItems(this.paginationService.pagination.page);
 						this.refreshTranslations();
 					});
 				},
@@ -186,19 +190,13 @@ export class DictionaryListComponent implements OnInit {
 			.subscribe(res => {
 				this.dictionaryItemsList = res;
 				this.noResultsFound = !res.docs.length;
-				this.setPagination(res.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 			});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadDictionaryItems(this.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	syncTranslations(): void {

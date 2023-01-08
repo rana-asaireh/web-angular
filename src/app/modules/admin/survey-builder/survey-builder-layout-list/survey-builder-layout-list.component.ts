@@ -1,16 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SurveyLayoutGetModel, SurveyLayoutList } from '@shared/models/survey-layout.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../service/survey-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-survey-builder-layout-list',
@@ -22,7 +21,6 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	layoutList!: SurveyLayoutList;
-	pagination: Pagination = getPaginationInitials();
 	query = '';
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
@@ -33,11 +31,21 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		private surveyLayoutService: SurveyLayoutService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getAllLayouts();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.query = queryParams?.query || '';
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllLayouts(this.paginationService.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -51,7 +59,7 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
 			.subscribe(data => {
 				this.layoutList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -98,20 +106,13 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllLayouts(this.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.getAllLayouts();
 	}
 }

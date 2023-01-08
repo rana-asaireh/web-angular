@@ -122,6 +122,10 @@
         "by":"by",
         "on":"on",
         "add_now":"Add now",
-        "interview_location_map":"Interview Location Map"
+        "interview_location_map":"Interview Location Map",
+        "rejected":"Rejected",
+        "accepted":"Accepted",
+        "waiting":"Waiting",
+        "pending":"Pending"
     }
 }

@@ -1,3 +1,5 @@
+import { URL_REGEX } from '@shared/constants/general';
+
 export function lowerCase(str: string): string {
 	return str.toLowerCase();
 }
@@ -142,4 +144,12 @@ export function convertNameToVariable(name: string): string {
 		return '';
 	}
 	return '${' + snakeCase(name.toLowerCase()).replace(/[^أ-يa-zA-Z0-9_]/g, '') + '}';
+}
+
+export function isURL(url: string): boolean {
+	if (typeof url === 'string') {
+		const isUrl = new RegExp(URL_REGEX);
+		return !!url.match(isUrl);
+	}
+	return false;
 }

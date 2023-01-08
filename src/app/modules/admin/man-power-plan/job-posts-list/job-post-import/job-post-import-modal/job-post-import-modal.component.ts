@@ -54,6 +54,8 @@ export class JobPostImportModalComponent implements OnInit {
 		submitLabel: 'others.import',
 	};
 	websiteSettings!: WebsiteSettings;
+	loading = false;
+	progress = 0;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -112,6 +114,7 @@ export class JobPostImportModalComponent implements OnInit {
 	}
 
 	validateJobPostsFile(file: File): Observable<boolean> {
+		this.loading = true;
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
@@ -127,6 +130,7 @@ export class JobPostImportModalComponent implements OnInit {
 						if (index > 1) {
 							try {
 								const rowObject = this.jobPostImportService.parseRow(row, header, this.websiteSettings);
+								this.progress = index;
 								rows.push(rowObject);
 							} catch (e: any) {
 								this.toastService.show(
@@ -135,6 +139,7 @@ export class JobPostImportModalComponent implements OnInit {
 										classname: 'bg-danger text-light',
 									},
 								);
+								this.loading = false;
 							}
 						} else {
 							header = row;
@@ -142,6 +147,11 @@ export class JobPostImportModalComponent implements OnInit {
 					});
 					if (rows.length) {
 						this.jobsList = rows;
+					}
+					if (this.progress === sheet.rowCount) {
+						setTimeout(() => {
+							this.loading = false;
+						}, 1000);
 					}
 				});
 			}

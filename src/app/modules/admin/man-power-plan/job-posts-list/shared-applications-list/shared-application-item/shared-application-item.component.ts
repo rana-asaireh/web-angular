@@ -19,6 +19,7 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { Router } from '@angular/router';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -51,11 +52,15 @@ export class SharedApplicationItemComponent implements OnInit {
 	actionSubmitted = false;
 	isApproveReasonRequired = false;
 	sharedProfileAction = '';
+	approverName = '';
+	document = document;
+	language = '';
 
 	constructor(
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -63,6 +68,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getWebsiteSettings();
 		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.application?.current_stage?.actions?.some(
@@ -97,6 +103,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	}
 
 	getSharedWithHiringManagerArray(): void {
+		// TODO: enhancement of the recieved data in back and front
 		if (this.application) {
 			// get the items that are in the current stage
 			this.shared = this.application.shared.filter(sharedItem => {
@@ -130,6 +137,9 @@ export class SharedApplicationItemComponent implements OnInit {
 						}
 					}
 				});
+			}
+			if (this.application.shared_status?.accepted !== undefined && this.application.shared_status?.by) {
+				this.approverName = this.getHiringManagerName(this.application.shared_status?.by);
 			}
 			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
 		}

@@ -111,6 +111,10 @@ import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
 import { CountdownTimerComponent } from './components/hyr-ui/components/countdown-timer/countdown-timer.component';
 import { NameContainerComponent } from './components/hyr-ui/components/name-container/name-container.component';
+import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
+import { InfoCardComponent } from './components/info-card/info-card.component';
+import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
+import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -206,8 +210,12 @@ const components = [
 	SearchInputComponent,
 	PageHeaderWrapperComponent,
 	ConvertScorePipe,
+	InfoCardComponent,
+	DashboardModalComponent,
+	UpdateJoiningDateComponent,
 	CountdownTimerComponent,
 	NameContainerComponent,
+	BtnSpinnerComponent,
 ];
 
 @NgModule({

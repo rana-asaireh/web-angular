@@ -1,10 +1,9 @@
 import { JobTemplateResponse } from '@shared/models/job-template.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -17,8 +16,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { apiPaths } from '@shared/api-paths';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -26,7 +25,6 @@ import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 	styleUrls: ['./job-templates-list.component.scss'],
 })
 export class JobTemplatesListComponent implements OnInit {
-	pagination: Pagination = getPaginationInitials();
 	templates!: JobTemplateResponse;
 	noResultsFound = false;
 	searchQuery = {
@@ -49,11 +47,23 @@ export class JobTemplatesListComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobTemplates(this.paginationService.pagination.page);
+		});
 		this.initRoles();
-		this.getJobTemplates();
 		this.initForm();
 	}
 
@@ -122,7 +132,7 @@ export class JobTemplatesListComponent implements OnInit {
 	getJobTemplates(page = 1, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
 			(templates: any) => {
-				this.setPagination({ page, collectionSize: templates.totalDocs, pageSize: templates.limit });
+				this.paginationService.setPagination(page, templates.totalDocs, templates.limit);
 				this.templates = templates;
 				this.noResultsFound = !templates.docs.length;
 			},
@@ -130,20 +140,9 @@ export class JobTemplatesListComponent implements OnInit {
 		);
 	}
 
-	setPagination(pagination: { page: number; collectionSize: number; pageSize: number }): void {
-		this.pagination = pagination;
-	}
-
 	changePage(page: any): void {
-		this.getJobTemplates(page);
-	}
-
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery = {
-			name: $event.query,
-			status: $event.filter,
-		};
-		this.getJobTemplates();
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	deleteModal(template: any): void {
@@ -162,7 +161,7 @@ export class JobTemplatesListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.jobTemplateService.delete(template._id, template.deleted || false).subscribe(() => {
-						this.getJobTemplates();
+						this.getJobTemplates(this.paginationService.pagination.page);
 						this.toastService.show(
 							this.translateService.instant(
 								template.deleted
@@ -185,5 +184,9 @@ export class JobTemplatesListComponent implements OnInit {
 		this.jobTemplateService.validateJobTemplateFile($event).subscribe(() => {
 			this.getJobTemplates();
 		});
+	}
+
+	creatTemplate(): void {
+		this.router.navigateByUrl('/admin/job-templates/create');
 	}
 }

@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Survey, Surveys } from '@shared/models/survey.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SurveyService } from '../service/survey.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',
@@ -20,7 +21,6 @@ import { getPaginationInitials } from '@shared/constants/general';
 export class SurveyBuilderListComponent implements OnInit {
 	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
 	loading = false;
-	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -39,11 +39,23 @@ export class SurveyBuilderListComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.loading = true;
-		this.getSurveysList();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				name: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getSurveysList();
+		});
 		this.initRoles();
 	}
 
@@ -54,57 +66,44 @@ export class SurveyBuilderListComponent implements OnInit {
 	}
 
 	getSurveysList(): void {
-		this.surveyService.getAll({ status: this.searchQuery.status }).subscribe(
-			(forms: Surveys) => {
-				this.setPagination(1, forms.totalDocs, forms.limit);
-				this.loading = false;
-				this.loaded = true;
-				this.forms = forms;
-				this.noResultsFound = !this.forms.docs.length;
-			},
-			() => {
-				this.loaded = true;
-				this.loading = false;
-				this.alertType = ALERT_TYPES.ERROR;
-				this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
-					classname: 'bg-success text-light',
-				});
-			},
-		);
+		this.surveyService
+			.getAll({
+				page: this.paginationService.pagination.page,
+				status: this.searchQuery.status,
+				name: this.searchQuery.name,
+			})
+			.subscribe(
+				(forms: Surveys) => {
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
+						forms.totalDocs,
+						forms.limit,
+					);
+					this.loading = false;
+					this.loaded = true;
+					this.forms = forms;
+					this.noResultsFound = !this.forms.docs.length;
+				},
+				() => {
+					this.loaded = true;
+					this.loading = false;
+					this.alertType = ALERT_TYPES.ERROR;
+					this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
 	onEdit(id: string): void {
 		this.router.navigate([`admin/survey-builder/update/${id}`]);
 	}
-	submitSearch($event: any): void {
-		this.loading = true;
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-		this.surveyService.getAll({ name: $event.query, status: $event.filter }).subscribe((res: Surveys) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.forms = res;
-			this.noResultsFound = !this.forms.docs.length;
-
-			this.loading = false;
-		});
-	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 		this.loading = true;
-		this.surveyService
-			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
-			.subscribe((res: Surveys) => {
-				this.forms = res;
-				this.loading = false;
-			});
 	}
 
 	deleteModal(form: Survey): void {

@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
-import { getPaginationInitials } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
 	templateUrl: './survey-builder-theme-list.component.html',
@@ -21,7 +21,6 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	themeList!: SurveyThemeList;
-	pagination: Pagination = getPaginationInitials();
 	query = '';
 
 	constructor(
@@ -31,11 +30,20 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		private surveyThemeService: SurveyThemeService,
 		private toastService: ToastService,
 		private surveyLayoutService: SurveyLayoutService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getAllThemes();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.query = queryParams?.query || '';
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllThemes(this.paginationService.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -50,7 +58,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
 			.subscribe(data => {
 				this.themeList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -125,19 +133,12 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		}
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllThemes(this.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
-		this.getAllThemes();
 	}
 }

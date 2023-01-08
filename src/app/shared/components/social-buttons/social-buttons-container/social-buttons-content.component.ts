@@ -31,4 +31,7 @@ export class SocialButtonsContentComponent implements OnInit {
 			this.socialMediaSettings = data.social_media;
 		});
 	}
+	onSocialIconClicked(href: string): void {
+		window.open(href + this.url, '_blank');
+	}
 }
