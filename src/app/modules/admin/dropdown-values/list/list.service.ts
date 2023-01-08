@@ -124,7 +124,7 @@ export class ListService {
 				.replace('{list}', param.listName)
 				.replace('{limit}', param.limit)}`,
 			{
-				params: { activity_status: 'published' },
+				params: { activity_status: 'published', public_jobs: true },
 			},
 		);
 	}
