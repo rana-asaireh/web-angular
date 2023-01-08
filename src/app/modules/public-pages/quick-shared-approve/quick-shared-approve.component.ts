@@ -90,6 +90,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.websiteSettings = websiteSettings;
+			this.isApproveReasonRequired = websiteSettings?.acceptance_reason_required;
 		});
 	}
 
@@ -388,6 +389,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
 				}

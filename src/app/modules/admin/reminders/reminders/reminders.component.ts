@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Pagination } from '@shared/models/pagination.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -8,7 +7,8 @@ import { RemindersService } from './reminders.service';
 import { Reminder, Reminders } from '@shared/models/reminders.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-reminders',
@@ -19,7 +19,6 @@ export class RemindersComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	pagination: Pagination = getPaginationInitials();
 	remindersList!: Reminders;
 
 	constructor(
@@ -28,10 +27,15 @@ export class RemindersComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.getRemindersList();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getRemindersList();
+		});
 		this.initRoles();
 	}
 
@@ -44,7 +48,7 @@ export class RemindersComponent implements OnInit {
 	getRemindersList(page: number = 1): void {
 		this.remindersService.getAllReminders(page).subscribe((data: Reminders) => {
 			this.remindersList = data;
-			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -73,15 +77,9 @@ export class RemindersComponent implements OnInit {
 			.finally();
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getRemindersList(this.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	getReminderAction(reminder: Reminder): string {

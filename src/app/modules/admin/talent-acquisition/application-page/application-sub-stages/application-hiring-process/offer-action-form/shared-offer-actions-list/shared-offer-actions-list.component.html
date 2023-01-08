@@ -1,229 +1,25 @@
 <hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
 <div *ngIf="sharedOffersList">
 	<div class="d-flex flex-wrap">
-		<div class="p-1 mb-1">
-			<div class="d-flex flex-wrap">
-				<hyr-dynamic-input-painter
-					[inputData]="dateFrom"
-					[formGroup]="formGroup"
-					(dateChanged)="changeQuery($event)"
-					class="col-12 col-lg-auto p-lg-0"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="dateTo"
-					[formGroup]="formGroup"
-					class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0"
-					(dateChanged)="changeQuery($event)"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="jobTitle"
-					[formGroup]="formGroup"
-					class="mr-2 col-12 col-lg-auto p-lg-0"
-					(dropDownChanged)="changeQuery($event)"
-					(dropDownSearch)="jobTitleList($event)"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="status"
-					[formGroup]="formGroup"
-					(dropDownChanged)="changeQuery($event)"
-					class="col-12 col-lg-auto p-lg-0"
-				></hyr-dynamic-input-painter>
-				<hyr-button
-					type="btn-outline-primary"
-					icon="restart_alt"
-					(clicked)="reset()"
-					[ngbTooltip]="'others.reset' | translate"
-				>
-				</hyr-button>
-			</div>
-		</div>
-		<div class="w-100 p-1" *ngFor="let sharedOffers of sharedOffersList.docs; let i = index">
-			<span class="px-1 fs-14">#{{ sharedOffers.job_post_number }}</span>
-			<div class="px-1 pb-3 job-title-bottom-border fs-20">
-				<span class="text-primary text-headings"> {{ sharedOffers._id }}</span>
-				<span class="ml-1 text-headings">({{ sharedOffers.count }})</span>
-			</div>
-			<div
-				class="w-100 p-1"
-				[ngClass]="{ 'pt-3': number === 0 }"
-				*ngFor="let sharedOffer of sharedOffers.data; let number = index"
-			>
-				<div
-					class="d-md-flex flex-wrap flex-md-row justify-content-md-between primary-radius p-3 pb-md-0 bg-white"
-				>
-					<div
-						class="d-flex flex-column align-items-start flex-wrap mb-3 border-bottom-1 col-12 col-md-5 pl-0"
-					>
-						<hyr-applicant-main-info
-							[jobSeekerData]="sharedOffer.job_seeker"
-							[applicationDate]="sharedOffer.job_application.createdAt"
-						></hyr-applicant-main-info>
-					</div>
-					<div class="grey-border pl-4 col-12 col-md-3">
-						<div class="d-flex flex-md-column pt-2 pt-md-0">
-							<span class="text-headings">{{ 'talent_acquisition.org_structure' | translate }}</span>
-							<span class="ml-2 ml-md-0">{{ sharedOffer.org_structure }}</span>
-						</div>
-						<div class="d-flex flex-md-column py-2" *ngIf="sharedOffer.recruiter.length">
-							<span class="text-headings">{{ 'talent_acquisition.recruiter' | translate }}</span>
-							<span
-								class="ml-2 ml-md-0 text-truncate"
-								placement="bottom"
-								[ngbTooltip]="sharedOffer.recruiter.join(',')"
-								>{{ sharedOffer.recruiter.join(',') }}</span
-							>
-						</div>
-						<div class="d-flex flex-md-column py-2">
-							<span class="text-headings"
-								>{{ 'talent_acquisition.moved_to_offer_date' | translate }}
-							</span>
-							<span class="ml-2 ml-md-0">{{
-								findMoveToOfferStageTime(sharedOffer) | localizedDate: 'd MMM, y h:mm:ss a'
-							}}</span>
-						</div>
-					</div>
-					<div class="pl-4 col-12 col-md-2">
-						<div class="d-flex flex-md-column py-2 pt-md-0">
-							<span class="text-headings">{{
-								'talent_acquisition.generated_offer_date' | translate
-							}}</span>
-							<span class="ml-2 ml-md-0">{{
-								sharedOffer.createdAt | localizedDate: 'd MMM, y  h:mm:ss a '
-							}}</span>
-						</div>
-						<hyr-button
-							type="btn-outline-primary"
-							*ngIf="sharedOffer.offer_letter || sharedOffer.routing_doc"
-							(click)="
-								previewOffer(
-									sharedOffer.routing_doc_file ? sharedOffer.routing_doc_file : sharedOffer.offer_file
-								)
-							"
-							icon="file_download"
-							[label]="
-								sharedOffer.routing_doc_file
-									? sharedOffer.routing_doc.name
-									: sharedOffer.offer_letter.name
-							"
-						></hyr-button>
-					</div>
-
-					<div class="col-12 col-md-2">
-						<div
-							class="d-flex align-items-center align-self-start pl-1 justify-content-center"
-							*ngIf="
-								sharedOffer.approved_by_jobseeker.approved === 0 ||
-								sharedOffer.approved_by_approvers === 0
-							"
-						>
-							<span class="material-icons text-danger fs-18"> cancel </span>
-							<span class="font-weight-bold text-danger">
-								{{ 'talent_acquisition.rejected' | translate }}
-							</span>
-						</div>
-						<div
-							class="d-flex align-items-center align-self-start pl-1 justify-content-center"
-							*ngIf="
-								sharedOffer.approved_by_jobseeker.approved === 1 &&
-								sharedOffer.approved_by_approvers === 1
-							"
-						>
-							<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
-							<span class="text-success font-weight-bold">{{
-								'talent_acquisition.approved' | translate
-							}}</span>
-						</div>
-
-						<div
-							class="d-flex align-items-center text-warning justify-content-center pt-2 pt-md-0"
-							*ngIf="
-								(sharedOffer.approved_by_jobseeker.approved === 2 ||
-									sharedOffer.approved_by_approvers === 2) &&
-								!(
-									(sharedOffer.current_approver && canAcceptRejectOffer[i][number]) ||
-									(isSuperAdmin &&
-										sharedOffer.approved_by_approvers !== 1 &&
-										sharedOffer.approved_by_approvers !== 0)
-								)
-							"
-						>
-							<span class="material-icons fs-18"> hourglass_top </span>
-							<span class="font-weight-bold">
-								{{ 'talent_acquisition.pending' | translate }}
-							</span>
-						</div>
-						<div
-							class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"
-							*ngIf="
-								(sharedOffer.current_approver && canAcceptRejectOffer[i][number]) ||
-								(isSuperAdmin &&
-									sharedOffer.approved_by_approvers !== 1 &&
-									sharedOffer.approved_by_approvers !== 0)
-							"
-						>
-							<hyr-button
-								label="talent_acquisition.approve"
-								class="fit-height-content"
-								(clicked)="openAcceptOfferModal(sharedOffer._id)"
-							>
-							</hyr-button>
-							<hyr-button
-								label="talent_acquisition.reject"
-								class="fit-height-content"
-								(clicked)="openRejectModal(sharedOffer._id)"
-							>
-							</hyr-button>
-						</div>
-					</div>
-					<div class="d-flex flex-wrap mt-2 col-12 p-0 py-2 border-top">
-						<hyr-button
-							[label]="'talent_acquisition.view_cv' | translate"
-							classes="btn-outline-primary btn-sm mr-2 my-1"
-							(clicked)="downloadCv(sharedOffer.job_seeker.cvs[0].file)"
-						></hyr-button>
-						<hyr-button
-							[label]="'talent_acquisition.view_profile' | translate"
-							classes=" btn-outline-primary btn-sm mr-2 my-1"
-							(clicked)="viewProfile(sharedOffer.job_seeker._id)"
-						></hyr-button>
-						<hyr-button
-							[label]="'talent_acquisition.view_job_details' | translate"
-							classes=" btn-outline-primary btn-sm mr-2 my-1"
-							(clicked)="viewJobDetails(sharedOffer.job_post._id)"
-						></hyr-button>
-						<hyr-button
-							*ngIf="canViewEvaluationForms"
-							label="talent_acquisition.view_evaluation_forms"
-							classes="btn-outline-primary btn-sm mr-2 my-1"
-							(clicked)="viewEvaluationForms(sharedOffer.job_application._id)"
-						></hyr-button>
-						<hyr-button
-							*ngIf="canViewApplicationDocuments"
-							label="talent_acquisition.view_uploaded_documents"
-							classes="btn-outline-primary btn-sm mr-2 my-1"
-							(clicked)="viewUploadedDocuments(sharedOffer.job_application._id)"
-						></hyr-button>
-					</div>
-				</div>
-			</div>
-		</div>
+		<hyr-shared-search-filters (queryChanges)="changeQuery($event)" (resetFilter)="reset()">
+		</hyr-shared-search-filters>
+		<hyr-shared-offer-action-item
+			class="flex-grow-1"
+			[sharedOffers]="sharedOffers"
+			[websiteSettings]="websiteSettings"
+			(viewMoreClicked)="viewMoreClicked($event)"
+			(offerUpdated)="offerUpdated($event)"
+			*ngFor="let sharedOffers of sharedOffersList.docs; let i = index"
+		></hyr-shared-offer-action-item>
 	</div>
-	<ng-template #reasonModal>
-		<hyr-reason-input-modal
-			[enableNotifyCandidate]="false"
-			[config]="modalConfigInput"
-			(closeModal)="closeModal()"
-			(confirm)="modalConfirmed($event)"
-		></hyr-reason-input-modal>
-	</ng-template>
 
 	<div class="w-100 p-1">
 		<hyr-pagination
 			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>

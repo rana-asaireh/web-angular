@@ -104,6 +104,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dayOfTommorow = this.today.getDate() + 1;
 	filterByOrg = false;
 	hideSalaryScale = false;
+	editorConfig = {
+		allowedContent: true,
+		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
+		autoGrow_minHeight: 250,
+		autoGrow_maxHeight: 800,
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
+	};
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',

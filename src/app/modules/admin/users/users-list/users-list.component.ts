@@ -6,17 +6,17 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Pagination } from '@shared/models/pagination.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -27,7 +27,6 @@ export class UsersListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
-	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	canCreate = false;
 	canEdit = false;
@@ -73,15 +72,24 @@ export class UsersListComponent implements OnInit {
 		private route: ActivatedRoute,
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		const routerStatus = this.route.snapshot.queryParamMap.get('status');
 		const routerAction = this.route.snapshot.queryParamMap.get('action');
+
 		if (routerStatus && routerAction) {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
-		this.loadUsers();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadUsers();
+		});
 		this.initFilters();
 		this.initRoles();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
@@ -89,13 +97,13 @@ export class UsersListComponent implements OnInit {
 
 	loadUsers(): void {
 		this.loading = true;
-		this.usersService.getUsersList({ ...this.searchQuery }).subscribe(
+		this.usersService.getUsersList({ page: this.paginationService.pagination.page, ...this.searchQuery }).subscribe(
 			(res: UsersList) => {
 				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
 				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
-				this.setPagination(res.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
 				this.loading = false;
@@ -174,7 +182,11 @@ export class UsersListComponent implements OnInit {
 							this.usersService
 								.getUsersList({ page: 1, status: this.searchQuery.status })
 								.subscribe((res: UsersList) => {
-									this.setPagination(1, res.totalDocs, res.limit);
+									this.paginationService.setPagination(
+										this.paginationService.pagination.page,
+										res.totalDocs,
+										res.limit,
+									);
 									this.usersList = res;
 								});
 							this.loading = false;
@@ -186,16 +198,10 @@ export class UsersListComponent implements OnInit {
 			.finally();
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.searchQuery.page = this.pagination.page;
-		this.loadUsers();
+		this.paginationService.changePage(event);
+		this.searchQuery.page = this.paginationService.pagination.page;
+		this.paginationService.updateURL();
 	}
 
 	submitSearch($event: any): void {

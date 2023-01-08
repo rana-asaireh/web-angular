@@ -32,12 +32,7 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-shared-filters
-				class="mr-1"
-				[isLoading]="false"
-				(formSubmitted)="submitSearch($event)"
-				[filter]="searchQuery.status"
-			></hyr-shared-filters>
+			<hyr-shared-filters class="mr-1" [isLoading]="false" [filter]="searchQuery.status"></hyr-shared-filters>
 			<hyr-button label="settings.admin.users.create_new" routerLink="./create" *ngIf="canCreate"> </hyr-button>
 		</div>
 	</div>
@@ -61,9 +56,9 @@
 		*ngIf="forms.docs && forms.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

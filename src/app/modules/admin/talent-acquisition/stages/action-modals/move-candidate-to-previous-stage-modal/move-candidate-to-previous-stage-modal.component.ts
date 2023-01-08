@@ -9,6 +9,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -31,12 +32,14 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		isCloseButtonShown: false,
 		isSubmitButtonDisabled: this.isLoading,
 	};
+	cuurentLanguage = '';
 
 	constructor(
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -46,6 +49,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	getPreviousStage(): void {
 		let currentStageIndex = -1;
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.applicantData) {
 			currentStageIndex = this.jobDetails.stages_clone.findIndex(
 				stage => stage._id === this.applicantData.current_stage.stage._id,
@@ -63,10 +67,10 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
-			previous_stage: this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
-			previous_stage: this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
 		});
 		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');
 	}

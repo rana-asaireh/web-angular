@@ -30,8 +30,7 @@
 						</div>
 						<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
 							<hyr-shared-filters
-								(formSubmitted)="submitCountriesSearch($event)"
-								[filter]="countrySearchQuery.status"
+								[filter]="countriesSelectedFilter"
 								[functionProvided]="true"
 							></hyr-shared-filters>
 						</div>
@@ -124,7 +123,8 @@
 								<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
 									<hyr-shared-filters
 										(formSubmitted)="submitCitiesSearch($event)"
-										[filter]="citySearchQuery.status"
+										[filter]="citiesSelectedFilter"
+										[shouldReflectOnUrl]="false"
 										[functionProvided]="true"
 									></hyr-shared-filters>
 								</div>

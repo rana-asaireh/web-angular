@@ -6,13 +6,12 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { JobSeeker } from '@shared/models/applicant';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
-import { getPaginationInitials } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-suggested-candidates',
@@ -24,7 +23,6 @@ export class SuggestedCandidatesComponent implements OnInit {
 	jobTitle = '';
 	currency = '';
 	suggestedCandidates!: SuggestedCandidates;
-	pagination: Pagination = getPaginationInitials();
 
 	constructor(
 		private location: Location,
@@ -36,16 +34,21 @@ export class SuggestedCandidatesComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		private tagsService: TagsService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			this.jobId = params.get('jobId') as string;
-			this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
-				this.jobTitle = response.basic_details.title;
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.route.paramMap.subscribe((param: ParamMap) => {
+				this.jobId = param.get('jobId') as string;
+				this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
+					this.jobTitle = response.basic_details.title;
+				});
+				this.getSuggestedCandidates(this.jobId, this.paginationService.pagination.page);
 			});
-			this.getSuggestedCandidates(this.jobId);
 		});
+
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
@@ -58,19 +61,13 @@ export class SuggestedCandidatesComponent implements OnInit {
 	getSuggestedCandidates(jobId: string, page = 1): void {
 		this.talentAcquisitionService.getSuggestedCandidates(jobId, page).subscribe(response => {
 			this.suggestedCandidates = response;
-			this.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
+			this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getSuggestedCandidates(this.jobId, this.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {

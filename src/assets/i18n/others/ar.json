@@ -114,6 +114,10 @@
         "by":"بواسطة",
         "on":"في",
         "add_now":"إضافة الآن",
-        "interview_location_map":"خريطة مكان المقابلة"
+        "interview_location_map":"خريطة مكان المقابلة",
+        "rejected":"تم الرفض",
+        "accepted":"تم القبول",
+        "waiting":"في الانتظار",
+        "pending":"في الانتظار"
     }
 }

@@ -36,6 +36,7 @@ export const STAGE_ACTIONS = {
 	MEDICAL_PROCESS_CHECKLIST: 'medical_process_checklist',
 	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
 	UNSUCCESSFUL: 'unsuccessful',
+	SUCCESSFUL: 'successful',
 	JUNK: 'junk',
 	PROFILE_APPROVAL: 'profile_approval',
 	BOARDING_LIST: 'boarding_list',

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -27,6 +28,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private router: Router,
+		private paginationService: PaginationService,
 	) {
 		this.orgItemId = this.activatedRoute.snapshot.paramMap.get('id');
 	}
@@ -78,7 +80,12 @@ export class SubmitOrgStructureComponent implements OnInit {
 					);
 					this.isLoading = false;
 					this.orgItemDetails = data;
-					this.router.navigate(['admin/org-structure']);
+					this.router.navigate(['admin/org-structure'], {
+						queryParams: {
+							...this.activatedRoute.snapshot.queryParams,
+							page: this.paginationService.getSelectedPage(),
+						},
+					});
 				},
 				_ => {
 					this.isLoading = false;

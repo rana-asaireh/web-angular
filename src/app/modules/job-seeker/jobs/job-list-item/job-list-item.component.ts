@@ -1,7 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -16,19 +18,35 @@ export class JobListItemComponent implements OnInit {
 	@Input() isPublic = false;
 	isAllShareOptionsOff = false;
 	isVisbilityWebsiteSettingEnabled = false;
+	canSeeStartDate = false;
+	isStartDateBiggerThanTodayDate = true;
 
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
+		this.canSeeStartDate = this.isLoggedInAndNotJobSeeker();
+		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 			this.isVisbilityWebsiteSettingEnabled = settings.show_org_structure_unit;
 		});
+	}
+
+	checkStartDateBiggerThanTodayDate(): boolean {
+		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
+	}
+
+	isLoggedInAndNotJobSeeker(): boolean {
+		return (
+			this.currentUserService.isCurrentUserLoggedIn() &&
+			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER
+		);
 	}
 
 	openSocialSharePopup(): void {
@@ -38,16 +56,6 @@ export class JobListItemComponent implements OnInit {
 		modal.result.then(() => {}).catch(() => {});
 	}
 
-	checkSharingOptions(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media; // eslint-disable-line  @typescript-eslint/naming-convention
-			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
-				// eslint-disable-line  @typescript-eslint/naming-convention
-				this.isAllShareOptionsOff = true;
-			}
-			this.isVisbilityWebsiteSettingEnabled = data.show_org_structure_unit;
-		});
-	}
 	getOrgStructureUnitsName(): string {
 		let orgStructureUnits = '';
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -64,5 +72,11 @@ export class JobListItemComponent implements OnInit {
 	}
 	translateField(item: any, key: string, language: string): string {
 		return item.translations?.[language]?.[key] || item.name;
+	}
+
+	navigateToJobDetails(): void {
+		this.router.navigateByUrl(
+			this.isPublic ? 'details/' + this.jobPost._id : '/job-seeker/jobs/details/' + this.jobPost._id,
+		);
 	}
 }

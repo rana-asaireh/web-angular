@@ -183,17 +183,18 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formSubmitted.emit({
-			_id: this.templateData._id,
-			name: this.templateData.name,
-			variables: [...this.templateData.email_variables],
-			lang: this.templateData.lang,
-			subject: this.formGroup.value?.subject,
-			content: this.editorContent,
-			email_enabled: this.formGroup.controls.email_enabled?.value,
-			notification_enabled: this.formGroup.controls.notification_enabled?.value,
-			notification_title: this.formGroup.controls.notification_title?.value,
-			notification_content: this.editorContent,
-		});
+		const updateData = {
+			...this.templateData,
+		};
+		if (this.alertType === ALERT_TYPE.NOTIFICATION) {
+			updateData.notification_content = this.editorContent;
+			updateData.notification_enabled = this.formGroup.controls.notification_enabled?.value;
+			updateData.notification_title = this.formGroup.controls.notification_title?.value;
+		} else {
+			updateData.content = this.editorContent;
+			updateData.email_enabled = this.formGroup.controls.email_enabled?.value;
+			updateData.subject = this.formGroup.controls.subject?.value;
+		}
+		this.formSubmitted.emit(updateData);
 	}
 }
