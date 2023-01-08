@@ -60,8 +60,7 @@
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
-						>{{ 'talent_acquisition.on' | translate }}
-						{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+						>{{ 'others.on' | translate }} {{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
 					>
 					<span class="ml-1"
 						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | date: 'h:mm a' }}</span
@@ -86,8 +85,7 @@
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
-						>{{ 'talent_acquisition.on' | translate }}
-						{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+						>{{ 'others.on' | translate }} {{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
 					>
 					<span class="ml-1"
 						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | date: 'h:mm a' }}</span
@@ -105,7 +103,7 @@
 								></hyr-job-post-pretty-status>
 							</span>
 							<span class="ml-1"
-								>{{ 'talent_acquisition.on' | translate }}
+								>{{ 'others.on' | translate }}
 								{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
 							>
 						</div>

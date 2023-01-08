@@ -289,32 +289,24 @@
 							}"
 						>
 							<div
-								class="d-flex align-items-center"
+								class="d-flex flex-column flex-md-row align-items-center w-100"
 								[ngClass]="{
 									'flex-wrap': !field.isCard,
 									'px-0': showCompositeWrapper && !field.flat_field,
 									'col-md-12': !field.flat_field && !field.isCard,
-									'flex-grow-1': field.flat_field,
-									'card-inputs-body':
-										field.isCard &&
-										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1,
-									'w-100':
-										field.isCard &&
-										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length < 2
+									'flex-grow-1': field.flat_field
 								}"
 							>
 								<div
 									[ngClass]="{
-										'w-100': field.flat_field,
-										'col-md-6': !field.flat_field,
+										'w-100': field.flat_field || subIndexCard === 0,
+										'd-flex align-items-center dropdown-delete-container': subIndexCard === 1,
 										'mb-3': !field.isCard,
 										'd-none':
 											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
 											subField.isHidden
 									}"
-									*ngFor="let subField of field.children; let subIndex = index"
+									*ngFor="let subField of field.children; let subIndexCard = index"
 								>
 									<ng-container
 										*ngIf="
@@ -364,36 +356,37 @@
 													sectionIndex,
 													fieldIndex,
 													mainCompositeFieldIndex,
-													subIndex
+													subIndexCard
 												)
 											"
 											(uploadStarted)="uploadStarted.emit()"
 											(uploadEnded)="uploadEnded.emit()"
+											[ngClass]="{ 'col-11 col-md-8 px-0 px-md-2': subIndexCard === 1 }"
 										></hyr-dynamic-input-painter>
 									</ng-container>
-								</div>
-								<div class="delete-btn px-3">
-									<hyr-button
-										[curve]="true"
-										size="btn-sm"
-										type="btn-danger-light"
-										icon="ri-close-line"
-										(click)="
-											deleteCompositeField(
-												field,
-												sectionIndex,
-												fieldIndex,
-												mainCompositeFieldIndex,
-												field.key
-											)
-										"
-										*ngIf="
-											field.multiple &&
-											subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-											subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length >
-												1
-										"
-									></hyr-button>
+									<div class="delete-btn col-1 col-md-4 p-0" *ngIf="subIndexCard === 1">
+										<hyr-button
+											[curve]="true"
+											size="btn-sm"
+											type="btn-danger-light"
+											icon="ri-close-line"
+											(click)="
+												deleteCompositeField(
+													field,
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex,
+													field.key
+												)
+											"
+											*ngIf="
+												field.multiple &&
+												subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+												subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls
+													.length > 1
+											"
+										></hyr-button>
+									</div>
 								</div>
 							</div>
 						</div>

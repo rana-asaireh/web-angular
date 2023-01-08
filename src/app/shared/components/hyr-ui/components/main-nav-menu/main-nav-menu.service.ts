@@ -122,6 +122,11 @@ export class MainNavMenuService {
 						],
 					},
 					{
+						title: '',
+						link: 'admin/man-power-plan/details',
+						hasPermission: false,
+					},
+					{
 						title: 'fields_list.shared_profiles',
 						link: '/admin/man-power-plan/shared-profiles',
 						hasPermission:

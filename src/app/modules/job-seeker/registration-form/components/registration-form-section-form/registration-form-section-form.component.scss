@@ -36,3 +36,12 @@
 .gabs {
 	column-gap: 2rem;
 }
+
+.dropdown-delete-container {
+	width: 100%;
+}
+@media (min-width: $md) {
+	.dropdown-delete-container {
+		width: 50%;
+	}
+}
