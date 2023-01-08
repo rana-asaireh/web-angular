@@ -3,7 +3,6 @@ import { ProfileService } from '../../../services/profile.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Tag } from '@shared/models/tag.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
@@ -33,21 +32,11 @@ export class TagsModalComponent implements OnInit {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.loading = true;
-				const adminTags = this.sectionData?.value
-					?.filter((tag: Tag) => tag.created_by_employer)
-					.map((item: Tag) => {
-						return {
-							name: item.name,
-						};
-					});
-
-				this.formGroup.value.tags = this.formGroup.value.tags
-					.map((item: any) => {
-						return {
-							name: item.label || item,
-						};
-					})
-					.concat(adminTags);
+				this.formGroup.value.tags = this.formGroup.value.tags.map((item: any) => {
+					return {
+						name: item.label || item,
+					};
+				});
 				this.profileService.submitTags(this.formGroup.value).subscribe(
 					() => {
 						this.toastService.show('job_seeker.tags_update_success', {
