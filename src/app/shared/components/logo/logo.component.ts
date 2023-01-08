@@ -12,7 +12,7 @@ export class LogoComponent implements OnInit {
 	@Input() logoUrl? = '';
 	failedToLoadImage = false;
 	logoName = '';
-	logoFullPath: any;
+	logoFullPath: any = undefined;
 	constructor(private themeService: ThemeService) {}
 
 	ngOnInit(): void {
