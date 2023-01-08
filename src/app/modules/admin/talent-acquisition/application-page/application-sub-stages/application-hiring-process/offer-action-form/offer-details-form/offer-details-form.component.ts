@@ -450,10 +450,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			<th ${this.textAlignment('center')} class="english-words" >${this.translateService.instant(
 				'settings.offer_settings.monthly_en',
 			)}</th>
-			<th ${this.textAlignment('rtl')} class="arabic-words" >${this.translateService.instant(
+			<th ${this.textAlignment('center')} class="arabic-words" >${this.translateService.instant(
 				'settings.offer_settings.monthly_in_words_ar',
 			)}</th>
-			<th ${this.textAlignment('ltr')} class="english-words" >${this.translateService.instant(
+			<th ${this.textAlignment('center')} class="english-words" >${this.translateService.instant(
 				'settings.offer_settings.monthly_in_words_en',
 			)}</th>                      `;
 
@@ -472,11 +472,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				)}</th>`;
 
 				yearlyInWordsHeader = `<th ${this.textAlignment(
-					'rtl',
+					'center',
 				)} class="arabic-words" >${this.translateService.instant(
 					'settings.offer_settings.yearly_in_words_ar',
 				)}</th>
-				<th ${this.textAlignment('ltr')}  class="english-words" >${this.translateService.instant(
+				<th ${this.textAlignment('center')}  class="english-words" >${this.translateService.instant(
 					'settings.offer_settings.yearly_in_words_en',
 				)}</th>`;
 			}
