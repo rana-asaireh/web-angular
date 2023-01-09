@@ -1,7 +1,7 @@
 <div class="d-flex gabs" [ngClass]="wrapperClasses">
 	<div
 		(click)="openJobs(item.id)"
-		class="w-100 cursor-pointer"
+		class="w-100 cursor-pointer border rounded pb-2"
 		[ngClass]="{ itemClasses: itemClasses, 'col-md-3 px-4': !itemClasses }"
 		*ngFor="let item of dataList"
 	>
