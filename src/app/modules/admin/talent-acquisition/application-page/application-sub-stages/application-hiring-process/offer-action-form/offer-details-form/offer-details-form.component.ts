@@ -237,6 +237,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	getHiringManagers(): string {
+		let hiringManagersNames = '';
+		const orgUnits = this.jobPost?.basic_details?.org_structure_units;
+		const hiringManagers = this.jobPost?.basic_details?.hiring_managers;
+		const jobHiringManagersIds = orgUnits[orgUnits.length - 1].hiring_managers;
+		hiringManagers[hiringManagers.length - 1]?.admins?.forEach(hiringManager => {
+			if (jobHiringManagersIds.includes(hiringManager?._id)) {
+				hiringManagersNames += hiringManager?.full_name + ', ';
+			}
+		});
+		// replace here used to remove the last comma and last white space
+		return hiringManagersNames.replace(/,\s*$/, '');
+	}
+
 	setupOfferFormForView(): void {
 		if (this.generateInCandidateCurrency.config) {
 			this.generateInCandidateCurrency.config.isReadOnly = true;
@@ -772,6 +786,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value: this.getOrgStructureUnit(),
 			},
 			{
+				name: '${Hiring_Manager}',
+				value: this.getHiringManagers(),
+			},
+			{
+				name: '${Candidate_Total_Experience}',
+				value: this.application?.jobseeker?.years_of_experience + ' years',
+			},
+			{
+				name: '${Candidate_Highest_Education}',
+				value: this.application?.jobseeker?.highest_education?.translations?.[this.LANGUAGE]?.job_seeker,
+			},
+			{
 				name: '${Company_Name}',
 				value: this.jobPost.basic_details.org_structure?.name
 					? this.jobPost.basic_details.org_structure?.name
@@ -792,6 +818,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Monthly_Salary}',
 				value: this.totalBenefitsValue.toFixed(this.numberOfDecimalDigits) + ' ' + this.generatedCurrency,
+			},
+			{
+				name: '${Last_Monthly_Salary}',
+				value: this.application?.jobseeker?.last_month_salary + ' ' + this.generatedCurrency,
 			},
 			{
 				name: '${Yearly_Salary}',
