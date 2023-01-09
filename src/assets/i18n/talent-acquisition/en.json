@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "interview_suggested_date":"Interview Suggested Date",
         "joining_date_changed": "Joining date changed from",
         "is_set": "has been set",
         "thank_you_for_submitting_your_feedback": "Thank you for submitting your feedback",
