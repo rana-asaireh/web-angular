@@ -6,10 +6,16 @@
 			(clicked)="searchSubmit(searchInputFormGroup)"
 			size="btn-lg"
 			icon="ri-search-line"
-			class="mx-1"
+			class="ml-2"
 		>
 		</hyr-button>
-		<hyr-button (clicked)="resetSearch.emit(searchInputFormGroup)" size="btn-lg" icon="ri-restart-line">
+		<hyr-button
+			(clicked)="resetSearch.emit(searchInputFormGroup)"
+			size="btn-lg"
+			type="btn-secondary"
+			icon="ri-restart-line"
+			class="mx-2"
+		>
 		</hyr-button>
 	</ng-container>
 	<hyr-button
@@ -18,7 +24,7 @@
 		(clicked)="filterClicked.emit()"
 		size="btn-lg"
 		type="btn-secondary"
-		class="align-self-end ml-3"
+		class="align-self-end"
 		*ngIf="canShowFilter"
 		hideLabelOn="xs-sm-d-none sm-md-d-none"
 	>

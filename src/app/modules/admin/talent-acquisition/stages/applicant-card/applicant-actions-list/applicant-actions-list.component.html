@@ -1,5 +1,21 @@
 <div class="d-flex flex-wrap align-self-end">
-	<div *ngFor="let item of actions">
+	<ng-template #actionsModal>
+		<hyr-actions-sheet-modal
+			[actionsList]="actions"
+			(actionClicked)="performAction($event.action)"
+		></hyr-actions-sheet-modal>
+	</ng-template>
+
+	<hyr-button
+		(clicked)="openActionsModal()"
+		icon="ri-more-2-fill"
+		type="btn-outline-dark"
+		size="btn-sm"
+		[isIconBold]="true"
+	>
+	</hyr-button>
+
+	<!-- <div *ngFor="let item of actions">
 		<hyr-button
 			*ngIf="item.isAllowed"
 			[icon]="item.icon"
@@ -8,7 +24,8 @@
 			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
 			[ngbTooltip]="item.title | translate"
 		></hyr-button>
-	</div>
+	</div> -->
+
 	<!--Profile video modal-->
 	<ng-template #videoModal>
 		<hyr-profile-video-modal

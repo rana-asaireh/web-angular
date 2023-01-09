@@ -111,6 +111,7 @@ import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
 import { CountdownTimerComponent } from './components/hyr-ui/components/countdown-timer/countdown-timer.component';
 import { NameContainerComponent } from './components/hyr-ui/components/name-container/name-container.component';
+import { FadeCardWrapperComponent } from './components/hyr-ui/components/fade-card-wrapper/fade-card-wrapper.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -208,6 +209,7 @@ const components = [
 	ConvertScorePipe,
 	CountdownTimerComponent,
 	NameContainerComponent,
+	FadeCardWrapperComponent,
 ];
 
 @NgModule({

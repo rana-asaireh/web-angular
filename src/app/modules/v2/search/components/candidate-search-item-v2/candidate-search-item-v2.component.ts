@@ -1,0 +1,138 @@
+import { WorkExperience } from '@shared/models/work-experience.model';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { JobSeeker } from '@shared/models/applicant';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ProfileSkill } from '@shared/models/profile.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
+
+@Component({
+	selector: 'hyr-candidate-search-item-v2',
+	templateUrl: './candidate-search-item-v2.component.html',
+	styleUrls: ['./candidate-search-item-v2.component.scss'],
+})
+export class CandidateSearchItemV2Component implements OnInit {
+	@Input() profile!: JobSeeker;
+	@Input() currency!: string;
+	@Input() hideStatus = false;
+	@Input() score: number | undefined;
+	@Input() showScore = false;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isCandidateSearch = false;
+	@Output() tagsAdded = new EventEmitter<any>();
+	@Output() removedFromFolder = new EventEmitter<any>();
+	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	applicantObject!: any;
+	currentExperience: WorkExperience | undefined;
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	selectApplicant = new Checkbox({
+		key: 'selectApplicant',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
+	actions = [
+		'rate_applicant',
+		'add_to_folder',
+		'show_profile',
+		'show_applicant_cv',
+		'add_tag',
+		'profile_video',
+		'show_applicant_history',
+		'apply_applicant',
+		// 'view_internal_database_fields',
+		// 'edit_internal_database_fields',
+		'move_to_internal_database',
+	];
+
+	profileImage!: any;
+	jobseekerSkills: ProfileSkill[] = [];
+	canShowInternalDatabaseFields = false;
+	public internalDatabaseSectionCollapsed = true;
+
+	constructor(
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		private currentUserService: CurrentUserService,
+		public translateService: TranslateService,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService, // private modalService: NgbModal,
+	) {}
+
+	ngOnInit(): void {
+		this.currentExperience =
+			this.profile?.work_experiences?.find((item: any) => item.default) ??
+			this.profile?.work_experiences?.find((item: any) => item.currently_working);
+
+		const latestPosition = this.profile?.internal_database_fields?.additional_info?.latest_position;
+		if (latestPosition) {
+			this.currentExperience = { ...this.currentExperience, job: latestPosition } as WorkExperience;
+		}
+		this.getProfileImage();
+		this.applicantObject = this.generateApplicantObject(this.profile);
+		if (this.profile.folder) {
+			this.actions.push('remove_from_folder');
+		}
+		if (this.profile.jobseekers_skills) {
+			this.getJobseekerSkills(this.profile);
+		}
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			translateDropDownField(this.profile?.current_country_of_residence);
+			translateDropDownField(this.profile?.current_city_of_residence);
+		}
+		this.getWebsiteSettings();
+	}
+
+	generateApplicantObject(profile: JobSeeker): any {
+		return {
+			_id: profile?._id,
+			jobseeker: profile,
+		};
+	}
+
+	getProfileImage(): void {
+		if (this.profile?.profile_picture) {
+			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
+	}
+
+	getJobseekerSkills(profile: JobSeeker): void {
+		profile.skills.forEach(skill => {
+			const skillObj = profile.jobseekers_skills?.find(
+				jobseekerSkill => jobseekerSkill._id === (skill.skill as any),
+			);
+			if (skillObj) {
+				this.jobseekerSkills.push({
+					_id: skill._id,
+					skill: skillObj,
+					level: skill.level,
+				} as any);
+			}
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.canShowInternalDatabaseFields =
+				this.router.url.includes('candidate-search') && !!settings.internal_database;
+		});
+	}
+
+	showProfile(): void {
+		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`);
+	}
+}

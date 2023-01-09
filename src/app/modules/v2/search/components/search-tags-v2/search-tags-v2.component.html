@@ -1,0 +1,7 @@
+<div class="d-flex flex-wrap row-gap-1 w-100">
+	<div *ngFor="let tag of tags" class="d-flex align-items-center mr-2 bg-primary-100 rounded p-2">
+		<span class="mr-2 text-primary fs-14 text-capitalize">{{ tag.label | translate }}</span>
+		<span *ngIf="tag.value" class="mr-2 text-primary fs-14 text-capitalize"> : {{ tag.value }}</span>
+		<i [ngClass]="['ri-close-line']" class="text-primary cursor-pointer" (click)="onCancel(tag)"></i>
+	</div>
+</div>

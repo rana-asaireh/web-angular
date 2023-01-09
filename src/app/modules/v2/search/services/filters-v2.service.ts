@@ -13,6 +13,7 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { SelectedFilterTag } from '@shared/models/tag.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,7 +31,33 @@ export class FiltersV2Service {
 		RANGE: 'range',
 	};
 
+	selectedFilterTags: SelectedFilterTag[] = [];
+
 	constructor(private http: HttpClient, private router: Router, private route: ActivatedRoute) {}
+
+	updateSelectedFilterTags(tags: SelectedFilterTag[], category: string): void {
+		// const index = this.selectedFilterTags.findIndex(item => item._id === tag._id);
+		// if (index > -1) {
+		// 	this.selectedFilterTags.slice(index, 1);
+		// } else {
+		// 	this.selectedFilterTags.push(tag);
+		// }
+
+		this.selectedFilterTags = [
+			...tags.filter((tag: any) => tag.value !== ''),
+			...(category
+				? this.selectedFilterTags.filter((tag: any) => tag.category !== category)
+				: this.selectedFilterTags),
+		];
+	}
+
+	cancelSelectedFilterTags($event: SelectedFilterTag): void {
+		this.selectedFilterTags.filter(tagItem => tagItem._id !== $event._id);
+		console.log($event);
+		// const index = this.selectedFilterTags.findIndex(tag => tag._id === $event._id);
+		// this.selectedFilterTags.slice(index, 1);
+		this.deleteQueryParameterFromCurrentRoute($event._id);
+	}
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
@@ -189,6 +216,7 @@ export class FiltersV2Service {
 		this.latestActiveFilter = '';
 		this.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
+		this.selectedFilterTags = [];
 	}
 
 	setSearchInputValue(): string {
@@ -226,6 +254,7 @@ export class FiltersV2Service {
 	}
 
 	deleteQueryParameterFromCurrentRoute(filterName: string): void {
+		console.log(filterName);
 		const params = { ...this.route.snapshot.queryParams };
 		delete params?.[filterName];
 		this.router.navigate([], { queryParams: params });

@@ -7,6 +7,7 @@ import { InfoSectionCard } from '@shared/models/info-section-card.model';
 	styleUrls: ['./info-section-card.component.scss'],
 })
 export class InfoSectionCardComponent implements OnInit {
+	// TODO:to be refactored when enhance the job requisitions
 	@Input() cardInfoSchema: InfoSectionCard = {
 		label: '',
 		value: 0,
