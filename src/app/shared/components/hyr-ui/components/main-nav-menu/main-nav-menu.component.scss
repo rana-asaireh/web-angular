@@ -2,14 +2,14 @@
 :host-context([dir='rtl']) {
 	.toggle {
 		right: inherit !important;
-		left: -4% !important;
+		left: -12% !important;
 		transform: translateY(-50%) rotate(0deg) !important;
 	}
 	.sidebar {
 		&.close {
 			.toggle {
 				transform: translateY(-50%) rotate(180deg) !important;
-				left: -16% !important;
+				left: -57% !important;
 			}
 		}
 	}
@@ -88,12 +88,12 @@
 
 		.toggle {
 			transform: translateY(-50%) rotate(0deg);
-			right: -16%;
+			right: -57%;
 		}
 	}
 	.toggle {
-		right: -4%;
-		top: 45px;
+		right: -12%;
+		top: 39px;
 		transform: translateY(-50%) rotate(180deg);
 		height: 38px;
 		width: 38px;
