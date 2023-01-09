@@ -764,6 +764,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
+			this.isGeneratingNewOfferLabel = true;
 			this.isGenerateNewOfferDisabled = true;
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,
