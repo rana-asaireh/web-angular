@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DownloadProcessLogs, ProcessLogs } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
@@ -48,21 +48,18 @@ export class ApplicationProcessLogsComponent implements OnInit {
 
 	// to translate the stages name back with stage comments in proccess logs
 	translateCommentStageName(): void {
-		this.logs.stages.forEach(stage => {
-			stage.comments.forEach(stageComment => {
-				if (stageComment?.by) {
-					const stage1 = stageComment.comment?.[1];
-					const stage2 = stageComment.comment?.[stageComment.comment.length - 1];
-					if (stageComment?.comment) {
-						stageComment.comment[1] = this.getStage(stage1)?.translations?.[this.lang].name;
-						if (stage2) {
-							stageComment.comment[stageComment.comment.length - 1] = this.getStage(
-								stage2,
-							)?.translations?.[this.lang].name;
-						}
-					}
-				}
-			});
+		this.logs.stages = this.logs.stages.map((stage: StageObj) => {
+			return {
+				...stage,
+				comments: stage.comments.map(stageComment => {
+					return {
+						...stageComment,
+						comment: stageComment.comment.map(commentItem => {
+							return this.getStage(commentItem)?.translations?.[this.lang].name || commentItem;
+						}),
+					};
+				}),
+			};
 		});
 	}
 
