@@ -71,6 +71,7 @@ import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { ActivatedRoute } from '@angular/router';
 import { isNotNullable } from '@shared/utilities/object';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -79,6 +80,7 @@ import { isNotNullable } from '@shared/utilities/object';
 })
 export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
+	@Input() jobPost!: JobPostGETModel;
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
@@ -1461,11 +1463,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (this.formInitialValue && this.jobTypeInfo.jobTypeList.docs.length) {
-			const contractId = this.jobTypeInfo.jobTypeList.docs.find(type => type.job_seeker.includes('Contract'))
-				?._id;
-			if (contractId && contractId === this.formInitialValue.jobType) {
-				this.contratJobTypeId = contractId;
+		if (this.jobPost) {
+			const jobType = this.jobPost.extra_details.job_type;
+			if (jobType.job_seeker?.includes('Contract')) {
+				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
 			}
