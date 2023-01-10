@@ -257,6 +257,9 @@ export class ApplicationDetailService {
 	}
 
 	onSiteCandidateSign(id: string, body: { signature_image: string; pad_signature: string }): Observable<JobOffer> {
+		if (body.signature_image) {
+			body.pad_signature = '';
+		}
 		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}
 }
