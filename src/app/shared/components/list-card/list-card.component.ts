@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
 @Component({
 	selector: 'hyr-list-card',
 	templateUrl: './list-card.component.html',
@@ -11,6 +12,8 @@ export class ListCardComponent implements OnInit {
 	@Input() canEdit = true;
 	@Input() canReorder = false;
 	@Input() canRestore = false;
+	@Input() isIconCard = false;
+	@Input() iconPath = '';
 	@Input() deleted = false;
 	@Input() canDownload = false;
 	@Input() isActive = false;
@@ -19,6 +22,8 @@ export class ListCardComponent implements OnInit {
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 	@Output() download = new EventEmitter();
+	apiPaths = apiPaths;
+	encodeURIComponent = encodeURIComponent;
 
 	constructor() {}
 

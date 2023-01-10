@@ -70,6 +70,7 @@ export const apiPaths = {
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',

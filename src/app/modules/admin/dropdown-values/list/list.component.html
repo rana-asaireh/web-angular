@@ -29,6 +29,8 @@
 					[id]="item._id"
 					(delete)="onDelete(item)"
 					(edit)="onEdit(item)"
+					[isIconCard]="isIconCard"
+					[iconPath]="item.icon"
 					[canRestore]="canDelete"
 					[canDelete]="canDelete"
 					[canEdit]="item[type + '_enabled'] && canUpdate && (!isAgeGroup || item[type] !== 'Any')"
