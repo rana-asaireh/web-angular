@@ -28,6 +28,7 @@
         "current_city_of_residence": "مدينة الإقامة الحالية",
         "visa_status": "حالة الاقامة",
         "nationality": "جنسية",
+        "major":"التخصص",
         "mobile_number": "رقم الهاتف المحمول",
         "visual_information": "المعلومات البصرية",
         "enter_company_name": "أدخل اسم الشركة",

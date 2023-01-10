@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { USER_TYPES } from '@shared/constants/users';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
 @Component({
 	selector: 'hyr-my-job-item',
@@ -26,6 +27,7 @@ export class MyJobItemComponent implements OnInit {
 	canSeeStages = true;
 	canSeeCurrentProcessStage = false;
 	canSeeAllUploadedDocuments = true;
+	websiteSettings!: WebsiteSettings;
 	candidateCanUpdateJoiningDate = true;
 	language = '';
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
@@ -74,7 +76,8 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 			this.canSeeStages = settings.job_seeker_can_see_stages;
 			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
 			this.canSeeCurrentProcessStage = settings.job_seeker_can_see_current_process_stage;
