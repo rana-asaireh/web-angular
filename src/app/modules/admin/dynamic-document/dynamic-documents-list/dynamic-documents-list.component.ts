@@ -1,16 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList } from '@shared/models/dynamic-document.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-dynamic-documents-list',
@@ -22,7 +21,6 @@ export class DynamicDocumentsListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	dynamicDocumentsList!: DynamicDocumentsList;
-	pagination: Pagination = getPaginationInitials();
 	query = '';
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
@@ -33,11 +31,21 @@ export class DynamicDocumentsListComponent implements OnInit {
 		private dynamicDocumentService: DynamicDocumentService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getAllDocuments();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.query = queryParams?.query || '';
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAllDocuments(this.paginationService.pagination.page);
+		});
 	}
 
 	initRoles(): void {
@@ -51,7 +59,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: this.selectedFilter })
 			.subscribe((data: DynamicDocumentsList) => {
 				this.dynamicDocumentsList = data;
-				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 			});
 	}
 
@@ -102,20 +110,13 @@ export class DynamicDocumentsListComponent implements OnInit {
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllDocuments(this.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.getAllDocuments();
 	}
 }

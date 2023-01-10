@@ -1,7 +1,7 @@
 <div class="d-lg-flex justify-content-lg-between bg-white w-100 primary-radius light-shadow mb-2 p-3">
 	<div class="d-md-flex col-md-9 px-0">
 		<div
-			[routerLink]="isPublic ? 'details/' + jobPost._id : '/job-seeker/jobs/details/' + jobPost._id"
+			(click)="navigateToJobDetails()"
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer mb-2 mb-md-0 company-avatar"
 		>
 			<hyr-logo [clickable]="false" [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
@@ -21,6 +21,18 @@
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
 				>{{ 'job_seeker.job_posted_on' | translate }}
 				{{ jobPost?.publishing_date | localizedDate: 'mediumDate' }}</span
+			>
+			<span class="fs-14" *ngIf="canSeeStartDate && jobPost?.extra_details?.start_date">
+				<ng-container *ngIf="isStartDateBiggerThanTodayDate; else startedOn">
+					{{ 'job_seeker.starts_on' | translate }}
+				</ng-container>
+				<ng-template #startedOn>
+					{{ 'job_seeker.started_on' | translate }}
+				</ng-template>
+
+				<span [ngClass]="isStartDateBiggerThanTodayDate ? 'text-warning' : ''">
+					{{ jobPost?.extra_details?.start_date | localizedDate: 'mediumDate' }}
+				</span></span
 			>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}

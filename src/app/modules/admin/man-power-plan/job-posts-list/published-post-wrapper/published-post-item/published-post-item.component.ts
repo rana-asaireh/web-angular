@@ -1,13 +1,10 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChanges, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobAction, JobPost, Status } from '@shared/models/job-post-item.model';
+import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
-import { formatDate } from '@angular/common';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
@@ -17,15 +14,13 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
-import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
-import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
+import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
+import { InfoSectionCard } from '@shared/models/info-section-card.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -52,8 +47,14 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	lastStage = '';
 	canSeeApplications = false;
 	lang!: string;
+	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
+	numberOfClosedVacanciesCardInfoSchema!: InfoSectionCard;
+	numberOfViewsCardInfoSchema!: InfoSectionCard;
+	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
+	ApplicationRatioCardInfoSchema!: InfoSectionCard;
+	numberOfDaysOpenCardInfoSchema!: InfoSectionCard;
+
 	constructor(
-		private inputsGenerator: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
@@ -62,7 +63,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		private agencyService: AgencyService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
-		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,6 +72,48 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.init();
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
+
+		this.numberOfVacanciesCardInfoSchema = {
+			label: 'man_power_plan.no_of_vacancies',
+			value: this.jobPost?.basic_details?.number_of_vacancies || 0,
+			isFade: true,
+			isCenter: false,
+		};
+		this.numberOfClosedVacanciesCardInfoSchema = {
+			label: 'man_power_plan.closed_vacancies',
+			value: this.jobPost?.closed_vacancies || 0,
+			isFade: true,
+			isCenter: false,
+		};
+
+		this.numberOfViewsCardInfoSchema = {
+			label: 'man_power_plan.no_of_views',
+			value: this.jobPost?.views || 0,
+			isFade: true,
+			isCenter: false,
+		};
+
+		this.numberOfApplicationsCardInfoSchema = {
+			label: 'man_power_plan.no_of_applications',
+			value: this.jobPost?.applicants_count || 0,
+			isActive: this.canSeeApplications,
+			isFade: !this.canSeeApplications,
+			isCenter: false,
+		};
+
+		this.ApplicationRatioCardInfoSchema = {
+			label: 'man_power_plan.application_ratio',
+			value: this.jobPost?.closed_vacancies || 0,
+			isFade: true,
+			isCenter: false,
+		};
+
+		this.numberOfDaysOpenCardInfoSchema = {
+			label: 'man_power_plan.no_of_days_open',
+			value: this.numberOfDaysOpen,
+			isFade: true,
+			isCenter: false,
+		};
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -84,13 +126,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	init(): void {
-		this.getStatus();
-		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
-		this.canShareJob();
-		this.canCopyJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 		this.canSeeApplications =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			(this.websiteSettings.show_applications_by_hiring_manager &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
 	}
@@ -183,114 +222,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
-	}
-
-	performAction(action: any): void {
-		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.showDetails();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
-			this.openExpiryDateModal(action);
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
-			this.openJobPostSubmit();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
-			this.shareToAgency();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
-			this.jobPostListService.copyJobPostAction(this.id);
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER) {
-			this.shareWithJobProvider();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
-			this.openCloseJobPostModal();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
-			this.exportApplications();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
-			this.generateReport();
-		} else {
-			this.openConfirmation(action);
-		}
-	}
-
-	exportApplications(): void {
-		const params = {
-			job_post: this.jobPost._id,
-		};
-		this.talentAcquisitionService.exportApplications(params).subscribe((data: { file_key: string }) => {
-			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
-		});
-	}
-
-	generateReport(): void {
-		this.jobPostListService.generateJobReport(this.id).subscribe((data: { file_key: string }) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-				data.file_key,
-			);
-		});
-	}
-
-	openConfirmation(action: any): void {
-		const modalReference = this.modalService.open(ModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
-		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
-		modalReference.result
-			.then(() => {
-				// perform action on job
-				this.actOnJob(action.key);
-			})
-			.catch(() => {});
-	}
-
-	openExpiryDateModal(action: any): void {
-		const today = new Date();
-		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		if (today < expiryDate) {
-			// if the job is not expired yet open it, else open expiry date modal
-			this.openConfirmation(action);
-			return;
-		}
-		this.initExpiryDateForm();
-		this.modalService
-			.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title', centered: true })
-			.result.then(
-				() => {
-					const value = this.expiryDateForm.value.expiryDate;
-					const date = new Date(value.year, value.month - 1, value.day);
-					const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
-					this.actOnJob('re_open_job', formattedDate);
-				},
-				() => {},
-			);
-	}
-
-	initExpiryDateForm(): void {
-		const oldExpiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		const today = new Date();
-		let maxDate: any;
-		const minValue: any = {};
-		if (oldExpiryDate > today) {
-			maxDate = oldExpiryDate;
-		} else {
-			maxDate = today;
-		}
-		maxDate.setDate(maxDate.getDate() + 1);
-		minValue.day = maxDate.getDate();
-		minValue.month = maxDate.getMonth() + 1;
-		minValue.year = maxDate.getFullYear();
-		this.expiryDate = new Datepicker({
-			key: 'expiryDate',
-			label: '',
-			value: minValue,
-			placeholder: '',
-			validation: { required: true, min: minValue },
-			config: {
-				hideTopLabel: true,
-			},
-		});
-		this.expiryDateForm = new FormGroup({});
-		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
+		this.router.navigate([`admin/man-power-plan/job-details/${this.jobPost._id}`]);
 	}
 
 	getAgenciesString(jobPost: JobPost): string {
@@ -299,17 +231,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			arr.push(agency.agency?.name || '');
 		});
 		return arr.join(', ');
-	}
-
-	openCloseJobPostModal(): void {
-		const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
-		modalReference.result.then(
-			sendEmail => {
-				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
-			},
-			() => {},
-		);
 	}
 
 	get closedVacancies(): number {
@@ -353,15 +274,15 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.numberOfDaysOpen = 1;
 		}
 	}
-	canCopyJob(): void {
-		if (
-			this.currentUserService.isHiringManager() &&
-			!this.currentUserService.isSuperAdmin() &&
-			!this.websiteSettings?.edit_job_on_request
-		) {
-			this.actions = this.actions.filter((action: JobAction) => {
-				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
-			});
-		}
+
+	jobPostUpdated(): void {
+		this.loadJobPost();
+	}
+
+	openModal(jobPost: JobPost): void {
+		const modal = this.modalService.open(JobActionsComponent, { size: 'sm' });
+		modal.componentInstance.type = JOBS_TABS.PUBLISHED_JOBS;
+		modal.componentInstance.jobPost = jobPost;
+		modal.componentInstance.websiteSettings = this.websiteSettings;
 	}
 }

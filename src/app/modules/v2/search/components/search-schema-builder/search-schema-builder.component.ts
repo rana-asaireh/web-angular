@@ -13,9 +13,11 @@ import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -55,6 +57,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	defaultGradingSystem = '100';
 
 	constructor(
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
 		private route: ActivatedRoute,
@@ -71,7 +74,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.filtersV2Service.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 	}
 
 	formatFilter(): void {
@@ -199,6 +202,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	reset(event?: FormGroup): void {
+		if (event) {
+			this.filtersV2Service.resetFilters(event);
+		}
 		this.formGroup.reset();
 		this.resetSearch.emit(event);
 	}

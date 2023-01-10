@@ -118,6 +118,7 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.location.back();
 		} else {
 			this.closeModal.emit();
+			this.modal.dismiss();
 		}
 	}
 

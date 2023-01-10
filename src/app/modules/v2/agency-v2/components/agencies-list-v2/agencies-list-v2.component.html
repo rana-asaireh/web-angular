@@ -27,10 +27,9 @@
 			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 				<hyr-shared-filters
 					class="mr-0 mr-sm-1"
-					(formSubmitted)="submitSearch($event)"
 					[isLoading]="searchLoading"
 					[form]="formGroup"
-					filter="active"
+					[filter]="selectedFilter"
 					[hideInputSearch]="true"
 				></hyr-shared-filters>
 				<hyr-button label="agency.add_new_agency" (clicked)="showAddNewAgencyModal()" *ngIf="canCreate">
@@ -55,9 +54,9 @@
 			*ngIf="agenciesList && agenciesList.totalPages && agenciesList.totalPages > 1"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
-			[page]="filtersV2Service.pagination.page"
-			[collectionSize]="filtersV2Service.pagination.collectionSize"
-			[pageSize]="filtersV2Service.pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			[maxSize]="5"
 		></hyr-pagination>
 	</div>

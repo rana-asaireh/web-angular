@@ -6,7 +6,7 @@
 		<div class="d-flex justify-content-end align-items-center form-control-md">
 			<hyr-shared-filters
 				class="mr-1"
-				filter="active"
+				[filter]="selectedFilter"
 				(formSubmitted)="searchSubmitted($event)"
 			></hyr-shared-filters>
 			<hyr-button *ngIf="canCreate" label="settings.dynamic_document.create_new" routerLink="./create">
@@ -37,9 +37,9 @@
 	<hyr-pagination
 		*ngIf="dynamicDocumentsList && dynamicDocumentsList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		[maxSize]="2"
 	></hyr-pagination>

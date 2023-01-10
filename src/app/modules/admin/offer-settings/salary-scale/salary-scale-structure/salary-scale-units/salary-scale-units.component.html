@@ -3,9 +3,9 @@
 		{{ 'settings.offer_settings.salary_scale_structures' | translate }}
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 			<hyr-shared-filters
-				(formSubmitted)="searchSubmitted($event)"
+				(formSubmitted)="searchSubmitted()"
 				[form]="form"
-				filter="active"
+				[filter]="selectedFilter"
 			></hyr-shared-filters>
 			<hyr-button
 				class="mx-1"
@@ -59,9 +59,9 @@
 		*ngIf="units.docs && units.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill mt-4"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

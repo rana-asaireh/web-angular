@@ -5,7 +5,7 @@
 
 	<iframe
 		class="w-100 p-3 mb-5 border rounded overflow-auto"
-		[srcdoc]="offer.routing_doc ? offer.routing_doc_content : (offer.offer_letter_content | safeHtml)"
+		[srcdoc]="offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)"
 		style="border: none; height: 500px"
 	></iframe>
 </ng-container>

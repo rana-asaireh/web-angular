@@ -8,6 +8,9 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants/inputs';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-shared-filters',
@@ -23,22 +26,26 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Input() filterPlaceHolder = '';
-	@Input() filter = '';
+	@Input() filter? = FilterStatusOptions.ACTIVE as string;
+	@Input() queryValue? = '';
+	@Input() rangeToValue = 0;
+	@Input() rangeFromValue = 0;
 	@Input() searchLabel = '';
 	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
 	@Input() functionProvided = false;
+	// for cities search bar because search bar used twice in countries and cities page
+	@Input() shouldReflectOnUrl = true;
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
 	@Output() extraFilterSearch = new EventEmitter<any>();
-
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
 
 	filterInput: Dropdown = new Dropdown({
-		key: 'status',
+		key: 'filter',
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
@@ -70,19 +77,14 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
+		private route: ActivatedRoute,
+		private filtersV2Service: FiltersV2Service,
 	) {}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.filter?.currentValue) {
-			this.filterInput.value = changes.filter?.currentValue;
-			this.filterInput = { ...this.filterInput };
-		}
-	}
 
 	ngOnInit(): void {
 		if (!this.functionProvided) {
 			this.activatedRoute.queryParams.subscribe(param => {
-				this.filterInput.value = param.status || 'active';
+				this.filterInput.value = param.filter || 'active';
 				this.filterInput = { ...this.filterInput };
 			});
 		}
@@ -91,12 +93,57 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
 		});
+		this.route.queryParams.subscribe(param => {
+			this.filterInput.value = param?.filter || FilterStatusOptions.ACTIVE;
+			this.rangeFrom.value = param?.rangeFrom || '';
+			this.rangeTo.value = param?.rangeTo || '';
+			this.filterInput = { ...this.filterInput };
+			if (this.shouldReflectOnUrl) {
+				this.form.controls.filter.setValue(this.filterInput.value);
+			}
+			if (this.showRangeFrom) {
+				this.form.controls.rangeFrom.setValue(this.rangeFrom.value);
+			}
+			if (this.showRangeTo) {
+				this.form.controls.rangeTo.setValue(this.rangeTo.value);
+			}
+		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
+	}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.filter?.currentValue) {
+			this.form.controls.filter?.setValue(this.filter);
+		}
 	}
 	onSubmit(): void {
 		this.trimQuery();
 		this.formData = this.form.value;
+		const rangeQuery = [];
+		if (this.showRangeFrom) {
+			rangeQuery.push({ key: 'rangeFrom', value: this.formData.rangeFrom });
+		}
+		if (this.showRangeTo) {
+			rangeQuery.push({ key: 'rangeTo', value: this.formData.rangeTo });
+		}
+		if (rangeQuery.length) {
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'query', value: this.formData.query },
+				...rangeQuery,
+			]);
+		}
+		if (!this.showRangeFrom && !this.showRangeTo) {
+			if (this.formData.filter && !isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
+			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
+			} else if (this.shouldReflectOnUrl) {
+				this.filtersV2Service.addSearchBarValuesToUrl([
+					{ key: 'filter', value: this.formData.filter },
+					{ key: 'query', value: this.formData.query },
+				]);
+			}
+		}
 		this.formSubmitted.emit(this.formData);
 	}
 
@@ -112,7 +159,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	}
 
 	addFormInputs(): void {
-		this.form.addControl('status', this.inputsGenerator.generateFormControl(this.filterInput));
+		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filterInput));
 		if (this.showRangeFrom) {
 			this.form.addControl('rangeFrom', this.inputsGenerator.generateFormControl(this.rangeFrom));
 		}

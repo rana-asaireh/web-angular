@@ -91,7 +91,7 @@
 								canShowMoveToPreviousStageButton(application.current_stage) &&
 								editableMode
 							"
-							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage.name }"
+							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
 						>
@@ -116,7 +116,7 @@
 								canShowMoveToNextStageButton(application.current_stage) &&
 								editableMode
 							"
-							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
+							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
 						>
@@ -153,7 +153,7 @@
 						</hyr-button>
 					</div>
 					<hyr-button
-						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
 						(clicked)="openMoveToUnsuccessfulModal()"
 						*ngIf="
 							unsuccessfulStage &&

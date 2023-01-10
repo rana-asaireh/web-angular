@@ -13,6 +13,7 @@ import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/
 import { compareObject } from '@shared/utilities/object';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',
@@ -102,6 +103,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				this.extraFieldsGroupId = data._id;
 				this.action = this.INPUT_ACTION.UPDATE;
 				data.job_extra_fields.forEach((extraField: JobExtraFieldInput) => {
+					if (extraField.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+						extraField.config = {
+							...extraField.config,
+							hideTopLabel: false,
+						};
+					}
 					this.extraFieldsList.push(extraField);
 					this.extraFieldsListClone.push(extraField);
 				});
@@ -134,6 +141,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 
 		this.inputBuilderModalReference.result.then(
 			(modalData: { value: JobExtraFieldInput; action: string }) => {
+				if (modalData.value.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+					modalData.value.config = {
+						...modalData.value.config,
+						hideTopLabel: false,
+					};
+				}
 				if (modalData.action === this.INPUT_ACTION.UPDATE && index >= 0) {
 					// add the new changes for the selected dynamic input
 					this.extraFieldsList[index] = modalData.value;

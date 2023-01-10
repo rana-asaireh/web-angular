@@ -13,6 +13,7 @@
 	(uploadStarted)="uploadStarted.emit()"
 	(fileUpdated)="uploadEnded.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
+	size="lg"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"
@@ -23,6 +24,7 @@
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
 	[keyReference]="keyReference"
+	size="lg"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
 	*ngIf="
@@ -37,5 +39,11 @@
 	[keyReference]="keyReference"
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
+	size="lg"
 ></hyr-dropdown-values-renderer>
-<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>
+<hyr-form-input
+	[input]="comment"
+	[form]="formGroup"
+	*ngIf="isCommentBoxShown && showComment"
+	size="lg"
+></hyr-form-input>

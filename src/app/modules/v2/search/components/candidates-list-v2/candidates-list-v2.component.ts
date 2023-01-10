@@ -11,6 +11,7 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -19,7 +20,7 @@ import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-sc
 })
 export class CandidatesListV2Component implements OnInit {
 	@Input() candidates!: JobSeekers | undefined;
-	@Input() title = '';
+	@Input() searchTitle = '';
 	@Input() withDynamicFilter = true;
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
@@ -54,6 +55,7 @@ export class CandidatesListV2Component implements OnInit {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 	) {}
 

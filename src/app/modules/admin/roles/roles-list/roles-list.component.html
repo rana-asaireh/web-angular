@@ -37,8 +37,8 @@
 		*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
 		class="h-100 d-flex flex-column"
 	>
-		<div class="row h-100 mx-n1">
-			<div class="col-12 col-md-6 col-lg-4 col-xl-3 px-1 py-1" *ngFor="let role of roles.docs">
+		<div class="row h-100 mx-n2">
+			<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column w-100">
@@ -87,9 +87,9 @@
 		*ngIf="roles.docs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

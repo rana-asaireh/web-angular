@@ -6,6 +6,7 @@
         "org_structure_unit" : "وحدة الهيكل التنظيمي",
         "job_name" : "اسم الوظيفة",
         "job_org_str_name" : "اسم الهيكل التنظيمي للوظيفة",
+        "applications": "التطبيقات",
         "no_job_selected": "لا يوجد وظائف مختارة",
         "add_recruiters_to_this_job": "إضافة مسؤولين توظيف لهذه الوظيفة",
         "generate_report": "اصدار تقرير",
@@ -131,7 +132,7 @@
         "no_of_applications": "عدد طلبات التوظيف",
         "no_of_vacancies": "عدد الوظائف الشاغرة",
         "closed_vacancies": "وظائف شاغرة مغلقة",
-        "no_of_days_open": "عدد أيام التقديم للتوظيفة",
+        "no_of_days_open": "عدد أيام التقديم للوظيفة",
         "vacancies": "الشواغر",
         "vacancy_details": "تفاصيل الوظيفة الشاغرة",
         "status": "الحالة",
@@ -266,6 +267,12 @@
         "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
         "stage_template": "قالب المراحل",
         "recruiter(s)":"مسؤول(ين) التوظيف",
-        "hiring_manager(s)":"مدير(ي) التوظيف"
+        "hiring_manager(s)":"مدير(ي) التوظيف",
+        "relates_to":"متعلقة في",
+        "expires_on" :"تنتهي في",
+        "posted_on":"نشرت في",
+        "application_ratio":"معدل النموذج",
+        "vacancies_stats":"احصائيات الوظائف الشاغرة",
+        "jobs_Stats":"احصائيات الوظائف"
     }
 }

@@ -1,6 +1,13 @@
 <div class="text-headings bg-white fs-14">
-	<div class="page-head fs-16 text-headings">
+	<div class="d-flex page-head fs-16 text-headings">
 		{{ 'talent_acquisition.logs' | translate }}
+		<hyr-button
+			*ngIf="logs"
+			classes="btn-sm p-1 m-1 border text-primary"
+			[ngbTooltip]="'talent_acquisition.download' | translate"
+			icon="download"
+			(clicked)="downloadProcessLogs()"
+		></hyr-button>
 	</div>
 
 	<div *ngIf="logs" class="p-3 scroll custom-scroll-bar">
@@ -12,7 +19,10 @@
 			<span class="fs-13 opacity-2">{{ log.at | localizedDate: 'd MMM, y - h:mm a' }}</span>
 			<div *ngIf="log.by; else elseBlock" class="font-weight-bold">
 				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.moved_to' | translate }}</span>
-				<span class="font-weight-bold text-primary mr-1">{{ log.stage.name }}</span>
+				<span
+					class="font-weight-bold text-primary mr-1"
+					>{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}</span
+				>
 				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.by' | translate }}</span>
 				<span class="font-weight-bold text-capitalize mr-1">{{
 					log.by.first_name + ' ' + log.by.last_name
@@ -23,7 +33,10 @@
 					<span class="font-weight-bold mr-1 text-capitalize">
 						{{ application.jobseeker.first_name + ' ' + application.jobseeker.last_name }}
 					</span>
-					<span class="font-weight-bold text-primary mr-1">{{ log.stage.name }}</span>
+					<span
+						class="font-weight-bold text-primary mr-1"
+						>{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}</span
+					>
 				</div>
 			</ng-template>
 			<div *ngFor="let comment of log.comments">
@@ -32,13 +45,10 @@
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
 					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
-					<span
-						*ngIf="
-							comment.comment === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.UPLOADED_DOCUMENT;
-							else shareOffer
-						"
-					>
-						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
+					<div *ngIf="comment.comment.includes('talent_acquisition.uploaded_document'); else shareOffer">
+						<span>"</span>
+						<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+						<span>"</span>
 						<a
 							class="font-italic opacity-4 text-primary cursor-pointer"
 							*ngIf="comment.reason"
@@ -46,16 +56,16 @@
 						>
 							{{ comment.reason }}
 						</a>
-					</span>
+					</div>
 					<ng-template #shareOffer>
 						<span
 							*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER; else offerAction"
 						>
-							<span class="font-italic text-primary opacity-4"
-								>"{{ comment.comment.slice(0, comment.comment.lastIndexOf('offer')) }}</span
-							>
-							<span class="font-italic opacity-4"
-								>{{ comment.comment.slice(comment.comment.lastIndexOf('offer')) }}"
+							<span
+								*ngFor="let item of comment.comment; first as first"
+								class="font-italic opacity-4"
+								[ngClass]="first ? 'text-primary' : ''"
+								>{{ item | translate }}
 							</span>
 						</span>
 					</ng-template>
@@ -67,10 +77,12 @@
 								else elseBlock
 							"
 						>
-							<!-- added text primary color for offer name only
-								(-23) is the character index after offer name since the coming comment is fixed -->
-							<span class="font-italic text-primary opacity-4">"{{ comment.comment.slice(0, -23) }}</span>
-							<span class="font-italic opacity-4">{{ comment.comment.slice(-23) }}" </span>
+							<span
+								*ngFor="let item of comment.comment; first as first"
+								class="font-italic opacity-4"
+								[ngClass]="first ? 'text-primary' : ''"
+								>{{ item | translate }}
+							</span>
 							<p class="font-italic opacity-4" *ngIf="comment.reason">
 								<ng-container
 									*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER"
@@ -87,7 +99,11 @@
 					</ng-template>
 
 					<ng-template #elseBlock>
-						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
+						<div *ngIf="comment.comment" class="font-italic opacity-4">
+							<span>"</span>
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+							<span>"</span>
+						</div>
 						<span class="font-italic opacity-4" *ngIf="comment.caused_by">
 							{{ 'talent_acquisition.caused_by' | translate }}:
 							{{ 'talent_acquisition.' + comment.caused_by | translate }}

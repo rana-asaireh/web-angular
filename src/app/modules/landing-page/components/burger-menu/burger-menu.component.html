@@ -1,5 +1,4 @@
 <button
-	type="button"
 	class="btn btn-outline-primary outline-none burger-menu-btn d-flex p-1 shadow-none"
 	(click)="collapse.toggle()"
 	[attr.aria-expanded]="!isCollapsed"
@@ -21,13 +20,12 @@
 			[ngClass]="{ 'border-bottom': !last }"
 		>
 			<a [href]="item.link"> {{ item.label | translate }}</a>
-			
 		</li>
 		<li class="py-3 px-3 d-flex">
 			<hyr-login-bar></hyr-login-bar>
 		</li>
 		<li class="border-bottom border-top bg-primary py-2">
-			<hyr-language-selector selectorType="button" classes="m-0"></hyr-language-selector>
+			<hyr-language-selector selector classes="m-0"></hyr-language-selector>
 		</li>
 	</ul>
 </div>

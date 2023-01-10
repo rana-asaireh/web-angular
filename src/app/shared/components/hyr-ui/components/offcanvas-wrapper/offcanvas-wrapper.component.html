@@ -3,11 +3,11 @@
 		class="position-fixed bg-white h-100 d-flex flex-column right-0 overflow-auto"
 		[ngClass]="isCanvasOpen ? size : ''"
 	>
-		<div class="offcanvas-header p-3 d-flex justify-content-between align-items-center">
+		<div class="offcanvas-header py-3 px-4 d-flex justify-content-between align-items-center">
 			<h5 class="fs-18 m-0">
 				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
 			</h5>
-			<div class="offcanvas-close">
+			<div class="offcanvas-close pr-3">
 				<hyr-button
 					[curve]="true"
 					type="btn-light"

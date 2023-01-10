@@ -74,4 +74,8 @@ export class SocialButtonsContentComponent implements OnInit {
 				},
 			);
 	}
+
+	onSocialIconClicked(href: string): void {
+		window.open(href + this.url, '_blank');
+	}
 }

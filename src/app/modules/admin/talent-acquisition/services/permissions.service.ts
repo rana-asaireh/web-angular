@@ -32,7 +32,7 @@ export class PermissionsService {
 		if (action === ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY) {
 			// get matched object from stages_clone with current stage
 			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
-				return additionalData.applicationData.current_stage.stage._id === stage._id;
+				return additionalData.applicationData.current_stage.stage?._id === stage?._id;
 			});
 
 			const checklistWithUploadAction = matchedCurrentStageCopy?.actions?.find((actionItem: any) => {
@@ -40,11 +40,11 @@ export class PermissionsService {
 			});
 
 			// // check if there is Agency in inCharge array
-			const inChargeAgency = !!matchedCurrentStageCopy?.categories.some((category: ActionCategory) => {
+			const inChargeAgency = !!matchedCurrentStageCopy?.categories?.some((category: ActionCategory) => {
 				if (category.check_list) {
-					return category.check_list.some((checkListItem: CheckListItem) => {
+					return category.check_list?.some((checkListItem: CheckListItem) => {
 						return (
-							checkListItem.incharge.some((inCharge: string) => {
+							checkListItem.incharge?.some((inCharge: string) => {
 								return inCharge === USER_TYPES.AGENCY;
 							}) ||
 							checkListItem.can_confirm?.some((canConfirm: string) => {
@@ -125,7 +125,7 @@ export class PermissionsService {
 		} else if (ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE === action) {
 			return (
 				this.isApplicationPages() &&
-				(additionalData as CurrentStage).stage.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				(additionalData as CurrentStage).stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
 				(this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action))
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {

@@ -5,14 +5,16 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-schema';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-shared-jobs-list-v2',
@@ -34,6 +36,7 @@ export class SharedJobsListV2Component implements OnInit {
 	constructor(
 		private agencyService: AgencyService,
 		public currentUserService: CurrentUserService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -41,8 +44,9 @@ export class SharedJobsListV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.loadSharedJobs();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadSharedJobs(this.paginationService.pagination.page);
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
 			this.websiteSettings = websiteSetting;
@@ -73,10 +77,10 @@ export class SharedJobsListV2Component implements OnInit {
 			this.sharedJobsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
-			this.filtersV2Service.setPagination(
-				this.filtersV2Service.pagination?.page,
+			this.paginationService.setPagination(
+				this.paginationService.pagination?.page,
 				data?.hits?.total?.value,
-				this.filtersV2Service.pagination.pageSize,
+				this.paginationService.pagination.pageSize,
 			);
 			this.noResultsFound = !data?.hits?.hits?.length;
 			scrollTo();
@@ -84,7 +88,7 @@ export class SharedJobsListV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadSharedJobs(this.filtersV2Service.pagination.page);
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

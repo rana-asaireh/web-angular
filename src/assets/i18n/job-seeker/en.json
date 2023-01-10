@@ -1,7 +1,13 @@
 {
     "job_seeker": {
+        "reason_is_required": "Reason is required",
+        "change": "Change",
+        "joining_date_updated_successfully": "Joining date updated successfuly",
+        "update_joining_date": "Update joinig date",
         "requisition_status":"Requisition Status",
         "wrong_birth_date": "Please change birth date to be equal or less than today date",
+        "starts_on" : "Starts on:",
+        "started_on" : "Started on:",
         "major": "Major",
         "candidate_name": "Candidate Name",
         "gpa": "GPA",
@@ -265,6 +271,7 @@
         "question_submitted_successfully": "Question submitted successfully!",
         "assessment_completed_successfully": "Assessment completed successfully!",
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
-        "view_documents":"View Documents"
+        "view_documents":"View Documents",
+        "posted_on":"Posted on"
     }
 }

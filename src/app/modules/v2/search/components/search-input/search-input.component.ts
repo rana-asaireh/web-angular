@@ -49,11 +49,11 @@ export class SearchInputComponent implements OnChanges {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}
 		const value = event?.value?.term;
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value });
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.QUERY, value });
 
 		const selectedCategory: SelectedCategory = {
-			key: JOB_POST_GENERAL.TERM,
-			tags: [{ label: JOB_POST_GENERAL.TERM, id: value, value }],
+			key: JOB_POST_GENERAL.QUERY,
+			tags: [{ label: JOB_POST_GENERAL.QUERY, id: value, value }],
 			value,
 		};
 		this.filtersV2Service.updateSelectedCategories(selectedCategory);

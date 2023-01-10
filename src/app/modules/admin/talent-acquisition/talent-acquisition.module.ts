@@ -95,6 +95,9 @@ import { ApplicationDocumentsListComponent } from './application-page/applicatio
 import { CandidateSearchItemV2Component } from '@v2/search/components/candidate-search-item-v2/candidate-search-item-v2.component';
 // import { SearchV2Module } from '@v2/search/search-v2.module';
 
+import { SharedOfferActionItemComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-action-item/shared-offer-action-item.component';
+import { SharedButtonsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-buttons/shared-buttons.component';
+import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -171,6 +174,8 @@ const declarations = [
 	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
 	CandidateSearchItemV2Component,
+	SharedButtonsComponent,
+	SharedFilterActionsComponent,
 ];
 @NgModule({
 	declarations: [
@@ -187,6 +192,7 @@ const declarations = [
 		InterviewActionBehalfOfCandidateComponent,
 		ApplicationDocumentsModalComponent,
 		ApplicationDocumentsListComponent,
+		SharedOfferActionItemComponent,
 	],
 	imports: [
 		CommonModule,

@@ -9,20 +9,20 @@
 	}
 }
 .custom-control-label-filter::before {
-	left: 19.6rem !important;
+	left: 20rem !important;
 }
 .custom-control-label-filter::after {
-	left: 19.6rem !important;
+	left: 20rem !important;
 }
 
 :host-context([dir='rtl']) {
 	.custom-control-label-filter::before {
 		left: inherit !important;
-		right: 19.6rem !important;
+		right: 20rem !important;
 	}
 	.custom-control-label-filter::after {
 		left: inherit !important;
-		right: 19.6rem !important;
+		right: 20rem !important;
 	}
 	.custom-control-label::before {
 		left: inherit;

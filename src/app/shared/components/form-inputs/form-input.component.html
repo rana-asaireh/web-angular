@@ -42,6 +42,7 @@
 			*ngSwitchCase="CONTROLLER_TYPES.DROPDOWN"
 			[input]="input"
 			[form]="form"
+			[size]="size"
 			[controlName]="controlName"
 			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
@@ -80,6 +81,7 @@
 			[disabled]="datepickerDisabled"
 			(dateSelected)="dateInputUpdated($event)"
 			(inputUpdated)="datepickerInputUpdated($event)"
+			[size]="size"
 		>
 		</hyr-datepicker>
 

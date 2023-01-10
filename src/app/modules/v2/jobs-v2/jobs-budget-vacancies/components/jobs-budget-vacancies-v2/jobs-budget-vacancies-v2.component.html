@@ -105,9 +105,9 @@
 			<ng-template #headerTemplate>
 				<div>
 					<span>#{{ jobPost.job_post_number }}:</span>
-					<span class="text-primary ml-1 fs-17 font-weight-bolder">{{ jobPost.basic_details.title }}</span>
+					<span class="ml-1 fs-17 font-weight-bolder">{{ jobPost.basic_details.title }}</span>
 				</div>
-				<div class="d-flex gap-1 flex-row-reverse align-items-end flex-wrap">
+				<div class="d-flex gap-1 flex-row-reverse align-items-center flex-wrap">
 					<hyr-button
 						type="btn-outline-danger"
 						icon="ri-delete-bin-line"
@@ -164,9 +164,9 @@
 	<hyr-pagination
 		*ngIf="jobPostList && jobPostList.totalPages > 1"
 		(valueChange)="changePage($event)"
-		[page]="filtersV2Service.pagination.page"
-		[collectionSize]="filtersV2Service.pagination.collectionSize"
-		[pageSize]="filtersV2Service.pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 		[maxSize]="5"
 	>

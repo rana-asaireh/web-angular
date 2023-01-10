@@ -74,3 +74,21 @@ export const JOB_CURRENCY = {
 	JOB_POST_CURRENCY: 'JOB_POST',
 	SYSTEM_CURRENCY: 'SYSTEM',
 };
+
+export const NOMINATED_CANDIDATE_ACTIONS = {
+	INVITE: 'invite',
+	Apply: 'apply',
+	VIEW_CV: 'view_cv',
+	UPDATE: 'update',
+};
+
+export const DASHBOARD_JOB_STATUS = {
+	PUBLISHED: 'published',
+	SUCCESSFUL: 'successful',
+	REQUESTED: 'requested',
+	HOLD: 'hold',
+	CANCELED: 'canceled',
+	TRANSFER: 'transfer',
+	SOURCING: 'sourcing',
+	BALANCE: 'balance',
+};

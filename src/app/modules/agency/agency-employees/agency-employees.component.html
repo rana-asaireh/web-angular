@@ -2,12 +2,7 @@
 	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize">{{ 'agency.employees.employees' | translate }}</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-shared-filters
-				class="mr-0 mr-sm-1"
-				(formSubmitted)="submitSearch($event)"
-				[form]="form"
-				filter="active"
-			></hyr-shared-filters>
+			<hyr-shared-filters class="mr-0 mr-sm-1" [form]="form" filter="active"></hyr-shared-filters>
 			<hyr-button label="settings.admin.users.create_new" (click)="showEmployeeModal()"> </hyr-button>
 		</div>
 	</div>
@@ -28,9 +23,9 @@
 		*ngIf="employees && employees.totalPages && employees.totalPages > 1"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
 		[maxSize]="5"
 	></hyr-pagination>
 </div>

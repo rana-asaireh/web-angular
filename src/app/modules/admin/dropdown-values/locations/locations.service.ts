@@ -57,7 +57,6 @@ export class LocationsService {
 	}
 	openLocationOnMap(location: LocationGetModel): void {
 		const modalReference = this.modalService.open(MapComponent, {
-			centered: true,
 			size: 'lg',
 			backdropClass: 'w-100 h-100',
 		});

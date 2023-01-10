@@ -2,7 +2,7 @@
 	<div class="page-head mb-2">
 		<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
 			<ng-template #item>
-				<hyr-shared-filters [filter]="searchQuery?.status"></hyr-shared-filters>
+				<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
 				<hyr-button
 					icon="ri-add-circle-fill"
 					size="btn-lg"
@@ -47,7 +47,7 @@
 				class="d-flex mx-n1 no-gutters flex-wrap row-gap-1 align-items-start dnd-list"
 				[dndDropzone]
 				[dndHorizontal]="false"
-				dndEffectAllowed="move"
+				[dndEffectAllowed]="dndEffectAllowed"
 				(dndDrop)="onDrop($event, list.docs)"
 			>
 				<div></div>
@@ -62,7 +62,7 @@
 					<ng-template #itemTemplate>
 						<div
 							class="d-flex align-items-center pl-3 w-100"
-							dndEffectAllowed="move"
+							[dndEffectAllowed]="dndEffectAllowed"
 							[dndDraggable]="item"
 							dndDraggingSourceClass="draggable"
 							(dndMoved)="onDragged(item, list.docs, 'move')"
@@ -91,9 +91,9 @@
 		<hyr-pagination
 			*ngIf="list.docs && list.totalDocs && !isDragAndDrop"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="5"
 		></hyr-pagination>

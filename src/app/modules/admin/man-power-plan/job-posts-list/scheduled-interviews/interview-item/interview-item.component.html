@@ -1,7 +1,7 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column flex-xl-row justify-content-between w-100 no-gutters row-gap-2">
-			<div class="d-flex flex-column col-12 col-xl-3 mb-3 row-gap-1 text-left">
+			<div class="d-flex flex-column col-12 col-xl-3 row-gap-1 text-left">
 				<div>
 					<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
 						interview.job_application.jobseeker | fullName
@@ -11,14 +11,14 @@
 					}}</span>
 				</div>
 				<div>
-					<span class="text-black-50"
+					<span class="text-color"
 						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
 						<span class="text-info text-capitalize">
 							{{ interview?.job_application?.job_post?.basic_details?.title }}</span
 						></span
 					>
 				</div>
-				<span class="text-black-50">
+				<span class="text-color">
 					{{ 'fields_list.reference_id_number' | translate }}:
 					<span class="text-color">{{
 						interview?.job_application?.jobseeker?.job_seeker_sequential_id
@@ -29,7 +29,7 @@
 			<div
 				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
 			>
-				<div class="d-flex justify-content-lg-end flex-wrap row col-12 no-gutters p-0 row-gap-1 gap-1">
+				<div class="d-flex justify-content-lg-end flex-wrap col-12 no-gutters p-0 row-gap-1 gap-1">
 					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
@@ -52,12 +52,12 @@
 						class="header-btn"
 						placement="top"
 						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
-						*ngIf="interview?.details?.time"
+						*ngIf="showTimer && interview?.details?.time"
 					>
 						<hyr-countdown-timer
 							*ngIf="showTimer && interview?.details?.time"
 							[time]="interview?.details?.time"
-							(hideCountdown)="showTimer = false"
+							(countdownTimerVisibilityChanged)="countdownTimerVisibilityChanged($event)"
 						></hyr-countdown-timer>
 					</div>
 					<div class="header-btn">
@@ -108,11 +108,7 @@
 				<ng-template #popoverContent>
 					<div class="text-left">
 						<div class="d-flex">
-							<i
-								class="text-primary"
-								[ngClass]="['ri-lock-2-fill']"
-								[class.font-weight-bolder]="true"
-							></i>
+							<i class="text-primary ri-lock-2-fill" [class.font-weight-bolder]="true"></i>
 							<span class="text-black font-weight-bold fs-16 ml-1">{{
 								'talent_acquisition.evaluation_form' | translate
 							}}</span>
@@ -195,7 +191,7 @@
 						'talent_acquisition.position' | translate
 					}}</span>
 
-					<p class="pt-1 text-black-50">
+					<p class="pt-1 text-color">
 						{{ interview?.job_application?.job_post?.basic_details?.title }}
 						<span
 							class="ml-1 text-primary cursor-pointer text-underlined"
@@ -209,7 +205,7 @@
 						'man_power_plan.org_structure' | translate
 					}}</span>
 
-					<p class="pt-1 text-black-50">
+					<p class="pt-1 text-color">
 						{{ interview?.job_application?.job_post?.basic_details?.org_structure?.name }}
 					</p>
 				</div>
@@ -235,14 +231,14 @@
 						'talent_acquisition.day_and_time' | translate
 					}}</span>
 
-					<p class="pt-1 text-black-50">{{ interviewTimeStr }}</p>
+					<p class="pt-1 text-color">{{ interviewTimeStr }}</p>
 				</div>
 				<div class="my-3">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.duration' | translate
 					}}</span>
 
-					<p class="pt-1 text-black-50">
+					<p class="pt-1 text-color">
 						{{ interview?.details?.duration }} {{ 'talent_acquisition.min' | translate }}
 					</p>
 				</div>
@@ -251,7 +247,7 @@
 						'talent_acquisition.interview_type' | translate
 					}}</span>
 
-					<p class="pt-1" [ngClass]="{ 'text-black-50': !evaluationFilled }">
+					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }">
 						{{ interview?.details?.type }}
 					</p>
 				</div>
@@ -265,15 +261,13 @@
 								<img
 									[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
 									[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
-								/><span class="text-black-50">{{
-									MEETING_LINK_TYPES[currentMeetingLinkType].value
-								}}</span>
+								/><span class="text-color">{{ MEETING_LINK_TYPES[currentMeetingLinkType].value }}</span>
 							</div>
 						</ng-container>
 						<a
 							*ngIf="!evaluationFilled && interview?.details?.online_meetings?.[0]?.link"
 							class="pt-1 d-block text-info"
-							[ngClass]="{ 'text-black-50': !evaluationFilled }"
+							[ngClass]="{ 'text-color': !evaluationFilled }"
 							target="_blank"
 							[href]="getClickableLink(interview?.details?.online_meetings?.[0]?.link ??'')"
 							>{{ 'talent_acquisition.click_here' | translate }}</a
@@ -302,19 +296,11 @@
 						'talent_acquisition.interview_pass_code' | translate
 					}}</span>
 
-					<p class="pt-1" [ngClass]="{ 'text-black-50': !evaluationFilled }">
+					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }">
 						{{ interview?.details?.online_meetings?.[0]?.passcode }}
 					</p>
 				</div>
 			</div>
 		</div>
 	</ng-template>
-
-	<div>
-		<hyr-button
-			*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
-			label="talent_acquisition.view_evaluation_form"
-			(clicked)="viewEvaluation()"
-		></hyr-button>
-	</div>
 </hyr-primary-card-wrapper>

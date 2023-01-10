@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -22,9 +22,9 @@ export class StagesTemplatesListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	pagination: Pagination = getPaginationInitials();
 	templateList!: StageTemplateList;
 	filter: { query?: string; filter?: string } = {};
+	ACTIVE = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -33,10 +33,19 @@ export class StagesTemplatesListComponent implements OnInit {
 		private toastService: ToastService,
 		private stagesBuilderService: StagesBuilderService,
 		private router: Router,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.getTemplates();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.filter = { filter: queryParams?.filter || this.ACTIVE, query: queryParams?.query || '' };
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getTemplates();
+		});
 		this.initRoles();
 	}
 
@@ -49,13 +58,13 @@ export class StagesTemplatesListComponent implements OnInit {
 	getTemplates(): void {
 		this.stagesBuilderService
 			.getTemplates({
-				page: this.pagination.page + '',
+				page: this.paginationService.pagination.page + '',
 				query: this.filter.query || '',
 				status: this.filter.filter || '',
 			})
 			.subscribe((res: StageTemplateList) => {
 				this.templateList = res;
-				this.setPagination(this.pagination.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(this.paginationService.pagination.page, res.totalDocs, res.limit);
 			});
 	}
 
@@ -136,9 +145,9 @@ export class StagesTemplatesListComponent implements OnInit {
 						if (
 							this.filter.filter !== FilterStatusOptions.ALL &&
 							this.templateList.docs.length === 1 &&
-							this.pagination.page > 1
+							this.paginationService.pagination.page > 1
 						) {
-							this.pagination.page--;
+							this.paginationService.pagination.page--;
 						}
 						this.getTemplates();
 					});
@@ -146,22 +155,12 @@ export class StagesTemplatesListComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getTemplates();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: { query: string; filter: string }): void {
 		this.filter = $event;
-		this.pagination.page = 1;
-		this.getTemplates();
 	}
 }

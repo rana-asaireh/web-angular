@@ -13,6 +13,7 @@ $warning: $gold;
 $danger: $red;
 $links: $blue;
 $gray: #333333;
+$light-grey: #f8f9fb;
 $gray-light: #e5e5e5;
 $gray-light2: #837d7d;
 $gray-100: #fcfbfd;
@@ -102,6 +103,7 @@ $grid-breakpoints: (
 	lg: 992px,
 	xl: 1200px,
 	xxl: 1400px,
+	xxxl: 1600px,
 );
 
 $xs: 0;
@@ -110,6 +112,7 @@ $md: 768px;
 $lg: 992px;
 $xl: 1200px;
 $xxl: 1400px;
+$xxxl: 1600px;
 
 //line heights
 $line-height-base: 1.25;

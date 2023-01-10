@@ -124,6 +124,7 @@ export const JOB_POST_GENERAL = {
 	TERM: 'term',
 	SENT: 'sent',
 	RECEIVED: 'received',
+	QUERY: 'query',
 };
 export const OFFER_STATUS = {
 	REJECTED: 0,
@@ -168,4 +169,10 @@ export const INTERVIEW_TYPES = {
 	SCHEDULED: 'scheduled',
 	COMPLETED: 'completed',
 	CANCELLED: 'cancelled',
+};
+
+export const MODAL_TYPE = {
+	INFO: 'info',
+	DANGER: 'danger',
+	SUBMIT: 'submit',
 };
