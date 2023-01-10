@@ -2,9 +2,14 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
+import {
+	CONTROLLER_TYPES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	SLIDER_INITIAL_VALUES,
+} from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { SelectedFilterTag } from '@shared/models/tag.model';
+import { SelectedCategory } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-filters-v2',
@@ -18,7 +23,7 @@ export class FiltersV2Component implements OnInit {
 
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
-
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	constructor(private filtersV2Service: FiltersV2Service) {}
 	ngOnInit() {
 		if (this.searchData.config) {
@@ -50,7 +55,7 @@ export class FiltersV2Component implements OnInit {
 			key: $event.event.input.key,
 			value,
 		});
-		this.formatSelectedTag($event, 'checkbox');
+		this.formatSelectedTag($event, this.CONTROLLER_TYPES.CHECKBOX);
 	}
 
 	phoneUpdated($event: any): void {
@@ -74,7 +79,7 @@ export class FiltersV2Component implements OnInit {
 			},
 			type: this.filtersV2Service.queryKeyTypes.RANGE,
 		});
-		this.formatSelectedTag($event, 'slider', input);
+		this.formatSelectedTag($event, this.extendedInputBuilderTypes.SLIDER, input);
 	}
 
 	textBoxUpdated($event: any): void {
@@ -87,18 +92,6 @@ export class FiltersV2Component implements OnInit {
 		});
 
 		this.formatSelectedTag($event);
-
-		// if (this.isHandleSelectedTags) {
-		// 	const tags = [
-		// 		{
-		// 			category: $event.input.key,
-		// 			label: $event.input.label,
-		// 			value: $event.event.control.value,
-		// 			_id: '',
-		// 		},
-		// 	];
-		// 	this.filtersV2Service.updateSelectedFilterTags(tags, $event.input.key);
-		// }
 	}
 
 	setLatestActiveFilter(filterKey: string): void {
@@ -110,41 +103,51 @@ export class FiltersV2Component implements OnInit {
 			return;
 		}
 
-		let tags!: SelectedFilterTag[];
+		let selectedCategory!: SelectedCategory;
 
-		if (type && type === 'slider' && dynamicInput) {
-			tags = [
-				{
-					category: dynamicInput.key,
-					label: dynamicInput.label,
-					value: `${$event.from} - ${$event.to}`,
-					_id: {
-						[dynamicInput.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
-						[dynamicInput.key + '_to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
-					},
-				},
-			];
-		} else if (type === 'checkbox' && $event.input.type !== 'single_choices') {
-			tags = $event.input.answer.map((_id: string) => {
+		if (type && type === this.extendedInputBuilderTypes.SLIDER && dynamicInput) {
+			// tags = [
+			// 	{
+			// 		category: dynamicInput.key,
+			// 		label: dynamicInput.label,
+			// 		value: `${$event.from} - ${$event.to}`,
+			// 		_id: {
+			// 			[dynamicInput.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
+			// 			[dynamicInput.key + '_to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
+			// 		},
+			// 	},
+			// ];
+		} else if (
+			type === this.CONTROLLER_TYPES.CHECKBOX &&
+			$event.input.type !== this.INPUT_BUILDER_TYPES.SINGLE_CHOICES
+		) {
+			const tags = $event.input.answer.map((_id: string) => {
 				return {
-					category: $event.input.key,
 					label: $event.input.options.find((option: any) => option._id === _id || option.option === _id)
 						?.label,
-					_id,
+					id: $event.input.options.find((option: any) => option._id === _id || option.option === _id)?.[
+						$event.event.input.key !== 'other_search' ? '_id' : 'option'
+					],
 				};
 			});
+
+			selectedCategory = {
+				key: $event.event.input.key,
+				tags,
+				value: $event.event?.value ? $event.event?.value : $event.event.control.value,
+			};
+			console.log($event, 'eventttttt');
 		} else {
 			const value = $event.event?.value ? $event.event?.value : $event.event.control.value;
-			tags = [
-				{
-					category: $event.input.key,
-					label: $event.input.label,
-					value,
-					_id: value,
-				},
-			];
+			selectedCategory = {
+				key: $event.event.input.key,
+				tags: [{ label: $event.event.input.key, id: value, value }],
+				value,
+			};
+			// console.log($event);
+			// console.log(selectedCategory, 'selectedCategory');
 		}
 
-		this.filtersV2Service.updateSelectedFilterTags(tags, $event.input?.key);
+		this.filtersV2Service.updateSelectedCategories(selectedCategory);
 	}
 }

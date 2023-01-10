@@ -19,29 +19,29 @@
 		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-1 p-3">
 			<div class="col-12 col-lg-8 col-xl-5 d-flex flex-column flex-md-row no-gutters">
 				<div class="mb-1 mb-xl-0 mr-md-2">
-					<div *ngIf="profileImage" class="rounded-lg">
-						<img class="profile-image" [src]="profileImage" alt="applicant-photo" />
+					<div *ngIf="profileImage">
+						<img class="profile-image rounded" [src]="profileImage" alt="applicant-photo" />
 					</div>
 					<div
 						*ngIf="!profileImage"
-						class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded-lg profile-image"
+						class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded profile-image"
 					>
 						<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
 					</div>
 				</div>
 				<div>
-					<div>
+					<div class="text-capitalize">
 						<span class="text-headings font-weight-bold">{{ profile | fullName }}</span>
 						<span class="text-primary fs-14 cursor-pointer" (click)="showProfile()">
 							{{ 'talent_acquisition.view_profile' | translate }}
 						</span>
 					</div>
-					<div>
+					<div class="text-capitalize">
 						<span class="text-color"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
 						<span class="text-color">{{ profile.job_seeker_sequential_id }}</span>
 					</div>
 					<div
-						class="my-2 d-flex flex-column"
+						class="my-2 d-flex flex-column text-capitalize"
 						*ngIf="
 							currentExperience?.job ||
 							currentExperience?.company ||
@@ -49,7 +49,7 @@
 						"
 					>
 						<span class="text-color">{{ currentExperience?.job }}</span>
-						<span class="text-color font-weight-bold">{{ currentExperience?.company }}</span>
+						<span class="text-color font-weight-bold my-1">{{ currentExperience?.company }}</span>
 						<span class="text-color"
 							>{{ profile.current_city_of_residence?.job_seeker
 							}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}

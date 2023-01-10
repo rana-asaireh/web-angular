@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -13,7 +13,7 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { SelectedFilterTag } from '@shared/models/tag.model';
+import { SelectedCategory } from '@shared/models/tag.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,33 +30,101 @@ export class FiltersV2Service {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
-
-	selectedFilterTags: SelectedFilterTag[] = [];
+	generatedSelectedCategories$ = new BehaviorSubject({} as { [key in string]: SelectedCategory });
+	generatedSelectedCategoriesObservable = this.generatedSelectedCategories$.asObservable();
 
 	constructor(private http: HttpClient, private router: Router, private route: ActivatedRoute) {}
 
-	updateSelectedFilterTags(tags: SelectedFilterTag[], category: string): void {
-		// const index = this.selectedFilterTags.findIndex(item => item._id === tag._id);
-		// if (index > -1) {
-		// 	this.selectedFilterTags.slice(index, 1);
-		// } else {
-		// 	this.selectedFilterTags.push(tag);
-		// }
+	updateSelectedCategories(selectedCategory: SelectedCategory): void {
+		this.generatedSelectedCategories$.next({
+			...this.generatedSelectedCategories$.getValue(),
+			[selectedCategory.key]: selectedCategory,
+		});
 
-		this.selectedFilterTags = [
-			...tags.filter((tag: any) => tag.value !== ''),
-			...(category
-				? this.selectedFilterTags.filter((tag: any) => tag.category !== category)
-				: this.selectedFilterTags),
-		];
+		// this.selectedFilterTags = [
+		// 	...tags.filter((tag: any) => tag.value !== ''),
+		// 	...(category
+		// 		? this.selectedFilterTags.filter((tag: any) => tag.category !== category)
+		// 		: this.selectedFilterTags),
+		// ];
 	}
 
-	cancelSelectedFilterTags($event: SelectedFilterTag): void {
-		this.selectedFilterTags.filter(tagItem => tagItem._id !== $event._id);
-		console.log($event);
-		// const index = this.selectedFilterTags.findIndex(tag => tag._id === $event._id);
-		// this.selectedFilterTags.slice(index, 1);
-		this.deleteQueryParameterFromCurrentRoute($event._id);
+	generateSelectedCategories(params: any, searchData: ElasticResponse): void {
+		const paramsKeys = Object.keys(params);
+		const aggregation = searchData?.aggregations;
+		const formattedCategories: { [key in string]: SelectedCategory } = {};
+		paramsKeys.forEach((category: string) => {
+			let formattedCategory;
+			if (Array.isArray(params[category])) {
+				if (category === 'other_search') {
+					formattedCategory = params[category].reduce(
+						(acc: SelectedCategory, key: string) => {
+							return {
+								key: category,
+								value: [...(acc.value as string[]), key],
+								tags: [
+									...acc.tags,
+									{
+										id: key,
+										label: key,
+									},
+								],
+							};
+						},
+						{ key: '', tags: [], value: [] } as SelectedCategory,
+					);
+				} else {
+					formattedCategory = aggregation[category]?.buckets.reduce(
+						(acc: SelectedCategory, bucket: any) => {
+							return {
+								key: category,
+								value: [...(acc.value as string[]), bucket.key],
+								tags: [
+									...acc.tags,
+									{
+										id: bucket.key,
+										label: bucket.value.buckets[0].key,
+									},
+								],
+							};
+						},
+						{ key: '', tags: [], value: [] } as SelectedCategory,
+					);
+				}
+			} else {
+				formattedCategory = {
+					key: category,
+					tags: [{ label: category, id: params[category], value: params[category] }],
+					value: params[category],
+				};
+			}
+
+			formattedCategories[category] = formattedCategory;
+		});
+		this.generatedSelectedCategories$.next(formattedCategories);
+	}
+
+	cancelSelectedFilterTags(tag: { categoryKey: string; id: string }): void {
+		console.log(tag, 'cancel');
+		const category = this.generatedSelectedCategories$.getValue()[tag.categoryKey];
+
+		const value = Array.isArray(category.value) ? category.value.filter(id => id !== tag.id) : null;
+
+		this.generatedSelectedCategories$.next({
+			...this.generatedSelectedCategories$.getValue(),
+			[tag.categoryKey]: {
+				...category,
+				value,
+				tags: category.tags.filter((tagItem: any) => tagItem.id !== tag.id),
+			},
+		});
+		console.log(category.value, 'befor');
+		console.log(value, 'after');
+
+		this.submitSearch({
+			key: tag.categoryKey,
+			value,
+		});
 	}
 
 	// method for get Dynamic Filter Fields
@@ -188,6 +256,7 @@ export class FiltersV2Service {
 	}
 
 	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
+		console.log(searchQuery, 'searchQuery');
 		this.pagination.page = 1;
 		this.router.navigate([], {
 			relativeTo: this.route,
@@ -216,7 +285,7 @@ export class FiltersV2Service {
 		this.latestActiveFilter = '';
 		this.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
-		this.selectedFilterTags = [];
+		this.generatedSelectedCategories$.next({});
 	}
 
 	setSearchInputValue(): string {
@@ -254,7 +323,6 @@ export class FiltersV2Service {
 	}
 
 	deleteQueryParameterFromCurrentRoute(filterName: string): void {
-		console.log(filterName);
 		const params = { ...this.route.snapshot.queryParams };
 		delete params?.[filterName];
 		this.router.navigate([], { queryParams: params });

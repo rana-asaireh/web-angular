@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
+import { SelectedCategory } from '@shared/models/tag.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -47,6 +48,14 @@ export class SearchInputComponent implements OnChanges {
 		if (!this.searchInputValue || this.searchInputValue === '') {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+		const value = event?.value?.term;
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value });
+
+		const selectedCategory: SelectedCategory = {
+			key: JOB_POST_GENERAL.TERM,
+			tags: [{ label: JOB_POST_GENERAL.TERM, id: value, value }],
+			value,
+		};
+		this.filtersV2Service.updateSelectedCategories(selectedCategory);
 	}
 }

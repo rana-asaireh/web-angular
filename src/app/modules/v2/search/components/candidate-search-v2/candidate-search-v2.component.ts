@@ -35,6 +35,7 @@ export class CandidateSearchV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParams.subscribe(params => {
 			Object.keys(params).length > 0 ? this.loadCandidates(true) : this.loadCandidates(false);
+			console.log('params', params);
 		});
 	}
 

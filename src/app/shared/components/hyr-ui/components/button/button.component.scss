@@ -37,7 +37,7 @@
 	}
 }
 
-$types: primary, success, danger, warning, dark, gold;
+$types: primary, success, danger, warning, dark;
 
 @each $type in $types {
 	.btn-outline-#{$type} {
