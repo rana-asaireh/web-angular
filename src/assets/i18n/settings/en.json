@@ -93,6 +93,7 @@
         "hour/s": "Hour/s",
         "day/s": "Day/s",
         "month/s": "Month/s",
+        "year/s": "Year/s",
         "enabled": "Enabled",
         "start_from_value": "Start From Value",
         "will_start": "Will Start",

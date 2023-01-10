@@ -136,6 +136,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
 	{ _id: 'day', option: 'settings.reminders.day/s' },
 	{ _id: 'month', option: 'settings.reminders.month/s' },
+	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
 export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
