@@ -322,11 +322,7 @@ export class JobPostListService {
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
-				return (
-					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
-				);
+				return action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB || action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
 			});
 		} else if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			// publish, cancel, put on hold, details
@@ -334,7 +330,6 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
@@ -344,7 +339,6 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
