@@ -232,6 +232,7 @@
 					<div
 						[ngClass]="{ 'bg-body': selectedOrgStructure, 'px-0': !selectedOrgStructure }"
 						class="d-flex flex-wrap w-100 pt-3"
+						*ngIf="extraDetailsFields"
 					>
 						<ng-container *ngFor="let field of extraDetailsFields">
 							<div
@@ -242,6 +243,7 @@
 								<hyr-job-post-field
 									[formGroup]="form"
 									[field]="field"
+									*ngIf="field"
 									class="w-100"
 									(dropdownChanged)="dropdownChanged($event, field)"
 									(dropDownSearch)="dropDownSearch($event, field)"
@@ -260,6 +262,7 @@
 										[input]="visibilityOnJobSeekersFields[field.visibilityField]"
 										[form]="form"
 									></hyr-form-input>
+									<!-- 0000000000000000000{{field|json}} -->
 								</div>
 							</div>
 						</ng-container>
