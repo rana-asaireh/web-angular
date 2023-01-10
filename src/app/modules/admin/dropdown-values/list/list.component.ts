@@ -1,24 +1,24 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
-import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
-import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { ApiPaths, FilterStatusOptions, Item, List } from '@shared/models/dropdown-values.model';
+import { DndDropEvent, DropEffect, EffectAllowed } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	LIMIT_10,
 	LIMIT_1000,
 } from '@shared/constants/inputs';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-list',
@@ -42,14 +42,16 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() loadItem = false;
 	@Output() itemActionClicked = new EventEmitter<any>();
 
-	pagination: Pagination = getPaginationInitials();
+	dndEffectAllowed: EffectAllowed = 'move';
+	newItemIndex: number | undefined;
+	objectToSave!: Item;
 	list: List | null = null;
 	searchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	selectedFilter = 'active';
+	selectedFilter = FilterStatusOptions.ACTIVE;
 	startWith = '';
 	canCreate = false;
 	canUpdate = false;
@@ -65,6 +67,8 @@ export class ListComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
+		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 	ngOnChanges(): void {
 		if (this.loadItem) {
@@ -77,7 +81,15 @@ export class ListComponent implements OnInit, OnChanges {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.loadItems();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = { status: this.selectedFilter, name: queryParams?.query || '' };
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadItems();
+		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -98,11 +110,11 @@ export class ListComponent implements OnInit, OnChanges {
 			.getList(
 				this.apiPathsObject,
 				{
-					page: this.pagination.page,
+					page: this.paginationService.pagination.page || 1,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
-					sort: this.isDragAndDrop ? 'order:asc' : 'createdAt: desc',
+					sort: this.isDragAndDrop ? 'order:asc' : 'createdAt:desc',
 					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
@@ -118,19 +130,11 @@ export class ListComponent implements OnInit, OnChanges {
 							return 0;
 						}),
 					};
-					this.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
 			);
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
 	}
 
 	createNew(): void {
@@ -354,13 +358,15 @@ export class ListComponent implements OnInit, OnChanges {
 									},
 								);
 
-								//load data from the previous page if the deleted element was the last one in the current page
+								// load data from the previous page if the deleted element was the last one in the current page
 								if (
-									this.pagination.page > 1 &&
-									this.pagination.collectionSize ===
-										this.pagination.pageSize * this.pagination.page - (this.pagination.pageSize - 1)
+									this.paginationService.pagination.page > 1 &&
+									this.paginationService.pagination.collectionSize ===
+										this.paginationService.pagination.pageSize *
+											this.paginationService.pagination.page -
+											(this.paginationService.pagination.pageSize - 1)
 								) {
-									this.pagination.page = this.pagination.page - 1;
+									this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
 								}
 								this.loadItems();
 							},
@@ -372,49 +378,59 @@ export class ListComponent implements OnInit, OnChanges {
 			);
 	}
 
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-		this.pagination.page = 1;
-		this.loadItems();
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadItems();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
-	onDrop(event: DndDropEvent, list?: any[]): void {
+	onDrop(event: DndDropEvent, list?: Item[]): void {
 		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
-			let index = event.index;
-
-			if (typeof index === 'undefined') {
-				index = list.length;
+			this.newItemIndex = event.index;
+			if (typeof this.newItemIndex === 'undefined') {
+				this.newItemIndex = list.length;
 			}
 
-			list.splice(index, 0, event.data);
-			if (list[index]) {
-				const item = list[index];
-				const objectToSave = {
-					...item,
-					name: item[this.type],
-					order: index,
-				};
-				this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(() => {});
-			}
+			list.splice(this.newItemIndex, 0, event.data);
 		}
 	}
 
-	onDragged(item: any, list: any[], effect: DropEffect): void {
+	// in DND Events ,onDragged(dndmoved) is called after OnDrop call .
+	// Note : previous comment is tested manually
+	onDragged(item: Item, list: any[], effect: DropEffect): void {
 		if (effect === 'move') {
-			const index = list.indexOf(item);
-			list.splice(index, 1);
+			const oldItemIndex = list.indexOf(item);
+			list.splice(oldItemIndex, 1);
+
+			if (typeof this.newItemIndex === 'undefined') {
+				this.newItemIndex = list.length;
+			}
+			console.log(item);
+			// handled ordering with it's special cases
+			this.objectToSave = {
+				...item,
+				name: item[this.type],
+				order:
+					this.newItemIndex > oldItemIndex
+						? this.newItemIndex
+						: oldItemIndex - this.newItemIndex === 1
+						? oldItemIndex
+						: this.newItemIndex + 1,
+			};
+
+			this.listService.updateItem(this.apiPathsObject, item._id, this.type, this.objectToSave).subscribe(
+				() => {
+					this.dndEffectAllowed = 'move';
+				},
+				() => {
+					this.dndEffectAllowed = 'move';
+				},
+			);
 		}
 	}
 
 	letterSelected(letter: string): void {
 		this.startWith = letter;
-		this.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.loadItems();
 	}
 }

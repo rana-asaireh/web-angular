@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -49,7 +49,14 @@ export class JobsRoutingListComponent {
 		},
 	];
 
-	constructor(public router: Router, private currentUserService: CurrentUserService) {}
+	constructor(public router: Router, private currentUserService: CurrentUserService) {
+		this.router.events.subscribe(() => {
+			const tree: UrlTree = this.router.parseUrl(this.router.url);
+			const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
+			const segments: UrlSegment[] = segmentsGroup.segments;
+			this.activeId = segments[segments.length - 1].path;
+		});
+	}
 
 	isRouteVisible(routeName: string): boolean {
 		const canSeeRoute = {

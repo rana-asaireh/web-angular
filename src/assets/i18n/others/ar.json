@@ -98,6 +98,10 @@
         "or": "أو",
         "advanced_filter": "تصفية متقدم",
         "create": "إنشاء",
-        "back": "عودة"
+        "back": "عودة",
+        "rejected":"تم الرفض",
+        "accepted":"تم القبول",
+        "waiting":"في الانتظار",
+        "pending":"في الانتظار"
     }
 }

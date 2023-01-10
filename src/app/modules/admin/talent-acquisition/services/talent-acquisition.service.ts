@@ -19,7 +19,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -549,6 +549,12 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	downloadProcessLogs(payload: DownloadProcessLogs[]): Observable<{ file_key: string }> {
+		return this.http.post<{ file_key: string }>(apiPaths.admin.talentAcquisition.downloadProcessLogs, {
+			process_log: payload,
+		});
+	}
+
 	getApplicantAnalysis(jobId: string): Observable<any> {
 		const otherBars = [
 			this.MORE_ANALYSIS.REVIEWED_STAGES,
@@ -669,12 +675,10 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getSharedApplications(options: any): Observable<SharedApplicationsList> {
-		return this.http.get<SharedApplicationsList>(
-			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${
-				options?.page || '1'
-			}&sort=updatedAt:-1,_id:1`,
-		);
+	getSharedApplications(params: any = {}): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(`${apiPaths.admin.talentAcquisition.sharedJobApplications}`, {
+			params,
+		});
 	}
 
 	/**
