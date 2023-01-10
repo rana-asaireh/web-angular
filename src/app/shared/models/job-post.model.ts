@@ -124,6 +124,7 @@ export interface JobPost {
 }
 
 export interface JobPostField {
+	isHidden?: boolean;
 	label?: string;
 	dependentFormKey?: string;
 	key?: string;

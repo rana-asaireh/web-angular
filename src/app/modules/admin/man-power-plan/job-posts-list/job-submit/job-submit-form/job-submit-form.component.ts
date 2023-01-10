@@ -70,6 +70,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { ActivatedRoute } from '@angular/router';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -298,6 +299,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'contract_periods',
 			classes: 'col-md-3 mb-3',
 			options: [],
+			isHidden: true,
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadContractPeriods(1, false, event.data.term);
@@ -321,6 +323,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: false },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+			disabled: true,
 		},
 		{
 			key: 'jobStartDate',
@@ -1075,6 +1078,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	stageTemplatesEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
+	contratJobTypeId = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -1457,6 +1461,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.formInitialValue && this.jobTypeInfo.jobTypeList.docs.length) {
+			const contractId = this.jobTypeInfo.jobTypeList.docs.find(type => type.job_seeker.includes('Contract'))
+				?._id;
+			if (contractId && contractId === this.formInitialValue.jobType) {
+				this.contratJobTypeId = contractId;
+			} else {
+				this.contratJobTypeId = '';
+			}
+			this.loadJobTypes(1, false, this.contratJobTypeId);
+		}
 		if (this.isDisabled) {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
@@ -2595,6 +2609,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
+				// To control hide and show the contract period field (shown just on contract job type selected)
+				const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
+				if (!isNotNullable(this.contratJobTypeId)) {
+					this.contratJobTypeId = response.docs.find(type => type.job_seeker.includes('Contract'))?._id || '';
+				}
+				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
+					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
+				} else {
+					this.extraDetailsFields[contractPeriodIndex].isHidden = true;
+				}
 				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
 			});
