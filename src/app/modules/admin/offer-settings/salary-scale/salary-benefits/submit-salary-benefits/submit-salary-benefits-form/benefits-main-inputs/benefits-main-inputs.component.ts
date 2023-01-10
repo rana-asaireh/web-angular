@@ -317,6 +317,5 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	countryCleared(): void {
 		this.mainInfo.controls.city.patchValue([]);
 		this.city.options = [];
-		this.getCountriesList();
 	}
 }
