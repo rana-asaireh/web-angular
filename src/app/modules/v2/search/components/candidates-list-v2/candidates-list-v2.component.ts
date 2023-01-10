@@ -93,6 +93,11 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 	}
 
+	moveToInternal(): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		this.searchSubmitted.emit();
+	}
+
 	searchSubmit(event: FormGroup): void {
 		if (!this.searchInputValue || this.searchInputValue === '') {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
