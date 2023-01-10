@@ -352,9 +352,11 @@ export class JobSubmitComponent implements OnInit {
 		this.isFullDetails = true;
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
-		this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-			this.jobExtraFields = extraFields?.job_extra_fields || [];
-		});
+		if (!this.jobExtraFields.length) {
+			this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
+				this.jobExtraFields = extraFields?.job_extra_fields || [];
+			});
+		}
 	}
 
 	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {

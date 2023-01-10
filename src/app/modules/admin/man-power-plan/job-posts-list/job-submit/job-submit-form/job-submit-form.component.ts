@@ -1356,9 +1356,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
 
-			if (!this.jobExtraFields.length) {
-				this.loadExtraFields();
-			}
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				this.jobApprovers = template.approvers;
 				this.jobRecruiters = template.recruiters || [];
