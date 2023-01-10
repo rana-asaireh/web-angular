@@ -2782,10 +2782,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post || fieldObject.name,
+									value: fieldObject?.translations
+										? fieldObject?.translations?.[this.language].job_post
+										: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
+					options = this.removeDuplicatedOption(options, fieldValue[0]);
 				} else {
 					options.splice(
 						options.length,
@@ -2796,13 +2799,37 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post || fieldObject.name,
+									value: fieldObject?.translations
+										? fieldObject?.translations?.[this.language].job_post
+										: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
+					options = this.removeDuplicatedOption(options, fieldValue);
 				}
 			}
 		}
+	}
+
+	removeDuplicatedOption(
+		options: { id: string; key: string; value: string }[],
+		fieldValue: string,
+	): { id: string; key: string; value: string }[] {
+		let optionIndex = -1;
+		const optionsWithoutDuplication: { id: string; key: string; value: string }[] = [];
+		options.map(item => {
+			optionIndex = optionsWithoutDuplication.findIndex(
+				option => option.key === fieldValue || option.key === item.key,
+			);
+			if (!optionsWithoutDuplication.length) {
+				optionsWithoutDuplication.push(item);
+			} else if (optionIndex > -1) {
+				options.splice(optionIndex, 1);
+			} else {
+				optionsWithoutDuplication.push(item);
+			}
+		});
+		return optionsWithoutDuplication;
 	}
 
 	dropdownChanged(event: any, field: JobPostField): void {
