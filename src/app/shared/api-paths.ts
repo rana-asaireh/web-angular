@@ -293,6 +293,14 @@ export const apiPaths = {
 				delete: environment.apiPath + '/contract-types/{id}?type={type}',
 				update: environment.apiPath + '/contract-types/{id}?type={type}',
 			},
+			contract_periods: {
+				list: environment.apiPath + '/contract-periods?type={type}',
+				get: environment.apiPath + '/contract-periods/{id}?type={type}',
+				find: environment.apiPath + '/contract-periods?type={type}',
+				create: environment.apiPath + '/contract-periods?type={type}',
+				delete: environment.apiPath + '/contract-periods/{id}?type={type}',
+				update: environment.apiPath + '/contract-periods/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,

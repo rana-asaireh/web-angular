@@ -33,7 +33,7 @@ export class ListComponent implements OnInit, OnChanges {
 		list: '',
 		update: '',
 	};
-	@Input() title = '';
+	@Input() headerTitle = '';
 	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;

@@ -349,6 +349,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/contract-types',
 										hasPermission: websiteSettings.enable_contract_type,
 									},
+									{
+										title: 'settings.dropdown_values.contract_periods',
+										link: '/admin/dropdown-values/job-post/contract-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
