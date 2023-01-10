@@ -40,6 +40,7 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() defaultModal = true;
 	@Input() extraFields?: DynamicInput[];
 	@Input() loadItem = false;
+	@Input() isIconCard = false;
 	@Output() itemActionClicked = new EventEmitter<any>();
 
 	dndEffectAllowed: EffectAllowed = 'move';

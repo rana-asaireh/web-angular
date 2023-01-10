@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "no_of_openings": "No of openings",
         "criteriaSector": "Criteria Sector",
         "criteriaFunctionArea": "Criteria Function Area",
         "applications": "Applications",
