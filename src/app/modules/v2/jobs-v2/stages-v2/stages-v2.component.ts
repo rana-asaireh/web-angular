@@ -316,6 +316,7 @@ export class StagesV2Component implements OnInit {
 	}
 
 	sortApplicantsClicked($event: any): void {
+		this.urlParams.sort = '';
 		this.urlParams = {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,

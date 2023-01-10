@@ -125,7 +125,7 @@ export const JOB_POST_GENERAL = {
 	SENT: 'sent',
 	RECEIVED: 'received',
 };
-export const OFFER_STATUS = {
+export const SHARED_ITEM_STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,

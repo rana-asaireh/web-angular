@@ -13,7 +13,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 
@@ -155,12 +155,12 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	canShareOfferToCandidate(): boolean {
 		return (
 			(!this.activeOffer.approvers_first &&
-				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING &&
+				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
 				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
 				this.activeOffer.shared_with_approvers === true &&
 				this.activeOffer.approved_by_approvers === 1 &&
-				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING)
+				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING)
 		);
 	}
 
