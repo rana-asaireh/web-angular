@@ -149,3 +149,6 @@ export enum JOB_OFFER_LINK_TYPES {
 	SHARE_WITH_APPROVERS = 'Share With Approvers',
 	SHARE_WITH_CANDIDATE = 'Share With Candidate',
 }
+
+export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
+export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;
