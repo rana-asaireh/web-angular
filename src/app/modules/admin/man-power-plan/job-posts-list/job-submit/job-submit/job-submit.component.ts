@@ -21,7 +21,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
@@ -440,8 +440,11 @@ export class JobSubmitComponent implements OnInit {
 			let controlInputValues = formInputValue?.[field.label];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
-					// change time object to String
+					// change date object to String
 					controlInputValues = yearMonthDay(controlInputValues);
+				} else if (field.type === INPUT_BUILDER_TYPES.TIME_PICKER) {
+					// change time object to String
+					controlInputValues = hoursMinutesSeconds(controlInputValues);
 				}
 				// get comments if exists
 				const controlCommentInputValue = formInputValue?.[`${field.label}_comment`];
