@@ -19,6 +19,7 @@ import {
 	LIMIT_1000,
 } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-list',
@@ -202,7 +203,9 @@ export class ListComponent implements OnInit, OnChanges {
 						const extraValues = {};
 						if (this.extraFields?.length) {
 							this.extraFields.forEach((field: DynamicInput) => {
-								extraValues[field.key] = result[field.key];
+								if (isNotNullable(result[field.key])) {
+									extraValues[field.key] = result[field.key];
+								}
 							});
 						}
 						objectToSave = {
