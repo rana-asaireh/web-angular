@@ -2464,7 +2464,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}
 					this.cityOfTheJobInfo = { cityOfTheJobList: response, term: term || '' };
 					this.populateDropdownValues(response, 'cityOfTheJob', keepOldValues);
-					this.checkCountryOfTheJobValue();
+					this.checkIfCountryValueIsOther();
 				});
 		} else {
 			this.populateDropdownValues({ docs: [] }, 'cityOfTheJob');
@@ -2752,7 +2752,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	dropdownChanged(event: any, field: JobPostField): void {
 		if (field.key === 'countryOfTheJob') {
-			this.checkCountryOfTheJobValue();
+			this.checkIfCountryValueIsOther();
 		}
 		if (typeof field.dropdownChanged === 'function') {
 			field.dropdownChanged(event);
@@ -3061,27 +3061,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructureClear($event: { event: { input: InputBase } }): void {
 		this.targetedOrgStructureSearch({ data: { term: '' }, input: $event.event.input });
 	}
-	checkCountryOfTheJobValue(): void {
+
+	checkIfCountryValueIsOther(): void {
 		if (this.form.controls.countryOfTheJob.value === this.otherId) {
-			this.extraDetailsFields.forEach((field, index) => {
-				if (field.key === 'cityOfTheJob') {
-					this.form.removeControl('cityOfTheJob');
-					field.validation = {};
-					field = { ...field };
-					this.extraDetailsFields[index] = field;
-					this.changeDetectorRef.detectChanges();
-				}
-			});
+			this.changeCityValidation(false);
 		} else {
-			this.extraDetailsFields.forEach((field, index) => {
-				if (field.key === 'cityOfTheJob') {
-					this.form.removeControl('cityOfTheJob');
-					field.validation = { required: true };
-					field = { ...field };
-					this.extraDetailsFields[index] = field;
-					this.changeDetectorRef.detectChanges();
-				}
-			});
+			this.changeCityValidation(true);
 		}
+	}
+	changeCityValidation(required: boolean): void {
+		this.extraDetailsFields.forEach((field, index) => {
+			if (field.key === 'cityOfTheJob' && required) {
+				this.form.removeControl('cityOfTheJob');
+				field.validation = { required: true };
+			} else if (field.key === 'cityOfTheJob' && !required) {
+				field.validation = {};
+			}
+			field = { ...field };
+			this.extraDetailsFields[index] = field;
+			this.changeDetectorRef.detectChanges();
+		});
 	}
 }
