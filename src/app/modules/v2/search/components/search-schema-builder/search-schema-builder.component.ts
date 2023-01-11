@@ -30,6 +30,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() canShowResetButton = false;
+	@Input() isHandleSelectedTags = false;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {
@@ -93,7 +94,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
-					// todo
 					const aggregation = this.searchData?.aggregations[filterInput.key];
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {

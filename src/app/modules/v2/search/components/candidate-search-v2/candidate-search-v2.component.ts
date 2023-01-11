@@ -42,6 +42,7 @@ export class CandidateSearchV2Component implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
+			console.log('params', params);
 		});
 	}
 

@@ -40,6 +40,7 @@ export class FiltersV2Component implements OnInit {
 	dateUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
 		this.filtersV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
+		this.formatSelectedTag($event, this.INPUT_BUILDER_TYPES.DATE);
 	}
 
 	dropDownUpdated($event: any): void {
@@ -50,6 +51,7 @@ export class FiltersV2Component implements OnInit {
 				? $event.event.id
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute($event.event.input.key),
 		});
+		this.formatSelectedTag($event, this.INPUT_BUILDER_TYPES.DROPDOWN_LIST);
 	}
 
 	checkboxUpdated($event: any): void {
@@ -107,51 +109,90 @@ export class FiltersV2Component implements OnInit {
 			return;
 		}
 
-		let selectedCategory!: SelectedCategory;
+		let selectedCategories!: SelectedCategory[];
 
 		if (type && type === this.extendedInputBuilderTypes.SLIDER && dynamicInput) {
-			// tags = [
-			// 	{
-			// 		category: dynamicInput.key,
-			// 		label: dynamicInput.label,
-			// 		value: `${$event.from} - ${$event.to}`,
-			// 		_id: {
-			// 			[dynamicInput.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
-			// 			[dynamicInput.key + '_to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
-			// 		},
-			// 	},
-			// ];
+			selectedCategories = [
+				{
+					key: dynamicInput.key + '_from',
+					tags: [
+						{
+							label: dynamicInput.key + '_from',
+							id: dynamicInput.key + '_from',
+							value: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
+						},
+					],
+					value: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
+				},
+				{
+					key: dynamicInput.key + '_to',
+					tags: [
+						{
+							label: dynamicInput.key + '_to',
+							id: dynamicInput.key + '_to',
+							value: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MIN,
+						},
+					],
+					value: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MAX,
+				},
+			];
 		} else if (
 			type === this.CONTROLLER_TYPES.CHECKBOX &&
 			$event.input.type !== this.INPUT_BUILDER_TYPES.SINGLE_CHOICES
 		) {
 			const tags = $event.input.answer.map((_id: string) => {
 				return {
-					label: $event.input.options.find((option: any) => option._id === _id || option.option === _id)
-						?.label,
+					label: $event.event.input.key,
 					id: $event.input.options.find((option: any) => option._id === _id || option.option === _id)?.[
-						$event.event.input.key !== 'other_search' ? '_id' : 'option'
+						['other_search', 'status'].includes($event.event.input.key) ? 'option' : '_id'
 					],
+					value: $event.input.options.find((option: any) => option._id === _id || option.option === _id)
+						?.label,
 				};
 			});
 
-			selectedCategory = {
-				key: $event.event.input.key,
-				tags,
-				value: $event.event?.value ? $event.event?.value : $event.event.control.value,
-			};
-			console.log($event, 'eventttttt');
+			selectedCategories = [
+				{
+					key: $event.event.input.key,
+					tags,
+					value: $event.event?.value ? $event.event?.value : $event.event.control.value,
+				},
+			];
+		} else if (type === this.INPUT_BUILDER_TYPES.DATE) {
+			const value = yearMonthDay($event.event.date);
+			selectedCategories = [
+				{
+					key: $event.input.key,
+					tags: [{ label: $event.input.label, id: value, value }],
+					value,
+				},
+			];
+		} else if (type === this.INPUT_BUILDER_TYPES.DROPDOWN_LIST) {
+			const value = $event.event.id;
+			selectedCategories = [
+				{
+					key: $event.event.input.key,
+					tags: [
+						{
+							label: $event.event.input.key,
+							id: value,
+							value: $event.input.options.find((option: any) => option._id === value).option,
+						},
+					],
+					value: $event.event.id,
+				},
+			];
 		} else {
 			const value = $event.event?.value ? $event.event?.value : $event.event.control.value;
-			selectedCategory = {
-				key: $event.event.input.key,
-				tags: [{ label: $event.event.input.key, id: value, value }],
-				value,
-			};
-			// console.log($event);
-			// console.log(selectedCategory, 'selectedCategory');
+			selectedCategories = [
+				{
+					key: $event.event.input.key,
+					tags: [{ label: $event.event.input.key, id: value, value }],
+					value,
+				},
+			];
 		}
 
-		this.filtersV2Service.updateSelectedCategories(selectedCategory);
+		this.filtersV2Service.updateSelectedCategories(selectedCategories);
 	}
 }

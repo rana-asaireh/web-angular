@@ -32,6 +32,7 @@ export class SearchInputComponent implements OnChanges {
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
+	@Input() isHandleSelectedTags = false;
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
 	@Output() TermUpdated = new EventEmitter();
@@ -51,11 +52,13 @@ export class SearchInputComponent implements OnChanges {
 		const value = event?.value?.term;
 		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.QUERY, value });
 
-		const selectedCategory: SelectedCategory = {
-			key: JOB_POST_GENERAL.QUERY,
-			tags: [{ label: JOB_POST_GENERAL.QUERY, id: value, value }],
-			value,
-		};
-		this.filtersV2Service.updateSelectedCategories(selectedCategory);
+		if (this.isHandleSelectedTags) {
+			const selectedCategory: SelectedCategory = {
+				key: JOB_POST_GENERAL.QUERY,
+				tags: [{ label: JOB_POST_GENERAL.QUERY, id: value, value }],
+				value,
+			};
+			this.filtersV2Service.updateSelectedCategories([selectedCategory]);
+		}
 	}
 }

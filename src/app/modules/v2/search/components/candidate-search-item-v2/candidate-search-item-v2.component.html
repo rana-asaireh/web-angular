@@ -1,6 +1,6 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<div class="d-flex justify-content-between w-100 pb-2 mb-2">
+		<div class="d-flex justify-content-between w-100">
 			<div></div>
 			<div>
 				<hyr-applicant-actions-list
@@ -17,7 +17,7 @@
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-1 p-3">
-			<div class="col-12 col-lg-8 col-xl-5 d-flex flex-column flex-md-row no-gutters">
+			<div class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row no-gutters">
 				<div class="mb-1 mb-xl-0 mr-md-2">
 					<div *ngIf="profileImage">
 						<img class="profile-image rounded" [src]="profileImage" alt="applicant-photo" />
@@ -32,9 +32,11 @@
 				<div>
 					<div class="text-capitalize">
 						<span class="text-headings font-weight-bold">{{ profile | fullName }}</span>
-						<span class="text-primary fs-14 cursor-pointer" (click)="showProfile()">
-							{{ 'talent_acquisition.view_profile' | translate }}
-						</span>
+						<a (click)="showProfile()">
+							<span class="text-primary fs-14 cursor-pointer">
+								{{ 'talent_acquisition.view_profile' | translate }}
+							</span>
+						</a>
 					</div>
 					<div class="text-capitalize">
 						<span class="text-color"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
@@ -154,7 +156,7 @@
 				</hyr-fade-card-wrapper>
 			</div>
 
-			<div class="col-12 col-lg-4 col-xl-3">
+			<div class="col-12 col-lg-4 col-xl-2 col-xxl-3">
 				<hyr-job-applicant-looking-status
 					*ngIf="!hideStatus && profile.last_login_date"
 					[loginDate]="profile.last_login_date"
