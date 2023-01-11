@@ -11,6 +11,7 @@ import { CandidateSearchV2Component } from './components/candidate-search-v2/can
 import { CandidatesListV2Component } from './components/candidates-list-v2/candidates-list-v2.component';
 import { FoldersDetailsV2Component } from './components/folders-details-v2/folders-details-v2.component';
 import { SearchTagsV2Component } from './components/search-tags-v2/search-tags-v2.component';
+import { CandidateSearchItemV2Component } from './components/candidate-search-item-v2/candidate-search-item-v2.component';
 
 @NgModule({
 	declarations: [
@@ -20,6 +21,7 @@ import { SearchTagsV2Component } from './components/search-tags-v2/search-tags-v
 		FiltersV2Component,
 		FoldersDetailsV2Component,
 		SearchTagsV2Component,
+		CandidateSearchItemV2Component,
 	],
 	imports: [
 		CommonModule,
@@ -31,6 +33,6 @@ import { SearchTagsV2Component } from './components/search-tags-v2/search-tags-v
 		TranslateModule,
 		NgbTooltipModule,
 	],
-	exports: [FiltersV2Component, SearchSchemaBuilderComponent],
+	exports: [FiltersV2Component, SearchSchemaBuilderComponent, CandidateSearchItemV2Component],
 })
 export class SearchV2Module {}

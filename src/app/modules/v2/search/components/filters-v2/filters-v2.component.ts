@@ -143,14 +143,11 @@ export class FiltersV2Component implements OnInit {
 			const tags = $event.input.answer.map((_id: string) => {
 				return {
 					label: $event.event.input.key,
-					id: $event.input.options.find((option: any) => option._id === _id || option.option === _id)?.[
-						['other_search', 'status'].includes($event.event.input.key) ? 'option' : '_id'
-					],
+					id: $event.input.options.find((option: any) => option._id === _id || option.option === _id)?._id,
 					value: $event.input.options.find((option: any) => option._id === _id || option.option === _id)
 						?.label,
 				};
 			});
-
 			selectedCategories = [
 				{
 					key: $event.event.input.key,

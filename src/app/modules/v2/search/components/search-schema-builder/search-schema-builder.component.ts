@@ -68,7 +68,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 
 		this.expandedPanelsIds = [];
-		console.log('search data', this.searchData);
 		if (this.searchData) {
 			this.formatFilter();
 		}
@@ -82,7 +81,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (!this.thereIsDynamicFilters && this.withDynamicFilter) {
 			this.getDynamicFilterFields();
 		}
-
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);

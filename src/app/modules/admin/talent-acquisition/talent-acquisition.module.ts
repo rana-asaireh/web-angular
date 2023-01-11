@@ -92,7 +92,7 @@ import { InterviewSlotDetailsWithActionComponent } from './application-page/appl
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
 import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { ApplicationDocumentsListComponent } from './application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
-import { CandidateSearchItemV2Component } from '@v2/search/components/candidate-search-item-v2/candidate-search-item-v2.component';
+// import { CandidateSearchItemV2Component } from '@v2/search/components/candidate-search-item-v2/candidate-search-item-v2.component';
 // import { SearchV2Module } from '@v2/search/search-v2.module';
 
 import { SharedOfferActionItemComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-action-item/shared-offer-action-item.component';
@@ -173,7 +173,7 @@ const declarations = [
 	ApplicationDocumentsComponent,
 	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
-	CandidateSearchItemV2Component,
+	// CandidateSearchItemV2Component,
 	SharedButtonsComponent,
 	SharedFilterActionsComponent,
 ];

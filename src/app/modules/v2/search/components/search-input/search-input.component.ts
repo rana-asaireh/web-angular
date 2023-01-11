@@ -55,7 +55,7 @@ export class SearchInputComponent implements OnChanges {
 		if (this.isHandleSelectedTags) {
 			const selectedCategory: SelectedCategory = {
 				key: JOB_POST_GENERAL.QUERY,
-				tags: [{ label: JOB_POST_GENERAL.QUERY, id: value, value }],
+				tags: [{ label: JOB_POST_GENERAL.QUERY.toLowerCase(), id: value, value }],
 				value,
 			};
 			this.filtersV2Service.updateSelectedCategories([selectedCategory]);

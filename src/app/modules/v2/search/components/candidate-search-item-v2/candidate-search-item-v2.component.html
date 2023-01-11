@@ -1,6 +1,6 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<div class="d-flex justify-content-between w-100">
+		<div class="d-flex justify-content-between w-100 text-left">
 			<div></div>
 			<div>
 				<hyr-applicant-actions-list
@@ -16,9 +16,9 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-1 p-3">
+		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-1 p-3 text-left">
 			<div class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row no-gutters">
-				<div class="mb-1 mb-xl-0 mr-md-2">
+				<div class="mb-1 mb-xl-0 mr-md-3">
 					<div *ngIf="profileImage">
 						<img class="profile-image rounded" [src]="profileImage" alt="applicant-photo" />
 					</div>
@@ -33,7 +33,7 @@
 					<div class="text-capitalize">
 						<span class="text-headings font-weight-bold">{{ profile | fullName }}</span>
 						<a (click)="showProfile()">
-							<span class="text-primary fs-14 cursor-pointer">
+							<span class="text-underlined text-primary fs-14 cursor-pointer">
 								{{ 'talent_acquisition.view_profile' | translate }}
 							</span>
 						</a>
@@ -93,67 +93,70 @@
 					</div>
 				</div>
 			</div>
+			<div class="col-12 col-lg-4 col-xl-4">
+				<div class="row flex-column row-gap-1 px-3 my-2 py-2 my-lg-0 my-lg-0 ml-xl-3 candidate-card-item">
+					<hyr-fade-card-wrapper>
+						<ng-template #bodyTemplate>
+							<div class="d-flex justify-content-between">
+								<span class="text-color">{{ 'talent_acquisition.highest_education' | translate }}</span>
+								<span
+									*ngIf="profile?.expected_monthly_salary"
+									class="font-weight-bold text-heading text-right"
+								>
+									{{ profile.highest_education?.job_seeker }}
+								</span>
+								<span *ngIf="!profile?.expected_monthly_salary">-</span>
+							</div>
+						</ng-template>
+					</hyr-fade-card-wrapper>
 
-			<div
-				class="col-12 col-lg-4 col-xl-4 row flex-column row-gap-1 px-3 my-2 py-2 my-lg-0 my-lg-0 ml-xl-3 candidate-card-item"
-			>
-				<hyr-fade-card-wrapper>
-					<ng-template #bodyTemplate>
-						<div class="d-flex justify-content-between">
-							<span class="text-color">{{ 'talent_acquisition.highest_education' | translate }}</span>
-							<span
-								*ngIf="profile?.expected_monthly_salary"
-								class="font-weight-bold text-heading text-right"
-							>
-								{{ profile.highest_education?.job_seeker }}
-							</span>
-							<span *ngIf="!profile?.expected_monthly_salary">-</span>
-						</div>
-					</ng-template>
-				</hyr-fade-card-wrapper>
+					<hyr-fade-card-wrapper>
+						<ng-template #bodyTemplate>
+							<div class="d-flex justify-content-between">
+								<span class="text-color">{{
+									'talent_acquisition.years_of_experience' | translate
+								}}</span>
+								<span
+									*ngIf="profile.years_of_experience"
+									class="font-weight-bold text-heading text-right"
+									>{{ profile.years_of_experience }}</span
+								>
+								<span *ngIf="!profile.years_of_experience">-</span>
+							</div>
+						</ng-template>
+					</hyr-fade-card-wrapper>
 
-				<hyr-fade-card-wrapper>
-					<ng-template #bodyTemplate>
-						<div class="d-flex justify-content-between">
-							<span class="text-color">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
-							<span
-								*ngIf="profile.years_of_experience"
-								class="font-weight-bold text-heading text-right"
-								>{{ profile.years_of_experience }}</span
-							>
-							<span *ngIf="!profile.years_of_experience">-</span>
-						</div>
-					</ng-template>
-				</hyr-fade-card-wrapper>
+					<hyr-fade-card-wrapper>
+						<ng-template #bodyTemplate>
+							<div class="d-flex justify-content-between">
+								<span class="text-color">{{
+									'talent_acquisition.salary_expectations' | translate
+								}}</span>
+								<span
+									*ngIf="profile?.expected_monthly_salary"
+									class="font-weight-bold text-heading text-right"
+								>
+									{{ profile?.expected_monthly_salary }} {{ currency }}
+								</span>
+								<span *ngIf="!profile?.expected_monthly_salary">-</span>
+							</div>
+						</ng-template>
+					</hyr-fade-card-wrapper>
 
-				<hyr-fade-card-wrapper>
-					<ng-template #bodyTemplate>
-						<div class="d-flex justify-content-between">
-							<span class="text-color">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
-							<span
-								*ngIf="profile?.expected_monthly_salary"
-								class="font-weight-bold text-heading text-right"
-							>
-								{{ profile?.expected_monthly_salary }} {{ currency }}
-							</span>
-							<span *ngIf="!profile?.expected_monthly_salary">-</span>
-						</div>
-					</ng-template>
-				</hyr-fade-card-wrapper>
-
-				<hyr-fade-card-wrapper>
-					<ng-template #bodyTemplate>
-						<div class="d-flex justify-content-between">
-							<span class="text-color">{{ 'talent_acquisition.nationality' | translate }}</span>
-							<span
-								*ngIf="profile?.nationality?.job_seeker"
-								class="font-weight-bold text-heading text-right"
-								>{{ profile?.nationality?.job_seeker }}</span
-							>
-							<span *ngIf="!profile?.nationality?.job_seeker">-</span>
-						</div>
-					</ng-template>
-				</hyr-fade-card-wrapper>
+					<hyr-fade-card-wrapper>
+						<ng-template #bodyTemplate>
+							<div class="d-flex justify-content-between">
+								<span class="text-color">{{ 'talent_acquisition.nationality' | translate }}</span>
+								<span
+									*ngIf="profile?.nationality?.job_seeker"
+									class="font-weight-bold text-heading text-right"
+									>{{ profile?.nationality?.job_seeker }}</span
+								>
+								<span *ngIf="!profile?.nationality?.job_seeker">-</span>
+							</div>
+						</ng-template>
+					</hyr-fade-card-wrapper>
+				</div>
 			</div>
 
 			<div class="col-12 col-lg-4 col-xl-2 col-xxl-3">
