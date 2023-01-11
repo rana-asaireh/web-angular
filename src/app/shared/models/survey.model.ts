@@ -63,8 +63,8 @@ export interface SurveyGetModel {
 	name: string;
 	categories: Category[];
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	comment?: string;
 	survey_marking_criteria: SurveyMarkingCriterion[];
 	recommendation_options: RecommendationOption[];

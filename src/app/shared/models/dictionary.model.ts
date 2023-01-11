@@ -5,8 +5,8 @@ export interface DictionaryItem {
 	key: string;
 	value: string;
 	__v?: number;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 }
 
 export interface DictionaryItemGetModel {
@@ -40,6 +40,6 @@ export interface Dictionary {
 	key: string;
 	value: string;
 	__v?: number;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 }

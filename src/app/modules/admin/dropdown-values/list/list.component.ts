@@ -115,7 +115,7 @@ export class ListComponent implements OnInit, OnChanges {
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
-					sort: this.isDragAndDrop ? 'order:asc' : 'createdAt:desc',
+					sort: this.isDragAndDrop ? 'order:asc' : 'created_at:desc',
 					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
