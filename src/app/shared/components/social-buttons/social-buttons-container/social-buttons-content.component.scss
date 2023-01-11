@@ -1,17 +1,17 @@
-@import '../../../../styles//variables.scss';
+@import 'variables.scss';
 .social-media-icons-container {
 	border-radius: 6px;
 	width: 60px;
 	height: 60px;
 }
 .facebook-bg {
-	background: #60a4f5;
+	background: $facebook-color;
 }
 .twitter-bg {
-	background: #2aa2ef;
+	background: $twitter-color;
 }
 .linkedin-bg {
-	background: #2c69af;
+	background: $linkedin-color;
 }
 .whatsapp-bg {
 	background: $success;

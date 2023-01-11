@@ -10,9 +10,6 @@
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
 		></div>
-		<label *ngIf="input?.label">
-			{{ input.label }}
-		</label>
 		<ngx-awesome-uploader
 			#uploader
 			[adapter]="adapter"
@@ -75,7 +72,7 @@
 		>
 			<span class="doc-image d-flex justify-content-centerorder">
 				<svg
-					*ngIf="uploadedFile.file.type.includes('image')"
+					*ngIf="uploadedFile?.file?.type.includes('image')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -88,7 +85,7 @@
 					/>
 				</svg>
 				<svg
-					*ngIf="uploadedFile.file.type.includes('video')"
+					*ngIf="uploadedFile?.file?.type.includes('video')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -101,7 +98,7 @@
 					/>
 				</svg>
 				<svg
-					*ngIf="uploadedFile.file.type.includes('pdf')"
+					*ngIf="uploadedFile?.file?.type.includes('pdf')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -114,7 +111,7 @@
 					/>
 				</svg>
 				<svg
-					*ngIf="uploadedFile.file.type.includes('doc') || uploadedFile.file.type.includes('docx')"
+					*ngIf="uploadedFile?.file?.type.includes('doc') || uploadedFile?.file?.type.includes('docx')"
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					width="32"
@@ -188,12 +185,21 @@
 
 <!-- drag template -->
 <ng-template #dragDropTemplate>
-	<div class="drag-upload d-flex justify-content-center align-items-center">
+	<div class="drag-upload d-flex justify-content-center align-items-center cursor-pointer">
 		<span class="drag-drop-icon mb-3"
-			><i class="ri-upload-2-line upload-icon d-flex text-primary align-items-center justify-content-center"></i
+			><i class="ri-upload-2-line upload-icon text-primary position-absolute"></i
 		></span>
-		<span class="drag-drop-text drag-drop-title"
-			>{{ 'others.drag' | translate }} <u class="text-primary">{{ 'others.browse' | translate }}</u>
+		<label *ngIf="input?.label" class="font-weight-bold">
+			{{ input.label | translate }}
+			<sup
+				*ngIf="input?.validation?.required"
+				[ngbTooltip]="'validation.is_required' | translate"
+				class="text-danger fs-11"
+				>*</sup
+			>
+		</label>
+		<span class="drag-drop-text drag-drop-title">
+			{{ 'others.drag' | translate }} <u class="text-primary">{{ 'others.browse' | translate }}</u>
 			{{ 'others.your_files' | translate }}</span
 		>
 		<span class="drag-drop-text drag-drop-hint"

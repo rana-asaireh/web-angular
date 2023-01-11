@@ -4,7 +4,7 @@
 <div class="d-flex flex-wrap">
 	<div
 		[ngClass]="{
-			'col-md-6 align-self-center': !field.children?.length,
+			'col-md-6 ': !field.children?.length,
 			'd-contents': field.flat_field,
 			'col-12': field.children?.length && !field.flat_field,
 			'd-none':
@@ -105,7 +105,7 @@
 						class="composite-section"
 						[ngClass]="{
 							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
-							'col-12 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
+							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.isCard
 						}"
 						*ngFor="
 							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
@@ -274,7 +274,7 @@
 						class="composite-section"
 						[ngClass]="{
 							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
-							'col-12 align-items-center justify-content-between shadow mb-3 px-0': field.isCard
+							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.isCard
 						}"
 						*ngFor="
 							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)

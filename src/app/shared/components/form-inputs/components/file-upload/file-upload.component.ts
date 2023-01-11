@@ -74,7 +74,6 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			...this.input.config,
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
-		console.log('uploader', this.uploader);
 	}
 
 	truncate(str: string, num: number): string {
@@ -94,6 +93,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 						},
 					] as FilePreviewModel[];
 					this.uploader.setFiles(files);
+					this.adapter.uploadProgress = 100;
 				}
 			});
 		}

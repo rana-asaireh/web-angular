@@ -96,6 +96,12 @@ export class RegistrationFormComponent implements OnInit {
 							field.children[0].config = { hideTopLabel: true, isFlat: true };
 							field.isCard = true;
 						}
+						if (field?.label === 'Languages' && field?.children) {
+							field.children[1].type = 'dropdown_list';
+							field.children[1].config = { hideTopLabel: true, enum: true, isFlat: true };
+							field.children[0].config = { hideTopLabel: true, isFlat: true };
+							field.isCard = true;
+						}
 					});
 				});
 

@@ -1,9 +1,7 @@
 <div class="text-left">
-	<div class="d-flex my-3 font-weight-bolder fs-18">
-		<div>
-			<hyr-back [isArrow]="true"></hyr-back>
-		</div>
-		<div class="ml-1">{{ title! | translate }}</div>
+	<div class="d-flex my-2 font-weight-bolder fs-18 justify-content-between align-items-center">
+		<h2 class="ml-1">{{ title! | translate }}</h2>
+		<hyr-back [isArrow]="true"></hyr-back>
 	</div>
 
 	<hyr-primary-card-wrapper [showHeader]="false">
@@ -11,12 +9,20 @@
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
 				<div class="mb-3 mb-md-0">
 					<div class="p-2 rounded border fit-width-content">
-						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
+						<hyr-logo
+							*ngIf="jobDetails?.basic_details?.org_structure?.logo"
+							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo"
+						></hyr-logo>
 					</div>
-					<div class="text-color mt-2">{{ '#' + jobDetails?.job_post_number }}</div>
+					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
+						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
+					</div>
 					<div class="mb-2 font-weight-bolder fs-24 text-wrap">{{ jobDetails?.basic_details?.title }}</div>
 
-					<div class="d-flex">
+					<div
+						*ngIf="jobDetails?.extra_details?.job_city || jobDetails?.extra_details?.job_country?.job_post"
+						class="d-flex"
+					>
 						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
 
 						<span class="text-color ml-1">{{
@@ -171,7 +177,7 @@
 						</div>
 						<div class="ml-3">
 							<div class="font-weight-bolder mb-1">
-								{{ 'man_power_plan.date_closed' | translate }}
+								{{ 'man_power_plan.date_closed_new' | translate }}
 							</div>
 							<div class="text-color">
 								{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMMM, y' }}
@@ -236,7 +242,7 @@
 								<hyr-job-post-approvers
 									[jobPost]="jobDetails"
 									[approvers]="jobDetails?.basic_details?.approvers"
-									[isModal]="true"
+									alignment="justify-content-start"
 								></hyr-job-post-approvers>
 							</div>
 
@@ -251,7 +257,7 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</ng-container>
-			<div class="my-3">
+			<div [ngClass]="canShowDetails ? 'my-3' : ''">
 				<hyr-primary-card-wrapper [showHeader]="false">
 					<ng-template #itemTemplate>
 						<div class="pb-4 mb-4 border-bottom">

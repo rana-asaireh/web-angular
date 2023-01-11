@@ -38,7 +38,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	sharedApplicantsSchema = sharedApplicantsSchema;
 	websiteSettings!: WebsiteSettings;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,

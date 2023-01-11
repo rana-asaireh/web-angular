@@ -14,7 +14,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: Approver[] | undefined;
 	@Input() jobPost!: JobPost | JobPostGETModel;
-	@Input() isModal = false;
+	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
 
 	constructor(public translateService: TranslateService) {}

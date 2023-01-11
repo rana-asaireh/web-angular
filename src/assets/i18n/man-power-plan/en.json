@@ -334,8 +334,8 @@
         "posted_on":"Posted on",
         "application_ratio":"Application Ratio",
         "vacancies_stats":"Vacancies Stats",
-        "jobs_Stats":"Jobs Stats"
-
+        "jobs_Stats":"Jobs Stats",
+        "date_closed_new":"Date Closed"
 
     }
 }

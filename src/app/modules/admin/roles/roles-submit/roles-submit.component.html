@@ -1,10 +1,10 @@
 <div class="h-100 light-shadow pt-3">
 	<header
-		class="page-head fs-18 text-capitalize d-flex gap-1 aling-items-center mb-3 font-weight-bolder"
+		class="page-head fs-18 text-capitalize d-flex gap-1 aling-items-center mb-3 font-weight-bolder justify-content-between align-items-center"
 		*ngIf="!isViewMode"
 	>
-		<hyr-back [isArrow]="true"></hyr-back>
 		{{ 'settings.roles.' + (roleId ? 'edit_role' : 'add_role') | translate }}
+		<hyr-back [isArrow]="true"></hyr-back>
 	</header>
 	<header class="page-head fs-18 text-capitalize" *ngIf="isViewMode">
 		{{ 'settings.roles.view_role' | translate }}

@@ -16,6 +16,13 @@
 }
 
 :host-context([dir='rtl']) {
+	.custom-control {
+		&:not(.custom-control-filter) {
+			padding-right: 1.5rem;
+			padding-left: initial;
+		}
+	}
+
 	.custom-control-label-filter::before {
 		left: inherit !important;
 		right: 20rem !important;

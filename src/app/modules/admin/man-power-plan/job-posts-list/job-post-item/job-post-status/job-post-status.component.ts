@@ -11,7 +11,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() hideTopLabel = false;
-	@Input() isModal = false;
+	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
 	approvers: any[] = [];
 	constructor() {}
