@@ -61,7 +61,7 @@ export class SalaryRangeComponent implements OnInit {
 				};
 			});
 			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.range', {
+				label: this.translateService.instant('settings.internal_benchmarking.range1', {
 					currency: this.defaultCurrency,
 				}),
 			});
