@@ -6,12 +6,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { yearMonthDay } from '@shared/utilities/dates';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -27,8 +27,8 @@ export class SharedOfferActionsListComponent implements OnInit {
 	offerIdToBeAcceptedOrRejected = '';
 	isSuperAdmin = false;
 	formGroup = new FormGroup({});
-	OfferStatus = OFFER_STATUS;
-	param = { page: 1, status: 2 };
+	OfferStatus = SHARED_ITEM_STATUS;
+	param = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		public modalService: NgbModal,
@@ -42,8 +42,21 @@ export class SharedOfferActionsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.param = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.param.page = this.paginationService.pagination.page;
+			const status = params.get('status') || SHARED_ITEM_STATUS.PENDING + '';
+			if (status) {
+				this.param.status = parseInt(status, 10);
+			}
+			this.param = {
+				...this.param,
+				...{
+					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
+					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
+					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+				},
+			};
 			this.getSharedOffersList(this.param);
 		});
 		this.currentUserId = this.userService.getUserData().user._id;
@@ -83,27 +96,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.paginationService.changePage(event);
 		this.param = { ...this.param, page: this.paginationService.pagination.page };
 		this.paginationService.updateURL();
-	}
-
-	changeQuery(event: any): void {
-		/* This if statement is used to make sure that status is deleted from
-			the query parameters since it has a validation on the backend side to have values
-			from 0 to 4 and clearing the value without removing it from the parameters
-			will send undefined to the backend side which will cause validation error
-		*/
-		if (!event?.event?.id && !event.event.date) {
-			delete this.param[event.input.key];
-		} else {
-			this.param = { ...this.param, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
-		}
-		this.paginationService.resetPage();
-		this.param.page = 1;
-		this.getSharedOffersList(this.param);
-	}
-
-	reset(): void {
-		this.param = { page: 1, status: 2 };
-		this.getSharedOffersList(this.param);
 	}
 
 	viewMoreClicked($event: { offer: JobOffers; page: number }): void {

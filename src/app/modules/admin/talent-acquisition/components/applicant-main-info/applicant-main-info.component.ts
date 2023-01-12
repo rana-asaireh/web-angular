@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { JobSeeker } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
@@ -16,6 +16,7 @@ export class ApplicantMainInfoComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService, public translateService: TranslateService) {}
 
 	@Input() jobSeekerData!: JobSeeker;
+	@Input() applicationData!: Applicant;
 	@Input() applicationDate = new Date();
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;

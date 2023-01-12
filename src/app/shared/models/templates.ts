@@ -3,8 +3,8 @@ export interface AlertTemplate {
 	_id: string;
 	name: string;
 	lang?: string;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 	subject: string;
 	content: string;
 	email_enabled?: boolean;

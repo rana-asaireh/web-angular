@@ -6,7 +6,7 @@ export interface ReminderActionModel {
 	description: string;
 	when: string;
 	incharge: string;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	translations?: Translation;
 }

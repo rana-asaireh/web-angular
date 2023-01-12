@@ -59,6 +59,8 @@ export class JobSubmitComponent implements OnInit {
 	hiringManagerComment?: string;
 	hideSaveButton = false;
 	isPublish = false;
+	jobPost!: JobPostGETModel;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -112,6 +114,7 @@ export class JobSubmitComponent implements OnInit {
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
+					this.jobPost = response;
 					this.orgStructureService
 						.getItem(response.basic_details.org_structure._id)
 						.subscribe((orgStructure: OrgStructure) => {
@@ -346,9 +349,11 @@ export class JobSubmitComponent implements OnInit {
 		this.isFullDetails = true;
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
-		this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-			this.jobExtraFields = extraFields?.job_extra_fields || [];
-		});
+		if (!this.jobExtraFields.length) {
+			this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
+				this.jobExtraFields = extraFields?.job_extra_fields || [];
+			});
+		}
 	}
 
 	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {

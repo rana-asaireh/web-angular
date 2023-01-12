@@ -5,8 +5,8 @@ export interface VisaStatus {
 	job_post: string;
 	job_seeker: string;
 	type?: string;
-	createdAt?: string;
-	updatedAt?: string;
+	created_at?: string;
+	updated_at?: string;
 	order?: number;
 	key?: string;
 }
