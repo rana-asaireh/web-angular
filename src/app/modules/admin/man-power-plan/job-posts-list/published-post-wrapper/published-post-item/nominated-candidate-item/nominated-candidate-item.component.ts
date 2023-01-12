@@ -81,6 +81,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 			email: this.nominatedCandidate.email,
 			cv: this.nominatedCandidate.cv,
 		};
+		modalReference.componentInstance.emailDisabled = true;
 		modalReference.componentInstance.isAgency = false;
 		modalReference.componentInstance.websiteSettings = this.websiteSettings;
 		modalReference.result.then(
