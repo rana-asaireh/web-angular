@@ -1,22 +1,27 @@
 <div class="d-flex flex-column">
 	<hyr-spinner *ngIf="!sharedApplicationsList"></hyr-spinner>
-	<div class="w-100 p-1" *ngIf="sharedApplicationsList">
-		<hyr-shared-application-item
-			[application]="sharedApplication"
-			[evaluationFormLayoutContent]="evaluationFormLayoutContent"
-			*ngFor="let sharedApplication of sharedApplicationsList.docs"
-			(applicationUpdated)="loadSharedApplications(1)"
-		></hyr-shared-application-item>
-	</div>
-	<hyr-pagination
-		*ngIf="sharedApplicationsList && sharedApplicationsList.totalPages > 1"
-		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill"
-		[maxSize]="2"
-	></hyr-pagination>
+	<ng-container *ngIf="sharedApplicationsList">
+		<div class="d-flex flex-wrap">
+			<hyr-shared-search-filters [isSharedProfile]="true"> </hyr-shared-search-filters>
+			<div class="w-100 p-1" *ngIf="sharedApplicationsList">
+				<hyr-shared-application-item
+					[application]="sharedApplication"
+					[evaluationFormLayoutContent]="evaluationFormLayoutContent"
+					*ngFor="let sharedApplication of sharedApplicationsList.docs"
+					(applicationUpdated)="loadSharedApplications(params)"
+				></hyr-shared-application-item>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="sharedApplicationsList && sharedApplicationsList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill"
+			[maxSize]="2"
+		></hyr-pagination>
+	</ng-container>
 </div>
 <hyr-no-results-found
 	class="no-results-msg"

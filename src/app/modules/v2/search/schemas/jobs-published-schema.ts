@@ -43,6 +43,24 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					affectedFiltersToReset: ['contract_period'],
+				},
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				filterConfig: {
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+				},
+				key: 'contract_period',
+				label: 'contract_periods',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
 			},
 			{
 				config: {
@@ -64,6 +82,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				key: 'org_structure',
 				label: 'org_structure',
+				placeholder: 'fields_list.org_structure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],

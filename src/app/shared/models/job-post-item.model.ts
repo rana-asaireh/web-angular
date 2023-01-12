@@ -57,8 +57,8 @@ export interface Status {
 	_id: string;
 	name: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	translations?: any;
 }
 
@@ -129,4 +129,11 @@ export interface SharedWith {
 	agency: Agency;
 	at: Date;
 	_id: string;
+}
+
+export interface JobPostList {
+	docs: JobPost[];
+	page: number;
+	totalDocs: number;
+	limit: number;
 }

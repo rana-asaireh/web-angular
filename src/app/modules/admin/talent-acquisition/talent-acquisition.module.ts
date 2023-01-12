@@ -92,6 +92,10 @@ import { InterviewSlotDetailsWithActionComponent } from './application-page/appl
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
 import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { ApplicationDocumentsListComponent } from './application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
+import { SharedOfferActionItemComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-action-item/shared-offer-action-item.component';
+import { SharedButtonsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-buttons/shared-buttons.component';
+import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
+import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -114,6 +118,7 @@ const declarations = [
 	CandidateCardComponent,
 	JobApplicantLookingStatusComponent,
 	FoldersComponent,
+	FolderModalComponent,
 	ApplicantMainInfoComponent,
 	CandidateHistoryModalComponent,
 	CandidateHistoryItemComponent,
@@ -167,6 +172,8 @@ const declarations = [
 	ApplicationDocumentsComponent,
 	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
+	SharedButtonsComponent,
+	SharedFilterActionsComponent,
 ];
 @NgModule({
 	declarations: [
@@ -183,6 +190,7 @@ const declarations = [
 		InterviewActionBehalfOfCandidateComponent,
 		ApplicationDocumentsModalComponent,
 		ApplicationDocumentsListComponent,
+		SharedOfferActionItemComponent,
 	],
 	imports: [
 		CommonModule,

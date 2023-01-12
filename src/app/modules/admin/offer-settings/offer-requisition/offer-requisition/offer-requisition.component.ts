@@ -130,4 +130,13 @@ export class OfferRequisitionComponent implements OnInit {
 			() => {},
 		);
 	}
+
+	setApproversFirst(): void {
+		if (this.currentRequisition) {
+			this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
+		}
+		this.offerService.update(this.currentRequisition).subscribe(() => {
+			this.loadData();
+		});
+	}
 }

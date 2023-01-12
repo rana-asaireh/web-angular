@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -6,12 +6,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Folder } from '@shared/models/folder.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FolderModalComponent } from '../candidate-search/folder-modal/folder-modal.component';
 
 @Component({
 	selector: 'hyr-folders',
@@ -31,8 +33,6 @@ export class FoldersComponent implements OnInit {
 		placeholder: '',
 		validation: { required: true },
 	});
-	@ViewChild('createNewFolderModal') createNewFolderModal: any;
-	pagination: Pagination = getPaginationInitials();
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -44,11 +44,16 @@ export class FoldersComponent implements OnInit {
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
-		this.getFolders();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getFolders();
+		});
 		this.initRoles();
 	}
 
@@ -59,9 +64,9 @@ export class FoldersComponent implements OnInit {
 	}
 
 	getFolders(): void {
-		this.talentAcquisitionService.getFolders(this.pagination).subscribe(data => {
+		this.talentAcquisitionService.getFolders(this.paginationService.pagination).subscribe(data => {
 			this.folderList = data;
-			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -86,72 +91,52 @@ export class FoldersComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.getFolders(); // reload folders after deletion
+					this.getFolders();
 				});
 			})
 			.catch(() => {});
 	}
 
-	renameFolder(folder: Folder): void {
-		this.selectedFolderId = '';
-		this.editFolder = true;
-		this.form.controls.folderName.setValue(folder.name);
-		this.folderToEditId = folder._id;
-		this.openCreateNewFolder();
-	}
-
-	openCreateNewFolder(): void {
-		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
-	}
-
-	onSubmitNewFolder(): void {
-		if (this.editFolder) {
-			this.updateFolder({ folderId: this.folderToEditId, name: this.form.get('folderName')?.value });
-			this.folderToEditId = '';
-			this.editFolder = false;
+	createUpdateFolder(folder?: Folder) {
+		const modalReference = this.modalService.open(FolderModalComponent);
+		if (!folder) {
+			modalReference.result.then(
+				result => {
+					this.talentAcquisitionService.createFolder(result).subscribe(() => {
+						this.getFolders();
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.folder_added_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+					});
+				},
+				() => {},
+			);
 		} else {
-			this.createFolder({ name: this.form.get('folderName')?.value });
+			modalReference.componentInstance.folder = folder;
+			modalReference.result.then(
+				result => {
+					this.talentAcquisitionService.updateFolder(result._id, result.name).subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.folder_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.getFolders();
+					});
+				},
+				() => {},
+			);
 		}
-		this.closeCreateNewFolderPopup();
-	}
-
-	createFolder(folder: { name: string }): void {
-		this.talentAcquisitionService.createFolder(folder).subscribe(() => {
-			this.getFolders();
-			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-		});
-	}
-
-	updateFolder(folder: { folderId: string; name: string }): void {
-		this.talentAcquisitionService.updateFolder(folder.folderId, folder.name).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.getFolders();
-		});
-	}
-
-	closeCreateNewFolderPopup(): void {
-		this.form.controls.folderName.setValue('');
-		this.form.controls.folderName.markAsPristine();
-		this.form.controls.folderName.markAsUntouched();
-		this.createNewFolderModalReference?.dismiss();
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getFolders();
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

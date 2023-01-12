@@ -78,7 +78,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['matching_score_enabled'],
-					checkForWebsiteSettingKeys: true,
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
 			{
@@ -218,7 +218,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
 				key: 'grading_system',
 				label: 'grading_system',
 				options: [
@@ -504,7 +504,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [

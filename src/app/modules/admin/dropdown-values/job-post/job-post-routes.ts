@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AgeGroupsComponent } from '../age-groups/age-groups.component';
 import { BenefitsComponent } from '../benifts/benefits.component';
 import { CertificatesComponent } from '../certificates/certificates.component';
+import { ContractPeriodsComponent } from '../contract-periods/contract-periods.component';
 import { ContractTypesComponent } from '../contract-types/contract-types.component';
 import { CountriesAndCitiesComponent } from '../countries-and-cities/countries-and-cities.component';
 import { DepartmentsComponent } from '../departments/departments.component';
@@ -43,6 +44,7 @@ const routes: Routes = [
 	{ path: 'rejection-reasons', component: RejectionReasonsComponent },
 	{ path: 'hospitals', component: HospitalsComponent },
 	{ path: 'contract-types', component: ContractTypesComponent },
+	{ path: 'contract-periods', component: ContractPeriodsComponent },
 ];
 
 export default routes;
