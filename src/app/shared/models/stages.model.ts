@@ -60,8 +60,8 @@ export interface StageAction {
 		},
 	];
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	translations: any;
 }
 
@@ -108,6 +108,24 @@ export interface ActionCategory {
 	check_list?: CheckListItem[];
 	stage: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
+}
+
+export interface StageTemplate {
+	_id?: string;
+	name: string;
+	translations: Translation;
+	deleted?: boolean;
+}
+
+export interface StageTemplateList {
+	docs: StageTemplate[];
+	hasNextPage: boolean;
+	hasPrevPage: boolean;
+	limit: number;
+	page: number;
+	pagingCounter: number;
+	totalDocs: number;
+	totalPages: number;
 }

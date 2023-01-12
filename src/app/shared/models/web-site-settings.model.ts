@@ -39,6 +39,7 @@ export interface WebsiteSettings {
 	msteams_settings: ActiveService;
 	sso_settings: ActiveService;
 	job_seeker_can_see_stages: boolean;
+	job_seeker_can_see_current_process_stage: boolean;
 	can_assign_recruiter: boolean;
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
@@ -62,10 +63,14 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	stage_templates_enabled: boolean;
+	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
+	zoom_settings: ActiveService;
 	hide_salary_scale: boolean;
 	enable_salary_range: boolean;
 	show_org_structure_unit: boolean;
+	allow_skip_evaluation_question: boolean;
 	notify_candidate: boolean;
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
@@ -73,6 +78,14 @@ export interface WebsiteSettings {
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;
 	edit_job_on_request: boolean;
+	national_id_length: number;
+	must_view_profile_before_action: boolean;
+	number_of_decimals_digits_for_benefits: number;
+	enable_line_score_evaluation_form: boolean;
+	matching_score_enabled: boolean;
+	connect_org_structure_with_job_template: boolean;
+	job_seeker_can_update_joining_date: boolean;
+	show_applications_by_hiring_manager: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

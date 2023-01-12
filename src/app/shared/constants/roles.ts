@@ -148,6 +148,8 @@ export const ADMIN_ROLES = {
 	JOB_POST_DELETE: 'jobPost_delete',
 	JOB_POST_REQUEST_JOB: 'jobPost_request',
 	JOB_POST_CLOSE: 'jobPost_close',
+	JOB_POST_OPEN: 'jobPost_re-open',
+	JOB_POST_COPY: 'jobPost_copy',
 	JOB_POST_CANCEL: 'jobPost_cancel',
 	JOB_POST_ON_HOLD: 'jobPost_on_hold',
 	JOB_POST_PUBLISH: 'jobPost_publish',
@@ -269,9 +271,17 @@ export const ADMIN_ROLES = {
 	ASSESSMENTS_CREATE: 'assessments_create',
 	ASSESSMENTS_UPDATE: 'assessments_update',
 	ASSESSMENTS_DELETE: 'assessments_delete',
+	STAGE_TEMPLATE_LIST: 'stageTemplate_list',
+	STAGE_TEMPLATE_CREATE: 'stageTemplate_create',
+	STAGE_TEMPLATE_UPDATE: 'stageTemplate_update',
+	STAGE_TEMPLATE_DELETE: 'stageTemplate_delete',
 	ContractType_CREATE: 'contractType_create',
 	ContractType_UPDATE: 'contractType_update',
 	ContractType_DELETE: 'contractType_delete',
+	JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM: 'jobPost_shared_applicants_view_evaluation_form',
+	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
+	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
+	AUDIT_LOG_LIST: 'auditLog_list',
 };
 
 export const FIXED_ROLES = {
@@ -350,4 +360,5 @@ export const APPLICANT_ACTIONS_KEYS = {
 	MOVE_TO_INTERNAL_DATABASE: 'move_to_internal_database',
 	SHOW_JOB_DETAILS: 'show_job_details',
 	APPLY_APPLICANT: 'apply_applicant',
+	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
 };

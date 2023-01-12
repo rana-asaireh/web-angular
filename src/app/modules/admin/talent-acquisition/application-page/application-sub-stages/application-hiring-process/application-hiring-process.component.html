@@ -95,9 +95,22 @@
 							"
 							type="button"
 							classes="btn-primary mr-md-2"
-							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage.name }"
+							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
+						>
+						</hyr-button>
+						<hyr-button
+							(clicked)="shareWithApprovers()"
+							label="talent_acquisition.share_with_approvers"
+							classes="btn-primary mr-2"
+							[disabled]="isLoading"
+							*ngIf="
+								canShareInterview &&
+								isCurrentUseAJobPostRecruiter() &&
+								editableMode &&
+								!activeInterview?.shared_with_approvers
+							"
 						>
 						</hyr-button>
 						<hyr-button
@@ -109,7 +122,7 @@
 							"
 							type="button"
 							classes="btn-primary mr-2"
-							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
+							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
 						>
@@ -150,7 +163,7 @@
 					<hyr-button
 						type="button"
 						classes="btn-outline-primary"
-						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
 						(clicked)="openMoveToUnsuccessfulModal()"
 						*ngIf="
 							unsuccessfulStage &&

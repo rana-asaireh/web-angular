@@ -22,6 +22,8 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
+import { isNotNullable } from '@shared/utilities/object';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -173,6 +175,7 @@ export class JobPostSubmitService {
 			},
 			extra_details: {
 				job_type: formData.jobType,
+				contract_period: formData.contractPeriod,
 				similar_job_titles: formData.similar_job_titles || [],
 				similar_majors: formData.similar_majors || [],
 				job_country: formData.countryOfTheJob,
@@ -242,10 +245,22 @@ export class JobPostSubmitService {
 				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
 				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
+				sector: !!formData.criteriaSector,
+				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates,
+			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+				return {
+					first_name: candidate.first_name,
+					last_name: candidate.last_name,
+					phone_number: candidate.phone_number,
+					email: candidate.email,
+					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
+				};
+			}),
+
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
+			stage_template: formData.stage_template,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 		} as JobPost;
 	}
@@ -302,10 +317,10 @@ export class JobPostSubmitService {
 				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
 			});
 		}
-
 		const extraDetails = jobPost.extra_details
 			? {
 					jobType: jobPost.extra_details.job_type?._id,
+					contractPeriod: jobPost.extra_details.contract_period?._id,
 					similar_job_titles: jobPost.extra_details.similar_job_titles || [],
 					similar_majors: jobPost.extra_details.similar_majors || [],
 					jobTypeItem: jobPost.extra_details.job_type,
@@ -335,7 +350,10 @@ export class JobPostSubmitService {
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
-					targetedOrgStructures: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructuresItems: jobPost.extra_details.targeted_org_structures,
+					targetedOrgStructures: jobPost.extra_details.targeted_org_structures?.map(
+						orgStructure => orgStructure?._id,
+					),
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
@@ -382,6 +400,8 @@ export class JobPostSubmitService {
 					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 					criteriaEducationLevel: !!jobPost.selection_criteria.education_level,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
+					criteriaSector: !!jobPost.selection_criteria.sector,
+					criteriaFunctionArea: !!jobPost.selection_criteria.functional_area,
 			  }
 			: null;
 		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;
@@ -434,6 +454,7 @@ export class JobPostSubmitService {
 			hiddenFields: jobPost.hidden_fields,
 			orgStructureVisibilityLevels,
 			// stages clone
+			stage_template: jobPost.stage_template,
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
 				? queryParams?.requisition_type

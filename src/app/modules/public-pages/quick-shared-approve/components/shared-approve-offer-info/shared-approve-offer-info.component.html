@@ -1,10 +1,11 @@
-<div class="py-3">
-	<h3 class="fs-18">
-		{{ 'talent_acquisition.' + (offer.routing_doc_content ? 'routing_doc' : 'offer_information') | translate }}
-	</h3>
-</div>
-<hyr-editor
-	[editorConfig]="editorConfig"
-	[editorData]="offer.routing_doc_content || offer.offer_letter_content"
-	[isDisabled]="false"
-></hyr-editor>
+<ng-container *ngIf="offer.offer_letter_content">
+	<div class="py-3">
+		{{ 'talent_acquisition.' + (offer.routing_doc ? 'routing_doc' : 'offer_information') | translate }}
+	</div>
+
+	<iframe
+		class="w-100 p-3 mb-5 border rounded overflow-auto"
+		[srcdoc]="offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)"
+		style="border: none; height: 500px"
+	></iframe>
+</ng-container>

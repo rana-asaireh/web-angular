@@ -1,0 +1,48 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head mb-1">
+		<h2 class="fs-20 text-capitalize m-0">
+			{{ 'settings.stages_builder.templates.header' | translate }}
+		</h2>
+		<div class="d-flex justify-content-end align-items-center form-control-md">
+			<hyr-search-bar
+				class="mr-1"
+				[filter]="filter.filter || ACTIVE"
+				(formSubmitted)="searchSubmitted($event)"
+			></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary"
+				label="settings.stages_builder.templates.create"
+				(clicked)="openPopup()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div
+		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
+		*ngIf="templateList && templateList.docs.length"
+	>
+		<hyr-list-card
+			class="p-1 w-100 d-block"
+			*ngFor="let template of templateList.docs"
+			[label]="template.name"
+			[id]="template._id"
+			[deleted]="!!template.deleted"
+			[canDelete]="canDelete"
+			[canRestore]="canDelete"
+			[canEdit]="canEdit && !template.deleted"
+			(edit)="updateTemplate(template)"
+			(delete)="deleteTemplate(template)"
+		></hyr-list-card>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!templateList || !templateList.docs.length"></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="templateList && templateList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
+</div>

@@ -10,14 +10,6 @@
 	</div>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<div class="mx-n1" *ngIf="documents?.length">
-		<div *ngFor="let document of documents" class="p-1 document-card">
-			<hyr-list-card
-				[label]="renderLabel(document)"
-				[canDelete]="false"
-				[canEdit]="false"
-				[canDownload]="true"
-				(download)="downloadFile(document)"
-			></hyr-list-card>
-		</div>
+		<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
 	</div>
 </div>

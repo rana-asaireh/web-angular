@@ -10,6 +10,8 @@ import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import { throwError } from 'rxjs';
+import * as crypto from 'crypto';
+
 @Injectable({
 	providedIn: 'root',
 })
@@ -19,6 +21,8 @@ export class AuthService {
 	};
 	msalAuthChannel: BroadcastChannel | null = null;
 	msalLoginWindow: any;
+	zoomChannel: BroadcastChannel | null = null;
+	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
 	constructor(private http: HttpClient, private currentUser: CurrentUserService, private injector: Injector) {}
 
@@ -40,6 +44,7 @@ export class AuthService {
 			)
 			.pipe(
 				map((userData: any) => {
+					userData = this.prepareUserData(userData);
 					return { userData, rememberMe: loginData.rememberMe };
 				}),
 			);
@@ -152,6 +157,35 @@ export class AuthService {
 					} else {
 						subscribe.error(response.data.response);
 					}
+					this.msalAuthChannel?.close();
+				};
+			}
+		});
+	}
+
+	zoomAuth(clientId: string): Observable<string> {
+		try {
+			this.zoomChannel = new BroadcastChannel('zoom');
+		} catch (error) {
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+		if (this.zoomLoginWindow) {
+			this.zoomLoginWindow.close();
+		}
+		return new Observable(subscribe => {
+			this.zoomLoginWindow = window.open(
+				`https://zoom.us/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${window.location.origin}/assets/html/redirect.html`,
+			);
+			if (this.zoomChannel) {
+				this.zoomChannel.onmessage = (response: MessageEvent) => {
+					if (response.data) {
+						subscribe.next(response.data);
+					} else {
+						subscribe.error('interview.there_is_a_problem_with_zoom_code');
+					}
+					this.zoomChannel?.close();
 				};
 			}
 		});
@@ -160,6 +194,7 @@ export class AuthService {
 	linkedinLogin(code: string): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
 			map((userData: UserData) => {
+				userData = this.prepareUserData(userData);
 				this.currentUser.setUserData(userData, true);
 				return userData;
 			}),
@@ -203,6 +238,7 @@ export class AuthService {
 	facebookLogin(data: { access_token: string; email?: string }): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.facebook, data, this.httpOptions).pipe(
 			map((userData: UserData) => {
+				userData = this.prepareUserData(userData);
 				if (userData.user.confirmed) {
 					this.currentUser.setUserData(userData, true);
 				}
@@ -240,6 +276,7 @@ export class AuthService {
 						.post<UserData>(apiPaths.auth.ssoLogin, { access_token: accessToken }, this.httpOptions)
 						.pipe(
 							map((userData: UserData) => {
+								userData = this.prepareUserData(userData);
 								this.currentUser.setUserData(userData, true);
 								return userData;
 							}),
@@ -375,5 +412,41 @@ export class AuthService {
 		} else {
 			return throwError(new Error('userId and token is not valid'));
 		}
+	}
+
+	sendZoomCodeAuth(
+		zoomCode: string,
+	): Observable<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }> {
+		return this.http
+			.post<{ data: { access_token: string; token_type: string; expires_in: number; scope: string } }>(
+				apiPaths.auth.sendZoomCodeAuth,
+				{
+					code: zoomCode,
+					redirect_uri: `${window.location.origin}/assets/html/redirect.html`,
+				},
+			)
+			.pipe(data => {
+				return data;
+			});
+	}
+
+	// Decryption for the incoming user data after login
+	decrypt(text: any) {
+		const algorithm = 'aes-256-ctr';
+		const ENCRYPTION_KEY = Buffer.from('FoCKvdLslUuB4y3EZlKate7XGottHski1LmyqJHvUhs=', 'base64');
+		const textParts = text.split(':');
+		const iv = Buffer.from(textParts.shift(), 'hex');
+		const encryptedText = Buffer.from(textParts.join(':'), 'hex');
+		const decipher = crypto.createDecipheriv(algorithm, ENCRYPTION_KEY, iv);
+		let decrypted = decipher.update(encryptedText);
+		decrypted = Buffer.concat([decrypted, decipher.final()]);
+		return decrypted.toString();
+	}
+
+	//Prepare the data after recieve the token and load as how the system need the data recieved
+	prepareUserData(data: any): UserData {
+		const userData = JSON.parse(this.decrypt(data.user));
+		data.user = userData;
+		return data;
 	}
 }

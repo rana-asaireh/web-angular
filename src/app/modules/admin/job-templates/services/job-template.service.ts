@@ -11,6 +11,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JobPostImportService } from '../../man-power-plan/job-posts-list/job-post-import/job-post-import.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,6 +22,7 @@ export class JobTemplateService {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
+		private jobPostImportService: JobPostImportService,
 	) {}
 
 	// get all list
@@ -125,9 +127,15 @@ export class JobTemplateService {
 		// remove units hearders
 		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
-		const orgStructureUnits = values
-			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
-			.filter(item => item);
+		const orgStructureUnitsData = values.splice(
+			orgStructureColIndex,
+			orgStructColsCount > 0 ? orgStructColsCount : 0,
+		);
+		const {
+			orgStructureUnits,
+			approversOrgStructureUnits,
+			hiringManagersOrgStructureUnits,
+		} = this.jobPostImportService.fillUnitsData(orgStructureUnitsData);
 		const [
 			title,
 			functionalArea,
@@ -168,6 +176,8 @@ export class JobTemplateService {
 			years_of_experience_to: yearsOfExperienceTo || undefined,
 			org_structure: orgStructure || undefined,
 			org_structure_units: orgStructureUnits.length ? orgStructureUnits : undefined,
+			approvers: approversOrgStructureUnits || undefined,
+			hiring_managers: hiringManagersOrgStructureUnits || undefined,
 			job_requirements: jobRequirements || undefined,
 			job_description: jobDescription || undefined,
 			job_code: jobCode,

@@ -37,7 +37,7 @@ export interface ApproversData extends WithFullName {
 	approver: Admin;
 }
 
-//when there is more than one Approver
+// when there is more than one Approver
 export interface Approvers extends Omit<Approver, 'approver'> {
 	approver: Admin[];
 }
@@ -65,13 +65,14 @@ export interface HiringOfferModel {
 	created_by: CreatedBy;
 	approvers: Approver[];
 	salary_to_be_offered: number;
-	createdAt: Date;
+	created_at: Date;
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
 	job_seeker: JobSeeker;
 	offer_file?: string;
 	routing_doc_file?: string;
 	approvers_updated?: boolean;
+	stage?: string;
 }
 export interface HireOfferModel extends Omit<HiringOfferModel, 'approvers'> {
 	approvers: Approvers[];

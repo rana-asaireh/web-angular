@@ -23,8 +23,8 @@ export interface VisaManagementItemGetModel {
 	notes?: string;
 	deleted: boolean;
 	_id: string;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	jobseeker: User;
 	__v: number;
 }

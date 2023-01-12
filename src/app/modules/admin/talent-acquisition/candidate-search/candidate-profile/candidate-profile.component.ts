@@ -2,7 +2,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Component, Input, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Profile } from '@shared/models/profile.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import {
@@ -14,6 +14,14 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ProfileService } from '../../../../job-seeker/profile/services/profile.service';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Location } from '@angular/common';
+import { ApplicationDetailService } from '../../application-page/application-detail.service';
+import { Admin } from '@shared/models/job-post.model';
+import { PublicAction } from '@shared/models/public-action-modal';
 
 @Component({
 	selector: 'hyr-candidate-profile',
@@ -34,6 +42,10 @@ export class CandidateProfileComponent implements OnInit {
 		'show_applicant_history',
 		'apply_applicant',
 	];
+	applicationId?: string;
+	action?: string;
+	approver?: Admin;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -43,13 +55,34 @@ export class CandidateProfileComponent implements OnInit {
 		private toastService: ToastService,
 		private tagsService: TagsService,
 		private profileService: ProfileService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private location: Location,
+		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	ngOnInit(): void {
 		const id = this.route.snapshot.params.id;
+		this.applicationId = this.route.snapshot.queryParams.application;
+		this.action = this.route.snapshot.queryParams.action;
 		if (id) {
 			this.loadCandidateData(id);
 		}
+		if (this.action) {
+			this.loadActionDetails();
+		}
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+			this.websiteSettings = websiteSettings;
+		});
+	}
+
+	loadActionDetails(): void {
+		this.applicationDetailService.getSharedActionDetails(this.action || '').subscribe((data: PublicAction) => {
+			this.approver = data.approver;
+		});
 	}
 
 	generateApplicantObject(profile: Profile): any {
@@ -60,7 +93,7 @@ export class CandidateProfileComponent implements OnInit {
 	}
 
 	loadCandidateData(id: string): void {
-		this.candidateSearchService.profile(id).subscribe(result => {
+		this.candidateSearchService.profile(id, this.action).subscribe(result => {
 			this.profile = result;
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (result.registration_form?.dynamic_registration_form) {
@@ -149,5 +182,66 @@ export class CandidateProfileComponent implements OnInit {
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
 		});
+	}
+
+	openAcceptRejectModal(accept: boolean): void {
+		const modalConfigInput = {
+			labels: {
+				modalTitle: '',
+				textAreaLabel: '',
+				confirmButtonLabel: 'talent_acquisition.save',
+				cancelButtonLabel: 'talent_acquisition.cancel',
+			},
+			validation: {
+				required: true,
+				min: 10,
+				max: 255,
+			},
+		};
+		let modalReference: NgbModalRef;
+		if (accept) {
+			modalReference = this.modalService.open(AcceptProfileModalComponent);
+			modalConfigInput.validation.required = this.websiteSettings?.acceptance_reason_required;
+			modalReference.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+		} else {
+			modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
+			modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
+			modalConfigInput.validation.required = true;
+			modalReference = this.modalService.open(ReasonInputModalComponent);
+			modalReference.componentInstance.config = modalConfigInput;
+		}
+		modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
+			// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
+			this.modalConfirmed(accept, result);
+		});
+	}
+
+	modalConfirmed(accept: boolean, event: { comment: string; dates?: Date[]; timezone?: string }): void {
+		if (accept && this.applicationId) {
+			// accept
+			this.talentAcquisitionService
+				.acceptApplicant(
+					this.applicationId,
+					event.comment,
+					{ dates: event.dates, timezone: event.timezone },
+					this.approver?._id,
+				)
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
+						classname: 'bg-success text-light',
+					});
+					this.location.back();
+				});
+		} else if (this.applicationId) {
+			// reject
+			this.talentAcquisitionService
+				.rejectApplicant(this.applicationId, event.comment, this.approver?._id)
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
+						classname: 'bg-success text-light',
+					});
+					this.location.back();
+				});
+		}
 	}
 }

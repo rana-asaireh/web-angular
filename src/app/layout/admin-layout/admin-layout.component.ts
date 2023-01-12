@@ -1,12 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-admin-layout',
 	templateUrl: './admin-layout.component.html',
 	styleUrls: ['./admin-layout.component.scss'],
 })
-export class AdminLayoutComponent implements OnInit {
+export class AdminLayoutComponent {
 	constructor() {}
-
-	ngOnInit(): void {}
 }

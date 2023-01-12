@@ -17,7 +17,6 @@ import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
-import { Translation } from '@shared/models/translations.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 
@@ -125,7 +124,9 @@ export interface JobPost {
 }
 
 export interface JobPostField {
+	isHidden?: boolean;
 	label?: string;
+	dependentFormKey?: string;
 	key?: string;
 	placeHolder?: string;
 	classes?: string;
@@ -162,10 +163,10 @@ export interface OrgStructureUnit {
 	name: string;
 	level: Level;
 	created_by: string;
-	createdAt?: string;
-	updatedAt?: string;
+	created_at?: string;
+	updated_at?: string;
 	parent?: string;
-	translations: Translation;
+	translations: any;
 }
 
 export interface Recruiter {
@@ -262,7 +263,7 @@ export interface ExtraDetailsPopulated {
 	converted_expected_monthly_salary_to?: number;
 	converted_currency?: string;
 	internal_hiring: boolean;
-	targeted_org_structures: string[];
+	targeted_org_structures: OrgStructure[];
 	job_description: string;
 	job_requirements: string;
 	joining_date: string;
@@ -274,6 +275,7 @@ export interface ExtraDetailsPopulated {
 	similar_job_titles?: string[];
 	similar_majors?: string[];
 	contract_type: DropdownItem;
+	contract_period?: DropdownItem;
 }
 
 export interface PreferablePopulated {
@@ -300,6 +302,8 @@ export interface SelectionCriteriaPopulated {
 	age_group: boolean;
 	education_level: boolean;
 	jobseeker_registration_form: boolean;
+	sector: boolean;
+	functional_area: boolean;
 	_id: string;
 }
 
@@ -339,6 +343,7 @@ export interface JobPostGETModel {
 	visible_to_jobseeker: boolean;
 	questionnaire: any;
 	hidden_fields?: HiddenFields;
+	stage_template?: string;
 	stages_clone: Stage[];
 	applicants_count: number;
 	external_shares?: ExternalShare[];
@@ -356,4 +361,9 @@ export interface JobPosts {
 	pagingCounter?: number;
 	hasPrevPage?: boolean;
 	hasNextPage?: boolean;
+}
+
+export interface ExcelOrgStructureAdminsUnit {
+	unit_id: string;
+	admins: string[];
 }

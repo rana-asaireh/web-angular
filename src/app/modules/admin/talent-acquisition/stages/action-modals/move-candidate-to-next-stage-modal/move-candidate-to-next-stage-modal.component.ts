@@ -9,13 +9,14 @@ import { Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
-import { EmailTemplate } from '@shared/models/templates';
+import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
+import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
 	templateUrl: './move-candidate-to-next-stage-modal.component.html',
@@ -31,15 +32,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
-	emailTemplate: EmailTemplate = {
-		_id: '',
-		content: '',
-		name: '',
-		subject: '',
-		email_variables: [],
-		email_enabled: false,
-	};
-
+	alertTemplate?: AlertTemplate;
+	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -47,12 +41,14 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
-		private emailTemplatesService: EmailTemplatesService,
+		private alertTemplatesService: AlertTemplatesService,
 		private downloadProfileService: DownloadProfileService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		let cuurentStageIndex = -1;
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.applicantData) {
 			cuurentStageIndex = this.jobDetails.stages_clone.findIndex(
 				stage => stage._id === this.applicantData.current_stage.stage._id,
@@ -65,8 +61,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.emailTemplatesService.getItemByName(this.getStageName()).subscribe((data: EmailTemplate[]) => {
-			this.emailTemplate = data[0];
+		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: AlertTemplate[]) => {
+			this.alertTemplate = data[0];
 		});
 	}
 
@@ -93,10 +89,10 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
-			next_stage: this.nextStage.name,
+			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_body', {
-			next_stage: this.nextStage.name,
+			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
 	}
 
@@ -159,6 +155,9 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			label: 'talent_acquisition.notify_candidate',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 			value: notifyCandidateValue,
+			config: {
+				hideTopLabel: true,
+			},
 		};
 	}
 

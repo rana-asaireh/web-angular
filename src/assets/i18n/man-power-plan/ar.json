@@ -1,5 +1,13 @@
 {
     "man_power_plan": {
+        "no_of_openings": "عدد الوظائف المتاحة",
+        "contract_periods":"مدة العقود",
+        "criteriaSector": "معيار القطاع",
+        "criteriaFunctionArea": "معيار المجال الوظيفي",
+        "org_structure_unit" : "وحدة الهيكل التنظيمي",
+        "job_name" : "اسم الوظيفة",
+        "job_org_str_name" : "اسم الهيكل التنظيمي للوظيفة",
+        "applications": "التطبيقات",
         "no_job_selected": "لا يوجد وظائف مختارة",
         "add_recruiters_to_this_job": "إضافة مسؤولين توظيف لهذه الوظيفة",
         "generate_report": "اصدار تقرير",
@@ -244,10 +252,11 @@
         "requisition_type": "نوع الطلب",
         "additional_information": "معلومة اضافية",
         "save_and_publish_job": "حفظ ونشر الوظيفة",
-        "job_post_published_successfully!": "تم نشر الوظيفة بنجاح!",
+        "job_post_published_successfully": "تم نشر الوظيفة بنجاح!",
         "both":"كلاهما",
         "contract_type":"نوع العقد",
         "comment":"تعليق",
-        "by":"من قبل؟"
+        "by":"من قبل؟",
+        "stage_template": "قالب المراحل"
     }
 }

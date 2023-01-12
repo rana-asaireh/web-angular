@@ -1,5 +1,10 @@
 {
     "technical_settings": {
+        "can_see_current_process_stage":"Can see current process stage",
+        "can_update_joining_date": "Can update joining date",
+        "number_of_decimals_digits_for_benefits" : "Number of decimal digits for benefits",
+        "line_score_from_5_points" : "Line score from 5 points",
+        "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",
         "uncheck_notify_candidate_checkbox" : "Uncheck notify candidate checkbox",
         "enable_visibility_of_organization_structure_units" :"Enable visibility of organization structure units",
         "offer_letters_settings" : "Offer Letters Settings",
@@ -18,6 +23,7 @@
         "default_values": "Default Values",
         "job_seeker": "Job Seeker",
         "job_post": "Job Post",
+        "job_template": "Job Templates",
         "sign_up": "Sign Up",
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
@@ -38,6 +44,7 @@
         "hidden_fields": "Hidden Fields",
         "job_application": "Job Application",
         "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "can_click_on_number_of_application": "Enable show applications",
         "prevent_apply_for_more_than_one_job": "Prevent apply for more than active job",
         "nationalities": "nationalities",
         "nationality": "nationality",
@@ -96,14 +103,24 @@
         "evaluation_form_score":"Evaluation Form Score",
         "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
+        "can_fill_evaluation_before_time": "Can fill evaluation before interview time",
         "company_name":"Company Name",
         "company_website":"Company Website",
+        "zoom_api_link":"Zoom Api Link",
+        "zoom_client_id":"Zoom Client Id",
+        "zoom_secret_id":"Zoom Secret Id",
+        "zoom_enabled":"Enabled",
         "hide_salary_scale": "Hide salary scale for hiring manager",
         "hiring_manager_settings":"Hiring Manager Settings",
         "edit_job_on_request":"Enable Edit Job Request",
         "comment_on_request_job":"Enable Comment On Job Request",
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
-        "enable_visibility_of_contract_type": "Enable Contract Type"
+        "enable_visibility_of_contract_type": "Enable Contract Type",
+        "national_id_length":"National Id length",
+        "stage_templates_enabled": "Stage Templates Enabled",
+        "must_view_profile_before_action": "Must view profile before action",
+        "matching_score_enabled": "Matching Score Enabled",
+        "connect_org_structure_with_job_template": "Connect org structure with job template"
     }
 }

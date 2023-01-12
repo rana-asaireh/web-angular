@@ -28,7 +28,10 @@
 				(applicationRanked)="reloadApplication.emit()"
 				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 			></hyr-applicant-actions-list>
-			<span class="text-primary fs-13 pl-3">{{ currentStageName?.name }}</span>
+			<span
+				class="text-primary fs-13 pl-3"
+				>{{ currentStageName?.translations?.[currentLanguage]?.name || currentStageName?.name }}</span
+			>
 		</div>
 	</div>
 
@@ -42,8 +45,9 @@
 			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
-				[applicationDate]="applicantData.createdAt"
+				[applicationDate]="applicantData.created_at"
 				[jobSeekerData]="applicantData.jobseeker"
+				[applicationData]="applicantData"
 			>
 			</hyr-applicant-main-info>
 		</div>
@@ -68,7 +72,7 @@
 					'talent_acquisition.special_matching_percentage' | translate
 				}}</span>
 			</div>
-			<div class="px-md-3 fs-12 text-center">
+			<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
 				<hyr-circle-progress-bar [value]="applicantData?.jobseeker?.score || 0"></hyr-circle-progress-bar>
 				<span class="text-headings font-weight-bold fs-12 w-50">{{
 					'talent_acquisition.matching_score' | translate

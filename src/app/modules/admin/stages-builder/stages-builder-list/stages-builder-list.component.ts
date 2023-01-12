@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, Input, OnInit } from '@angular/core';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -13,6 +13,8 @@ import { upperCase } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
@@ -20,18 +22,20 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
 export class StagesBuilderListComponent implements OnInit {
+	@Input() hideDragPlaceholder = false;
 	list: StagesList | null = null;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	selectedFilter = 'active';
+	selectedFilter = FilterStatusOptions.ACTIVE;
 	searchQuery: any = {
 		name: '',
-		status: 'active',
+		status: FilterStatusOptions.ACTIVE,
 	};
 
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
+	templateId?: string;
 
 	constructor(
 		private stagesBuilderService: StagesBuilderService,
@@ -40,23 +44,29 @@ export class StagesBuilderListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.loadStages();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.activatedRoute.paramMap.subscribe((param: ParamMap) => {
+				// read selected filter or search query from url if exist
+				const queryParams = this.activatedRoute.snapshot.queryParams;
+				this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
+				this.templateId = param.get('templateId') || '';
+
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.loadStages();
+			});
+		});
 	}
 
 	initRoles(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE);
-	}
-
-	submitSearch({ query, filter }: any): void {
-		this.searchQuery.name = query;
-		this.searchQuery.status = filter;
-		this.loadStages();
 	}
 
 	loadStages(): void {
@@ -67,6 +77,7 @@ export class StagesBuilderListComponent implements OnInit {
 				status: this.searchQuery.status,
 				sort: 'order:asc',
 				limit: 4000,
+				template: this.templateId || '',
 			})
 			.subscribe(
 				(res: StagesList) => {
@@ -83,32 +94,32 @@ export class StagesBuilderListComponent implements OnInit {
 					}
 
 					this.list = res;
-					this.setPagination(res.page, res.totalDocs, res.limit);
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
 			);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadStages();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	createNew(): void {
-		this.router.navigate([`admin/stages-builder/create`]);
+		if (this.templateId) {
+			this.router.navigate([`admin/stages-builder/templates/update/${this.templateId}/create`]);
+		} else {
+			this.router.navigate([`admin/stages-builder/create`]);
+		}
 	}
 
 	onEdit(item: Stage): void {
-		this.router.navigate([`admin/stages-builder/update/${item._id}`]);
+		if (!this.templateId) {
+			this.router.navigate([`admin/stages-builder/update/${item._id}`]);
+		} else {
+			this.router.navigate([`admin/stages-builder/templates/update/${item._id}/update/${this.templateId}`]);
+		}
 	}
 
 	onDragStart(item: any): void {

@@ -7,8 +7,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
+
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { ActivatedRoute } from '@angular/router';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -32,6 +35,7 @@ export class AllJobsV2Component implements OnInit {
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
 	) {}
@@ -40,8 +44,9 @@ export class AllJobsV2Component implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
 		});
-		this.activatedRoute.queryParams.subscribe(_ => {
-			this.getJobsList(1);
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobsList(this.paginationService.pagination.page);
 		});
 	}
 
@@ -56,20 +61,24 @@ export class AllJobsV2Component implements OnInit {
 			this.searchData = data;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.jobPosts = this.filtersV2Service.formatElasticHits(data.hits);
-			this.filtersV2Service.setPagination(
-				this.filtersV2Service.pagination?.page,
+			this.paginationService.setPagination(
+				this.paginationService.pagination?.page,
 				data?.hits?.total?.value,
-				this.filtersV2Service.pagination.pageSize,
+				this.paginationService.pagination.pageSize,
 			);
+			scrollTo();
 		});
 	}
 
 	changePage(page: number): void {
-		this.filtersV2Service.changePage(page);
-		this.getJobsList(page);
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
 	}
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getJobsList(1);
+		}
 	}
 }

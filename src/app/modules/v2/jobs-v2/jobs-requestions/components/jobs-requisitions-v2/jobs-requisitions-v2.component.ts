@@ -5,13 +5,13 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
@@ -22,6 +22,9 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -56,6 +59,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsRequestionsSchema = jobsRequisitionsSchema;
 	type = JOBS_TABS.JOB_REQUISITIONS;
+	queryParams: any;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -64,6 +68,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
@@ -77,7 +82,16 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
 		this.checkPermissions();
-		this.activatedRoute.queryParams.subscribe(_ => {
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.queryParams = this.activatedRoute.snapshot.queryParams;
+			this.selectedOrgStructId = this.queryParams?.org;
+			this.received =
+				this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT || !this.queryParams?.requisitionType
+					? false
+					: true;
+			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadPosts();
 		});
 		this.getWebsiteSettings();
@@ -93,13 +107,17 @@ export class JobsRequisitionsV2Component implements OnInit {
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.RECEIVED);
+				this.form.controls.jobRequisitionType.setValue(
+					this.queryParams?.requisitionType || JOB_POST_GENERAL.RECEIVED,
+				);
 			});
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
 		} else {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.SENT);
+				this.form.controls.jobRequisitionType.setValue(
+					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
+				);
 			});
 			this.received = false;
 		}
@@ -120,6 +138,9 @@ export class JobsRequisitionsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadPosts();
+		}
 	}
 
 	initRoles(): void {
@@ -150,11 +171,13 @@ export class JobsRequisitionsV2Component implements OnInit {
 					value: value.name,
 				};
 			}),
+			value: this.selectedOrgStructId || '',
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
 		this.ref.detectChanges();
 	}
 
@@ -162,6 +185,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
+			requested: true,
 		};
 		if (!this.received) {
 			this.params = {
@@ -178,7 +202,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
-				page: this.filtersV2Service.pagination.page,
+				page: this.paginationService.pagination.page,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
 			.subscribe((data: any) => {
@@ -188,11 +212,12 @@ export class JobsRequisitionsV2Component implements OnInit {
 				if (this.selectAllJobs) {
 					this.setAllSelected();
 				}
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.paginationService.pagination.pageSize,
 				);
+				scrollTo();
 			});
 	}
 
@@ -204,37 +229,32 @@ export class JobsRequisitionsV2Component implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.filtersV2Service.changePage(event);
-		this.loadPosts();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 
 	orgStructureChange(event: any): void {
 		this.params = [];
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
-			this.loadPosts();
-			return;
+		} else {
+			this.selectedOrgStructId = event.id;
 		}
-		this.selectedOrgStructId = event.id;
-		this.loadPosts();
+		this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
 	}
 
 	resetFormData(): void {
 		this.params = [];
-		this.filtersV2Service.pagination.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.selectAllJobs = false;
 	}
 
 	jobRequisitionTypeChange(event: any): void {
 		this.params = [];
 		this.received = false;
-		if (event.id === 'sent') {
-			this.loadPosts();
-		}
+		this.filtersV2Service.submitSearch({ key: 'requisitionType', value: event.id });
 		if (event.id === 'received') {
 			this.received = true;
-			// get received jobs
-			this.loadPosts();
 		}
 	}
 

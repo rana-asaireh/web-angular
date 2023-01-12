@@ -1,12 +1,12 @@
 <div class="w-100 h-100">
 	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ title | translate }}
+			{{ headerTitle | translate }}
 		</h2>
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"> </hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="searchQuery.status"> </hyr-search-bar>
 			<hyr-button
 				*ngIf="canCreate"
 				type="button"
@@ -40,9 +40,9 @@
 		<hyr-pagination
 			*ngIf="list.docs && list.totalDocs"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="5"
 		></hyr-pagination>

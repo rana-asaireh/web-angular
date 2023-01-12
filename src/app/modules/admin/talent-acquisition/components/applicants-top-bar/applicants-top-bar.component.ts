@@ -11,6 +11,8 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -22,6 +24,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	@Input() jobId = '';
@@ -74,20 +78,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		placeholder: 'talent_acquisition.sort_applicants_by',
-		options: [
-			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
-			{ _id: 'matching_score', option: this.translate.instant('talent_acquisition.matching_score') },
-			{
-				_id: 'years_of_experience',
-				option: this.translate.instant('talent_acquisition.years_of_experience'),
-			},
-			{
-				_id: 'expected_monthly_salary:desc',
-				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
-			},
-			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
-			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
-		],
+		options: [],
 		config: {
 			hideTopLabel: true,
 			classes: 'w-100',
@@ -111,6 +102,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initRoles();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.sortApplicantsByList.answer = [params.get('sortApplicantsBy') || ''];
+			this.sortBy = params.get('sortApplicantsBy') || '';
+			this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
+			this.initCriteriasFormList();
+		});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -119,6 +116,34 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
 		}
+	}
+
+	initCriteriasFormList(): void {
+		const options = [
+			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
+			...(this.websiteSettings.matching_score_enabled
+				? [
+						{
+							_id: 'matching_score',
+							option: this.translate.instant('talent_acquisition.matching_score'),
+						},
+				  ]
+				: []),
+			{
+				_id: 'years_of_experience',
+				option: this.translate.instant('talent_acquisition.years_of_experience'),
+			},
+			{
+				_id: 'expected_monthly_salary:desc',
+				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
+			},
+			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
+			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
+		];
+		this.sortApplicantsByList = {
+			...this.sortApplicantsByList,
+			options,
+		};
 	}
 
 	updateScoringCriteria(): void {
@@ -207,7 +232,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	sortApplicantsBy($event: any): void {
 		this.sortBy = $event.event.id;
-		this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		this.filtersV2Service.submitSearch({ key: 'sortApplicantsBy', value: this.sortBy });
 	}
 
 	sortTypeChanged($event: any): void {

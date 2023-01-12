@@ -22,8 +22,7 @@ import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 
 export interface JobSeeker {
-	updatedAt: Date;
-	createdAt: Date;
+	updated_at: Date;
 	complete_step: number;
 	completed: boolean;
 	total_rating: number;
@@ -104,6 +103,14 @@ export interface JobSeeker {
 	uploaded_by: UploadedBy;
 }
 
+export interface UploadedByAgency {
+	at: string;
+	from: string;
+	is_internal: boolean;
+	name: string;
+	user: string;
+}
+
 export interface DocumentDetailRequested {
 	by: string;
 	at: number;
@@ -155,6 +162,7 @@ export interface Stage2 {
 export interface ApprovedByJobSeeker {
 	approved: number;
 	shared_at: Date;
+	joining_date: Date;
 }
 
 export interface JobOffer {
@@ -165,6 +173,7 @@ export interface JobOffer {
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
 	active_offer: boolean;
+	stage: string;
 }
 
 export interface Applicant {
@@ -179,8 +188,8 @@ export interface Applicant {
 	stages?: Stage2[];
 	shared: any[];
 	shared_with?: { agency: string; name: string; shared_stage: string; at: Date };
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	job_offers?: JobOffer[];
 	__v: number;
 	by?: any[];
@@ -198,6 +207,10 @@ export interface Applicant {
 	rating_count: number;
 	documents_count: number;
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
+	org_structure?: string;
+	recruiter?: string[];
+	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
+	uploaded_by_agency?: UploadedByAgency;
 }
 
 export interface UploadedBy {

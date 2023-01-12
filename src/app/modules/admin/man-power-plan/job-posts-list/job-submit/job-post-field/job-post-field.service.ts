@@ -28,6 +28,7 @@ export class JobPostFieldService {
 	];
 	public dropdownFields = [
 		'jobType',
+		'contractPeriod',
 		'countryOfTheJob',
 		'cityOfTheJob',
 		'sector',
@@ -58,6 +59,8 @@ export class JobPostFieldService {
 		'criteriaAgeGroup',
 		'criteriaEducationLevel',
 		'criteriaJobseekerRegistrationForm',
+		'criteriaSector',
+		'criteriaFunctionArea',
 	];
 	// TODO: make sure they render correctly after getting Ihab
 	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag', 'visibleToJobseeker'];

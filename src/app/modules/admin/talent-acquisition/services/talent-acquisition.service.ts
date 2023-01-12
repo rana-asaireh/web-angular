@@ -19,7 +19,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -28,6 +28,9 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -53,6 +56,8 @@ export class TalentAcquisitionService {
 		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
+		private modalService: NgbModal,
+		private toastService: ToastService,
 	) {}
 
 	/**
@@ -544,6 +549,12 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	downloadProcessLogs(payload: DownloadProcessLogs[]): Observable<{ file_key: string }> {
+		return this.http.post<{ file_key: string }>(apiPaths.admin.talentAcquisition.downloadProcessLogs, {
+			process_log: payload,
+		});
+	}
+
 	getApplicantAnalysis(jobId: string): Observable<any> {
 		const otherBars = [
 			this.MORE_ANALYSIS.REVIEWED_STAGES,
@@ -664,12 +675,10 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getSharedApplications(options: any): Observable<SharedApplicationsList> {
-		return this.http.get<SharedApplicationsList>(
-			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${
-				options?.page || '1'
-			}&sort=updatedAt:-1,_id:1`,
-		);
+	getSharedApplications(params: any = {}): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(`${apiPaths.admin.talentAcquisition.sharedJobApplications}`, {
+			params,
+		});
 	}
 
 	/**
@@ -768,6 +777,13 @@ export class TalentAcquisitionService {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportApplications, { params });
 	}
 
+	shareInterviewWithApprovers(id: string): Observable<InterviewGETModel> {
+		return this.http.put<InterviewGETModel>(
+			apiPaths.admin.talentAcquisition.shareInterviewWithApprovers.replace('{id}', id),
+			{},
+		);
+	}
+
 	acceptRejectInterview(
 		id: string,
 		data: { status: number; reason: string; approver?: string },
@@ -776,5 +792,20 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),
 			data,
 		);
+	}
+
+	openApplicantDocumentsService(documents: ApplicantDocument[]): void {
+		if (documents?.length) {
+			const modal = this.modalService.open(ApplicationDocumentsModalComponent);
+			modal.componentInstance.documents = documents;
+			modal.result.then(() => {}).catch(() => {});
+		} else {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
+				{
+					classname: 'bg-danger text-light',
+				},
+			);
+		}
 	}
 }

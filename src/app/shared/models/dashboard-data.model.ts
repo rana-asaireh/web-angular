@@ -1,3 +1,6 @@
+import { JobSeeker } from './applicant';
+import { Translation } from './translations.model';
+
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -27,18 +30,21 @@ export interface Total {
 	active_count: number;
 	expired_count: number;
 	on_hold_count: number;
+	cancelled_count: number;
 }
 
 export interface Hired {
 	active_count: number;
 	expired_count: number;
 	on_hold_count: number;
+	cancelled_count: number;
 }
 
 export interface NonHired {
 	active_count: number;
 	expired_count: number;
 	on_hold_count: number;
+	cancelled_count: number;
 }
 
 export interface JobAnalysis {
@@ -56,6 +62,7 @@ export interface AnalysisItemValue {
 
 export interface AnalysisItem {
 	name: string;
+	translations: Translation;
 	values: AnalysisItemValue[];
 }
 
@@ -86,4 +93,45 @@ export interface DashboardDataModel {
 	avg_cost_per_hire: number | string;
 	percentages: AnalysisItem[];
 	search: Search;
+	total_number_of_successful: number;
+	total_number_of_balance: number;
+	total_number_of_sourcing: number;
+	total_number_of_transfer: number;
+}
+
+export interface StageCount {
+	_id: string;
+	name: string;
+	translations: Translation;
+	count: number;
+}
+
+export interface ApplicationDetails {
+	jobseeker: JobSeeker;
+	gender: Translation;
+	nationality: Translation;
+	highest_education: Translation;
+	job_title: string;
+}
+
+export interface ApplicationDetailsList {
+	docs: ApplicationDetails[];
+	page: number;
+	totalDocs: number;
+	limit: number;
+}
+
+export interface DashboardTableColumn {
+	header: string;
+	key: string;
+}
+
+export interface DashboardTableRow {
+	[key: string]: string | number | DashboardTableButton;
+}
+
+export interface DashboardTableButton {
+	isButton: boolean;
+	icon: string;
+	clicked: () => void;
 }

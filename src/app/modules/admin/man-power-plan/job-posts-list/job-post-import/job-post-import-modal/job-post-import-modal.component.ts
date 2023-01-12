@@ -14,6 +14,8 @@ import * as Excel from 'exceljs';
 import { BULK_UPLOAD_SHEET_NAME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { BULK_JOB_POST_IMPORT_TYPE } from '@shared/constants/jobs';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-post-import-modal',
@@ -47,6 +49,9 @@ export class JobPostImportModalComponent implements OnInit {
 	bulkJobPosts!: FileUpload;
 	jobsList: any[] = [];
 	errorsList: any[] = [];
+	websiteSettings!: WebsiteSettings;
+	loading = false;
+	progress = 0;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -55,11 +60,19 @@ export class JobPostImportModalComponent implements OnInit {
 		private jobPostImportService: JobPostImportService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.setBulkJobPostsInput();
+		this.loadWebsiteSettings();
 		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkJobPosts]);
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
+		});
 	}
 
 	setBulkJobPostsInput(): void {
@@ -99,6 +112,7 @@ export class JobPostImportModalComponent implements OnInit {
 	}
 
 	validateJobPostsFile(file: File): Observable<boolean> {
+		this.loading = true;
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
@@ -113,7 +127,8 @@ export class JobPostImportModalComponent implements OnInit {
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							try {
-								const rowObject = this.jobPostImportService.parseRow(row, header);
+								const rowObject = this.jobPostImportService.parseRow(row, header, this.websiteSettings);
+								this.progress = index;
 								rows.push(rowObject);
 							} catch (e: any) {
 								this.toastService.show(
@@ -123,6 +138,7 @@ export class JobPostImportModalComponent implements OnInit {
 										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
+								this.loading = false;
 							}
 						} else {
 							header = row;
@@ -130,6 +146,11 @@ export class JobPostImportModalComponent implements OnInit {
 					});
 					if (rows.length) {
 						this.jobsList = rows;
+					}
+					if (this.progress === sheet.rowCount) {
+						setTimeout(() => {
+							this.loading = false;
+						}, 1000);
 					}
 				});
 			}

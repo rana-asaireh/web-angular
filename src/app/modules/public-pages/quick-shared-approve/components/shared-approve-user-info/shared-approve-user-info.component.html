@@ -1,12 +1,29 @@
 <div class="row">
 	<div class="d-flex col-md-12 mb-4 justify-content-between">
 		<h3 class="fs-18">{{ 'talent_acquisition.candidate_information' | translate }}</h3>
-		<hyr-button
-			classes="btn-primary"
-			type="button"
-			(clicked)="navigateToUserDetailsPage()"
-			label="talent_acquisition.view_candidate_details"
-		></hyr-button>
+		<div class="d-flex">
+			<hyr-button
+				classes="btn-primary mr-2"
+				type="button"
+				(clicked)="navigateToUserDetailsPage()"
+				label="talent_acquisition.view_candidate_details"
+			></hyr-button>
+			<hyr-button
+				classes="btn-primary mr-2"
+				type="button"
+				label="talent_acquisition.view_evaluation_forms"
+				(click)="viewEvaluationForms()"
+				*ngIf="interviews?.length"
+			>
+			</hyr-button>
+			<hyr-button
+				classes="btn-primary"
+				type="button"
+				label="talent_acquisition.view_uploaded_documents"
+				(click)="viewUploadedDocuments()"
+				*ngIf="documents?.length"
+			></hyr-button>
+		</div>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.full_name">
 		<label for="candidateName" class="form-label text-headings">{{
@@ -23,7 +40,7 @@
 			type="text"
 			class="form-control"
 			id="candidateNationality"
-			[value]="jobSeeker.nationality.job_post"
+			[value]="jobSeeker.nationality?.translations?.[currentUserLanguage]?.job_seeker"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseekerAge">
@@ -38,7 +55,7 @@
 			class="form-control"
 			id="candidateGender"
 			placeholder="Enter"
-			[value]="jobSeeker.gender.job_post"
+			[value]="jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_seeker ? jobSeeker?.gender?.translations?.[currentUserLanguage]?.job_seeker : jobSeeker?.gender?.job_seeker"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.highest_education">
@@ -48,7 +65,7 @@
 			type="text"
 			class="form-control"
 			id="candidateEmail"
-			[value]="jobSeeker.highest_education.job_post"
+			[value]="jobSeeker?.highest_education?.translations?.[currentUserLanguage]?.job_post ? jobSeeker?.highest_education?.translations?.[currentUserLanguage]?.job_post : jobSeeker?.highest_education?.job_post"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.education_information[0]?.field_of_study">
@@ -58,7 +75,7 @@
 			type="text"
 			class="form-control"
 			id="candidateEducation"
-			[value]="jobSeeker.education_information[0]?.field_of_study?.job_seeker"
+			[value]="jobSeeker.education_information[0]?.field_of_study?.translations?.[currentUserLanguage]?.job_seeker ? jobSeeker.education_information[0]?.field_of_study?.translations?.[currentUserLanguage]?.job_seeker : jobSeeker.education_information[0]?.field_of_study?.job_seeker"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.education_information[0]?.grade">
