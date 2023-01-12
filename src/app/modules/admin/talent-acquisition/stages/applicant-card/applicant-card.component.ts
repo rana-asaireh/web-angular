@@ -129,11 +129,16 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 	concatenateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
-		const tags = $event?.tags?.map((tag: any) => {
-			return {
-				name: tag.label,
-			};
-		});
+		if ($event.tags.length) {
+			$event.tags = $event.tags.map((tag: any) => {
+				if (typeof tag === 'string') {
+					return { name: tag };
+				}
+				return {
+					name: tag?.label,
+				};
+			});
+		}
 
 		const oldTags = this.applicantData.jobseeker?.tags?.map((tag: Tag) => {
 			return {
@@ -141,7 +146,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			};
 		});
 
-		const newTags = tags ? [...tags] : [];
+		const newTags = $event.tags ? [...$event.tags] : [];
 		this.submitTags([...oldTags, ...newTags]);
 	}
 
