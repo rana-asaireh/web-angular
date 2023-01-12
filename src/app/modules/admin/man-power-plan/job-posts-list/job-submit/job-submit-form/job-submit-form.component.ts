@@ -1461,8 +1461,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.jobPost) {
-			const jobType = this.jobPost.extra_details.job_type;
-			if (jobType.job_seeker?.includes('Contract')) {
+			const jobType = this.jobPost.extra_details?.job_type;
+			if (jobType?.job_seeker?.includes('Contract')) {
 				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
