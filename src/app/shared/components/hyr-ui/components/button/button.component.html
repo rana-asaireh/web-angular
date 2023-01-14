@@ -8,9 +8,11 @@
 		disabled ? 'disabled' : '',
 		curve ? 'curve' : '',
 		icon && !label ? 'icon-button' : '',
-		blockOn !== 'none' ? 'w-' + blockOn + '-100' : ''
+		blockOn !== 'none' ? 'w-' + blockOn + '-100' : '',
+		isCenter ? 'justify-content-center' : '',
+
 	]"
-	class="d-flex align-items-center justify-content-center btn"
+	class="d-flex align-items-center text-capitalize btn"
 	[disabled]="disabled"
 >
 	<hyr-primary-spinner
@@ -19,7 +21,7 @@
 		size="spinner-xs"
 	></hyr-primary-spinner>
 	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="isIconBold"></i>
-	<span *ngIf="label">
+	<span *ngIf="label" [ngClass]="[isFontBold ? 'font-weight-bold' : '']">
 		<span [ngClass]="hideLabelOn" [class.ml-1]="icon">{{ label | translate }}</span>
 	</span>
 </button>

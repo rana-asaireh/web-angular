@@ -602,6 +602,13 @@
         "days_later":" بعد   {{days}}  يوم/ايام",
         "hr_and_min_later":"بعد {{hrs}} ساعة/ات و {{mins}} دقيقة/دقائق",
         "hr_later":"بعد {{hrs}} ساعة/ساعات",
-        "min_later":"بعد {{mins}} دقيقة/دقائق"
+        "min_later":"بعد {{mins}} دقيقة/دقائق",
+        "posted_on": "تم النشر في",
+        "view_details":"مشاهدة التفاصيل",
+        "share_offer_with_candidate_message":"هل انت متاكد من مشاركة هاد العرض مع المرشح",  
+        "offer_preview":"معاينة العرض",
+        "approvers_status":"حالة المعتمدين",
+        "last_approved_by":"الموافقة الأخيرة تمت من قبل",
+        "rejected_by":"تم الرفض من قبل "
     }
 }

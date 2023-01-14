@@ -28,7 +28,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	isSuperAdmin = false;
 	formGroup = new FormGroup({});
 	OfferStatus = OFFER_STATUS;
-	param = { page: 1, status: 2 };
+	param = { page: 1 };
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		public modalService: NgbModal,
@@ -102,7 +102,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	reset(): void {
-		this.param = { page: 1, status: 2 };
+		this.param = { page: 1 };
 		this.getSharedOffersList(this.param);
 	}
 

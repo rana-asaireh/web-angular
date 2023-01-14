@@ -1,10 +1,20 @@
 <hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
 <div *ngIf="sharedOffersList">
-	<div class="d-flex flex-wrap">
-		<hyr-shared-search-filters (queryChanges)="changeQuery($event)" (resetFilter)="reset()">
-		</hyr-shared-search-filters>
+	<div class="d-flex flex-column">
+		<!-- <hyr-shared-search-filters (queryChanges)="changeQuery($event)" (resetFilter)="reset()">
+		</hyr-shared-search-filters> -->
+		<!-- <hyr-offcanvas-wrapper [offcanvasSchema]="offcanvasSchema" (offcanvasClicked)="(false)" [isCanvasOpen]="false">
+	<ng-template #itemTemplate>
+		<hyr-search-schema-builder
+			[searchData]="searchData"
+			[withDynamicFilter]="false"
+			[searchSchema]="agenciesSchema"
+			(resetSearch)="reset($event)"
+			[websiteSettings]="websiteSettings"
+		></hyr-search-schema-builder>
+	</ng-template>
+</hyr-offcanvas-wrapper> -->
 		<hyr-shared-offer-action-item
-			class="flex-grow-1"
 			[sharedOffers]="sharedOffers"
 			[websiteSettings]="websiteSettings"
 			(viewMoreClicked)="viewMoreClicked($event)"
@@ -13,7 +23,7 @@
 		></hyr-shared-offer-action-item>
 	</div>
 
-	<div class="w-100 p-1">
+	<div class="w-100">
 		<hyr-pagination
 			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
 			(valueChange)="changePage($event)"

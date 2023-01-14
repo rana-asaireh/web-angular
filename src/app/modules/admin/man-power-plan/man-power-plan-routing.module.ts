@@ -27,7 +27,14 @@ const routes: Routes = [
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
 			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
 			{ path: 'shared-profiles', component: SharedApplicationsListComponent },
-			{ path: 'shared-offers', component: SharedOfferActionsListComponent },
+			{
+				path: 'shared-offers',
+				component: SharedOfferActionsListComponent,
+				children: [
+					{ path: 'offer-requisitions', component: SharedOfferActionsListComponent },
+					{ path: 'with-candidates', component: SharedOfferActionsListComponent },
+				],
+			},
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
 		],
 	},

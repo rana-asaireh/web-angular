@@ -11,6 +11,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
+import { Router } from '@angular/router';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
+import { OfferLetter } from '@shared/models/offer-letter';
+import { JobApproversModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
+import { OFFER_STATUS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-shared-offer-action-item',
@@ -40,17 +46,54 @@ export class SharedOfferActionItemComponent implements OnInit {
 	canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
 	page = 1;
+	recruiters!: string[];
+	hiringMangers!: string[];
+	applicantAvatar = '';
 
+	OFFER_STATUS = OFFER_STATUS;
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private router: Router,
+		private offerLetterService: OfferLetterService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadPermissions();
+	}
+
+	isStatusRejected(sharedOffersItem: SharedOffersModel): boolean {
+		return (
+			sharedOffersItem.approved_by_jobseeker?.approved === OFFER_STATUS.REJECTED ||
+			sharedOffersItem.approved_by_approvers === OFFER_STATUS.REJECTED
+		);
+	}
+
+	isStatusApproved(sharedOffersItem: SharedOffersModel): boolean {
+		return (
+			sharedOffersItem.approved_by_jobseeker?.approved === OFFER_STATUS.ACCEPTED &&
+			sharedOffersItem.approved_by_approvers === OFFER_STATUS.ACCEPTED
+		);
+	}
+
+	isStatusPending(sharedOffersItem: SharedOffersModel): boolean {
+		return (
+			(sharedOffersItem.approved_by_jobseeker?.approved === OFFER_STATUS.PENDING ||
+				sharedOffersItem.approved_by_approvers === OFFER_STATUS.PENDING) &&
+			!this.isCanAcceptRejectOffer(sharedOffersItem)
+		);
+	}
+
+	isCanAcceptRejectOffer(sharedOffersItem: SharedOffersModel): boolean {
+		return (
+			(sharedOffersItem?.current_approver && sharedOffersItem.current_approver?.includes(this.currentUserId)) ||
+			(this.isSuperAdmin &&
+				sharedOffersItem.approved_by_approvers !== OFFER_STATUS.ACCEPTED &&
+				sharedOffersItem.approved_by_approvers !== OFFER_STATUS.REJECTED)
+		);
 	}
 
 	loadPermissions(): void {
@@ -144,8 +187,39 @@ export class SharedOfferActionItemComponent implements OnInit {
 		return offerStage?.at;
 	}
 
-	viewMore(): void {
-		this.page++;
-		this.viewMoreClicked.emit({ offer: this.sharedOffers, page: this.page });
+	viewJobDetails(jobId: string): void {
+		this.router.navigateByUrl(`/jobs/details/${jobId}`);
+	}
+	viewProfile(userId: string): void {
+		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
+	}
+
+	openApproversModal(job_post: any): void {
+		const modalReference = this.modalService.open(JobApproversModalComponent);
+		modalReference.componentInstance.jobPost = job_post;
+		modalReference.componentInstance.showApproversComponent = true;
+	}
+
+	openOfferLetterModal(offerLetterID: string): void {
+		this.offerLetterService.getItem(offerLetterID).subscribe(
+			(offerLetterItemDetails: OfferLetter) => {
+				const modalReference = this.modalService.open(ModalComponent, { size: 'lg' });
+				modalReference.componentInstance.header = this.translateService.instant(
+					'talent_acquisition.offer_preview',
+				);
+				modalReference.componentInstance.body = offerLetterItemDetails.content;
+			},
+			() => {},
+		);
+	}
+
+	openReasonMessageModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
+		modalReference.componentInstance.modalSchema = {
+			title: this.translateService.instant('talent_acquisition.reason'),
+			isSubmitButtonShown: false,
+		};
+		modalReference.componentInstance.body =
+			'You Offering a Remuneration Package That Is very high from the market value';
 	}
 }

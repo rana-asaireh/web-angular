@@ -113,13 +113,13 @@
 				></hyr-button>
 			</div>
 		</div>
-		<hyr-shared-buttons
+		<hyr-shared-offer-actions-modal
 			class="d-flex flex-wrap mt-2 col-12 p-0 py-2 border-top"
 			[jobPost]="application.job_post"
 			[jobApplication]="application"
 			[jobSeeker]="application.jobseeker"
 			[isSharedProfile]="true"
 			[canViewEvaluationForms]="!!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted)"
-		></hyr-shared-buttons>
+		></hyr-shared-offer-actions-modal>
 	</div>
 </div>

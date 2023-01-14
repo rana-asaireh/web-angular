@@ -31,11 +31,7 @@ export class ReasonInputModalComponent implements OnInit {
 	@Input() enableNotifyCandidate = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = {
-		title: this.config.labels.modalTitle,
-		submitLabel: this.config.labels.confirmButtonLabel,
-		isCloseButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
 	alertTemplate?: AlertTemplate;
@@ -59,6 +55,12 @@ export class ReasonInputModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title: 'talent_acquisition.reason' || this.config.labels.modalTitle,
+			submitLabel: this.config.labels.confirmButtonLabel,
+			isCloseButtonShown: true,
+		};
+
 		this.comment = new TextArea({
 			key: 'comment',
 			label: this.config.labels.textAreaLabel,
