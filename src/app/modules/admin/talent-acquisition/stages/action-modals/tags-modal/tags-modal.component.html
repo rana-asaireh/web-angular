@@ -1,10 +1,11 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitTags.emit(formGroup.value)">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitTags.emit(formGroup.value)"
+	(closeButtonClicked)="onClose()"
+>
 	<ng-template #itemTemplate>
-		<form [formGroup]="formGroup">
+		<form [formGroup]="formGroup" class="mb-5">
 			<hyr-form-input [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
 		</form>
-		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
-		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

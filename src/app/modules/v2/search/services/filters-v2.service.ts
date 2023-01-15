@@ -11,7 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { SelectedCategory } from '@shared/models/tag.model';
+import { SelectedFilterTag } from '@shared/models/tag.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Injectable({
@@ -28,8 +28,8 @@ export class FiltersV2Service {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
-	generatedSelectedCategories$ = new BehaviorSubject({} as { [key in string]: SelectedCategory });
-	generatedSelectedCategoriesObservable = this.generatedSelectedCategories$.asObservable();
+	private generatedSelectedTags$ = new BehaviorSubject([] as SelectedFilterTag[]);
+	generatedSelectedTagsObservable = this.generatedSelectedTags$.asObservable();
 
 	constructor(
 		private http: HttpClient,
@@ -38,118 +38,76 @@ export class FiltersV2Service {
 		private paginationService: PaginationService,
 	) {}
 
-	updateSelectedCategories(selectedCategories: SelectedCategory[]): void {
-		const categories = this.generatedSelectedCategories$.getValue();
-		selectedCategories.forEach(selectedCategory => {
-			if (selectedCategory.value === '') {
-				delete categories[selectedCategory.key];
-			} else {
-				categories[selectedCategory.key] = selectedCategory;
-			}
-		});
-		this.generatedSelectedCategories$.next({
-			...categories,
-		});
-	}
-
-	generateSelectedCategories(params: any, searchData: ElasticResponse): void {
+	generateSelectedTags({ params, searchData }: { params: any; searchData: ElasticResponse }): void {
 		const paramsKeys = Object.keys(params);
 		const aggregation = searchData?.aggregations;
-		const formattedCategories: { [key in string]: SelectedCategory } = {};
+		let formattedTags: SelectedFilterTag[] = [];
 
-		const handleBucketsHelper = (category: string, buckets: any) => {
-			return buckets.reduce(
-				(acc: SelectedCategory, bucket: any) => {
-					return {
-						key: category,
-						value: [...(acc.value as string[]), bucket.key],
-						tags: [
-							...acc.tags,
-							{
-								id: bucket.key,
-								label: category,
-								value: bucket.value.buckets[0].key,
-							},
-						],
-					};
-				},
-				{ key: '', tags: [], value: [] } as SelectedCategory,
-			);
+		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
+			const tags = buckets.map((bucket: any) => {
+				return {
+					key,
+					label: bucket.value.buckets[0].key,
+					id: bucket.key,
+				};
+			});
+
+			formattedTags = [...tags, ...formattedTags];
 		};
 
-		paramsKeys.forEach((category: string) => {
-			if (category === 'page') {
+		paramsKeys.forEach((key: string) => {
+			if (key === 'page' || params[key].length < 1) {
 				return;
 			}
-			let formattedCategory;
-			if (aggregation[category]) {
-				if (aggregation[category].buckets) {
-					formattedCategory = handleBucketsHelper(category, aggregation[category]?.buckets);
-				} else if (aggregation[category].value && aggregation[category].value.buckets) {
-					formattedCategory = handleBucketsHelper(category, aggregation[category]?.value.buckets);
+			if (aggregation[key]) {
+				if (aggregation[key].buckets) {
+					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
+				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
+					handleBucketsHelper({ key, buckets: aggregation[key]?.value.buckets });
 				} else {
-					if (!aggregation[category].buckets && aggregation[category].value instanceof Object) {
-						formattedCategory = handleBucketsHelper(category, aggregation[category].buckets.value);
-					} else if (aggregation[category].value && !aggregation[category].buckets) {
-						formattedCategory = {
-							key: category,
-							tags: [
-								{
-									label: category,
-									id: aggregation[category].value,
-									value: aggregation[category].value,
-								},
-							],
-							value: aggregation[category].value,
-						};
-					}
+					formattedTags.push({
+						key,
+						label: aggregation[key].value,
+						id: aggregation[key].value,
+					});
 				}
 			} else {
-				if (Array.isArray(params[category])) {
-					formattedCategory = params[category].reduce(
-						(acc: SelectedCategory, value: string) => {
-							return {
-								key: category,
-								value: [...(acc.value as string[]), value],
-								tags: [
-									...acc.tags,
-									{
-										id: value,
-										label: value,
-									},
-								],
-							};
-						},
-						{ key: '', tags: [], value: [] } as SelectedCategory,
-					);
+				if (Array.isArray(params[key])) {
+					const tags = params[key].map((value: string) => {
+						return {
+							key,
+							label: value,
+							id: value,
+						};
+					});
+					formattedTags = [...tags, formattedTags];
 				} else {
-					formattedCategory = {
-						key: category,
-						tags: [{ label: category, id: params[category], value: params[category] }],
-						value: params[category],
-					};
+					formattedTags.push({
+						key,
+						label: params[key],
+						id: params[key],
+					});
 				}
 			}
-
-			formattedCategories[category] = formattedCategory;
 		});
-		this.generatedSelectedCategories$.next(formattedCategories);
+		this.generatedSelectedTags$.next(formattedTags);
 	}
 
-	cancelSelectedFilterTags(tag: { categoryKey: string; id: string }): void {
-		const category = this.generatedSelectedCategories$.getValue()[tag.categoryKey];
-		const value = Array.isArray(category.value) ? category.value.filter(id => id !== tag.id) : null;
-		this.generatedSelectedCategories$.next({
-			...this.generatedSelectedCategories$.getValue(),
-			[tag.categoryKey]: {
-				...category,
-				value,
-				tags: category.tags.filter((tagItem: any) => tagItem.id !== tag.id),
-			},
-		});
-		this.submitSearch({
-			key: tag.categoryKey,
-			value,
+	cancelSelectedFilterTags(tag: { key: string; id: string }): void {
+		const params = { ...this.route.snapshot.queryParams };
+		let value = params[tag.key];
+		if (Array.isArray(value)) {
+			value = value.filter(id => id !== tag.id);
+			params[tag.key] = value;
+		} else {
+			delete params[tag.key];
+		}
+
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: { ...params },
+			skipLocationChange: false,
+			replaceUrl: false,
 		});
 	}
 
@@ -311,7 +269,7 @@ export class FiltersV2Service {
 		this.latestActiveFilter = '';
 		this.paginationService.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
-		this.generatedSelectedCategories$.next({});
+		this.generatedSelectedTags$.next([]);
 	}
 
 	setSearchInputValue(): string {

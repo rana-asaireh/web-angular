@@ -47,25 +47,15 @@
 		<div class="col-12 no-gutters">
 			<ng-container *ngIf="candidates?.docs?.length">
 				<div class="col-12 d-flex flex-column row-gap-2 no-gutters">
-					<hyr-candidate-search-item-v2
+					<hyr-candidate-card
 						*ngFor="let candidate of candidates?.docs"
 						[profile]="candidate"
 						[currency]="currency"
 						[websiteSettings]="websiteSettings"
 						[isCandidateSearch]="isCandidateSearch"
 						(movedToInternalDatabase)="searchSubmitted.emit()"
-					>
-					</hyr-candidate-search-item-v2>
+					></hyr-candidate-card>
 				</div>
-
-				<!-- <hyr-candidate-card
-					*ngFor="let candidate of candidates?.docs"
-					[profile]="candidate"
-					[currency]="currency"
-					[websiteSettings]="websiteSettings"
-					[isCandidateSearch]="isCandidateSearch"
-					(movedToInternalDatabase)="searchSubmitted.emit()"
-				></hyr-candidate-card> -->
 
 				<div
 					class="row justify-content-between"

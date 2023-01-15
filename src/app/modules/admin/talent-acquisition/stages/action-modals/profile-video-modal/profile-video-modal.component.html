@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
 		<div class="wrapper">
 			<video class="w-100" [src]="video" controls *ngIf="video"></video>
@@ -10,9 +10,5 @@
 				<span class="fs-14 text-color mt-2">{{ 'job_seeker.no_profile_video_uploaded' | translate }}</span>
 			</div>
 		</div>
-
-		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.cancel"></hyr-button>
-		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

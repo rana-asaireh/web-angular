@@ -110,6 +110,7 @@
         "add_tags": "Add Tags",
         "show_history": "Show History",
         "create_new_folder": "Create New Folder",
+        "add_new_folder":"Add New Folder",
         "folder_name": "Folder Name",
         "save": "Save",
         "no_folder_was_selected": "No folder was selected",
@@ -619,7 +620,8 @@
         "days_later":"{{days}} Days Later",
         "hr_and_min_later":"{{hrs}} Hr and {{mins}} Min Later",
         "hr_later":"{{hrs}} Hour Later",
-        "min_later":"{{mins}} Min Later"
+        "min_later":"{{mins}} Min Later",
+        "enter_your_comments":"Enter Your Comments"
         
     }
 }

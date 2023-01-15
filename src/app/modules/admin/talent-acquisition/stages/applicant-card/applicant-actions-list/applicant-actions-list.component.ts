@@ -347,6 +347,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		action.type !== 'custom' ? this.showModal(action) : action?.action?.();
+		console.log(action);
 	}
 
 	showModal(action: any): void {
@@ -356,7 +357,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			}
 		}
 		this.activeModalAction = action.action;
-		const modalSize = action.size || 'lg';
+		const modalSize = action.size || 'md';
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -405,6 +406,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showConfirmModal(actionName: string, message: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
+		modal.componentInstance.modalSchema = {
+			title: 'Move',
+			submitLabel: 'others.yes',
+			closeLabel: 'others.no',
+		};
+
 		modal.result
 			.then(result => {
 				if (result) {
@@ -513,9 +520,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	getAllFolders(page?: number): Observable<any> {
-		const pageToSend = page ? page : 1;
-		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).pipe(
+	getAllFolders(): Observable<any> {
+		return this.talentAcquisitionService.getFolders().pipe(
 			map(data => {
 				this.folderList = data;
 				return this.folderList;
@@ -575,7 +581,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				},
 			);
 		});
-		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
+		this.getAllFolders().subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();
 	}
 
@@ -584,7 +590,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_deleted_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			this.getAllFolders(1).subscribe(() => {}); // reload folders after deletion
+			this.getAllFolders().subscribe(() => {}); // reload folders after deletion
 		});
 	}
 
@@ -593,16 +599,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			this.getAllFolders(1).subscribe(() => {}); // reload folders after update
+			this.getAllFolders().subscribe(() => {}); // reload folders after update
 		});
 	}
 
-	folderPageChanged(event: any): void {
-		this.getAllFolders(event).subscribe(() => {});
-	}
-
 	closeFolderModal(): void {
-		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
+		this.getAllFolders().subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();
 	}
 

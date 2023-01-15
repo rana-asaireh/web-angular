@@ -8,13 +8,7 @@ export interface Tag {
 }
 
 export interface SelectedFilterTag {
+	key: string;
 	label: string;
 	id: string;
-	value?: string;
 }
-
-export type SelectedCategory = {
-	key: string;
-	tags: SelectedFilterTag[];
-	value: string[] | string | null;
-};

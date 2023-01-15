@@ -1,11 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Folder, FoldersList } from '@shared/models/folder.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Pagination } from '@shared/models/pagination.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -13,13 +11,10 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './add-to-folder-modal.component.html',
 	styleUrls: ['./add-to-folder-modal.component.scss'],
 })
-export class AddToFolderModalComponent implements OnInit, OnChanges {
-	constructor(private inputsGeneratorService: InputsGeneratorService, private modalService: NgbModal) {}
-
+export class AddToFolderModalComponent implements OnInit {
 	@Input() applicantId = '';
 	@Input() folderList!: FoldersList;
 	@ViewChild('createNewFolderModal') createNewFolderModal: any;
-
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() createFolder = new EventEmitter<any>();
@@ -29,13 +24,10 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.add_to_folder',
 		submitLabel: 'talent_acquisition.move',
-		isCloseButtonShown: false,
 	};
 	modalSchema2: ModalWrapper = {
 		title: 'talent_acquisition.folder',
-		isCloseButtonShown: false,
 	};
-	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
 	folderToEditId = '';
 	showNoSelectedFolderMsg = false;
@@ -48,27 +40,10 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	});
 	createNewFolderModalReference: NgbModalRef | null = null;
 
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.folderList) {
-			this.setPagination(this.folderList.page || 0, this.folderList.totalDocs || 0, this.folderList.limit || 0);
-		}
-	}
+	constructor(private inputsGeneratorService: InputsGeneratorService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.pageChanged.emit(this.pagination.page);
 	}
 
 	openCreateNewFolder(): void {
@@ -100,5 +75,9 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 			return;
 		}
 		this.addToFolder.emit({ applicantId: this.applicantId, folderId: this.selectedFolderId });
+	}
+
+	onClose(): void {
+		this.closeModal.emit();
 	}
 }

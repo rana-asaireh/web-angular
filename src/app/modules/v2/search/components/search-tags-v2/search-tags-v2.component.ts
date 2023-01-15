@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { SelectedCategory } from '@shared/models/tag.model';
+import { SelectedFilterTag } from '@shared/models/tag.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -11,27 +11,24 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 })
 export class SearchTagsV2Component implements OnInit, OnChanges {
 	@Input() searchData!: ElasticResponse;
-	params: any;
-	selectedCategories!: SelectedCategory[];
+	selectedTags!: SelectedFilterTag[];
 	constructor(public filtersV2Service: FiltersV2Service, public route: ActivatedRoute) {}
 
-	ngOnInit(): void {
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {
 		this.route.queryParams.subscribe(params => {
-			this.params = params;
-		});
+			if (params && this.searchData) {
+				this.filtersV2Service.generateSelectedTags({ params, searchData: this.searchData });
+			}
 
-		if (this.params && this.searchData) {
-			this.filtersV2Service.generateSelectedCategories(this.params, this.searchData);
-		}
-
-		this.filtersV2Service.generatedSelectedCategoriesObservable.subscribe(data => {
-			this.selectedCategories = Object.values(data);
+			this.filtersV2Service.generatedSelectedTagsObservable.subscribe(data => {
+				this.selectedTags = data;
+			});
 		});
 	}
 
-	ngOnChanges(): void {}
-
-	onCancel(tag: { categoryKey: string; id: string }): void {
+	onCancel(tag: { key: string; id: string }): void {
 		this.filtersV2Service.cancelSelectedFilterTags(tag);
 	}
 }

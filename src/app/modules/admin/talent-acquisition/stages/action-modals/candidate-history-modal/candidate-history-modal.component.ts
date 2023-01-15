@@ -20,8 +20,6 @@ export class CandidateHistoryModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.candidate_history',
 		isSubmitButtonShown: false,
-		isCloseButtonShown: false,
-		type: 'info',
 	};
 
 	ngOnInit(): void {

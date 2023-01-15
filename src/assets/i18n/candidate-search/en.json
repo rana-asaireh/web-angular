@@ -33,6 +33,9 @@
         "current_project": "Current Project",
         "last_project": "Last Project",
         "sector": "Sector",
-        "recommendation": "Recommendation"
+        "recommendation": "Recommendation",
+        "Shortlist_Against_Job":"Shortlist Against a Job",
+        "enter":"Enter"
+
     }
 }
