@@ -32,14 +32,17 @@ export class TimePickerComponent implements OnInit {
 			config: {},
 		};
 	}
+
 	ngOnInit(): void {
+		this.setTimeModelValue();
+	}
+
+	setTimeModelValue() {
 		if (this.input.config && this.input.config.defaultEmpty) {
 			this.timeModel = null;
-		}
-		if (this.input.value) {
+		} else if (this.input.value) {
 			this.timeModel = this.input.value;
-		}
-		if (this.form?.controls[this.input.key].value) {
+		} else if (this.form?.controls[this.input.key].value) {
 			this.timeModel = this.form?.controls[this.input.key].value;
 		}
 	}
