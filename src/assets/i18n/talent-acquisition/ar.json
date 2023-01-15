@@ -1,6 +1,7 @@
 {
     "talent_acquisition": {
         "approval_status": "حالة القبول",
+        "interview_suggested_date":"الموعد المقترح للمقابلة",
         "joining_date_changed": "تاريخ الانضمام تغير من",
         "is_set": "تم تعيينه",
         "candidate_information": "معلومات المرشح",

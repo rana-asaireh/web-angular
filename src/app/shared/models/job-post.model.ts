@@ -124,6 +124,7 @@ export interface JobPost {
 }
 
 export interface JobPostField {
+	isHidden?: boolean;
 	label?: string;
 	dependentFormKey?: string;
 	key?: string;
@@ -162,8 +163,8 @@ export interface OrgStructureUnit {
 	name: string;
 	level: Level;
 	created_by: string;
-	createdAt?: string;
-	updatedAt?: string;
+	created_at?: string;
+	updated_at?: string;
 	parent?: string;
 	translations: any;
 }
@@ -274,6 +275,7 @@ export interface ExtraDetailsPopulated {
 	similar_job_titles?: string[];
 	similar_majors?: string[];
 	contract_type: DropdownItem;
+	contract_period?: DropdownItem;
 }
 
 export interface PreferablePopulated {
@@ -366,4 +368,9 @@ export interface JobPosts {
 	pagingCounter?: number;
 	hasPrevPage?: boolean;
 	hasNextPage?: boolean;
+}
+
+export interface ExcelOrgStructureAdminsUnit {
+	unit_id: string;
+	admins: string[];
 }

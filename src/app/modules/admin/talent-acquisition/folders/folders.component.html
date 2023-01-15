@@ -6,7 +6,7 @@
 				icon="ri-add-circle-fill"
 				size="btn-lg"
 				blockOn="lg"
-				(clicked)="openCreateNewFolder()"
+				(clicked)="createUpdateFolder()"
 				*ngIf="canCreate"
 			>
 			</hyr-button>
@@ -36,7 +36,7 @@
 							type="btn-outline-dark"
 							icon="ri-pencil-fill"
 							size="btn-sm"
-							(clicked)="renameFolder(folder)"
+							(clicked)="createUpdateFolder(folder)"
 							*ngIf="canDelete"
 						></hyr-button>
 						<hyr-button
@@ -99,19 +99,3 @@
 		[maxSize]="5"
 	></hyr-pagination>
 </div>
-<ng-template #createNewFolderModal>
-	<hyr-modal-wrapper
-		[modalSchema]="modalSchema"
-		(submitClicked)="onSubmitNewFolder()"
-		(closeButtonClicked)="closeCreateNewFolderPopup()"
-	>
-		<ng-template #itemTemplate>
-			<form [formGroup]="form">
-				<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
-			</form>
-			<ng-template #buttonsTemplate>
-				<hyr-button label="talent_acquisition.cancel" (clicked)="closeCreateNewFolderPopup()"> </hyr-button>
-			</ng-template>
-		</ng-template>
-	</hyr-modal-wrapper>
-</ng-template>

@@ -304,8 +304,11 @@ export class StageFormComponent implements OnInit {
 		if (this.form?.valid) {
 			const payload = {
 				stage: {
-					name: this.form.value.name,
-					translations: { EN: { name: this.form.value.name }, AR: { name: this.form.value.translationName } },
+					name: this.form.value.name.trim(),
+					translations: {
+						EN: { name: this.form.value.name.trim() },
+						AR: { name: this.form.value.translationName.trim() },
+					},
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: false,
@@ -345,8 +348,11 @@ export class StageFormComponent implements OnInit {
 		if (this.form?.valid) {
 			const payload = {
 				stage: {
-					name: this.form.value.name,
-					translations: { EN: { name: this.form.value.name }, AR: { name: this.form.value.translationName } },
+					name: this.form.value.name.trim(),
+					translations: {
+						EN: { name: this.form.value.name.trim() },
+						AR: { name: this.form.value.translationName.trim() },
+					},
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: false,

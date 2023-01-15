@@ -40,8 +40,6 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	getProcessLogs(applicationId: string): void {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
-			console.log(this.logs);
-
 			this.logs.stages.reverse();
 		});
 	}

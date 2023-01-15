@@ -143,6 +143,7 @@ export class CreatePopupComponent implements OnInit {
 		const extraValue = {};
 		this.extraFields?.forEach((field: DynamicInput) => {
 			extraValue[field.key] = field.value;
+			field.answer = [field.value];
 		});
 		this.ref.detectChanges();
 		this.form.patchValue(extraValue);

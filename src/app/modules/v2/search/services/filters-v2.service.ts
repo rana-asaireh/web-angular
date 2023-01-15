@@ -219,8 +219,10 @@ export class FiltersV2Service {
 
 	deleteQueryParameterFromCurrentRoute(filterName: string): void {
 		const params = { ...this.route.snapshot.queryParams };
-		delete params?.[filterName];
-		this.router.navigate([], { queryParams: params });
+		if (params?.[filterName]) {
+			delete params?.[filterName];
+			this.router.navigate([], { queryParams: params });
+		}
 	}
 
 	getInternalData(q: string): Observable<any> {

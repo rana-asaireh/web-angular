@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 })
 export class DropdownListComponent implements OnInit {
 	@Input() dropdownType = '';
-	@Input() title = '';
+	@Input() headerTitle = '';
 
 	list!: DropdownItems;
 	searchQuery: any = {

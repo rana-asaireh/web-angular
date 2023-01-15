@@ -7,7 +7,7 @@ export interface Level {
 	_id: string;
 	name: string;
 	order: number;
-	createdAt?: string;
+	created_at?: string;
 	org_structure: string;
 	index?: number;
 }
@@ -19,7 +19,7 @@ export interface OrgStructure {
 	levels: Level[];
 	final_approvers: FinalApprovers[];
 	created_by?: string;
-	createdAt?: string;
+	created_at?: string;
 	logo?: string;
 }
 export interface OrgStructureDocs {
@@ -54,7 +54,7 @@ export interface HiringManager {
 	name: string;
 	levels: Level[];
 	created_by?: string;
-	createdAt?: string;
+	created_at?: string;
 	upstringdAt?: string;
 	__v?: number;
 }
@@ -69,8 +69,8 @@ export interface Unit {
 	_id?: string;
 	deleted?: boolean;
 	created_by?: string;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 	__v?: number;
 	number_of_children?: number;
 	translations: Translation;
