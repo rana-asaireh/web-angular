@@ -10,7 +10,7 @@
 				{{ item.count }}
 			</label>
 			<label class="mx-3 fs-14 text-primary">
-				{{ (item.label | translate) || item._id }}
+				{{ item._id[currentUserLanguage] }}
 			</label>
 		</div>
 		<hyr-no-results-found

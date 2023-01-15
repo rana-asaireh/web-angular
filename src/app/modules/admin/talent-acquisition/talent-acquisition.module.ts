@@ -95,6 +95,7 @@ import { ApplicationDocumentsListComponent } from './application-page/applicatio
 import { SharedOfferActionItemComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-action-item/shared-offer-action-item.component';
 import { SharedButtonsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-buttons/shared-buttons.component';
 import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
+import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -117,6 +118,7 @@ const declarations = [
 	CandidateCardComponent,
 	JobApplicantLookingStatusComponent,
 	FoldersComponent,
+	FolderModalComponent,
 	ApplicantMainInfoComponent,
 	CandidateHistoryModalComponent,
 	CandidateHistoryItemComponent,

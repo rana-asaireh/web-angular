@@ -3,8 +3,8 @@ export interface ServiceProvider {
 	name: string;
 	required_fields: any;
 	service_provider_group: string;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 	enabled?: boolean;
 }
 

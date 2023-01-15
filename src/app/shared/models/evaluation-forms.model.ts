@@ -55,8 +55,8 @@ export interface EvaluationFormGetModel {
 	name: string;
 	categories: Category[];
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	comment?: string;
 	evaluation_marking_criteria: EvaluationMarkingCriterion[];
 	recommendation_options: RecommendationOption[];

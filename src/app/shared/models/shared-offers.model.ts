@@ -23,8 +23,8 @@ export interface SharedOffersModel {
 	created_by: WithFullName;
 	offer_file: string;
 	routing_doc_file: string;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	current_approver: string[];
 	job_post: JobPost;
 	job_seeker: JobSeeker;

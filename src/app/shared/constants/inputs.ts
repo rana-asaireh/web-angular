@@ -114,6 +114,7 @@ export enum DROPDOWN_VALUES {
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
 	JOBTYPE = 'jobType',
+	COTRACT_PERIOD = 'contractPeriod',
 	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
 	MINIMUM_EDUCATION = 'minimumEducation',
@@ -136,6 +137,7 @@ export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
 	{ _id: 'day', option: 'settings.reminders.day/s' },
 	{ _id: 'month', option: 'settings.reminders.month/s' },
+	{ _id: 'year', option: 'settings.reminders.year/s' },
 ];
 export const LIMIT_10 = 10;
 export const LIMIT_50 = 50;

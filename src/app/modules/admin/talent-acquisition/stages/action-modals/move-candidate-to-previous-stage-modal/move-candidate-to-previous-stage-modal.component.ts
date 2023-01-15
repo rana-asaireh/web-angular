@@ -20,11 +20,11 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
+	@Input() previousStage!: Stage;
 	@Output() closeModal = new EventEmitter<any>();
 	modalHeader = '';
 	modalBody = '';
 	warningMessage = '';
-	previousStage!: Stage;
 	isLoading = false;
 	modalSchema: ModalWrapper = {
 		title: this.modalHeader,
@@ -43,19 +43,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getPreviousStage();
 		this.getModalData();
-	}
-
-	getPreviousStage(): void {
-		let currentStageIndex = -1;
-		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		if (this.applicantData) {
-			currentStageIndex = this.jobDetails.stages_clone.findIndex(
-				stage => stage._id === this.applicantData.current_stage.stage._id,
-			);
-			this.previousStage = this.jobDetails.stages_clone[currentStageIndex - 1];
-		}
 	}
 
 	canMoveCandidate(): boolean {
@@ -66,11 +54,12 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	}
 
 	getModalData(): void {
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
-			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
-			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage].name || this.previousStage.name,
+			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
 		});
 		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');
 	}

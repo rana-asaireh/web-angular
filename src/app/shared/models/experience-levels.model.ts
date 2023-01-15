@@ -10,8 +10,8 @@ export interface ExperienceLevel {
 	order?: number;
 	type?: string;
 	__v?: number;
-	createdAt: string;
-	updatedAt: string;
+	created_at: string;
+	updated_at: string;
 	experience_from?: number;
 	experience_to?: number;
 	translations?: Translation;

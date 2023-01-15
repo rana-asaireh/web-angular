@@ -2,7 +2,10 @@
 	class="d-flex justify-content-between list-card align-items-center px-3 rounded w-100"
 	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
 >
-	<div class="d-flex content-max-width">
+	<div class="d-flex content-max-width" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
+		<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
+			<img [src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))" [alt]="iconPath" />
+		</div>
 		<div class="label-max-width" [innerHTML]="label"></div>
 		<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
 			- {{ 'settings.theme.active' | translate }}
