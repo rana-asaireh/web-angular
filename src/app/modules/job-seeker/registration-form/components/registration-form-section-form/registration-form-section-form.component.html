@@ -361,10 +361,10 @@
 											"
 											(uploadStarted)="uploadStarted.emit()"
 											(uploadEnded)="uploadEnded.emit()"
-											[ngClass]="{ 'col-11 col-md-8 px-0 px-md-2': subIndexCard === 1 }"
+											[ngClass]="{ 'col-11 col-md-10 px-0 px-md-2': subIndexCard === 1 }"
 										></hyr-dynamic-input-painter>
 									</ng-container>
-									<div class="delete-btn col-1 col-md-4 p-0" *ngIf="subIndexCard === 1">
+									<div class="delete-btn col-1 col-md-2 p-0" *ngIf="subIndexCard === 1">
 										<hyr-button
 											[curve]="true"
 											size="btn-sm"

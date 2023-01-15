@@ -24,6 +24,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
 import { environment } from 'src/environments/environment';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -43,13 +44,13 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	environment = environment;
 	uploadedFile: any;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
-
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private sanitizer: DomSanitizer,
 	) {
 		this.input = {
 			value: '',
@@ -157,5 +158,10 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		this.uploadService.loadFile(this.fileName).subscribe((data: any) => {
 			downloadFileUsingBlob(this.fileName, data);
 		});
+	}
+
+	sanitizeURL(blob: Blob): SafeResourceUrl {
+		const imageUrl = URL.createObjectURL(blob);
+		return this.sanitizer.bypassSecurityTrustResourceUrl(imageUrl);
 	}
 }

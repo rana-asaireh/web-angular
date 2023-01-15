@@ -9,6 +9,7 @@
 			[canShowSearch]="true"
 			(resetSearch)="reset($event)"
 			(filterClicked)="isFilterShown = true"
+			filterTerm="term"
 		></hyr-search-input>
 		<div *ngIf="candidates" class="text-headings mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>

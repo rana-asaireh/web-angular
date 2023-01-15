@@ -3,6 +3,7 @@
 		<hyr-search-input
 			[canShowFilter]="canShowFilter"
 			[canShowSearch]="canShowSearch"
+			[filterTerm]="filterTerm"
 			(resetSearch)="resetSearch.emit($event)"
 			(filterClicked)="filterClicked.emit()"
 			[functionProvided]="functionProvided"

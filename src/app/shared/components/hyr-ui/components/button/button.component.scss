@@ -100,6 +100,32 @@ $types: primary, success, danger, warning, dark, gold;
 		}
 	}
 }
+
+.btn-link,
+.btn-link:active,
+.btn-link:active:focus,
+.btn-link:not(:disabled):not(.disabled):active {
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+	&:hover:not(.disabled) {
+		box-shadow: none;
+	}
+}
+.btn-link-danger,
+.btn-link-danger:active,
+.btn-link-danger:active:focus,
+.btn-link-danger:not(:disabled):not(.disabled):active {
+	color: $danger;
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+	&:hover:not(.disabled) {
+		box-shadow: none;
+		text-decoration: underline;
+	}
+}
+
 .btn-danger-light {
 	background-color: $danger-color-light !important;
 }
