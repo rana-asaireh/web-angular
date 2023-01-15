@@ -226,7 +226,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
-				icon: 'visibility',
+				icon: 'ri-eye-fill',
 				label: 'talent_acquisition.view_internal_database_fields',
 				type: 'custom',
 				action: () => {
@@ -239,7 +239,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
-				icon: 'edit',
+				icon: 'ri-pencil-fill',
 				label: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
@@ -347,7 +347,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		action.type !== 'custom' ? this.showModal(action) : action?.action?.();
-		console.log(action);
 	}
 
 	showModal(action: any): void {

@@ -44,13 +44,19 @@ export class FiltersV2Service {
 		let formattedTags: SelectedFilterTag[] = [];
 
 		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
-			const tags = buckets.map((bucket: any) => {
-				return {
-					key,
-					label: bucket.value.buckets[0].key,
-					id: bucket.key,
-				};
-			});
+			const tags = buckets.reduce((acc: SelectedFilterTag[], bucket: any) => {
+				if (params[key].includes(bucket.key)) {
+					return [
+						{
+							key,
+							label: bucket.value.buckets[0].key,
+							id: bucket.key,
+						},
+						...acc,
+					];
+				}
+				return acc;
+			}, [] as SelectedFilterTag[]);
 
 			formattedTags = [...tags, ...formattedTags];
 		};

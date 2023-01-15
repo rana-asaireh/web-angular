@@ -49,8 +49,8 @@ export class CandidateCardComponent implements OnInit {
 		'profile_video',
 		'show_applicant_history',
 		'apply_applicant',
-		// 'view_internal_database_fields',
-		// 'edit_internal_database_fields',
+		'view_internal_database_fields',
+		'edit_internal_database_fields',
 		'move_to_internal_database',
 	];
 	profileImage!: any;
