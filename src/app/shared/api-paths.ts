@@ -410,11 +410,11 @@ export const apiPaths = {
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 		talentAcquisition: {
-			foldersList: `${environment.apiPath}/folders`,
+			foldersList: `${environment.apiPath}/folders?page={page}&limit={limit}`,
 			getFolder: `${environment.apiPath}/folders/{id}`,
 			foldersJobseekers: `${environment.apiPath}/folders/{id}/jobseekers`,
 			createFolder: `${environment.apiPath}/folders`,
-			deleteFolder: `${environment.apiPath}/folders/{id}`,
+			deleteFolder: `${environment.apiPath}/folders/{id}?_restore={restore}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
 			inviteCandidateToApply: `${environment.apiPath}/job-seeker/{job_seeker_id}/invite-to/{job_post_id}`,
