@@ -331,6 +331,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	limitedSessions: DynamicInput = {
+		key: 'limited_sessions',
+		label: 'technical_settings.limited_sessions',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -850,6 +862,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.add_job = websiteSettings.add_job;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.limited_sessions = websiteSettings.limited_sessions;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
 			this.performanceMeasurementEnabled = {
@@ -1062,6 +1075,7 @@ export class SettingsFormComponent implements OnInit {
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
+				limited_sessions: this.formGroup.value.limited_sessions,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
 				show_candidate_document: this.formGroup.value.show_candidate_document,
