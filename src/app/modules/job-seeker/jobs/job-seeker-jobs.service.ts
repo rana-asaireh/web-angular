@@ -10,6 +10,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { City } from '@shared/models/countries-and-cities.model';
 import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -183,5 +184,17 @@ export class JobSeekerJobsService {
 	 */
 	withdrawJobApplication(id: string): Observable<any> {
 		return this.http.delete(apiPaths.jobSeeker.withdrawJobApplication.replace('{id}', id));
+	}
+
+	updateJobSeekerJoiningDate(params: { joining_date: Date | undefined; offerId: string | '' }): Observable<any> {
+		return this.http
+			.put(apiPaths.jobSeeker.updateJobSeekerJoiningDate.replace('{id}', params.offerId), {
+				joining_date: yearMonthDay(params.joining_date),
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

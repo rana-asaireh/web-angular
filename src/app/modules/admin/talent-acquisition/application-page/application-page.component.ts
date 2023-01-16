@@ -110,21 +110,19 @@ export class ApplicationPageComponent implements OnInit {
 				if (cuurentStageClone) {
 					currentStageOrder = cuurentStageClone.order;
 				}
-				if (currentStageOrder !== STAGE_ORDER.JUNK) {
-					this.stages = data.stages_clone.map((stage: Stage) => {
-						if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {
-							if (
-								currentStageOrder >= stage.order &&
-								this.application.stages?.find(appStage => appStage.stage._id === stage._id)
-							) {
-								stage.clickable = true;
-							}
-						} else if (currentStageOrder >= stage.order) {
+				this.stages = data.stages_clone.map((stage: Stage) => {
+					if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {
+						if (
+							currentStageOrder >= stage.order &&
+							this.application.stages?.find(appStage => appStage.stage._id === stage._id)
+						) {
 							stage.clickable = true;
 						}
-						return stage;
-					});
-				}
+					} else if (currentStageOrder >= stage.order) {
+						stage.clickable = true;
+					}
+					return stage;
+				});
 			}
 			this.getHiringMgrString();
 			this.getRecruiterString();

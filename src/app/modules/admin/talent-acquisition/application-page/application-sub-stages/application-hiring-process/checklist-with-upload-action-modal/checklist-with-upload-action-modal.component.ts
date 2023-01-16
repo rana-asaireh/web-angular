@@ -4,6 +4,7 @@ import { Applicant } from '@shared/models/applicant';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ChecklistActionService } from '../checklist-with-upload-action-form/checklist-action.service';
 
 @Component({
@@ -18,10 +19,16 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
+	currentLanguage = '';
 
-	constructor(public activeModal: NgbActiveModal, private checklistActionService: ChecklistActionService) {}
+	constructor(
+		public activeModal: NgbActiveModal,
+		private checklistActionService: ChecklistActionService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}

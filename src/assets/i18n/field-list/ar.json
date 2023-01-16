@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "contract_periods":"مدة العقود",
+        "same_field_already_added": "الحقل مضاف مسبقا",
         "education_grading_system_range": "مستوى العلامات",
         "candidate_type": "نوع المرشح",
         "internal": "داخلي",
@@ -231,6 +233,14 @@
         "minimum_age_is":"العمر المسموح هو",
         "Preferred Currency": "العملة المفضلة",
         "contract_type":"نوع العقد",
+        "Please enter first name":"الرجاء إدخال الاسم الاول",
+        "Please enter middle name":"الرجاء إدخال اسم الاب",
+        "Please enter last name":"الرجاء إدخال الاسم الاخير",
+        "Please enter email":"الرجاء إدخال البريد الالكتروني",
+        "Please enter Date of Birth":"الرجاء إدخال تاريخ الميلاد",
+        "Please enter profile picture":"الرجاء إدخال الصورة الشخصية",
+        "Please enter profile video":"الرجاء إدخال فيديو الملف الشخصي",
+        "Country of issue": "بلد الاصدار",
         "default": "الوضع الإفتراضي",
         "remark": "ملاحظة",
         "job": "الوظيفة"

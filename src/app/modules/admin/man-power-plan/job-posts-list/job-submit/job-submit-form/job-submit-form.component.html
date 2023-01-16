@@ -237,7 +237,9 @@
 							<div
 								class="d-flex flex-column align-items-start"
 								[ngClass]="field.classes || field.groupClasses || ''"
-								*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
+								*ngIf="
+									!websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden
+								"
 							>
 								<hyr-job-post-field
 									[formGroup]="form"
@@ -423,6 +425,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
+						[editorConfig]="editorConfig"
 						[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
@@ -442,6 +445,7 @@
 			<div class="d-flex">
 				<div class="col-12 p-3">
 					<hyr-editor
+						[editorConfig]="editorConfig"
 						[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"

@@ -39,6 +39,7 @@
 					<span class="col-1 border-right text-center">{{ i + 1 }}</span>
 					<hyr-exportable-field-card
 						[field]="item"
+						[type]="type"
 						class="d-flex col-11 px-2"
 						[canReorder]="true"
 						(moveUp)="onMoveUp(item)"
@@ -100,6 +101,7 @@
 				>
 					<hyr-exportable-field-card
 						[field]="item"
+						[type]="type"
 						class="d-flex w-100 px-4"
 						[canReorder]="false"
 					></hyr-exportable-field-card>

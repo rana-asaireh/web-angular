@@ -236,7 +236,7 @@ export class ApplicationDetailService {
 	 */
 	sharedOffersList(params: any = {}): Observable<any> {
 		return this.http
-			.get<any>(`${apiPaths.admin.talentAcquisition.sharedOffersList}?sort=createdAt:-1`, { params })
+			.get<any>(`${apiPaths.admin.talentAcquisition.sharedOffersList}?sort=created_at:-1`, { params })
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -257,6 +257,9 @@ export class ApplicationDetailService {
 	}
 
 	onSiteCandidateSign(id: string, body: { signature_image: string; pad_signature: string }): Observable<JobOffer> {
+		if (body.signature_image) {
+			body.pad_signature = '';
+		}
 		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}
 }

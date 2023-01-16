@@ -70,6 +70,7 @@ export const apiPaths = {
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',
@@ -292,6 +293,14 @@ export const apiPaths = {
 				delete: environment.apiPath + '/contract-types/{id}?type={type}',
 				update: environment.apiPath + '/contract-types/{id}?type={type}',
 			},
+			contract_periods: {
+				list: environment.apiPath + '/contract-periods?type={type}',
+				get: environment.apiPath + '/contract-periods/{id}?type={type}',
+				find: environment.apiPath + '/contract-periods?type={type}',
+				create: environment.apiPath + '/contract-periods?type={type}',
+				delete: environment.apiPath + '/contract-periods/{id}?type={type}',
+				update: environment.apiPath + '/contract-periods/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -431,6 +440,7 @@ export const apiPaths = {
 			teamFeeds: `${environment.apiPath}/job-applications/{applicationId}/team-feeds`,
 			applicantProfile: `${environment.apiPath}/job-seeker/profile/{id}`,
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
+			downloadProcessLogs: `${environment.apiPath}/job-applications/application-process-logs-download`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
@@ -499,7 +509,8 @@ export const apiPaths = {
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
 			exportApplications: `${environment.apiPath}/job-post/export`,
-			getJobTitles: `${environment.apiPath}/job-post/job-title`,
+			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
+			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -623,6 +634,7 @@ export const apiPaths = {
 		},
 	},
 	jobSeeker: {
+		updateJobSeekerJoiningDate: `${environment.apiPath}/job-offer/{id}/update-joining-date`,
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
 		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
@@ -716,6 +728,9 @@ export const apiPaths = {
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
+		getStagesCount: `${environment.apiPath}/dashboard/stages-count`,
+		getJobDetails: `${environment.apiPath}/dashboard/job-post-details/{status}`,
+		getApplicationsDetails: `${environment.apiPath}/dashboard/job-applications-details`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
@@ -743,5 +758,9 @@ export const apiPaths = {
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,
 		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
+	},
+	auditLog: {
+		getAll: `${environment.apiPath}/audit`,
+		getById: `${environment.apiPath}/audit/{id}`,
 	},
 };

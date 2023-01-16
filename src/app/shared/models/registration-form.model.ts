@@ -27,6 +27,6 @@ export interface RegistrationForm {
 	steps: RegistrationFormStep[];
 	// TODO:: to update TranslationDropdownValue to general name
 	translations: Translation;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 }

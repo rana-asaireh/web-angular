@@ -4,12 +4,7 @@
 			{{ 'settings.stages_builder.stages_builder' | translate }}
 		</h2>
 		<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto align-items-center">
-			<hyr-search-bar
-				class="mr-1"
-				(formSubmitted)="submitSearch($event)"
-				[filter]="selectedFilter"
-				[hideFilter]="true"
-			></hyr-search-bar>
+			<hyr-search-bar class="mr-1" [filter]="selectedFilter" [hideFilter]="true"></hyr-search-bar>
 			<hyr-button
 				type="button"
 				classes="btn-primary"
@@ -70,9 +65,9 @@
 		<hyr-pagination
 			*ngIf="list.docs && list.totalDocs"
 			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="5"
 		></hyr-pagination>

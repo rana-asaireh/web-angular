@@ -93,7 +93,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
 			label: 'man_power_plan.cancel_job',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
 			icon: 'remove',
 			permission: ADMIN_ROLES.JOB_POST_CANCEL,
@@ -101,7 +101,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
 			label: 'man_power_plan.close_job',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
 			icon: 'close',
 			permission: ADMIN_ROLES.JOB_POST_CLOSE,
@@ -109,8 +109,9 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
 			label: 'man_power_plan.open_job',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
+			permission: ADMIN_ROLES.JOB_POST_OPEN,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
@@ -121,9 +122,10 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
 			label: 'man_power_plan.copy_job',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [],
 			confirmationLabel: 'man_power_plan.copy_job',
 			icon: 'content_copy',
+			permission: ADMIN_ROLES.JOB_POST_COPY,
 		},
 	];
 
@@ -320,11 +322,7 @@ export class JobPostListService {
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
-				return (
-					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
-				);
+				return action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB || action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
 			});
 		} else if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			// publish, cancel, put on hold, details
@@ -332,7 +330,6 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
@@ -342,7 +339,6 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
@@ -585,7 +581,11 @@ export class JobPostListService {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.jobPosting.exportApplications, { params });
 	}
 
-	getJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
-		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getJobTitles, { params });
+	getOfferJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
+		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getOfferJobTitles, { params });
+	}
+
+	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
+		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
 }

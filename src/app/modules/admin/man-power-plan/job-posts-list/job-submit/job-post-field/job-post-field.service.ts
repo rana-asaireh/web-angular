@@ -28,6 +28,7 @@ export class JobPostFieldService {
 	];
 	public dropdownFields = [
 		'jobType',
+		'contractPeriod',
 		'countryOfTheJob',
 		'cityOfTheJob',
 		'sector',

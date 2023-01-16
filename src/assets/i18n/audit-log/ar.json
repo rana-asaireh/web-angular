@@ -1,0 +1,24 @@
+{
+    "audit_log": {
+        "audit_log": "سجل التعديلات",
+        "date_and_time": "التاريخ والوقت",
+        "user_type": "نوع المستخدم",
+        "user_name": "اسم المستخدم",
+        "user_email": "User Email",
+        "ip_address": "عنوان بروتوكول الانترنت",
+        "action_type": "نوع الإجراء",
+        "module": "الوحدة",
+        "changes": "التعديلات",
+        "field": "الحقل",
+        "before": "قبل",
+        "after": "بعد",
+        "date_from": "من تاريخ",
+        "date_to": "إلى تاريخ",
+        "no_changes_found": "لم يتم العثور على تعديلات",
+        "UPDATE": "تعديل",
+        "CREATE": "إنشاء",
+        "DELETE": "حذف",
+        "RESTORE": "إستعادة",
+        "data_will_be_saved_for_three_months": "سيتم حفظ هذه المعلومات لمدة ثلاثة اشهر فقط"
+    }
+}

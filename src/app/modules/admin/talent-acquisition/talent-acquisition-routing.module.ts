@@ -23,7 +23,7 @@ const routes: Routes = [
 		canActivate: [SuggestedCandidatesGuard],
 	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
-	{ path: 'folders/:id', component: FoldersDetailsV2Component, canActivate: [FoldersListGuard] },
+	{ path: 'folders/folder/:id', component: FoldersDetailsV2Component, canActivate: [FoldersListGuard] },
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesV2Component },
 	{
