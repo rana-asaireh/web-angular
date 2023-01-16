@@ -331,6 +331,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	passwordLifeTime: DynamicInput = {
+		key: 'password_life_time',
+		label: 'technical_settings.password_life_time',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+		},
+	};
+
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -880,6 +891,8 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			formValue.password_life_time = websiteSettings?.password_life_time?.toString();
+			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString()];
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
@@ -1094,6 +1107,7 @@ export class SettingsFormComponent implements OnInit {
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
+				password_life_time: this.formGroup.value.password_life_time,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
