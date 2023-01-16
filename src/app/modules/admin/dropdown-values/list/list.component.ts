@@ -88,7 +88,7 @@ export class ListComponent implements OnInit, OnChanges {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { status: this.selectedFilter, name: queryParams?.query || '' };
+			this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadItems();

@@ -124,7 +124,6 @@ export const JOB_POST_GENERAL = {
 	TERM: 'term',
 	SENT: 'sent',
 	RECEIVED: 'received',
-	QUERY: 'query',
 };
 export const SHARED_ITEM_STATUS = {
 	REJECTED: 0,
