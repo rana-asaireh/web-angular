@@ -986,6 +986,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Date}',
 				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, LANGUAGE.EN),
 			},
+			{
+				name: '${Long_Date}',
+				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, LANGUAGE.EN),
+			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
@@ -1045,6 +1049,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					  ),
 			},
 			{
+				name: '${Long_Joining_Date}',
+				value: this.application.job_post?.extra_details?.immediately
+					? this.translateService.instant('settings.offer_settings.immediately')
+					: formattedDate.transform(
+							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
+							'MMMM-d-y',
+							undefined,
+							LANGUAGE.EN,
+					  ),
+			},
+			{
 				name: '${The_City_Of_Work}',
 				value: this.application.job_post?.extra_details?.job_city
 					?.map((jobCity: City) => jobCity.job_post)
@@ -1098,6 +1113,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Candidate_Date_Of_Birth}',
 				value: this.application?.jobseeker?.date_of_birth
 					? yearMonthDay(generateDateObject(this.application?.jobseeker?.date_of_birth))
+					: '',
+			},
+			{
+				name: '${Long_Candidate_Date_Of_Birth}',
+				value: this.application?.jobseeker?.date_of_birth
+					? formattedDate.transform(
+							yearMonthDay(new Date(this.application?.jobseeker?.date_of_birth)),
+							'MMMM-d-y',
+							undefined,
+							LANGUAGE.EN,
+					  )
 					: '',
 			},
 			{
