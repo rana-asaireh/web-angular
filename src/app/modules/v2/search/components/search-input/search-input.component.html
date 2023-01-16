@@ -13,13 +13,13 @@
 		</hyr-button>
 	</ng-container>
 	<hyr-button
+		*ngIf="canShowFilter"
 		label="fields_list.filter"
 		icon="ri-filter-line"
 		(clicked)="filterClicked.emit()"
 		size="btn-lg"
 		type="btn-secondary"
 		class="align-self-end ml-3"
-		*ngIf="canShowFilter"
 		hideLabelOn="xs-sm-d-none sm-md-d-none"
 	>
 	</hyr-button>

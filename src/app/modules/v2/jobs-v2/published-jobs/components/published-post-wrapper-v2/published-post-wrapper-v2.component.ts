@@ -30,7 +30,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsPublishedSchema = jobsPublishedSchema;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,

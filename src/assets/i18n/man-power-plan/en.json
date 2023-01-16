@@ -66,6 +66,7 @@
         "job_information": "Job Information",
         "job_description": "Job description",
         "job_requirements": "Job Requirements",
+        "required_skills":"Required Skills",
         "criteriaApplicantLocation": "Criteria Applicant Location",
         "criteriaAge": "Criteria Age",
         "criteriaApplicantCity": "Criteria Applicant City",
@@ -148,6 +149,7 @@
         "by_users": "By Users",
         "orgStructures": "Organization Structures",
         "job_posted_by": "Job Posted By",
+        "posted_by": "Posted By",
         "reason_for_rejection_title": "Reason For Rejection",
         "save": "Save",
         "immediately": "Immediately",
@@ -227,7 +229,7 @@
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
         "share": "Share",
-        "share_via_email": "Share via email",
+        "share_via_email": "Share via Email",
         "share_with_job_posting_services": "Share With Job Posting Services",
         "share_with_job_posting_services_confirmation": "Are you sure you want to share on this job posting service?",
         "select_job_posting_service_error_msg": "Please select the job posting services",
@@ -323,6 +325,10 @@
         "vacancies_filled":"Vacancies Filled",
         "vacancies_still_open":"Vacancies Still Open",
         "stage_template": "Stage Template",
+        "view_applicants":"View Applicants",
+        "no_of_applicants":"No. Of Applicants",
+        "no_hiring_manager_for_job": "There are no hiring managers for this job",
+        "no_ recruiter_for_job": "There are no recruiters for this job",
         "recruiter(s)":"Recruiter(s)",
         "hiring_manager(s)":"Hiring Manager(s)",
         "relates_to":"Relates to",
@@ -330,8 +336,8 @@
         "posted_on":"Posted on",
         "application_ratio":"Application Ratio",
         "vacancies_stats":"Vacancies Stats",
-        "jobs_Stats":"Jobs Stats"
-
+        "jobs_Stats":"Jobs Stats",
+        "date_closed_new":"Date Closed"
 
     }
 }

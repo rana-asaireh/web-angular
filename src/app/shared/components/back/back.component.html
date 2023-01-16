@@ -1,7 +1,7 @@
-<hyr-button *ngIf="!isArrow" label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
-<i
-	class="cursor-pointer"
-	[ngClass]="currentLang === 'AR' ? 'ri-arrow-right-line' : 'ri-arrow-left-line'"
-	*ngIf="isArrow"
-	(click)="goBack()"
-></i>
+<hyr-button
+	type="btn-outline-dark"
+	size="btn-md"
+	[icon]="currentLang === 'AR' ? 'ri-arrow-right-line' : 'ri-arrow-left-line'"
+	(clicked)="goBack()"
+>
+</hyr-button>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { apiPaths } from '../../api-paths';
 
@@ -10,9 +10,9 @@ import { apiPaths } from '../../api-paths';
 export class LogoComponent implements OnInit {
 	@Input() clickable: boolean | string = true;
 	@Input() logoUrl? = '';
-	@Output() failedToLoadImage = new EventEmitter();
+	failedToLoadImage = false;
 	logoName = '';
-	logoFullPath: any;
+	logoFullPath: any = undefined;
 	constructor(private themeService: ThemeService) {}
 
 	ngOnInit(): void {

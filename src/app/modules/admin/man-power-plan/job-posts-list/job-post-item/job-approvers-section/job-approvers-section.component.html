@@ -4,7 +4,7 @@
 	</div>
 	<hyr-job-post-approvers
 		[jobPost]="jobPost"
-		[isModal]="isModal"
+		[alignment]="alignment"
 		[approvers]="jobPost.basic_details.approvers"
 	></hyr-job-post-approvers>
 </div>
@@ -20,7 +20,7 @@
 		<hyr-job-post-approvers
 			[jobPost]="jobPost"
 			[approvers]="jobPost.basic_details.final_approvers"
-			[isModal]="isModal"
+			[alignment]="alignment"
 			[showStepper]="false"
 		></hyr-job-post-approvers>
 	</div>

@@ -64,7 +64,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	queryParams: any;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
 	constructor(

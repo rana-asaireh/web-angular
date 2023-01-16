@@ -41,7 +41,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.query || '';
+			this.query = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllLayouts(this.paginationService.pagination.page);

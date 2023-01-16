@@ -4,6 +4,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Approver } from '@shared/models/approver.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -12,8 +13,8 @@ import { Approver } from '@shared/models/approver.model';
 })
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: Approver[] | undefined;
-	@Input() jobPost!: JobPost;
-	@Input() isModal = false;
+	@Input() jobPost!: JobPost | JobPostGETModel;
+	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() showStepper = true;
 
 	constructor(public translateService: TranslateService) {}
@@ -43,6 +44,6 @@ export class JobPostApproversComponent implements OnInit {
 
 	displayApproverStatus(status: string): string {
 		const arr = status?.split(' - ');
-		return arr?.[1] || '';
+		return arr?.[1] || 'pending';
 	}
 }

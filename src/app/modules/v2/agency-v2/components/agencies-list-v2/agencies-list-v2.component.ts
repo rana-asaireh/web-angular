@@ -42,7 +42,7 @@ export class AgenciesListV2Component implements OnInit {
 	withDynamicFilter = false;
 	agenciesSchema = agenciesSchema;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 
 	constructor(
 		private translateService: TranslateService,

@@ -9,6 +9,7 @@ export type buttonType =
 	| 'btn-light'
 	| 'btn-dark'
 	| 'btn-link'
+	| 'btn-link-danger'
 	| 'btn-outline-primary'
 	| 'btn-outline-secondary'
 	| 'btn-outline-success'

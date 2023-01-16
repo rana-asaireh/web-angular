@@ -73,6 +73,7 @@
         "job_information": "معلومات الوظيفة",
         "job_description": "الوصف الوظيفي",
         "job_requirements": "متطلبات الوظيفة",
+        "required_skills": "المهارات المطلوبة",
         "criteriaApplicantLocation": "معيار مكان مقدم الطلب",
         "criteriaAge": "معيار عمر مقدم الطلب",
         "criteriaApplicantCity": "معيار مدينة مقدم الطلب",
@@ -155,6 +156,7 @@
         "by_users": "من قبل المستخدمين",
         "orgStructures": "الهياكل التنظيمية",
         "job_posted_by": "تم نشر الوظيفة بواسطة",
+        "posted_by":"تم النشر بواسطة",
         "reason_for_rejection_title": "سبب الرفض",
         "save": "حفظ",
         "immediately": "فورا",
@@ -268,6 +270,10 @@
         "vacancies_filled":"تم شغل الوظائف الشاغرة",
         "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
         "stage_template": "قالب المراحل",
+        "view_applicants":"عرض المتقدمين",
+        "no_of_applicants":"عدد المتقدمين",
+        "no_hiring_manager_for_job": "لا يوجد مدراء توظيف لهذه الوظيفة",
+        "no_ recruiter_for_job": "لا يوجد مسؤولين توظيف لهذه الوظيفة",
         "recruiter(s)":"مسؤول(ين) التوظيف",
         "hiring_manager(s)":"مدير(ي) التوظيف",
         "relates_to":"متعلقة في",
@@ -275,6 +281,7 @@
         "posted_on":"نشرت في",
         "application_ratio":"معدل النموذج",
         "vacancies_stats":"احصائيات الوظائف الشاغرة",
-        "jobs_Stats":"احصائيات الوظائف"
+        "jobs_Stats":"احصائيات الوظائف",
+        "date_closed_new":"اقفلت الوظيفة بتاريخ"
     }
 }

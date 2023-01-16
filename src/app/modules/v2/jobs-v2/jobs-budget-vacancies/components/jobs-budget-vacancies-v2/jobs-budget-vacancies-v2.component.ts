@@ -55,7 +55,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
 	constructor(

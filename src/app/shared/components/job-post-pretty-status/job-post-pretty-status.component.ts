@@ -10,7 +10,7 @@ import { ModalComponent } from '../modal/modal.component';
 	styleUrls: ['./job-post-pretty-status.component.scss'],
 })
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
-	@Input() status!: Status;
+	@Input() status?: Status;
 	@Input() reason?: string;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;

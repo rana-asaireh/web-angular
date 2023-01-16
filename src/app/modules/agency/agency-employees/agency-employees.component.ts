@@ -39,7 +39,7 @@ export class AgencyEmployeesComponent implements OnInit {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
-			this.searchQuery = { status: queryParams?.filter, query: queryParams?.query || '' };
+			this.searchQuery = { status: queryParams?.filter, query: queryParams?.term || '' };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadEmployees();

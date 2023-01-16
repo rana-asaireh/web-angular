@@ -1,13 +1,13 @@
 @import 'variables.scss';
 
-// .header-btn {
-// 	@media (min-width: $md) {
-// 		max-width: fit-content;
-// 	}
-// 	@media (max-width: $md) {
-// 		width: 100%;
-// 	}
-// }
+.header-btn {
+	@media (min-width: $md) {
+		max-width: fit-content;
+	}
+	@media (max-width: $md) {
+		width: 100%;
+	}
+}
 
 .img-sm {
 	height: 30px;

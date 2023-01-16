@@ -39,7 +39,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	agencySharedApplicationsSchema = agencySharedApplicationsSchema;
 	websiteSettings!: WebsiteSettings;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	constructor(
 		private location: Location,
 		public agencyService: AgencyService,

@@ -82,6 +82,9 @@ body {
 
 hyr-admin-layout {
 	.page-body-content {
-		background-color: $gray-100;
+		background-color: #f2f3f9;
 	}
+}
+.paragraph-container > * {
+	margin: 0 !important;
 }
