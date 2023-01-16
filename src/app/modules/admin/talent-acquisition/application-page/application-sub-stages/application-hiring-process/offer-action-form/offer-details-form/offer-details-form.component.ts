@@ -382,9 +382,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
+						this.isGenerateNewOfferDisabled = filterControlValidation;
 						this.calculateBenefits(filterQuery);
 					}
-					this.isGenerateNewOfferDisabled = !filterControlValidation;
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
@@ -409,6 +409,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// and to make replacement button disabled before benefit modal is open
+				this.isGenerateNewOfferDisabled = !event.control.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
