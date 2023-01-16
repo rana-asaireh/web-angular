@@ -180,7 +180,6 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 
 	formatExtraFields(): void {
 		this.extraFields = this.jobDetails?.job_extra_fields?.map(field => {
-			console.log(field);
 			field.values = field?.values?.map((value: any) => {
 				const currentValue = { value: '', comment: '' };
 				if (value?.option) {
@@ -197,9 +196,6 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 			if (field.type === this.inputBuilderTypes.UPLOAD) {
 				field.config = { ...field.config, hideTopLabel: true };
 			}
-			console.log(this.checkExtraFieldIfExists(field));
-			console.log(!this.websiteSettingsService.isHiddenField(field.label));
-			console.log(field.visible_to_jobseeker);
 			return field;
 		});
 		this.extraFields = this.extraFields?.filter(

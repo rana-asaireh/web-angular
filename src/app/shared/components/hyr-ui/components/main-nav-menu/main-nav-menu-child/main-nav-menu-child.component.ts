@@ -30,14 +30,6 @@ export class MainNavMenuChildComponent implements OnInit {
 	}
 
 	isActiveChild(child: MainNavChild): boolean {
-		return this.router.url.includes(child.link) /*  || this.thereIsActiveChild(child) */;
+		return this.router.url.includes(child.link);
 	}
-
-	/* 	thereIsActiveChild(child: LeftNavChild | LeftNavItem) {
-		if (this.isWithChildren(child as LeftNavChild)) {
-			return child.children?.some(subChild => subChild.active);
-		}
-		return false;
-	}
- */
 }

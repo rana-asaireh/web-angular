@@ -67,7 +67,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	}
 
 	handleMenuToggle(): void {
-		if (window.innerWidth <= 576) {
+		if (window.innerWidth <= 992) {
 			return this.toggleSlider();
 		}
 
