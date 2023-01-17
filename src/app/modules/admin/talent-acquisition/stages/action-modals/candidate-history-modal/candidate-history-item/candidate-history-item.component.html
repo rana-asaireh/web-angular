@@ -44,32 +44,32 @@
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
 						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
-							{{ comment.comment.join(' ') | translate }}
+							{{ comment.comment }}
 						</div>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
 						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
 						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
-							{{ comment.comment.join(' ') | translate }}
+							{{ comment.comment }}
 						</div>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
 						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
 						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
-							{{ comment.comment.join(' ') | translate }}
+							{{ comment.comment }}
 						</div>
 					</div>
 					<div *ngSwitchCase="'Shared'">
 						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
 						{{ stage.by | fullName }}
 						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
-							{{ comment.comment.join(' ') | translate }}
+							{{ comment.comment }}
 						</div>
 					</div>
 					<div *ngSwitchCase="'Junk'">
 						{{ 'talent_acquisition.candidate_has_been_sent_to_junk' | translate }}
 						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
-							{{ comment.comment.join(' ') | translate }}
+							{{ comment.comment }}
 						</div>
 					</div>
 					<div *ngSwitchDefault>
@@ -78,7 +78,7 @@
 						{{ 'talent_acquisition.by' | translate }}
 						{{ stage.by | fullName }}
 						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
-							{{ comment.comment.join(' ') | translate }}
+							{{ comment.comment }}
 						</div>
 					</div>
 				</div>

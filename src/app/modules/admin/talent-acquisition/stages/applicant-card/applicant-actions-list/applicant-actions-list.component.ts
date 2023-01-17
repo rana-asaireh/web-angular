@@ -335,7 +335,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	openActionsModal(): void {
 		const modalReference = this.modalService.open(ActionsSheetModalComponent);
-		modalReference.componentInstance.actionsList = this.actions;
+		modalReference.componentInstance.actionsList = this.actions.filter((action: any) => action.isAllowed);
 		modalReference.componentInstance.actionClicked.subscribe(($event: any) => {
 			this.performAction($event.action);
 		});

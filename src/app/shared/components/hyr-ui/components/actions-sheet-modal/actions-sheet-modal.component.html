@@ -1,15 +1,12 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<ng-container *ngFor="let action of actionsList">
-			<ng-container *ngIf="action.isAllowed">
-				<div
-					class="d-flex align-items-center cursor-pointer p-3 text-color"
-					(click)="actionClickedFunction(action)"
-				>
-					<i [ngClass]="[action.icon]" class="mr-3 fs-18 text-color"></i
-					><span class="fs-20">{{ action.label | translate }}</span>
-				</div>
-			</ng-container>
-		</ng-container>
+		<div
+			class="d-flex align-items-center cursor-pointer p-3"
+			*ngFor="let action of actionsList"
+			(click)="actionClickedFunction(action)"
+		>
+			<i [ngClass]="[action.icon]" class="mr-3 fs-18"></i
+			><span class="fs-20">{{ action.label | translate }}</span>
+		</div>
 	</ng-template>
 </hyr-modal-wrapper>

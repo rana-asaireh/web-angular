@@ -41,31 +41,23 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.actions = [
-			{
-				key: NOMINATED_CANDIDATE_ACTIONS.INVITE,
-				label: 'man_power_plan.invite',
-				icon: 'ri-user-add-line',
-				isAllowed: !this.nominatedCandidate.applied,
-			},
-			{
-				key: NOMINATED_CANDIDATE_ACTIONS.Apply,
-				label: 'man_power_plan.apply',
-				icon: 'ri-file-list-line',
-				isAllowed: !this.nominatedCandidate.applied,
-			},
-			{
-				key: NOMINATED_CANDIDATE_ACTIONS.UPDATE,
-				label: 'others.update',
-				icon: 'ri-pencil-line',
-				isAllowed: !this.nominatedCandidate.applied,
-			},
+			...(!this.nominatedCandidate.applied
+				? [
+						{
+							key: NOMINATED_CANDIDATE_ACTIONS.INVITE,
+							label: 'man_power_plan.invite',
+							icon: 'ri-user-add-line',
+						},
+						{
+							key: NOMINATED_CANDIDATE_ACTIONS.Apply,
+							label: 'man_power_plan.apply',
+							icon: 'ri-file-list-line',
+						},
+						{ key: NOMINATED_CANDIDATE_ACTIONS.UPDATE, label: 'others.update', icon: 'ri-pencil-line' },
+				  ]
+				: []),
 
-			{
-				key: NOMINATED_CANDIDATE_ACTIONS.VIEW_CV,
-				label: 'man_power_plan.view_cv',
-				icon: 'ri-eye-fill',
-				isAllowed: true,
-			},
+			{ key: NOMINATED_CANDIDATE_ACTIONS.VIEW_CV, label: 'man_power_plan.view_cv', icon: 'ri-eye-fill' },
 		];
 	}
 

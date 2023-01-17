@@ -21,15 +21,17 @@ export class CandidateHistoryModalComponent implements OnInit {
 		title: 'talent_acquisition.candidate_history',
 		isSubmitButtonShown: false,
 	};
-
+	isLoading = false;
 	ngOnInit(): void {
 		this.getCandidateHistory(this.jobSeekerData._id);
 	}
 
 	getCandidateHistory(jobSeekerId: string): any {
+		this.isLoading = true;
 		this.talentAcquisitionService.getCandidateHistory(jobSeekerId).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page: 1 });
 			this.candidateHistoryList = response.responseData.docs;
+			this.isLoading = false;
 		});
 	}
 }
