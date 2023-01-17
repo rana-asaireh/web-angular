@@ -4,6 +4,14 @@
         "change_profile_picture": "Change profile picture",
         "multi_factor_settings": "Multi-Factor Authentication Settings",
         "multi_factor_authentication_enable_button_label":"Enable Multi-Factor authentication",
-        "multi_factor_authentication_disable_button_label":"disable Multi-Factor authentication"
+        "multi_factor_authentication_disable_button_label":"disable Multi-Factor authentication",
+        "integration_settings": "Integration Settings",
+        "mircosot_authentication": "Microsoft Authentication",
+        "login": "Login",
+        "logout": "Logout",
+        "authenticated_at": "Authenticated At",
+        "account_connected_successfully": "Account connected successfully!",
+        "account_disconnected_successfully": "Account disconnected successfully!",
+        "error_while_logging_in_to_microsoft": "Error occurred while logging in it to your microsoft account"
     }
 }

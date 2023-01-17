@@ -12,6 +12,7 @@ import { SocialMediaSettingsComponent } from './settings-form/social-media-setti
 import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meeting-interview-default-values-form/meeting-interview-default-values-form/meeting-interview-default-values-form.component';
 import { ZoomSettingsComponent } from './settings-form/zoom-settings/zoom-settings.component';
 import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-teams-settings.component';
+import { MicrosoftSettingsComponent } from './settings-form/microsoft-settings/microsoft-settings.component';
 
 @NgModule({
 	declarations: [
@@ -23,6 +24,7 @@ import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-t
 		MeetingInterviewDefaultValuesFormComponent,
 		ZoomSettingsComponent,
 		MsTeamsSettingsComponent,
+		MicrosoftSettingsComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })

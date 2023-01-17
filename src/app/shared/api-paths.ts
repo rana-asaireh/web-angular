@@ -35,6 +35,8 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
+			myProfile: `${environment.apiPath}/users/profile`,
+			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
