@@ -19,6 +19,7 @@ import {
 	LIMIT_1000,
 } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-list',
@@ -33,13 +34,14 @@ export class ListComponent implements OnInit, OnChanges {
 		list: '',
 		update: '',
 	};
-	@Input() title = '';
+	@Input() headerTitle = '';
 	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
 	@Input() defaultModal = true;
 	@Input() extraFields?: DynamicInput[];
 	@Input() loadItem = false;
+	@Input() isIconCard = false;
 	@Output() itemActionClicked = new EventEmitter<any>();
 
 	dndEffectAllowed: EffectAllowed = 'move';
@@ -114,7 +116,7 @@ export class ListComponent implements OnInit, OnChanges {
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
-					sort: this.isDragAndDrop ? 'order:asc' : 'createdAt:desc',
+					sort: this.isDragAndDrop ? 'order:asc' : 'created_at:desc',
 					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
@@ -201,7 +203,9 @@ export class ListComponent implements OnInit, OnChanges {
 						const extraValues = {};
 						if (this.extraFields?.length) {
 							this.extraFields.forEach((field: DynamicInput) => {
-								extraValues[field.key] = result[field.key];
+								if (isNotNullable(result[field.key])) {
+									extraValues[field.key] = result[field.key];
+								}
 							});
 						}
 						objectToSave = {

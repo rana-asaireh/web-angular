@@ -6,8 +6,8 @@ export interface JobQuestionsGroup {
 	_id: string;
 	name: string;
 	questions: DynamicInput[];
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 }
 

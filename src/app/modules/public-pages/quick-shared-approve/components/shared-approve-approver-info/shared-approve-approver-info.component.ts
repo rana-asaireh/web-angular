@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Approvers, HireOfferModel } from '@shared/models/hiring-offer.model';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ACTION_STATUS } from '@shared/constants/stages';
 import { Admin } from '@shared/models/admin.model';
 
@@ -36,16 +36,16 @@ export class SharedApprverApproverInfoComponent implements OnInit {
 	}
 	checkApproverStatus(approver: Approvers): string {
 		const actionModalInit = {
-			[OFFER_STATUS.REJECTED]: {
+			[SHARED_ITEM_STATUS.REJECTED]: {
 				message: ACTION_STATUS.REJECTED,
 			},
-			[OFFER_STATUS.ACCEPTED]: {
+			[SHARED_ITEM_STATUS.ACCEPTED]: {
 				message: ACTION_STATUS.ACCEPTED,
 			},
-			[OFFER_STATUS.WAITING]: {
+			[SHARED_ITEM_STATUS.WAITING]: {
 				message: ACTION_STATUS.WAITING,
 			},
-			[OFFER_STATUS.PENDING]: {
+			[SHARED_ITEM_STATUS.PENDING]: {
 				message: ACTION_STATUS.PENDING,
 			},
 		};
