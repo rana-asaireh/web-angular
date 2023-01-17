@@ -160,7 +160,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
-						hideTopLabel: this.inputData?.config?.hideTopLabel || false,
+						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
 							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
 								? 'flex-row'

@@ -60,13 +60,11 @@ export class FormInputComponent implements OnInit {
 
 	// to get input label specially radio input
 	getInputLabel(): string {
-		let label = '';
-		if (this.input.controlType === 'radio') {
-			label = isNotNullable(this.input.label) ? this.input?.label : this.input?.config?.mainRadioLabel;
-		} else {
-			label = this.input?.label;
-		}
-		return label;
+		return this.input.controlType === CONTROLLER_TYPES.RADIO
+			? isNotNullable(this.input.label)
+				? this.input?.label
+				: this.input?.config?.mainRadioLabel
+			: this.input?.label;
 	}
 
 	isFormValid(): boolean {

@@ -95,8 +95,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	setCurrentStage(): void {
-		this.currentStageName = this.applicantData.job_post.stages_clone.find(
-			(stage: Stage) => stage?._id === this.applicantData.current_stage.stage?._id,
+		this.currentStageName = this.applicantData?.job_post?.stages_clone?.find(
+			(stage: Stage) => stage?._id === this.applicantData?.current_stage.stage?._id,
 		);
 	}
 
@@ -123,7 +123,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	hasActiveInterview(): boolean {
 		if (this.applicantData.interview) {
-			return this.applicantData.interview_object?.stage === this.applicantData.current_stage.stage._id;
+			return this.applicantData.interview_object?.stage === this.applicantData?.current_stage?.stage?._id;
 		}
 		return false;
 	}
