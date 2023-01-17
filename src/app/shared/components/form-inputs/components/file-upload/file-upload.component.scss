@@ -138,7 +138,7 @@
 		}
 		.upload-buttons {
 			top: 28% !important;
-			right: -101% !important;
+			left: 129px !important;
 		}
 		.action-buttons hyr-button .btn-light,
 		.btn-light:hover,
@@ -275,8 +275,8 @@
 	}
 	[dir='rtl'] {
 		.upload-buttons {
-			right: 101% !important;
-			left: -82%;
+			right: 129px !important;
+			left: 0px;
 		}
 	}
 }
