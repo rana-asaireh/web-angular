@@ -1122,6 +1122,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
             "officers": "اخصائيو التهيئة",
