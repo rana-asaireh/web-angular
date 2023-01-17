@@ -1,0 +1,20 @@
+<div class="help-panel-container" (click)="showHelpPanelClicked.emit()" [ngClass]="isHelpPanelShown ? 'open' : ''">
+	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isHelpPanelShown ? 'open' : ''">
+		<div class="p-3 d-flex justify-content-between border-bottom">
+			<h2 class="w-100 text-center fs-18">{{ 'settings.help' | translate }}</h2>
+			<a class="cursor-pointer">
+				<span class="icon material-icons"> close </span>
+			</a>
+		</div>
+		<div class="overflow-auto h-100">
+			<ul class="p-0 list-unstyled">
+				<li class="border-bottom p-3 cursor-pointer">
+					<div class="d-flex flex-column">
+						<span class="font-weight-bold fs-14 mb-3">Help Panel</span>
+						<p class="fs-13">Help Panel Description</p>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</aside>
+</div>
