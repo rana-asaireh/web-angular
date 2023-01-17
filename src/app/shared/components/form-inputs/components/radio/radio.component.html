@@ -1,4 +1,7 @@
-<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
+<label
+	class="mb-2"
+	*ngIf="input?.config?.mainRadioLabel && (input?.config?.translationsPrefix || !input?.config?.hideTopLabel)"
+>
 	<span *ngIf="input?.config?.translationsPrefix">
 		{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
 	</span>

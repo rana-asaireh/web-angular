@@ -49,6 +49,9 @@
 
 .upload-icon {
 	font-size: $font-size-xxl;
+	transform: translate(-50%, -50%);
+	top: 50%;
+	left: 50%;
 }
 
 .drag-drop-text {
@@ -162,7 +165,6 @@
 		.other-preview-thumbnail {
 			width: 100px !important;
 			height: 100px !important;
-			background-color: white !important;
 			&.pdf {
 				width: 126px !important;
 				height: 126px !important;
@@ -186,9 +188,6 @@
 			}
 		}
 		.single {
-			file-preview-item {
-				width: 100px !important;
-			}
 			.dropzoneTemplate {
 				width: fit-content;
 			}
@@ -196,9 +195,6 @@
 				file-preview-item {
 					width: auto !important;
 				}
-			}
-			.file-preview-wrapper {
-				justify-content: center;
 			}
 			.with-button file-preview-container {
 				flex-direction: row !important;
@@ -260,7 +256,23 @@
 		object-fit: scale-down !important;
 		padding: 10px;
 	}
-
+	.drag-actions {
+		top: -65px;
+		z-index: 5000;
+		left: 50%;
+		transform: translate(-50%, 0);
+	}
+	.drag-container {
+		height: 252px !important;
+		width: auto !important;
+		max-width: 440px !important;
+		background-color: $light-bg3;
+		border: dashed 1px #e5e5e5 !important;
+	}
+	.drag-image-container {
+		height: 146px;
+		object-fit: scale-down;
+	}
 	[dir='rtl'] {
 		.upload-buttons {
 			right: 101% !important;

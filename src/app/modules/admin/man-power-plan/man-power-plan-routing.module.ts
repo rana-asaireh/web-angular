@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
 import { JobDetailsComponent } from '../../job-seeker/jobs/job-details/job-details.component';
 import { JobTabsGuard } from './job-posts-list/guards/job-tabs.guard';
@@ -14,6 +13,7 @@ import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/compon
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
 import { InterviewsV2Component } from '@v2/jobs-v2/interviews/components/interviews-v2/interviews-v2.component';
 import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
+import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
 
 const routes: Routes = [
 	{
@@ -33,7 +33,7 @@ const routes: Routes = [
 	},
 	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
-	{ path: 'details', component: JobPostDetailsPageComponent },
+	{ path: 'details', component: JobDetailsV2Component },
 	{ path: 'job-details/:id', component: JobDetailsComponent },
 ];
 

@@ -52,7 +52,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.query || '';
+			this.query = queryParams?.term || '';
 			this.selectedLevelId = queryParams?.levelId || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');

@@ -29,7 +29,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchData!: ElasticResponse;
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() canShowResetButton = false;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {

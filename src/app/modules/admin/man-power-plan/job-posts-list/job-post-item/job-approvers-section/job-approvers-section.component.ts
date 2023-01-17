@@ -10,7 +10,7 @@ export class JobApproversSectionComponent {
 	@Input() jobPost!: JobPost;
 	@Input() showApproversComponent = false;
 	@Input() showExtraApprovers = true;
-	@Input() isModal = false;
+	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
 	@Input() hideTopLabel = false;
 
 	constructor() {}

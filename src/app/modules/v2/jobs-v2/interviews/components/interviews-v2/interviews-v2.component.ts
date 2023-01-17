@@ -27,7 +27,7 @@ export class InterviewsV2Component implements OnInit {
 	jobsInterviewsSchema = jobsInterviewsSchema;
 	websiteSettings!: WebsiteSettings;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.SCHEDULED,

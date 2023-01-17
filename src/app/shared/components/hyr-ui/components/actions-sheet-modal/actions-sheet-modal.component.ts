@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 
@@ -14,5 +15,9 @@ export class ActionsSheetModalComponent {
 		type: 'info',
 	};
 
-	constructor() {}
+	constructor(private modal: NgbActiveModal) {}
+	actionClickedFunction(action: { icon: string; label: string; key: string }): void {
+		this.actionClicked.emit({ action });
+		this.modal.close();
+	}
 }

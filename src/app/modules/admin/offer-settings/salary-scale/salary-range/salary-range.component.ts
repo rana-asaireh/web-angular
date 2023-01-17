@@ -71,7 +71,7 @@ export class SalaryRangeComponent implements OnInit {
 				// read selected filter or search query from url if exist
 				const queryParams = this.route.snapshot.queryParams;
 				this.searchQuery = {
-					name: queryParams?.query || '',
+					name: queryParams?.term || '',
 					rangeFrom: queryParams?.rangeFrom,
 					rangeTo: queryParams?.rangeTo,
 				};

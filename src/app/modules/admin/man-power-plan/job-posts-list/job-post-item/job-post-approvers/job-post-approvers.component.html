@@ -1,7 +1,7 @@
 <div class="h-100 wrapper">
 	<hyr-job-post-status
 		class="d-md-flex justify-content-md-start"
-		[isModal]="isModal"
+		[alignment]="alignment"
 		[jobPost]="jobPost"
 		*ngIf="showStepper"
 	></hyr-job-post-status>
@@ -14,11 +14,13 @@
 				{{ 'man_power_plan.approvers' | translate }}
 			</div>
 			<div class="text-primary">{{ formatAdminsStr(approver.admins) }}</div>
-			<div *ngIf="approver.status" class="text-headings opacity-4 mt-1">
-				<span class="text-capitalize" [class]="getStatusColor(approver.status.status.name)">{{
-					displayApproverStatus(approver.status.status.name)
+			<div class="text-headings opacity-4 mt-1">
+				<span class="text-capitalize font-italic">{{
+					displayApproverStatus(approver?.status?.status?.name ?? '')
 				}}</span>
-				on {{ approver.status.at | localizedDate: 'd MMMM y, h:mm a' }}
+				<span *ngIf="approver?.status?.at">
+					{{ 'others.on' | translate }} {{ approver?.status?.at | localizedDate: 'd MMMM y, h:mm a' }}</span
+				>
 			</div>
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>

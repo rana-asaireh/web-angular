@@ -30,7 +30,7 @@ export class CandidatesListV2Component implements OnInit {
 	@Output() resetSearch = new EventEmitter();
 	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
 	isFilterShown = true;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
 		label: 'talent_acquisition.number_of_candidates',

@@ -104,7 +104,7 @@ export class StagesV2Component implements OnInit {
 	isSearchInputVisible = true;
 	lang!: string;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,

@@ -303,9 +303,10 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			this._setItems(changes.items.currentValue || []);
 		}
 		if (changes.isOpen) {
+			console.log(changes.isOpen);
 			this._manualOpen = isDefined(changes.isOpen.currentValue);
 		}
-		if (changes.searchTerm) {
+		if (changes?.searchTerm?.currentValue) {
 			this.filter(changes.searchTerm.currentValue);
 		}
 	}

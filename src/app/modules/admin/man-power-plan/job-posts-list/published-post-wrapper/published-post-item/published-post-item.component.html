@@ -1,8 +1,8 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column row-gap-1 text-left">
-			<div class="text-color">{{ '#' + jobPost?.job_post_number }}</div>
-			<div class="font-weight-bolder fs-16 text-capitalize cursor-pointer" (click)="showDetails()">
+			<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
+			<div class="font-weight-bolder fs-17 text-capitalize cursor-pointer" (click)="showDetails()">
 				{{ jobPost?.basic_details?.title }}
 			</div>
 		</div>
@@ -15,10 +15,19 @@
 				(clicked)="openModal(jobPost)"
 			>
 			</hyr-button>
-			<hyr-job-post-pretty-status
-				[status]="jobPost.latest_status.status"
-				[showInRow]="true"
-			></hyr-job-post-pretty-status>
+			<div class="d-flex flex-wrap align-items-center gap-1 justify-content-end">
+				<hyr-job-post-pretty-status
+					[status]="jobPost.latest_status.status"
+					[showInRow]="true"
+				></hyr-job-post-pretty-status>
+				<div class="font-weight-bold fs-16" *ngIf="jobPost.last_stage">
+					<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
+					<span
+						class="text-color"
+						>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
+					>
+				</div>
+			</div>
 		</div>
 	</ng-template>
 
@@ -131,13 +140,6 @@
 							[cardInfoSchema]="numberOfDaysOpenCardInfoSchema"
 						></hyr-info-section-card>
 					</div>
-				</div>
-				<div *ngIf="jobPost.last_stage">
-					<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
-					<span
-						class="text-body fs-14"
-						>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
-					>
 				</div>
 			</div>
 		</div>

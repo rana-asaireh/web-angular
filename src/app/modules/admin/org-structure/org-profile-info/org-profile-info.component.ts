@@ -14,7 +14,6 @@ export class OrgProfileInfoComponent {
 	@Input() clickableUpToIndex = -1;
 	@Input() showProfile = true;
 	@Output() stepSelected = new EventEmitter();
-	showLogo = true;
 
 	constructor() {}
 }

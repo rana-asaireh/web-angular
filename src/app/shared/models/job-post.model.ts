@@ -330,7 +330,14 @@ export interface JobPostGETModel {
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
 	selection_criteria: SelectionCriteriaPopulated;
-	created_by: string;
+	created_by: {
+		first_name: string;
+		full_name: string;
+		last_name: string;
+		middle_name: string;
+		type: string;
+		_id: string;
+	};
 	status_history: any[];
 	created_at: string;
 	updated_at: string;

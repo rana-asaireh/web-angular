@@ -48,7 +48,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 			const queryParams = this.route.snapshot.queryParams;
 			this.filter = {
 				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				query: queryParams?.query || '',
+				query: queryParams?.term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
