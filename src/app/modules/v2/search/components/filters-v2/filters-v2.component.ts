@@ -18,7 +18,6 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 export class FiltersV2Component implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
-	@Input() isHandleSelectedTags = false;
 
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;

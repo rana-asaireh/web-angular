@@ -30,6 +30,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../services/interview.service';
+import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -73,7 +74,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
-	@ViewChild('actionsModal') actionsModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	shareToAgencyModalReference: NgbModalRef | null = null;
@@ -334,11 +334,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	openActionsModal(): void {
-		const modalReference = this.modalService.open(this.actionsModal);
-		modalReference.result.then(
-			() => {},
-			() => {},
-		);
+		const modalReference = this.modalService.open(ActionsSheetModalComponent);
+		modalReference.componentInstance.actionsList = this.actions;
+		modalReference.componentInstance.actionClicked.subscribe(($event: any) => {
+			this.performAction($event.action);
+		});
 	}
 
 	performAction(item: { key: string }): void {

@@ -32,6 +32,7 @@ export class SearchInputComponent implements OnChanges {
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
 	@Input() isHandleSelectedTags = false;
+	@Input() value = '';
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
 	@Output() TermUpdated = new EventEmitter();
@@ -39,7 +40,9 @@ export class SearchInputComponent implements OnChanges {
 	constructor(private filtersV2Service: FiltersV2Service) {}
 
 	ngOnChanges(): void {
-		this.searchInputFormGroup.get(JOB_POST_GENERAL.TERM)?.patchValue(this.filtersV2Service.setSearchInputValue());
+		this.searchInputFormGroup
+			.get(JOB_POST_GENERAL.TERM)
+			?.patchValue(this.value ? this.value : this.filtersV2Service.setSearchInputValue());
 	}
 	searchSubmit(event: FormGroup): void {
 		if (this.functionProvided) {
@@ -49,6 +52,6 @@ export class SearchInputComponent implements OnChanges {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}
 		const value = event?.value?.term;
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.QUERY, value });
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value });
 	}
 }

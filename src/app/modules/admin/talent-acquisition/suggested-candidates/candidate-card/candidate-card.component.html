@@ -16,9 +16,9 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-1 p-3 text-left">
+		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-2 p-3 text-left">
 			<div class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row no-gutters">
-				<div class="mb-1 mb-xl-0 mr-md-3">
+				<div class="mb-2 mb-xl-0 mr-md-3">
 					<div *ngIf="profileImage">
 						<img class="profile-image rounded" [src]="profileImage" alt="applicant-photo" />
 					</div>
@@ -97,8 +97,8 @@
 			</div>
 			<div class="col-12 col-lg-4 col-xl-4">
 				<div
-					class="row flex-column row-gap-1 px-3 px-lg-4 py-2 py-lg-0 ml-xl-3 candidate-card-item"
-					[ngClass]="{ 'border-bottom-0 ': !(!hideStatus && profile.last_login_date) }"
+					class="row flex-column row-gap-1 px-3 px-lg-4 pt-3 py-lg-0 ml-xl-3 candidate-card-item"
+					[ngClass]="[!(!hideStatus && profile.last_login_date) ? 'border-bottom-0 ' : 'pb-3']"
 				>
 					<hyr-fade-card-wrapper>
 						<ng-template #bodyTemplate>

@@ -250,7 +250,7 @@
         "scheduled_interviews":"Scheduled Interviews",
         "completed_interviews":"Completed Interviews",
         "cancelled_interviews":"Cancelled Interviews",
-        "query":"query",
+        "term":"term",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
         "age_from":"Age from",
@@ -259,6 +259,5 @@
         "last_month_salary_to":"Last month salary to",
         "base_salary_from":"Base Salary From",
         "base_salary_to":"Base Salary to"
-
     }
 }

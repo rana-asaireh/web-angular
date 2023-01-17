@@ -1,11 +1,23 @@
 <div
 	*ngIf="noResultsFound"
-	class="text-headings d-flex flex-column align-items-center justify-content-center bg-white py-4 w-100 no-result-container"
+	class="text-headings d-flex flex-column align-items-center justify-content-center py-4 w-100 no-result-container"
 	[ngClass]="wraperClasses"
 >
-	<label class="mt-2 fs-16 text-color">
-		<span class="text-capitalize" [ngClass]="labelClasses">
-			{{ label | translate }}
-		</span>
-	</label>
+	<div>
+		<ng-container [ngTemplateOutlet]="customTemplateRef"></ng-container>
+	</div>
+	<!-- <i *ngIf="icon" [ngClass]="[icon]"></i> -->
+	<span
+		*ngIf="isShowNoFoundmessage"
+		class="text-capitalize mt-2 text-heading font-weight-bold fs-18"
+		[ngClass]="labelClasses"
+	>
+		{{ 'others.no_results_found' | translate }}
+	</span>
+	<span *ngIf="message" class="text-capitalize mt-2 fs-16 text-color fs-14" [ngClass]="labelClasses">
+		{{ message | translate }}
+	</span>
+	<span *ngIf="label" class="text-capitalize mt-2 fs-16 text-color" [ngClass]="labelClasses">
+		{{ label | translate }}
+	</span>
 </div>

@@ -30,7 +30,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() canShowResetButton = false;
-	@Input() isHandleSelectedTags = false;
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {

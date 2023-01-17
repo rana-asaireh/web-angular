@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between w-100 border-bottom pb-3">
+<div class="d-flex justify-content-between w-100 pb-3 text-left">
 	<div class="d-flex flex-column text-capitalize">
 		<span class="font-weight-bold">{{ historyItem.job_post?.basic_details?.title }}</span>
 		<span class="text-color my-1">
@@ -26,55 +26,60 @@
 			[attr.aria-expanded]="!isCollapsed"
 			aria-controls="collapseExample"
 			[isReverse]="true"
+			class="fs-14"
 		></hyr-button>
 	</div>
 </div>
-<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100">
-	<div class="py-3">
+<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100 text-left">
+	<div class="pt-3">
 		<div>
 			<div class="font-weight-bold">{{ 'talent_acquisition.communication_logs' | translate }}</div>
-			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.stages">
-				<label class="fs-13">{{ stage?.at | localizedDate: 'short' }}</label>
+			<div
+				class="text-capitalize fs-15 pb-2"
+				[ngClass]="{ 'border-bottom  my-2': !last }"
+				*ngFor="let stage of historyItem?.stages; let last = last"
+			>
+				<div class="fs-15 mt-2 mb-1">{{ stage?.at | localizedDate: 'short' }}</div>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
-							{{ comment.comment }}
-						</p>
+						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
+							{{ comment.comment.join(' ') | translate }}
+						</div>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
 						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
-							{{ comment.comment }}
-						</p>
+						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
+							{{ comment.comment.join(' ') | translate }}
+						</div>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
 						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
-							{{ comment.comment }}
-						</p>
+						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
+							{{ comment.comment.join(' ') | translate }}
+						</div>
 					</div>
 					<div *ngSwitchCase="'Shared'">
 						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
 						{{ stage.by | fullName }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							{{ comment.comment }}
-						</p>
+						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
+							{{ comment.comment.join(' ') | translate }}
+						</div>
 					</div>
 					<div *ngSwitchCase="'Junk'">
 						{{ 'talent_acquisition.candidate_has_been_sent_to_junk' | translate }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							{{ comment.comment }}
-						</p>
+						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
+							{{ comment.comment.join(' ') | translate }}
+						</div>
 					</div>
 					<div *ngSwitchDefault>
 						{{ 'talent_acquisition.candidate_has_been_sent_to' | translate }}
 						{{ translateField(stage.stage) }}
 						{{ 'talent_acquisition.by' | translate }}
 						{{ stage.by | fullName }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							{{ comment.comment }}
-						</p>
+						<div class="mt-3 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
+							{{ comment.comment.join(' ') | translate }}
+						</div>
 					</div>
 				</div>
 			</div>

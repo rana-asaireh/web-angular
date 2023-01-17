@@ -7,7 +7,7 @@
 				[canShowSearch]="true"
 				(resetSearch)="reset($event)"
 				(filterClicked)="isFilterShown = true"
-				[isHandleSelectedTags]="true"
+				[value]="searchInputValue"
 			></hyr-search-input>
 		</div>
 
@@ -24,6 +24,17 @@
 			</div>
 		</div>
 	</div>
+	<!-- no results found -->
+	<hyr-no-results-found
+		[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
+		wraperClasses="min-vh-100"
+		message="others.candidate_search_no_found_message"
+		><ng-template #customTemplate>
+			<div class="bg-white p-5 rounded-circle mb-3">
+				<img src="/assets/svg/no-found.svg" alt="others.candidate_search_no_found_message" />
+			</div>
+		</ng-template>
+	</hyr-no-results-found>
 	<!-- Search page content -->
 	<div class="no-gutters">
 		<hyr-offcanvas-wrapper
@@ -39,7 +50,6 @@
 					[searchSchema]="candidateSearchSchema"
 					[websiteSettings]="websiteSettings"
 					(resetSearch)="reset($event)"
-					[isHandleSelectedTags]="true"
 				></hyr-search-schema-builder>
 			</ng-template>
 		</hyr-offcanvas-wrapper>
@@ -58,11 +68,10 @@
 				</div>
 
 				<div
-					class="row justify-content-between"
+					class="d-flex flex-wrap row-gap-1 justify-content-between mt-3"
 					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
 				>
 					<hyr-dynamic-input-painter
-						class="d-flex align-items-start justify-content-start ml-3 mt-4"
 						[formGroup]="searchBarForm"
 						[inputData]="numberOfApplications"
 						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
@@ -78,10 +87,6 @@
 					</hyr-pagination>
 				</div>
 			</ng-container>
-			<hyr-no-results-found
-				[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
 		</div>
 	</div>
 </div>

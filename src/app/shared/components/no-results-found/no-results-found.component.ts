@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ContentChild, Input, OnInit, TemplateRef } from '@angular/core';
 
 @Component({
 	selector: 'hyr-no-results-found',
@@ -7,14 +7,16 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class NoResultsFoundComponent implements OnInit {
 	@Input() noResultsFound = false;
-	@Input() label = 'others.no_results_found';
+	@Input() label = '';
 	@Input() wraperClasses = '';
 	@Input() labelClasses = '';
 	@Input() icon = {
 		size: 'fs-40',
 		name: 'manage_search',
 	};
-
+	@Input() message = '';
+	@Input() isShowNoFoundmessage = true;
+	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
 	constructor() {}
 
 	ngOnInit(): void {}

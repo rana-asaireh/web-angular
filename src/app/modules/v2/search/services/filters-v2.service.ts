@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -28,8 +28,7 @@ export class FiltersV2Service {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
-	private generatedSelectedTags$ = new BehaviorSubject([] as SelectedFilterTag[]);
-	generatedSelectedTagsObservable = this.generatedSelectedTags$.asObservable();
+	generatedSelectedFilterTags: SelectedFilterTag[] = [];
 
 	constructor(
 		private http: HttpClient,
@@ -62,7 +61,7 @@ export class FiltersV2Service {
 		};
 
 		paramsKeys.forEach((key: string) => {
-			if (key === 'page' || params[key].length < 1) {
+			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
 				return;
 			}
 			if (aggregation[key]) {
@@ -86,7 +85,7 @@ export class FiltersV2Service {
 							id: value,
 						};
 					});
-					formattedTags = [...tags, formattedTags];
+					formattedTags = [...tags, ...formattedTags];
 				} else {
 					formattedTags.push({
 						key,
@@ -96,7 +95,7 @@ export class FiltersV2Service {
 				}
 			}
 		});
-		this.generatedSelectedTags$.next(formattedTags);
+		this.generatedSelectedFilterTags = [...formattedTags];
 	}
 
 	cancelSelectedFilterTags(tag: { key: string; id: string }): void {
@@ -275,7 +274,7 @@ export class FiltersV2Service {
 		this.latestActiveFilter = '';
 		this.paginationService.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
-		this.generatedSelectedTags$.next([]);
+		this.generatedSelectedFilterTags = [];
 	}
 
 	setSearchInputValue(): string {

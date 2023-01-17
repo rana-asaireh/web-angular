@@ -1,11 +1,4 @@
 <div class="d-flex flex-wrap align-self-end">
-	<ng-template #actionsModal>
-		<hyr-actions-sheet-modal
-			[actionsList]="actions"
-			(actionClicked)="performAction($event.action)"
-		></hyr-actions-sheet-modal>
-	</ng-template>
-
 	<hyr-button
 		(clicked)="openActionsModal()"
 		icon="ri-more-2-fill"
@@ -19,7 +12,6 @@
 	<ng-template #videoModal>
 		<hyr-profile-video-modal
 			[video]="applicantData?.jobseeker?.profile_video"
-			(closeModal)="closeModal()"
 			(shareVideo)="shareProfileVideo()"
 		></hyr-profile-video-modal>
 	</ng-template>
@@ -27,7 +19,6 @@
 	<!--Rating modal-->
 	<ng-template #ratingModal>
 		<hyr-rating-modal
-			(closeModal)="closeModal()"
 			(confirmRating)="rateJobSeeker($event)"
 			[jobSeekerData]="applicantData.jobseeker"
 			[candidateRating]="candidateRating"
@@ -36,23 +27,17 @@
 
 	<!--Add tag modal-->
 	<ng-template #addTagModal>
-		<hyr-candidate-tags-modal (closeModal)="closeModal()" (submitTags)="addTags($event)"></hyr-candidate-tags-modal>
+		<hyr-candidate-tags-modal (submitTags)="addTags($event)"></hyr-candidate-tags-modal>
 	</ng-template>
 
 	<!--Short to a job modal-->
 	<ng-template #shortToJobModal>
-		<hyr-short-to-job-modal
-			(closeModal)="closeModal()"
-			(shortedToJob)="shortToJob($event)"
-		></hyr-short-to-job-modal>
+		<hyr-short-to-job-modal (shortedToJob)="shortToJob($event)"></hyr-short-to-job-modal>
 	</ng-template>
 
 	<!--Candidate history modal-->
 	<ng-template #candidateHistoryModal>
-		<hyr-candidate-history-modal
-			[jobSeekerData]="applicantData.jobseeker"
-			(closeModal)="closeModal()"
-		></hyr-candidate-history-modal>
+		<hyr-candidate-history-modal [jobSeekerData]="applicantData.jobseeker"></hyr-candidate-history-modal>
 	</ng-template>
 
 	<!--Move to folder modal-->
@@ -72,7 +57,6 @@
 	<ng-template #applyToJobModal>
 		<hyr-apply-to-job-modal
 			[currentJobPost]="applicantData?.job_post?._id"
-			(closeModal)="closeModal()"
 			(appliedToJob)="applyToJob($event)"
 			[isLoading]="isLoading"
 		></hyr-apply-to-job-modal>
@@ -82,7 +66,6 @@
 	<ng-template #inviteCandidateToJobModal>
 		<hyr-invite-candidate-to-job-modal
 			[currentJobPost]="applicantData?.job_post?._id"
-			(closeModal)="closeModal()"
 			(invitedToJob)="inviteCandidateToApply($event)"
 		></hyr-invite-candidate-to-job-modal>
 	</ng-template>
@@ -93,7 +76,6 @@
 			[applicationId]="applicantData._id"
 			[applicationRank]="applicantData.rank"
 			(rankSubmitted)="rankApplication($event)"
-			(closeModal)="closeModal()"
 		></hyr-add-rank-modal>
 	</ng-template>
 
@@ -106,7 +88,6 @@
 
 	<ng-template #moveCandidateToNextStageModal>
 		<hyr-move-candidate-to-next-stage-modal
-			(closeModal)="closeModal()"
 			(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 			[jobDetails]="jobDetails"
 			[applicantData]="applicantData"
