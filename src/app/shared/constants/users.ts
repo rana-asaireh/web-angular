@@ -12,8 +12,3 @@ export const IN_CHARGE = {
 	CANDIDATE: 'Candidate',
 	OFFICER: 'Officer',
 };
-
-export const MICROSOFT_ACTIONS = {
-	LOGIN: 'LOGIN',
-	LOGOUT: 'LOGOUT',
-};

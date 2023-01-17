@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MICROSOFT_ACTIONS } from '@shared/constants/users';
 import { User } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -7,7 +6,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { MicrosoftService } from 'src/app/modules/admin/users/services/microsoft.service';
-import { MicrosoftTokenResponse } from '@shared/models/microsoft.model';
+import { MicrosoftTokenResponse, MICROSOFT_ACTIONS } from '@shared/models/microsoft.model';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -73,7 +72,7 @@ export class LinkWithMicrosoftComponent implements OnInit {
 				const error =
 					params.get('error_description') ||
 					params.get('error') ||
-					'Error occurred while logining it to your microsoft account';
+					this.translateService.instant('user_settings.error_while_logging_in_to_microsoft');
 				this.toastService.show(error, {
 					classname: 'bg-danger text-light',
 				});

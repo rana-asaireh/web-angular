@@ -11,6 +11,7 @@
         "logout": "تسجيل الخروج",
         "authenticated_at": "تمت المصادقة في",
         "account_connected_successfully": "تم ربط الحساب بنجاح",
-        "account_disconnected_successfully": "تم الغاء الحساب بنجاح"
+        "account_disconnected_successfully": "تم الغاء الحساب بنجاح",
+        "error_while_logging_in_to_microsoft": "حدث خطأ أثناء تسجيل الدخول الى حساب مايكروسوفت الخاص بك"
     }
 }
