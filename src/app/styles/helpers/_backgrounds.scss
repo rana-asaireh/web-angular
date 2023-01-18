@@ -20,6 +20,9 @@
 .bg-success-100 {
 	background-color: mix(white, $success-color, 90);
 }
+.bg-danger-100 {
+	background-color: mix(white, $danger, 90);
+}
 .bg-body {
 	background-color: $gray-100;
 }
