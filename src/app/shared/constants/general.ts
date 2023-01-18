@@ -124,9 +124,8 @@ export const JOB_POST_GENERAL = {
 	TERM: 'term',
 	SENT: 'sent',
 	RECEIVED: 'received',
-	QUERY: 'query',
 };
-export const OFFER_STATUS = {
+export const SHARED_ITEM_STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
@@ -176,3 +175,6 @@ export const MODAL_TYPE = {
 	DANGER: 'danger',
 	SUBMIT: 'submit',
 };
+
+export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
+export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;

@@ -10,3 +10,12 @@
 @import 'helpers/sizes';
 @import 'helpers/spaces';
 @import 'helpers/texts';
+@import 'helpers/mixins';
+
+.marker {
+	background-color: yellow;
+}
+
+.word-break-all {
+	word-break: break-all;
+}

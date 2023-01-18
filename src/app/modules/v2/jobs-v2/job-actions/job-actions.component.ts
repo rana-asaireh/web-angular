@@ -102,7 +102,7 @@ export class JobActionsComponent implements OnInit {
 		}
 	}
 	jobRequisitionsSentShowDetails(): void {
-		window.open(`/admin/man-power-plan/job-details/${this.jobPost._id}`);
+		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {

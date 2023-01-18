@@ -5,10 +5,10 @@ import { SharedApplicationsList } from '@shared/models/shared-application.model'
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
-import { getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -22,7 +22,7 @@ export class SharedApplicationsListComponent implements OnInit {
 	sharedApplicationsList: SharedApplicationsList | null = null;
 	pagination: Pagination = getPaginationInitials();
 	evaluationFormLayoutContent = '';
-	params = { page: 1, status: 2 };
+	params = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -33,8 +33,21 @@ export class SharedApplicationsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.params = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.params.page = this.paginationService.pagination.page;
+			const status = params.get('status') || SHARED_ITEM_STATUS.PENDING + '';
+			if (status) {
+				this.params.status = parseInt(status, 10);
+			}
+			this.params = {
+				...this.params,
+				...{
+					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
+					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
+					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+				},
+			};
 			this.loadSharedApplications(this.params);
 		});
 		this.getActiveLayout();
@@ -62,25 +75,5 @@ export class SharedApplicationsListComponent implements OnInit {
 		this.paginationService.changePage(event);
 		scrollTo();
 		this.paginationService.updateURL();
-	}
-	changeQuery(event: any): void {
-		/* This if statement is used to make sure that status is deleted from
-			the query parameters since it has a validation on the backend side to have values
-			from 0 to 4 and clearing the value without removing it from the parameters
-			will send undefined to the backend side which will cause validation error
-		*/
-		if (!event?.event?.id && !event.event.date) {
-			delete this.params[event.input.key];
-		} else {
-			this.params = { ...this.params, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
-		}
-		this.paginationService.resetPage();
-		this.params.page = 1;
-		this.loadSharedApplications(this.params);
-	}
-
-	reset(): void {
-		this.params = { page: 1, status: 2 };
-		this.loadSharedApplications(this.params);
 	}
 }

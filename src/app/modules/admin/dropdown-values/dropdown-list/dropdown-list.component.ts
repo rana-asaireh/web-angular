@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 })
 export class DropdownListComponent implements OnInit {
 	@Input() dropdownType = '';
-	@Input() title = '';
+	@Input() headerTitle = '';
 
 	list!: DropdownItems;
 	searchQuery: any = {
@@ -50,7 +50,7 @@ export class DropdownListComponent implements OnInit {
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');

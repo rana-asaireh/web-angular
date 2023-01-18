@@ -70,6 +70,7 @@ export const apiPaths = {
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
+			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
 			sectors: {
 				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',
@@ -291,6 +292,14 @@ export const apiPaths = {
 				create: environment.apiPath + '/contract-types?type={type}',
 				delete: environment.apiPath + '/contract-types/{id}?type={type}',
 				update: environment.apiPath + '/contract-types/{id}?type={type}',
+			},
+			contract_periods: {
+				list: environment.apiPath + '/contract-periods?type={type}',
+				get: environment.apiPath + '/contract-periods/{id}?type={type}',
+				find: environment.apiPath + '/contract-periods?type={type}',
+				create: environment.apiPath + '/contract-periods?type={type}',
+				delete: environment.apiPath + '/contract-periods/{id}?type={type}',
+				update: environment.apiPath + '/contract-periods/{id}?type={type}',
 			},
 		},
 		jobTemplates: {
@@ -749,5 +758,9 @@ export const apiPaths = {
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,
 		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
+	},
+	auditLog: {
+		getAll: `${environment.apiPath}/audit`,
+		getById: `${environment.apiPath}/audit/{id}`,
 	},
 };

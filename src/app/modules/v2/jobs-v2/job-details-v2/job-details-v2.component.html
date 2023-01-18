@@ -1,0 +1,424 @@
+<div class="text-left">
+	<div class="d-flex mt-3 mb-2 font-weight-bolder fs-18 justify-content-between align-items-center">
+		<h5>{{ title! | translate }}</h5>
+		<hyr-back></hyr-back>
+	</div>
+
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
+				<div class="mb-3 mb-md-0">
+					<div class="p-2 rounded border fit-width-content">
+						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo || 'test'"></hyr-logo>
+					</div>
+					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
+						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
+					</div>
+					<div class="mb-2 font-weight-bolder fs-24 text-wrap">{{ jobDetails?.basic_details?.title }}</div>
+
+					<div
+						*ngIf="jobDetails?.extra_details?.job_city || jobDetails?.extra_details?.job_country?.job_post"
+						class="d-flex"
+					>
+						<i [ngClass]="['ri-map-pin-line']" class="text-primary"></i>
+
+						<span class="text-color ml-1">{{
+							(jobDetails?.extra_details?.job_city?.length
+								? (jobDetails?.extra_details?.job_city | joinArray) + ', '
+								: '') + jobDetails?.extra_details?.job_country?.job_post
+						}}</span>
+					</div>
+					<div *ngIf="canShowDetails" class="d-flex my-2">
+						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+						<span class="text-headings mx-1 font-weight-bold">{{
+							'man_power_plan.posted_by' | translate
+						}}</span>
+						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
+					</div>
+					<div
+						*ngIf="canShowDetails"
+						class="d-flex align-content-center fit-width-content bg-success-100 py-2 px-3 rounded-pill"
+					>
+						<hyr-job-post-pretty-status
+							[status]="jobDetails?.latest_status?.status"
+							[showInRow]="true"
+						></hyr-job-post-pretty-status>
+					</div>
+					<div class="d-flex align-items-center mt-3 gap-1">
+						<hyr-button
+							label="job_seeker.apply_now"
+							[loading]="isLoading"
+							[disabled]="isLoading"
+							(clicked)="applyJob()"
+							*ngIf="
+								canApply &&
+								(!currentUserService.isCurrentUserLoggedIn() ||
+									(!jobDetails?.applied &&
+										currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))
+							"
+						></hyr-button>
+
+						<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails?.applied">{{
+							'job_seeker.applied' | translate
+						}}</label>
+
+						<hyr-button
+							*ngIf="canShowDetails"
+							label="man_power_plan.edit_job"
+							type="btn-outline-dark"
+							(clicked)="openJobPostSubmit()"
+						>
+						</hyr-button>
+
+						<hyr-button
+							*ngIf="canShare"
+							type="btn-outline-dark"
+							icon="ri-share-forward-line"
+							(clicked)="openSocialSharePopup()"
+						></hyr-button>
+					</div>
+				</div>
+
+				<div
+					class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap"
+					*ngIf="canShowDetails"
+				>
+					<div
+						class="info-card border d-flex justify-content-center align-items-center flex-column rounded-lg"
+					>
+						<span class="fs-24">{{ this.jobDetails?.basic_details?.number_of_vacancies }}</span>
+						<span class="text-color mt-2">{{ 'man_power_plan.number_of_vacancies' | translate }}</span>
+					</div>
+					<div
+						class="info-card border d-flex justify-content-center align-items-center flex-column position-relative rounded-lg"
+					>
+						<span class="fs-24">{{ this.jobDetails?.basic_details?.number_of_vacancies }}</span>
+						<span class="text-color mt-2">{{ 'man_power_plan.no_of_applicants' | translate }}</span>
+						<span
+							class="text-primary fs-12 position-absolute link cursor-pointer text-underlined"
+							(click)="routeToViewApplicants()"
+							>{{ 'man_power_plan.view_applicants' | translate }}</span
+						>
+					</div>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<div class="d-flex flex-column flex-md-row justify-content-between my-2 mx-n2">
+		<div class="col-12 col-md-4 p-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+						</div>
+						<div class="ml-3">
+							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
+							<div class="text-color">
+								<span class="text-color">
+									{{ jobDetails?.created_at | localizedDate: 'd MMMM, y' }}
+									{{ 'others.by' | translate }}
+								</span>
+								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-md-4 p-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
+						</div>
+						<div class="ml-3">
+							<div class="font-weight-bolder mb-1">
+								{{ 'man_power_plan.date_published' | translate }}
+							</div>
+							<div>
+								<span class="text-color">
+									{{ jobDetails?.publishing_date | localizedDate: 'd MMMM, y' }}
+									{{ 'others.by' | translate }}
+								</span>
+								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-md-4 p-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<svg
+								width="14"
+								height="14"
+								viewBox="0 0 14 14"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M5.00065 0.666016V1.99935H9.00065V0.666016H10.334V1.99935H13.0007C13.1775 1.99935 13.347 2.06959 13.4721 2.19461C13.5971 2.31964 13.6673 2.4892 13.6673 2.66602V13.3327C13.6673 13.5095 13.5971 13.6791 13.4721 13.8041C13.347 13.9291 13.1775 13.9993 13.0007 13.9993H1.00065C0.82384 13.9993 0.654271 13.9291 0.529247 13.8041C0.404222 13.6791 0.333984 13.5095 0.333984 13.3327V2.66602C0.333984 2.4892 0.404222 2.31964 0.529247 2.19461C0.654271 2.06959 0.82384 1.99935 1.00065 1.99935H3.66732V0.666016H5.00065ZM12.334 5.33268H1.66732V12.666H12.334V5.33268Z"
+									class="svg-fill-to-primary-color"
+								/>
+								<path
+									d="M7 8.55563L8.55563 7L9 7.44437L7.44437 9L9 10.5556L8.55563 11L7 9.44437L5.44437 11L5 10.5556L6.55563 9L5 7.44437L5.44437 7L7 8.55563Z"
+									class="svg-fill-to-primary-color"
+								/>
+							</svg>
+						</div>
+						<div class="ml-3">
+							<div class="font-weight-bolder mb-1">
+								{{ 'man_power_plan.date_closed_new' | translate }}
+							</div>
+							<div class="text-color">
+								{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMMM, y' }}
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+
+	<ng-container *ngIf="canShowDetails">
+		<hyr-primary-card-wrapper [showHeader]="false">
+			<ng-template #itemTemplate>
+				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
+				<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</ng-container>
+
+	<div *ngIf="canShowDetails" class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
+		<div class="col-12 col-md-6 mb-3 mb-md-0 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters' | translate }}</div>
+					<div *ngIf="recruiters?.length">
+						<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
+					</div>
+					<p *ngIf="!recruiters?.length" class="py-2 m-0">
+						{{ 'man_power_plan.no_ recruiter_for_job' | translate }}
+					</p>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div *ngIf="canShowDetails" class="col-12 col-md-6 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="mb-2 font-weight-bolder">
+						{{ 'man_power_plan.hiring_managers' | translate }}
+					</div>
+					<div *ngIf="hiringManagers?.length">
+						<hyr-name-container background="bg-success-100" [names]="hiringManagers"> </hyr-name-container>
+					</div>
+					<p *ngIf="!hiringManagers?.length" class="py-2 m-0">
+						{{ 'man_power_plan.no_hiring_manager_for_job' | translate }}
+					</p>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+
+	<div class="d-flex flex-column-reverse flex-md-row justify-content-between mx-n3">
+		<div class="col-12 col-md-8 fit-height-content pr-md-2">
+			<ng-container *ngIf="canShowDetails">
+				<hyr-primary-card-wrapper [showHeader]="false">
+					<ng-template #itemTemplate>
+						<div class="d-flex justify-content-between">
+							<div>
+								<div class="mb-2 font-weight-bolder">
+									{{ 'man_power_plan.current_requisition_status' | translate }}
+								</div>
+								<hyr-job-post-approvers
+									[jobPost]="jobDetails"
+									[approvers]="jobDetails?.basic_details?.approvers"
+									alignment="justify-content-start"
+								></hyr-job-post-approvers>
+							</div>
+
+							<div>
+								<hyr-job-post-pretty-status
+									[status]="jobDetails?.latest_status?.status"
+									[showInRow]="true"
+									[showLeftLabel]="false"
+								></hyr-job-post-pretty-status>
+							</div>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</ng-container>
+			<div [ngClass]="canShowDetails ? 'my-3' : ''">
+				<hyr-primary-card-wrapper [showHeader]="false">
+					<ng-template #itemTemplate>
+						<div class="pb-4 mb-4 border-bottom">
+							<div class="mb-3 font-weight-bolder">
+								{{ 'man_power_plan.job_description' | translate }}
+							</div>
+							<div
+								class="text-color paragraph-container"
+								[innerHTML]="jobDetails?.extra_details?.job_description"
+							></div>
+						</div>
+						<div class="pb-4 mb-3 border-bottom">
+							<div class="mb-4 font-weight-bolder">
+								{{ 'man_power_plan.job_requirements' | translate }}
+							</div>
+							<div
+								class="text-color paragraph-container"
+								[innerHTML]="jobDetails?.extra_details?.job_requirements"
+							></div>
+						</div>
+
+						<div class="pb-4 mb-4 border-bottom" *ngIf="jobDetails?.preferable?.skills?.length">
+							<div class="mb-3 font-weight-bolder">
+								{{ 'man_power_plan.required_skills' | translate }}
+							</div>
+							<div class="d-flex align-items-center" *ngFor="let skill of jobDetails.preferable.skills">
+								<div class="bullets mr-2 rounded-circle bg-primary"></div>
+								<div class="text-color">{{ skill?.job_post }}</div>
+							</div>
+						</div>
+
+						<div *ngIf="jobDetails?.extra_details?.benefits?.length">
+							<div class="mb-4 font-weight-bolder">
+								{{ 'job_seeker.benefits_and_deductions' | translate }}
+							</div>
+
+							<div
+								class="row no-gutters row-gap-3 d-flex flex-column align-items-center flex-sm-row justify-content-between flex-wrap"
+							>
+								<div
+									class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-center benefit-item border p-4"
+									*ngFor="let benefit of jobDetails?.extra_details?.benefits; let last = last"
+								>
+									<div class="mb-3 benefit-icon" *ngIf="benefit.icon">
+										<img
+											draggable="false"
+											[src]="
+												apiPaths.files.getFile.replace(
+													'{file_key}',
+													encodeURIComponent(benefit.icon)
+												)
+											"
+											alt=""
+											(error)="benefit.imageLoadError = true"
+										/>
+									</div>
+									<div class="text-color text-center">
+										{{ benefit.job_post }}
+									</div>
+								</div>
+							</div>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+
+				<div class="mt-4" *ngIf="extraFields?.length">
+					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.extra_fields' | translate }}</div>
+					<div class="d-flex flex-wrap no-gutters mx-n2">
+						<div class="col-12 col-md-6 p-2" *ngFor="let extraField of extraFields">
+							<hyr-primary-card-wrapper [showHeader]="false">
+								<ng-template #itemTemplate>
+									<div class="mb-2 font-weight-bolder">
+										{{ extraField.label | translate }}
+									</div>
+
+									<div class="text-color">
+										<span
+											class="text-capitalize"
+											*ngIf="extraField.type !== inputBuilderTypes.UPLOAD"
+										>
+											<span
+												class="text-color"
+												*ngFor="let value of extraField.values; let index = index"
+											>
+												{{ value.value
+												}}<span
+													*ngIf="
+														extraField?.values?.length &&
+														index !== (extraField?.values)!.length - 1
+													"
+													>,</span
+												>
+												<div class="px-2" *ngIf="value.comment">
+													{{ value.comment }}
+												</div>
+											</span>
+										</span>
+										<span
+											class="text-capitalize"
+											*ngIf="extraField.type === inputBuilderTypes.UPLOAD"
+										>
+											<span
+												class="text-primary"
+												*ngFor="let value of extraField.values; let index = index"
+											>
+												<span class="cursor-pointer" (click)="downloadFile(value.value)">{{
+													value.value
+												}}</span
+												><span
+													*ngIf="
+														extraField?.values?.length &&
+														index !== (extraField?.values)!.length - 1
+													"
+													>,</span
+												>
+												<div class="px-2" *ngIf="value.comment">
+													{{ value.comment }}
+												</div>
+											</span>
+										</span>
+									</div>
+								</ng-template>
+							</hyr-primary-card-wrapper>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div
+			class="col-12 col-md-4 d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3 fit-height-content no-gutters pl-md-1"
+			*ngIf="jobDetails?.extra_details"
+		>
+			<ng-container *ngFor="let item of mainInfoList">
+				<div
+					class="mb-2 col-12"
+					*ngIf="checkFieldIfExists(item) && !websiteSettingsService.isHiddenField(item.label)"
+				>
+					<hyr-primary-card-wrapper [showHeader]="false">
+						<ng-template #itemTemplate>
+							<div class="mb-2 font-weight-bolder">{{ 'job_seeker.' + item.label | translate }}</div>
+							<div class="text-color">
+								<span
+									class="text-capitalize"
+									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
+									>{{ item.value }}</span
+								>
+								<span *ngIf="item.label === 'joining_date'">{{
+									item.value
+										? (item.value | localizedDate: 'd MMM, y')
+										: ('man_power_plan.immediately' | translate)
+								}}</span>
+								<span *ngIf="item.label === 'driving_license'">
+									{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
+								</span>
+								<span *ngIf="item.extraValue"> - </span>
+								<span class="font-italic" *ngIf="item.extraValue">
+									{{ item.extraValue }}
+								</span>
+							</div>
+						</ng-template>
+					</hyr-primary-card-wrapper>
+				</div>
+			</ng-container>
+		</div>
+	</div>
+</div>

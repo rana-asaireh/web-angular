@@ -162,6 +162,10 @@ const routes: Routes = [
 						m => m.SortingCriteriaModule,
 					),
 			},
+			{
+				path: 'audit-log',
+				loadChildren: () => import('./modules/admin/audit-log/audit-log.module').then(m => m.AuditLogModule),
+			},
 		],
 	},
 	{

@@ -1,10 +1,10 @@
 <div
-	class="d-flex flex-column justify-content-center card-container rounded-lg p-4 w-100 h-100"
+	class="d-flex flex-column justify-content-center card-container rounded-lg p-4 w-100 h-100 position-relative"
 	[ngClass]="[
 		cardInfoSchema.bgColor ? cardInfoSchema.bgColor : '',
 		cardInfoSchema.isFade ? 'bg-fade' : '',
 		cardInfoSchema.isActive ? 'bg-links' : '',
-		cardInfoSchema.isCenter ? 'align-items-center' : ''
+		cardInfoSchema.isCenter ? 'align-items-center' : '',
 	]"
 >
 	<span

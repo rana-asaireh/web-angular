@@ -17,7 +17,6 @@ export class BackComponent implements OnInit {
 	};
 	currentLang = '';
 
-	@Input() isArrow = false;
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}

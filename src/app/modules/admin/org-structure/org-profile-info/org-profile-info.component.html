@@ -1,19 +1,8 @@
 <div class="w-100">
 	<ng-container *ngIf="showProfile">
 		<div class="d-flex gap-2 pt-2 pb-3 text-left align-items-center">
-			<div
-				class="d-flex flex-column border p-2 rounded logo-container justify-content-center align-items-center"
-				[ngClass]="{ 'default-icon': !showLogo }"
-			>
-				<hyr-logo
-					*ngIf="showLogo; else defaultProfileIcon"
-					[logoUrl]="orgItem?.logo"
-					[clickable]="false"
-					(failedToLoadImage)="showLogo = false"
-				></hyr-logo>
-				<ng-template #defaultProfileIcon>
-					<i class="ri-building-4-line fs-29"></i>
-				</ng-template>
+			<div class="d-flex flex-column border p-2 rounded logo-container justify-content-center align-items-center">
+				<hyr-logo [logoUrl]="orgItem?.logo" [clickable]="false"></hyr-logo>
 			</div>
 			<div class="w-100">
 				<h5 class="w-100 fs-16 text-headings m-0 mb-1">{{ orgItem?.name }}</h5>

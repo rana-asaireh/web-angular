@@ -91,6 +91,7 @@ import { InterviewSlotDetailsWithActionComponent } from './application-page/appl
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
 import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { ApplicationDocumentsListComponent } from './application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
+import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -113,6 +114,7 @@ const declarations = [
 	CandidateCardComponent,
 	JobApplicantLookingStatusComponent,
 	FoldersComponent,
+	FolderModalComponent,
 	ApplicantMainInfoComponent,
 	CandidateHistoryModalComponent,
 	CandidateHistoryItemComponent,

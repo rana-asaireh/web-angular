@@ -3,7 +3,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
@@ -30,7 +30,7 @@ export class CandidatesListV2Component implements OnInit {
 	@Output() resetSearch = new EventEmitter();
 	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
 	isFilterShown = true;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
 		label: '',
@@ -57,14 +57,24 @@ export class CandidatesListV2Component implements OnInit {
 		private router: Router,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
+			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
+			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
+		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
+	}
+	moveToInternal(): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		this.searchSubmitted.emit();
 	}
 
 	reset(event: FormGroup): void {
@@ -78,6 +88,6 @@ export class CandidatesListV2Component implements OnInit {
 			selectedNumber = LIMIT_10;
 		}
 		this.numberOfSelectedCards = selectedNumber;
-		this.cardLimitUpdated.emit(selectedNumber);
+		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });
 	}
 }

@@ -110,7 +110,7 @@
         "create": "إنشاء",
         "back": "عودة",
         "notification" :"الاشعارات",
-        "side_filter":"تصنيف جانبي",
+        "side_filter_new":"تصنيفات",
         "by":"بواسطة",
         "on":"في",
         "add_now":"إضافة الآن",
@@ -120,6 +120,7 @@
         "waiting":"في الانتظار",
         "pending":"في الانتظار",
         "question_mark":"؟"
-
+,
+        "change":"تغيير الصورة"
     }
 }

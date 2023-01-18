@@ -175,7 +175,7 @@ export class SignupFormComponent implements OnInit {
 		}
 		this.authService.signupJobseeker(signupData).subscribe(
 			() => {
-				this.toastService.show(this.translationService.instant('signup.created_successfully'), {
+				this.toastService.show(this.translationService.instant('signup.created_successfully_new'), {
 					classname: 'bg-success text-light',
 				});
 				// redirect to login after success

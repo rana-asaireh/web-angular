@@ -22,8 +22,7 @@ import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 
 export interface JobSeeker {
-	updatedAt: Date;
-	createdAt: Date;
+	updated_at: Date;
 	complete_step: number;
 	completed: boolean;
 	total_rating: number;
@@ -104,6 +103,14 @@ export interface JobSeeker {
 	uploaded_by: UploadedBy;
 }
 
+export interface UploadedByAgency {
+	at: string;
+	from: string;
+	is_internal: boolean;
+	name: string;
+	user: string;
+}
+
 export interface DocumentDetailRequested {
 	by: string;
 	at: number;
@@ -181,8 +188,8 @@ export interface Applicant {
 	stages?: Stage2[];
 	shared: any[];
 	shared_with?: { agency: string; name: string; shared_stage: string; at: Date };
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	job_offers?: JobOffer[];
 	__v: number;
 	by?: any[];
@@ -203,6 +210,7 @@ export interface Applicant {
 	org_structure?: string;
 	recruiter?: string[];
 	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
+	uploaded_by_agency?: UploadedByAgency;
 }
 
 export interface UploadedBy {

@@ -31,7 +31,7 @@ export class AllJobsV2Component implements OnInit {
 	withDynamicFilter = false;
 	allJobsSchema = allJobsSchema;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,

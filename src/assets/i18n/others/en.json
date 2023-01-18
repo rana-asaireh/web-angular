@@ -118,7 +118,7 @@
         "present": "Present",
         "all_documents":"All documents",
         "notification" :"Notification",
-        "side_filter":"Side Filter",
+        "side_filter_new":"Side Filter",
         "by":"by",
         "on":"on",
         "add_now":"Add now",
@@ -127,6 +127,7 @@
         "accepted":"Accepted",
         "waiting":"Waiting",
         "pending":"Pending",
-        "question_mark":"?"
+        "question_mark":"?",
+        "change":"Change"
     }
 }

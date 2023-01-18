@@ -114,7 +114,7 @@ export class WebsiteSettingsService {
 			show_whatsapp_icon,
 			show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
 			show_email_icon,
-		} = data.social_media;
+		} = data?.social_media || {};
 		if (
 			!show_facebook_icon &&
 			!show_twitter_icon &&

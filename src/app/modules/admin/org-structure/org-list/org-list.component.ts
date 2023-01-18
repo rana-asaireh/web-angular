@@ -46,7 +46,7 @@ export class OrgListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchFilter = {
 				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				query: queryParams?.query || '',
+				query: queryParams?.term || '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -68,7 +68,7 @@ export class OrgListComponent implements OnInit {
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
 				page: this.paginationService.pagination.page,
-				sort: 'createdAt:desc',
+				sort: 'created_at:desc',
 			})
 			.subscribe(
 				data => {

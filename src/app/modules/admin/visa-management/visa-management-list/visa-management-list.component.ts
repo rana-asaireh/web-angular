@@ -35,7 +35,7 @@ export class VisaManagementListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = queryParams?.query || '';
+			this.searchQuery = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllVisas(this.paginationService.pagination.page);

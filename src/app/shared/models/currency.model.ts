@@ -6,8 +6,8 @@ export interface Currency {
 	name: string;
 	abbreviation: string;
 	symbol: string;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 	translations: Translation;
 }

@@ -122,6 +122,11 @@ export class MainNavMenuService {
 						],
 					},
 					{
+						title: '',
+						link: 'admin/man-power-plan/details',
+						hasPermission: false,
+					},
+					{
 						title: 'fields_list.shared_profiles',
 						link: '/admin/man-power-plan/shared-profiles',
 						hasPermission:
@@ -481,6 +486,16 @@ export class MainNavMenuService {
 										link: '/admin/dropdown-values/job-post/hospitals',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.contract_types',
+										link: '/admin/dropdown-values/job-post/contract-types',
+										hasPermission: websiteSettings.enable_contract_type,
+									},
+									{
+										title: 'settings.dropdown_values.contract_periods',
+										link: '/admin/dropdown-values/job-post/contract-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -685,7 +700,7 @@ export class MainNavMenuService {
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
-						link: '',
+						link: '/admin/exportable-fields/',
 						children: [
 							{
 								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
@@ -725,6 +740,11 @@ export class MainNavMenuService {
 						title: 'assessment_builder.assessment_builder',
 						link: '/admin/assessment-builder',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
+					},
+					{
+						title: 'audit_log.audit_log',
+						link: '/admin/audit-log',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},
 				],
 			},

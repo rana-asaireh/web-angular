@@ -19,6 +19,7 @@ import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 import { RegistrationFormsListComponent } from '../job-seeker/registration-form/components/registration-forms-list/registration-forms-list.component';
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
+import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
 
 @Component({
@@ -39,6 +40,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		BurgerMenuComponent,
 		RegistrationFormsListComponent,
 		QuickSearchBoxComponent,
+		JobPostDropDownValuesCardComponent,
 	];
 	xmlDoc: Document | null = null;
 
@@ -91,8 +93,8 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	}
 
 	compileCustomJavascript(): void {
-		const newScript = document.createElement('script');
-		const scriptContents = document.createTextNode(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
+		const newScript = document?.createElement('script');
+		const scriptContents = document?.createTextNode(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
 		if (scriptContents) {
 			newScript.appendChild(scriptContents);
 			document.body.appendChild(newScript);

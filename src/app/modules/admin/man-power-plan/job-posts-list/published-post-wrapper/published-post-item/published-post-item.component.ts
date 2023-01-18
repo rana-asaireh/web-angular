@@ -170,7 +170,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	shareWithJobProvider(): void {
-		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
+		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'xl' });
 		modalReference.componentInstance.jobPostId = this.jobPost._id;
 		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
 		modalReference.result.then(
@@ -222,7 +222,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.router.navigate([`admin/man-power-plan/job-details/${this.jobPost._id}`]);
+		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 
 	getAgenciesString(jobPost: JobPost): string {

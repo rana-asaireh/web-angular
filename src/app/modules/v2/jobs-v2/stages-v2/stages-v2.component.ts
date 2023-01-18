@@ -104,7 +104,7 @@ export class StagesV2Component implements OnInit {
 	isSearchInputVisible = true;
 	lang!: string;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -304,12 +304,7 @@ export class StagesV2Component implements OnInit {
 					);
 
 					this.closeModal();
-					this.getApplicantsList(
-						this.jobId,
-						this.activeStage?._id,
-						this.paginationService.pagination.page,
-						this.urlParams,
-					);
+					this.getJobDetails(this.jobId);
 				},
 				(_: any) => (this.isLoading = false),
 			);
@@ -317,6 +312,7 @@ export class StagesV2Component implements OnInit {
 	}
 
 	sortApplicantsClicked($event: any): void {
+		this.urlParams.sort = '';
 		this.urlParams = {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,

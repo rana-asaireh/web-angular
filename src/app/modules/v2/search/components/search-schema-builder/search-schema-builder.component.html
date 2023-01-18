@@ -46,8 +46,10 @@
 								class="text-primary cursor-pointer pl-1 text-left"
 							>
 								{{
-									(section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_all')
-										| translate
+									(section?.isShowMore
+										? 'fields_list.' + 'show_less_new'
+										: 'fields_list.' + 'show_all_new'
+									) | translate
 								}}
 							</p>
 						</ng-template>
@@ -62,6 +64,5 @@
 		[block]="true"
 		size="btn-lg"
 		icon="ri-restart-line"
-		*ngIf="canShowResetButton"
 	></hyr-button>
 </div>

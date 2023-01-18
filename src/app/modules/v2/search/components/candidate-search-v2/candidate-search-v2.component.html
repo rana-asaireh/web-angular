@@ -5,6 +5,6 @@
 	[withDynamicFilter]="withDynamicFilter"
 	[candidateSearchSchema]="candidateSearchSchema"
 	(resetSearch)="resetEventHandle($event)"
-	(cardLimitUpdated)="setCardsLimits($event)"
 	(pageChanged)="changePage($event)"
+	(searchSubmitted)="loadCandidates(true)"
 ></hyr-candidates-list-v2>

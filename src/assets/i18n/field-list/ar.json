@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "contract_periods":"مدة العقود",
+        "same_field_already_added": "الحقل مضاف مسبقا",
         "education_grading_system_range": "مستوى العلامات",
         "candidate_type": "نوع المرشح",
         "internal": "داخلي",
@@ -18,7 +20,7 @@
         "completed": "مكتمل",
         "schedualed": "مجدول",
         "show_more": "المزيد",
-        "show_less": "... عرض اقل",
+        "show_less_new": "عرض اقل ...",
         "search": "ابحث",
         "budget_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "jobs_requisitions": "طلبات العمل",
@@ -242,7 +244,7 @@
         "default": "الوضع الإفتراضي",
         "remark": "ملاحظة",
         "job": "الوظيفة",
-        "show_all":"... عرض الكل",
+        "show_all_new":"عرض الكل ...",
         "filter":"تصنيف",
         "upcoming_interviews":"المقابلات القادمة",
         "scheduled_interviews":"المقابلات المجدولة",
