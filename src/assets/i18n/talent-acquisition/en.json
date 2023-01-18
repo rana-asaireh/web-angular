@@ -276,6 +276,7 @@
         "number_of_stars": "{{stars}} Stars",
         "fields_rating": "{{rating}} rating",
         "candidate_s_moved_successfully": "Candidate(s) moved successfully",
+        "new_candidate_s_moved_successfully": "Bulk feedback running in background, this may take some time",
         "candidate_moved_successfully": "Candidate moved successfully",
         "cant_move_candidate_from_stage": "Can't move candidate from {{current_stage}} stage",
         "moved_interview_successfully": "Moved interview successfully",
