@@ -1,6 +1,7 @@
 {
     "technical_settings": {
         "password_life_time":"Password Life Time",
+        "password_life_time_exepted_users": "Password life time exepted users",
         "can_see_current_process_stage":"Can see current process stage",
         "can_update_joining_date": "Can update joining date",
         "number_of_decimals_digits_for_benefits" : "Number of decimal digits for benefits",

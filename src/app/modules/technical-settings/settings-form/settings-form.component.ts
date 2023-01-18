@@ -341,6 +341,17 @@ export class SettingsFormComponent implements OnInit {
 			min: 0,
 		},
 	};
+	passwordLifeTimeExeptedUsers = new Dropdown({
+		key: 'password_life_time_exepted_users',
+		label: 'technical_settings.password_life_time_exepted_users',
+		config: {
+			isTagMenu: true,
+			canClearAll: true,
+			isSearchable: true,
+			multiple: true,
+		},
+		options: [],
+	});
 
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',

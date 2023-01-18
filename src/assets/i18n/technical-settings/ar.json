@@ -1,6 +1,7 @@
 {
     "technical_settings": {
         "password_life_time":"العمر الافتراضي لكلمة السر",
+        "password_life_time_exepted_users": "المستخدمون المستثنون من كلمة المرور المحدودة",
         "can_see_current_process_stage":"يستطيع رؤية المرحلة الحالية",
         "can_update_joining_date": "تفعيل القدرة على تغيير تاريخ الانضمام",
         "number_of_decimals_digits_for_benefits" : "عدد الخانات العشرية للمزايا",
