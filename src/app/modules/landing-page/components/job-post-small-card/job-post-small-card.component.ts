@@ -23,15 +23,20 @@ export class JobPostSmallCardComponent implements OnInit {
 	}
 
 	getJobsList(limit: string): any {
-		this.jobSeekerJobsService
-			.getJobsList({
-				page: 1,
-				sort: 'publishing_date:-1',
-				limit: +limit,
-				sector: this.sectors.split(',').map(sector => sector.trim()),
-			})
-			.subscribe((data: any) => {
-				this.jobPosts = data;
-			});
+		const params = this.sectors
+			? {
+					page: 1,
+					sort: 'publishing_date:-1',
+					limit: +limit,
+					sector: this.sectors.split(',').map(sector => sector.trim()),
+			  }
+			: {
+					page: 1,
+					sort: 'publishing_date:-1',
+					limit: +limit,
+			  };
+		this.jobSeekerJobsService.getJobsList(params).subscribe((data: any) => {
+			this.jobPosts = data;
+		});
 	}
 }
