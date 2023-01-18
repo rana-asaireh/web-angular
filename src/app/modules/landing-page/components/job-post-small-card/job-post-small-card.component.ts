@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { JobPosts } from '@shared/models/job-post.model';
+import { isNotNullable } from '@shared/utilities/object';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 
 @Component({
@@ -23,18 +24,12 @@ export class JobPostSmallCardComponent implements OnInit {
 	}
 
 	getJobsList(limit: string): any {
-		const params = this.sectors
-			? {
-					page: 1,
-					sort: 'publishing_date:-1',
-					limit: +limit,
-					sector: this.sectors.split(',').map(sector => sector.trim()),
-			  }
-			: {
-					page: 1,
-					sort: 'publishing_date:-1',
-					limit: +limit,
-			  };
+		const params = {
+			page: 1,
+			sort: 'publishing_date:-1',
+			limit: +limit,
+			...(isNotNullable(this.sectors) && { sector: this.sectors.split(',').map(sector => sector.trim()) }),
+		};
 		this.jobSeekerJobsService.getJobsList(params).subscribe((data: any) => {
 			this.jobPosts = data;
 		});
