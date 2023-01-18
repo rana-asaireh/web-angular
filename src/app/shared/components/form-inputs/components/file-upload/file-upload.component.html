@@ -28,6 +28,8 @@
 			"
 			[ngClass]="input.config?.fileUploadType ? input.config?.fileUploadType : 'drag'"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
+			[enableCropper]="input?.config?.isCropEnabled"
+			[cropperOptions]="cropperOptions"
 		>
 			<!--Custom template -->
 			<div class="dropzoneTemplate d-flex align-items-center justify-content-center" id="dropzoneTemplate">

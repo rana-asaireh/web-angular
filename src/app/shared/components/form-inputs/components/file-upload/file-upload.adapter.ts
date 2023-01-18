@@ -15,6 +15,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 	}
 
 	public uploadFile(fileItem: FilePreviewModel): any {
+		console.log(fileItem);
 		if (!fileItem.skipUpload) {
 			const form = new FormData();
 			form.append('file', fileItem.file);
