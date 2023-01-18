@@ -19,11 +19,11 @@ import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-	selector: 'hyr-shared-offer-actions-modal-v2',
-	templateUrl: './shared-offer-actions-modal-v2.component.html',
-	styleUrls: ['./shared-offer-actions-modal-v2.component.scss'],
+	selector: 'hyr-jobs-shared-offers-actions-modal-v2',
+	templateUrl: './jobs-shared-offers-actions-modal-v2.component.html',
+	styleUrls: ['./jobs-shared-offers-actions-modal-v2.component.scss'],
 })
-export class SharedOfferActionsModalV2Component implements OnInit {
+export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() jobApplication!: Applicant;

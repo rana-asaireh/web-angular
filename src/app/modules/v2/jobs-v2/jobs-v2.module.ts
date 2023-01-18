@@ -17,20 +17,10 @@ import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-a
 import { AllJobsV2Component } from './all-jobs-v2/all-jobs-v2.component';
 import { JobsModule } from '../../job-seeker/jobs/jobs.module';
 import { MyJobsV2Component } from './my-jobs-v2/my-jobs-v2.component';
-import { SharedOfferActionsListV2Component } from './shared-offer-actions-list-v2/shared-offer-actions-list-v2.component';
-import { SharedOfferActionsModalV2Component } from './shared-offer-actions-list-v2/shared-offer-actions-modal-v2/shared-offer-actions-modal-v2.component';
-import { SharedOfferActionItemV2Component } from './shared-offer-actions-list-v2/shared-offer-action-item-v2/shared-offer-action-item-v2.component';
+import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offers-v2.module';
 
 @NgModule({
-	declarations: [
-		JobsRoutingListComponent,
-		StagesV2Component,
-		AllJobsV2Component,
-		MyJobsV2Component,
-		SharedOfferActionsListV2Component,
-		SharedOfferActionItemV2Component,
-		SharedOfferActionsModalV2Component,
-	],
+	declarations: [JobsRoutingListComponent, StagesV2Component, AllJobsV2Component, MyJobsV2Component],
 	imports: [
 		CommonModule,
 		SearchV2Module,
@@ -46,7 +36,8 @@ import { SharedOfferActionItemV2Component } from './shared-offer-actions-list-v2
 		RouterModule,
 		SharedModule,
 		TalentAcquisitionModule,
+		JobsSharedOffersV2Module,
 	],
-	exports: [AllJobsV2Component, SharedOfferActionsModalV2Component, SharedOfferActionItemV2Component],
+	exports: [AllJobsV2Component],
 })
 export class JobsV2Module {}

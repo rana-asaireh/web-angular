@@ -1,7 +1,7 @@
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 
 export const jobsSharedOffersSchema: FiltersSchema[] = [
 	{
@@ -53,9 +53,9 @@ export const jobsSharedOffersSchema: FiltersSchema[] = [
 				key: 'status',
 				label: 'status',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: Object.entries(OFFER_STATUS)
+				options: Object.entries(SHARED_ITEM_STATUS)
 					.filter((_: [string, number], value: number) => {
-						return value !== OFFER_STATUS.WAITING;
+						return value !== SHARED_ITEM_STATUS.WAITING;
 					})
 					.map(([key, value]: [string, number]) => {
 						return {

@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ApplicationDetailService } from '../../../admin/talent-acquisition/application-page/application-detail.service';
+import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -14,17 +14,17 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
 @Component({
-	selector: 'hyr-shared-offer-actions-list-v2',
-	templateUrl: './shared-offer-actions-list-v2.component.html',
-	styleUrls: ['./shared-offer-actions-list-v2.component.scss'],
+	selector: 'hyr-jobs-shared-offers-list-v2',
+	templateUrl: './jobs-shared-offers-list-v2.component.html',
+	styleUrls: ['./jobs-shared-offers-list-v2.component.scss'],
 })
-export class SharedOfferActionsListV2Component implements OnInit {
+export class jobsSharedOffersListV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';
 	offerIdToBeAcceptedOrRejected = '';
 	isSuperAdmin = false;
-	OfferStatus = OFFER_STATUS;
+	OfferStatus = SHARED_ITEM_STATUS;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter' };
 	jobsSharedOffersSchema = jobsSharedOffersSchema;
@@ -47,7 +47,7 @@ export class SharedOfferActionsListV2Component implements OnInit {
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams: {
-				status: this.route.snapshot.queryParams?.status ?? OFFER_STATUS.PENDING,
+				status: this.route.snapshot.queryParams?.status ?? SHARED_ITEM_STATUS.PENDING,
 			},
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,

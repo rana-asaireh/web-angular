@@ -1,4 +1,4 @@
-<div class="d-flex flex-column w-100 mb-4 text-left text-break">
+<div class="d-flex flex-column w-100 mb-4 text-left text-break" *ngIf="sharedOffers">
 	<div class="d-flex justify-content-between align-items-end flex-wrap mb-1 ml-1 no-gutters">
 		<div class="col-12 col-lg-8">
 			<span class="text-color">#{{ sharedOffers.job_post_number }}</span>
@@ -73,12 +73,12 @@
 								</div>
 
 								<div>
-									<hyr-shared-offer-actions-modal-v2
+									<hyr-jobs-shared-offers-actions-modal-v2
 										[jobPost]="sharedOffer.job_post"
 										[jobApplication]="sharedOffer.job_application"
 										[jobSeeker]="sharedOffer.job_seeker"
 										[canViewEvaluationForms]="canViewEvaluationForms"
-									></hyr-shared-offer-actions-modal-v2>
+									></hyr-jobs-shared-offers-actions-modal-v2>
 								</div>
 							</div>
 
@@ -167,8 +167,8 @@
 									<span class="font-weight-bolder text-heading mb-2">
 										{{ 'talent_acquisition.application_date' | translate }}
 									</span>
-									<span class="text-color">
-										{{ sharedOffer?.job_application?.createdAt | localizedDate: 'd MMM, y' }}
+									<span class="text-color" *ngIf="sharedOffer?.job_application?.created_at">
+										{{ sharedOffer?.job_application?.created_at | localizedDate: 'd MMM, y' }}
 									</span>
 								</div>
 

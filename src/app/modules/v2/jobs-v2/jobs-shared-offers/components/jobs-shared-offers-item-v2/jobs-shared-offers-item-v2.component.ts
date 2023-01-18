@@ -10,20 +10,20 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { ApplicationDetailService } from '../../../../admin/talent-acquisition/application-page/application-detail.service';
+import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { JobApproversModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 
 @Component({
-	selector: 'hyr-shared-offer-action-item-v2',
-	templateUrl: './shared-offer-action-item-v2.component.html',
-	styleUrls: ['./shared-offer-action-item-v2.component.scss'],
+	selector: 'hyr-jobs-shared-offers-item-v2',
+	templateUrl: './jobs-shared-offers-item-v2.component.html',
+	styleUrls: ['./jobs-shared-offers-item-v2.component.scss'],
 })
-export class SharedOfferActionItemV2Component implements OnInit {
+export class JobsSharedOffersItemV2Component implements OnInit {
 	@Input() sharedOffers!: JobOffers;
 	@Input() websiteSettings?: WebsiteSettings;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
@@ -47,7 +47,7 @@ export class SharedOfferActionItemV2Component implements OnInit {
 	recruiters!: string[];
 	hiringMangers!: string[];
 	applicantAvatar = '';
-	OFFER_STATUS = OFFER_STATUS;
+	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -60,26 +60,27 @@ export class SharedOfferActionItemV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.loadPermissions();
+		console.log(this.sharedOffers);
 	}
 
 	isStatusRejected(sharedOffersItem: SharedOffersModel): boolean {
 		return (
-			sharedOffersItem.approved_by_jobseeker?.approved === OFFER_STATUS.REJECTED ||
-			sharedOffersItem.approved_by_approvers === OFFER_STATUS.REJECTED
+			sharedOffersItem.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED ||
+			sharedOffersItem.approved_by_approvers === SHARED_ITEM_STATUS.REJECTED
 		);
 	}
 
 	isStatusApproved(sharedOffersItem: SharedOffersModel): boolean {
 		return (
-			sharedOffersItem.approved_by_jobseeker?.approved === OFFER_STATUS.ACCEPTED &&
-			sharedOffersItem.approved_by_approvers === OFFER_STATUS.ACCEPTED
+			sharedOffersItem.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED &&
+			sharedOffersItem.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED
 		);
 	}
 
 	isStatusPending(sharedOffersItem: SharedOffersModel): boolean {
 		return (
-			(sharedOffersItem.approved_by_jobseeker?.approved === OFFER_STATUS.PENDING ||
-				sharedOffersItem.approved_by_approvers === OFFER_STATUS.PENDING) &&
+			(sharedOffersItem.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
+				sharedOffersItem.approved_by_approvers === SHARED_ITEM_STATUS.PENDING) &&
 			!this.isCanAcceptRejectOffer(sharedOffersItem)
 		);
 	}
@@ -88,8 +89,8 @@ export class SharedOfferActionItemV2Component implements OnInit {
 		return (
 			(sharedOffersItem?.current_approver && sharedOffersItem.current_approver?.includes(this.currentUserId)) ||
 			(this.isSuperAdmin &&
-				sharedOffersItem.approved_by_approvers !== OFFER_STATUS.ACCEPTED &&
-				sharedOffersItem.approved_by_approvers !== OFFER_STATUS.REJECTED)
+				sharedOffersItem.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
+				sharedOffersItem.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED)
 		);
 	}
 
