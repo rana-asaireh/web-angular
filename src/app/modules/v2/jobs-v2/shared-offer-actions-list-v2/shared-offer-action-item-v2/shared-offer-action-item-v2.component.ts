@@ -10,7 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { ApplicationDetailService } from '../../../../../application-detail.service';
+import { ApplicationDetailService } from '../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
@@ -19,15 +19,14 @@ import { JobApproversModalComponent } from 'src/app/modules/admin/man-power-plan
 import { OFFER_STATUS } from '@shared/constants/general';
 
 @Component({
-	selector: 'hyr-shared-offer-action-item',
-	templateUrl: './shared-offer-action-item.component.html',
-	styleUrls: ['./shared-offer-action-item.component.scss'],
+	selector: 'hyr-shared-offer-action-item-v2',
+	templateUrl: './shared-offer-action-item-v2.component.html',
+	styleUrls: ['./shared-offer-action-item-v2.component.scss'],
 })
-export class SharedOfferActionItemComponent implements OnInit {
+export class SharedOfferActionItemV2Component implements OnInit {
 	@Input() sharedOffers!: JobOffers;
 	@Input() websiteSettings?: WebsiteSettings;
-	@Output() offerUpdated: EventEmitter<{ offer: JobOffers; limit: number }> = new EventEmitter();
-	@Output() viewMoreClicked: EventEmitter<{ offer: JobOffers; page: number }> = new EventEmitter();
+	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	modalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -45,11 +44,9 @@ export class SharedOfferActionItemComponent implements OnInit {
 	isSuperAdmin = false;
 	canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
-	page = 1;
 	recruiters!: string[];
 	hiringMangers!: string[];
 	applicantAvatar = '';
-
 	OFFER_STATUS = OFFER_STATUS;
 	constructor(
 		private modalService: NgbModal,
@@ -120,7 +117,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 			delete approveData.reason;
 		}
 		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(() => {
-			this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
+			this.offerUpdated.emit();
 			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
 				classname: 'bg-success text-light',
 			});
@@ -170,7 +167,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 				offerId,
 			})
 			.subscribe(() => {
-				this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
+				this.offerUpdated.emit();
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
 					{

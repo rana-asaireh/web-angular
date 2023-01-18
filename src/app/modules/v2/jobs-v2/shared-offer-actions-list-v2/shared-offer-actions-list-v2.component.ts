@@ -1,0 +1,96 @@
+import { Component, OnInit } from '@angular/core';
+import { ApplicationDetailService } from '../../../admin/talent-acquisition/application-page/application-detail.service';
+import { TranslateService } from '@ngx-translate/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SharedOffersModels } from '@shared/models/shared-offers.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { OFFER_STATUS } from '@shared/constants/general';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
+@Component({
+	selector: 'hyr-shared-offer-actions-list-v2',
+	templateUrl: './shared-offer-actions-list-v2.component.html',
+	styleUrls: ['./shared-offer-actions-list-v2.component.scss'],
+})
+export class SharedOfferActionsListV2Component implements OnInit {
+	websiteSettings!: WebsiteSettings;
+	sharedOffersList!: SharedOffersModels;
+	currentUserId = '';
+	offerIdToBeAcceptedOrRejected = '';
+	isSuperAdmin = false;
+	OfferStatus = OFFER_STATUS;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter' };
+	jobsSharedOffersSchema = jobsSharedOffersSchema;
+	constructor(
+		private applicationDetailService: ApplicationDetailService,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		private userService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		public paginationService: PaginationService,
+		private route: ActivatedRoute,
+		private router: Router,
+		public filtersV2Service: FiltersV2Service,
+	) {}
+
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+		this.currentUserId = this.userService.getUserData().user._id;
+		this.isSuperAdmin = this.userService.isSuperAdmin();
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: {
+				status: this.route.snapshot.queryParams?.status ?? OFFER_STATUS.PENDING,
+			},
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: false,
+		});
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getSharedOffersList();
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
+	}
+
+	getSharedOffersList(page: number = 1): void {
+		this.applicationDetailService
+			.sharedOffersList({
+				...this.route.snapshot.queryParams,
+				page,
+			})
+			.subscribe((data: any) => {
+				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
+				this.sharedOffersList = data;
+				scrollTo();
+			});
+	}
+
+	changePage(event: number): void {
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
+	}
+
+	reset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getSharedOffersList();
+		}
+	}
+
+	offerUpdated(): void {
+		this.getSharedOffersList();
+	}
+}

@@ -52,7 +52,6 @@ import { BoardingActionFormComponent } from './application-page/application-sub-
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
 import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
-import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
 import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
 import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
@@ -92,9 +91,6 @@ import { InterviewSlotDetailsWithActionComponent } from './application-page/appl
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
 import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { ApplicationDocumentsListComponent } from './application-page/application-sub-stages/application-documents/application-documents-list/application-documents-list.component';
-import { SharedOfferActionItemComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-action-item/shared-offer-action-item.component';
-import { SharedOfferActionsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-modal/shared-offer-actions-modal.component';
-import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -144,7 +140,6 @@ const declarations = [
 	SharedActionComponent,
 	CandidateCardComponent,
 	ApplyToJobModalComponent,
-	SharedOfferActionsListComponent,
 	OffersListHistoryComponent,
 	ShareOfferModalComponent,
 	EvaluationResultsComponent,
@@ -170,8 +165,6 @@ const declarations = [
 	ApplicationDocumentsComponent,
 	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
-	SharedOfferActionsModalComponent,
-	SharedFilterActionsComponent,
 ];
 @NgModule({
 	declarations: [
@@ -188,7 +181,6 @@ const declarations = [
 		InterviewActionBehalfOfCandidateComponent,
 		ApplicationDocumentsModalComponent,
 		ApplicationDocumentsListComponent,
-		SharedOfferActionItemComponent,
 	],
 	imports: [
 		CommonModule,

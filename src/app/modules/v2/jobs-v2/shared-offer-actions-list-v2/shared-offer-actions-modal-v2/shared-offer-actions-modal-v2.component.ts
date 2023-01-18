@@ -19,18 +19,17 @@ import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-	selector: 'hyr-shared-offer-actions-modal',
-	templateUrl: './shared-offer-actions-modal.component.html',
-	styleUrls: ['./shared-offer-actions-modal.component.scss'],
+	selector: 'hyr-shared-offer-actions-modal-v2',
+	templateUrl: './shared-offer-actions-modal-v2.component.html',
+	styleUrls: ['./shared-offer-actions-modal-v2.component.scss'],
 })
-export class SharedOfferActionsModalComponent implements OnInit {
+export class SharedOfferActionsModalV2Component implements OnInit {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() jobApplication!: Applicant;
 	@Input() isSharedProfile = false;
 	@Input() canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
-
 	SharedOffersActions = {
 		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
 		[SHARED_OFFERS_ACTIONS.VIEW_PROFILE]: () => this.viewProfile(this.jobSeeker._id),
@@ -38,6 +37,7 @@ export class SharedOfferActionsModalComponent implements OnInit {
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(this.jobApplication._id),
 	};
+
 	constructor(
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,

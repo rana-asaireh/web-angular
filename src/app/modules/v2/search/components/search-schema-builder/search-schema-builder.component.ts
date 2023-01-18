@@ -18,6 +18,7 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -60,17 +61,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
+		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
 	) {}
 
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
-
 		this.expandedPanelsIds = [];
-
-		if (this.searchData) {
-			this.formatFilter();
-		}
+		this.formatFilter();
 	}
 
 	ngOnDestroy(): void {
@@ -85,7 +83,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
-				if (!this.searchData.aggregations && !filterInput.dataSource) {
+				if (!this.searchData?.aggregations && !filterInput.dataSource) {
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 					return;
 				} else if (filterInput.dataSource) {
@@ -230,6 +228,20 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				return this.filtersV2Service.getInternalData('performance_result').subscribe(data => {
 					this.formatDropDownFilterOptions(filterInput, data);
 				});
+			},
+			jobTitle: () => {
+				return this.jobListService
+					.getOfferJobTitles({ term: '' })
+					.subscribe((data: { docs: { title: string }[] }) => {
+						filterInput.options = data.docs.map((option: { title: string }) => {
+							return {
+								_id: option.title,
+								label: option.title,
+								option: option.title,
+							};
+						});
+						filterInput.keyReference = Math.random();
+					});
 			},
 		};
 

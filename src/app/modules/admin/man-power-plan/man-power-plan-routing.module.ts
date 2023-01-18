@@ -7,7 +7,7 @@ import { JobTabsGuard } from './job-posts-list/guards/job-tabs.guard';
 import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.guard';
 import { JobUpdateGuard } from './job-posts-list/job-submit/guards/job-update.guard';
 import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
-import { SharedOfferActionsListComponent } from '../talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
+import { SharedOfferActionsListV2Component } from '../../v2/jobs-v2/shared-offer-actions-list-v2/shared-offer-actions-list-v2.component';
 import { JobsBudgetVacanciesV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancies-v2/jobs-budget-vacancies-v2.component';
 import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
 import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/components/jobs-requisitions-v2/jobs-requisitions-v2.component';
@@ -29,10 +29,10 @@ const routes: Routes = [
 			{ path: 'shared-profiles', component: SharedApplicationsListComponent },
 			{
 				path: 'shared-offers',
-				component: SharedOfferActionsListComponent,
+				component: SharedOfferActionsListV2Component,
 				children: [
-					{ path: 'offer-requisitions', component: SharedOfferActionsListComponent },
-					{ path: 'with-candidates', component: SharedOfferActionsListComponent },
+					{ path: 'offer-requisitions', component: SharedOfferActionsListV2Component },
+					{ path: 'with-candidates', component: SharedOfferActionsListV2Component },
 				],
 			},
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },

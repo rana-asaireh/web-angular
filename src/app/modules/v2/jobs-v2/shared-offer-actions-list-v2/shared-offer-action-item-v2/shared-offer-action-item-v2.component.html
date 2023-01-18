@@ -1,4 +1,4 @@
-<div class="d-flex flex-column w-100 mb-4 text-left">
+<div class="d-flex flex-column w-100 mb-4 text-left text-break">
 	<div class="d-flex justify-content-between align-items-end flex-wrap mb-1 ml-1 no-gutters">
 		<div class="col-12 col-lg-8">
 			<span class="text-color">#{{ sharedOffers.job_post_number }}</span>
@@ -73,12 +73,12 @@
 								</div>
 
 								<div>
-									<hyr-shared-offer-actions-modal
+									<hyr-shared-offer-actions-modal-v2
 										[jobPost]="sharedOffer.job_post"
 										[jobApplication]="sharedOffer.job_application"
 										[jobSeeker]="sharedOffer.job_seeker"
 										[canViewEvaluationForms]="canViewEvaluationForms"
-									></hyr-shared-offer-actions-modal>
+									></hyr-shared-offer-actions-modal-v2>
 								</div>
 							</div>
 
@@ -91,16 +91,19 @@
 									<span class="text-danger mr-1">
 										{{ 'talent_acquisition.rejected' | translate }}</span
 									>
-									<span class="text-primary"> ({{ 'talent_acquisition.reason' | translate }}?) </span>
+									<span class="text-primary">
+										({{ 'talent_acquisition.reason' | translate }}
+										{{ 'others.question_mark' | translate }})
+									</span>
 								</div>
 
 								<div
 									class="d-flex align-items-center align-self-start pl-1 justify-content-center"
 									*ngIf="isStatusApproved(sharedOffer)"
 								>
-									<span class="text-success font-weight-bold">{{
-										'talent_acquisition.approved' | translate
-									}}</span>
+									<span class="text-success font-weight-bold">
+										{{ 'talent_acquisition.approved' | translate }}
+									</span>
 								</div>
 
 								<div
@@ -144,15 +147,14 @@
 
 									<div>
 										<div>
-											<span
-												(click)="viewProfile(sharedOffer.job_seeker._id)"
-												class="font-weight-bolder text-heading"
-											>
+											<span class="font-weight-bolder text-heading">
 												{{ sharedOffer?.job_seeker?.full_name }}
 											</span>
-											<span class="text-primary cursor-pointer text-underlined ml-1">{{
-												'talent_acquisition.view_profile' | translate
-											}}</span>
+											<span
+												class="text-primary cursor-pointer text-underlined ml-1"
+												(click)="viewProfile(sharedOffer.job_seeker._id)"
+												>{{ 'talent_acquisition.view_profile' | translate }}</span
+											>
 										</div>
 										<div>
 											{{ 'talent_acquisition.reference_id' | translate }}:

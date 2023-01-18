@@ -1,26 +1,34 @@
 <hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
-<div *ngIf="sharedOffersList">
-	<div class="d-flex flex-column">
-		<!-- <hyr-shared-search-filters (queryChanges)="changeQuery($event)" (resetFilter)="reset()">
-		</hyr-shared-search-filters> -->
-		<!-- <hyr-offcanvas-wrapper [offcanvasSchema]="offcanvasSchema" (offcanvasClicked)="(false)" [isCanvasOpen]="false">
+
+<hyr-offcanvas-wrapper
+	[offcanvasSchema]="offcanvasSchema"
+	(offcanvasClicked)="isFilterShown = false"
+	[isCanvasOpen]="isFilterShown"
+>
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
-			[searchData]="searchData"
 			[withDynamicFilter]="false"
-			[searchSchema]="agenciesSchema"
+			[searchSchema]="jobsSharedOffersSchema"
 			(resetSearch)="reset($event)"
 			[websiteSettings]="websiteSettings"
 		></hyr-search-schema-builder>
 	</ng-template>
-</hyr-offcanvas-wrapper> -->
-		<hyr-shared-offer-action-item
+</hyr-offcanvas-wrapper>
+
+<div *ngIf="sharedOffersList">
+	<div class="d-flex flex-column">
+		<hyr-page-header-wrapper
+			[canShowSearch]="true"
+			[canShowFilter]="true"
+			(filterClicked)="isFilterShown = true"
+			(resetSearch)="reset($event)"
+		></hyr-page-header-wrapper>
+		<hyr-shared-offer-action-item-v2
 			[sharedOffers]="sharedOffers"
 			[websiteSettings]="websiteSettings"
-			(viewMoreClicked)="viewMoreClicked($event)"
-			(offerUpdated)="offerUpdated($event)"
+			(offerUpdated)="offerUpdated()"
 			*ngFor="let sharedOffers of sharedOffersList.docs; let i = index"
-		></hyr-shared-offer-action-item>
+		></hyr-shared-offer-action-item-v2>
 	</div>
 
 	<div class="w-100">

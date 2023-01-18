@@ -249,6 +249,8 @@
         "completed_interviews":"المقابلات المنتهية",
         "cancelled_interviews":"المقابلات الملغية",
         "offer_requisitions":"طلبات العرض",
-        "offers_shared_with_candidates":"عروض تم مشاركتها مع المرشحين"
+        "offers_shared_with_candidates":"عروض تم مشاركتها مع المرشحين",
+         "job_title":"المسمى الوظيفي"
+
 }
 }
