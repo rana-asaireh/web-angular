@@ -892,12 +892,12 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
-			formValue.number_of_passwords = websiteSettings?.number_of_passwords?.toString();
+			formValue.numberOfPasswords = websiteSettings?.password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
 			];
-			this.numberOfPasswords.answer = [websiteSettings?.number_of_passwords?.toString()];
+			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1108,7 +1108,7 @@ export class SettingsFormComponent implements OnInit {
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
-				number_of_passwords: this.formGroup.value.number_of_passwords,
+				password_history: this.formGroup.value.numberOfPasswords,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,

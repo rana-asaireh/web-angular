@@ -56,7 +56,7 @@ export interface WebsiteSettings {
 	default_language: string;
 	add_job: boolean;
 	multi_factor_authentication: boolean;
-	number_of_passwords: number;
+	password_history: number;
 	social_media: SocialMediaSettings;
 	targeted_org_structure_enabled: boolean;
 	performance_measurement_enabled: boolean;
