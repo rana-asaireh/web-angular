@@ -1,4 +1,4 @@
-@import './variables.scss';
+@import 'variables.scss';
 
 body {
 	color: var(--text-color);
@@ -82,8 +82,11 @@ body {
 
 hyr-admin-layout {
 	.page-body-content {
-		background-color: #f2f3f9;
+		background-color: $body;
 	}
+}
+hyr-public-pages-layout {
+	background-color: $body;
 }
 .paragraph-container > * {
 	margin: 0 !important;

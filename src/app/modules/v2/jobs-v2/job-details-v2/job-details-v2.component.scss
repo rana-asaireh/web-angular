@@ -7,7 +7,7 @@
 }
 
 .icon {
-	width: 36px;
+	min-width: 36px;
 	height: 36px;
 }
 
@@ -38,4 +38,13 @@
 
 .link {
 	bottom: 14px;
+}
+
+.logo-container {
+	width: 55px;
+	height: 55px;
+}
+
+#job-details .border-bottom:last-child {
+	border-bottom: 0 !important;
 }
