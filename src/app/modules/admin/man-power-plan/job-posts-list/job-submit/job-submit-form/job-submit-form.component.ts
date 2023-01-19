@@ -3063,11 +3063,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCountryValueIsOther(): void {
-		if (this.form.controls.countryOfTheJob.value === this.otherId) {
-			this.changeCityValidation(false);
-		} else {
-			this.changeCityValidation(true);
-		}
+		// TODO: I stop this section of code to move some critical tickets
+		// because it not work right and there is BE for it also
+		// we will back to it to relate the solution with [HYR-2843][HYR-5075]
+		// if (this.form.controls.countryOfTheJob.value === this.otherId) {
+		// 	this.changeCityValidation(false);
+		// } else {
+		// 	this.changeCityValidation(true);
+		// }
 	}
 	changeCityValidation(required: boolean): void {
 		this.extraDetailsFields.forEach((field, index) => {
