@@ -115,6 +115,7 @@ import { UpdateJoiningDateComponent } from './components/update-joining-date/upd
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
+import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -216,6 +217,7 @@ const components = [
 	CountdownTimerComponent,
 	NameContainerComponent,
 	BtnSpinnerComponent,
+	UpdateDeleteRestoreComponent,
 ];
 
 @NgModule({

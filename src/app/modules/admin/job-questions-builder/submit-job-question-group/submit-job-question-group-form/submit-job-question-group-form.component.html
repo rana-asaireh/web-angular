@@ -1,52 +1,64 @@
-<div class="light-shadow bg-white">
-	<header class="page-head">
-		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'create'">{{
-			'settings.job_questions.create_new_job_questionnaire' | translate
-		}}</span>
-		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'update'">{{
-			'settings.job_questions.update_job_questionnaire' | translate
-		}}</span>
-		<hyr-button label="others.back" (clicked)="goBack()"> </hyr-button>
-	</header>
-	<section class="p-3 border-top h-100">
-		<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100">
-			<div class="col-md-6 col-lg-4 px-0">
-				<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
-				<div class="bg-body p-3 mt-4" *ngIf="questionsList.length">
-					<h6>{{ 'settings.job_questions.questions_form' | translate }}</h6>
-					<div class="d-flex justify-content-between mt-3" *ngFor="let input of questionsList; index as i">
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="input"
-							[disabled]="true"
-							[index]="i"
-						></hyr-dynamic-input-painter>
-						<div class="d-flex">
-							<hyr-button
-								type="btn-outline-primary"
-								(clicked)="showQuestionBuilderModal(input, i)"
-								icon="create"
+<hyr-primary-card-wrapper [showHeader]="false">
+	<ng-template #itemTemplate>
+		<div>
+			<header class="d-flex justify-content-between mb-3">
+				<div>
+					<span class="font-weight-bolder text-heading" *ngIf="action === 'create'">{{
+						'settings.job_questions.create_new_job_questionnaire' | translate
+					}}</span>
+					<span class="font-weight-bolder text-heading" *ngIf="action === 'update'">{{
+						'settings.job_questions.update_job_questionnaire' | translate
+					}}</span>
+				</div>
+				<hyr-back></hyr-back>
+			</header>
+			<section class="ml-1">
+				<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100 no-gutters">
+					<div class="col-12">
+						<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
+						<div class="mt-4" *ngIf="questionsList.length">
+							<h6 class="text-heading font-weight-bolder">
+								{{ 'settings.job_questions.questions_form' | translate }}
+							</h6>
+							<div
+								class="d-flex justify-content-between align-items-center mt-3 bg-primary-100 p-3 rounded w-100"
+								*ngFor="let input of questionsList; index as i"
 							>
-							</hyr-button>
-							<hyr-button type="btn-outline-primary" (clicked)="deleteQuestion(i)" icon="delete">
-							</hyr-button>
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="input"
+									[disabled]="true"
+									[index]="i"
+									class="w-50"
+								></hyr-dynamic-input-painter>
+								<hyr-update-delete-restore
+									[isCanDelete]="true"
+									[isCanUpdate]="true"
+									(deleteButtonClicked)="deleteQuestion(i)"
+									(updateButtonClicked)="showQuestionBuilderModal(input, i)"
+								>
+								</hyr-update-delete-restore>
+							</div>
+						</div>
+						<div class="mt-4">
+							<hyr-button
+								type="btn-secondary"
+								label="settings.job_questions.insert_new_question"
+								(clicked)="showQuestionBuilderModal()"
+							></hyr-button>
 						</div>
 					</div>
-				</div>
-				<hyr-button
-					label="settings.job_questions.insert_new_question"
-					(clicked)="showQuestionBuilderModal()"
-				></hyr-button>
-			</div>
-			<div class="d-flex mt-4 border-top pt-3">
-				<hyr-button
-					[label]="
-						action === 'create'
-							? 'settings.job_questions.add_new_job_questionnaire'
-							: 'settings.job_questions.update_job_questionnaire'
-					"
-				></hyr-button>
-			</div>
-		</form>
-	</section>
-</div>
+					<div class="d-flex justify-content-end mt-4 pt-3">
+						<hyr-button
+							[label]="
+								action === 'create'
+									? 'settings.job_questions.add_new_job_questionnaire'
+									: 'settings.job_questions.update_job_questionnaire'
+							"
+						></hyr-button>
+					</div>
+				</form>
+			</section>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

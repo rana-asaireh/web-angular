@@ -6,10 +6,16 @@
 			(clicked)="searchSubmit(searchInputFormGroup)"
 			size="btn-lg"
 			icon="ri-search-line"
-			class="mx-1"
+			class="ml-1"
 		>
 		</hyr-button>
-		<hyr-button (clicked)="resetSearch.emit(searchInputFormGroup)" size="btn-lg" icon="ri-restart-line">
+		<hyr-button
+			*ngIf="canShowReset"
+			(clicked)="resetSearch.emit(searchInputFormGroup)"
+			size="btn-lg"
+			icon="ri-restart-line"
+			class="ml-1"
+		>
 		</hyr-button>
 	</ng-container>
 	<hyr-button

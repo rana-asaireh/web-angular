@@ -31,6 +31,7 @@ export class SearchInputComponent implements OnChanges {
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
+	@Input() canShowReset = true;
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
 	@Output() TermUpdated = new EventEmitter();

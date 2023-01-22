@@ -22,10 +22,10 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	searchQuery: any = {
 		query: '',
 	};
-	loaded = false;
-	canCreate = false;
-	canUpdate = false;
-	canDelete = false;
+	isLoaded = false;
+	isCanCreate = false;
+	isCanUpdate = false;
+	isCanDelete = false;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
 	constructor(
@@ -53,25 +53,26 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
+		this.isCanCreate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_CREATE);
+		this.isCanUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_UPDATE);
+		this.isCanDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
 	}
 
 	getJobQuestionGroupsList(page: number = 1): void {
 		this.jobQuestionsService.getAll(page, this.searchQuery).subscribe(
 			(data: JobQuestions) => {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
-				this.loaded = true;
+				this.isLoaded = true;
 				this.jobQuestionGroupsList = data;
+				console.log(data);
 			},
 			() => {
-				this.loaded = true;
+				this.isLoaded = true;
 			},
 		);
 	}
 
-	onEdit(id: string): void {
+	onUpdate(id: string): void {
 		this.router.navigate([`admin/job-question-builder/update/${id}`]);
 	}
 
@@ -80,7 +81,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.paginationService.updateURL();
 	}
 
-	deleteModal(form: JobQuestionsGroup): void {
+	handleDeleteRestreModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',

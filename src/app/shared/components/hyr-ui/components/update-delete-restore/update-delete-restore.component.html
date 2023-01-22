@@ -1,0 +1,12 @@
+<div class="d-flex fit-width-content">
+	<hyr-button *ngIf="isCanUpdate" icon="ri-pencil-fill" type="btn-outline-dark" (clicked)="onUpdate()" class="mr-2">
+	</hyr-button>
+	<hyr-button *ngIf="isCanDelete" icon="ri-delete-bin-fill" type="btn-outline-danger" (clicked)="onDelete()">
+	</hyr-button>
+	<hyr-button
+		*ngIf="isCanRestore"
+		icon="ri-history-fill"
+		type="btn-outline-danger"
+		(clicked)="onResotre()"
+	></hyr-button>
+</div>

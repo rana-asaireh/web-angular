@@ -1241,7 +1241,8 @@
             "are_you_sure_want_to_remove_question": "هل انت متأكد من حذف هذا السؤال؟",
             "no_questionnaires_found": "لا يوجد مجموعة اسئلة",
             "questionnaire_form": "نموذج مجموعة اسئلة",
-            "please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
+            "please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة",
+            "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
             "use_as_filter": "استعمال ك مُرشح",
