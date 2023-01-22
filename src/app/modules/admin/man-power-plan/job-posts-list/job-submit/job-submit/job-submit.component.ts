@@ -116,7 +116,7 @@ export class JobSubmitComponent implements OnInit {
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
 					this.jobPost = response;
 					this.orgStructureService
-						.getItem(response.basic_details.org_structure._id)
+						.getItem(response.basic_details.org_structure._id, true)
 						.subscribe((orgStructure: OrgStructure) => {
 							const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
 							if (!orgExists) {
