@@ -1,17 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Folder, FoldersList } from '@shared/models/folder.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-
+import { Pagination } from '@shared/models/pagination.model';
+import { getPaginationInitials } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-add-to-folder-modal',
 	templateUrl: './add-to-folder-modal.component.html',
 	styleUrls: ['./add-to-folder-modal.component.scss'],
 })
-export class AddToFolderModalComponent implements OnInit {
+export class AddToFolderModalComponent implements OnChanges, OnInit {
 	@Input() applicantId = '';
 	@Input() folderList!: FoldersList;
 	@ViewChild('createNewFolderModal') createNewFolderModal: any;
@@ -28,6 +29,7 @@ export class AddToFolderModalComponent implements OnInit {
 	modalSchema2: ModalWrapper = {
 		title: 'talent_acquisition.folder',
 	};
+	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
 	folderToEditId = '';
 	showNoSelectedFolderMsg = false;
@@ -42,6 +44,12 @@ export class AddToFolderModalComponent implements OnInit {
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, private modalService: NgbModal) {}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.folderList) {
+			this.setPagination(this.folderList.page || 0, this.folderList.totalDocs || 0, this.folderList.limit || 0);
+		}
+	}
+
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 	}
@@ -55,6 +63,19 @@ export class AddToFolderModalComponent implements OnInit {
 			this.createFolder.emit({ name: this.form.value.folderName });
 			this.closeCreateNewFolderPopup();
 		}
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit(this.pagination.page);
 	}
 
 	closeCreateNewFolderPopup(): void {

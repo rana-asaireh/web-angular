@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="moveToFolder()" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
-		<div *ngIf="folderList" class="folder-list overflow-auto">
+		<div *ngIf="folderList" class="overflow-auto">
 			<div
 				class="d-flex justify-content-between align-items-center cursor-pointer text-color"
 				[class.bg-body]="selectedFolderId === folder._id"
@@ -23,6 +23,17 @@
 		<div *ngIf="showNoSelectedFolderMsg" class="mt-2">
 			<small class="text-danger">{{ 'talent_acquisition.no_folder_was_selected' | translate }}</small>
 		</div>
+		<hyr-pagination
+			*ngIf="folderList && folderList.totalPages && folderList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="mt-2 d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+			[size]="'sm'"
+		>
+		</hyr-pagination>
 		<ng-template #buttonsTemplate>
 			<hyr-button
 				type="btn-secondary"

@@ -7,14 +7,14 @@ import { Component, ContentChild, Input, OnInit, TemplateRef } from '@angular/co
 })
 export class NoResultsFoundComponent implements OnInit {
 	@Input() noResultsFound = false;
-	@Input() label = '';
+	@Input() label = 'others.no_results_found';
 	@Input() wraperClasses = '';
 	@Input() labelClasses = '';
 	@Input() icon = {
 		size: 'fs-40',
 		name: 'manage_search',
 	};
-	@Input() message = '';
+	@Input() secondaryLabel = '';
 	@Input() isShowNoFoundmessage = true;
 	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
 	constructor() {}

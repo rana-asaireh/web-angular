@@ -43,7 +43,7 @@ export class FiltersV2Service {
 		let formattedTags: SelectedFilterTag[] = [];
 
 		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
-			const tags = buckets.reduce((acc: SelectedFilterTag[], bucket: any) => {
+			const tags = buckets.reduce((formattedFilterTags: SelectedFilterTag[], bucket: any) => {
 				if (params[key].includes(bucket.key)) {
 					return [
 						{
@@ -51,16 +51,17 @@ export class FiltersV2Service {
 							label: bucket.value.buckets[0].key,
 							id: bucket.key,
 						},
-						...acc,
+						...formattedFilterTags,
 					];
 				}
-				return acc;
+				return formattedFilterTags;
 			}, [] as SelectedFilterTag[]);
 
 			formattedTags = [...tags, ...formattedTags];
 		};
 
 		paramsKeys.forEach((key: string) => {
+			//  excluded params
 			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
 				return;
 			}

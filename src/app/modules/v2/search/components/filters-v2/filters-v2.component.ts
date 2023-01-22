@@ -52,10 +52,9 @@ export class FiltersV2Component implements OnInit {
 
 	checkboxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.answer.length ? $event.event.input.key : '');
-		const value = $event.event?.value ? $event.event?.value : $event.event.control.value;
 		this.filtersV2Service.submitSearch({
 			key: $event.event.input.key,
-			value,
+			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
 		});
 	}
 

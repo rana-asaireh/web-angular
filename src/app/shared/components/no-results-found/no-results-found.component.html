@@ -6,18 +6,13 @@
 	<div>
 		<ng-container [ngTemplateOutlet]="customTemplateRef"></ng-container>
 	</div>
+	<!-- TODO: add default icon  -->
 	<!-- <i *ngIf="icon" [ngClass]="[icon]"></i> -->
-	<span
-		*ngIf="isShowNoFoundmessage"
-		class="text-capitalize mt-2 text-heading font-weight-bold fs-18"
-		[ngClass]="labelClasses"
-	>
-		{{ 'others.no_results_found' | translate }}
-	</span>
-	<span *ngIf="message" class="text-capitalize mt-2 fs-16 text-color fs-14" [ngClass]="labelClasses">
-		{{ message | translate }}
-	</span>
-	<span *ngIf="label" class="text-capitalize mt-2 fs-16 text-color" [ngClass]="labelClasses">
+	<span class="text-capitalize mt-2 text-heading font-weight-bold fs-18" [ngClass]="labelClasses">
 		{{ label | translate }}
+	</span>
+
+	<span *ngIf="secondaryLabel" class="text-capitalize mt-2 fs-16 text-color fs-14" [ngClass]="labelClasses">
+		{{ secondaryLabel | translate }}
 	</span>
 </div>

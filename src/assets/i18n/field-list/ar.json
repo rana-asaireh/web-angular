@@ -124,7 +124,7 @@
         "last_month_salary": "راتب الشهر الأخير",
         "expected_monthly_salary": "الراتب الشهري المتوقع",
         "expected_monthly_salary_from": "الراتب الشهري المتوقع من",
-        "expected_monthly_salary_to": "الراتب الشهري المتوقع إلي",
+        "expected_monthly_salary_to": "الراتب الشهري المتوقع إلى",
         "job_by_title": "الوظيفة حسب المسمى الوظيفي",
         "enter_job_title": "أدخل المسمى الوظيفي",
         "driving_license": "رخصة قيادة",
@@ -258,7 +258,7 @@
         "last_month_salary_from":"الراتب الشهري الاخير من",
         "last_month_salary_to":"الراتب الشهري الاخير إلى",
         "base_salary_from":"الراتب الأساسي من",
-        "base_salary_to":"الراتب الأساسي إلي"
+        "base_salary_to":"الراتب الأساسي إلى"
 
 }
 }

@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap align-self-end">
+<div class="d-flex flex-wrap align-self-end text-left">
 	<hyr-button
 		(clicked)="openActionsModal()"
 		icon="ri-more-2-fill"
@@ -57,6 +57,7 @@
 			(addToFolder)="addToFolder($event)"
 			(createFolder)="createFolder($event)"
 			(folderDeleted)="deleteFolder($event)"
+			(pageChanged)="folderPageChanged($event)"
 			(folderUpdated)="updateFolder($event)"
 		></hyr-add-to-folder-modal>
 	</ng-template>

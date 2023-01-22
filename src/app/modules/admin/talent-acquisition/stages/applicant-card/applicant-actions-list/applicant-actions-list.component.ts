@@ -519,8 +519,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	getAllFolders(): Observable<any> {
-		return this.talentAcquisitionService.getFolders().pipe(
+	getAllFolders(page?: number): Observable<any> {
+		const pageToSend = page ? page : 1;
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 5 }).pipe(
 			map(data => {
 				this.folderList = data;
 				return this.folderList;
@@ -580,7 +581,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				},
 			);
 		});
-		this.getAllFolders().subscribe(() => {}); // go back to page 1
+		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();
 	}
 
@@ -598,12 +599,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			this.getAllFolders().subscribe(() => {}); // reload folders after update
+			this.getAllFolders(1).subscribe(() => {}); // reload folders after update
 		});
 	}
 
+	folderPageChanged(event: any): void {
+		this.getAllFolders(event).subscribe(() => {});
+	}
+
 	closeFolderModal(): void {
-		this.getAllFolders().subscribe(() => {}); // go back to page 1
+		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();
 	}
 
