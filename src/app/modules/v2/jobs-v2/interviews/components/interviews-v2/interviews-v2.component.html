@@ -28,7 +28,7 @@
 		<hyr-spinner *ngIf="!interviewList"></hyr-spinner>
 
 		<div *ngIf="interviewList">
-			<div class="my-2" *ngFor="let interview of interviewList.docs">
+			<div class="my-3" *ngFor="let interview of interviewList.docs">
 				<hyr-interview-item
 					[interview]="interview"
 					[evaluationFormLayoutContent]="evaluationFormLayoutContent"

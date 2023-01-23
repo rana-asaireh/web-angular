@@ -106,6 +106,7 @@
         "add_tags": "اضف اشارة",
         "show_history": "عرض التاريخ",
         "create_new_folder": "إنشاء مجلد جديد",
+        "add_new_folder":"اضف مجلد جديد",
         "folder_name": "إسم الملف",
         "save": "حفظ",
         "no_folder_was_selected": "لم يتم اختيار أي مجلد",
@@ -610,6 +611,8 @@
         "offer_preview":"معاينة العرض",
         "approvers_status":"حالة المعتمدين",
         "last_approved_by":"الموافقة الأخيرة تمت من قبل",
-        "rejected_by":"تم الرفض من قبل "
+        "rejected_by":"تم الرفض من قبل ",
+        "enter_your_comments":"أدخل ملاحظاتك"
+
     }
 }

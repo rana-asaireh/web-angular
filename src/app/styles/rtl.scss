@@ -132,7 +132,14 @@
 			}
 		}
 	}
-
+	.mr-auto {
+		margin-left: auto !important;
+		margin-right: initial !important;
+	}
+	.ml-auto {
+		margin-right: auto !important;
+		margin-left: initial !important;
+	}
 	.border-right {
 		border-left: 1px solid $border-color !important;
 		border-right: inherit !important;

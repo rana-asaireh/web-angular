@@ -16,8 +16,6 @@ export class ProfileVideoModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.profile_video',
 		isSubmitButtonShown: false,
-		isCloseButtonShown: false,
-		type: 'info',
 	};
 
 	ngOnInit(): void {
@@ -28,5 +26,9 @@ export class ProfileVideoModalComponent implements OnInit {
 		if (this.video) {
 			this.video = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.video));
 		}
+	}
+
+	onClose(): void {
+		this.closeModal.emit();
 	}
 }

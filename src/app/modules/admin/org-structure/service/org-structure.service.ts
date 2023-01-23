@@ -7,6 +7,7 @@ import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -119,7 +120,7 @@ export class OrgStructureService {
 		return Array.from(recruiters);
 	}
 
-	fillHiringMangers(jobPost: JobPostGETModel): string[] {
+	fillHiringMangers(jobPost: JobPostGETModel | JobPost): string[] {
 		const hiringManagers: Set<string> = new Set();
 		const fullNamePipe = new FullNamePipe();
 		if (!jobPost?.basic_details?.hiring_managers?.length) {

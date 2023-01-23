@@ -44,6 +44,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	environment = environment;
 	uploadedFile: any;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
+	cropperOptions = { aspectRatio: 1 / 1, minCropBoxWidth: 55, minCropBoxHeight: 55 };
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
@@ -98,6 +99,19 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 				}
 			});
 		}
+		if (changes?.input?.currentValue?.config?.isCropEnabled) {
+			if (!document.getElementById('cropper-js')) {
+				const cropper = document.createElement('script');
+				cropper.setAttribute('src', 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.3/cropper.min.js');
+				cropper.setAttribute('id', 'cropper-js');
+				cropper.async = true;
+				const cropperCSS = document.createElement('link');
+				cropperCSS.setAttribute('rel', 'stylesheet');
+				cropperCSS.setAttribute('href', 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.3/cropper.css');
+				document.body.appendChild(cropper);
+				document.body.appendChild(cropperCSS);
+			}
+		}
 	}
 
 	ngAfterViewInit(): void {
@@ -120,7 +134,6 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		this.uploadedFile = data;
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
-		console.log('data', data);
 	}
 
 	validationFailed(validationError: ValidationError): void {

@@ -174,6 +174,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 				icon: 'upload_file',
 				showPreviewContainer: true,
 				fileUploadType: 'with-button',
+				isCropEnabled: true,
 			},
 		};
 		if (patchValue) {

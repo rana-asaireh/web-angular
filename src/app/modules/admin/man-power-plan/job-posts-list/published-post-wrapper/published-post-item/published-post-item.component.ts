@@ -21,6 +21,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
+import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -53,6 +54,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
 	ApplicationRatioCardInfoSchema!: InfoSectionCard;
 	numberOfDaysOpenCardInfoSchema!: InfoSectionCard;
+	hiringManagers: string[] = [];
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -63,6 +65,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		private agencyService: AgencyService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -126,6 +129,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	init(): void {
+		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 		this.canSeeApplications =
 			(this.websiteSettings.show_applications_by_hiring_manager &&
@@ -170,7 +174,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	shareWithJobProvider(): void {
-		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'xl' });
+		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
 		modalReference.componentInstance.jobPostId = this.jobPost._id;
 		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
 		modalReference.result.then(

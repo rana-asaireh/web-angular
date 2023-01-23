@@ -120,6 +120,9 @@
         "waiting":"في الانتظار",
         "pending":"في الانتظار",
         "question_mark":"؟",
-        "change":"تغيير الصورة"
+        "candidate_search_no_found_message":"لم نستطع العثور عن الذي تبحث عنه",
+        "change":"تغيير الصورة",
+        "enter":"أدخل"
+
     }
 }

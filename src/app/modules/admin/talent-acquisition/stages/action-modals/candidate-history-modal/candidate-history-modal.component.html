@@ -1,17 +1,17 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
 		<div
-			class="row no-gutters mb-2 primary-radius light-shadow bg-body py-4 px-3 primary-border"
-			*ngFor="let historyItem of this.candidateHistoryList"
+			class="row no-gutters"
+			*ngFor="let historyItem of candidateHistoryList; let last = last"
+			[ngClass]="{ 'border-bottom mb-3': !last && candidateHistoryList.length > 1 }"
 		>
 			<hyr-candidate-history-item class="w-100" [historyItem]="historyItem"></hyr-candidate-history-item>
 		</div>
 		<hyr-no-results-found
 			[icon]="{ name: 'history', size: 'fs-40' }"
-			[noResultsFound]="!this.candidateHistoryList?.length"
+			[noResultsFound]="!this.candidateHistoryList?.length && !isLoading"
 			label="talent_acquisition.no_history_found"
-		></hyr-no-results-found>
-		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="closeModal.emit()" label="talent_acquisition.close"></hyr-button>
-		</ng-template> </ng-template
-></hyr-modal-wrapper>
+		>
+		</hyr-no-results-found>
+	</ng-template>
+</hyr-modal-wrapper>

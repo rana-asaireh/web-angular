@@ -33,16 +33,15 @@ export class CandidatesListV2Component implements OnInit {
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
-		label: '',
+		label: 'talent_acquisition.number_of_candidates',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		placeholder: 'talent_acquisition.number_of_candidates',
 		options: [
 			{ _id: '10', option: '10' },
 			{ _id: '25', option: '25' },
 			{ _id: '50', option: '50' },
 		],
 		config: {
-			hideTopLabel: true,
+			hideTopLabel: false,
 			classes: 'w-100',
 		},
 	};
@@ -51,7 +50,8 @@ export class CandidatesListV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
 	numberOfSelectedCards = LIMIT_10;
-
+	searchInputValue = '';
+	JOB_POST_GENERAL = JOB_POST_GENERAL;
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
@@ -65,6 +65,7 @@ export class CandidatesListV2Component implements OnInit {
 			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
 			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;

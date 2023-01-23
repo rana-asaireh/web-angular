@@ -6,3 +6,9 @@ export interface Tag {
 	name: string;
 	_id: string;
 }
+
+export interface SelectedFilterTag {
+	key: string;
+	label: string;
+	id: string;
+}

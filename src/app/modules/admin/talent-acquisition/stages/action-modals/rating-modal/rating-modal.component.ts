@@ -20,14 +20,14 @@ export class RatingModalComponent implements OnInit, OnChanges {
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.rate_candidate',
-		submitLabel: 'talent_acquisition.done',
-		isCloseButtonShown: false,
+		type: 'submit',
 	};
 	formGroup = new FormGroup({});
 	ratingValue = 0;
 	comments: InputBase<string> = new TextArea({
 		key: 'comments',
 		label: 'talent_acquisition.comments',
+		placeholder: 'talent_acquisition.enter_your_comments',
 		config: {
 			rows: 5,
 		},
@@ -81,5 +81,9 @@ export class RatingModalComponent implements OnInit, OnChanges {
 		}
 
 		this.confirmRating.emit({ comment: this.formGroup.value?.comments, rating: this.ratingValue });
+	}
+
+	onClose(): void {
+		this.closeModal.emit();
 	}
 }

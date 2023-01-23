@@ -36,6 +36,7 @@ export interface FormInputConfig<T> {
 	custom_error_msg?: string;
 	custom_error_variable?: number | string;
 	isFilterField?: boolean;
+	isCropEnabled?: boolean;
 }
 
 export class InputBase<T = {}> {
