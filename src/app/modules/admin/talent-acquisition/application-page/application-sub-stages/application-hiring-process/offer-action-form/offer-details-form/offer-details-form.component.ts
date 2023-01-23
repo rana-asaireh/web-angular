@@ -33,7 +33,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
-import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -41,6 +41,7 @@ import { JOB_CURRENCY } from '@shared/constants/jobs';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
+import { Education } from '@shared/models/education.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -1162,6 +1163,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Salary_Scale_Units_Rtl}',
 				value: this.generateSalaryScaleUnits('rtl'),
 			},
+			{
+				name: '${Candidate_Highest_Education_Degree}',
+				value: this.getHighestEducationInformation(this.application.jobseeker.education_information)
+					?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker,
+			},
+			{
+				name: '${Candidate_Major}',
+				value:
+					this.getHighestEducationInformation(this.application.jobseeker.education_information)
+						?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || '',
+			},
 		];
 
 		if (offer) {
@@ -1172,6 +1184,26 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+
+	getHighestEducationInformation(educationInformations: Education[]): Education | undefined {
+		if (educationInformations.length) {
+			let highestEducationalInformation = educationInformations[0];
+			educationInformations.forEach(educationalInformation => {
+				const educationOrder = educationalInformation?.educational_qualification?.order || 0;
+				const highestEducationOrder = highestEducationalInformation?.educational_qualification?.order || 0;
+				if (
+					educationOrder > highestEducationOrder ||
+					(educationOrder === highestEducationOrder &&
+						new Date(educationalInformation.start_date || MIN_DATE) >=
+							new Date(highestEducationalInformation.start_date || MIN_DATE))
+				) {
+					highestEducationalInformation = educationalInformation;
+				}
+			});
+			return highestEducationalInformation;
+		}
+		return undefined;
 	}
 
 	getOrgStructureUnit(): string {
