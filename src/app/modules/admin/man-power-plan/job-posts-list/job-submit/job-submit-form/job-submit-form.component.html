@@ -238,7 +238,9 @@
 							<div
 								class="d-flex flex-column align-items-start"
 								[ngClass]="field.classes || field.groupClasses || ''"
-								*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
+								*ngIf="
+									!websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden
+								"
 							>
 								<hyr-job-post-field
 									[formGroup]="form"

@@ -85,6 +85,8 @@ export interface WebsiteSettings {
 	matching_score_enabled: boolean;
 	connect_org_structure_with_job_template: boolean;
 	job_seeker_can_update_joining_date: boolean;
+	show_applications_by_hiring_manager: boolean;
+	microsoft_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -175,6 +175,7 @@ export class JobPostSubmitService {
 			},
 			extra_details: {
 				job_type: formData.jobType,
+				contract_period: formData.contractPeriod,
 				similar_job_titles: formData.similar_job_titles || [],
 				similar_majors: formData.similar_majors || [],
 				job_country: formData.countryOfTheJob,
@@ -316,10 +317,10 @@ export class JobPostSubmitService {
 				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
 			});
 		}
-
 		const extraDetails = jobPost.extra_details
 			? {
 					jobType: jobPost.extra_details.job_type?._id,
+					contractPeriod: jobPost.extra_details.contract_period?._id,
 					similar_job_titles: jobPost.extra_details.similar_job_titles || [],
 					similar_majors: jobPost.extra_details.similar_majors || [],
 					jobTypeItem: jobPost.extra_details.job_type,

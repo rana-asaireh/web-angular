@@ -19,6 +19,7 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() isSignatureRequired = false;
 	@Input() isApproveReasonRequired = false;
 	@Input() allowedJoiningDates?: number[];
+	@Input() publicActionId!: string;
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -51,21 +52,27 @@ export class AcceptOfferModalComponent implements OnInit {
 			},
 		},
 	};
-	signatureImage: DynamicInput = {
-		key: 'signature_image',
-		placeholder: 'talent_acquisition.signature_image',
-		label: 'talent_acquisition.signature_image',
-		config: {
-			hideTopLabel: true,
-			accept: 'image/*',
-			extensions: IMAGE_EXTENSIONS,
-			showPreviewContainer: true,
-		},
-		type: INPUT_BUILDER_TYPES.UPLOAD,
-	};
+	signatureImage!: DynamicInput;
 
 	ngOnInit(): void {
+		this.initForm();
 		this.checkIfReasonRequired();
+	}
+
+	initForm(): void {
+		this.signatureImage = {
+			key: 'signature_image',
+			placeholder: 'talent_acquisition.signature_image',
+			label: 'talent_acquisition.signature_image',
+			config: {
+				hideTopLabel: true,
+				accept: 'image/*',
+				extensions: IMAGE_EXTENSIONS,
+				showPreviewContainer: true,
+				publicActionId: this.publicActionId,
+			},
+			type: INPUT_BUILDER_TYPES.UPLOAD,
+		};
 	}
 
 	checkIfReasonRequired(): void {
@@ -89,7 +96,7 @@ export class AcceptOfferModalComponent implements OnInit {
 						!this.isJoiningDateRequired))) &&
 			this.formGroup.valid
 		) {
-			if (!isNotNullable(this.formGroup.value?.reason)) {
+			if (!isNotNullable(this.formGroup.value?.reason) && this.isApproveReasonRequired) {
 				this.toastService.show(this.translateService.instant('job_seeker.reason_is_required'), {
 					classname: 'bg-danger text-light',
 				});

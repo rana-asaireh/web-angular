@@ -25,8 +25,8 @@ export interface Item {
 	job_seeker: string;
 	is_other?: boolean;
 	type?: string;
-	createdAt?: string;
-	updatedAt?: string;
+	created_at?: string;
+	updated_at?: string;
 	order?: number;
 	icon: string;
 	imageLoadError?: boolean;

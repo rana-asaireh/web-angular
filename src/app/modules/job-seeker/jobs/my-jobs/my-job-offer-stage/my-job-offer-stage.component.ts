@@ -10,6 +10,7 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -26,6 +27,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	@Input() jobItem!: Applicant;
 	@Input() currentStage: Stage | null = null;
+	@Input() websiteSettings!: WebsiteSettings;
 	@ViewChild('reasonModal') reasonModal: any;
 	@Output() offerUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
@@ -125,6 +127,7 @@ export class MyJobOfferStageComponent implements OnInit {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
 				}
