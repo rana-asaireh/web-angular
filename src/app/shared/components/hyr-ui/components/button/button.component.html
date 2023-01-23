@@ -8,7 +8,8 @@
 		disabled ? 'disabled' : '',
 		curve ? 'curve' : '',
 		icon && !label ? 'icon-button' : '',
-		blockOn !== 'none' ? 'w-' + blockOn + '-100' : ''
+		blockOn !== 'none' ? 'w-' + blockOn + '-100' : '',
+		!label ? 'p-0' : ''
 	]"
 	class="d-flex align-items-center justify-content-center btn"
 	[disabled]="disabled"
