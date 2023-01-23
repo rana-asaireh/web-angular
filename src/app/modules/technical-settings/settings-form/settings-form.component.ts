@@ -35,6 +35,9 @@ import {
 } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { SystemUsers } from '@shared/models/system-users.model';
+import { User } from '@shared/models/user.model';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -345,10 +348,9 @@ export class SettingsFormComponent implements OnInit {
 		key: 'password_life_time_exepted_users',
 		label: 'technical_settings.password_life_time_exepted_users',
 		config: {
-			isTagMenu: true,
-			canClearAll: true,
 			isSearchable: true,
 			multiple: true,
+			currentOption: [{}],
 		},
 		options: [],
 	});
@@ -780,6 +782,7 @@ export class SettingsFormComponent implements OnInit {
 			this.interviewTimeZone,
 			this.defaultCurrency,
 			this.canSeeAllUploadedDocuments,
+			this.passwordLifeTimeExeptedUsers,
 		]);
 
 		combineLatest([
@@ -790,6 +793,7 @@ export class SettingsFormComponent implements OnInit {
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
+			this.loadSystemUsers(),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -799,6 +803,7 @@ export class SettingsFormComponent implements OnInit {
 				visaStatusJobPost,
 				currencies,
 				currencyExchangeService,
+				systemUsers,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
@@ -818,6 +823,10 @@ export class SettingsFormComponent implements OnInit {
 				this.jobPostVisaStatus.options = populateDropDownItems((visaStatusJobPost as List).docs, 'job_post');
 				this.defaultCurrency.options = populateDropDownItems((currencies as List).docs, 'name');
 				this.assignCurrencyExchangeSettings(currencyExchangeService as ActiveService);
+				this.passwordLifeTimeExeptedUsers.options = populateDropDownItems(
+					(systemUsers as SystemUsers).docs,
+					'email',
+				);
 			},
 		);
 	}
@@ -839,6 +848,13 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
+			formValue.password_life_time_exepted_users = [
+				...this.websiteSettings.password_life_time_exepted_users.map(
+					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
+						return user.user._id;
+					},
+				),
+			];
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
@@ -902,8 +918,8 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
-			formValue.password_life_time = websiteSettings?.password_life_time?.toString();
-			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString()];
+			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
+			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
@@ -919,6 +935,10 @@ export class SettingsFormComponent implements OnInit {
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
+	}
+
+	loadSystemUsers(term?: string): Observable<SystemUsers> {
+		return this.technicalSettingsService.getSystemUsersList(term);
 	}
 
 	loadSectors(type: string, term?: string): Observable<List> {
@@ -973,6 +993,7 @@ export class SettingsFormComponent implements OnInit {
 
 	dropdownSearched(event: any, input: InputBase): void {
 		let loadData: Observable<any> = new Observable();
+		let key = '';
 		switch (input.key) {
 			case this.jobSeekerCountryOfResidence.key:
 				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
@@ -995,11 +1016,16 @@ export class SettingsFormComponent implements OnInit {
 			case this.defaultCurrency.key:
 				loadData = this.loadCurrencies(event.data.term);
 				break;
+			case this.passwordLifeTimeExeptedUsers.key:
+				loadData = this.loadSystemUsers(event.data.term);
+				key = 'email';
+				break;
 			default:
 				break;
 		}
 		loadData.subscribe(data => {
-			input.options = populateDropDownItems(data.docs);
+			input.options =
+				key !== 'email' ? populateDropDownItems(data.docs) : populateDropDownItems(data.docs, 'email');
 		});
 	}
 
@@ -1119,6 +1145,7 @@ export class SettingsFormComponent implements OnInit {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
 				password_life_time: this.formGroup.value.password_life_time,
+				password_life_time_exepted_users: this.formGroup.value.password_life_time_exepted_users,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
@@ -1150,6 +1177,18 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings?.password_life_time_exepted_users) {
+			websiteSettings?.password_life_time_exepted_users.map(user => {
+				this.setupCurrentOption(
+					{
+						id: -1,
+						key: user?.user._id,
+						value: user?.user.email,
+					},
+					this.passwordLifeTimeExeptedUsers,
+				) as any;
+			});
+		}
 		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
 			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
 				{
