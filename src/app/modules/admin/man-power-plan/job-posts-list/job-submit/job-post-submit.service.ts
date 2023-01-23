@@ -248,15 +248,16 @@ export class JobPostSubmitService {
 				sector: !!formData.criteriaSector,
 				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
-				return {
-					first_name: candidate.first_name,
-					last_name: candidate.last_name,
-					phone_number: candidate.phone_number,
-					email: candidate.email,
-					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
-				};
-			}),
+			nominated_candidates:
+				formData.nominated_candidates?.map((candidate: NominatedCandidate) => {
+					return {
+						first_name: candidate.first_name,
+						last_name: candidate.last_name,
+						phone_number: candidate.phone_number,
+						email: candidate.email,
+						...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
+					};
+				}) || [],
 
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,

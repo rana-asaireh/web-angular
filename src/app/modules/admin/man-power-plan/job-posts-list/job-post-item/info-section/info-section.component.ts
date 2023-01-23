@@ -246,7 +246,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			if (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },
