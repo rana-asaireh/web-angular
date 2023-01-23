@@ -1165,14 +1165,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Highest_Education_Degree}',
-				value: this.application.jobseeker.education_information
+				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
 							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
 				name: '${Candidate_Major}',
-				value: this.application.jobseeker.education_information
+				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
 							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
 					: '',
