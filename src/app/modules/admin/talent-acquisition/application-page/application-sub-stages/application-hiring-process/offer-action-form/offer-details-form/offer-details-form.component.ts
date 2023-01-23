@@ -1165,14 +1165,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Highest_Education_Degree}',
-				value: this.getHighestEducationInformation(this.application.jobseeker.education_information)
-					?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker,
+				value: this.application.jobseeker.education_information
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
 			},
 			{
 				name: '${Candidate_Major}',
-				value:
-					this.getHighestEducationInformation(this.application.jobseeker.education_information)
-						?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || '',
+				value: this.application.jobseeker.education_information
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
 			},
 		];
 
@@ -1186,24 +1189,21 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return '';
 	}
 
-	getHighestEducationInformation(educationInformations: Education[]): Education | undefined {
-		if (educationInformations.length) {
-			let highestEducationalInformation = educationInformations[0];
-			educationInformations.forEach(educationalInformation => {
-				const educationOrder = educationalInformation?.educational_qualification?.order || 0;
-				const highestEducationOrder = highestEducationalInformation?.educational_qualification?.order || 0;
-				if (
-					educationOrder > highestEducationOrder ||
-					(educationOrder === highestEducationOrder &&
-						new Date(educationalInformation.start_date || MIN_DATE) >=
-							new Date(highestEducationalInformation.start_date || MIN_DATE))
-				) {
-					highestEducationalInformation = educationalInformation;
-				}
-			});
-			return highestEducationalInformation;
-		}
-		return undefined;
+	getHighestEducationInformation(educationInformations: Education[]): Education {
+		let highestEducationalInformation = educationInformations[0];
+		educationInformations.forEach(educationalInformation => {
+			const educationOrder = educationalInformation?.educational_qualification?.order || 0;
+			const highestEducationOrder = highestEducationalInformation?.educational_qualification?.order || 0;
+			if (
+				educationOrder > highestEducationOrder ||
+				(educationOrder === highestEducationOrder &&
+					new Date(educationalInformation.start_date || MIN_DATE) >=
+						new Date(highestEducationalInformation.start_date || MIN_DATE))
+			) {
+				highestEducationalInformation = educationalInformation;
+			}
+		});
+		return highestEducationalInformation;
 	}
 
 	getOrgStructureUnit(): string {
