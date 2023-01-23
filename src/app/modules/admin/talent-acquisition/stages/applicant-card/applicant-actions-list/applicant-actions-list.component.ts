@@ -30,6 +30,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../services/interview.service';
+import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -96,14 +97,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'description',
 				modal: this.viewDocumentsModal,
 				size: 'lg',
-				title: 'talent_acquisition.view_documents',
+				label: 'talent_acquisition.view_documents',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
 				icon: 'arrow_forward',
 				modal: this.moveCandidateToNextStageModal,
-				title: 'talent_acquisition.move_candidate_to_next_stage',
+				label: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
 					this.applicantData.current_stage,
@@ -113,7 +114,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
-				title: 'talent_acquisition.rank_application',
+				label: 'talent_acquisition.rank_application',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
@@ -123,26 +124,26 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
 				},
-				title: 'candidate_search.download_profile',
+				label: 'candidate_search.download_profile',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
-				icon: 'person',
+				icon: 'ri-user-fill',
 				type: 'custom',
 				action: () => {
 					window.open(
 						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
 					);
 				},
-				title: 'candidate_search.show_profile',
+				label: 'candidate_search.show_profile',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
-				icon: 'videocam',
+				icon: 'ri-video-fill',
 				modal: this.videoModal,
-				title: 'talent_acquisition.profile_video',
+				label: 'talent_acquisition.profile_video',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_PROFILE_VIDEO),
 			},
 			{
@@ -152,7 +153,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.openRejectCandidateModal();
 				},
-				title: 'talent_acquisition.reject_candidate',
+				label: 'talent_acquisition.reject_candidate',
 				isAllowed: this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
 					this.applicantData.current_stage,
@@ -160,32 +161,32 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
-				icon: 'attach_file',
-				title: 'talent_acquisition.show_cv',
+				icon: 'ri-file-text-line',
+				label: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
-				icon: 'local_offer',
-				title: 'talent_acquisition.add_tags',
+				icon: 'ri-price-tag-3-fill',
+				label: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
-				icon: 'stars',
-				title: 'talent_acquisition.rate_candidate',
+				icon: 'ri-star-fill',
+				label: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
-				icon: 'format_align_justify',
-				title: 'talent_acquisition.show_history',
+				icon: 'ri-history-fill',
+				label: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
@@ -193,8 +194,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
-				icon: 'move_to_inbox',
-				title: 'talent_acquisition.add_to_folder',
+				icon: 'ri-folder-2-fill',
+				label: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
@@ -203,7 +204,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
 				icon: 'unarchive',
 				type: 'confirmation',
-				title: 'talent_acquisition.remove_from_folder',
+				label: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER),
@@ -215,7 +216,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.shareToAgency();
 				},
-				title: 'talent_acquisition.share_with_agency',
+				label: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
@@ -225,8 +226,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
-				icon: 'visibility',
-				title: 'talent_acquisition.view_internal_database_fields',
+				icon: 'ri-eye-fill',
+				label: 'talent_acquisition.view_internal_database_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
@@ -238,8 +239,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
-				icon: 'edit',
-				title: 'talent_acquisition.edit_internal_database_fields',
+				icon: 'ri-pencil-fill',
+				label: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
@@ -251,8 +252,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
-				icon: 'exit_to_app',
-				title: 'talent_acquisition.move_to_internal_database',
+				icon: 'ri-clockwise-2-line',
+				label: 'talent_acquisition.move_to_internal_database',
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
@@ -268,7 +269,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
-				title: 'candidate_search.show_job_details',
+				label: 'candidate_search.show_job_details',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
 			},
 			{
@@ -278,7 +279,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.openEvaluationFormsModal();
 				},
-				title: 'talent_acquisition.show_evaluation_form',
+				label: 'talent_acquisition.show_evaluation_form',
 				isAllowed: this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM,
 				),
@@ -290,8 +291,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.actionsList.push({
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'fact_check',
-				title: settings.can_apply_candidate_to_job
+				icon: 'ri-file-copy-line',
+				label: settings.can_apply_candidate_to_job
 					? 'candidate_search.shortlist_against_a_job'
 					: 'candidate_search.invite_candidate_to_apply',
 				message: settings.can_apply_candidate_to_job
@@ -331,6 +332,23 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		}
 		return true;
 	}
+
+	openActionsModal(): void {
+		const modalReference = this.modalService.open(ActionsSheetModalComponent);
+		modalReference.componentInstance.actionsList = this.actions.filter((action: any) => action.isAllowed);
+		modalReference.componentInstance.actionClicked.subscribe(($event: any) => {
+			this.performAction($event.action);
+		});
+	}
+
+	performAction(item: { key: string }): void {
+		const action = this.actionsList.find(({ key }) => key === item.key);
+		if (!action?.isAllowed || (action?.actionName === 'shareToAgency' && !!this.applicantData.shared_with)) {
+			return;
+		}
+		action.type !== 'custom' ? this.showModal(action) : action?.action?.();
+	}
+
 	showModal(action: any): void {
 		if (action.key === 'move_candidate_to_next_stage') {
 			if (!this.canMoveCandidateToNextStage()) {
@@ -387,6 +405,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showConfirmModal(actionName: string, message: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
+		modal.componentInstance.modalSchema = {
+			title: 'Move',
+			submitLabel: 'others.yes',
+			closeLabel: 'others.no',
+		};
+
 		modal.result
 			.then(result => {
 				if (result) {
@@ -497,7 +521,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	getAllFolders(page?: number): Observable<any> {
 		const pageToSend = page ? page : 1;
-		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).pipe(
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 5 }).pipe(
 			map(data => {
 				this.folderList = data;
 				return this.folderList;
@@ -566,7 +590,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_deleted_successfully'), {
 				classname: 'bg-success text-light',
 			});
-			this.getAllFolders(1).subscribe(() => {}); // reload folders after deletion
+			this.getAllFolders().subscribe(() => {}); // reload folders after deletion
 		});
 	}
 

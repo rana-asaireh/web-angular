@@ -180,6 +180,10 @@ export class DropdownComponent implements OnInit, OnChanges {
 				}
 			});
 		}
+
+		if (!this.input.value && this.input?.config?.isFilterField) {
+			this.form.patchValue({ [this.input.key]: this.input.value });
+		}
 	}
 
 	get field(): any {

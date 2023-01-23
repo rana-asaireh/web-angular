@@ -21,7 +21,6 @@ export class TagsModalComponent implements OnInit {
 		title: 'talent_acquisition.create_tags',
 		submitLabel: 'talent_acquisition.add',
 		isSubmitButtonDisabled: this.isDisabled,
-		isCloseButtonShown: false,
 	};
 	tags: InputBase<string> = new Dropdown({
 		key: 'tags',
@@ -41,5 +40,9 @@ export class TagsModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('tags', this.inputsGeneratorService.generateFormControl(this.tags));
+	}
+
+	onClose(): void {
+		this.closeModal.emit();
 	}
 }

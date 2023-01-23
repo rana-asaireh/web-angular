@@ -28,8 +28,7 @@ export class ApplyToJobModalComponent implements OnInit {
 		},
 	});
 	modalSchema: ModalWrapper = {
-		title: 'candidate_search.apply',
-		isCloseButtonShown: false,
+		title: 'candidate_search.shortlist_against_a_job',
 		isSubmitButtonDisabled: !this.formGroup.valid || this.isLoading ? true : false,
 	};
 

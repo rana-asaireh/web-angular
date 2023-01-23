@@ -111,6 +111,7 @@ import { PageHeaderWrapperComponent } from './components/hyr-ui/components/page-
 import { ConvertScorePipe } from './pipes/convert-score.pipe';
 import { CountdownTimerComponent } from './components/hyr-ui/components/countdown-timer/countdown-timer.component';
 import { NameContainerComponent } from './components/hyr-ui/components/name-container/name-container.component';
+import { FadeCardWrapperComponent } from './components/hyr-ui/components/fade-card-wrapper/fade-card-wrapper.component';
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
@@ -215,6 +216,7 @@ const components = [
 	UpdateJoiningDateComponent,
 	CountdownTimerComponent,
 	NameContainerComponent,
+	FadeCardWrapperComponent,
 	BtnSpinnerComponent,
 ];
 

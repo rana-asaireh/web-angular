@@ -11,6 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { SelectedFilterTag } from '@shared/models/tag.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Injectable({
@@ -27,6 +28,7 @@ export class FiltersV2Service {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
+	generatedSelectedFilterTags: SelectedFilterTag[] = [];
 
 	constructor(
 		private http: HttpClient,
@@ -34,6 +36,86 @@ export class FiltersV2Service {
 		private route: ActivatedRoute,
 		private paginationService: PaginationService,
 	) {}
+
+	generateSelectedTags({ params, searchData }: { params: any; searchData: ElasticResponse }): void {
+		const paramsKeys = Object.keys(params);
+		const aggregation = searchData?.aggregations;
+		let formattedTags: SelectedFilterTag[] = [];
+
+		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
+			const tags = buckets.reduce((formattedFilterTags: SelectedFilterTag[], bucket: any) => {
+				if (params[key].includes(bucket.key)) {
+					return [
+						{
+							key,
+							label: bucket.value.buckets[0].key,
+							id: bucket.key,
+						},
+						...formattedFilterTags,
+					];
+				}
+				return formattedFilterTags;
+			}, [] as SelectedFilterTag[]);
+
+			formattedTags = [...tags, ...formattedTags];
+		};
+
+		paramsKeys.forEach((key: string) => {
+			//  excluded params
+			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
+				return;
+			}
+			if (aggregation[key]) {
+				if (aggregation[key].buckets) {
+					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
+				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
+					handleBucketsHelper({ key, buckets: aggregation[key]?.value.buckets });
+				} else {
+					formattedTags.push({
+						key,
+						label: aggregation[key].value,
+						id: aggregation[key].value,
+					});
+				}
+			} else {
+				if (Array.isArray(params[key])) {
+					const tags = params[key].map((value: string) => {
+						return {
+							key,
+							label: value,
+							id: value,
+						};
+					});
+					formattedTags = [...tags, ...formattedTags];
+				} else {
+					formattedTags.push({
+						key,
+						label: params[key],
+						id: params[key],
+					});
+				}
+			}
+		});
+		this.generatedSelectedFilterTags = [...formattedTags];
+	}
+
+	cancelSelectedFilterTags(tag: { key: string; id: string }): void {
+		const params = { ...this.route.snapshot.queryParams };
+		let value = params[tag.key];
+		if (Array.isArray(value)) {
+			value = value.filter(id => id !== tag.id);
+			params[tag.key] = value;
+		} else {
+			delete params[tag.key];
+		}
+
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: { ...params },
+			skipLocationChange: false,
+			replaceUrl: false,
+		});
+	}
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
@@ -193,6 +275,7 @@ export class FiltersV2Service {
 		this.latestActiveFilter = '';
 		this.paginationService.pagination.page = 1;
 		this.router.navigate([], { queryParams: {} });
+		this.generatedSelectedFilterTags = [];
 	}
 
 	setSearchInputValue(): string {
