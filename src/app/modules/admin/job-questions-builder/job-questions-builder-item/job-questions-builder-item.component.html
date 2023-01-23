@@ -15,10 +15,15 @@
 				</hyr-update-delete-restore>
 			</div>
 			<div>
-				<div class="py-4 px-5 d-flex align-items-center justify-content-center bg-fade rounded mb-2 fs-24">
-					{{ jobQuestionsGroupItem.questions.length }}
-				</div>
-				<div class="fs-13">{{ 'settings.job_questions.number_of_questions' | translate }}</div>
+				<hyr-fade-card-wrapper>
+					<ng-template #bodyTemplate>
+						<div class="d-flex align-items-center justify-content-center fs-24">
+							{{ jobQuestionsGroupItem.questions.length }}
+						</div>
+					</ng-template>
+				</hyr-fade-card-wrapper>
+
+				<div class="mt-2 fs-13">{{ 'settings.job_questions.number_of_questions' | translate }}</div>
 			</div>
 		</div>
 	</ng-template>
