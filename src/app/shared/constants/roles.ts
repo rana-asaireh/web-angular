@@ -148,6 +148,8 @@ export const ADMIN_ROLES = {
 	JOB_POST_DELETE: 'jobPost_delete',
 	JOB_POST_REQUEST_JOB: 'jobPost_request',
 	JOB_POST_CLOSE: 'jobPost_close',
+	JOB_POST_OPEN: 'jobPost_re-open',
+	JOB_POST_COPY: 'jobPost_copy',
 	JOB_POST_CANCEL: 'jobPost_cancel',
 	JOB_POST_ON_HOLD: 'jobPost_on_hold',
 	JOB_POST_PUBLISH: 'jobPost_publish',
@@ -279,6 +281,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM: 'jobPost_shared_applicants_view_evaluation_form',
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
 	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
+	AUDIT_LOG_LIST: 'auditLog_list',
 };
 
 export const FIXED_ROLES = {

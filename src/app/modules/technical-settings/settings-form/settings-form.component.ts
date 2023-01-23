@@ -166,6 +166,26 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	});
+	canUpdateJobSeekerJoiningDate = new Checkbox({
+		key: 'job_seeker_can_update_joining_date',
+		label: 'technical_settings.can_update_joining_date',
+		value: true,
+		config: {
+			hideTopLabel: true,
+			switchSize: 'sm',
+		},
+	});
+	canSeeCurrentProcessStage: DynamicInput = {
+		key: 'job_seeker_can_see_current_process_stage',
+		label: 'technical_settings.can_see_current_process_stage',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	performanceMeasurementEnabled: DynamicInput = {
 		key: 'performance_measurement_enabled',
 		label: 'technical_settings.performance_measurement_enabled',
@@ -185,6 +205,18 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	enableClickingOnNumberOfApplication: DynamicInput = {
+		key: 'show_applications_by_hiring_manager',
+		label: 'technical_settings.can_click_on_number_of_application',
+		value: true,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	preventApplyForMoreThanOneJob = new Checkbox({
 		key: 'prevent_candidate_from_apply_more_than_job',
 		label: 'technical_settings.prevent_apply_for_more_than_one_job',
@@ -717,6 +749,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostSector,
 			this.addNationalId,
 			this.canSeeStages,
+			this.canUpdateJobSeekerJoiningDate,
 			this.canApplyCandidate,
 			this.preventApplyForMoreThanOneJob,
 			this.headScriptsTextArea,
@@ -786,10 +819,14 @@ export class SettingsFormComponent implements OnInit {
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
+			formValue.job_seeker_can_see_current_process_stage =
+				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
+			formValue.job_seeker_can_update_joining_date = websiteSettings.job_seeker_can_update_joining_date;
+			formValue.show_applications_by_hiring_manager = websiteSettings.show_applications_by_hiring_manager;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
 			formValue.prevent_candidate_from_apply_more_than_job =
 				websiteSettings.prevent_candidate_from_apply_more_than_job;
@@ -840,6 +877,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_line_score_evaluation_form = websiteSettings.enable_line_score_evaluation_form;
 			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
+			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
+			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
+			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
+			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
@@ -991,6 +1032,10 @@ export class SettingsFormComponent implements OnInit {
 				show_national_id: this.formGroup.value.show_national_id || false,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				job_seeker_can_see_current_process_stage:
+					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
+				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
+				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
@@ -1057,6 +1102,10 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				microsoft_enabled: this.formGroup.value.microsoft_enabled,
+				microsoft_api_link: this.formGroup.value.microsoft_api_link,
+				microsoft_scope: this.formGroup.value.microsoft_scope,
+				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

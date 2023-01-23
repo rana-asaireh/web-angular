@@ -12,8 +12,8 @@ export interface LocationGetModel {
 	name: string;
 	address: string;
 	show_on_map: boolean;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 }
 

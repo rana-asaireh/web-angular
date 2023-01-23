@@ -3,15 +3,17 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -20,7 +22,7 @@ import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-sc
 })
 export class CandidatesListV2Component implements OnInit, OnChanges {
 	@Input() candidates!: JobSeekers | undefined;
-	@Input() title = '';
+	@Input() searchTitle = '';
 	@Input() withDynamicFilter = true;
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
@@ -69,10 +71,17 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
+			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
+			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
+		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 			this.websiteSettings = settings;
@@ -82,6 +91,11 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
+	}
+
+	moveToInternal(): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		this.searchSubmitted.emit();
 	}
 
 	searchSubmit(event: FormGroup): void {
@@ -102,6 +116,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 			selectedNumber = LIMIT_10;
 		}
 		this.numberOfSelectedCards = selectedNumber;
-		this.cardLimitUpdated.emit(selectedNumber);
+		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });
 	}
 }

@@ -106,6 +106,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	activeAssessment?: AssessmentSubmission;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
+	cuurentLanguage = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -137,6 +138,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			this.previousStage = this.getPreviousStage(this.application, this.stages);
@@ -146,7 +148,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView = currentStage;
 			}
 			this.canShowAddSurveysButton();
-
 			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
@@ -353,6 +354,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
+		modalReference.componentInstance.previousStage = this.previousStage;
 		modalReference.result.then(
 			() => {
 				this.refreshApplicant.emit({});
@@ -517,6 +519,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
+		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
 	}
@@ -739,7 +742,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	openMoveToUnsuccessfulModal(): void {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 		modalReference.componentInstance.enableNotifyCandidate = true;
-		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
+		modalReference.componentInstance.stage =
+			this.unsuccessfulStage?.translations?.[this.cuurentLanguage].name || this.unsuccessfulStage?.name;
 		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
 		modalReference.result.then(
 			(rejectionReason: {

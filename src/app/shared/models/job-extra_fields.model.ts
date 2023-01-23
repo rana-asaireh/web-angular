@@ -11,8 +11,8 @@ export interface JobExtraFieldsGroup {
 	_id: string;
 	name: string;
 	job_extra_fields: JobExtraFieldInput[];
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 }
 

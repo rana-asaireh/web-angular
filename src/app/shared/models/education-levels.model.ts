@@ -9,8 +9,8 @@ export interface EducationLevel {
 	job_seeker: string;
 	order?: number;
 	type?: string;
-	createdAt?: string;
-	updatedAt?: string;
+	created_at?: string;
+	updated_at?: string;
 	translations?: Translation;
 }
 

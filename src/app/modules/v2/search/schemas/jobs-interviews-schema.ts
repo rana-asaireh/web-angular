@@ -32,6 +32,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
+					isFilterField: true,
 				},
 				key: 'status',
 				label: 'status',
@@ -59,6 +60,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				key: 'org_structure',
 				label: 'org_structure',
 				dataSource: 'orgStructure',
+				placeholder: 'fields_list.org_structure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],

@@ -28,7 +28,10 @@
 				(applicationRanked)="reloadApplication.emit()"
 				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 			></hyr-applicant-actions-list>
-			<span class="text-primary fs-13 pl-3">{{ currentStageName?.name }}</span>
+			<span
+				class="text-primary fs-13 pl-3"
+				>{{ currentStageName?.translations?.[currentLanguage]?.name || currentStageName?.name }}</span
+			>
 		</div>
 	</div>
 
@@ -42,8 +45,9 @@
 			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
-				[applicationDate]="applicantData.createdAt"
+				[applicationDate]="applicantData.created_at"
 				[jobSeekerData]="applicantData.jobseeker"
+				[applicationData]="applicantData"
 			>
 			</hyr-applicant-main-info>
 		</div>

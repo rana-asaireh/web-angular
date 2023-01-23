@@ -106,6 +106,10 @@
         "or": "Or",
         "advanced_filter": "Advanced Filter",
         "present": "Present",
-        "all_documents":"All documents"
+        "all_documents":"All documents",
+        "rejected":"Rejected",
+        "accepted":"Accepted",
+        "waiting":"Waiting",
+        "pending":"Pending"
     }
 }
