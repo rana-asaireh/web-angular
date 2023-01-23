@@ -1,23 +1,42 @@
-<div class="d-flex flex-column">
+<div class="d-flex flex-column no-gutters">
 	<!-- Search page header -->
-	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-headings">
-			{{ searchTitle | translate }}
-		</span>
-		<hyr-search-input
-			[canShowFilter]="true"
-			[canShowSearch]="true"
-			(resetSearch)="reset($event)"
-			(filterClicked)="isFilterShown = true"
-		></hyr-search-input>
-		<div *ngIf="candidates" class="text-headings mt-2">
-			<span>{{ 'candidate_search.results' | translate }}: </span>
-			<span>{{ candidates.totalDocs }}</span>
+	<div class="d-flex flex-column no-gutters">
+		<div class="col-12 col-lg-7">
+			<hyr-search-input
+				[canShowFilter]="true"
+				[canShowSearch]="true"
+				(resetSearch)="reset($event)"
+				(filterClicked)="isFilterShown = true"
+				[value]="searchInputValue"
+			></hyr-search-input>
+		</div>
+
+		<div
+			*ngIf="candidates"
+			class="d-flex flex-column flex-lg-row justify-content-between my-3 p-3 border-top border-bottom no-gutters"
+		>
+			<div class="col-12 col-lg-10">
+				<hyr-search-tags-v2 [searchData]="searchData"> </hyr-search-tags-v2>
+			</div>
+			<div class="d-flex justify-content-lg-end col-12 col-lg-2 mt-3 mt-lg-0 text-headings font-weight-bold">
+				<span>{{ 'candidate_search.results' | translate }}: </span>
+				<span>{{ candidates.totalDocs }}</span>
+			</div>
 		</div>
 	</div>
-	<hr />
+	<!-- no results found -->
+	<hyr-no-results-found
+		[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
+		wraperClasses="min-vh-100"
+		secondaryLabel="others.candidate_search_no_found_message"
+		><ng-template #customTemplate>
+			<div class="bg-white p-5 rounded-circle mb-3">
+				<img src="/assets/svg/no-found.svg" alt="others.candidate_search_no_found_message" />
+			</div>
+		</ng-template>
+	</hyr-no-results-found>
 	<!-- Search page content -->
-	<div class="row">
+	<div class="no-gutters">
 		<hyr-offcanvas-wrapper
 			[offcanvasSchema]="offcanvasSchema"
 			(offcanvasClicked)="isFilterShown = false"
@@ -34,22 +53,25 @@
 				></hyr-search-schema-builder>
 			</ng-template>
 		</hyr-offcanvas-wrapper>
-		<div class="col-12 col-lg-9">
+
+		<div class="col-12 no-gutters">
 			<ng-container *ngIf="candidates?.docs?.length">
-				<hyr-candidate-card
-					*ngFor="let candidate of candidates?.docs"
-					[profile]="candidate"
-					[currency]="currency"
-					[websiteSettings]="websiteSettings"
-					[isCandidateSearch]="isCandidateSearch"
-					(movedToInternalDatabase)="moveToInternal()"
-				></hyr-candidate-card>
+				<div class="col-12 d-flex flex-column row-gap-2 no-gutters">
+					<hyr-candidate-card
+						*ngFor="let candidate of candidates?.docs"
+						[profile]="candidate"
+						[currency]="currency"
+						[websiteSettings]="websiteSettings"
+						[isCandidateSearch]="isCandidateSearch"
+						(movedToInternalDatabase)="moveToInternal()"
+					></hyr-candidate-card>
+				</div>
+
 				<div
-					class="row justify-content-between"
+					class="d-flex flex-wrap row-gap-1 justify-content-between mt-3"
 					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
 				>
 					<hyr-dynamic-input-painter
-						class="d-flex align-items-start justify-content-start ml-3 mt-4"
 						[formGroup]="searchBarForm"
 						[inputData]="numberOfApplications"
 						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
@@ -65,10 +87,6 @@
 					</hyr-pagination>
 				</div>
 			</ng-container>
-			<hyr-no-results-found
-				[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
 		</div>
 	</div>
 </div>

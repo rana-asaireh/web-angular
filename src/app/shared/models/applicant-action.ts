@@ -1,7 +1,7 @@
 export interface ApplicantAction {
 	key: string;
 	icon: string;
-	title: string;
+	label: string;
 	type?: string;
 	message?: string;
 	actionName?: string;

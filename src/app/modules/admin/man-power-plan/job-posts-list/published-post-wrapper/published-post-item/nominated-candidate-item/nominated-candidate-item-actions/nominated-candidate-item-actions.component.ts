@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NOMINATED_CANDIDATE_ACTIONS } from '@shared/constants/jobs';
+import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -22,7 +23,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
-	actions!: { key: string; label: string; icon: string }[];
+	actions!: SheetModalActionsList;
 	// TODO: handel Update action
 	nominatedCandidateActions = {
 		[NOMINATED_CANDIDATE_ACTIONS.Apply]: () => this.openApplyToJobModal(),

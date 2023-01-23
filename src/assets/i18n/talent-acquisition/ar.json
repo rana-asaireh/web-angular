@@ -106,6 +106,7 @@
         "add_tags": "اضف اشارة",
         "show_history": "عرض التاريخ",
         "create_new_folder": "إنشاء مجلد جديد",
+        "add_new_folder":"اضف مجلد جديد",
         "folder_name": "إسم الملف",
         "save": "حفظ",
         "no_folder_was_selected": "لم يتم اختيار أي مجلد",
@@ -603,6 +604,8 @@
         "days_later":" بعد   {{days}}  يوم/ايام",
         "hr_and_min_later":"بعد {{hrs}} ساعة/ات و {{mins}} دقيقة/دقائق",
         "hr_later":"بعد {{hrs}} ساعة/ساعات",
-        "min_later":"بعد {{mins}} دقيقة/دقائق"
+        "min_later":"بعد {{mins}} دقيقة/دقائق",
+        "enter_your_comments":"أدخل ملاحظاتك"
+
     }
 }

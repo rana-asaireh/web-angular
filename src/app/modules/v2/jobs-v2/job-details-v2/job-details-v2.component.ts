@@ -146,29 +146,6 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		this.fillOrgStructureLevels();
 		this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
-
-		// this.numberOfVacanciesCardInfoSchema = {
-		// 	label: 'man_power_plan.number_of_vacancies',
-		// 	value: this.jobDetails?.basic_details?.number_of_vacancies,
-		// 	labelColor: 'text-color',
-		// 	bgColor: 'bg-white',
-		// 	isCenter:true,
-		// 	withBorder:true
-		// };
-		// this.numberOfApplicantsCardInfoSchema = {
-		// 	label: 'man_power_plan.no_of_applicants',
-		// 	value: this.jobDetails?.applicants_count,
-		// 	labelColor: 'text-color',
-		// 	bgColor: 'bg-white',
-		// 	action: {
-		// 		label: 'man_power_plan.view_applicants',
-		// 		onClick: () => {
-		// 			this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
-		// 		},
-		// 	},
-		// 	isCenter:true,
-		// 	withBorder:true
-		// };
 	}
 
 	ngOnInit(): void {

@@ -124,8 +124,8 @@
         "please_enter_your_total_years_of_experience": "Please Enter Your Years Of Experience",
         "last_month_salary": "Last Month Salary",
         "expected_monthly_salary": "Expected Monthly Salary",
-        "expected_monthly_salary_from": "From",
-        "expected_monthly_salary_to": "To",
+        "expected_monthly_salary_from": "Expected Monthly Salary From",
+        "expected_monthly_salary_to": "Expected Monthly Salary To",
         "job_by_title": "Job By Title",
         "enter_job_title": "Enter Job Title",
         "driving_license": "Driving Licence",
@@ -249,6 +249,15 @@
         "upcoming_interviews":"Upcoming Interviews",
         "scheduled_interviews":"Scheduled Interviews",
         "completed_interviews":"Completed Interviews",
-        "cancelled_interviews":"Cancelled Interviews"
+        "cancelled_interviews":"Cancelled Interviews",
+        "term":"term",
+        "years_of_experience_from": "Years Of Experience From",
+        "years_of_experience_to": "Years Of Experience To",
+        "age_from":"Age from",
+        "age_to":"Age to",
+        "last_month_salary_from":"Last month salary from",
+        "last_month_salary_to":"Last month salary to",
+        "base_salary_from":"Base Salary From",
+        "base_salary_to":"Base Salary to"
     }
 }

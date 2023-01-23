@@ -24,7 +24,7 @@
 		*ngIf="!!modalSchema.isCloseButtonShown"
 		label="others.close"
 		type="btn-secondary"
-		(clicked)="activeModal.dismiss()"
+		(clicked)="activeModal.dismiss(); closeButtonClicked.emit()"
 	></hyr-button>
 	<hyr-button
 		*ngIf="!!modalSchema.isSubmitButtonShown"

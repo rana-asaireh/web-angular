@@ -88,6 +88,8 @@ export interface DynamicInputConfigs {
 	isFlat?: boolean;
 	relatedRangeFilterKey?: string;
 	fileUploadType?: fileUpload;
+	isCropEnabled?: boolean;
+	isFilterField?: boolean;
 }
 
 export interface Validations {

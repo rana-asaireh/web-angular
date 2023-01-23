@@ -123,8 +123,8 @@
         "please_enter_your_total_years_of_experience": "الرجاء إدخال سنوات خبرتك",
         "last_month_salary": "راتب الشهر الأخير",
         "expected_monthly_salary": "الراتب الشهري المتوقع",
-        "expected_monthly_salary_from": "من",
-        "expected_monthly_salary_to": "ل",
+        "expected_monthly_salary_from": "الراتب الشهري المتوقع من",
+        "expected_monthly_salary_to": "الراتب الشهري المتوقع إلى",
         "job_by_title": "الوظيفة حسب المسمى الوظيفي",
         "enter_job_title": "أدخل المسمى الوظيفي",
         "driving_license": "رخصة قيادة",
@@ -249,6 +249,16 @@
         "upcoming_interviews":"المقابلات القادمة",
         "scheduled_interviews":"المقابلات المجدولة",
         "completed_interviews":"المقابلات المنتهية",
-        "cancelled_interviews":"المقابلات الملغية"
+        "cancelled_interviews":"المقابلات الملغية",
+        "term":"بحث",
+        "years_of_experience_from": "سنوات الخبرة من",
+        "years_of_experience_to": "سنوات الخبرة إلى",
+        "age_from":"العمر من",
+        "age_to":"العمر إلى",
+        "last_month_salary_from":"الراتب الشهري الاخير من",
+        "last_month_salary_to":"الراتب الشهري الاخير إلى",
+        "base_salary_from":"الراتب الأساسي من",
+        "base_salary_to":"الراتب الأساسي إلى"
+
 }
 }

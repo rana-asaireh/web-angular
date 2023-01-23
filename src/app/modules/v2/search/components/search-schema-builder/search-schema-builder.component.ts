@@ -66,7 +66,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 
 		this.expandedPanelsIds = [];
-
 		if (this.searchData) {
 			this.formatFilter();
 		}

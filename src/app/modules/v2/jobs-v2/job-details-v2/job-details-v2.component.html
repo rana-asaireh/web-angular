@@ -8,8 +8,8 @@
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
 				<div class="mb-3 mb-md-0">
-					<div class="p-2 rounded border fit-width-content">
-						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo || 'test'"></hyr-logo>
+					<div class="p-2 rounded border d-flex justify-content-center align-items-center logo-container">
+						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
 					</div>
 					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
 						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
@@ -37,7 +37,8 @@
 					</div>
 					<div
 						*ngIf="canShowDetails"
-						class="d-flex align-content-center fit-width-content bg-success-100 py-2 px-3 rounded-pill"
+						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill"
+						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
 					>
 						<hyr-job-post-pretty-status
 							[status]="jobDetails?.latest_status?.status"
@@ -113,7 +114,7 @@
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						</div>
-						<div class="ml-3">
+						<div class="ml-3 text-wrap">
 							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
 							<div class="text-color">
 								<span class="text-color">
@@ -134,7 +135,7 @@
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
 						</div>
-						<div class="ml-3">
+						<div class="ml-3 text-wrap">
 							<div class="font-weight-bolder mb-1">
 								{{ 'man_power_plan.date_published' | translate }}
 							</div>
@@ -172,7 +173,7 @@
 								/>
 							</svg>
 						</div>
-						<div class="ml-3">
+						<div class="ml-3 text-wrap">
 							<div class="font-weight-bolder mb-1">
 								{{ 'man_power_plan.date_closed_new' | translate }}
 							</div>
@@ -203,7 +204,7 @@
 					<div *ngIf="recruiters?.length">
 						<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
 					</div>
-					<p *ngIf="!recruiters?.length" class="py-2 m-0">
+					<p *ngIf="!recruiters?.length" class="py-2 m-0 text-color">
 						{{ 'man_power_plan.no_ recruiter_for_job' | translate }}
 					</p>
 				</ng-template>
@@ -254,7 +255,7 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</ng-container>
-			<div [ngClass]="canShowDetails ? 'my-3' : ''">
+			<div id="job-details" [ngClass]="canShowDetails ? 'my-3' : ''">
 				<hyr-primary-card-wrapper [showHeader]="false">
 					<ng-template #itemTemplate>
 						<div class="pb-4 mb-4 border-bottom">

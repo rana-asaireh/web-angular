@@ -58,7 +58,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Professional Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'company_name',
 				label: 'company_name',
 				placeholder: 'fields_list.enter_company_name',
@@ -310,7 +310,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Personal Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'name',
 				label: 'name',
 				placeholder: 'fields_list.name',
@@ -319,7 +319,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'mobile_number',
 				label: 'Mobile Number',
 				options: [],
@@ -327,7 +327,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'email',
 				label: 'Email',
 				placeholder: 'fields_list.Email',
@@ -336,7 +336,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'reference_id_number',
 				label: 'reference_id_number',
 				placeholder: 'fields_list.reference_id_number',
@@ -351,7 +351,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Other Information',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'last_active',
 				label: 'last_active',
 				placeholder: 'fields_list.enter_last_active_in_days',
@@ -369,17 +369,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'other_search',
 				options: [
 					{
-						_id: '1',
+						_id: 'profile_pi',
 						label: 'fields_list.profile_pic',
 						option: 'profile_pic',
 					},
 					{
-						_id: '2',
+						_id: 'elevator_pitch',
 						label: 'fields_list.elevator_pitch',
 						option: 'elevator_pitch',
 					},
 					{
-						_id: '3',
+						_id: 'driving_license',
 						label: 'fields_list.driving_license',
 						option: 'driving_license',
 					},
@@ -403,17 +403,17 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				label: 'status',
 				options: [
 					{
-						_id: '1',
+						_id: 'active_complete',
 						option: 'active_complete',
 						label: 'fields_list.active_complete',
 					},
 					{
-						_id: '2',
+						_id: 'active_incomplete',
 						option: 'active_incomplete',
 						label: 'fields_list.active_incomplete',
 					},
 					{
-						_id: '3',
+						_id: 'inactive',
 						option: 'inactive',
 						label: 'fields_list.inactive',
 						filterConfig: {
@@ -421,7 +421,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						},
 					},
 					{
-						_id: '4',
+						_id: 'from_internal_database',
 						option: 'from_internal_database',
 						label: 'fields_list.internal_database',
 						filterConfig: {
@@ -442,7 +442,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		label: 'Internal Database',
 		filter_inputs: [
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'current_project',
 				label: 'current_project',
 				placeholder: 'fields_list.current_project',
@@ -455,7 +455,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'latest_position',
 				label: 'latest_position',
 				placeholder: 'fields_list.latest_position',
@@ -468,7 +468,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'grade',
 				label: 'Grade',
 				placeholder: 'fields_list.Grade',
@@ -481,7 +481,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -495,7 +495,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true },
+				config: { hideTopLabel: true, isFilterField: true },
 				key: 'performance_result',
 				label: 'latest_evaluation_rating',
 				dataSource: 'evaluationRating',
@@ -582,6 +582,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
+					isFilterField: true,
 				},
 				key: 'performance_measurement_from',
 				label: 'performance_measurement_from',
@@ -597,6 +598,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
+					isFilterField: true,
 				},
 				key: 'performance_measurement_to',
 				label: 'performance_measurement_to',
