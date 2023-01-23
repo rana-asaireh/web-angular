@@ -2,7 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column row-gap-1 text-left">
 			<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-			<div class="font-weight-bolder fs-17 text-capitalize cursor-pointer" (click)="showDetails()">
+			<div class="font-weight-bolder fs-17 text-capitalize cursor-pointer text-wrap" (click)="showDetails()">
 				{{ jobPost?.basic_details?.title }}
 			</div>
 		</div>
@@ -68,17 +68,12 @@
 						<div class="text-capitalize font-weight-bold fs-16 my-2">
 							{{ 'man_power_plan.hiring_managers' | translate }}
 						</div>
-						<!-- ::TODO convert it to a component -->
 						<div>
 							<div class="d-flex flex-wrap row-gap-1">
-								<div *ngFor="let hiring_manager of jobPost?.basic_details?.hiring_managers">
-									<div *ngFor="let admin of hiring_manager?.admins" class="mb-1">
-										<hyr-name-container
-											background="bg-success-100"
-											[names]="[admin.first_name + ' ' + admin.last_name]"
-										></hyr-name-container>
-									</div>
-								</div>
+								<hyr-name-container
+									background="bg-success-100"
+									[names]="hiringManagers"
+								></hyr-name-container>
 							</div>
 						</div>
 					</div>
