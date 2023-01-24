@@ -10,12 +10,14 @@ import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisitio
 import { jobsSharedOffersListV2Component } from './components/jobs-shared-offers-list-v2/jobs-shared-offers-list-v2.component';
 import { JobsSharedOffersItemV2Component } from './components/jobs-shared-offers-item-v2/jobs-shared-offers-item-v2.component';
 import { JobsSharedOffersActionsModalV2Component } from './components/jobs-shared-offers-actions-modal-v2/jobs-shared-offers-actions-modal-v2.component';
+import { ApproversModalV2Component } from './components/approvers-modal/approvers-modal-v2.component';
 
 @NgModule({
 	declarations: [
 		jobsSharedOffersListV2Component,
 		JobsSharedOffersItemV2Component,
 		JobsSharedOffersActionsModalV2Component,
+		ApproversModalV2Component,
 	],
 	imports: [
 		CommonModule,

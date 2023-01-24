@@ -15,8 +15,8 @@ import { Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/offer-letter';
-import { JobApproversModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { ApproversModalV2Component } from '../approvers-modal/approvers-modal-v2.component';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -48,6 +48,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	hiringMangers!: string[];
 	applicantAvatar = '';
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
+
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -60,7 +61,35 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.loadPermissions();
-		console.log(this.sharedOffers);
+	}
+
+	getRejectedApprover(sharedOffersItem: SharedOffersModel) {
+		return sharedOffersItem.approvers.find((approver: any) => approver.approved === SHARED_ITEM_STATUS.REJECTED);
+	}
+
+	getApprovedApprover(sharedOffersItem: SharedOffersModel) {
+		return sharedOffersItem.approvers.find((approver: any) => approver.approved === SHARED_ITEM_STATUS.ACCEPTED);
+	}
+
+	getPendingApprover(sharedOffersItem: SharedOffersModel) {
+		return sharedOffersItem.approvers.find((approver: any) => approver.approved === SHARED_ITEM_STATUS.PENDING);
+	}
+
+	initApproverArr(sharedOffersItem: SharedOffersModel) {
+		const setps: { status: string }[] = [];
+		sharedOffersItem.approvers?.forEach((approver: any) => {
+			setps.push({ status: this.getStatus(approver) });
+		});
+		return setps;
+	}
+
+	getStatus(approver: any): string {
+		if (approver.approved === this.SHARED_ITEM_STATUS.ACCEPTED) {
+			return 'approved';
+		} else if (approver.approved === this.SHARED_ITEM_STATUS.REJECTED) {
+			return 'rejected';
+		}
+		return '';
 	}
 
 	isStatusRejected(sharedOffersItem: SharedOffersModel): boolean {
@@ -188,14 +217,14 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	viewJobDetails(jobId: string): void {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
+
 	viewProfile(userId: string): void {
 		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
 	}
 
-	openApproversModal(job_post: any): void {
-		const modalReference = this.modalService.open(JobApproversModalComponent);
-		modalReference.componentInstance.jobPost = job_post;
-		modalReference.componentInstance.showApproversComponent = true;
+	openApproversModal(approvers: any): void {
+		const modalReference = this.modalService.open(ApproversModalV2Component);
+		modalReference.componentInstance.approvers = approvers;
 	}
 
 	openOfferLetterModal(offerLetterID: string): void {
@@ -211,13 +240,17 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		);
 	}
 
-	openReasonMessageModal(): void {
+	openReasonMessageModal(sharedOffersItem: SharedOffersModel): void {
+		const { reason } = sharedOffersItem.approvers.find(
+			(approver: any) => approver.approved === SHARED_ITEM_STATUS.REJECTED,
+		);
+		const i = reason.search('reason') + 7;
+		const message = reason.slice(i);
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
 		modalReference.componentInstance.modalSchema = {
 			title: this.translateService.instant('talent_acquisition.reason'),
 			isSubmitButtonShown: false,
 		};
-		modalReference.componentInstance.body =
-			'You Offering a Remuneration Package That Is very high from the market value';
+		modalReference.componentInstance.body = message;
 	}
 }

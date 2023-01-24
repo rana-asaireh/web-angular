@@ -1,4 +1,4 @@
-<div class="d-flex flex-column w-100 mb-4 text-left text-break" *ngIf="sharedOffers">
+<div class="d-flex flex-column w-100 mb-4 text-left text-wrap" *ngIf="sharedOffers">
 	<div class="d-flex justify-content-between align-items-end flex-wrap mb-1 ml-1 no-gutters">
 		<div class="col-12 col-lg-8">
 			<span class="text-color">#{{ sharedOffers.job_post_number }}</span>
@@ -85,7 +85,7 @@
 							<div class="d-flex justify-content-lg-end">
 								<div
 									class="d-flex align-items-center align-self-start pl-1 justify-content-center font-weight-bold cursor-pointer"
-									(click)="openReasonMessageModal()"
+									(click)="openReasonMessageModal(sharedOffer)"
 									*ngIf="isStatusRejected(sharedOffer)"
 								>
 									<span class="text-danger mr-1">
@@ -179,19 +179,28 @@
 									<span class="text-color">{{ sharedOffer?.org_structure }}</span>
 								</div>
 
-								<div class="d-flex flex-column my-3" *ngIf="recruiters && recruiters.length">
-									<div class="font-weight-bolder text-headings">
+								<div
+									class="d-flex flex-column my-3"
+									*ngIf="sharedOffer?.recruiters && sharedOffer.recruiters.length"
+								>
+									<div class="font-weight-bolder text-headings mb-2">
 										{{ 'talent_acquisition.recruiter' | translate }}
 									</div>
-									<hyr-name-container background="bg-primary-100" [names]="recruiters">
+									<hyr-name-container background="bg-primary-100" [names]="sharedOffer.recruiters">
 									</hyr-name-container>
 								</div>
 
-								<div class="d-flex flex-column mt-3" *ngIf="hiringMangers && hiringMangers.length">
-									<div class="font-weight-bolder text-headings">
+								<div
+									class="d-flex flex-column mt-3"
+									*ngIf="sharedOffer?.hiring_managers && sharedOffer.hiring_managers.length"
+								>
+									<div class="font-weight-bolder text-headings mb-2">
 										{{ 'talent_acquisition.hiring_managers' | translate }}
 									</div>
-									<hyr-name-container background="bg-success-100" [names]="hiringMangers">
+									<hyr-name-container
+										background="bg-success-100"
+										[names]="sharedOffer.hiring_managers"
+									>
 									</hyr-name-container>
 								</div>
 							</div>
@@ -266,34 +275,44 @@
 							class="col-12 col-xl-6 col-xxl-4 d-flex flex-column justify-content-xxl-end text-xxl-right pl-3"
 						>
 							<div class="text-color mb-1">{{ 'talent_acquisition.approvers_status' | translate }}</div>
-							<div class="mb-2">
-								<!-- <hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper> -->
-								stepper
+							<div class="mb-3">
+								<hyr-colored-arrow-stepper
+									[steps]="initApproverArr(sharedOffer)"
+								></hyr-colored-arrow-stepper>
 							</div>
 
 							<div *ngIf="isStatusPending(sharedOffer)" class="text-color mb-1">
-								<span>{{ 'talent_acquisition.pending' | translate }} Mohammad Salif ’s Approval</span>
+								<span>
+									{{ 'talent_acquisition.pending' | translate }}
+									{{ getPendingApprover(sharedOffer).approver.full_name }}
+								</span>
 							</div>
 
 							<div *ngIf="isStatusApproved(sharedOffer)" class="text-color d-flex flex-column">
-								<span class="mb-1"
-									>{{ 'talent_acquisition.last_approved_by' | translate }} Slamanul Faris
+								<span class="mb-1">
+									{{ 'talent_acquisition.last_approved_by' | translate }}
+									{{ getApprovedApprover(sharedOffer).approver.full_name }}
 								</span>
-								<span class="mb-1"
-									>{{ 'talent_acquisition.on' | translate }} 13 August, 2022 at 1:05 PM</span
-								>
+								<span class="mb-1">
+									{{ 'talent_acquisition.on' | translate }}
+									{{ getApprovedApprover(sharedOffer).action_at | localizedDate: 'd MMM, y  h:mm a' }}
+								</span>
 							</div>
 
-							<div *ngIf="isStatusRejected(sharedOffer)" class="text-color">
+							<div *ngIf="isStatusRejected(sharedOffer)" class="d-flex flex-column text-color">
 								<span class="mb-1">
-									{{ 'talent_acquisition.rejected_by' | translate }} Muhammad Ali
+									{{ 'talent_acquisition.rejected_by' | translate }}
+									{{ getRejectedApprover(sharedOffer).approver.full_name }}
 								</span>
-								<span>{{ 'talent_acquisition.on' | translate }} 13 August, 2022 at 1:05 PM </span>
+								<span>
+									{{ 'talent_acquisition.on' | translate }}
+									{{ getRejectedApprover(sharedOffer).action_at | localizedDate: 'd MMM, y  h:mm a' }}
+								</span>
 							</div>
 
 							<div
 								class="cursor-pointer mt-2 text-info"
-								(click)="openApproversModal(sharedOffer.job_post)"
+								(click)="openApproversModal(sharedOffer.approvers)"
 							>
 								{{ 'man_power_plan.view_details' | translate }}
 							</div>
