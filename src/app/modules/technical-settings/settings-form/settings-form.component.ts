@@ -35,7 +35,7 @@ import {
 } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { SystemUsers } from '@shared/models/system-users.model';
+import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 
 @Component({
@@ -344,9 +344,9 @@ export class SettingsFormComponent implements OnInit {
 			min: 0,
 		},
 	};
-	passwordLifeTimeExeptedUsers = new Dropdown({
-		key: 'password_life_time_exepted_users',
-		label: 'technical_settings.password_life_time_exepted_users',
+	passwordLifeTimeExceptedUsers = new Dropdown({
+		key: 'password_life_time_excepted_users',
+		label: 'technical_settings.password_life_time_excepted_users',
 		config: {
 			isSearchable: true,
 			multiple: true,
@@ -782,7 +782,7 @@ export class SettingsFormComponent implements OnInit {
 			this.interviewTimeZone,
 			this.defaultCurrency,
 			this.canSeeAllUploadedDocuments,
-			this.passwordLifeTimeExeptedUsers,
+			this.passwordLifeTimeExceptedUsers,
 		]);
 
 		combineLatest([
@@ -793,7 +793,7 @@ export class SettingsFormComponent implements OnInit {
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
-			this.loadSystemUsers(),
+			this.loadUsersEmails(),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -803,7 +803,7 @@ export class SettingsFormComponent implements OnInit {
 				visaStatusJobPost,
 				currencies,
 				currencyExchangeService,
-				systemUsers,
+				usersEmailsData,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
@@ -823,8 +823,8 @@ export class SettingsFormComponent implements OnInit {
 				this.jobPostVisaStatus.options = populateDropDownItems((visaStatusJobPost as List).docs, 'job_post');
 				this.defaultCurrency.options = populateDropDownItems((currencies as List).docs, 'name');
 				this.assignCurrencyExchangeSettings(currencyExchangeService as ActiveService);
-				this.passwordLifeTimeExeptedUsers.options = populateDropDownItems(
-					(systemUsers as SystemUsers).docs,
+				this.passwordLifeTimeExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
 			},
@@ -848,11 +848,11 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
-			formValue.password_life_time_exepted_users = [
-				...this.websiteSettings.password_life_time_exepted_users.map(
+			formValue.password_life_time_excepted_users = [
+				...this.websiteSettings.password_life_time_excepted_users.map(
 					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
-						if (!this.passwordLifeTimeExeptedUsers.options?.some(option => option.key === user.user._id)) {
-							this.passwordLifeTimeExeptedUsers.options?.push({
+						if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
+							this.passwordLifeTimeExceptedUsers.options?.push({
 								id: -1,
 								key: user.user._id,
 								value: user.user.email,
@@ -944,8 +944,8 @@ export class SettingsFormComponent implements OnInit {
 		});
 	}
 
-	loadSystemUsers(term?: string): Observable<SystemUsers> {
-		return this.technicalSettingsService.getSystemUsersList(term);
+	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
+		return this.technicalSettingsService.getSystemUsersEmails(term);
 	}
 
 	loadSectors(type: string, term?: string): Observable<List> {
@@ -1000,7 +1000,7 @@ export class SettingsFormComponent implements OnInit {
 
 	dropdownSearched(event: any, input: InputBase): void {
 		let loadData: Observable<any> = new Observable();
-		let key = '';
+		let optionValueKey = '';
 		switch (input.key) {
 			case this.jobSeekerCountryOfResidence.key:
 				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
@@ -1023,16 +1023,18 @@ export class SettingsFormComponent implements OnInit {
 			case this.defaultCurrency.key:
 				loadData = this.loadCurrencies(event.data.term);
 				break;
-			case this.passwordLifeTimeExeptedUsers.key:
-				loadData = this.loadSystemUsers(event.data.term);
-				key = 'email';
+			case this.passwordLifeTimeExceptedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
 				break;
 			default:
 				break;
 		}
 		loadData.subscribe(data => {
 			input.options =
-				key !== 'email' ? populateDropDownItems(data.docs) : populateDropDownItems(data.docs, 'email');
+				optionValueKey !== 'email'
+					? populateDropDownItems(data.docs)
+					: populateDropDownItems(data.docs, 'email');
 		});
 	}
 
@@ -1152,7 +1154,7 @@ export class SettingsFormComponent implements OnInit {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
 				password_life_time: this.formGroup.value.password_life_time,
-				password_life_time_exepted_users: this.formGroup.value.password_life_time_exepted_users,
+				password_life_time_excepted_users: this.formGroup.value.password_life_time_excepted_users,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
@@ -1184,15 +1186,15 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings?.password_life_time_exepted_users) {
-			websiteSettings?.password_life_time_exepted_users.map(user => {
+		if (websiteSettings?.password_life_time_excepted_users) {
+			websiteSettings?.password_life_time_excepted_users.map(user => {
 				this.setupCurrentOption(
 					{
 						id: -1,
 						key: user?.user._id,
 						value: user?.user.email,
 					},
-					this.passwordLifeTimeExeptedUsers,
+					this.passwordLifeTimeExceptedUsers,
 				) as any;
 			});
 		}

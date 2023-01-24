@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { SystemUsers } from '@shared/models/system-users.model';
+import { UsersEmailsData } from '@shared/models/system-users.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,8 +19,8 @@ export class TechnicalSettingsService {
 		);
 	}
 
-	getSystemUsersList(term?: string): Observable<SystemUsers> {
-		return this.http.get(apiPaths.technical_settings.systemUsersList + '?email=' + (term || '')).pipe(
+	getSystemUsersEmails(term?: string): Observable<UsersEmailsData> {
+		return this.http.get(apiPaths.technical_settings.UsersEmailsList + '?email=' + (term || '')).pipe(
 			map((data: any) => {
 				return data;
 			}),

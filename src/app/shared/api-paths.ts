@@ -745,7 +745,7 @@ export const apiPaths = {
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
-		systemUsersList: `${environment.apiPath}/users/emails`,
+		UsersEmailsList: `${environment.apiPath}/users/emails`,
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

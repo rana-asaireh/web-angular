@@ -17,7 +17,7 @@ export class ForgetPasswordComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.isPasswordExpired = params.get('isPasswordExpired') === 'true' ? true : false;
+			this.isPasswordExpired = params.get('isPasswordExpired') === 'true';
 		});
 	}
 
