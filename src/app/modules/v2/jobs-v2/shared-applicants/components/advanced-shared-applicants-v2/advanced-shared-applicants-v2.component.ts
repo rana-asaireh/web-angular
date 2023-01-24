@@ -8,7 +8,6 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
-
 import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -85,13 +84,13 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 				data?.hits?.total?.value,
 				this.applicantsList.limit,
 			);
-			scrollTo();
 		});
 	}
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	reset(event: FormGroup): void {

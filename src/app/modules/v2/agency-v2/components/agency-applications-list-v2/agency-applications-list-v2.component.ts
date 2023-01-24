@@ -16,7 +16,6 @@ import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { agencySharedApplicationsSchema } from '@v2/search/schemas/agency-shared-applications-schema';
-
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';

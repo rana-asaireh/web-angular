@@ -163,7 +163,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
-				scrollTo();
 			});
 	}
 
@@ -177,6 +176,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	orgStructureChange(event: any): void {
