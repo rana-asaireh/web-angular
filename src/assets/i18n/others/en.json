@@ -1,5 +1,8 @@
 {
     "others": {
+        "weighted_question": "Weighted question",
+        "yes_or_no_question": "Yes or no question",
+        "free_question": "Free question",
         "save_for_later" : "Save for later",
         "submit_form" : "Submit form",
         "at": "at",

@@ -61,6 +61,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		value: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
 		label: 'settings.evaluation_form.type',
 		placeholder: 'settings.evaluation_form.type',
+		config: {
+			translationsPrefix: 'others',
+		},
 		options: [
 			{
 				id: 0,
