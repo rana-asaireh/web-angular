@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -35,7 +35,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	templateUrl: './stages-v2.component.html',
 	styleUrls: ['./stages-v2.component.scss'],
 })
-export class StagesV2Component implements OnInit {
+export class StagesV2Component implements OnInit, OnDestroy {
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -595,5 +595,9 @@ export class StagesV2Component implements OnInit {
 			});
 			this.reset();
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.modalService.dismissAll();
 	}
 }
