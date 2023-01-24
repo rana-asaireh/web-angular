@@ -114,7 +114,7 @@ export class FiltersV2Service {
 			return {
 				_id: bucket.key,
 				key: bucket.key,
-				//TODO: TO BE UNIFIED IN ONE OPTION VALUE
+				// TODO: TO BE UNIFIED IN ONE OPTION VALUE
 				option:
 					data.field.config?.show_filter_as === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? bucket.key
@@ -218,8 +218,10 @@ export class FiltersV2Service {
 
 	deleteQueryParameterFromCurrentRoute(filterName: string): void {
 		const params = { ...this.route.snapshot.queryParams };
-		delete params?.[filterName];
-		this.router.navigate([], { queryParams: params });
+		if (params?.[filterName]) {
+			delete params?.[filterName];
+			this.router.navigate([], { queryParams: params });
+		}
 	}
 
 	getInternalData(q: string): Observable<any> {

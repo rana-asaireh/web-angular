@@ -83,6 +83,7 @@ export interface DynamicInputConfigs {
 	cachedOptions?: Option[];
 	disableAddTag?: boolean;
 	relatedRangeFilterKey?: string;
+	publicActionId?: string;
 }
 
 export interface Validations {

@@ -68,7 +68,7 @@ export class OrgListComponent implements OnInit {
 				name: this.searchFilter.query,
 				status: this.searchFilter.filter,
 				page: this.paginationService.pagination.page,
-				sort: 'createdAt:desc',
+				sort: 'created_at:desc',
 			})
 			.subscribe(
 				data => {

@@ -10,8 +10,8 @@ export interface EvaluationFormLayout {
 export interface EvaluationFormLayoutGetModel extends EvaluationFormLayout {
 	_id: string;
 	deleted: boolean;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 }
 

@@ -10,8 +10,8 @@ export interface Sector {
 	order?: number;
 	type?: string;
 	__v?: number;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 	translations?: Translation;
 }
 

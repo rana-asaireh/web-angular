@@ -349,6 +349,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/contract-types',
 										hasPermission: websiteSettings.enable_contract_type,
 									},
+									{
+										title: 'settings.dropdown_values.contract_periods',
+										link: '/admin/dropdown-values/job-post/contract-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -593,6 +598,11 @@ export class LeftNavService {
 						title: 'assessment_builder.assessment_builder',
 						link: '/admin/assessment-builder',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
+					},
+					{
+						title: 'audit_log.audit_log',
+						link: '/admin/audit-log',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},
 				],
 			},

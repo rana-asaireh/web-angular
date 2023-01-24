@@ -78,12 +78,10 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
-			if (!this.form.controls[this.input.key].value) {
-				const value = localStorage.getItem('countryCode');
-				if (value) {
-					this.intlTelInput.setCountry(value);
-					this.syncValueWithNationalNumberValue();
-				}
+			const value = localStorage.getItem('countryCode');
+			if (value) {
+				this.intlTelInput.setCountry(value);
+				this.syncValueWithNationalNumberValue();
 			}
 		}
 	}

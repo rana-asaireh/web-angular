@@ -56,6 +56,9 @@
 				}}
 			</span>
 		</span>
+		<span class="bg-light fs-13 px-2 py-1 my-1 rounded text-body" *ngIf="applicationData?.uploaded_by_agency">
+			<span>{{ 'job_seeker.agency' | translate }} - {{ applicationData?.uploaded_by_agency?.name }} </span>
+		</span>
 		<span class="fs-14 text-body">
 			<span class="text-danger" *ngIf="!jobSeekerData?.completed">
 				{{ 'talent_acquisition.incomplete_profile' | translate }}

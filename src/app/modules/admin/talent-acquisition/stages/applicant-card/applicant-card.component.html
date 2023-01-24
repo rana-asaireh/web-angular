@@ -45,8 +45,9 @@
 			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
-				[applicationDate]="applicantData.createdAt"
+				[applicationDate]="applicantData.created_at"
 				[jobSeekerData]="applicantData.jobseeker"
+				[applicationData]="applicantData"
 			>
 			</hyr-applicant-main-info>
 		</div>

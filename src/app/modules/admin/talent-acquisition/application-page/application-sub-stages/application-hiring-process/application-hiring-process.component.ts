@@ -354,6 +354,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
+		modalReference.componentInstance.previousStage = this.previousStage;
 		modalReference.result.then(
 			() => {
 				this.refreshApplicant.emit({});

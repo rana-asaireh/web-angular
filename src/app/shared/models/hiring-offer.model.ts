@@ -65,7 +65,7 @@ export interface HiringOfferModel {
 	created_by: CreatedBy;
 	approvers: Approver[];
 	salary_to_be_offered: number;
-	createdAt: Date;
+	created_at: Date;
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
 	job_seeker: JobSeeker;
