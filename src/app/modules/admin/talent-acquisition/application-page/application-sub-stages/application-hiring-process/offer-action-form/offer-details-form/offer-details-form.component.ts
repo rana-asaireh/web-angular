@@ -912,10 +912,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					downloadFile(
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)),
-						response.file,
-					);
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)));
 				});
 		}
 	}
