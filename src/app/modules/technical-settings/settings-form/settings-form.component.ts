@@ -851,6 +851,13 @@ export class SettingsFormComponent implements OnInit {
 			formValue.password_life_time_exepted_users = [
 				...this.websiteSettings.password_life_time_exepted_users.map(
 					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
+						if (!this.passwordLifeTimeExeptedUsers.options?.some(option => option.key === user.user._id)) {
+							this.passwordLifeTimeExeptedUsers.options?.push({
+								id: -1,
+								key: user.user._id,
+								value: user.user.email,
+							});
+						}
 						return user.user._id;
 					},
 				),
