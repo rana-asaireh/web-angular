@@ -90,6 +90,7 @@ export interface WebsiteSettings {
 	job_seeker_can_update_joining_date: boolean;
 	show_applications_by_hiring_manager: boolean;
 	password_life_time_excepted_users: { category: string; created_at: string; updated_at: string; user: UserEmail }[];
+	session_excepted_users: { category: string; created_at: string; updated_at: string; user: UserEmail }[];
 }
 
 export interface WebsiteSettingsDefaultValues {

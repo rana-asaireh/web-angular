@@ -367,6 +367,17 @@ export class SettingsFormComponent implements OnInit {
 		options: [],
 	});
 
+	sessionsLimitationExceptedUsers = new Dropdown({
+		key: 'session_excepted_users',
+		label: 'technical_settings.session_excepted_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [{}],
+		},
+		options: [],
+	});
+
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -795,6 +806,7 @@ export class SettingsFormComponent implements OnInit {
 			this.defaultCurrency,
 			this.canSeeAllUploadedDocuments,
 			this.passwordLifeTimeExceptedUsers,
+			this.sessionsLimitationExceptedUsers,
 		]);
 
 		combineLatest([
@@ -839,6 +851,10 @@ export class SettingsFormComponent implements OnInit {
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
+				this.sessionsLimitationExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
 			},
 		);
 	}
@@ -866,14 +882,28 @@ export class SettingsFormComponent implements OnInit {
 						if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
 							this.passwordLifeTimeExceptedUsers.options?.push({
 								id: -1,
-								key: user.user._id,
-								value: user.user.email,
+								key: user?.user?._id,
+								value: user?.user?.email,
 							});
 						}
-						return user.user._id;
+						return user?.user?._id;
 					},
 				),
 			];
+			// formValue.session_excepted_users = [
+			// 	...this.websiteSettings.session_excepted_users.map(
+			// 		(user: { category: string; created_at: string; updated_at: string; user: User }) => {
+			// 			if (!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)) {
+			// 				this.sessionsLimitationExceptedUsers.options?.push({
+			// 					id: -1,
+			// 					key: user?.user?._id,
+			// 					value: user?.user?.email,
+			// 				});
+			// 			}
+			// 			return user?.user?._id;
+			// 		},
+			// 	),
+			// ];
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
@@ -940,6 +970,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
+			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
@@ -1037,6 +1068,10 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadCurrencies(event.data.term);
 				break;
 			case this.passwordLifeTimeExceptedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
+			case this.sessionsLimitationExceptedUsers.key:
 				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
@@ -1200,13 +1235,25 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings?.session_excepted_users) {
+			websiteSettings?.session_excepted_users.map(user => {
+				this.setupCurrentOption(
+					{
+						id: -1,
+						key: user?.user?._id,
+						value: user?.user?.email,
+					},
+					this.sessionsLimitationExceptedUsers,
+				) as any;
+			});
+		}
 		if (websiteSettings?.password_life_time_excepted_users) {
 			websiteSettings?.password_life_time_excepted_users.map(user => {
 				this.setupCurrentOption(
 					{
 						id: -1,
-						key: user?.user._id,
-						value: user?.user.email,
+						key: user?.user?._id,
+						value: user?.user?.email,
 					},
 					this.passwordLifeTimeExceptedUsers,
 				) as any;
