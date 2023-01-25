@@ -35,7 +35,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
-	sharedApplicantsSchema = sharedApplicantsSchema;
+	sharedApplicantsSchema = [...sharedApplicantsSchema];
 	websiteSettings!: WebsiteSettings;
 
 	constructor(

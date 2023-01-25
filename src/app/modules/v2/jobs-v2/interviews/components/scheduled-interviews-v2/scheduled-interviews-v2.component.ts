@@ -23,7 +23,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	evaluationFormLayoutContent = '';
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsInterviewsSchema = jobsInterviewsSchema;
+	jobsInterviewsSchema = [...jobsInterviewsSchema];
 	websiteSettings!: WebsiteSettings;
 
 	constructor(

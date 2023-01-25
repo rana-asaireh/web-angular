@@ -36,7 +36,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	bulkCvs!: FileUpload;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	agencySharedApplicationsSchema = agencySharedApplicationsSchema;
+	agencySharedApplicationsSchema = [...agencySharedApplicationsSchema];
 	websiteSettings!: WebsiteSettings;
 
 	constructor(

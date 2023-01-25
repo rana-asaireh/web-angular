@@ -57,7 +57,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsRequestionsSchema = jobsRequisitionsSchema;
+	jobsRequestionsSchema = [...jobsRequisitionsSchema];
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	queryParams: any;
 

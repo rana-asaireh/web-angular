@@ -49,7 +49,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
+	budgetVacanciesSchema = [...jobsBudgetVacanciesSchema];
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 
 	constructor(

@@ -187,12 +187,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
 					filter_inputs: [dynamicFilter],
-					type: dynamicFilter?.type,
 				};
 				this.expandedPanelsIds.push(filter.key);
-				if (!this.searchSchema.find(section => section.key === filter.key && section?.type === filter?.type)) {
-					this.searchSchema.push(filter);
-				}
+				this.searchSchema.push(filter);
 			});
 			this.thereIsDynamicFilters = data.length > 0;
 		});
