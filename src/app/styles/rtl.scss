@@ -130,6 +130,10 @@
 					margin-left: 0 !important;
 				}
 			}
+
+			.justify-content-#{$breakPoint}-end {
+				justify-content: start !important;
+			}
 		}
 	}
 	.mr-auto {

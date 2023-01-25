@@ -23,12 +23,12 @@
 			(filterClicked)="isFilterShown = true"
 			(resetSearch)="reset($event)"
 		></hyr-page-header-wrapper>
-		<hyr-jobs-shared-offers-item-v2
+		<hyr-jobs-shared-offers-group-v2
 			[sharedOffers]="sharedOffers"
 			[websiteSettings]="websiteSettings"
 			(offerUpdated)="offerUpdated()"
 			*ngFor="let sharedOffers of sharedOffersList.docs; let i = index"
-		></hyr-jobs-shared-offers-item-v2>
+		></hyr-jobs-shared-offers-group-v2>
 	</div>
 
 	<div class="w-100">

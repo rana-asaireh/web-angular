@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div>
-			<hyr-colored-arrow-stepper [steps]="setps"></hyr-colored-arrow-stepper>
+			<hyr-colored-arrow-stepper [steps]="steps"></hyr-colored-arrow-stepper>
 		</div>
 		<div class="font-weight-bolder text-capitalize my-3">{{ 'man_power_plan.approval_cycle' | translate }}</div>
 		<div
@@ -9,7 +9,9 @@
 			class="text-capitalize"
 			[ngClass]="{ 'border-bottom p-3 m-3': !last }"
 		>
-			<div class="font-weight-bolder">{{ 'man_power_plan.approver' | translate }} {{ i }}</div>
+			<div class="font-weight-bolder">
+				{{ 'man_power_plan.approver' | translate }} {{ (i + 1).toString().padStart(2, '0') }}
+			</div>
 			<div class="my-1">{{ approver.approver.full_name }}</div>
 			<div class="text-color">
 				<span *ngIf="approver.approved === SHARED_ITEM_STATUS.PENDING" class="text-warning">
@@ -23,6 +25,13 @@
 				</span>
 				<span>
 					{{ approver.action_at | localizedDate: 'd MMM, y  h:mm a' }}
+				</span>
+				<span
+					*ngIf="approver.approved === SHARED_ITEM_STATUS.REJECTED"
+					(click)="reasonClicked.emit()"
+					class="cursor-pointer font-weight-bolder text-black"
+				>
+					({{ 'talent_acquisition.reason' | translate }} {{ 'others.question_mark' | translate }})
 				</span>
 			</div>
 		</div>

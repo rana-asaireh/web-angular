@@ -44,19 +44,22 @@ export class jobsSharedOffersListV2Component implements OnInit {
 		this.getWebsiteSettings();
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: {
-				status: this.route.snapshot.queryParams?.status ?? SHARED_ITEM_STATUS.PENDING,
-			},
-			queryParamsHandling: 'merge',
-			skipLocationChange: false,
-			replaceUrl: false,
-		});
-		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getSharedOffersList();
-		});
+		this.router
+			.navigate([], {
+				relativeTo: this.route,
+				queryParams: {
+					status: this.route.snapshot.queryParams?.status ?? SHARED_ITEM_STATUS.PENDING,
+				},
+				queryParamsHandling: 'merge',
+				skipLocationChange: false,
+				replaceUrl: false,
+			})
+			.then(() => {
+				this.route.queryParamMap.subscribe((params: ParamMap) => {
+					this.paginationService.pagination.page = +(params.get('page') || '1');
+					this.getSharedOffersList();
+				});
+			});
 	}
 
 	getWebsiteSettings(): void {

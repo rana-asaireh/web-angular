@@ -629,7 +629,8 @@
         "approvers_status":"Approvers Status",
         "last_approved_by":"Last Approved by",
         "rejected_by":"Rejected by",
-        "enter_your_comments":"Enter Your Comments"
+        "enter_your_comments":"Enter Your Comments",
+        "approver_status":"Approver  Status"
         
     }
 }
