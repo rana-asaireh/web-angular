@@ -42,6 +42,41 @@ export class DashboardService {
 				return data;
 			}),
 		);
+
+		// return combineLatest([
+		// 	this.getJobApplicationsStats(query),
+		// 	this.getJobPostingStats(query),
+		// 	this.getJobPostCount(query),
+		// 	this.getJobApplicationPercentages(query),
+		// 	this.getTotalKeywordSearch(query),
+		// 	this.getDelayedVacancies(query),
+		// 	this.getAverageNumber(query),
+		// 	this.getStagesCount({stage_template : ''},query).pipe(
+		// 		map((data: any) => {
+		// 			return {stage_count : data};
+		// 		}),
+		// 	),
+		// 	this.getFunnelAnalytics(query),
+		// 	this.getJobAnalysis(query),
+		// ]
+		// ).pipe(map((data : any[]) =>{
+		// 	let oneForAllData= {}
+		// 	data.forEach((item : any[]) =>{
+		// 		oneForAllData={...oneForAllData ,...item}
+		// 	})
+		// 	console.log(oneForAllData)
+		// 	return oneForAllData
+		// }))
+
+		// return {
+		// 	jobApplicationsStats: this.getJobApplicationsStats(query),
+		// 	jobPostingStats: this.getJobPostingStats(query),
+		// 	jobPostCount: this.getJobPostCount(query),
+		// 	jobApplicationPercentages: this.getJobApplicationPercentages(query),
+		// 	totalKeywordSearch: this.getTotalKeywordSearch(query),
+		// 	delayedVacancies: this.getDelayedVacancies(query),
+		// 	averageNumber: this.getAverageNumber(query),
+		// };
 	}
 
 	getAnalyticsDetails(data: any): Observable<any> {
@@ -223,5 +258,64 @@ export class DashboardService {
 			`${apiPaths.dashboard.getApplicationsDetails}?${dashboardFilterQueryString}`,
 			{ params },
 		);
+	}
+
+	getJobApplicationsStats(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.JobApplicationsStats}?${query}`).pipe(
+			map((data: any) => {
+				return { job_applications_stats: data };
+			}),
+		);
+	}
+
+	getJobPostingStats(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.JobPostingStats}?${query}`).pipe(
+			map((data: any) => {
+				return { job_posting_stats: data };
+			}),
+		);
+	}
+
+	getJobPostCount(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.JobPostCount}?${query}`);
+	}
+
+	getJobApplicationPercentages(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.JobApplicationPercentages}?${query}`).pipe(
+			map((data: any) => {
+				const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+				data.percentages?.forEach((item: any) => {
+					this.translateItem(item, lang);
+				});
+				return data;
+			}),
+		);
+	}
+
+	getTotalKeywordSearch(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.TotalKeywordSearch}?${query}`);
+	}
+
+	getDelayedVacancies(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.DelayedVacancies}?${query}`).pipe(
+			map((data: any) => {
+				return { delayed_vacancies: data };
+			}),
+		);
+	}
+
+	getAverageNumber(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.AverageNumber}?${query}`);
+	}
+
+	getJobAnalysis(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.JobAnalysis}?${query}`).pipe(
+			map((data: any) => {
+				return { job_analysis: data };
+			}),
+		);
+	}
+	getApplicantsByCountryDetails(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.getApplicantsByCountryDetails.replace('/{id}', '')}?${query}`);
 	}
 }

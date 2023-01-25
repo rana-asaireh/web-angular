@@ -8,7 +8,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { HIDDEN_FIELDS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
-import { Subject, takeUntil } from 'rxjs';
+import { map, Observable, Subject, takeUntil } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -47,12 +47,28 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	formGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
 	isDestroyed = new Subject();
+	apisToFire: Observable<any>[] = [];
 
 	constructor(
 		private dashboardService: DashboardService,
 		public websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
-	) {}
+	) {
+		this.apisToFire = [
+			this.dashboardService.getJobApplicationsStats(this.searchQuery),
+			this.dashboardService.getJobPostingStats(this.searchQuery),
+			this.dashboardService.getJobPostCount(this.searchQuery),
+			this.dashboardService.getJobApplicationPercentages(this.searchQuery),
+			this.dashboardService.getTotalKeywordSearch(this.searchQuery),
+			this.dashboardService.getDelayedVacancies(this.searchQuery),
+			this.dashboardService.getAverageNumber(this.searchQuery),
+			this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).pipe(
+				map((data: any) => {
+					return { stage_count: data };
+				}),
+			),
+		];
+	}
 
 	ngOnInit(): void {
 		this.getAdvancedFiltersData();
@@ -79,32 +95,48 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					: this.analytics.days_to_hire;
 				this.processAnalytics();
 			});
+		// this.apisToFire.forEach((api : Observable<any>) =>{
+		// 	api.subscribe((data: any) =>{
+		// 		this.analytics={ ...this.analytics,...data}
+		// 		if(this.analytics?.days_to_hire)
+		// 		this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
+		// 			? this.decimalPipe.transform(this.analytics.days_to_hire, NUMBER_ROUND_2_DIGITS) || ''
+		// 			: this.analytics.days_to_hire;
+
+		// 	})
+		// })
 	}
 
 	processAnalytics(): void {
 		// process data
-		this.processJobPostingData(this.analytics.job_posting_stats);
-		this.processJobApplicationsData(this.analytics.job_applications_stats);
-		this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
-			if (country.country) {
-				return [country?.country.toLowerCase(), country.count];
-			}
-			return [];
-		});
+		if (this.analytics.job_posting_stats) {
+			this.processJobPostingData(this.analytics.job_posting_stats);
+		}
+		if (this.analytics.job_applications_stats) {
+			this.processJobApplicationsData(this.analytics.job_applications_stats);
+		}
+		if (this.analytics.applicants_by_locations.length) {
+			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
+				if (country.country) {
+					return [country?.country.toLowerCase(), country.count];
+				}
+				return [];
+			});
+		}
 		this.averageApplicationRatio =
-			this.analytics.average_application_ratio !== 'N/A'
+			this.analytics.average_application_ratio && this.analytics.average_application_ratio !== 'N/A'
 				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed(2))
 				: 'N/A';
 		this.averageApplicantsPerJobPost =
-			this.analytics.average_applicants_per_job_post !== 'N/A'
+			this.analytics.average_applicants_per_job_post && this.analytics.average_applicants_per_job_post !== 'N/A'
 				? Number(this.analytics.average_applicants_per_job_post).toFixed(2)
 				: 'N/A';
 		this.averageViewsPerJobPost =
-			this.analytics.avg_views_per_job_post !== 'N/A'
+			this.analytics.avg_views_per_job_post && this.analytics.avg_views_per_job_post !== 'N/A'
 				? Number(this.analytics.avg_views_per_job_post).toFixed(2)
 				: 'N/A';
 		this.averageCostPerHire =
-			this.analytics.avg_cost_per_hire !== 'N/A'
+			this.analytics.avg_cost_per_hire && this.analytics.avg_cost_per_hire !== 'N/A'
 				? this.defaultCurrency + ' ' + Number(this.analytics.avg_cost_per_hire).toFixed(2)
 				: 'N/A';
 		this.processRequisitionStatistics(this.analytics.job_analysis.total);
