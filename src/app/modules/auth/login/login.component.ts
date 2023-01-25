@@ -138,6 +138,13 @@ export class LoginComponent implements OnInit {
 			error => {
 				this.isLoading = false;
 				this.errorMsg = error?.error?.message;
+				// to navigate to forget password page if the password lifetime expired
+				if (error?.error?.error === 'please_reset_your_password') {
+					this.router.navigate(['forget-password'], {
+						relativeTo: this.activatedRoute,
+						queryParams: { ['isPasswordExpired']: true },
+					});
+				}
 			},
 		);
 	};

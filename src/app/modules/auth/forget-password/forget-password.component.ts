@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { environment } from 'src/environments/environment';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 @Component({
 	selector: 'hyr-forget-password',
 	templateUrl: './forget-password.component.html',
@@ -10,10 +11,15 @@ export class ForgetPasswordComponent implements OnInit {
 	isLoading = false;
 	formSubmittedSuccessfully = false;
 	errorMsg = '';
+	isPasswordExpired = false;
 
-	constructor(private authService: AuthService) {}
+	constructor(private authService: AuthService, private activatedRoute: ActivatedRoute) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.isPasswordExpired = params.get('isPasswordExpired') === 'true';
+		});
+	}
 
 	forgetPasswordSubmitted(forgetPasswordData: { email: string; emailType: string }): void {
 		const data = {

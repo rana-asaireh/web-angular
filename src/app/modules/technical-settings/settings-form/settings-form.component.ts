@@ -35,6 +35,9 @@ import {
 } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { UsersEmailsData } from '@shared/models/system-users.model';
+import { User } from '@shared/models/user.model';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -343,6 +346,27 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	passwordLifeTime: DynamicInput = {
+		key: 'password_life_time',
+		label: 'technical_settings.password_life_time',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+		},
+	};
+	passwordLifeTimeExceptedUsers = new Dropdown({
+		key: 'password_life_time_excepted_users',
+		label: 'technical_settings.password_life_time_excepted_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [{}],
+		},
+		options: [],
+	});
+
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -770,6 +794,7 @@ export class SettingsFormComponent implements OnInit {
 			this.interviewTimeZone,
 			this.defaultCurrency,
 			this.canSeeAllUploadedDocuments,
+			this.passwordLifeTimeExceptedUsers,
 		]);
 
 		combineLatest([
@@ -780,6 +805,7 @@ export class SettingsFormComponent implements OnInit {
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
+			this.loadUsersEmails(),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -789,6 +815,7 @@ export class SettingsFormComponent implements OnInit {
 				visaStatusJobPost,
 				currencies,
 				currencyExchangeService,
+				usersEmailsData,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
@@ -808,6 +835,10 @@ export class SettingsFormComponent implements OnInit {
 				this.jobPostVisaStatus.options = populateDropDownItems((visaStatusJobPost as List).docs, 'job_post');
 				this.defaultCurrency.options = populateDropDownItems((currencies as List).docs, 'name');
 				this.assignCurrencyExchangeSettings(currencyExchangeService as ActiveService);
+				this.passwordLifeTimeExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
 			},
 		);
 	}
@@ -829,6 +860,20 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
+			formValue.password_life_time_excepted_users = [
+				...this.websiteSettings.password_life_time_excepted_users.map(
+					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
+						if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
+							this.passwordLifeTimeExceptedUsers.options?.push({
+								id: -1,
+								key: user.user._id,
+								value: user.user.email,
+							});
+						}
+						return user.user._id;
+					},
+				),
+			];
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
@@ -893,6 +938,8 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
+			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
@@ -908,6 +955,10 @@ export class SettingsFormComponent implements OnInit {
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
+	}
+
+	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
+		return this.technicalSettingsService.getSystemUsersEmails(term);
 	}
 
 	loadSectors(type: string, term?: string): Observable<List> {
@@ -962,6 +1013,7 @@ export class SettingsFormComponent implements OnInit {
 
 	dropdownSearched(event: any, input: InputBase): void {
 		let loadData: Observable<any> = new Observable();
+		let optionValueKey = '';
 		switch (input.key) {
 			case this.jobSeekerCountryOfResidence.key:
 				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
@@ -984,11 +1036,18 @@ export class SettingsFormComponent implements OnInit {
 			case this.defaultCurrency.key:
 				loadData = this.loadCurrencies(event.data.term);
 				break;
+			case this.passwordLifeTimeExceptedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
 			default:
 				break;
 		}
 		loadData.subscribe(data => {
-			input.options = populateDropDownItems(data.docs);
+			input.options =
+				optionValueKey !== 'email'
+					? populateDropDownItems(data.docs)
+					: populateDropDownItems(data.docs, 'email');
 		});
 	}
 
@@ -1108,6 +1167,8 @@ export class SettingsFormComponent implements OnInit {
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
+				password_life_time: this.formGroup.value.password_life_time,
+				password_life_time_excepted_users: this.formGroup.value.password_life_time_excepted_users,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
@@ -1139,6 +1200,18 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings?.password_life_time_excepted_users) {
+			websiteSettings?.password_life_time_excepted_users.map(user => {
+				this.setupCurrentOption(
+					{
+						id: -1,
+						key: user?.user._id,
+						value: user?.user.email,
+					},
+					this.passwordLifeTimeExceptedUsers,
+				) as any;
+			});
+		}
 		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
 			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
 				{

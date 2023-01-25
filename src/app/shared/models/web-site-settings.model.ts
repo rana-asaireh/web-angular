@@ -3,6 +3,7 @@ import { ActiveService } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
+import { UserEmail } from './system-users.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -57,6 +58,7 @@ export interface WebsiteSettings {
 	add_job: boolean;
 	multi_factor_authentication: boolean;
 	limited_sessions: boolean;
+	password_life_time: number;
 	social_media: SocialMediaSettings;
 	targeted_org_structure_enabled: boolean;
 	performance_measurement_enabled: boolean;
@@ -87,6 +89,7 @@ export interface WebsiteSettings {
 	connect_org_structure_with_job_template: boolean;
 	job_seeker_can_update_joining_date: boolean;
 	show_applications_by_hiring_manager: boolean;
+	password_life_time_excepted_users: { category: string; created_at: string; updated_at: string; user: UserEmail }[];
 }
 
 export interface WebsiteSettingsDefaultValues {
