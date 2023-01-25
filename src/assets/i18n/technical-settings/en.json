@@ -1,7 +1,7 @@
 {
     "technical_settings": {
         "password_life_time":"Password Life Time",
-        "password_life_time_excepted_users": "Password life time exepted users",
+        "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions":"Limited Sessions",
         "session_excepted_users":"Session excepted users",
         "can_see_current_process_stage":"Can see current process stage",

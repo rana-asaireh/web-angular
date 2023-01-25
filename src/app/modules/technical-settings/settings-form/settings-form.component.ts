@@ -890,20 +890,22 @@ export class SettingsFormComponent implements OnInit {
 					},
 				),
 			];
-			// formValue.session_excepted_users = [
-			// 	...this.websiteSettings.session_excepted_users.map(
-			// 		(user: { category: string; created_at: string; updated_at: string; user: User }) => {
-			// 			if (!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)) {
-			// 				this.sessionsLimitationExceptedUsers.options?.push({
-			// 					id: -1,
-			// 					key: user?.user?._id,
-			// 					value: user?.user?.email,
-			// 				});
-			// 			}
-			// 			return user?.user?._id;
-			// 		},
-			// 	),
-			// ];
+			formValue.session_excepted_users = [
+				...this.websiteSettings.session_excepted_users.map(
+					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
+						if (
+							!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)
+						) {
+							this.sessionsLimitationExceptedUsers.options?.push({
+								id: -1,
+								key: user?.user?._id,
+								value: user?.user?.email,
+							});
+						}
+						return user?.user?._id;
+					},
+				),
+			];
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
@@ -1204,6 +1206,7 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excepted_users: this.formGroup.value.password_life_time_excepted_users,
+				session_excepted_users: this.formGroup.value.session_excepted_users,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
@@ -1237,7 +1240,7 @@ export class SettingsFormComponent implements OnInit {
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings?.session_excepted_users) {
 			websiteSettings?.session_excepted_users.map(user => {
-				this.setupCurrentOption(
+				this.sessionsLimitationExceptedUsers = this.setupCurrentOption(
 					{
 						id: -1,
 						key: user?.user?._id,
@@ -1249,7 +1252,7 @@ export class SettingsFormComponent implements OnInit {
 		}
 		if (websiteSettings?.password_life_time_excepted_users) {
 			websiteSettings?.password_life_time_excepted_users.map(user => {
-				this.setupCurrentOption(
+				this.passwordLifeTimeExceptedUsers = this.setupCurrentOption(
 					{
 						id: -1,
 						key: user?.user?._id,
