@@ -1177,7 +1177,7 @@
         "normal_stage": "Normal stage",
         "final_stage": "Final stage",
         "with_routing_doc": "With Routing Doc",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "drag_hint": "Make Order Using Click Hold And Move",
         "add_new_category": "Add New Category",
         "Project location": "Project location",
         "project_locations": "Project location",
