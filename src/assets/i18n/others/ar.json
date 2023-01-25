@@ -1,8 +1,5 @@
 {
     "others": {
-        "weighted_question": "سؤال مع علامات",
-        "yes_or_no_question": "سؤال نعم أو لا",
-        "free_question": "سؤال حر",
         "accept": "موافقة",
         "reject": "رفض",
         "save_for_later" : "حفظ لوقت لاحق",
