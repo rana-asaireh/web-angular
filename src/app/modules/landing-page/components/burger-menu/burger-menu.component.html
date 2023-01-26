@@ -1,33 +1,91 @@
 <button
 	type="button"
 	class="btn btn-outline-primary outline-none burger-menu-btn d-flex p-1 shadow-none"
-	(click)="collapse.toggle()"
 	[attr.aria-expanded]="!isCollapsed"
 	aria-controls="collapseExample"
-	[class]="hideClass"
+	(click)="isCollapsed = !isCollapsed"
+	[ngClass]="!isCollapsed ? 'open' : ''"
 >
 	<span class="material-icons"> menu </span>
 </button>
-<div
-	#collapse="ngbCollapse"
-	[(ngbCollapse)]="isCollapsed"
-	class="w-100 bg-white position-absolute menu-container mt-3 border-top border-bottom"
-	[class]="hideClass"
->
-	<ul class="list-unstyled">
-		<li
-			*ngFor="let item of linksData; let last = last"
-			class="py-3 px-4 burger-menu-item"
-			[ngClass]="{ 'border-bottom': !last }"
-		>
-			<a [href]="item.link"> {{ item.label | translate }}</a>
-			
-		</li>
-		<li class="py-3 px-3 d-flex">
-			<hyr-login-bar></hyr-login-bar>
-		</li>
-		<li class="border-bottom border-top bg-primary py-2">
-			<hyr-language-selector selectorType="button" classes="m-0"></hyr-language-selector>
-		</li>
-	</ul>
+<div class="landing-page-mobile-panel-container">
+	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="!isCollapsed ? 'open' : ''">
+		<div class="p-3 d-flex justify-content-between border-bottom">
+			<hyr-logo></hyr-logo>
+			<div>
+				<a class="cursor-pointer px-3" (click)="isCollapsed = !isCollapsed">
+					<span class="icon material-icons"> close </span>
+				</a>
+				<a class="cursor-pointer" (click)="currentUserService.switchLanguage(getNotSelectedLanguage())">
+					<span class="text-body icon material-icons">language</span>
+				</a>
+			</div>
+		</div>
+		<div class="p-3 d-flex border-bottom">
+			<div
+				class="d-flex user-logo-container align-items-center justify-content-center primary-border rounded-circle"
+			>
+				<img
+					(error)="userLogoLoadingError = true"
+					[src]="userLogo"
+					class="rounded-circle"
+					alt="user"
+					*ngIf="userLogo && !userLogoLoadingError"
+				/>
+				<span
+					*ngIf="!userLogo || userLogoLoadingError"
+					class="rounded-circle text-primary fs-26 opacity-4 material-icons"
+				>
+					person_outline
+				</span>
+			</div>
+			<div class="p-3 font-weight-bold">
+				<div class="font-weight-bold gray-text fs-14">{{ user?.full_name }}</div>
+				<div class="user-role fs-12 text-body">{{ userRole }}</div>
+			</div>
+		</div>
+		<div class="overflow-auto h-100">
+			<ul class="list-unstyled p-3 fs-20">
+				<li
+					*ngFor="let item of linksData; let last = last"
+					class="px-4 burger-menu-item"
+					[ngClass]="{ 'border-bottom': !last }"
+				>
+					<a [href]="item.link" class="text-body"> {{ item.label | translate }}</a>
+				</li>
+				<hr />
+				<li
+					class="my-3 border-bottom font-weight-bold d-flex flex-row align-items-center"
+					*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+					[routerLink]="currentUserService.getUserDefaultPage()"
+				>
+					<span class="material-icons fs-19"> account_balance </span>
+					<span class="fs-14 px-2">{{ 'others.to_the_system' | translate }}</span>
+				</li>
+				<li
+					class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
+					*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+					[routerLink]="currentUserService.getUserDefaultPage()"
+				>
+					<span class="material-icons fs-19"> perm_identity </span>
+					<span class="fs-14 px-2">{{ 'others.profile' | translate }}</span>
+				</li>
+				<li
+					class="my-2 border-bottom fs-14 font-weight-bold d-flex flex-row align-items-center"
+					*ngIf="
+						currentUserService.isProfileCompleted() ||
+						currentUserService.getUserType() !== userTypes.JOB_SEEKER
+					"
+					routerLink="/user-settings/change-password"
+				>
+					<span class="material-icons fs-19"> settings </span>
+					<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>
+				</li>
+				<li class="my-2 fs-14 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
+					<span class="material-icons fs-19"> power_settings_new </span>
+					<span class="fs-14 px-2 text-body">{{ 'others.sign_out' | translate }}</span>
+				</li>
+			</ul>
+		</div>
+	</aside>
 </div>
