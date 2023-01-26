@@ -13,18 +13,17 @@ export class JobPostSmallCardComponent implements OnInit {
 	@Input() itemClasses = '';
 	@Input() title = '';
 	@Input() limit = '3';
-	@Input() isFlat = '';
+	@Input() isFlatCard: string | boolean = false;
 	// expecting sectors to be passed as string of ids comma separated
 	@Input() sectors = '';
 	jobPosts!: JobPosts;
 	isNotNullable = isNotNullable;
-	isFlatCard = false;
 
 	constructor(private jobSeekerJobsService: JobSeekerJobsService) {}
 
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
-		this.isFlatCard = this.isFlat === 'true';
+		this.isFlatCard = this.isFlatCard === 'true';
 	}
 
 	getJobsList(limit: string): any {
