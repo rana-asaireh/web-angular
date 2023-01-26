@@ -1,14 +1,13 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
-import { DashboardDataModel } from '@shared/models/dashboard-data.model';
+// import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { HIDDEN_FIELDS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
-import { map, Observable, Subject, takeUntil } from 'rxjs';
+import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { Subject } from 'rxjs';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -16,7 +15,7 @@ import { map, Observable, Subject, takeUntil } from 'rxjs';
 	styleUrls: ['./dashboard-wrapper.component.scss'],
 })
 export class DashboardWrapperComponent implements OnInit, OnDestroy {
-	analytics!: DashboardDataModel;
+	analytics: any = {};
 	countriesData: any[] = [];
 	requisitionStatistics = {};
 	publishJobsStatistics = {};
@@ -41,39 +40,21 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	jobApplications: any;
 	defaultCurrency = '';
 	daysToHire = '';
-	decimalPipe = new DecimalPipe('en-Us');
 	searchQuery = '';
 	hiddenFields = HIDDEN_FIELDS;
 	formGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
 	isDestroyed = new Subject();
-	apisToFire: Observable<any>[] = [];
-
 	constructor(
 		private dashboardService: DashboardService,
 		public websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
-	) {
-		this.apisToFire = [
-			this.dashboardService.getJobApplicationsStats(this.searchQuery),
-			this.dashboardService.getJobPostingStats(this.searchQuery),
-			this.dashboardService.getJobPostCount(this.searchQuery),
-			this.dashboardService.getJobApplicationPercentages(this.searchQuery),
-			this.dashboardService.getTotalKeywordSearch(this.searchQuery),
-			this.dashboardService.getDelayedVacancies(this.searchQuery),
-			this.dashboardService.getAverageNumber(this.searchQuery),
-			this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).pipe(
-				map((data: any) => {
-					return { stage_count: data };
-				}),
-			),
-		];
-	}
+	) {}
 
 	ngOnInit(): void {
+		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
 		this.getAdvancedFiltersData();
 		this.getWebsiteSettings();
-		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
 	}
 
 	getWebsiteSettings(): void {
@@ -85,26 +66,34 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 
 	getAdvancedFiltersData($event: any = ''): void {
 		this.searchQuery = $event;
-		this.dashboardService
-			.getAdvancedFiltersData($event)
-			.pipe(takeUntil(this.isDestroyed))
-			.subscribe((data: any) => {
-				this.analytics = data;
-				this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
-					? this.decimalPipe.transform(this.analytics.days_to_hire, NUMBER_ROUND_2_DIGITS) || ''
-					: this.analytics.days_to_hire;
-				this.processAnalytics();
-			});
-		// this.apisToFire.forEach((api : Observable<any>) =>{
-		// 	api.subscribe((data: any) =>{
-		// 		this.analytics={ ...this.analytics,...data}
-		// 		if(this.analytics?.days_to_hire)
-		// 		this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
-		// 			? this.decimalPipe.transform(this.analytics.days_to_hire, NUMBER_ROUND_2_DIGITS) || ''
-		// 			: this.analytics.days_to_hire;
+		this.loadApi('jobApplicationsStats');
+		this.loadApi('jobAnalysis');
+		this.loadApi('jobPostingStats');
+		this.loadApi('totalKeywordSearch');
+		this.loadApi('delayedVacancies');
+		this.loadApi('AverageNumber');
+		this.loadApi('StagesCount');
+		this.loadApi('jobPostCount');
+		this.loadApi('JobApplicationPercentages');
 
-		// 	})
+		// this.Apis.jobPostingStats.api.subscribe((data :any) =>{
+		// 	this.processJobPostingData(data)
 		// })
+		// this.Apis.jobPostCount.api.subscribe((data :any) =>{
+		// 	this.Apis.jobPostCount.data=data;
+		// })
+		// this.Apis.stagesCount.api.subscribe((data :any) =>{
+		// 	this.Apis.stagesCount.data=data;
+		// })
+
+		// this.dashboardService
+		// 	.getAdvancedFiltersData($event)
+		// 	.pipe(takeUntil(this.isDestroyed))
+		// 	.subscribe((data: any) => {
+		// 		this.analytics = data;
+		// 		this.processAnalytics();
+		// 	});
+		setTimeout(() => console.log(this.analytics), 3000);
 	}
 
 	processAnalytics(): void {
@@ -153,6 +142,34 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 			// convert the value to percentage
 			const percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
 			item.percentage = isNaN(percentage) ? 0 : percentage;
+		});
+	}
+
+	processAverageData(data: any): void {
+		this.averageApplicationRatio =
+			data.average_application_ratio && data.average_application_ratio !== 'N/A'
+				? String((parseFloat(String(data.average_application_ratio)) * 100).toFixed(2))
+				: 'N/A';
+		this.averageApplicantsPerJobPost =
+			data.average_applicants_per_job_post && data.average_applicants_per_job_post !== 'N/A'
+				? Number(data.average_applicants_per_job_post).toFixed(2)
+				: 'N/A';
+		this.averageViewsPerJobPost =
+			data.avg_views_per_job_post && data.avg_views_per_job_post !== 'N/A'
+				? Number(data.avg_views_per_job_post).toFixed(2)
+				: 'N/A';
+		this.averageCostPerHire =
+			data.avg_cost_per_hire && data.avg_cost_per_hire !== 'N/A'
+				? this.defaultCurrency + ' ' + Number(data.avg_cost_per_hire).toFixed(2)
+				: 'N/A';
+	}
+
+	processCountriesData(data: any): void {
+		this.countriesData = data.map((country: any) => {
+			if (country.country) {
+				return [country?.country.toLowerCase(), country.count];
+			}
+			return [];
 		});
 	}
 
@@ -268,6 +285,95 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	mapClicked($event: any): void {
 		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
 	}
+	loadApi(name: string): void {
+		const apis = {
+			jobApplicationsStats: () => {
+				this.dashboardService.getJobApplicationsStats(this.searchQuery).subscribe(data => {
+					this.analytics.job_applications_stats = data;
+					if (this.analytics.total_job_applications) {
+						this.processJobApplicationsData(this.analytics.job_applications_stats);
+					}
+				});
+			},
+			jobAnalysis: () => {
+				this.dashboardService.getJobAnalysis(this.searchQuery).subscribe(data => {
+					this.analytics.job_analysis = data;
+					if (this.analytics.total_number_of_requisitions) {
+						this.processRequisitionStatistics(this.analytics.job_analysis.total);
+					}
+					if (this.analytics.total_published_jobs) {
+						this.processPublishedJobsStatistics(this.analytics.job_analysis);
+					}
+				});
+			},
+			jobPostingStats: () => {
+				this.dashboardService.getJobPostingStats(this.searchQuery).subscribe(data => {
+					this.analytics.job_posting_stats = data;
+					if (this.analytics.total_published_jobs) {
+						this.processJobPostingData(this.analytics.job_posting_stats);
+					}
+				});
+			},
+			JobApplicationPercentages: () => {
+				this.dashboardService.getJobApplicationPercentages(this.searchQuery).subscribe(data => {
+					this.analytics.percentages = data.percentages;
+				});
+			},
+			totalKeywordSearch: () => {
+				this.dashboardService.getTotalKeywordSearch(this.searchQuery).subscribe(data => {
+					this.analytics.search = data.search;
+				});
+			},
+			delayedVacancies: () => {
+				this.dashboardService.getDelayedVacancies(this.searchQuery).subscribe(data => {
+					this.analytics.delayed_vacancies = data;
+				});
+			},
+			AverageNumber: () => {
+				this.dashboardService.getAverageNumber(this.searchQuery).subscribe(data => {
+					this.analytics.applicants_by_locations = data.applicants_by_locations;
+					this.analytics.average_applicants_per_job_post = data.average_applicants_per_job_post;
+					this.analytics.average_application_ratio = data.average_application_ratio;
+					this.analytics.avg_cost_per_hire = data.avg_cost_per_hire;
+					this.analytics.avg_views_per_job_post = data.avg_views_per_job_post;
+					this.analytics.days_to_hire = data.days_to_hire;
+					this.analytics.total_job_applications = data.total_job_applications;
+					this.analytics.total_number_of_views = data.total_number_of_views;
+					this.processCountriesData(this.analytics.applicants_by_locations);
+					if (this.analytics.job_applications_stats) {
+						this.processJobApplicationsData(this.analytics.job_applications_stats);
+					}
+					this.processAverageData(data);
+				});
+			},
+			StagesCount: () => {
+				this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).subscribe(data => {
+					this.analytics.stage_count = data;
+				});
+			},
+			jobPostCount: () => {
+				this.dashboardService.getJobPostCount(this.searchQuery).subscribe(data => {
+					this.analytics.total_number_of_balance = data.total_number_of_balance;
+					this.analytics.total_number_of_requisitions = data.total_number_of_requisitions;
+					this.analytics.total_number_of_sourcing = data.total_number_of_sourcing;
+					this.analytics.total_number_of_successful = data.total_number_of_successful;
+					this.analytics.total_number_of_transfer = data.total_number_of_transfer;
+					this.analytics.total_on_hold_count = data.total_on_hold_count;
+					this.analytics.total_published_jobs = data.total_published_jobs;
+					this.analytics.cancelled_job = data.cancelled_job;
+					if (this.analytics.job_posting_stats) {
+						this.processJobPostingData(this.analytics.job_posting_stats);
+					}
+					if (this.analytics.job_analysis) {
+						this.processPublishedJobsStatistics(this.analytics.job_analysis);
+						this.processRequisitionStatistics(this.analytics.job_analysis.total);
+					}
+				});
+			},
+		};
+		apis[name]();
+	}
+
 	ngOnDestroy(): void {
 		this.isDestroyed.next(true);
 		this.isDestroyed.complete();

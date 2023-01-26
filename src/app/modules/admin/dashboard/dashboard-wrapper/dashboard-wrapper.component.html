@@ -9,6 +9,7 @@
 	</div>
 	<div class="my-2">
 		<hyr-job-details
+			*ngIf="analytics.total_number_of_requisitions"
 			[analytics]="analytics"
 			[dashboardFormGroup]="formGroup"
 			[websiteSettings]="websiteSettings"
@@ -16,6 +17,7 @@
 	</div>
 	<div class="my-2">
 		<hyr-application-details
+			*ngIf="analytics.stage_count"
 			[analytics]="analytics"
 			[dashboardFormGroup]="formGroup"
 			[websiteSettings]="websiteSettings"
@@ -25,6 +27,7 @@
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
+					*ngIf="analytics.total_number_of_views"
 					label="dashboard.total_to_of_job_views"
 					[value]="analytics.total_number_of_views"
 				></hyr-simple-info-card>
@@ -33,6 +36,7 @@
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
+					*ngIf="analytics.total_job_applications"
 					label="dashboard.total_to_of_job_applications"
 					[value]="analytics.total_job_applications"
 				></hyr-simple-info-card>
@@ -41,6 +45,7 @@
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
+					*ngIf="averageApplicationRatio"
 					label="dashboard.average_application_ratio"
 					[value]="averageApplicationRatio"
 				></hyr-simple-info-card>
@@ -48,24 +53,31 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden">
-				<hyr-geo-map [countriesData]="countriesData" (mapClicked)="mapClicked($event)"></hyr-geo-map>
+				<hyr-geo-map
+					*ngIf="countriesData.length"
+					[countriesData]="countriesData"
+					(mapClicked)="mapClicked($event)"
+				></hyr-geo-map>
 			</div>
 		</div>
 	</div>
 	<div class="row px-2">
 		<div class="col-lg-4 p-2">
 			<div class="p-3 bg-white primary-radius light-shadow h-100">
-				<hyr-info-card-list [info]="requisitionStatistics"></hyr-info-card-list>
+				<hyr-info-card-list *ngIf="requisitionStatistics" [info]="requisitionStatistics"></hyr-info-card-list>
 			</div>
 		</div>
 		<div class="col-lg-4 p-2">
 			<div class="p-3 bg-white primary-radius light-shadow h-100">
-				<hyr-info-card-list [info]="publishJobsStatistics"></hyr-info-card-list>
+				<hyr-info-card-list *ngIf="publishJobsStatistics" [info]="publishJobsStatistics"></hyr-info-card-list>
 			</div>
 		</div>
 		<div class="col-lg-4 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-top-words-search [keywordsList]="analytics.search.common_keywords"></hyr-top-words-search>
+				<hyr-top-words-search
+					*ngIf="analytics?.search"
+					[keywordsList]="analytics.search.common_keywords"
+				></hyr-top-words-search>
 			</div>
 		</div>
 	</div>
@@ -74,6 +86,7 @@
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
+					*ngIf="analytics.search"
 					label="dashboard.candidate_searches_run"
 					[value]="analytics.search.total_searches"
 				></hyr-simple-info-card>
@@ -81,12 +94,13 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-box-info [list]="analytics.delayed_vacancies"></hyr-box-info>
+				<hyr-box-info *ngIf="analytics?.delayed_vacancies" [list]="analytics?.delayed_vacancies"></hyr-box-info>
 			</div>
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
+					*ngIf="averageApplicantsPerJobPost"
 					label="dashboard.average_applicants_job_post"
 					[value]="averageApplicantsPerJobPost"
 				></hyr-simple-info-card>
@@ -95,6 +109,7 @@
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
+					*ngIf="averageViewsPerJobPost"
 					label="dashboard.average_views_job_post"
 					[value]="averageViewsPerJobPost"
 				></hyr-simple-info-card>
@@ -104,12 +119,17 @@
 	<div class="row px-2">
 		<div class="col-lg-6 p-2">
 			<div class="bg-white primary-border light-shadow">
-				<hyr-vertical-bars [analysisItem]="jobPosting" title="dashboard.job_postings"></hyr-vertical-bars>
+				<hyr-vertical-bars
+					*ngIf="jobPosting"
+					[analysisItem]="jobPosting"
+					title="dashboard.job_postings"
+				></hyr-vertical-bars>
 			</div>
 		</div>
 		<div class="col-lg-6 p-2">
 			<div class="bg-white primary-border light-shadow">
 				<hyr-vertical-bars
+					*ngIf="jobApplications"
 					[analysisItem]="jobApplications"
 					title="dashboard.jobs_applications"
 				></hyr-vertical-bars>
@@ -120,6 +140,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[0]"
 					title="dashboard.application_received_by_country"
 				></hyr-analysis-bars>
@@ -128,6 +149,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[1]"
 					title="dashboard.application_received_by_sector"
 				></hyr-analysis-bars>
@@ -139,6 +161,7 @@
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[2]"
 					title="dashboard.application_received_by_nationality"
 				></hyr-analysis-bars>
@@ -150,6 +173,7 @@
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[3]"
 					title="dashboard.application_received_by_age_group"
 				></hyr-analysis-bars>
@@ -158,6 +182,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[4]"
 					title="dashboard.application_received_by_education"
 				></hyr-analysis-bars>
@@ -169,6 +194,7 @@
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[5]"
 					title="dashboard.application_received_by_gender"
 				></hyr-analysis-bars>
@@ -179,6 +205,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
+					*ngIf="analytics.percentages?.length"
 					[formGroup]="formGroup"
 					[analysisItem]="analytics.percentages[6]"
 					title="dashboard.funnel_analytics"
@@ -187,12 +214,20 @@
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="p-3 mb-3 bg-white primary-radius light-shadow h-100">
-				<hyr-simple-info-card label="dashboard.average_cost_hire" [value]="averageCostPerHire">
+				<hyr-simple-info-card
+					*ngIf="averageCostPerHire"
+					label="dashboard.average_cost_hire"
+					[value]="averageCostPerHire"
+				>
 					></hyr-simple-info-card
 				>
 			</div>
 			<div class="p-3 bg-white primary-radius light-shadow h-100 mt-2">
-				<hyr-simple-info-card label="dashboard.days_to_hire" [value]="daysToHire"></hyr-simple-info-card>
+				<hyr-simple-info-card
+					*ngIf="analytics.days_to_hire"
+					label="dashboard.days_to_hire"
+					[value]="analytics.days_to_hire"
+				></hyr-simple-info-card>
 			</div>
 		</div>
 	</div>
@@ -200,6 +235,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[7]"
 					title="dashboard.hiring_source"
 					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringSourceDetails')"
@@ -209,6 +245,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
+					*ngIf="analytics.percentages?.length"
 					[analysisItem]="analytics.percentages[8]"
 					title="dashboard.hiring_type"
 					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringTypesDetails')"

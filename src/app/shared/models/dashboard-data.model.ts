@@ -97,6 +97,9 @@ export interface DashboardDataModel {
 	total_number_of_balance: number;
 	total_number_of_sourcing: number;
 	total_number_of_transfer: number;
+	cancelled_job: number;
+	total_on_hold_count: number;
+	stage_count: StageCount[];
 }
 
 export interface StageCount {

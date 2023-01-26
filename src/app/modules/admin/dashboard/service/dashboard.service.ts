@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -19,6 +19,8 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
+import { DecimalPipe } from '@angular/common';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,40 +35,43 @@ export class DashboardService {
 	) {}
 
 	getAdvancedFiltersData(query: any): Observable<any> {
-		const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		return this.http.get(`${apiPaths.dashboard.advancedFilters}?${query}`).pipe(
-			map((data: any) => {
-				data.percentages?.forEach((item: any) => {
-					this.translateItem(item, lang);
+		// const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		//  this.http.get(`${apiPaths.dashboard.advancedFilters}?${query}`).pipe(
+		// 	map((data: any) => {
+		// 		data.percentages?.forEach((item: any) => {
+		// 			this.translateItem(item, lang);
+		// 		});
+		// 		return data;
+		// 	}),
+		// ).subscribe(data =>{
+		// 	console.log(data)
+		// });
+
+		return combineLatest([
+			this.getJobApplicationsStats(query),
+			this.getJobPostingStats(query),
+			this.getJobPostCount(query),
+			this.getJobApplicationPercentages(query),
+			this.getTotalKeywordSearch(query),
+			this.getDelayedVacancies(query),
+			this.getAverageNumber(query),
+			this.getStagesCount({ stage_template: '' }, query).pipe(
+				map((data: any) => {
+					return { stage_count: data };
+				}),
+			),
+			this.getFunnelAnalytics(query),
+			this.getJobAnalysis(query),
+		]).pipe(
+			map((data: any[]) => {
+				let oneForAllData = {};
+				data.forEach((item: any[]) => {
+					oneForAllData = { ...oneForAllData, ...item };
 				});
-				return data;
+				console.log(oneForAllData);
+				return oneForAllData;
 			}),
 		);
-
-		// return combineLatest([
-		// 	this.getJobApplicationsStats(query),
-		// 	this.getJobPostingStats(query),
-		// 	this.getJobPostCount(query),
-		// 	this.getJobApplicationPercentages(query),
-		// 	this.getTotalKeywordSearch(query),
-		// 	this.getDelayedVacancies(query),
-		// 	this.getAverageNumber(query),
-		// 	this.getStagesCount({stage_template : ''},query).pipe(
-		// 		map((data: any) => {
-		// 			return {stage_count : data};
-		// 		}),
-		// 	),
-		// 	this.getFunnelAnalytics(query),
-		// 	this.getJobAnalysis(query),
-		// ]
-		// ).pipe(map((data : any[]) =>{
-		// 	let oneForAllData= {}
-		// 	data.forEach((item : any[]) =>{
-		// 		oneForAllData={...oneForAllData ,...item}
-		// 	})
-		// 	console.log(oneForAllData)
-		// 	return oneForAllData
-		// }))
 
 		// return {
 		// 	jobApplicationsStats: this.getJobApplicationsStats(query),
@@ -261,19 +266,11 @@ export class DashboardService {
 	}
 
 	getJobApplicationsStats(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobApplicationsStats}?${query}`).pipe(
-			map((data: any) => {
-				return { job_applications_stats: data };
-			}),
-		);
+		return this.http.get(`${apiPaths.dashboard.JobApplicationsStats}?${query}`);
 	}
 
 	getJobPostingStats(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobPostingStats}?${query}`).pipe(
-			map((data: any) => {
-				return { job_posting_stats: data };
-			}),
-		);
+		return this.http.get(`${apiPaths.dashboard.JobPostingStats}?${query}`);
 	}
 
 	getJobPostCount(query: any): Observable<any> {
@@ -297,23 +294,23 @@ export class DashboardService {
 	}
 
 	getDelayedVacancies(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.DelayedVacancies}?${query}`).pipe(
-			map((data: any) => {
-				return { delayed_vacancies: data };
-			}),
-		);
+		return this.http.get(`${apiPaths.dashboard.DelayedVacancies}?${query}`);
 	}
 
 	getAverageNumber(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.AverageNumber}?${query}`);
+		return this.http.get(`${apiPaths.dashboard.AverageNumber}?${query}`).pipe(
+			map((data: any) => {
+				if (!isNaN(Number(data?.days_to_hire))) {
+					data.days_to_hire =
+						new DecimalPipe('en-Us').transform(data.days_to_hire, NUMBER_ROUND_2_DIGITS) || '';
+				}
+				return data;
+			}),
+		);
 	}
 
 	getJobAnalysis(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobAnalysis}?${query}`).pipe(
-			map((data: any) => {
-				return { job_analysis: data };
-			}),
-		);
+		return this.http.get(`${apiPaths.dashboard.JobAnalysis}?${query}`);
 	}
 	getApplicantsByCountryDetails(query: any): Observable<any> {
 		return this.http.get(`${apiPaths.dashboard.getApplicantsByCountryDetails.replace('/{id}', '')}?${query}`);
