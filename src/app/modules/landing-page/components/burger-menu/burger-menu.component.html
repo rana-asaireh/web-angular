@@ -1,17 +1,19 @@
 <button
 	type="button"
-	class="btn btn-outline-primary outline-none burger-menu-btn d-flex p-1 shadow-none"
+	class="burger-menu-btn d-flex"
 	[attr.aria-expanded]="!isCollapsed"
 	aria-controls="collapseExample"
 	(click)="isCollapsed = !isCollapsed"
 	[ngClass]="!isCollapsed ? 'open' : ''"
 >
-	<span class="material-icons"> menu </span>
+	<i class="ri-menu-line"></i>
 </button>
 <div class="landing-page-mobile-panel-container">
 	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="!isCollapsed ? 'open' : ''">
-		<div class="p-3 d-flex justify-content-between border-bottom">
-			<hyr-logo></hyr-logo>
+		<div class="p-3 d-flex justify-content-between align-items-center border-bottom">
+			<div class="sidebar_logo">
+				<hyr-logo></hyr-logo>
+			</div>
 			<div>
 				<a class="cursor-pointer px-3" (click)="isCollapsed = !isCollapsed">
 					<span class="icon material-icons"> close </span>
@@ -21,9 +23,12 @@
 				</a>
 			</div>
 		</div>
-		<div class="p-3 d-flex border-bottom">
+		<div
+			class="px-3 py-5 bg-primary d-flex border-bottom align-items-center"
+			*ngIf="currentUserService.isCurrentUserLoggedIn()"
+		>
 			<div
-				class="d-flex user-logo-container align-items-center justify-content-center primary-border rounded-circle"
+				class="d-flex align-items-center user-logo-container align-items-center justify-content-center primary-border rounded-circle sidebar_user_avatar"
 			>
 				<img
 					(error)="userLogoLoadingError = true"
@@ -34,18 +39,18 @@
 				/>
 				<span
 					*ngIf="!userLogo || userLogoLoadingError"
-					class="rounded-circle text-primary fs-26 opacity-4 material-icons"
+					class="rounded-circle text-white fs-26 opacity-4 material-icons"
 				>
 					person_outline
 				</span>
 			</div>
-			<div class="p-3 font-weight-bold">
-				<div class="font-weight-bold gray-text fs-14">{{ user?.full_name }}</div>
-				<div class="user-role fs-12 text-body">{{ userRole }}</div>
+			<div class="font-weight-bold mx-2">
+				<div class="font-weight-bold text-white fs-16">{{ user?.full_name }}</div>
+				<div class="user-role fs-12 text-white opacity-1">{{ userRole }}</div>
 			</div>
 		</div>
 		<div class="overflow-auto h-100">
-			<ul class="list-unstyled p-3 fs-20">
+			<ul class="list-unstyled fs-20">
 				<li
 					*ngFor="let item of linksData; let last = last"
 					class="px-4 burger-menu-item"
@@ -53,37 +58,45 @@
 				>
 					<a [href]="item.link" class="text-body"> {{ item.label | translate }}</a>
 				</li>
-				<hr />
+				<hr *ngIf="linksData?.length" />
 				<li
-					class="my-3 border-bottom font-weight-bold d-flex flex-row align-items-center"
+					class="p-4 font-weight-bold d-flex flex-row align-items-center"
 					*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 					[routerLink]="currentUserService.getUserDefaultPage()"
 				>
-					<span class="material-icons fs-19"> account_balance </span>
-					<span class="fs-14 px-2">{{ 'others.to_the_system' | translate }}</span>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.to_the_system' | translate }}</span>
 				</li>
 				<li
-					class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
+					class="p-4 font-weight-bold d-flex flex-row align-items-center"
 					*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
 					[routerLink]="currentUserService.getUserDefaultPage()"
 				>
-					<span class="material-icons fs-19"> perm_identity </span>
-					<span class="fs-14 px-2">{{ 'others.profile' | translate }}</span>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.profile' | translate }}</span>
 				</li>
 				<li
-					class="my-2 border-bottom fs-14 font-weight-bold d-flex flex-row align-items-center"
+					class="p-4 fs-14 font-weight-bold d-flex flex-row align-items-center"
 					*ngIf="
 						currentUserService.isProfileCompleted() ||
 						currentUserService.getUserType() !== userTypes.JOB_SEEKER
 					"
 					routerLink="/user-settings/change-password"
 				>
-					<span class="material-icons fs-19"> settings </span>
-					<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.settings' | translate }}</span>
 				</li>
-				<li class="my-2 fs-14 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
-					<span class="material-icons fs-19"> power_settings_new </span>
-					<span class="fs-14 px-2 text-body">{{ 'others.sign_out' | translate }}</span>
+				<li
+					class="p-4 d-flex flex-row align-items-center"
+					*ngIf="currentUserService.isCurrentUserLoggedIn()"
+					(click)="logout()"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.sign_out' | translate }}</span>
+				</li>
+				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
+					<a routerLink="/auth" class="fs-16 text-dark font-weight-600">{{ 'login.login' | translate }}</a>
+				</li>
+				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
+					<a routerLink="/auth/jobseeker/signup" class="fs-16 text-dark font-weight-600">{{
+						'login.sign_up' | translate
+					}}</a>
 				</li>
 			</ul>
 		</div>

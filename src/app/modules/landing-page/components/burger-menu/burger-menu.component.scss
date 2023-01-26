@@ -26,7 +26,8 @@ aside {
 
 	&.open {
 		transform: none;
-		width: 400px;
+		width: 380px;
+		box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 	}
 	ul {
 		li {
@@ -43,5 +44,30 @@ aside {
 		right: auto;
 		left: 0;
 		overflow: hidden;
+	}
+}
+.burger-menu-btn {
+	color: var(--white);
+	background-color: var(--primary);
+	border: none;
+	outline: none;
+	i {
+		font-size: 24px;
+	}
+}
+.sidebar_logo {
+	width: 200px;
+	img {
+		object-fit: contain;
+	}
+}
+.sidebar_user_avatar {
+	width: 46px;
+	height: 46px;
+	overflow: hidden;
+	img {
+		width: 100%;
+		height: 46px;
+		object-fit: cover;
 	}
 }
