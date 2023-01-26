@@ -27,6 +27,8 @@ export class CareerFairEventsFormComponent implements OnInit {
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			hideTopLabel: true,
+			icon: 'school',
+			classes: 'text-primary fs-40',
 		},
 	};
 	jobTitleInput: DynamicInput = {

@@ -37,6 +37,7 @@
         "Missing registration form": "لا يوجد صفحة تسجيل معرفة",
         "Career fair event has expired": "معرض الوظائف منتهي",
         "Career fair event not started yet": "معرض الوظائف لم يبدأ بعد",
-        "Career fair disabeld": "معرض الوظائف غير مفعل"
+        "Career fair disabeld": "معرض الوظائف غير مفعل",
+        "registered_date": "تاريخ التسجيل"
     }
 }

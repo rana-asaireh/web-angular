@@ -44,7 +44,8 @@
 				<div>{{ 'career_fair_events.start_date' | translate }}: {{ event.start_date | date }}</div>
 				<div>{{ 'career_fair_events.end_date' | translate }}: {{ event.end_date | date }}</div>
 				<span *ngIf="showQRCode"
-					>{{ 'career_fair_events.link' | translate }}: <a [href]="event.link">{{ event.link }}</a></span
+					>{{ 'career_fair_events.link' | translate }}:
+					<a [href]="event.link" target="_blank">{{ event.link }}</a></span
 				>
 			</div>
 		</div>

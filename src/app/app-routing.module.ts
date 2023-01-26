@@ -169,7 +169,7 @@ const routes: Routes = [
 			{
 				path: 'career-fair-events',
 				loadChildren: () =>
-					import('./modules/admin/career-fair-events/career-fair-events.module').then(
+					import('./modules/v2/career-fair-events/career-fair-events.module').then(
 						m => m.CareerFairEventsModule,
 					),
 			},

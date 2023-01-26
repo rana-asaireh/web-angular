@@ -1517,7 +1517,8 @@
             "Sectors": "الأقسام",
             "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
-            "Visastatuses": "حالة التأشيرة"
+            "Visastatuses": "حالة التأشيرة",
+            "Career fair events": "معارض الوظائف"
         },
         "job_templates": {
             "job_templates": "قوالب الوظائف",

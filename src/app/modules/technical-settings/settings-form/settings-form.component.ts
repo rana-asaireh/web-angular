@@ -721,9 +721,9 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: true,
 		config: {
-			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+			switchSize: 'sm',
 		},
 	};
 

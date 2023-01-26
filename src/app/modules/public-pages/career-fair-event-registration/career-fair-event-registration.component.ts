@@ -6,7 +6,7 @@ import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { CareerFairEventsService } from '../../admin/career-fair-events/services/career-fair-events.service';
+import { CareerFairEventsService } from '@v2/career-fair-events/services/career-fair-events.service';
 import { ProfileService } from '../../job-seeker/profile/services/profile.service';
 
 @Component({

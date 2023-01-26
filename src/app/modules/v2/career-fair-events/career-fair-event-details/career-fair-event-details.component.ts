@@ -4,14 +4,12 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobSeekers } from '@shared/models/applicant';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { careerFairEventApplicationsSchema } from '@v2/search/schemas/career-fair-event-applications-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { CandidateSearchService } from '../../talent-acquisition/candidate-search/services/candidate-search.service';
+import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { CareerFairEventsService } from '../services/career-fair-events.service';
 
 @Component({
@@ -27,8 +25,6 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	careerFairEventApplicationsSchema = careerFairEventApplicationsSchema;
 	candidates!: JobSeekers;
 	elasticData!: ElasticResponse;
-	// Fields to display in candidate card
-	displayFields: DynamicInput[] = [];
 	filter: { [key: string]: string } = {};
 
 	constructor(
@@ -68,22 +64,8 @@ export class CareerFairEventDetailsComponent implements OnInit {
 			.getById(this.id, { populate: true, with_form: true })
 			.subscribe((data: CareerFairEvent) => {
 				this.careerFairEvent = data;
-				this.fillDisplayFields();
 				this.loadCandidates();
 			});
-	}
-
-	fillDisplayFields(): void {
-		this.displayFields = [];
-		if (this.careerFairEvent.registration_form) {
-			this.careerFairEvent.registration_form.steps.forEach((step: RegistrationFormStep) => {
-				step.sections.forEach((section: RegistrationFormSection) => {
-					section.fields.forEach((field: DynamicInput) => {
-						this.displayFields.push(field);
-					});
-				});
-			});
-		}
 	}
 
 	changePage(page: number): void {

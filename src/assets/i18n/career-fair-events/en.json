@@ -37,6 +37,7 @@
         "Missing registration form": "Missing registration form",
         "Career fair event has expired": "Career fair event has expired",
         "Career fair event not started yet": "Career fair event not started yet",
-        "Career fair disabeld": "Career fair disabeld"
+        "Career fair disabeld": "Career fair disabeld",
+        "registered_date": "Registered Date"
     }
 }

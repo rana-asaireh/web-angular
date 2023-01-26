@@ -31,10 +31,7 @@
 			[canDelete]="canDelete"
 		></hyr-career-fair-event-item>
 		<div class="my-2">
-			<hyr-career-fair-event-candidates
-				[candidates]="candidates"
-				[displayFields]="displayFields"
-			></hyr-career-fair-event-candidates>
+			<hyr-career-fair-event-candidates [candidates]="candidates"></hyr-career-fair-event-candidates>
 		</div>
 		<hyr-pagination
 			*ngIf="candidates?.totalDocs"
