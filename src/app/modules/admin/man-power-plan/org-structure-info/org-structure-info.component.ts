@@ -13,6 +13,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 	@Input() lang = '';
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
+	formattedUnits: string[] = [];
 
 	constructor(public translateService: TranslateService) {}
 
@@ -20,6 +21,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 		if (change.jobPost) {
 			this.fillHiringMangers();
 			this.fillRecruiters();
+			this.formatUnits();
 		}
 	}
 
@@ -44,5 +46,13 @@ export class OrgStructureInfoComponent implements OnChanges {
 			}
 		}
 		this.hiringManagers = arr;
+	}
+
+	formatUnits(): void {
+		this.formattedUnits = this.jobPost?.basic_details?.org_structure_units.map((unit, i, unitsArr) =>
+			((unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) || unit.name)
+				.trim()
+				.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma')),
+		);
 	}
 }

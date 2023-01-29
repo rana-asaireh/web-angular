@@ -1,5 +1,5 @@
-<div class="d-flex bg-white justify-content-between flex-wrap">
-	<div class="col-12 col-md-4">
+<div class="d-flex bg-white justify-content-between flex-wrap text-left">
+	<div class="col-12 col-md-4 col-xl-3">
 		<div
 			class="d-flex flex-column heading-color fs-16 mb-3 text-left"
 			*ngIf="jobPost?.basic_details?.requisition_type"
@@ -12,7 +12,7 @@
 	</div>
 
 	<div class="col-12 col-md-8 justify-content-end">
-		<div class="d-flex flex-column justify-content-end align-items-baseline align-items-md-end mb-3 mt-2">
+		<div class="d-flex flex-column justify-content-end align-items-md-end mb-3 mt-2">
 			<hyr-job-post-status [jobPost]="jobPost" [showStepper]="!!status"></hyr-job-post-status>
 			<span class="text-danger" *ngIf="!status; else pending">
 				{{ 'man_power_plan.not_requested' | translate }}
@@ -60,10 +60,11 @@
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
-						>{{ 'others.on' | translate }} {{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+						>{{ 'others.on' | translate }}
+						{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
 					>
 					<span class="ml-1"
-						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | date: 'h:mm a' }}</span
+						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | localizedDate: 'h:mm a' }}</span
 					>
 				</div>
 			</ng-template>
@@ -85,17 +86,21 @@
 					<span> {{ 'talent_acquisition.by' | translate }}</span>
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
-						>{{ 'others.on' | translate }} {{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+						>{{ 'others.on' | translate }}
+						{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
 					>
 					<span class="ml-1"
-						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | date: 'h:mm a' }}</span
+						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | localizedDate: 'h:mm a' }}</span
 					>
 				</div>
 			</ng-template>
 			<ng-template #expired>
-				<div class="d-flex flex-column" *ngIf="status.name === JOB_STATUS.PUBLISHED_EXPIRED; else approved">
+				<div
+					class="d-flex flex-column align-items-md-end"
+					*ngIf="status.name === JOB_STATUS.PUBLISHED_EXPIRED; else approved"
+				>
 					<ng-container *ngFor="let status of jobPost.status_history">
-						<div class="d-flex align-self-end">
+						<div class="d-flex">
 							<span
 								><hyr-job-post-pretty-status
 									[status]="status.status"
@@ -104,7 +109,7 @@
 							</span>
 							<span class="ml-1"
 								>{{ 'others.on' | translate }}
-								{{ jobPost?.latest_status?.at | date: 'd MMMM, y' }}</span
+								{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
 							>
 						</div>
 					</ng-container>
@@ -117,19 +122,44 @@
 			<span class="cursor-pointer mb-2 text-info" (click)="openApproversModal($event)">
 				{{ 'man_power_plan.view_details' | translate }}
 			</span>
-			<div class="mt-2 d-flex flex-wrap gap-1 justify-content-end info-section-container">
-				<hyr-info-section-card
-					[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
-					*ngIf="numberOfVacanciesCardInfoSchema"
-				></hyr-info-section-card>
-				<hyr-info-section-card
-					[cardInfoSchema]="numberOfVacanciesStillOpen"
-					*ngIf="numberOfVacanciesStillOpen"
-				></hyr-info-section-card>
-				<hyr-info-section-card
-					[cardInfoSchema]="numberOfClosedVacanciesCardInfoSchema"
-					*ngIf="numberOfClosedVacanciesCardInfoSchema"
-				></hyr-info-section-card>
+
+			<div class="mt-2 d-flex flex-wrap justify-content-end w-100 row-gap-1 no-gutters">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+					<ng-template #bodyTemplate>
+						<div>
+							<div class="mb-2 text-heading font-weight-bolder">
+								{{ jobPost.basic_details?.number_of_vacancies || 0 }}
+							</div>
+							<div class="text-color">
+								{{ 'man_power_plan.total_budgeted_vacancies' | translate }}
+							</div>
+						</div>
+					</ng-template>
+				</hyr-fade-card-wrapper>
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+					<ng-template #bodyTemplate>
+						<div>
+							<div class="mb-2 text-success font-weight-bolder">
+								{{ numberOfVacanciesStillOpen }}
+							</div>
+							<div class="text-color">
+								{{ 'man_power_plan.vacancies_still_open' | translate }}
+							</div>
+						</div>
+					</ng-template>
+				</hyr-fade-card-wrapper>
+				<hyr-fade-card-wrapper class="w-100 stats-card">
+					<ng-template #bodyTemplate>
+						<div>
+							<div class="mb-2 text-danger font-weight-bolder">
+								{{ jobPost?.closed_vacancies || 0 }}
+							</div>
+							<div class="text-color">
+								{{ 'man_power_plan.vacancies_filled' | translate }}
+							</div>
+						</div>
+					</ng-template>
+				</hyr-fade-card-wrapper>
 			</div>
 		</div>
 	</div>

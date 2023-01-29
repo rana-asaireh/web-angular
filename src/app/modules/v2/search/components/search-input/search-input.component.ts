@@ -20,9 +20,7 @@ export class SearchInputComponent implements OnChanges {
 		validation: {},
 		type: '',
 		options: [],
-		config: {
-			textInputSize: 'form-control-lg',
-		},
+		config: {},
 	};
 	searchInputFormGroup = new FormGroup({
 		term: new FormControl(''),
