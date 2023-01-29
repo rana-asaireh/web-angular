@@ -35,7 +35,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
 				// to handle when user session is interrupted
-				if (error?.error?.error === 'session_interrupted') {
+				if (error?.error?.message === 'session_interrupted') {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.router.navigate(['auth'], {
 						relativeTo: this.activatedRoute,
