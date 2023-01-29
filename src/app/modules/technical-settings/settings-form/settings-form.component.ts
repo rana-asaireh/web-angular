@@ -1195,12 +1195,12 @@ export class SettingsFormComponent implements OnInit {
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
-				...(!!this.formGroup.value.national_id_length && {
-					national_id_length: this.formGroup.value.national_id_length,
-				}),
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.value.password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
+				...(!!this.formGroup.value.national_id_length && {
+					national_id_length: this.formGroup.value.national_id_length,
+				}),
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
