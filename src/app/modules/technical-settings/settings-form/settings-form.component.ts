@@ -1108,11 +1108,11 @@ export class SettingsFormComponent implements OnInit {
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
-				password_history: this.formGroup.value.numberOfPasswords,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				password_history: this.formGroup.value.numberOfPasswords,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
