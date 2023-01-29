@@ -52,10 +52,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 
 	getStage(stageName: string): Stage | undefined {
 		return this.applicant.job_post.stages_clone?.find(
-			stage =>
-				stage.name === stageName ||
-				stage.name === stageName.toUpperCase() ||
-				stage.name === stageName.toLowerCase(),
+			stage => stage.name.toLowerCase() === stageName.toLowerCase(),
 		);
 	}
 }
