@@ -39,7 +39,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.router.navigate(['auth'], {
 						relativeTo: this.activatedRoute,
-						queryParams: { ['error']: error?.error?.message },
+						queryParams: { ['isSessionInterrupted']: true },
 					});
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen

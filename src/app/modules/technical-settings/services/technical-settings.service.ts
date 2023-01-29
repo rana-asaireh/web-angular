@@ -20,10 +20,12 @@ export class TechnicalSettingsService {
 	}
 
 	getSystemUsersEmails(term?: string): Observable<UsersEmailsData> {
-		return this.http.get(apiPaths.technical_settings.UsersEmailsList + '?email=' + (term || '')).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http
+			.get<UsersEmailsData>(apiPaths.technical_settings.UsersEmailsList + '?email=' + (term || ''))
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 }

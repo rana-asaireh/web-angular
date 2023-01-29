@@ -3,7 +3,7 @@
 		<h3 class="text-center mb-4 mt-2">{{ 'login.sign_in' | translate }}</h3>
 		<span
 			class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
-			*ngIf="isNotNullable(sessionInterruptedError)"
+			*ngIf="sessionInterruptedError"
 			>{{ 'validation.session_interrupted' | translate }}</span
 		>
 		<hyr-login-form

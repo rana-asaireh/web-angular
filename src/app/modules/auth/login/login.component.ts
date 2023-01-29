@@ -19,7 +19,6 @@ import {
 	MultiFactorAuthenticationModalComponent,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
-import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -30,8 +29,7 @@ export class LoginComponent implements OnInit {
 	errorMsg = '';
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
-	sessionInterruptedError = '';
-	isNotNullable = isNotNullable;
+	sessionInterruptedError = false;
 
 	constructor(
 		private authService: AuthService,
@@ -40,7 +38,6 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
-
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
@@ -51,7 +48,7 @@ export class LoginComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.sessionInterruptedError = params.get('error') || '';
+			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
