@@ -3,7 +3,8 @@
 		<ul
 			class="list-container list-unstyled m-0 p-0 z-index-1"
 			(mouseout)="isMenuActive = false"
-			(mouseover)="isMenuActive = !isMenuActive"
+			(mouseover)="isMenuActive = true"
+			(click)="isMenuActive = !isMenuActive"
 			*ngIf="selectorType === 'dropdown'"
 		>
 			<li class="w-100 m-0 p-0 cursor-pointer">
