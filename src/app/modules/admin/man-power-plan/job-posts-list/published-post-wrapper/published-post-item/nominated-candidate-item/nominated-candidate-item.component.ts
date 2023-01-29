@@ -44,6 +44,24 @@ export class NominatedCandidateItemComponent implements OnInit {
 				this.nominatedCandidate = candidate;
 			}
 		}
+		this.formatNominationCandidate();
+	}
+
+	// to reload nominee data if is a candidate in the system
+	formatNominationCandidate(): void {
+		if (this.nominatedCandidate?.jobseeker) {
+			this.nominatedCandidate = {
+				...this.nominatedCandidate,
+				first_name: this.nominatedCandidate?.jobseeker?.first_name,
+				last_name: this.nominatedCandidate?.jobseeker?.last_name,
+				email: this.nominatedCandidate?.jobseeker?.email,
+				cv:
+					this.nominatedCandidate?.jobseeker?.cvs?.[this.nominatedCandidate?.jobseeker?.cvs?.length - 1]
+						?.file ||
+					this.nominatedCandidate?.cv ||
+					'',
+			};
+		}
 	}
 
 	prepareCandidateInformation(nominatedCandidateFormGroup: FormGroup, formInitialValue: any): any {
@@ -57,9 +75,10 @@ export class NominatedCandidateItemComponent implements OnInit {
 				last_name: candidate.last_name,
 				email: candidate.email,
 				phone_number: candidate.phone_number,
-				cv: candidate.cv,
-				applied: candidate.applied,
-				invited: candidate.invited,
+				cv: candidate?.cv,
+				applied: candidate?.applied,
+				invited: candidate?.invited,
+				jobseeker: candidate?.jobseeker,
 			};
 		}
 		return null;
