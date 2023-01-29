@@ -89,8 +89,8 @@ export interface WebsiteSettings {
 	connect_org_structure_with_job_template: boolean;
 	job_seeker_can_update_joining_date: boolean;
 	show_applications_by_hiring_manager: boolean;
-	password_life_time_excepted_users: { category: string; created_at: string; updated_at: string; user: UserEmail }[];
-	session_excepted_users: { category: string; created_at: string; updated_at: string; user: UserEmail }[];
+	password_life_time_excluded_users: { user: UserEmail }[];
+	session_excluded_users: { user: UserEmail }[];
 }
 
 export interface WebsiteSettingsDefaultValues {

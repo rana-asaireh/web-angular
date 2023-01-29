@@ -357,7 +357,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	passwordLifeTimeExceptedUsers = new Dropdown({
-		key: 'password_life_time_excepted_users',
+		key: 'password_life_time_excluded_users',
 		label: 'technical_settings.password_life_time_excepted_users',
 		config: {
 			isSearchable: true,
@@ -368,7 +368,7 @@ export class SettingsFormComponent implements OnInit {
 	});
 
 	sessionsLimitationExceptedUsers = new Dropdown({
-		key: 'session_excepted_users',
+		key: 'session_excluded_users',
 		label: 'technical_settings.session_excepted_users',
 		config: {
 			isSearchable: true,
@@ -876,35 +876,29 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
-			formValue.password_life_time_excepted_users = [
-				...this.websiteSettings.password_life_time_excepted_users.map(
-					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
-						if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
-							this.passwordLifeTimeExceptedUsers.options?.push({
-								id: -1,
-								key: user?.user?._id,
-								value: user?.user?.email,
-							});
-						}
-						return user?.user?._id;
-					},
-				),
+			formValue.password_life_time_excluded_users = [
+				...this.websiteSettings.password_life_time_excluded_users.map((user: { user: User }) => {
+					if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
+						this.passwordLifeTimeExceptedUsers.options?.push({
+							id: -1,
+							key: user?.user?._id,
+							value: user?.user?.email,
+						});
+					}
+					return user?.user?._id;
+				}),
 			];
-			formValue.session_excepted_users = [
-				...this.websiteSettings.session_excepted_users.map(
-					(user: { category: string; created_at: string; updated_at: string; user: User }) => {
-						if (
-							!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)
-						) {
-							this.sessionsLimitationExceptedUsers.options?.push({
-								id: -1,
-								key: user?.user?._id,
-								value: user?.user?.email,
-							});
-						}
-						return user?.user?._id;
-					},
-				),
+			formValue.session_excluded_users = [
+				...this.websiteSettings.session_excluded_users.map((user: { user: User }) => {
+					if (!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)) {
+						this.sessionsLimitationExceptedUsers.options?.push({
+							id: -1,
+							key: user?.user?._id,
+							value: user?.user?.email,
+						});
+					}
+					return user?.user?._id;
+				}),
 			];
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
@@ -1205,8 +1199,8 @@ export class SettingsFormComponent implements OnInit {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
 				password_life_time: this.formGroup.value.password_life_time,
-				password_life_time_excepted_users: this.formGroup.value.password_life_time_excepted_users,
-				session_excepted_users: this.formGroup.value.session_excepted_users,
+				password_life_time_excluded_users: this.formGroup.value.password_life_time_excluded_users,
+				session_excluded_users: this.formGroup.value.session_excluded_users,
 				number_of_decimals_digits_for_benefits: this.formGroup.value.number_of_decimals_digits_for_benefits
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
@@ -1238,8 +1232,8 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings?.session_excepted_users) {
-			websiteSettings?.session_excepted_users.map(user => {
+		if (websiteSettings?.session_excluded_users) {
+			websiteSettings?.session_excluded_users.map(user => {
 				this.sessionsLimitationExceptedUsers = this.setupCurrentOption(
 					{
 						id: -1,
@@ -1250,8 +1244,8 @@ export class SettingsFormComponent implements OnInit {
 				) as any;
 			});
 		}
-		if (websiteSettings?.password_life_time_excepted_users) {
-			websiteSettings?.password_life_time_excepted_users.map(user => {
+		if (websiteSettings?.password_life_time_excluded_users) {
+			websiteSettings?.password_life_time_excluded_users.map(user => {
 				this.passwordLifeTimeExceptedUsers = this.setupCurrentOption(
 					{
 						id: -1,
