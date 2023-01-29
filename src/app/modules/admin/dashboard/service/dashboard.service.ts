@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { combineLatest, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -9,7 +9,15 @@ import {
 	AnalysisItem,
 	ApplicationDetails,
 	ApplicationDetailsList,
+	AverageNumbers,
 	DashboardTableRow,
+	DelayedVacancy,
+	JobAnalysis,
+	JobApplicationsStat,
+	JobPostingStat,
+	JobPostsCount,
+	Percentage,
+	SearchKeyWords,
 	StageCount,
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
@@ -33,56 +41,6 @@ export class DashboardService {
 		private modalRefrance: NgbModal,
 		private agePipe: AgePipe,
 	) {}
-
-	getAdvancedFiltersData(query: any): Observable<any> {
-		// const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		//  this.http.get(`${apiPaths.dashboard.advancedFilters}?${query}`).pipe(
-		// 	map((data: any) => {
-		// 		data.percentages?.forEach((item: any) => {
-		// 			this.translateItem(item, lang);
-		// 		});
-		// 		return data;
-		// 	}),
-		// ).subscribe(data =>{
-		// 	console.log(data)
-		// });
-
-		return combineLatest([
-			this.getJobApplicationsStats(query),
-			this.getJobPostingStats(query),
-			this.getJobPostCount(query),
-			this.getJobApplicationPercentages(query),
-			this.getTotalKeywordSearch(query),
-			this.getDelayedVacancies(query),
-			this.getAverageNumber(query),
-			this.getStagesCount({ stage_template: '' }, query).pipe(
-				map((data: any) => {
-					return { stage_count: data };
-				}),
-			),
-			this.getFunnelAnalytics(query),
-			this.getJobAnalysis(query),
-		]).pipe(
-			map((data: any[]) => {
-				let oneForAllData = {};
-				data.forEach((item: any[]) => {
-					oneForAllData = { ...oneForAllData, ...item };
-				});
-				console.log(oneForAllData);
-				return oneForAllData;
-			}),
-		);
-
-		// return {
-		// 	jobApplicationsStats: this.getJobApplicationsStats(query),
-		// 	jobPostingStats: this.getJobPostingStats(query),
-		// 	jobPostCount: this.getJobPostCount(query),
-		// 	jobApplicationPercentages: this.getJobApplicationPercentages(query),
-		// 	totalKeywordSearch: this.getTotalKeywordSearch(query),
-		// 	delayedVacancies: this.getDelayedVacancies(query),
-		// 	averageNumber: this.getAverageNumber(query),
-		// };
-	}
 
 	getAnalyticsDetails(data: any): Observable<any> {
 		return this.http.get(
@@ -265,20 +223,20 @@ export class DashboardService {
 		);
 	}
 
-	getJobApplicationsStats(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobApplicationsStats}?${query}`);
+	getJobApplicationsStats(query: any): Observable<JobApplicationsStat[]> {
+		return this.http.get<JobApplicationsStat[]>(`${apiPaths.dashboard.JobApplicationsStats}?${query}`);
 	}
 
-	getJobPostingStats(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobPostingStats}?${query}`);
+	getJobPostingStats(query: any): Observable<JobPostingStat[]> {
+		return this.http.get<JobPostingStat[]>(`${apiPaths.dashboard.JobPostingStats}?${query}`);
 	}
 
-	getJobPostCount(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobPostCount}?${query}`);
+	getJobPostCount(query: any): Observable<JobPostsCount> {
+		return this.http.get<JobPostsCount>(`${apiPaths.dashboard.JobPostCount}?${query}`);
 	}
 
-	getJobApplicationPercentages(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobApplicationPercentages}?${query}`).pipe(
+	getJobApplicationPercentages(query: any): Observable<Percentage> {
+		return this.http.get<Percentage>(`${apiPaths.dashboard.JobApplicationPercentages}?${query}`).pipe(
 			map((data: any) => {
 				const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.percentages?.forEach((item: any) => {
@@ -289,16 +247,16 @@ export class DashboardService {
 		);
 	}
 
-	getTotalKeywordSearch(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.TotalKeywordSearch}?${query}`);
+	getTotalKeywordSearch(query: any): Observable<SearchKeyWords> {
+		return this.http.get<SearchKeyWords>(`${apiPaths.dashboard.TotalKeywordSearch}?${query}`);
 	}
 
-	getDelayedVacancies(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.DelayedVacancies}?${query}`);
+	getDelayedVacancies(query: any): Observable<DelayedVacancy[]> {
+		return this.http.get<DelayedVacancy[]>(`${apiPaths.dashboard.DelayedVacancies}?${query}`);
 	}
 
-	getAverageNumber(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.AverageNumber}?${query}`).pipe(
+	getAverageNumber(query: any): Observable<AverageNumbers> {
+		return this.http.get<AverageNumbers>(`${apiPaths.dashboard.AverageNumber}?${query}`).pipe(
 			map((data: any) => {
 				if (!isNaN(Number(data?.days_to_hire))) {
 					data.days_to_hire =
@@ -309,8 +267,8 @@ export class DashboardService {
 		);
 	}
 
-	getJobAnalysis(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.dashboard.JobAnalysis}?${query}`);
+	getJobAnalysis(query: any): Observable<JobAnalysis> {
+		return this.http.get<JobAnalysis>(`${apiPaths.dashboard.JobAnalysis}?${query}`);
 	}
 	getApplicantsByCountryDetails(query: any): Observable<any> {
 		return this.http.get(`${apiPaths.dashboard.getApplicantsByCountryDetails.replace('/{id}', '')}?${query}`);

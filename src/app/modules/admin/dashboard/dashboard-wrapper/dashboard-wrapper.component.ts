@@ -72,27 +72,8 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('totalKeywordSearch');
 		this.loadApi('delayedVacancies');
 		this.loadApi('AverageNumber');
-		this.loadApi('StagesCount');
 		this.loadApi('jobPostCount');
 		this.loadApi('JobApplicationPercentages');
-
-		// this.Apis.jobPostingStats.api.subscribe((data :any) =>{
-		// 	this.processJobPostingData(data)
-		// })
-		// this.Apis.jobPostCount.api.subscribe((data :any) =>{
-		// 	this.Apis.jobPostCount.data=data;
-		// })
-		// this.Apis.stagesCount.api.subscribe((data :any) =>{
-		// 	this.Apis.stagesCount.data=data;
-		// })
-
-		// this.dashboardService
-		// 	.getAdvancedFiltersData($event)
-		// 	.pipe(takeUntil(this.isDestroyed))
-		// 	.subscribe((data: any) => {
-		// 		this.analytics = data;
-		// 		this.processAnalytics();
-		// 	});
 		setTimeout(() => console.log(this.analytics), 3000);
 	}
 
@@ -285,6 +266,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	mapClicked($event: any): void {
 		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
 	}
+
 	loadApi(name: string): void {
 		const apis = {
 			jobApplicationsStats: () => {

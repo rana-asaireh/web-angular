@@ -76,30 +76,11 @@ export interface Search {
 	common_keywords: CommonKeyword[];
 }
 
-export interface DashboardDataModel {
-	total_number_of_views: number;
-	total_number_of_requisitions: number;
-	total_published_jobs: number;
-	total_job_applications: number;
-	average_application_ratio: number | string;
-	average_applicants_per_job_post: number | string;
-	applicants_by_locations: ApplicantsByLocation[];
+export interface DashboardDataModel extends JobPostsCount, AverageNumbers, Percentage, SearchKeyWords {
 	job_posting_stats: JobPostingStat[];
 	job_applications_stats: JobApplicationsStat[];
-	days_to_hire: string;
-	avg_views_per_job_post: number | string;
 	delayed_vacancies: DelayedVacancy[];
 	job_analysis: JobAnalysis;
-	avg_cost_per_hire: number | string;
-	percentages: AnalysisItem[];
-	search: Search;
-	total_number_of_successful: number;
-	total_number_of_balance: number;
-	total_number_of_sourcing: number;
-	total_number_of_transfer: number;
-	cancelled_job: number;
-	total_on_hold_count: number;
-	stage_count: StageCount[];
 }
 
 export interface StageCount {
@@ -107,6 +88,35 @@ export interface StageCount {
 	name: string;
 	translations: Translation;
 	count: number;
+}
+
+export interface AverageNumbers {
+	applicants_by_locations: ApplicantsByLocation[];
+	average_applicants_per_job_post: number | string;
+	average_application_ratio: number | string;
+	avg_cost_per_hire: number | string;
+	avg_views_per_job_post: number | string;
+	days_to_hire: string;
+	total_job_applications: number;
+	total_number_of_views: number;
+}
+
+export interface Percentage {
+	percentages: AnalysisItem[];
+}
+
+export interface SearchKeyWords {
+	search: Search;
+}
+export interface JobPostsCount {
+	total_number_of_balance: number;
+	total_number_of_requisitions: number;
+	total_number_of_sourcing: number;
+	total_number_of_successful: number;
+	total_number_of_transfer: number;
+	total_on_hold_count: number;
+	total_published_jobs: number;
+	cancelled_job: number;
 }
 
 export interface ApplicationDetails {

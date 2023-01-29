@@ -93,8 +93,8 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 			}
 		}
 
-		if (title && field?.percentage) {
-			title = `${title} ${field.percentage.toFixed(2)}%`;
+		if (title && field?.count && field.total_applications) {
+			title = `${title} ${(field?.count / field.total_applications).toFixed(2)}%`;
 		}
 		return title;
 	}
