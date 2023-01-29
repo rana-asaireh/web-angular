@@ -15,6 +15,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { META_TAGS_NAMES } from '@shared/constants/website-settings';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -29,6 +30,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 	showDeleteButton = true;
 	canUpdate = false;
 	canDelete = false;
+	USER_TYPES = USER_TYPES;
 
 	constructor(
 		private route: ActivatedRoute,
