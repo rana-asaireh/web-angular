@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "update": "Update",
         "no_of_openings": "No of openings",
         "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",

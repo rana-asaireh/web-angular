@@ -11,6 +11,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../job-post-list.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { UpdateNominationFormModalComponent } from '../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -25,7 +26,8 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() showActions = true;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
+	@Output() nominatedCandidateInvited = new EventEmitter<any>();
 
 	constructor(
 		private modalService: NgbModal,
@@ -50,11 +52,14 @@ export class NominatedCandidateItemComponent implements OnInit {
 		);
 		if (candidate) {
 			return {
+				_id: candidate._id,
 				first_name: candidate.first_name,
 				last_name: candidate.last_name,
 				email: candidate.email,
 				phone_number: candidate.phone_number,
 				cv: candidate.cv,
+				applied: candidate.applied,
+				invited: candidate.invited,
 			};
 		}
 		return null;
@@ -90,7 +95,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.nominatedCandidateUpdate.emit();
+					this.nominatedCandidateUpdated.emit();
 				});
 			},
 			() => {},
@@ -116,11 +121,33 @@ export class NominatedCandidateItemComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
+							this.nominatedCandidateInvited.emit();
 						});
 				},
 				() => {},
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	updateNominationModal(): void {
+		const modalReference = this.modalService.open(UpdateNominationFormModalComponent, {
+			ariaLabelledBy: 'update-nominee-modal-title',
+			centered: true,
+		});
+		modalReference.componentInstance.nominatedCandidate = this.nominatedCandidate;
+		modalReference.result
+			.then(formValues => {
+				const param = { ...formValues, applied: this.nominatedCandidate.applied || false };
+				this.talentAcquisitionService
+					.updateJobNominee(this.jobPostId, this.nominatedCandidate._id, param)
+					.subscribe(_ => {
+						this.toastService.show('man_power_plan.nominee_updated', {
+							classname: 'bg-success text-light',
+						});
+						this.nominatedCandidateUpdated.emit();
+					});
+			})
+			.catch(() => {});
 	}
 }
