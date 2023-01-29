@@ -78,7 +78,7 @@
         "currency_exchange_settings": "Currency Exchange Settings",
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
-        "filter_by_org": "Show jobs to users per their org structure",
+        "filter_by_org_structure": "Show jobs to users per their org structure",
         "acceptance_reason_required": "Acceptance reason required",
         "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language",

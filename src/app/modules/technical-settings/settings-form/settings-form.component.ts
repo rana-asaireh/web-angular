@@ -371,7 +371,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	filterByOrg: DynamicInput = {
 		key: 'filter_by_org',
-		label: 'technical_settings.filter_by_org',
+		label: 'technical_settings.filter_by_org_structure',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
