@@ -33,7 +33,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
-import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -41,6 +41,7 @@ import { JOB_CURRENCY } from '@shared/constants/jobs';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
+import { Education } from '@shared/models/education.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -370,6 +371,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				const filterControl = filterQuery.control;
 				const filterControlValidation = filterControl.valid;
 				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
+					this.isGenerateNewOfferDisabled = true;
 					const isSalaryOutOfRange = this.isOutOfRange(
 						filterControl.value,
 						this.salaryScale.from,
@@ -379,12 +381,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					isSalaryOutOfRange
 						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
 						: this.calculateBenefits(filterQuery);
-					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
 					}
-					this.isGenerateNewOfferDisabled = !filterControlValidation;
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
@@ -409,6 +409,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// and to make replacement button disabled before benefit modal is open
+				this.isGenerateNewOfferDisabled = !event.control.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -911,10 +913,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					downloadFile(
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)),
-						response.file,
-					);
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)));
 				});
 		}
 	}
@@ -1162,6 +1161,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Salary_Scale_Units_Rtl}',
 				value: this.generateSalaryScaleUnits('rtl'),
 			},
+			{
+				name: '${Candidate_Highest_Education_Degree}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
+			{
+				name: '${Candidate_Major}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
 		];
 
 		if (offer) {
@@ -1172,6 +1185,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+
+	getHighestEducationInformation(educationInformations: Education[]): Education {
+		let highestEducationalInformation = educationInformations[0];
+		educationInformations.forEach(educationalInformation => {
+			const educationOrder = educationalInformation?.educational_qualification?.order || 0;
+			const highestEducationOrder = highestEducationalInformation?.educational_qualification?.order || 0;
+			if (
+				educationOrder > highestEducationOrder ||
+				(educationOrder === highestEducationOrder &&
+					new Date(educationalInformation.start_date || MIN_DATE) >=
+						new Date(highestEducationalInformation.start_date || MIN_DATE))
+			) {
+				highestEducationalInformation = educationalInformation;
+			}
+		});
+		return highestEducationalInformation;
 	}
 
 	getOrgStructureUnit(): string {

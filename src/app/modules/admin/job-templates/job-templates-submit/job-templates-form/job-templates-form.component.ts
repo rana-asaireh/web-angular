@@ -267,7 +267,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				);
 			}
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
-				this.orgStructureList = currentUserOrgStructures;
+				this.orgStructureList = currentUserOrgStructures?.docs;
 				const optionExists = this.orgStructureList.some(
 					orgStructure => orgStructure._id === changes.formValue.currentValue.org_structure,
 				);
@@ -443,8 +443,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: $event?.data?.term || '' })
 			.subscribe((currentUserOrgStructures: any) => {
-				this.setupDropDownOptions(currentUserOrgStructures, this.orgStructure);
-				this.orgStructureList = currentUserOrgStructures;
+				this.setupDropDownOptions(currentUserOrgStructures.docs, this.orgStructure);
+				this.orgStructureList = currentUserOrgStructures.docs;
 			});
 	}
 
