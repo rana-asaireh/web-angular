@@ -24,7 +24,7 @@ export class FormInputComponent implements OnInit {
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() addTag = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
-	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() dropdownScrolled = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
@@ -126,6 +126,10 @@ export class FormInputComponent implements OnInit {
 
 	timePickerInputUpdated(event: any): void {
 		this.timePickerUpdated.emit(event);
+	}
+
+	dropdownScrolledToEndUpdated(event: any): void {
+		this.dropdownScrolledToEnd.emit(event);
 	}
 
 	ngOnInit(): void {}

@@ -92,14 +92,14 @@ export class OrgStructureService {
 			);
 	}
 
-	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
+	getCurrentUserOrgStructures(params?: any): Observable<OrgStructureDocs> {
 		return this.http.get<OrgStructureDocs>(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
 			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.docs?.forEach((orgStructure: OrgStructure) => {
 					this.translateUnits(orgStructure, currentLanguage);
 				});
-				return data.docs;
+				return data;
 			}),
 		);
 	}

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -31,7 +31,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	templateUrl: './jobs-budget-vacancies-v2.component.html',
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
-export class JobsBudgetVacanciesV2Component implements OnInit {
+export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -51,6 +51,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 	withDynamicFilter = false;
 	budgetVacanciesSchema = jobsBudgetVacanciesSchema;
 	type = JOBS_TABS.BUDGETED_VACANCIES;
+	CURRENT_PAGE = 1;
+	isOrgStructureLastPage = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -87,11 +89,24 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		});
 	}
 
-	loadOrganizationStructures(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
-			this.userOrgStructures = data;
-			this.initUserOrgStructuresDropdown();
-		});
+	loadOrganizationStructures(page = 1, keepOldValues = false): void {
+		if (!this.isOrgStructureLastPage) {
+			this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
+				if (keepOldValues) {
+					data.docs.forEach(field => {
+						this.userOrgStructures?.push(field);
+					});
+				} else {
+					this.userOrgStructures = data.docs;
+				}
+				if (data?.hasNextPage) {
+					this.CURRENT_PAGE = data?.nextPage;
+				} else {
+					this.isOrgStructureLastPage = true;
+				}
+				this.initUserOrgStructuresDropdown();
+			});
+		}
 	}
 
 	reset(event: FormGroup): void {
@@ -141,7 +156,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 
 	loadPosts(): void {
 		this.params = {
-			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
+			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
 			planned: true,
 		};
@@ -270,5 +285,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit {
 		if (!event) {
 			this.selectedJobs = [];
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.isOrgStructureLastPage = false;
 	}
 }
