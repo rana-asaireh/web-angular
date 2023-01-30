@@ -23,7 +23,7 @@ export class FoldersDetailsV2Component implements OnInit {
 	customParams = { folder: '' };
 	searchData!: ElasticResponse;
 	numberOfCardsToShow = LIMIT_10;
-	candidateSearchSchema = candidateSearchSchema;
+	candidateSearchSchema = [...candidateSearchSchema];
 	resetFlag = false;
 	withDynamicFilter = true;
 	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };

@@ -28,7 +28,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	params = [];
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsPublishedSchema = jobsPublishedSchema;
+	jobsPublishedSchema = [...jobsPublishedSchema];
 
 	constructor(
 		private jobPostListService: JobPostListService,

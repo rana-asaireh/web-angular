@@ -38,7 +38,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
-	sharedApplicantsSchema = sharedApplicantsSchema;
+	sharedApplicantsSchema = [...sharedApplicantsSchema];
 	websiteSettings!: WebsiteSettings;
 	sortInput: DynamicInput = {
 		key: 'shared_date',

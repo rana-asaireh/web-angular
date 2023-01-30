@@ -57,7 +57,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsRequestionsSchema = jobsRequisitionsSchema;
+	jobsRequestionsSchema = [...jobsRequisitionsSchema];
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;

@@ -28,7 +28,7 @@ export class AllJobsV2Component implements OnInit {
 	webSiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	allJobsSchema = allJobsSchema;
+	allJobsSchema = [...allJobsSchema];
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,

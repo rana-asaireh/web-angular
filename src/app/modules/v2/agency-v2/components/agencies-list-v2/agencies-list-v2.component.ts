@@ -39,7 +39,7 @@ export class AgenciesListV2Component implements OnInit {
 	selectedFilter: string = FilterStatusOptions.ACTIVE;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	agenciesSchema = agenciesSchema;
+	agenciesSchema = [...agenciesSchema];
 
 	constructor(
 		private translateService: TranslateService,

@@ -29,7 +29,7 @@ export class MyJobsV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	myJobsSchema = myJobsSchema;
+	myJobsSchema = [...myJobsSchema];
 
 	constructor(
 		private jobsService: JobsService,
