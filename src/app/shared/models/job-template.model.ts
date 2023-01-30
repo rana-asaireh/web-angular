@@ -3,7 +3,7 @@ import { Sector } from './sectors.model';
 import { FunctionalArea } from './functional-areas.model';
 import { Language } from './languages.model';
 import { DropdownListItem } from './dropdown-list-item.model';
-import { HiringManager } from './job-post.model';
+import { ExcelOrgStructureAdminsUnit, HiringManager } from './job-post.model';
 import { Approver } from './approver.model';
 import { Admin } from './admin.model';
 
@@ -52,6 +52,8 @@ export interface BulkJobTemplateObject {
 	minimum_education?: string;
 	languages?: string[];
 	skills?: string[];
+	approvers?: ExcelOrgStructureAdminsUnit[];
+	hiring_managers?: ExcelOrgStructureAdminsUnit[];
 	years_of_experience_from?: string;
 	years_of_experience_to?: string;
 	org_structure?: string;

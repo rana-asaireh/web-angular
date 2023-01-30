@@ -37,6 +37,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() emailDisabled = false;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -309,6 +310,15 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}
 		if (this.websiteSettings) {
 			this.setDefaultValues(this.websiteSettings);
+		}
+		if (this.emailDisabled) {
+			this.schemas.forEach(input => {
+				if (input.key === 'email') {
+					input.config = {
+						isReadOnly: this.emailDisabled,
+					};
+				}
+			});
 		}
 	}
 

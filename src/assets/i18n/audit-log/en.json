@@ -1,0 +1,24 @@
+{
+    "audit_log": {
+        "audit_log": "Audit log",
+        "date_and_time": "Date & Time",
+        "user_type": "User type",
+        "user_name": "User name",
+        "user_email": "User Email",
+        "ip_address": "IP address",
+        "action_type": "Action type",
+        "module": "Module",
+        "changes": "Changes",
+        "field": "Field",
+        "before": "Before",
+        "after": "After",
+        "date_from": "Date from",
+        "date_to": "Date to",
+        "no_changes_found": "No Changes Found",
+        "UPDATE": "Update",
+        "CREATE": "Create",
+        "DELETE": "Delete",
+        "RESTORE": "Restore",
+        "data_will_be_saved_for_three_months": "This data will be saved for three months only"
+    }
+}

@@ -1,7 +1,7 @@
 <div class="w-100 h-100">
 	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ title | translate }}
+			{{ headerTitle | translate }}
 		</h2>
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
@@ -29,6 +29,8 @@
 					[id]="item._id"
 					(delete)="onDelete(item)"
 					(edit)="onEdit(item)"
+					[isIconCard]="isIconCard"
+					[iconPath]="item.icon"
 					[canRestore]="canDelete"
 					[canDelete]="canDelete"
 					[canEdit]="item[type + '_enabled'] && canUpdate && (!isAgeGroup || item[type] !== 'Any')"

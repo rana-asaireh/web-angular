@@ -57,8 +57,8 @@ export interface Status {
 	_id: string;
 	name: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	translations?: any;
 }
 
@@ -88,8 +88,11 @@ export interface JobPost {
 	created_at: Date;
 	updated_at: Date;
 	requisition_date?: Date;
+	requested_by: Admin;
 	publishing_date?: Date;
+	published_by: Admin;
 	closing_date?: Date;
+	closed_by: Admin;
 	job_post_number: number;
 	applicants_count: number;
 	__v: number;

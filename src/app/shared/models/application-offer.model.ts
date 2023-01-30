@@ -10,7 +10,7 @@ export interface ApplicationOffer {
 	offer_letter_content: string;
 	created_by: string;
 	approvers: Approver[];
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 }

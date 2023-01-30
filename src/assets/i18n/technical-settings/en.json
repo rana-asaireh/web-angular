@@ -1,7 +1,11 @@
 {
     "technical_settings": {
+        "number_of_passwords":"Limit of old passwords",
         "can_see_current_process_stage":"Can see current process stage",
         "can_update_joining_date": "Can update joining date",
+        "upload_file_complete":"Uploading file completed successfully",
+        "at_least_one_row" :"At least one row should be in the file",
+        "import_translation_file" : "Import translations",
         "number_of_decimals_digits_for_benefits" : "Number of decimal digits for benefits",
         "line_score_from_5_points" : "Line score from 5 points",
         "enable_skip_evaluation_question" : "Enable the ability to skip evaluation question",
@@ -121,6 +125,13 @@
         "stage_templates_enabled": "Stage Templates Enabled",
         "must_view_profile_before_action": "Must view profile before action",
         "matching_score_enabled": "Matching Score Enabled",
-        "connect_org_structure_with_job_template": "Connect org structure with job template"
+        "connect_org_structure_with_job_template": "Connect org structure with job template",
+        "microsoft": {
+            "title": "Microsoft Integration",
+            "enabled": "Enabled",
+            "api_link": "API Link",
+            "scope": "Scope",
+            "client_id": "Client id"
+        }
     }
 }

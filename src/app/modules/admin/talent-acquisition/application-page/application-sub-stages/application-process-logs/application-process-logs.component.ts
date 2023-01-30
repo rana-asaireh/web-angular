@@ -26,6 +26,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	lang = '';
+	enLanguage = LANGUAGE.EN.toUpperCase();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,

@@ -38,7 +38,8 @@
 					[currency]="currency"
 					[websiteSettings]="websiteSettings"
 					[isCandidateSearch]="isCandidateSearch"
-					(movedToInternalDatabase)="searchSubmitted.emit()"
+					(tagsAdded)="addTags($event, candidate)"
+					(movedToInternalDatabase)="moveToInternal()"
 				></hyr-candidate-card>
 				<div
 					class="row justify-content-between"
