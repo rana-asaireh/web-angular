@@ -23,7 +23,6 @@ import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
@@ -144,7 +143,6 @@ export class StagesV2Component implements OnInit {
 				this.paginationService.pagination.page,
 				this.urlParams,
 			);
-			scrollTo();
 		});
 	}
 
@@ -281,6 +279,7 @@ export class StagesV2Component implements OnInit {
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	cvUploaded(formData: any): void {
