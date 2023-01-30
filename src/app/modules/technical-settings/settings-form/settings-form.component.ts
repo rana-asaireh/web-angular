@@ -378,6 +378,17 @@ export class SettingsFormComponent implements OnInit {
 		options: [],
 	});
 
+	numberOfPasswords: DynamicInput = {
+		key: 'numberOfPasswords',
+		label: 'technical_settings.number_of_passwords',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+		},
+	};
+
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -961,16 +972,22 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_line_score_evaluation_form = websiteSettings.enable_line_score_evaluation_form;
 			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
+			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
+			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
+			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
+			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
+			formValue.numberOfPasswords = websiteSettings?.password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
 			];
+			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -1205,6 +1222,11 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				password_history: this.formGroup.value.numberOfPasswords,
+				microsoft_enabled: this.formGroup.value.microsoft_enabled,
+				microsoft_api_link: this.formGroup.value.microsoft_api_link,
+				microsoft_scope: this.formGroup.value.microsoft_scope,
+				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

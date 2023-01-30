@@ -14,7 +14,6 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
-
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { agenciesSchema } from '@v2/search/schemas/agencies-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -40,7 +39,7 @@ export class AgenciesListV2Component implements OnInit {
 	selectedFilter: string = FilterStatusOptions.ACTIVE;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	agenciesSchema = agenciesSchema;
+	agenciesSchema = [...agenciesSchema];
 
 	constructor(
 		private translateService: TranslateService,
@@ -104,7 +103,6 @@ export class AgenciesListV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
-				scrollTo();
 			});
 	}
 
@@ -160,5 +158,6 @@ export class AgenciesListV2Component implements OnInit {
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 }

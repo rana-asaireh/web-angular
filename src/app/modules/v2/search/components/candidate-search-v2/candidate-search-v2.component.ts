@@ -23,7 +23,7 @@ export class CandidateSearchV2Component implements OnInit {
 	selectedCheckboxes: any = {};
 	searchData!: ElasticResponse;
 	numberOfCardsToShow = LIMIT_10;
-	candidateSearchSchema = candidateSearchSchema;
+	candidateSearchSchema = [...candidateSearchSchema];
 	resetFlag = false;
 	withDynamicFilter = true;
 	// to handle the last checked back button to reload default data
@@ -82,12 +82,12 @@ export class CandidateSearchV2Component implements OnInit {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
 					this.resetFlag = false;
 				}
-				scrollTo();
 			});
 	}
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 }

@@ -10,6 +10,8 @@ import { ChangeProfilePictureComponent } from './change-profile-picture/change-p
 import { NgbModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { ChangeMultiFactorFormComponent } from './change-password/change-multi-factor-authentication-form/change-multi-factor-form.component';
 import { ChangeSecuritySettingsComponent } from './change-security-settings/change-security-settings.component';
+import { LinkWithMicrosoftComponent } from './integration-settings/link-with-microsoft/link-with-microsoft.component';
+import { IntegrationSettingsComponent } from './integration-settings/integration-settings.component';
 
 @NgModule({
 	declarations: [
@@ -19,6 +21,8 @@ import { ChangeSecuritySettingsComponent } from './change-security-settings/chan
 		ChangeProfilePictureComponent,
 		ChangeMultiFactorFormComponent,
 		ChangeSecuritySettingsComponent,
+		LinkWithMicrosoftComponent,
+		IntegrationSettingsComponent,
 	],
 	imports: [CommonModule, SettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 })

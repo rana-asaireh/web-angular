@@ -59,6 +59,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication: boolean;
 	limited_sessions: boolean;
 	password_life_time: number;
+	password_history: number;
 	social_media: SocialMediaSettings;
 	targeted_org_structure_enabled: boolean;
 	performance_measurement_enabled: boolean;
@@ -91,6 +92,7 @@ export interface WebsiteSettings {
 	show_applications_by_hiring_manager: boolean;
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
+	microsoft_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {
