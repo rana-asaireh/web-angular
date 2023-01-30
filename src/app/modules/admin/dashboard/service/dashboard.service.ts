@@ -51,14 +51,18 @@ export class DashboardService {
 	}
 
 	getFunnelAnalytics(query: string): Observable<AnalysisItem> {
-		const lang = this.currentUserService?.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return this.http.get<AnalysisItem>(`${apiPaths.dashboard.funnelAnalytics}?${query}`).pipe(
-			map((data: AnalysisItem) => {
-				this.translateItem(data, lang);
+			map((data: any) => {
+				// const array = [{total_applications: data.total , name: "Number Of Applications"}]
+				// this.formatElastic(data ,array);
 				return data;
 			}),
 		);
 	}
+
+	// formatElastic(data :any  , array :any ){
+
+	// }
 
 	translateItem(item: AnalysisItem, lang: string): void {
 		item.name = this.translateFieldService.translateField(item as any, 'name');
@@ -236,15 +240,7 @@ export class DashboardService {
 	}
 
 	getJobApplicationPercentages(query: any): Observable<Percentage> {
-		return this.http.get<Percentage>(`${apiPaths.dashboard.JobApplicationPercentages}?${query}`).pipe(
-			map((data: any) => {
-				const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-				data.percentages?.forEach((item: any) => {
-					this.translateItem(item, lang);
-				});
-				return data;
-			}),
-		);
+		return this.http.get<Percentage>(`${apiPaths.dashboard.JobApplicationPercentages}?${query}`);
 	}
 
 	getTotalKeywordSearch(query: any): Observable<SearchKeyWords> {

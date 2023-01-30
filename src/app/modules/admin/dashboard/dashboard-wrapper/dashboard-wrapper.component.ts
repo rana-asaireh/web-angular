@@ -71,9 +71,10 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('jobPostingStats');
 		this.loadApi('totalKeywordSearch');
 		this.loadApi('delayedVacancies');
-		this.loadApi('AverageNumber');
+		this.loadApi('averageNumber');
 		this.loadApi('jobPostCount');
-		this.loadApi('JobApplicationPercentages');
+		this.loadApi('jobApplicationPercentages');
+		this.loadApi('funnelAnalytics');
 		setTimeout(() => console.log(this.analytics), 3000);
 	}
 
@@ -296,9 +297,10 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					}
 				});
 			},
-			JobApplicationPercentages: () => {
+			jobApplicationPercentages: () => {
 				this.dashboardService.getJobApplicationPercentages(this.searchQuery).subscribe(data => {
-					this.analytics.percentages = data.percentages;
+					this.analytics.percentages = data;
+					console.log(this.analytics?.applications?.percentages?.country);
 				});
 			},
 			totalKeywordSearch: () => {
@@ -311,7 +313,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					this.analytics.delayed_vacancies = data;
 				});
 			},
-			AverageNumber: () => {
+			averageNumber: () => {
 				this.dashboardService.getAverageNumber(this.searchQuery).subscribe(data => {
 					this.analytics.applicants_by_locations = data.applicants_by_locations;
 					this.analytics.average_applicants_per_job_post = data.average_applicants_per_job_post;
@@ -328,7 +330,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					this.processAverageData(data);
 				});
 			},
-			StagesCount: () => {
+			stagesCount: () => {
 				this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).subscribe(data => {
 					this.analytics.stage_count = data;
 				});
@@ -349,6 +351,15 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					if (this.analytics.job_analysis) {
 						this.processPublishedJobsStatistics(this.analytics.job_analysis);
 						this.processRequisitionStatistics(this.analytics.job_analysis.total);
+					}
+				});
+			},
+			funnelAnalytics: () => {
+				this.dashboardService.getFunnelAnalytics(this.searchQuery).subscribe(data => {
+					if (!this.analytics.percentages) {
+						this.analytics.percentages = { job_application_response: data };
+					} else {
+						this.analytics.percentages.job_application_response = data;
 					}
 				});
 			},

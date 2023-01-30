@@ -8,6 +8,7 @@ import { ANALYTICS_BARS_DEFAULT_LIMIT, NUMBER_ROUND_2_DIGITS } from '@shared/con
 })
 export class AnalysisBarsComponent implements OnChanges {
 	@Input() analysisItem: any;
+	@Input() total!: number;
 	@Input() title = '';
 	valuesToPopulate: any;
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
@@ -21,11 +22,11 @@ export class AnalysisBarsComponent implements OnChanges {
 	}
 
 	getLimitedValues(): void {
-		this.valuesToPopulate = this.analysisItem.values.slice(0, this.limit);
+		this.valuesToPopulate = this.analysisItem.buckets.slice(0, this.limit);
 	}
 
 	showMore(): void {
-		this.limit = this.analysisItem?.values.length;
+		this.limit = this.analysisItem?.buckets.length;
 		this.getLimitedValues();
 	}
 

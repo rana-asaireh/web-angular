@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
+import { AnalysisItemValue } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -18,7 +18,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 	styleUrls: ['./funnel-analytics.component.scss'],
 })
 export class FunnelAnalyticsComponent implements OnChanges, OnInit {
-	@Input() analysisItem!: AnalysisItem;
+	@Input() analysisItem!: any;
 	@Input() title = '';
 	@Input() formGroup?: FormGroup;
 	@Output() barClicked = new EventEmitter<any>();
@@ -101,7 +101,7 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 
 	getLimitedValues(): void {
 		this.noResultsFound = false;
-		this.valuesToPopulate = this.analysisItem?.values.slice(0, this.limit);
+		this.valuesToPopulate = this.analysisItem?.slice(0, this.limit);
 		this.orderBarsAscending();
 
 		if (this.valuesToPopulate && !this.valuesToPopulate.length) {

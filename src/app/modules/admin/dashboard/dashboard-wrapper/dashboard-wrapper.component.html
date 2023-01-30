@@ -130,18 +130,20 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
-					*ngIf="analytics?.percentages?.[0]"
-					[analysisItem]="analytics.percentages[0]"
+					*ngIf="analytics?.percentages?.applications?.country"
+					[analysisItem]="analytics.percentages.applications.country"
 					title="dashboard.application_received_by_country"
+					[total]="analytics?.percentages?.total"
 				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
-					*ngIf="analytics.percentages?.[1]"
-					[analysisItem]="analytics.percentages[1]"
+					*ngIf="analytics.percentages?.applications?.sector"
+					[analysisItem]="analytics.percentages.applications.sector"
 					title="dashboard.application_received_by_sector"
+					[total]="analytics?.percentages?.total"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -151,9 +153,10 @@
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
-					*ngIf="analytics.percentages?.[2]"
-					[analysisItem]="analytics.percentages[2]"
+					*ngIf="analytics.percentages?.applications?.nationality"
+					[analysisItem]="analytics.percentages.applications.nationality"
 					title="dashboard.application_received_by_nationality"
+					[total]="analytics?.percentages?.total"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -163,18 +166,20 @@
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
-					*ngIf="analytics.percentages?.[3]"
-					[analysisItem]="analytics.percentages[3]"
+					*ngIf="analytics.percentages?.applications?.age_group"
+					[analysisItem]="analytics.percentages.applications.age_group"
 					title="dashboard.application_received_by_age_group"
+					[total]="analytics?.percentages?.total"
 				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
-					*ngIf="analytics.percentages?.[4]"
-					[analysisItem]="analytics.percentages[4]"
+					*ngIf="analytics.percentages?.applications?.education"
+					[analysisItem]="analytics.percentages.applications.education"
 					title="dashboard.application_received_by_education"
+					[total]="analytics?.percentages?.total"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -184,9 +189,10 @@
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
-					*ngIf="analytics.percentages?.[5]"
-					[analysisItem]="analytics.percentages[5]"
+					*ngIf="analytics.percentages?.applications?.gender"
+					[analysisItem]="analytics.percentages.applications.gender"
 					title="dashboard.application_received_by_gender"
+					[total]="analytics?.percentages?.total"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -221,8 +227,7 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
-					*ngIf="analytics.percentages?.[7]"
-					[analysisItem]="analytics.percentages[7]"
+					[analysisItem]="analytics?.percentages?.applications?.hiring_sources_percentage"
 					title="dashboard.hiring_source"
 					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringSourceDetails')"
 				></hyr-funnel-analytics>
@@ -231,8 +236,8 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
-					*ngIf="analytics.percentages?.[8]"
-					[analysisItem]="analytics.percentages[8]"
+					[analysisItem]="analytics?.percentages?.applications?.hiring_types_percentage"
+					[analysisItem]="analytics?.percentages?.applications?.hiring_types_percentage"
 					title="dashboard.hiring_type"
 					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringTypesDetails')"
 				></hyr-funnel-analytics>

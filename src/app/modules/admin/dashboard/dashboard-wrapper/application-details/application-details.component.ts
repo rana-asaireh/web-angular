@@ -1,9 +1,9 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ApplicationDetailsList, StageCount } from '@shared/models/dashboard-data.model';
+import { ApplicationDetailsList, DashboardDataModel, StageCount } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -15,7 +15,8 @@ import { DashboardService } from '../../service/dashboard.service';
 	templateUrl: './application-details.component.html',
 	styleUrls: ['./application-details.component.scss'],
 })
-export class ApplicationDetailsComponent implements OnInit, OnChanges {
+export class ApplicationDetailsComponent implements OnChanges {
+	@Input() analytics!: DashboardDataModel;
 	@Input() dashboardFormGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 	modal!: NgbModalRef;
@@ -34,10 +35,6 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 
 	constructor(private dashboardService: DashboardService, private stagesBuilderService: StagesBuilderService) {}
 
-	ngOnInit(): void {
-		this.loadData();
-	}
-
 	loadData(): void {
 		if (this.websiteSettings.stage_templates_enabled) {
 			this.loadStageTemplates();
@@ -47,8 +44,8 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.websiteSettings.currentValue) {
-			this.loadData();
+		if (changes.analytics?.currentValue) {
+			this.loadStagesCount();
 		}
 	}
 
