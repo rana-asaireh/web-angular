@@ -109,7 +109,8 @@
 
     },
     "questions_builder": {
-        "questions_builder": "Questions Builder"
+        "questions_builder": "Questions Builder",
+        "created_on":"Created On"
     },
     "admin": {
         "users.create_label": "Create Users",

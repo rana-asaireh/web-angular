@@ -64,7 +64,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 				this.isLoaded = true;
 				this.jobQuestionGroupsList = data;
-				console.log(data);
 			},
 			() => {
 				this.isLoaded = true;

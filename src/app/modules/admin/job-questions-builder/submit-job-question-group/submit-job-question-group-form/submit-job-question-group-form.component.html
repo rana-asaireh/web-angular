@@ -13,7 +13,7 @@
 				<hyr-back></hyr-back>
 			</header>
 			<section class="ml-1">
-				<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100 no-gutters">
+				<form [formGroup]="formGroup" class="h-100 no-gutters">
 					<div class="col-12">
 						<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
 						<div class="mt-4" *ngIf="questionsList.length">
@@ -55,6 +55,7 @@
 									? 'settings.job_questions.add_new_job_questionnaire'
 									: 'settings.job_questions.update_job_questionnaire'
 							"
+							(clicked)="submitQuestionsGroup()"
 						></hyr-button>
 					</div>
 				</form>

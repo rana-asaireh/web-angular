@@ -1,20 +1,21 @@
 <div class="d-flex flex-column">
-	<div class="d-flex flex-column flex-lg-row justify-content-between mb-3 row-gap-1 no-gutters">
-		<hyr-search-input class="" [canShowSearch]="true" [canShowReset]="false"></hyr-search-input>
-		<div class="d-flex justify-content-md-end align-items-center align-items-md-end form-control-md no-gutters">
-			<div class="pr-2 w-100">
-				<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
+	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true">
+		<ng-template #item>
+			<div class="d-flex justify-content-md-end align-items-center align-items-md-end form-control-md no-gutters">
+				<div class="pr-2 w-100">
+					<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
+				</div>
+				<hyr-button
+					label="others.add_new"
+					icon="ri-add-circle-fill"
+					routerLink="./create"
+					size="btn-lg"
+					*ngIf="isCanCreate"
+				>
+				</hyr-button>
 			</div>
-			<hyr-button
-				label="others.add_new"
-				icon="ri-add-circle-fill"
-				routerLink="./create"
-				size="btn-lg"
-				*ngIf="isCanCreate"
-			>
-			</hyr-button>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
 
 	<div *ngIf="isLoaded && !jobQuestionGroupsList.docs.length && !searchQuery.query" class="col-12 h-100">
 		<hyr-no-results-found

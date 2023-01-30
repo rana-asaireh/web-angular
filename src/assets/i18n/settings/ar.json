@@ -101,7 +101,9 @@
 
     },
     "questions_builder": {
-        "questions_builder": "منشئ الأسئلة"
+        "questions_builder": "منشئ الأسئلة",
+        "created_on":"أُنشئ في"
+
     },
     "admin": {
         "users": "المستخدمون",
