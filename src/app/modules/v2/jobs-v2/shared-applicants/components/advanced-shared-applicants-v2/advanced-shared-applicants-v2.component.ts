@@ -15,6 +15,10 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TranslateService } from '@ngx-translate/core';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -36,6 +40,17 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	withDynamicFilter = true;
 	sharedApplicantsSchema = sharedApplicantsSchema;
 	websiteSettings!: WebsiteSettings;
+	sortInput: DynamicInput = {
+		key: 'shared_date',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		label: '',
+		options: [
+			{ _id: '1', option: 'shared_date:1', label: this.translateService.instant('others.asc') },
+			{ _id: '2', option: 'shared_date:-1', label: this.translateService.instant('others.desc') },
+		],
+		config: { isNgbRadio: true },
+		answer: ['shared_date:-1'],
+	};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -45,6 +60,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -52,6 +68,8 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
+			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
+			this.sortInput.answer = [this.searchQuery.sort];
 			this.getApplicantsList();
 		});
 	}
@@ -63,15 +81,19 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		});
 	}
 
+	addSortToUrl(event: { event: { event: Radio; value: string }; input: DynamicInput }) {
+		this.filtersV2Service.submitSearch({ key: 'sort', value: event.event.value });
+	}
+
 	getApplicantsList(page: number = 1, params: { lang: string } = { lang: LANGUAGE.EN }): void {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}
 		this.searchQuery = {
 			page: page || 1,
-			sort: 'shared_date:-1',
 			shared_with_officers: true,
 			...this.activatedRoute.snapshot.queryParams,
+			sort: this.searchQuery.sort,
 			...params,
 		};
 
