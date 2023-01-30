@@ -25,6 +25,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLoading = false;
 	@Input() isAgency = true;
+	@Input() emailDisabled = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -113,6 +114,7 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.location.back();
 		} else {
 			this.closeModal.emit();
+			this.modal.dismiss();
 		}
 	}
 

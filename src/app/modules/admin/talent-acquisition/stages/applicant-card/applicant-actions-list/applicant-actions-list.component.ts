@@ -185,7 +185,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
 				icon: 'format_align_justify',
-				title: 'talent_acquisition.SHOW_HISTORY',
+				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
@@ -616,8 +616,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			fileKey = this.applicantData.job_seeker_cv;
 		}
 
-		const fullNamePipe = new FullNamePipe();
-		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
@@ -625,11 +623,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 			return;
 		}
-		const fileExtension = fileKey.split('.');
-		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
-			fileName + '.' + fileExtension[fileExtension.length - 1],
-		);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {

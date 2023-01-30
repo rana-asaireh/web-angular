@@ -9,15 +9,17 @@ import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { SubmitAgencyModalComponent } from 'src/app/modules/agency/submit-agency-modal/submit-agency-modal.component';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { agenciesSchema } from '@v2/search/schemas/agencies-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-agencies-list-v2',
 	templateUrl: './agencies-list-v2.component.html',
@@ -34,7 +36,7 @@ export class AgenciesListV2Component implements OnInit {
 	filters: Filters | null = null;
 	params = {}; // search api query params
 	websiteSettings!: WebsiteSettings;
-	selectedFilter = FilterStatusOptions.ACTIVE;
+	selectedFilter: string = FilterStatusOptions.ACTIVE;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	agenciesSchema = agenciesSchema;
@@ -46,12 +48,16 @@ export class AgenciesListV2Component implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
-		this.activatedRoute.queryParams.subscribe(_ => {
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedFilter = params.get('filter') || FilterStatusOptions.ACTIVE;
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAgenciesList();
 		});
 		this.initRoles();
@@ -71,22 +77,19 @@ export class AgenciesListV2Component implements OnInit {
 	}
 
 	reset(event: FormGroup): void {
+		this.selectedFilter = FilterStatusOptions.ACTIVE;
 		this.filtersV2Service.resetFilters(event);
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
-			this.getAgenciesList();
+			this.paginationService.updateURL();
 		}
 	}
 
-	getAgenciesList(
-		page: number = 1,
-		filters: any = '',
-		status: FilterStatusOptions = FilterStatusOptions.ACTIVE,
-	): void {
+	getAgenciesList(page: number = 1, filters: any = ''): void {
 		this.agencyService
 			.searchAgencies({
 				page,
 				...filters,
-				status,
+				status: this.selectedFilter,
 				lang: this.currentUserService.getCurrentLanguage(),
 				...this.activatedRoute.snapshot.queryParams,
 			})
@@ -95,10 +98,10 @@ export class AgenciesListV2Component implements OnInit {
 				this.agenciesList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.searchLoading = false;
-				this.filtersV2Service.setPagination(
-					this.filtersV2Service.pagination?.page,
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.filtersV2Service.pagination.pageSize,
+					this.paginationService.pagination.pageSize,
 				);
 			});
 	}
@@ -152,14 +155,9 @@ export class AgenciesListV2Component implements OnInit {
 			.catch(() => {});
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchLoading = true;
-		this.selectedFilter = $event.filter;
-		this.getAgenciesList(1, this.params, $event.filter);
-	}
-
 	changePage(page: number): void {
-		this.filtersV2Service.changePage(page);
-		this.getAgenciesList(page, this.params, this.selectedFilter);
+		this.paginationService.changePage(page);
+		this.paginationService.updateURL();
+		scrollTo();
 	}
 }

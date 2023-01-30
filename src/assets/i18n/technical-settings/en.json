@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "can_see_current_process_stage":"Can see current process stage",
+        "can_update_joining_date": "Can update joining date",
         "upload_file_complete":"Uploading file completed successfully",
         "at_least_one_row" :"At least one row should be in the file",
         "import_translation_file" : "Import translations",
@@ -45,6 +47,7 @@
         "hidden_fields": "Hidden Fields",
         "job_application": "Job Application",
         "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "can_click_on_number_of_application": "Enable show applications",
         "prevent_apply_for_more_than_one_job": "Prevent apply for more than active job",
         "nationalities": "nationalities",
         "nationality": "nationality",
@@ -121,6 +124,13 @@
         "stage_templates_enabled": "Stage Templates Enabled",
         "must_view_profile_before_action": "Must view profile before action",
         "matching_score_enabled": "Matching Score Enabled",
-        "connect_org_structure_with_job_template": "Connect org structure with job template"
+        "connect_org_structure_with_job_template": "Connect org structure with job template",
+        "microsoft": {
+            "title": "Microsoft Integration",
+            "enabled": "Enabled",
+            "api_link": "API Link",
+            "scope": "Scope",
+            "client_id": "Client id"
+        }
     }
 }

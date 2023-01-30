@@ -45,6 +45,7 @@
 	<ng-template #candidateHistoryModal>
 		<hyr-candidate-history-modal
 			[jobSeekerData]="applicantData.jobseeker"
+			[applicant]="applicantData"
 			(closeModal)="closeModal()"
 		></hyr-candidate-history-modal>
 	</ng-template>

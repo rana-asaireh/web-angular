@@ -8,8 +8,8 @@ export interface DropdownListItem {
 	job_seeker: string;
 	job_post: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	name?: string;
 	translations?: Translation;
 }

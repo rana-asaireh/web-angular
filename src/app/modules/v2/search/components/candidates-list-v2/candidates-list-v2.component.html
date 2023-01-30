@@ -2,7 +2,7 @@
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
 		<span class="font-weight-bold text-headings">
-			{{ title | translate }}
+			{{ searchTitle | translate }}
 		</span>
 		<hyr-search-input
 			[formGroup]="searchInputFormGroup"
@@ -38,7 +38,7 @@
 					[currency]="currency"
 					[websiteSettings]="websiteSettings"
 					[isCandidateSearch]="isCandidateSearch"
-					(movedToInternalDatabase)="searchSubmitted.emit()"
+					(movedToInternalDatabase)="moveToInternal()"
 				></hyr-candidate-card>
 				<div
 					class="row justify-content-between"
@@ -51,7 +51,7 @@
 						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
 					></hyr-dynamic-input-painter>
 					<hyr-pagination
-						[page]="filtersV2Service.pagination.page || 1"
+						[page]="paginationService.pagination.page || 1"
 						[collectionSize]="candidates.totalDocs || 1"
 						[pageSize]="numberOfSelectedCards || 1"
 						class="d-flex align-items-end justify-content-end text-capitalize"

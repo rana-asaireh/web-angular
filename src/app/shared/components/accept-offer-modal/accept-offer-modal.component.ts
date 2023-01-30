@@ -7,6 +7,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-accept-offer-modal',
@@ -18,6 +19,7 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() isSignatureRequired = false;
 	@Input() isApproveReasonRequired = false;
 	@Input() allowedJoiningDates?: number[];
+	@Input() publicActionId!: string;
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -50,21 +52,27 @@ export class AcceptOfferModalComponent implements OnInit {
 			},
 		},
 	};
-	signatureImage: DynamicInput = {
-		key: 'signature_image',
-		placeholder: 'talent_acquisition.signature_image',
-		label: 'talent_acquisition.signature_image',
-		config: {
-			hideTopLabel: true,
-			accept: 'image/*',
-			extensions: IMAGE_EXTENSIONS,
-			showPreviewContainer: true,
-		},
-		type: INPUT_BUILDER_TYPES.UPLOAD,
-	};
+	signatureImage!: DynamicInput;
 
 	ngOnInit(): void {
+		this.initForm();
 		this.checkIfReasonRequired();
+	}
+
+	initForm(): void {
+		this.signatureImage = {
+			key: 'signature_image',
+			placeholder: 'talent_acquisition.signature_image',
+			label: 'talent_acquisition.signature_image',
+			config: {
+				hideTopLabel: true,
+				accept: 'image/*',
+				extensions: IMAGE_EXTENSIONS,
+				showPreviewContainer: true,
+				publicActionId: this.publicActionId,
+			},
+			type: INPUT_BUILDER_TYPES.UPLOAD,
+		};
 	}
 
 	checkIfReasonRequired(): void {
@@ -88,7 +96,13 @@ export class AcceptOfferModalComponent implements OnInit {
 						!this.isJoiningDateRequired))) &&
 			this.formGroup.valid
 		) {
-			this.activeModal.close(this.formGroup.value);
+			if (!isNotNullable(this.formGroup.value?.reason) && this.isApproveReasonRequired) {
+				this.toastService.show(this.translateService.instant('job_seeker.reason_is_required'), {
+					classname: 'bg-danger text-light',
+				});
+			} else {
+				this.activeModal.close(this.formGroup.value);
+			}
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_joining_date'), {
 				classname: 'bg-danger text-light',

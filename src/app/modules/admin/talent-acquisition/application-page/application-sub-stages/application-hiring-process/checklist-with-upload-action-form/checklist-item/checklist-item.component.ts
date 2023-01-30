@@ -140,6 +140,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							: this.item.input_definition?.dropdown_values_type,
 					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
 						?.input_definition?.answer,
+					config: {
+						...(this.item.input_definition?.config || {}),
+						hideTopLabel: false,
+					},
 				};
 				this.checkIfChecklistRequired();
 			} else if (this.isVisaDropdown) {
@@ -602,7 +606,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)));
 		}
 	}
 

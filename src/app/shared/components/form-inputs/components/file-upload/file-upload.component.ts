@@ -67,6 +67,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngOnInit(): void {
 		this.adapter.persist = this.input?.config?.persist || false;
+		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -90,9 +91,11 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		if (this.input.config?.isReadOnly) {
-			const uploaderId = document.querySelector('#' + this.input.key) as any;
-			const uploadInput = uploaderId.querySelector('#fileInput') as any;
-			uploadInput.disabled = true;
+			const uploaderId = document?.querySelector('#' + this.input.key) as any;
+			const uploadInput = uploaderId?.querySelector('#fileInput') as any;
+			if (uploadInput) {
+				uploadInput.disabled = true;
+			}
 		}
 	}
 

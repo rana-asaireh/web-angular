@@ -13,6 +13,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { isURL } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -49,6 +50,10 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file));
 	}
 
+	isDataUrl(data: string): boolean {
+		return isURL(data);
+	}
+
 	isImage(file: string): boolean {
 		return (
 			file?.slice(-4) === 'jpeg' ||
@@ -59,7 +64,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	}
 
 	downloadFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 	}
 
 	editCustomField(

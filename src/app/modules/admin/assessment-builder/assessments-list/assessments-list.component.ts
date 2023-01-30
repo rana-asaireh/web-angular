@@ -1,16 +1,17 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Assessment, AssessmentList } from '@shared/models/assessment.model';
-import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Subscription } from 'rxjs';
 import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -22,9 +23,8 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	canEdit = false;
 	canDelete = false;
 	subScriptions: Subscription[] = [];
-	pagination: Pagination = getPaginationInitials();
 	assessmentList!: AssessmentList;
-	filter: { query?: string; filter?: string } = {};
+	filter: { query?: string; filter?: string } = { query: '', filter: FilterStatusOptions.ACTIVE };
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -33,6 +33,8 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnDestroy(): void {
@@ -42,7 +44,18 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
-		this.getAssessments();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.filter = {
+				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
+				query: queryParams?.query || '',
+			};
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getAssessments();
+		});
+
 		this.initRoles();
 	}
 
@@ -55,12 +68,12 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	getAssessments(): void {
 		const subScription = this.assessmentService
 			.getAssessments({
-				page: this.pagination.page,
+				page: this.paginationService.pagination.page,
 				...this.filter,
 			})
 			.subscribe((res: AssessmentList) => {
 				this.assessmentList = res;
-				this.setPagination(this.pagination.page, res.totalDocs, res.limit);
+				this.paginationService.setPagination(this.paginationService.pagination.page, res.totalDocs, res.limit);
 			});
 		this.subScriptions.push(subScription);
 	}
@@ -109,21 +122,8 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 			.catch(() => {});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		}
-	}
-
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAssessments();
-	}
-
-	searchSubmitted($event: { query: string; filter: string }): void {
-		this.filter = $event;
-		this.getAssessments();
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

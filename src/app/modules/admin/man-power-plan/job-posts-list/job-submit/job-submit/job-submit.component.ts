@@ -27,6 +27,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -58,6 +59,8 @@ export class JobSubmitComponent implements OnInit {
 	hiringManagerComment?: string;
 	hideSaveButton = false;
 	isPublish = false;
+	jobPost!: JobPostGETModel;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -73,6 +76,7 @@ export class JobSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private modalService: NgbModal,
+		private paginationService: PaginationService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -102,7 +106,7 @@ export class JobSubmitComponent implements OnInit {
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.jobExtraFieldsService.findOne(),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
-			this.orgStructureList = currentUserOrgStructures;
+			this.orgStructureList = currentUserOrgStructures.docs;
 			this.admins = admins;
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;
@@ -110,8 +114,9 @@ export class JobSubmitComponent implements OnInit {
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
+					this.jobPost = response;
 					this.orgStructureService
-						.getItem(response.basic_details.org_structure._id)
+						.getItem(response.basic_details.org_structure._id, true)
 						.subscribe((orgStructure: OrgStructure) => {
 							const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
 							if (!orgExists) {
@@ -347,9 +352,11 @@ export class JobSubmitComponent implements OnInit {
 		this.isFullDetails = true;
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
-		this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-			this.jobExtraFields = extraFields?.job_extra_fields || [];
-		});
+		if (!this.jobExtraFields.length) {
+			this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
+				this.jobExtraFields = extraFields?.job_extra_fields || [];
+			});
+		}
 	}
 
 	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {
@@ -367,7 +374,12 @@ export class JobSubmitComponent implements OnInit {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/man-power-plan']);
+							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+								queryParams: {
+									...this.activatedRoute.snapshot.queryParams,
+									page: this.paginationService.getSelectedPage(),
+								},
+							});
 						}, REDIRECT_AFTER_TIME);
 					});
 			} else if (this.isPublish) {
@@ -382,13 +394,23 @@ export class JobSubmitComponent implements OnInit {
 					);
 
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
+						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: this.paginationService.getSelectedPage(),
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				});
 			} else {
 				resolve({});
 				setTimeout(() => {
-					this.router.navigate(['/admin/man-power-plan']);
+					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+						queryParams: {
+							...this.activatedRoute.snapshot.queryParams,
+							page: this.paginationService.getSelectedPage(),
+						},
+					});
 				}, REDIRECT_AFTER_TIME);
 			}
 		});
@@ -450,17 +472,19 @@ export class JobSubmitComponent implements OnInit {
 			this.jobExtraFields = [];
 			return;
 		}
+		// keeps the old extra fields if the extra fields are deleted
+		this.jobExtraFields = jobExtraFieldsFromJobPost;
 		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
 			// find index from JobPostExtraFields, if field from JobExtraFields is exists
 			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (index > -1) {
-				// if exists, fill answered data from jobpost details
-				field.answer = jobExtraFieldsFromJobPost[index]?.answer;
-				field.comment = jobExtraFieldsFromJobPost[index]?.comment;
-				field.options = jobExtraFieldsFromJobPost[index]?.options;
-				// if you want more details from JobPostExtraFields you can use this.jobExtraFields({...field, ...jobExtraFieldsFromJobPost[index]})
+			if (
+				index === -1 &&
+				!this.router.url.includes('requestJob') &&
+				!this.router.url.includes('publish') &&
+				!this.router.url.includes('edit-vacancy')
+			) {
+				this.jobExtraFields.push(field);
 			}
-			this.jobExtraFields.push(field);
 		});
 	}
 
