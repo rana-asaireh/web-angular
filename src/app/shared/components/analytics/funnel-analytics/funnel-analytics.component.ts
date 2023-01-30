@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { AnalysisItemValue } from '@shared/models/dashboard-data.model';
+import { FunnelAnalytics } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -18,12 +18,12 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 	styleUrls: ['./funnel-analytics.component.scss'],
 })
 export class FunnelAnalyticsComponent implements OnChanges, OnInit {
-	@Input() analysisItem!: any;
+	@Input() analysisItem!: FunnelAnalytics[] | undefined;
 	@Input() title = '';
 	@Input() formGroup?: FormGroup;
 	@Output() barClicked = new EventEmitter<any>();
 	noResultsFound = false;
-	valuesToPopulate: AnalysisItemValue[] = [];
+	valuesToPopulate: FunnelAnalytics[] | undefined = [];
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	mainItemsLength = 0;
@@ -77,24 +77,20 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 		});
 	}
 
-	translateField(field: AnalysisItemValue): string {
+	translateField(field: FunnelAnalytics): string {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 		const translation = field.name?.[currentLang];
 		let title = translation?.job_seeker || translation?.job_post;
 		if (!title) {
 			if (field?.name) {
-				if (typeof field.name === 'object' && field.name[currentLang]) {
-					title = field.name[currentLang].name;
-				} else {
-					title = field.name;
-				}
+				title = field.name;
 			} else {
 				title = this.translateService.instant(`dashboard.total_count`);
 			}
 		}
 
-		if (title && field?.count && field.total_applications) {
-			title = `${title} ${(field?.count / field.total_applications).toFixed(2)}%`;
+		if (title && field?.percentage) {
+			title = `${title} ${field.percentage.toFixed(2)}%`;
 		}
 		return title;
 	}
@@ -108,13 +104,13 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 			this.noResultsFound = true;
 		}
 
-		if (this.analysisItem?.values?.length) {
-			this.mainItemsLength = this.analysisItem?.values?.length;
+		if (this.analysisItem?.length) {
+			this.mainItemsLength = this.analysisItem?.length;
 		}
 	}
 
 	showMore(): void {
-		this.limit = this.analysisItem?.values.length;
+		this.limit = this.analysisItem?.length || 0;
 		this.getLimitedValues();
 	}
 

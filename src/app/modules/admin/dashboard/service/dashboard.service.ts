@@ -12,6 +12,7 @@ import {
 	AverageNumbers,
 	DashboardTableRow,
 	DelayedVacancy,
+	FunnelAnalytics,
 	JobAnalysis,
 	JobApplicationsStat,
 	JobPostingStat,
@@ -50,19 +51,31 @@ export class DashboardService {
 		);
 	}
 
-	getFunnelAnalytics(query: string): Observable<AnalysisItem> {
+	getFunnelAnalytics(query: string): Observable<FunnelAnalytics[]> {
 		return this.http.get<AnalysisItem>(`${apiPaths.dashboard.funnelAnalytics}?${query}`).pipe(
 			map((data: any) => {
-				// const array = [{total_applications: data.total , name: "Number Of Applications"}]
-				// this.formatElastic(data ,array);
-				return data;
+				const array: FunnelAnalytics[] = [
+					{ total_applications: data.total, name: 'Number Of Applications', order: -1 },
+				];
+				this.formatStages(data, array);
+				return array.sort((a, b) => {
+					return (a.order || 0) - (b.order || 0);
+				});
 			}),
 		);
 	}
 
-	// formatElastic(data :any  , array :any ){
-
-	// }
+	formatStages(data: any, array: any) {
+		data.stages.current_stage.buckets.forEach((bucket: any) => {
+			array.push({
+				_id: bucket.key,
+				name: bucket.value.buckets[0].key,
+				count: bucket.doc_count,
+				percentage: (bucket.doc_count / data.total) * 100,
+				order: bucket.order || 0,
+			});
+		});
+	}
 
 	translateItem(item: AnalysisItem, lang: string): void {
 		item.name = this.translateFieldService.translateField(item as any, 'name');

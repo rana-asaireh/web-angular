@@ -8,6 +8,7 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
 import { Subject } from 'rxjs';
+import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -15,7 +16,7 @@ import { Subject } from 'rxjs';
 	styleUrls: ['./dashboard-wrapper.component.scss'],
 })
 export class DashboardWrapperComponent implements OnInit, OnDestroy {
-	analytics: any = {};
+	analytics!: DashboardDataModel;
 	countriesData: any[] = [];
 	requisitionStatistics = {};
 	publishJobsStatistics = {};
@@ -23,20 +24,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	averageApplicantsPerJobPost = 'N/A';
 	averageViewsPerJobPost = 'N/A';
 	averageCostPerHire = 'N/A';
-	jobPosting = [
-		{ id: 1, label: 'dashboard.month_jan', value: 0 },
-		{ id: 2, label: 'dashboard.month_feb', value: 0 },
-		{ id: 3, label: 'dashboard.month_mar', value: 0 },
-		{ id: 4, label: 'dashboard.month_apr', value: 0 },
-		{ id: 5, label: 'dashboard.month_may', value: 0 },
-		{ id: 6, label: 'dashboard.month_jun', value: 0 },
-		{ id: 7, label: 'dashboard.month_jul', value: 0 },
-		{ id: 8, label: 'dashboard.month_aug', value: 0 },
-		{ id: 9, label: 'dashboard.month_sep', value: 0 },
-		{ id: 10, label: 'dashboard.month_oct', value: 0 },
-		{ id: 11, label: 'dashboard.month_nov', value: 0 },
-		{ id: 12, label: 'dashboard.month_dec', value: 0 },
-	];
+	jobPosting: any;
 	jobApplications: any;
 	defaultCurrency = '';
 	daysToHire = '';
@@ -52,7 +40,6 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
 		this.getAdvancedFiltersData();
 		this.getWebsiteSettings();
 	}
@@ -66,6 +53,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 
 	getAdvancedFiltersData($event: any = ''): void {
 		this.searchQuery = $event;
+		this.resetAnalytics();
 		this.loadApi('jobApplicationsStats');
 		this.loadApi('jobAnalysis');
 		this.loadApi('jobPostingStats');
@@ -75,43 +63,37 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('jobPostCount');
 		this.loadApi('jobApplicationPercentages');
 		this.loadApi('funnelAnalytics');
-		setTimeout(() => console.log(this.analytics), 3000);
+		setTimeout(() => console.log(this.analytics), 10000);
 	}
 
-	processAnalytics(): void {
-		// process data
-		if (this.analytics.job_posting_stats) {
-			this.processJobPostingData(this.analytics.job_posting_stats);
-		}
-		if (this.analytics.job_applications_stats) {
-			this.processJobApplicationsData(this.analytics.job_applications_stats);
-		}
-		if (this.analytics.applicants_by_locations.length) {
-			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
-				if (country.country) {
-					return [country?.country.toLowerCase(), country.count];
-				}
-				return [];
-			});
-		}
-		this.averageApplicationRatio =
-			this.analytics.average_application_ratio && this.analytics.average_application_ratio !== 'N/A'
-				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed(2))
-				: 'N/A';
-		this.averageApplicantsPerJobPost =
-			this.analytics.average_applicants_per_job_post && this.analytics.average_applicants_per_job_post !== 'N/A'
-				? Number(this.analytics.average_applicants_per_job_post).toFixed(2)
-				: 'N/A';
-		this.averageViewsPerJobPost =
-			this.analytics.avg_views_per_job_post && this.analytics.avg_views_per_job_post !== 'N/A'
-				? Number(this.analytics.avg_views_per_job_post).toFixed(2)
-				: 'N/A';
-		this.averageCostPerHire =
-			this.analytics.avg_cost_per_hire && this.analytics.avg_cost_per_hire !== 'N/A'
-				? this.defaultCurrency + ' ' + Number(this.analytics.avg_cost_per_hire).toFixed(2)
-				: 'N/A';
-		this.processRequisitionStatistics(this.analytics.job_analysis.total);
-		this.processPublishedJobsStatistics(this.analytics.job_analysis);
+	initializeJobPostingAndJobApplication() {
+		this.jobPosting = [
+			{ id: 1, label: 'dashboard.month_jan', value: 0 },
+			{ id: 2, label: 'dashboard.month_feb', value: 0 },
+			{ id: 3, label: 'dashboard.month_mar', value: 0 },
+			{ id: 4, label: 'dashboard.month_apr', value: 0 },
+			{ id: 5, label: 'dashboard.month_may', value: 0 },
+			{ id: 6, label: 'dashboard.month_jun', value: 0 },
+			{ id: 7, label: 'dashboard.month_jul', value: 0 },
+			{ id: 8, label: 'dashboard.month_aug', value: 0 },
+			{ id: 9, label: 'dashboard.month_sep', value: 0 },
+			{ id: 10, label: 'dashboard.month_oct', value: 0 },
+			{ id: 11, label: 'dashboard.month_nov', value: 0 },
+			{ id: 12, label: 'dashboard.month_dec', value: 0 },
+		];
+		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
+	}
+
+	resetAnalytics() {
+		this.initializeJobPostingAndJobApplication();
+		this.analytics = {};
+		this.requisitionStatistics = {};
+		this.publishJobsStatistics = {};
+		this.countriesData = [];
+		this.averageApplicationRatio = 'N/A';
+		this.averageApplicantsPerJobPost = 'N/A';
+		this.averageViewsPerJobPost = 'N/A';
+		this.averageCostPerHire = 'N/A';
 	}
 
 	processJobPostingData(data: any): void {
@@ -299,8 +281,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 			},
 			jobApplicationPercentages: () => {
 				this.dashboardService.getJobApplicationPercentages(this.searchQuery).subscribe(data => {
-					this.analytics.percentages = data;
-					console.log(this.analytics?.applications?.percentages?.country);
+					this.analytics.percentages = { ...this.analytics.percentages, ...data };
 				});
 			},
 			totalKeywordSearch: () => {
@@ -330,11 +311,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					this.processAverageData(data);
 				});
 			},
-			stagesCount: () => {
-				this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).subscribe(data => {
-					this.analytics.stage_count = data;
-				});
-			},
+			// stagesCount: () => {
+			// 	this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).subscribe(data => {
+			// 		this.analytics.stage_count = data;
+			// 	});
+			// },
 			jobPostCount: () => {
 				this.dashboardService.getJobPostCount(this.searchQuery).subscribe(data => {
 					this.analytics.total_number_of_balance = data.total_number_of_balance;
@@ -356,7 +337,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 			},
 			funnelAnalytics: () => {
 				this.dashboardService.getFunnelAnalytics(this.searchQuery).subscribe(data => {
-					if (!this.analytics.percentages) {
+					if (!this.analytics?.percentages) {
 						this.analytics.percentages = { job_application_response: data };
 					} else {
 						this.analytics.percentages.job_application_response = data;

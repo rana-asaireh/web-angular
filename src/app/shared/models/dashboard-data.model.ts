@@ -1,4 +1,5 @@
 import { JobSeeker } from './applicant';
+import { AggregationBucket } from './elastic.model';
 import { Translation } from './translations.model';
 
 export interface ApplicantsByLocation {
@@ -76,11 +77,12 @@ export interface Search {
 	common_keywords: CommonKeyword[];
 }
 
-export interface DashboardDataModel extends JobPostsCount, AverageNumbers, Percentage, SearchKeyWords {
-	job_posting_stats: JobPostingStat[];
-	job_applications_stats: JobApplicationsStat[];
-	delayed_vacancies: DelayedVacancy[];
-	job_analysis: JobAnalysis;
+export interface DashboardDataModel extends JobPostsCount, AverageNumbers, SearchKeyWords {
+	job_posting_stats?: JobPostingStat[];
+	job_applications_stats?: JobApplicationsStat[];
+	delayed_vacancies?: DelayedVacancy[];
+	job_analysis?: JobAnalysis;
+	percentages?: Percentage;
 }
 
 export interface StageCount {
@@ -91,32 +93,51 @@ export interface StageCount {
 }
 
 export interface AverageNumbers {
-	applicants_by_locations: ApplicantsByLocation[];
-	average_applicants_per_job_post: number | string;
-	average_application_ratio: number | string;
-	avg_cost_per_hire: number | string;
-	avg_views_per_job_post: number | string;
-	days_to_hire: string;
-	total_job_applications: number;
-	total_number_of_views: number;
+	applicants_by_locations?: ApplicantsByLocation[];
+	average_applicants_per_job_post?: number | string;
+	average_application_ratio?: number | string;
+	avg_cost_per_hire?: number | string;
+	avg_views_per_job_post?: number | string;
+	days_to_hire?: string;
+	total_job_applications?: number;
+	total_number_of_views?: number;
 }
 
 export interface Percentage {
-	percentages: AnalysisItem[];
+	applications?: {
+		age_group: AggregationBucket[];
+		country: AggregationBucket[];
+		education: AggregationBucket[];
+		gender: AggregationBucket[];
+		nationality: AggregationBucket[];
+		sector: AggregationBucket[];
+		hiring_sources_percentage: FunnelAnalytics[];
+		hiring_types_percentage: FunnelAnalytics[];
+	};
+	job_application_response?: FunnelAnalytics[];
+	total?: number;
 }
 
+export interface FunnelAnalytics {
+	_id?: string;
+	name: string;
+	percentage?: number;
+	count?: number;
+	order?: number;
+	total_applications?: number;
+}
 export interface SearchKeyWords {
-	search: Search;
+	search?: Search;
 }
 export interface JobPostsCount {
-	total_number_of_balance: number;
-	total_number_of_requisitions: number;
-	total_number_of_sourcing: number;
-	total_number_of_successful: number;
-	total_number_of_transfer: number;
-	total_on_hold_count: number;
-	total_published_jobs: number;
-	cancelled_job: number;
+	total_number_of_balance?: number;
+	total_number_of_requisitions?: number;
+	total_number_of_sourcing?: number;
+	total_number_of_successful?: number;
+	total_number_of_transfer?: number;
+	total_on_hold_count?: number;
+	total_published_jobs?: number;
+	cancelled_job?: number;
 }
 
 export interface ApplicationDetails {

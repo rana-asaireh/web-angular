@@ -16,6 +16,7 @@
 	</div>
 	<div class="my-2">
 		<hyr-application-details
+			[stagesCount]="analytics.percentages?.job_application_response"
 			[dashboardFormGroup]="formGroup"
 			[websiteSettings]="websiteSettings"
 		></hyr-application-details>
@@ -73,7 +74,7 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-top-words-search
 					*ngIf="analytics?.search"
-					[keywordsList]="analytics.search.common_keywords"
+					[keywordsList]="analytics.search?.common_keywords"
 				></hyr-top-words-search>
 			</div>
 		</div>
@@ -131,9 +132,9 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
 					*ngIf="analytics?.percentages?.applications?.country"
-					[analysisItem]="analytics.percentages.applications.country"
+					[analysisItem]="analytics.percentages?.applications?.country"
 					title="dashboard.application_received_by_country"
-					[total]="analytics?.percentages?.total"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -141,9 +142,9 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
 					*ngIf="analytics.percentages?.applications?.sector"
-					[analysisItem]="analytics.percentages.applications.sector"
+					[analysisItem]="analytics.percentages?.applications?.sector"
 					title="dashboard.application_received_by_sector"
-					[total]="analytics?.percentages?.total"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -154,9 +155,9 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
 					*ngIf="analytics.percentages?.applications?.nationality"
-					[analysisItem]="analytics.percentages.applications.nationality"
+					[analysisItem]="analytics.percentages?.applications?.nationality"
 					title="dashboard.application_received_by_nationality"
-					[total]="analytics?.percentages?.total"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -167,9 +168,9 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
 					*ngIf="analytics.percentages?.applications?.age_group"
-					[analysisItem]="analytics.percentages.applications.age_group"
+					[analysisItem]="analytics.percentages?.applications?.age_group"
 					title="dashboard.application_received_by_age_group"
-					[total]="analytics?.percentages?.total"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -177,9 +178,9 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
 					*ngIf="analytics.percentages?.applications?.education"
-					[analysisItem]="analytics.percentages.applications.education"
+					[analysisItem]="analytics.percentages?.applications?.education"
 					title="dashboard.application_received_by_education"
-					[total]="analytics?.percentages?.total"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -190,9 +191,9 @@
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-analysis-bars
 					*ngIf="analytics.percentages?.applications?.gender"
-					[analysisItem]="analytics.percentages.applications.gender"
+					[analysisItem]="analytics.percentages?.applications?.gender"
 					title="dashboard.application_received_by_gender"
-					[total]="analytics?.percentages?.total"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -201,9 +202,9 @@
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
-					*ngIf="analytics.percentages?.[6]"
+					*ngIf="analytics.percentages?.job_application_response"
 					[formGroup]="formGroup"
-					[analysisItem]="analytics.percentages[6]"
+					[analysisItem]="analytics.percentages?.job_application_response"
 					title="dashboard.funnel_analytics"
 				></hyr-funnel-analytics>
 			</div>
