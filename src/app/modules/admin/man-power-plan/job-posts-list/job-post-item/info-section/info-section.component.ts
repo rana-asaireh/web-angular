@@ -25,11 +25,11 @@ import { AddRecruiterModalComponent } from '../add-recruiter-modal/add-recruiter
 import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { Admin } from '@shared/models/admin.model';
 import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-info-section',

@@ -118,6 +118,13 @@
         "national_id_length":"طول الرقم الوطني",
         "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
         "matching_score_enabled": "تفعيل نتيجة المطابقة",
-        "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة"
+        "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة",
+        "microsoft": {
+            "title": "مايكروسوفت",
+            "enabled": "مفعل",
+            "api_link": "لنك الAPI",
+            "scope": "المجال",
+            "client_id": "رقم العميل"
+        }
     }
 }

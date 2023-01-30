@@ -122,6 +122,13 @@
         "stage_templates_enabled": "Stage Templates Enabled",
         "must_view_profile_before_action": "Must view profile before action",
         "matching_score_enabled": "Matching Score Enabled",
-        "connect_org_structure_with_job_template": "Connect org structure with job template"
+        "connect_org_structure_with_job_template": "Connect org structure with job template",
+        "microsoft": {
+            "title": "Microsoft Integration",
+            "enabled": "Enabled",
+            "api_link": "API Link",
+            "scope": "Scope",
+            "client_id": "Client id"
+        }
     }
 }

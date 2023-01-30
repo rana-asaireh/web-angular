@@ -64,7 +64,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	}
 
 	downloadFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 	}
 
 	editCustomField(

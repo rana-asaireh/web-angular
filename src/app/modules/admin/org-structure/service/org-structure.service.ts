@@ -28,14 +28,18 @@ export class OrgStructureService {
 	 * get org structure item
 	 * @return Observable
 	 */
-	getItem(id: string | null): Observable<OrgStructure> {
-		return this.http.get<OrgStructure>(apiPaths.admin.orgStructure.getItem.replace('{id}', id as string)).pipe(
-			map((data: OrgStructure) => {
-				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-				this.translateUnits(data, currentLanguage);
-				return data;
-			}),
-		);
+	getItem(id: string | null, deleted = false): Observable<OrgStructure> {
+		return this.http
+			.get<OrgStructure>(
+				apiPaths.admin.orgStructure.getItem.replace('{id}', id as string) + `?deleted=${deleted}`,
+			)
+			.pipe(
+				map((data: OrgStructure) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					this.translateUnits(data, currentLanguage);
+					return data;
+				}),
+			);
 	}
 
 	/**
