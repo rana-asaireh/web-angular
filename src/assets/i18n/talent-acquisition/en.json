@@ -592,6 +592,7 @@
         "languages_mismatch": "this candidate dose not have at least one required languages for this job, ",
         "education_level_mismatch": "the education level of this candidate dose not match the required education level for this job, ",
         "by_system": "by the system",
+        "system" : "System",
         "moved_to_unsuccessful": "Moved by the system to unsuccessful stage",
         "offer_shared": "Offer has been shared with candidate",
         "approver_offer_accepted_comment": "The offer has been accepted, comment: ",
