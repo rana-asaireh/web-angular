@@ -670,7 +670,7 @@ export const apiPaths = {
 		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
-		eventSignUp: `${environment.apiPath}/job-seeker/event-signup/{id}`,
+		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

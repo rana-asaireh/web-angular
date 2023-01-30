@@ -90,7 +90,7 @@ export class ProfileService {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}
 
-	eventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
-		return this.http.post<{ message: string }>(apiPaths.jobSeeker.eventSignUp.replace('{id}', id), data);
+	careerFairEventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
+		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 }

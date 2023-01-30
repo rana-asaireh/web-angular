@@ -1,5 +1,6 @@
 import { City, Country } from './countries-and-cities.model';
 import { Gender } from './genders.model';
+import { PaginatedResponse } from './paginated.model';
 import { RegistrationForm } from './registration-form.model';
 
 export interface CareerFairEvent {
@@ -19,10 +20,6 @@ export interface CareerFairEvent {
 	image_link?: string;
 }
 
-export interface CareerFairEventList {
+export interface CareerFairEventList extends PaginatedResponse {
 	docs: CareerFairEvent[];
-	page: number;
-	totalPages: number;
-	totalDocs: number;
-	limit: number;
 }

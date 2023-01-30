@@ -3,10 +3,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
+import { Profile } from '@shared/models/profile.model';
 import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { CareerFairEventsService } from '@v2/career-fair-events/services/career-fair-events.service';
+import { CareerFairEventsService } from '@v2/career-fair/services/career-fair-events.service';
 import { ProfileService } from '../../job-seeker/profile/services/profile.service';
 
 @Component({
@@ -18,13 +19,13 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 	careerFairEvent?: CareerFairEvent;
 	registrationForm!: RegistrationForm;
 	websiteSettings!: WebsiteSettings;
-	profileData: any = {};
+	profileData!: Profile;
 	isSubmitDisabled = false;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
 		sections: new FormArray([]),
 	});
-	message = '';
+	regitrationResultMessage = '';
 
 	get sectionsFormArray(): FormArray {
 		return this.registrationStepFormGroup.controls.sections as FormArray;
@@ -39,32 +40,30 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadWebsiteSettings();
-		this.loadData();
-	}
-
-	loadData(): void {
 		const id = this.route.snapshot.paramMap.get('id');
 		if (id) {
-			this.careerFairEventsService.getForm(id).subscribe(
-				(data: CareerFairEvent) => {
-					this.message = '';
-					this.careerFairEvent = data;
-					if (data.registration_form) {
-						this.registrationForm = data.registration_form;
-						this.registrationForm.steps.forEach((step: RegistrationFormStep) => {
-							this.registrationStepFormGroup.patchValue({
-								id: step._id,
-							});
-						});
-					}
-				},
-				(error: HttpErrorResponse) => {
-					this.message = error?.error?.message
-						? 'career_fair_events.' + error?.error?.message
-						: 'Error occurred';
-				},
-			);
+			this.loadCareerFairRegistrationForm(id);
 		}
+	}
+
+	loadCareerFairRegistrationForm(id: string): void {
+		this.careerFairEventsService.getForm(id).subscribe(
+			(data: CareerFairEvent) => {
+				this.regitrationResultMessage = '';
+				this.careerFairEvent = data;
+				if (data.registration_form) {
+					this.registrationForm = data.registration_form;
+					this.registrationForm.steps.forEach((step: RegistrationFormStep) => {
+						this.registrationStepFormGroup.patchValue({
+							id: step._id,
+						});
+					});
+				}
+			},
+			(error: HttpErrorResponse) => {
+				this.regitrationResultMessage = error?.error?.message ? error?.error?.message : 'others.api_error';
+			},
+		);
 	}
 
 	loadWebsiteSettings(): void {
@@ -77,10 +76,9 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 		this.registrationStepFormGroup.markAllAsTouched();
 		if (this.registrationStepFormGroup.valid) {
 			this.profileService
-				.eventSignup(this.careerFairEvent?._id || '', this.registrationStepFormGroup.value)
+				.careerFairEventSignup(this.careerFairEvent?._id || '', this.registrationStepFormGroup.value)
 				.subscribe((msg: { message: string }) => {
-					console.log('Success!');
-					this.message = msg.message;
+					this.regitrationResultMessage = msg.message;
 				});
 		}
 	}

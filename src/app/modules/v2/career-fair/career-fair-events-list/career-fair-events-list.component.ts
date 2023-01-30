@@ -61,7 +61,7 @@ export class CareerFairEventsListComponent implements OnInit {
 			.getAll({ ...this.filter, page: this.paginationService.pagination.page })
 			.subscribe((data: CareerFairEventList) => {
 				this.careerFairEventList = data;
-				this.paginationService.pagination.page = data.page;
+				this.paginationService.pagination.page = data.page || 1;
 				this.paginationService.pagination.pageSize = data.limit;
 				this.paginationService.pagination.collectionSize = data.totalDocs;
 			});

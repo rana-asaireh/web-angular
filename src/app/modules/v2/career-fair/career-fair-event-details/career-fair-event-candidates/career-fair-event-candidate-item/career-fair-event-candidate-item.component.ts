@@ -5,11 +5,11 @@ import { Education } from '@shared/models/education.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
-	selector: 'hyr-career-fari-event-candidate-item',
-	templateUrl: './career-fari-event-candidate-item.component.html',
-	styleUrls: ['./career-fari-event-candidate-item.component.scss'],
+	selector: 'hyr-career-fair-event-candidate-item',
+	templateUrl: './career-fair-event-candidate-item.component.html',
+	styleUrls: ['./career-fair-event-candidate-item.component.scss'],
 })
-export class CareerFariEventCandidateItemComponent implements OnInit {
+export class CareerFairEventCandidateItemComponent implements OnInit {
 	@Input() jobseeker!: JobSeeker;
 	currentLanguage!: string;
 	fieldsValues: { label: string; value: string }[] = [];
@@ -18,10 +18,10 @@ export class CareerFariEventCandidateItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		this.formatData();
+		this.formatJobseekerDisplayData();
 	}
 
-	formatData(): void {
+	formatJobseekerDisplayData(): void {
 		this.fieldsValues = [
 			{
 				label: 'email',
