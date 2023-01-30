@@ -1,5 +1,5 @@
 import { JobSeeker } from './applicant';
-import { AggregationBucket } from './elastic.model';
+import { AggregationBucket, Aggregations } from './elastic.model';
 import { Translation } from './translations.model';
 
 export interface ApplicantsByLocation {
@@ -83,6 +83,7 @@ export interface DashboardDataModel extends JobPostsCount, AverageNumbers, Searc
 	delayed_vacancies?: DelayedVacancy[];
 	job_analysis?: JobAnalysis;
 	percentages?: Percentage;
+	stage_count?: FunnelAnalytics[];
 }
 
 export interface StageCount {
@@ -105,12 +106,12 @@ export interface AverageNumbers {
 
 export interface Percentage {
 	applications?: {
-		age_group: AggregationBucket[];
-		country: AggregationBucket[];
-		education: AggregationBucket[];
-		gender: AggregationBucket[];
-		nationality: AggregationBucket[];
-		sector: AggregationBucket[];
+		age_group: Aggregations[];
+		country: Aggregations[];
+		education: Aggregations[];
+		gender: Aggregations[];
+		nationality: Aggregations[];
+		sector: Aggregations[];
 		hiring_sources_percentage: FunnelAnalytics[];
 		hiring_types_percentage: FunnelAnalytics[];
 	};
@@ -140,6 +141,14 @@ export interface JobPostsCount {
 	cancelled_job?: number;
 }
 
+export interface StagesElasticResponse {
+	stages: { current_stage: { buckets: StageAggregationBucket[] } };
+	total: number;
+}
+
+export interface StageAggregationBucket extends AggregationBucket {
+	order?: number;
+}
 export interface ApplicationDetails {
 	jobseeker: JobSeeker;
 	gender: Translation;
@@ -158,6 +167,12 @@ export interface ApplicationDetailsList {
 export interface DashboardTableColumn {
 	header: string;
 	key: string;
+}
+
+export interface MonthlyDashboard {
+	id: number;
+	label: string;
+	value: number;
 }
 
 export interface DashboardTableRow {

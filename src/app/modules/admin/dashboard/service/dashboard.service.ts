@@ -20,6 +20,8 @@ import {
 	Percentage,
 	SearchKeyWords,
 	StageCount,
+	StagesElasticResponse,
+	StageAggregationBucket,
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -52,21 +54,20 @@ export class DashboardService {
 	}
 
 	getFunnelAnalytics(query: string): Observable<FunnelAnalytics[]> {
-		return this.http.get<AnalysisItem>(`${apiPaths.dashboard.funnelAnalytics}?${query}`).pipe(
-			map((data: any) => {
-				const array: FunnelAnalytics[] = [
-					{ total_applications: data.total, name: 'Number Of Applications', order: -1 },
-				];
-				this.formatStages(data, array);
-				return array.sort((a, b) => {
+		return this.http.get<StagesElasticResponse>(`${apiPaths.dashboard.funnelAnalytics}?${query}`).pipe(
+			map((data: StagesElasticResponse) => {
+				return this.formatStages(data).sort((a, b) => {
 					return (a.order || 0) - (b.order || 0);
 				});
 			}),
 		);
 	}
 
-	formatStages(data: any, array: any) {
-		data.stages.current_stage.buckets.forEach((bucket: any) => {
+	formatStages(data: StagesElasticResponse): FunnelAnalytics[] {
+		const array: FunnelAnalytics[] = [
+			{ total_applications: data.total, name: 'Number Of Applications', order: -1 },
+		];
+		data?.stages?.current_stage?.buckets?.forEach((bucket: StageAggregationBucket) => {
 			array.push({
 				_id: bucket.key,
 				name: bucket.value.buckets[0].key,
@@ -75,6 +76,10 @@ export class DashboardService {
 				order: bucket.order || 0,
 			});
 		});
+		if (array.length === 1) {
+			return [];
+		}
+		return array;
 	}
 
 	translateItem(item: AnalysisItem, lang: string): void {

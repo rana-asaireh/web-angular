@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
-// import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -8,7 +7,7 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
 import { Subject } from 'rxjs';
-import { DashboardDataModel } from '@shared/models/dashboard-data.model';
+import { DashboardDataModel, MonthlyDashboard } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -24,8 +23,8 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	averageApplicantsPerJobPost = 'N/A';
 	averageViewsPerJobPost = 'N/A';
 	averageCostPerHire = 'N/A';
-	jobPosting: any;
-	jobApplications: any;
+	jobPosting!: MonthlyDashboard[];
+	jobApplications!: MonthlyDashboard[];
 	defaultCurrency = '';
 	daysToHire = '';
 	searchQuery = '';
@@ -63,7 +62,6 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('jobPostCount');
 		this.loadApi('jobApplicationPercentages');
 		this.loadApi('funnelAnalytics');
-		setTimeout(() => console.log(this.analytics), 10000);
 	}
 
 	initializeJobPostingAndJobApplication() {
@@ -90,6 +88,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.requisitionStatistics = {};
 		this.publishJobsStatistics = {};
 		this.countriesData = [];
+		this.daysToHire = '';
 		this.averageApplicationRatio = 'N/A';
 		this.averageApplicantsPerJobPost = 'N/A';
 		this.averageViewsPerJobPost = 'N/A';
@@ -311,11 +310,6 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					this.processAverageData(data);
 				});
 			},
-			// stagesCount: () => {
-			// 	this.dashboardService.getStagesCount({ stage_template: '' }, this.searchQuery).subscribe(data => {
-			// 		this.analytics.stage_count = data;
-			// 	});
-			// },
 			jobPostCount: () => {
 				this.dashboardService.getJobPostCount(this.searchQuery).subscribe(data => {
 					this.analytics.total_number_of_balance = data.total_number_of_balance;
@@ -342,6 +336,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					} else {
 						this.analytics.percentages.job_application_response = data;
 					}
+					this.analytics.stage_count = data.slice(1);
 				});
 			},
 		};

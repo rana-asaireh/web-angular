@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
@@ -15,7 +15,7 @@ import { DashboardService } from '../../service/dashboard.service';
 	templateUrl: './application-details.component.html',
 	styleUrls: ['./application-details.component.scss'],
 })
-export class ApplicationDetailsComponent implements OnInit, OnChanges {
+export class ApplicationDetailsComponent implements OnChanges {
 	@Input() stagesCount!: FunnelAnalytics[] | undefined;
 	@Input() dashboardFormGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
@@ -33,20 +33,9 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	};
 
 	constructor(private dashboardService: DashboardService, private stagesBuilderService: StagesBuilderService) {}
-
-	ngOnInit(): void {
-		this.loadData();
-	}
-
-	loadData(): void {
+	ngOnChanges(): void {
 		if (this.websiteSettings.stage_templates_enabled) {
 			this.loadStageTemplates();
-		}
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.stagesCount?.currentValue?.length) {
-			this.stagesCount?.shift();
 		}
 	}
 
