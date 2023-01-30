@@ -1,5 +1,9 @@
 {
     "technical_settings": {
+        "password_life_time":"Password Life Time",
+        "password_life_time_excepted_users": "Password life time excepted users",
+        "limited_sessions":"Limited Sessions",
+        "session_excepted_users":"Session excepted users",
         "number_of_passwords":"Limit of old passwords",
         "can_see_current_process_stage":"Can see current process stage",
         "can_update_joining_date": "Can update joining date",
