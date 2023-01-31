@@ -192,10 +192,11 @@ const components = [
 	InfoCardComponent,
 	DashboardModalComponent,
 	UpdateJoiningDateComponent,
+	HelpPanelComponent,
 ];
 
 @NgModule({
-	declarations: [components, HelpPanelComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

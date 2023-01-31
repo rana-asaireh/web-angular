@@ -45,3 +45,11 @@ aside {
 		overflow: hidden;
 	}
 }
+
+@media (max-width: 450px) {
+	aside {
+		&.open {
+			width: 100%;
+		}
+	}
+}
