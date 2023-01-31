@@ -1,6 +1,6 @@
 <hyr-primary-card-wrapper [showHeader]="false">
 	<ng-template #itemTemplate>
-		<div>
+		<div class="text-wrap">
 			<header class="d-flex justify-content-between mb-3">
 				<div>
 					<span class="font-weight-bolder text-heading" *ngIf="action === 'create'">{{
@@ -32,8 +32,8 @@
 									class="w-50"
 								></hyr-dynamic-input-painter>
 								<hyr-update-delete-restore
-									[isCanDelete]="true"
-									[isCanUpdate]="true"
+									[canDelete]="true"
+									[canUpdate]="true"
 									(deleteButtonClicked)="deleteQuestion(i)"
 									(updateButtonClicked)="showQuestionBuilderModal(input, i)"
 								>
@@ -56,6 +56,7 @@
 									: 'settings.job_questions.update_job_questionnaire'
 							"
 							(clicked)="submitQuestionsGroup()"
+							[disabled]="isSubmiting"
 						></hyr-button>
 					</div>
 				</form>

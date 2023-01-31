@@ -7,9 +7,9 @@ import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 })
 export class JobQuestionsBuilderItemComponent implements OnInit {
 	@Input() jobQuestionsGroupItem!: JobQuestionsGroup;
-	@Input() isCanDelete = false;
-	@Input() isCanUpdate = false;
-	@Input() isCanRestore = false;
+	@Input() canDelete = false;
+	@Input() canUpdate = false;
+	@Input() canRestore = false;
 	@Output() deleteClicked = new EventEmitter();
 	@Output() updateClicked = new EventEmitter();
 	@Output() restoreClicked = new EventEmitter();

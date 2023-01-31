@@ -22,10 +22,10 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	searchQuery: any = {
 		query: '',
 	};
-	isLoaded = false;
-	isCanCreate = false;
-	isCanUpdate = false;
-	isCanDelete = false;
+	isLoading = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
 	constructor(
@@ -53,20 +53,21 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.isCanCreate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_CREATE);
-		this.isCanUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_UPDATE);
-		this.isCanDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
 	}
 
 	getJobQuestionGroupsList(page: number = 1): void {
+		this.isLoading = true;
 		this.jobQuestionsService.getAll(page, this.searchQuery).subscribe(
 			(data: JobQuestions) => {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
-				this.isLoaded = true;
 				this.jobQuestionGroupsList = data;
+				this.isLoading = false;
 			},
 			() => {
-				this.isLoaded = true;
+				this.isLoading = false;
 			},
 		);
 	}
@@ -80,7 +81,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.paginationService.updateURL();
 	}
 
-	handleDeleteRestreModal(form: JobQuestionsGroup): void {
+	handleDeleteRestoreModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',

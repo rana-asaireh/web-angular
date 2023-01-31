@@ -22,6 +22,7 @@ export class SearchInputComponent implements OnChanges {
 		options: [],
 		config: {
 			textInputSize: 'form-control-lg',
+			hideTopLabel: true,
 		},
 	};
 	searchInputFormGroup = new FormGroup({

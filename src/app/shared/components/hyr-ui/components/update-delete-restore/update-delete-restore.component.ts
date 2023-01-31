@@ -6,9 +6,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 	styleUrls: ['./update-delete-restore.component.scss'],
 })
 export class UpdateDeleteRestoreComponent {
-	@Input() isCanDelete = false;
-	@Input() isCanUpdate = false;
-	@Input() isCanRestore = false;
+	@Input() canDelete = false;
+	@Input() canUpdate = false;
+	@Input() canRestore = false;
 	@Output() updateButtonClicked = new EventEmitter();
 	@Output() deleteButtonClicked = new EventEmitter();
 	@Output() restoreButtonClicked = new EventEmitter();
@@ -23,7 +23,7 @@ export class UpdateDeleteRestoreComponent {
 		this.deleteButtonClicked.emit();
 	}
 
-	onResotre(): void {
+	onRestore(): void {
 		this.restoreButtonClicked.emit();
 	}
 }
