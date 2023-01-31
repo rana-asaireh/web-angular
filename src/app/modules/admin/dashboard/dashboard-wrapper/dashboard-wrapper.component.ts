@@ -82,7 +82,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
 	}
 
-	resetAnalytics() {
+	resetAnalytics(): void {
 		this.initializeJobPostingAndJobApplication();
 		this.analytics = {};
 		this.requisitionStatistics = {};

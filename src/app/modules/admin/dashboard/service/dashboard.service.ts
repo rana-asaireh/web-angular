@@ -64,11 +64,11 @@ export class DashboardService {
 	}
 
 	formatStages(data: StagesElasticResponse): FunnelAnalytics[] {
-		const array: FunnelAnalytics[] = [
+		const formatedStages: FunnelAnalytics[] = [
 			{ total_applications: data.total, name: 'Number Of Applications', order: -1 },
 		];
 		data?.stages?.current_stage?.buckets?.forEach((bucket: StageAggregationBucket) => {
-			array.push({
+			formatedStages.push({
 				_id: bucket.key,
 				name: bucket.value.buckets[0].key,
 				count: bucket.doc_count,
@@ -76,10 +76,10 @@ export class DashboardService {
 				order: bucket.order || 0,
 			});
 		});
-		if (array.length === 1) {
+		if (formatedStages.length === 1) {
 			return [];
 		}
-		return array;
+		return formatedStages;
 	}
 
 	translateItem(item: AnalysisItem, lang: string): void {
