@@ -282,6 +282,7 @@
         "number_of_stars": "{{stars}} النجوم",
         "fields_rating": "تصنيف {{rating}}",
         "candidate_s_moved_successfully": "تم نقل المرشح (المرشحين) بنجاح",
+        "new_candidate_s_moved_successfully": "تم نقل المرشح (المرشحين) بنجاح, هذا الاجراء سيحتاج بعض الوقت.",
         "candidate_moved_successfully": "تم نقل المرشح بنجاح",
         "cant_move_candidate_from_stage": "لا يمكن نقل المرشح من مرحلة {{current_stage}}",
         "moved_interview_successfully": "تم الإنتقال إلى مرحلة المقابلات بنجاح!",

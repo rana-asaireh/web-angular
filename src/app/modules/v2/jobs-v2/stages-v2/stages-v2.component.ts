@@ -398,10 +398,13 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
 			// refresh the stages
 			this.getJobDetails(this.jobId);
 			this.formGroup.patchValue({
