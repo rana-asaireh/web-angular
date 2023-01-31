@@ -133,12 +133,30 @@
 	<div class="row px-2">
 		<div class="col-lg-6 p-2">
 			<div class="bg-white primary-border light-shadow">
-				<hyr-vertical-bars [analysisItem]="jobPosting" title="dashboard.job_postings"></hyr-vertical-bars>
+				<div
+					*ngIf="!(analytics.job_posting_stats && analytics.total_published_jobs)"
+					class="p-4 bg-white primary-radius light-shadow h-100"
+				>
+					<hyr-skeleton-loader></hyr-skeleton-loader>
+				</div>
+
+				<hyr-vertical-bars
+					*ngIf="analytics.job_posting_stats && analytics.total_published_jobs"
+					[analysisItem]="jobPosting"
+					title="dashboard.job_postings"
+				></hyr-vertical-bars>
 			</div>
 		</div>
 		<div class="col-lg-6 p-2">
 			<div class="bg-white primary-border light-shadow">
+				<div
+					*ngIf="!(analytics.job_applications_stats && analytics.total_job_applications)"
+					class="p-4 bg-white primary-radius light-shadow h-100"
+				>
+					<hyr-skeleton-loader></hyr-skeleton-loader>
+				</div>
 				<hyr-vertical-bars
+					*ngIf="analytics.job_applications_stats && analytics.total_job_applications"
 					[analysisItem]="jobApplications"
 					title="dashboard.jobs_applications"
 				></hyr-vertical-bars>
