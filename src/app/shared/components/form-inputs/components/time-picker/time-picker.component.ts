@@ -8,7 +8,7 @@ import { FormGroup } from '@angular/forms';
 	styleUrls: ['./time-picker.component.scss'],
 })
 export class TimePickerComponent implements OnInit {
-	timeModel: NgbTimeStruct | null;
+	timeModel: NgbTimeStruct;
 	@Input() input: InputBase<NgbTimeStruct>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -34,16 +34,15 @@ export class TimePickerComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.setTimeModelValue();
-	}
-
-	setTimeModelValue() {
-		if (this.input.config && this.input.config.defaultEmpty) {
-			this.timeModel = null;
-		} else if (this.input.value) {
-			this.timeModel = this.input.value;
-		} else if (this.form?.controls[this.input.key].value) {
+		if (this.form?.controls[this.input.key].value) {
 			this.timeModel = this.form?.controls[this.input.key].value;
+		} else {
+			const date = new Date();
+			this.timeModel = {
+				hour: date.getHours(),
+				minute: date.getMinutes(),
+				second: date.getSeconds(),
+			};
 		}
 	}
 

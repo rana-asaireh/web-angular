@@ -2,7 +2,7 @@
 	<ngb-timepicker
 		[formControlName]="input['key']"
 		[meridian]="input.config?.meridian"
-		[ngModel]="timeModel"
+		[ngModel]="input.config?.defaultEmpty && !input.value ? {} : timeModel"
 		[ngClass]="input.config?.classes"
 		(ngModelChange)="onTimeChange($event)"
 		aria-label="Time picker"
