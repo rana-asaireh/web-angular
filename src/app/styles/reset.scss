@@ -30,7 +30,7 @@ body {
 	border: $border-width solid $border-color !important;
 	border-radius: $border-radius-md !important;
 	color: $text-color;
-	height: 2.5rem !important;
+	height: 2.5rem;
 }
 .form-control::placeholder {
 	color: $heading-color !important;

@@ -50,7 +50,6 @@ import { PersonalInformationModalComponent } from './profile/profile-components/
 import { ProfilePersonalInformationFormComponent } from './profile/profile-components/personal-information/profile-personal-information-form/profile-personal-information-form.component';
 import { GeneralInformationModalComponent } from './profile/profile-components/general-information/general-information-modal/general-information-modal.component';
 import { GeneralInformationFormComponent } from './profile/profile-components/general-information/general-information-form/general-information-form.component';
-import { TagsModalComponent } from './profile/profile-components/tags/tags-modal/tags-modal.component';
 import { TagsFormComponent } from './profile/profile-components/tags/tags-form/tags-form.component';
 import { CertificatesModalComponent } from './profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 import { CertificatesFormComponent } from './profile/profile-components/certificates/certificates-form/certificates-form.component';
@@ -115,7 +114,6 @@ const components = [
 	ProfilePersonalInformationFormComponent,
 	GeneralInformationModalComponent,
 	GeneralInformationFormComponent,
-	TagsModalComponent,
 	TagsFormComponent,
 	CertificatesModalComponent,
 	CertificatesFormComponent,

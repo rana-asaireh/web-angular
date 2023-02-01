@@ -272,6 +272,8 @@
         "assessment_completed_successfully": "Assessment completed successfully!",
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
         "view_documents":"View Documents",
-        "posted_on":"Posted on"
+        "posted_on":"Posted on",
+        "profile_video": "Profile Video",
+        "other_information": "Other Information"
     }
 }

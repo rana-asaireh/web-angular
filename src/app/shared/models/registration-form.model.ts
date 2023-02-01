@@ -30,3 +30,10 @@ export interface RegistrationForm {
 	created_at?: Date;
 	updated_at?: Date;
 }
+
+export interface Schema extends RegistrationFormSection {
+	fullWidth?: boolean;
+	customView?: { title: string; fields: { fields: string[]; separator?: string }[] };
+	section?: string;
+	apiCall: Function;
+}

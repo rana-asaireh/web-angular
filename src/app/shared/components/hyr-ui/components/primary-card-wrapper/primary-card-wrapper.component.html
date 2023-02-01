@@ -1,8 +1,8 @@
-<div class="rounded-lg shadow-sm h-100 overflow-hidden" [ngClass]="background">
+<div class="rounded-lg shadow-sm h-100" [ngClass]="background">
 	<div class="border-bottom d-flex justify-content-between p-3 align-items-center" *ngIf="showHeader">
 		<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
 	</div>
-	<div id="card-body-container" [ngClass]="{ 'card-body p-4': withPadding }" class="h-100">
+	<div id="card-body-container" [ngClass]="{ 'card-body p-4 h-100': withPadding }">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 </div>

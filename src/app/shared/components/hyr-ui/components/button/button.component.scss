@@ -172,6 +172,13 @@ $types: primary, success, danger, warning, dark, 'gold';
 		width: $input-lg;
 	}
 }
+.btn-xl {
+	height: $input-xl;
+	border-radius: 0.25rem;
+	&.icon-button {
+		width: $input-lg;
+	}
+}
 
 .xs-sm-d-none {
 	@media (min-width: $xs) and (max-width: $sm) {

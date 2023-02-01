@@ -201,12 +201,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				if (this.inputData?.answer) {
-					this.inputData?.answer.forEach(optionAnswer => {
-						const selectedOption = this.inputData?.options?.find(option => option.option === optionAnswer);
-						if (selectedOption?.with_comment) {
-							this.selectedWithCommentOptions.push(optionAnswer);
-						}
-					});
+					console.log(this.inputData);
+					console.log(this.inputData.answer);
+					if (Array.isArray(this.inputData.answer)) {
+						this.inputData?.answer?.forEach(optionAnswer => {
+							const selectedOption = this.inputData?.options?.find(
+								option => option.option === optionAnswer,
+							);
+							if (selectedOption?.with_comment) {
+								this.selectedWithCommentOptions.push(optionAnswer);
+							}
+						});
+					}
 				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:

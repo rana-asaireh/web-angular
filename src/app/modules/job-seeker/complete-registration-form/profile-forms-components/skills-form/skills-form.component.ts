@@ -16,7 +16,8 @@ import { JobSeekerSkill, Skill } from '@shared/models/skills.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-skills-form',
@@ -48,8 +49,25 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			isSearchable: true,
 			addTag: true,
 			customTagHint: 'others.press_enter_to_add',
+			isFlat: true,
 		},
 	});
+
+	levels: DynamicInput = {
+		key: 'level',
+		label: 'job_seeker.experience_level',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			hideTopLabel: true,
+			isFlat: true,
+		},
+		options: [
+			{ _id: 'beginner', option: 'beginner' },
+			{ _id: 'intermediate', option: 'intermediate' },
+			{ _id: 'expert', option: 'expert' },
+		],
+	};
+
 	experienceDegree: InputBase<string> = new TextBox({
 		key: 'experienceDegree',
 		label: '',

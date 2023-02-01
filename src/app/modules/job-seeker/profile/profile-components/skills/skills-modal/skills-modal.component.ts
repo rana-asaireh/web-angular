@@ -3,6 +3,7 @@ import { ProfileService } from '../../../services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-skills-modal',
@@ -13,7 +14,9 @@ export class SkillsModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	loading = false;
-
+	modalSchema: ModalWrapper = {
+		title: 'job_seeker.skills',
+	};
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,

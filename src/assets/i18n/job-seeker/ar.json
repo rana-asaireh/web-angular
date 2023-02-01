@@ -248,6 +248,8 @@
         "remark": "ملاحظة",
         "agency": "الوكالة",
         "agencies": "الوكالات",
-        "preferred_currency": "العملة المفضلة"
+        "preferred_currency": "العملة المفضلة",
+        "profile_video": "فيديو الملف الشخصي",
+        "other_information": "معلومات أخرى"
     }
 }

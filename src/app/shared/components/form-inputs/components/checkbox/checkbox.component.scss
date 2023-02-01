@@ -38,10 +38,12 @@
 }
 
 .custom-control-label-filter::before {
-	left: 20rem !important;
+	right: 4px !important;
+	left: auto !important;
 }
 .custom-control-label-filter::after {
-	left: 20rem !important;
+	right: 4px !important;
+	left: auto !important;
 }
 :host-context([dir='rtl']) {
 	.custom-switch {
@@ -92,12 +94,12 @@
 		padding: 0px !important;
 	}
 	.custom-control-label-filter::before {
-		left: initial;
-		right: 20rem !important;
+		left: 4px !important;
+		right: auto !important;
 	}
 	.custom-control-label-filter::after {
-		left: initial;
-		right: 20rem !important;
+		left: 4px !important;
+		right: auto !important;
 	}
 }
 .word-break {
