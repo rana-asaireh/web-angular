@@ -28,14 +28,18 @@ export class OrgStructureService {
 	 * get org structure item
 	 * @return Observable
 	 */
-	getItem(id: string | null): Observable<OrgStructure> {
-		return this.http.get<OrgStructure>(apiPaths.admin.orgStructure.getItem.replace('{id}', id as string)).pipe(
-			map((data: OrgStructure) => {
-				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-				this.translateUnits(data, currentLanguage);
-				return data;
-			}),
-		);
+	getItem(id: string | null, deleted = false): Observable<OrgStructure> {
+		return this.http
+			.get<OrgStructure>(
+				apiPaths.admin.orgStructure.getItem.replace('{id}', id as string) + `?deleted=${deleted}`,
+			)
+			.pipe(
+				map((data: OrgStructure) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					this.translateUnits(data, currentLanguage);
+					return data;
+				}),
+			);
 	}
 
 	/**
@@ -88,14 +92,14 @@ export class OrgStructureService {
 			);
 	}
 
-	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
+	getCurrentUserOrgStructures(params?: any): Observable<OrgStructureDocs> {
 		return this.http.get<OrgStructureDocs>(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
 			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.docs?.forEach((orgStructure: OrgStructure) => {
 					this.translateUnits(orgStructure, currentLanguage);
 				});
-				return data.docs;
+				return data;
 			}),
 		);
 	}

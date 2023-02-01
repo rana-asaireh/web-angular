@@ -39,6 +39,9 @@ export class MainBenefitItemFormComponent implements OnChanges {
 			key: 'name',
 			label: `settings.offer_settings.name_of_benefit_in_${this.availableLanguages[nameIndex].abbreviation}`,
 			placeholder: `settings.offer_settings.name_of_benefit_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			validation: {
+				required: true,
+			},
 		});
 	}
 }

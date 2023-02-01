@@ -14,18 +14,22 @@
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-					<button
-						(click)="editEmployee.emit(employee)"
-						class="btn btn-edit p-0 primary-border"
+					<hyr-button
 						*ngIf="!employee.deleted"
+						class="btn-mr"
+						(clicked)="editEmployee.emit(employee)"
+						classes="btn-sm btn-edit p-0 primary-border"
+						icon="create"
+						font="p-2 fs-16 text-primary"
 					>
-						<span class="p-2 material-icons fs-16 text-primary"> create </span>
-					</button>
-					<button class="btn btn-delete p-0 primary-border" (click)="deleteEmployee.emit(employee)">
-						<span class="p-2 material-icons fs-16 text-danger">
-							{{ employee.deleted ? 'restore' : 'delete' }}
-						</span>
-					</button>
+					</hyr-button>
+					<hyr-button
+						classes="btn-sm btn-delete p-0 primary-border"
+						(clicked)="deleteEmployee.emit(employee)"
+						[icon]="employee.deleted ? 'restore' : 'delete'"
+						font="p-2 fs-16 text-danger"
+					>
+					</hyr-button>
 				</div>
 			</div>
 		</div>

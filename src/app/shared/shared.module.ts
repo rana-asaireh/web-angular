@@ -104,6 +104,7 @@ import { UpdateJoiningDateComponent } from './components/update-joining-date/upd
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 import { HelpPanelComponent } from './components/help-panel/help-panel.component';
+import { FocusRemoverDirective } from './directives/focus-remover.directive';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -192,6 +193,7 @@ const components = [
 	InfoCardComponent,
 	DashboardModalComponent,
 	UpdateJoiningDateComponent,
+	FocusRemoverDirective,
 	HelpPanelComponent,
 ];
 

@@ -1,0 +1,74 @@
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+
+@Component({
+	selector: 'hyr-microsoft-settings',
+	templateUrl: './microsoft-settings.component.html',
+	styleUrls: ['./microsoft-settings.component.scss'],
+})
+export class MicrosoftSettingsComponent implements OnChanges {
+	@Input() formGroup!: FormGroup;
+	@Input() websiteSettings!: WebsiteSettings;
+
+	microsoftEnabled: DynamicInput = {
+		key: 'microsoft_enabled',
+		label: 'technical_settings.microsoft.enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+
+	microsoftApiLink: DynamicInput = {
+		key: 'microsoft_api_link',
+		label: 'technical_settings.microsoft.api_link',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+
+	microsoftClientId: DynamicInput = {
+		key: 'microsoft_client_id',
+		label: 'technical_settings.microsoft.client_id',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+
+	microsoftScope: DynamicInput = {
+		key: 'microsoft_scope',
+		label: 'technical_settings.microsoft.scope',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.websiteSettings?.currentValue) {
+			this.microsoftEnabledChanged(!!this.websiteSettings?.microsoft_settings?.enabled);
+		}
+	}
+
+	microsoftEnabledChanged(value: boolean): void {
+		if (value) {
+			this.formGroup.controls[this.microsoftApiLink.key].enable();
+			this.formGroup.controls[this.microsoftScope.key].enable();
+			this.formGroup.controls[this.microsoftClientId.key].enable();
+		} else {
+			this.formGroup.controls[this.microsoftApiLink.key].disable();
+			this.formGroup.controls[this.microsoftScope.key].disable();
+			this.formGroup.controls[this.microsoftClientId.key].disable();
+		}
+	}
+}

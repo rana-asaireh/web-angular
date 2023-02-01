@@ -1,5 +1,6 @@
 {
     "validation": {
+        "session_interrupted": "Session interrupted, please login again",
         "should_be_at_least" : "should be at least",
         "should_be_a_valid_email" : "Should be a valid email",
         "validation_error": "Validation Error",

@@ -1159,6 +1159,10 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "checklist_with_upload": "Checklist with upload",
+        "profile_approval": "Profile approval",
+        "offer_cycle": "Offer cycle",
+        "assessment": "Assessment",
         "candidate_approve_tooltip": "Available when the document is available for job seeker only",
         "officers": "Officers",
         "onboarding_officer": "Onboarding officer",
@@ -1178,7 +1182,7 @@
         "normal_stage": "Normal stage",
         "final_stage": "Final stage",
         "with_routing_doc": "With Routing Doc",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "drag_hint": "Make Order Using Click Hold And Move",
         "add_new_category": "Add New Category",
         "Project location": "Project location",
         "project_locations": "Project location",

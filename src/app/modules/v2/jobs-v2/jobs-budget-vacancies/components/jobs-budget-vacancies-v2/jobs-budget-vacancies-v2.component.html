@@ -17,6 +17,7 @@
 						*ngIf="userOrgStructures"
 						[input]="orgStructDropdown"
 						[form]="form"
+						(dropdownScrolledToEnd)="loadOrganizationStructures(CURRENT_PAGE, true)"
 						(dropdownChanged)="orgStructureChange($event)"
 					>
 					</hyr-form-input>
