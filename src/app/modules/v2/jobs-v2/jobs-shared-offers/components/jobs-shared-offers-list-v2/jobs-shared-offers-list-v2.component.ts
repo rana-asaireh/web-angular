@@ -26,7 +26,7 @@ export class jobsSharedOffersListV2Component implements OnInit {
 	isSuperAdmin = false;
 	OfferStatus = SHARED_ITEM_STATUS;
 	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter' };
+	offcanvasSchema = { title: 'others.side_filter_new' };
 	jobsSharedOffersSchema = jobsSharedOffersSchema;
 	constructor(
 		private applicationDetailService: ApplicationDetailService,

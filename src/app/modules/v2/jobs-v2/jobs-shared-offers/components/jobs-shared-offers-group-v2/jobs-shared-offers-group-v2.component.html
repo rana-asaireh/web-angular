@@ -8,7 +8,7 @@
 			<div class="text-color">
 				<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
 				<span>
-					{{ sharedOffers.data[0]?.job_post?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
+					{{ sharedOffers.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
 				</span>
 			</div>
 		</div>

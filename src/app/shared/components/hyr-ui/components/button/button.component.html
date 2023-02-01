@@ -20,7 +20,7 @@
 		size="spinner-xs"
 	></hyr-primary-spinner>
 	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="isIconBold"></i>
-	<span *ngIf="label" [ngClass]="[isFontBold ? 'font-weight-bold' : '']">
+	<span *ngIf="label">
 		<span [ngClass]="hideLabelOn" [class.ml-1]="icon">{{ label | translate }}</span>
 	</span>
 </button>

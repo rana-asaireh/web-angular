@@ -41,6 +41,7 @@ export interface SharedOffersModels extends PaginatedResponse {
 }
 export interface JobOffers {
 	job_post_number: number;
+	publishing_date: Date;
 	count: number;
 	data: SharedOffersModel[];
 	_id: string;
