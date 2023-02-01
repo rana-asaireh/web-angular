@@ -35,7 +35,7 @@
         "yes": "yes",
         "ok": "ok",
         "cancel": "cancel",
-        "add": "add",
+        "add": "Add",
         "create": "Create",
         "close": "Close",
         "shared.pagination.first": "first",
@@ -129,6 +129,7 @@
         "pending":"Pending",
         "candidate_search_no_found_message":"We couldn’t find what you’re looking for",
         "change":"Change",
+        "add_new": "Add New",
         "enter":"Enter"
 
     }

@@ -22,6 +22,7 @@ export class SearchInputComponent implements OnChanges {
 		options: [],
 		config: {
 			textInputSize: 'form-control-lg',
+			hideTopLabel: true,
 		},
 	};
 	searchInputFormGroup = new FormGroup({
@@ -31,7 +32,6 @@ export class SearchInputComponent implements OnChanges {
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
-	@Input() isHandleSelectedTags = false;
 	@Input() value = '';
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
