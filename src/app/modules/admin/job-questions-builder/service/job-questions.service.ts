@@ -19,10 +19,11 @@ export class JobQuestionsService {
 	getAll(
 		page: number = 1,
 		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
+		limit: number = 12,
 	): Observable<JobQuestions> {
 		return this.http
 			.get(
-				`${apiPaths.admin.jobQuestions.getAll}?status=${searchQuery.filter}&name=${searchQuery.query}&page=${page}`,
+				`${apiPaths.admin.jobQuestions.getAll}?status=${searchQuery.filter}&name=${searchQuery.query}&page=${page}&limit=${limit}`,
 			)
 			.pipe(
 				map((data: any) => {

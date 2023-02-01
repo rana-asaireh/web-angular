@@ -121,6 +121,8 @@
         "pending":"في الانتظار",
         "candidate_search_no_found_message":"لم نستطع العثور عن الذي تبحث عنه",
         "change":"تغيير الصورة",
+         "add_new": "أضف جديد"
+,
         "enter":"أدخل",
         "comma":"،"
     }

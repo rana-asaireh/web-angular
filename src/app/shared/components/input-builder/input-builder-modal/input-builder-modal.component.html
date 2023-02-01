@@ -1,20 +1,18 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitInput()">
 	<ng-template #itemTemplate>
-		<div class="px-3">
-			<hyr-input-builder-form
-				[formGroup]="formGroup"
-				[inputData]="inputData"
-				[isInputRequired]="isInputRequired"
-				[hideMainFields]="hideMainFields"
-				[availableInputTypes]="availableInputTypes"
-				[formFields]="formFields"
-				[showValidations]="showValidations"
-				[showFilterConfig]="showFilterConfig"
-				[showDependency]="showDependency"
-				[showWithComment]="showWithComment"
-				[showWithBar]="showWithBar"
-				[disableOnEdit]="disableOnEdit"
-			></hyr-input-builder-form>
-		</div>
+		<hyr-input-builder-form
+			[formGroup]="formGroup"
+			[inputData]="inputData"
+			[isInputRequired]="isInputRequired"
+			[hideMainFields]="hideMainFields"
+			[availableInputTypes]="availableInputTypes"
+			[formFields]="formFields"
+			[showValidations]="showValidations"
+			[showFilterConfig]="showFilterConfig"
+			[showDependency]="showDependency"
+			[showWithComment]="showWithComment"
+			[showWithBar]="showWithBar"
+			[disableOnEdit]="disableOnEdit"
+		></hyr-input-builder-form>
 	</ng-template>
 </hyr-modal-wrapper>

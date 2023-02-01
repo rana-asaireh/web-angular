@@ -30,8 +30,11 @@
 		wraperClasses="min-vh-100"
 		secondaryLabel="others.candidate_search_no_found_message"
 		><ng-template #customTemplate>
-			<div class="bg-white p-5 rounded-circle mb-3">
-				<img src="/assets/svg/no-found.svg" alt="others.candidate_search_no_found_message" />
+			<div>
+				<img
+					src="/assets/svg/no-found-result/candidate-page.svg"
+					alt="{{ 'others.candidate_search_no_found_message' | translate }}"
+				/>
 			</div>
 		</ng-template>
 	</hyr-no-results-found>

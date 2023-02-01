@@ -33,11 +33,7 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() disableOnEdit = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-	modalSchema: ModalWrapper = {
-		title: this.action === 'create' ? 'settings.form_builder.add_new_input' : 'settings.form_builder.update_input',
-		submitLabel: this.action === 'create' ? 'others.add' : 'others.update',
-	};
-
+	modalSchema!: ModalWrapper;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private inputBuilderService: InputBuilderService,
@@ -49,6 +45,12 @@ export class InputBuilderModalComponent implements OnInit {
 		if (this.inputData && this.inputData.label) {
 			this.action = 'update';
 		}
+
+		this.modalSchema = {
+			title:
+				this.action === 'create' ? 'settings.form_builder.add_new_input' : 'settings.form_builder.update_input',
+			submitLabel: this.action === 'create' ? 'others.add' : 'others.update',
+		};
 	}
 
 	submitInput(): void {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
@@ -18,6 +18,7 @@ export class CheckboxComponent implements OnChanges {
 	imageLoadError = false;
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
+	uniqueKey = '';
 	encodeURIComponent = encodeURIComponent;
 
 	constructor() {
@@ -34,7 +35,7 @@ export class CheckboxComponent implements OnChanges {
 		};
 	}
 
-	ngOnChanges(): void {
+	ngOnChanges(change: SimpleChanges): void {
 		// preselect checkboxes for related checkboxes
 		if (this.input.config?.checkedValues) {
 			this.selectedCheckboxes = [...this.input.config?.checkedValues];
@@ -45,6 +46,9 @@ export class CheckboxComponent implements OnChanges {
 			this.selectedCheckboxes.forEach(selectedCheckbox => {
 				checkBoxesArray.push(new FormControl(selectedCheckbox));
 			});
+		}
+		if (change.input.currentValue && this.input.key) {
+			this.uniqueKey = this.generateUniqueKey(this.input.key);
 		}
 	}
 
@@ -76,7 +80,7 @@ export class CheckboxComponent implements OnChanges {
 
 		this.inputChanged(e.target.value);
 	}
-	generateUniqueId(key: string): string {
-		return key + new Date();
+	generateUniqueKey(key: string): string {
+		return key + Math.random();
 	}
 }

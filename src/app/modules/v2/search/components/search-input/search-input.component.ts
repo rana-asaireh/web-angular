@@ -20,7 +20,9 @@ export class SearchInputComponent implements OnChanges {
 		validation: {},
 		type: '',
 		options: [],
-		config: {},
+		config: {
+			hideTopLabel: true,
+		},
 	};
 	searchInputFormGroup = new FormGroup({
 		term: new FormControl(''),
@@ -29,7 +31,6 @@ export class SearchInputComponent implements OnChanges {
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
-	@Input() isHandleSelectedTags = false;
 	@Input() value = '';
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
