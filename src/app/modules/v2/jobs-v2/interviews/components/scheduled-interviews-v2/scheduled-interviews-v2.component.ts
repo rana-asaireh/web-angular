@@ -52,11 +52,11 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		});
 	}
 
-	loadInterviews(page: number = 1): void {
+	loadInterviews(): void {
 		this.talentAcquisitionService
 			.getInterviews({
 				...this.route.snapshot.queryParams,
-				page,
+				page: this.paginationService.pagination.page,
 				approved: true,
 				active_interview: 'active',
 			})
@@ -74,7 +74,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.paginationService.pagination.page);
+		this.loadInterviews();
 	}
 
 	changePage(event: number): void {
