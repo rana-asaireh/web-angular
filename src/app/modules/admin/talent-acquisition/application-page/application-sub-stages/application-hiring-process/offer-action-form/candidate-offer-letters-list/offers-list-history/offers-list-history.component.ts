@@ -41,10 +41,7 @@ export class OffersListHistoryComponent implements OnInit {
 
 	previewOffer(fileName: any): void {
 		if (fileName && fileName.offer_file) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName.offer_file)),
-				fileName.offer_file,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName.offer_file)));
 		}
 	}
 

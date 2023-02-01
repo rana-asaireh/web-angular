@@ -93,6 +93,7 @@
         "hour/s": "Hour/s",
         "day/s": "Day/s",
         "month/s": "Month/s",
+        "year/s": "Year/s",
         "enabled": "Enabled",
         "start_from_value": "Start From Value",
         "will_start": "Will Start",
@@ -251,7 +252,8 @@
         "rejection_reasons": "Rejection Reasons",
         "hospitals": "Hospitals",
         "email": "Email",
-        "contract_types":"Contract Types"
+        "contract_types":"Contract Types",
+        "contract_periods":"Contract Periods"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -709,7 +711,9 @@
         "contractType_delete":"Contract Types Delete",
         "jobPost_shared_applicants_view_evaluation_form":"Shared Applications - Show Evaluation Form",
         "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
-        "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents"
+        "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents",
+        "auditLog_list": "Audit Log - List",
+        "auditLog": "Audit Log"
     },
     "evaluation_form": {
         "skip" : "Skip",
@@ -923,6 +927,16 @@
         "organization_settings": "Organization Settings"
     },
     "offer_settings": {
+        "only_ar" : " فقط لا غير",
+        "only_en" : " only and nothing else",
+        "monthly_en": "Monthly",
+        "yearly_en": "Yearly",
+        "monthly_ar": "شهريا",
+        "yearly_ar": "سنويا",
+        "monthly_in_words_en" : "Monthly In Words",
+        "yearly_in_words_en" : "Yearly In Words",
+        "monthly_in_words_ar" : "شهريا بالكلمات",
+        "yearly_in_words_ar" : "سنويا بالكلمات",
         "benefit_languages": "Offer Languages",
         "offer_settings": "Offer Settings",
         "routing_docs": "Routing Docs",
@@ -1144,6 +1158,10 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "checklist_with_upload": "Checklist with upload",
+        "profile_approval": "Profile approval",
+        "offer_cycle": "Offer cycle",
+        "assessment": "Assessment",
         "candidate_approve_tooltip": "Available when the document is available for job seeker only",
         "officers": "Officers",
         "onboarding_officer": "Onboarding officer",
@@ -1163,7 +1181,7 @@
         "normal_stage": "Normal stage",
         "final_stage": "Final stage",
         "with_routing_doc": "With Routing Doc",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "drag_hint": "Make Order Using Click Hold And Move",
         "add_new_category": "Add New Category",
         "Project location": "Project location",
         "project_locations": "Project location",

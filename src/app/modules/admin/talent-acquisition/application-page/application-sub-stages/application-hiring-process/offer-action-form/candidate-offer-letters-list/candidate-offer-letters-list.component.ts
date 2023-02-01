@@ -5,15 +5,13 @@ import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { Stage } from '@shared/models/stages.model';
 import { apiPaths } from '@shared/api-paths';
-import { FilesService } from '@shared/services/files.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 
@@ -43,7 +41,6 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	constructor(
 		public modalService: NgbModal,
-		private filesService: FilesService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
@@ -75,10 +72,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)),
-				this.activeOffer.offer_file,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)));
 		}
 	}
 
@@ -93,11 +87,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	// TODO:: hide when routing doc disabled
 	previewRoutingDoc(): void {
 		if (this.activeOffer.routing_doc_file) {
-			this.filesService.getFile(this.activeOffer.routing_doc_file).subscribe(res => {
-				if (this.activeOffer.routing_doc_file) {
-					downloadFileUsingBlob(this.activeOffer.routing_doc_file, res);
-				}
-			});
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.routing_doc_file)),
+			);
 		}
 	}
 
@@ -134,6 +126,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 			!this.activeOffer ||
 			this.activeOffer.approved_by_approvers === 0 ||
 			this.activeOffer.approved_by_jobseeker.approved === 0 ||
+			(this.activeOffer.shared_with_approvers &&
+				!this.activeOffer.shared_with_candidate &&
+				this.activeOffer.approved_by_approvers === 1 &&
+				!this.activeOffer?.approvers?.length) ||
 			(!this.activeOffer.shared_with_approvers && !this.activeOffer.shared_with_candidate)
 		);
 	}
@@ -151,12 +147,12 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	canShareOfferToCandidate(): boolean {
 		return (
 			(!this.activeOffer.approvers_first &&
-				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING &&
+				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&
 				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
 				this.activeOffer.shared_with_approvers === true &&
 				this.activeOffer.approved_by_approvers === 1 &&
-				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING)
+				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING)
 		);
 	}
 

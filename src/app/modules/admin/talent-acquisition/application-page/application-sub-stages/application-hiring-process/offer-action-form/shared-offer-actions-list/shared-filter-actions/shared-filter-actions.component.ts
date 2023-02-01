@@ -1,8 +1,11 @@
-import { Component, OnInit, EventEmitter, Output, Input } from '@angular/core';
+import { Component, OnInit, EventEmitter, Output, Input, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { OFFER_STATUS } from '@shared/constants/general';
+import { ActivatedRoute } from '@angular/router';
+import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
@@ -10,12 +13,12 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 	templateUrl: './shared-filter-actions.component.html',
 	styleUrls: ['./shared-filter-actions.component.scss'],
 })
-export class SharedFilterActionsComponent implements OnInit {
+export class SharedFilterActionsComponent implements OnInit, AfterViewInit {
 	@Output() queryChanges = new EventEmitter();
 	@Output() resetFilter = new EventEmitter();
 	@Input() isSharedProfile = false;
 	formGroup = new FormGroup({});
-	OfferStatus = OFFER_STATUS;
+	OfferStatus = SHARED_ITEM_STATUS;
 	dateFrom: DynamicInput = {
 		key: 'date_from',
 		type: INPUT_BUILDER_TYPES.DATE,
@@ -52,15 +55,38 @@ export class SharedFilterActionsComponent implements OnInit {
 			translationsPrefix: 'talent_acquisition',
 		},
 	};
-	constructor(private jobListService: JobPostListService) {}
+	constructor(
+		private jobListService: JobPostListService,
+		private route: ActivatedRoute,
+		private filtersV2Service: FiltersV2Service,
+	) {}
 
 	ngOnInit(): void {
 		this.jobTitleList();
-		this.status.answer = [this.OfferStatus.PENDING + ''];
+	}
+
+	ngAfterViewInit(): void {
+		this.route.queryParams.subscribe(param => {
+			if (this.formGroup.controls) {
+				this.formGroup.controls.status.patchValue(
+					param?.status ? param?.status : this.OfferStatus.PENDING + '',
+				);
+				if (this.jobTitle) {
+					this.formGroup.controls.job_title.patchValue(param?.job_title ? param?.job_title : '');
+				}
+				this.formGroup.controls.date_from.patchValue(
+					param?.date_from ? generateDateObject(param?.date_from) : '',
+				);
+				this.formGroup.controls.date_to.patchValue(param?.date_to ? generateDateObject(param?.date_to) : '');
+			}
+		});
 	}
 
 	changeQuery(event: any): void {
-		this.queryChanges.emit(event);
+		this.filtersV2Service.submitSearch({
+			key: event.input.key,
+			value: event?.event?.id || yearMonthDay(event?.event?.date),
+		});
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
@@ -80,12 +106,11 @@ export class SharedFilterActionsComponent implements OnInit {
 	}
 
 	resetForm(): void {
-		this.formGroup.reset();
-		this.formGroup.patchValue({ status: 'Pending' });
-		this.resetFilter.emit();
+		this.filtersV2Service.resetFilters(this.formGroup);
 	}
 
 	initJobTitles(data: { docs: { title: string }[] }): void {
+		const selectedTitle = this.route.snapshot.queryParams?.job_title || '';
 		if (data.docs.length) {
 			this.jobTitle = {
 				key: 'job_title',
@@ -97,6 +122,7 @@ export class SharedFilterActionsComponent implements OnInit {
 						option: option.title,
 					};
 				}),
+				answer: [selectedTitle],
 			};
 		}
 	}

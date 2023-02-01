@@ -23,8 +23,8 @@ export interface SurveyLayoutResponse extends PaginatedResponse {
 export interface SurveyLayoutGetModel extends SurveyLayout {
 	_id: string;
 	deleted: boolean;
-	createdAt: Date;
-	updatedAt: Date;
+	created_at: Date;
+	updated_at: Date;
 	__v: number;
 }
 

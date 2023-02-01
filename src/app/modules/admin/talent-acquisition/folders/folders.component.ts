@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,6 +13,8 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FolderModalComponent } from '../candidate-search/folder-modal/folder-modal.component';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-folders',
@@ -32,10 +34,10 @@ export class FoldersComponent implements OnInit {
 		placeholder: '',
 		validation: { required: true },
 	});
-	@ViewChild('createNewFolderModal') createNewFolderModal: any;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	searchQuery = { status: FilterStatusOptions.ACTIVE, term: '' };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -51,6 +53,11 @@ export class FoldersComponent implements OnInit {
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams.filter || FilterStatusOptions.ACTIVE,
+				term: queryParams?.query || '',
+			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getFolders();
 		});
@@ -64,87 +71,101 @@ export class FoldersComponent implements OnInit {
 	}
 
 	getFolders(): void {
-		this.talentAcquisitionService.getFolders(this.paginationService.pagination).subscribe(data => {
-			this.folderList = data;
-			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
-		});
+		this.talentAcquisitionService
+			.getFolders(
+				{ page: this.paginationService.pagination.page, limit: this.paginationService.pagination.pageSize },
+				this.searchQuery,
+			)
+			.subscribe(data => {
+				this.folderList = data;
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
+				);
+			});
 	}
 
 	deleteFolder(folder: Folder): void {
 		const modalReference = this.modalService.open(ModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
+			ariaLabelledBy: folder.deleted ? 'restore-folder' : 'delete-folder',
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			'talent_acquisition.delete_folder_confirmation_title',
+			folder.deleted
+				? 'talent_acquisition.restore_folder_confirmation_title'
+				: 'talent_acquisition.delete_folder_confirmation_title',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.delete_folder_confirmation_body',
+			folder.deleted
+				? 'talent_acquisition.restore_folder_confirmation_body'
+				: 'talent_acquisition.delete_folder_confirmation_body',
 		);
 		modalReference.result
 			.then(() => {
-				this.talentAcquisitionService.deleteFolder(folder._id).subscribe(() => {
+				this.talentAcquisitionService.deleteFolder(folder._id, folder.deleted).subscribe(() => {
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.folder_deleted_successfully'),
+						this.translateService.instant(
+							folder.deleted
+								? 'talent_acquisition.folder_restored_successfully'
+								: 'talent_acquisition.folder_deleted_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.getFolders(); // reload folders after deletion
+					// load data from the previous page if the deleted element was the last one in the current page
+					if (
+						this.paginationService.pagination.page > 1 &&
+						this.paginationService.pagination.collectionSize ===
+							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
+								(this.paginationService.pagination.pageSize - 1)
+					) {
+						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
+					}
+					this.getFolders();
 				});
 			})
 			.catch(() => {});
 	}
 
-	renameFolder(folder: Folder): void {
-		this.selectedFolderId = '';
-		this.editFolder = true;
-		this.form.controls.folderName.setValue(folder.name);
-		this.folderToEditId = folder._id;
-		this.openCreateNewFolder();
-	}
-
-	openCreateNewFolder(): void {
-		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
-	}
-
-	onSubmitNewFolder(): void {
-		if (this.editFolder) {
-			this.updateFolder({ folderId: this.folderToEditId, name: this.form.get('folderName')?.value });
-			this.folderToEditId = '';
-			this.editFolder = false;
+	createUpdateFolder(folder?: Folder) {
+		const modalReference = this.modalService.open(FolderModalComponent);
+		if (!folder) {
+			modalReference.result.then(
+				result => {
+					this.talentAcquisitionService.createFolder(result).subscribe(() => {
+						this.getFolders();
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.folder_added_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+					});
+				},
+				() => {},
+			);
 		} else {
-			this.createFolder({ name: this.form.get('folderName')?.value });
+			modalReference.componentInstance.folder = folder;
+			modalReference.result.then(
+				result => {
+					this.talentAcquisitionService.updateFolder(result._id, result.name).subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.folder_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.getFolders();
+					});
+				},
+				() => {},
+			);
 		}
-		this.closeCreateNewFolderPopup();
-	}
-
-	createFolder(folder: { name: string }): void {
-		this.talentAcquisitionService.createFolder(folder).subscribe(() => {
-			this.getFolders();
-			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-		});
-	}
-
-	updateFolder(folder: { folderId: string; name: string }): void {
-		this.talentAcquisitionService.updateFolder(folder.folderId, folder.name).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.getFolders();
-		});
-	}
-
-	closeCreateNewFolderPopup(): void {
-		this.form.controls.folderName.setValue('');
-		this.form.controls.folderName.markAsPristine();
-		this.form.controls.folderName.markAsUntouched();
-		this.createNewFolderModalReference?.dismiss();
 	}
 
 	changePage(event: any): void {

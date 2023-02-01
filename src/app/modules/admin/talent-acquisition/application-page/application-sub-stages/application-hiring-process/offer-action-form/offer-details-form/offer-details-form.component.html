@@ -229,7 +229,7 @@
 					#benefitsEditor
 					class="p-4 primary-border primary-radius benefits-area"
 					contenteditable
-					[innerHTML]="benefits.value"
+					[innerHTML]="benefits.value | safeHtml"
 				></div>
 			</div>
 		</div>

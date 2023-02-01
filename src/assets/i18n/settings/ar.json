@@ -84,6 +84,7 @@
         "hour/s": "ساعة",
         "day/s": "يوم",
         "month/s": "شهر",
+        "year/s": "سنة",
         "enabled": "فعال",
         "start_from_value": "وقت البدء",
         "will_start": "سوف يبدأ",
@@ -242,7 +243,8 @@
         "rejection_reasons": "أسباب الرفض",
         "hospitals": "المستشفيات",
         "email": "الإيميل",
-        "contract_types": "نوع العقود"
+        "contract_types": "نوع العقود",
+        "contract_periods":"مدة العقود"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -696,7 +698,9 @@
         "contractType_delete": " حذف نوع العقود",
         "jobPost_shared_applicants_view_evaluation_form": "تطبيقات مشتركة - عرض استمارة التقييم",
         "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
-        "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة"
+        "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
+        "auditLog_list": "عرض سجل التعديلات",
+        "auditLog": "سجل التعديلات"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -908,6 +912,16 @@
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل"
         },
         "offer_settings": {
+            "only_ar" : " فقط لا غير",
+            "only_en" : " only and nothing else",
+            "monthly_en": "Monthly",
+            "yearly_en": "Yearly",
+            "monthly_ar": "شهريا",
+            "yearly_ar": "سنويا",
+            "monthly_in_words_en" : "Monthly In Words",
+            "yearly_in_words_en" : "Yearly In Words",
+            "monthly_in_words_ar" : "شهريا بالكلمات",
+            "yearly_in_words_ar" : "سنويا بالكلمات",
             "benefit_languages": "لغات العرض",
             "offer_type": "صيغة العرض",
             "offer_letter_document": "ملف العرض (docx)",
@@ -1108,6 +1122,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
             "officers": "اخصائيو التهيئة",
@@ -1128,7 +1143,7 @@
             "normal_stage": "المرحلة العادية",
             "final_stage": "المرحلة الأخيرة",
             "with_routing_doc": "مع وثيقة التوجيه",
-            "drag_tip": "قم بإجراء الطلب باستخدام انقر فوق Hold And Move",
+            "drag_hint": "قم بإجراء الطلب باستخدام انقر فوق (اضغط وحرك)",
             "add_new_category": "إضافة فئة جديدة",
             "Project location": "موقع المشروع",
             "project_locations": "موقع المشروع",

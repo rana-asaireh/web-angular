@@ -67,8 +67,9 @@ export class StageFormComponent implements OnInit {
 	});
 	associatedAction: InputBase<string> = new Dropdown({
 		key: 'action',
-		label: 'settings.stages_builder.associated_action',
+		label: 'associated_action',
 		options: [],
+		config: { translationsPrefix: 'settings.stages_builder' },
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
@@ -243,6 +244,7 @@ export class StageFormComponent implements OnInit {
 				};
 			}),
 		);
+		console.log(this.associatedAction);
 	}
 
 	translateField(item: StageAction): string {
@@ -304,8 +306,11 @@ export class StageFormComponent implements OnInit {
 		if (this.form?.valid) {
 			const payload = {
 				stage: {
-					name: this.form.value.name,
-					translations: { EN: { name: this.form.value.name }, AR: { name: this.form.value.translationName } },
+					name: this.form.value.name.trim(),
+					translations: {
+						EN: { name: this.form.value.name.trim() },
+						AR: { name: this.form.value.translationName.trim() },
+					},
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: false,
@@ -346,8 +351,11 @@ export class StageFormComponent implements OnInit {
 		if (this.form?.valid) {
 			const payload = {
 				stage: {
-					name: this.form.value.name,
-					translations: { EN: { name: this.form.value.name }, AR: { name: this.form.value.translationName } },
+					name: this.form.value.name.trim(),
+					translations: {
+						EN: { name: this.form.value.name.trim() },
+						AR: { name: this.form.value.translationName.trim() },
+					},
 					skippable: !!this.form.value.skippable,
 					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: false,

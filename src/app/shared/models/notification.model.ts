@@ -3,5 +3,5 @@ export interface Notification {
 	notification_title: string;
 	notification_content: string;
 	seen: boolean;
-	createdAt: Date;
+	created_at: Date;
 }
