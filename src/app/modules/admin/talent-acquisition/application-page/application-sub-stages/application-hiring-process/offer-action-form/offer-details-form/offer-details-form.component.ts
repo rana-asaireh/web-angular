@@ -371,6 +371,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				const filterControl = filterQuery.control;
 				const filterControlValidation = filterControl.valid;
 				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
+					this.isGenerateNewOfferDisabled = true;
 					const isSalaryOutOfRange = this.isOutOfRange(
 						filterControl.value,
 						this.salaryScale.from,
@@ -380,12 +381,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					isSalaryOutOfRange
 						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
 						: this.calculateBenefits(filterQuery);
-					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
 					}
-					this.isGenerateNewOfferDisabled = !filterControlValidation;
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
@@ -410,6 +409,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// and to make replacement button disabled before benefit modal is open
+				this.isGenerateNewOfferDisabled = !event.control.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;

@@ -35,6 +35,9 @@ import {
 } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { UsersEmailsData } from '@shared/models/system-users.model';
+import { User } from '@shared/models/user.model';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -331,6 +334,61 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	limitedSessions: DynamicInput = {
+		key: 'limited_sessions',
+		label: 'technical_settings.limited_sessions',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	passwordLifeTime: DynamicInput = {
+		key: 'password_life_time',
+		label: 'technical_settings.password_life_time',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+		},
+	};
+	passwordLifeTimeExceptedUsers = new Dropdown({
+		key: 'password_life_time_excluded_users',
+		label: 'technical_settings.password_life_time_excepted_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [{}],
+		},
+		options: [],
+	});
+
+	sessionsLimitationExceptedUsers = new Dropdown({
+		key: 'session_excluded_users',
+		label: 'technical_settings.session_excepted_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [{}],
+		},
+		options: [],
+	});
+
+	numberOfPasswords: DynamicInput = {
+		key: 'numberOfPasswords',
+		label: 'technical_settings.number_of_passwords',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 0,
+		},
+	};
+
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -758,6 +816,8 @@ export class SettingsFormComponent implements OnInit {
 			this.interviewTimeZone,
 			this.defaultCurrency,
 			this.canSeeAllUploadedDocuments,
+			this.passwordLifeTimeExceptedUsers,
+			this.sessionsLimitationExceptedUsers,
 		]);
 
 		combineLatest([
@@ -768,6 +828,7 @@ export class SettingsFormComponent implements OnInit {
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
+			this.loadUsersEmails(),
 		]).subscribe(
 			([
 				sectorsJobSeeker,
@@ -777,6 +838,7 @@ export class SettingsFormComponent implements OnInit {
 				visaStatusJobPost,
 				currencies,
 				currencyExchangeService,
+				usersEmailsData,
 			]) => {
 				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
 				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
@@ -796,6 +858,14 @@ export class SettingsFormComponent implements OnInit {
 				this.jobPostVisaStatus.options = populateDropDownItems((visaStatusJobPost as List).docs, 'job_post');
 				this.defaultCurrency.options = populateDropDownItems((currencies as List).docs, 'name');
 				this.assignCurrencyExchangeSettings(currencyExchangeService as ActiveService);
+				this.passwordLifeTimeExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
+				this.sessionsLimitationExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
 			},
 		);
 	}
@@ -817,6 +887,30 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
+			formValue.password_life_time_excluded_users = [
+				...this.websiteSettings.password_life_time_excluded_users.map((user: { user: User }) => {
+					if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
+						this.passwordLifeTimeExceptedUsers.options?.push({
+							id: -1,
+							key: user?.user?._id,
+							value: user?.user?.email,
+						});
+					}
+					return user?.user?._id;
+				}),
+			];
+			formValue.session_excluded_users = [
+				...this.websiteSettings.session_excluded_users.map((user: { user: User }) => {
+					if (!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)) {
+						this.sessionsLimitationExceptedUsers.options?.push({
+							id: -1,
+							key: user?.user?._id,
+							value: user?.user?.email,
+						});
+					}
+					return user?.user?._id;
+				}),
+			];
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
@@ -850,6 +944,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.add_job = websiteSettings.add_job;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.limited_sessions = websiteSettings.limited_sessions;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
 			this.performanceMeasurementEnabled = {
@@ -884,10 +979,15 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
+			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
+			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
+			formValue.numberOfPasswords = websiteSettings?.password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
 			];
+			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -899,6 +999,10 @@ export class SettingsFormComponent implements OnInit {
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
+	}
+
+	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
+		return this.technicalSettingsService.getSystemUsersEmails(term);
 	}
 
 	loadSectors(type: string, term?: string): Observable<List> {
@@ -953,6 +1057,7 @@ export class SettingsFormComponent implements OnInit {
 
 	dropdownSearched(event: any, input: InputBase): void {
 		let loadData: Observable<any> = new Observable();
+		let optionValueKey = '';
 		switch (input.key) {
 			case this.jobSeekerCountryOfResidence.key:
 				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
@@ -975,11 +1080,22 @@ export class SettingsFormComponent implements OnInit {
 			case this.defaultCurrency.key:
 				loadData = this.loadCurrencies(event.data.term);
 				break;
+			case this.passwordLifeTimeExceptedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
+			case this.sessionsLimitationExceptedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
 			default:
 				break;
 		}
 		loadData.subscribe(data => {
-			input.options = populateDropDownItems(data.docs);
+			input.options =
+				optionValueKey !== 'email'
+					? populateDropDownItems(data.docs)
+					: populateDropDownItems(data.docs, 'email');
 		});
 	}
 
@@ -1066,6 +1182,7 @@ export class SettingsFormComponent implements OnInit {
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
+				limited_sessions: this.formGroup.value.limited_sessions,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
 				show_candidate_document: this.formGroup.value.show_candidate_document,
@@ -1095,6 +1212,9 @@ export class SettingsFormComponent implements OnInit {
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
+				password_life_time: this.formGroup.value.password_life_time,
+				password_life_time_excluded_users: this.formGroup.value.password_life_time_excluded_users,
+				session_excluded_users: this.formGroup.value.session_excluded_users,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
@@ -1102,6 +1222,7 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				password_history: this.formGroup.value.numberOfPasswords,
 				microsoft_enabled: this.formGroup.value.microsoft_enabled,
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,
 				microsoft_scope: this.formGroup.value.microsoft_scope,
@@ -1133,6 +1254,30 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings?.session_excluded_users) {
+			websiteSettings?.session_excluded_users.map(user => {
+				this.sessionsLimitationExceptedUsers = this.setupCurrentOption(
+					{
+						id: -1,
+						key: user?.user?._id,
+						value: user?.user?.email,
+					},
+					this.sessionsLimitationExceptedUsers,
+				) as any;
+			});
+		}
+		if (websiteSettings?.password_life_time_excluded_users) {
+			websiteSettings?.password_life_time_excluded_users.map(user => {
+				this.passwordLifeTimeExceptedUsers = this.setupCurrentOption(
+					{
+						id: -1,
+						key: user?.user?._id,
+						value: user?.user?.email,
+					},
+					this.passwordLifeTimeExceptedUsers,
+				) as any;
+			});
+		}
 		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
 			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
 				{
