@@ -87,7 +87,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		const removeApi = '';
 		return this.http.post(removeApi, { id });
 	}
-	
+
 	public blobToFile = (blob: Blob, fileName: string): File => {
 		const b: any = blob;
 		//A Blob() is almost a File() - it's just missing the two properties below which we will add

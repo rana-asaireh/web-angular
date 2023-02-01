@@ -36,7 +36,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	questionsList: DynamicInput[] = [];
 	action = 'create';
 	questionGroupId = '';
-
+	isSubmiting = false;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private jobQuestionsService: JobQuestionsService,
@@ -139,6 +139,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	}
 
 	submitQuestionsGroup(): void {
+		this.isSubmiting = true;
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.action === 'create') {
@@ -152,6 +153,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 						},
 					);
 					setTimeout(() => {
+						this.isSubmiting = false;
 						this.router.navigate(['/admin/job-question-builder']);
 					}, REDIRECT_AFTER_TIME);
 				});
@@ -169,6 +171,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 						},
 					);
 					setTimeout(() => {
+						this.isSubmiting = false;
 						this.router.navigate(['/admin/job-question-builder']);
 					}, REDIRECT_AFTER_TIME);
 				});
