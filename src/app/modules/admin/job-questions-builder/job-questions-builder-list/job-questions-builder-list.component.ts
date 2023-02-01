@@ -11,6 +11,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -112,5 +113,11 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

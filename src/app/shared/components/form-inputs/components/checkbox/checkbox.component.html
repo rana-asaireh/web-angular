@@ -9,7 +9,7 @@
 				[disabled]="input.config?.isDisabled || form.disabled"
 				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
 				class="custom-control-input"
-				[id]="input['key']"
+				[id]="uniqueKey"
 				[value]="input['value']"
 				[checked]="!!input['value']"
 				(change)="inputChanged()"
@@ -18,7 +18,7 @@
 			<label
 				class="custom-control-label fs-16"
 				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
-				[for]="input['key']"
+				[for]="uniqueKey"
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
 			</label>

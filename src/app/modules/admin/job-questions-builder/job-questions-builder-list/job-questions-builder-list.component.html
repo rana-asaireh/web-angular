@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" [canShowReset]="false" class="mb-2">
+	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" class="mb-2" (resetSearch)="reset($event)">
 		<ng-template #item>
 			<div class="d-flex justify-content-md-end align-items-center align-items-md-end no-gutters">
 				<div class="pr-2 w-100">
