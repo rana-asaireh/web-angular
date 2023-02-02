@@ -346,6 +346,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enablePasswordLifeTime: DynamicInput = {
+		key: 'password_life_time_enabled',
+		label: 'technical_settings.password_life_time_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	passwordLifeTime: DynamicInput = {
 		key: 'password_life_time',
 		label: 'technical_settings.password_life_time',
@@ -353,7 +365,7 @@ export class SettingsFormComponent implements OnInit {
 		validations: {
 			isFloat: true,
 			isInteger: true,
-			min: 0,
+			min: 1,
 		},
 	};
 	passwordLifeTimeExceptedUsers = new Dropdown({
@@ -772,6 +784,7 @@ export class SettingsFormComponent implements OnInit {
 			max: 50,
 		},
 	};
+	isPasswordLifeTimeEnabled = false;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -945,6 +958,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
+			formValue.password_life_time_enabled = websiteSettings.password_life_time_enabled;
+			this.isPasswordLifeTimeEnabled = websiteSettings.password_life_time_enabled;
+			this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
 			this.performanceMeasurementEnabled = {
@@ -982,6 +998,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
+			this.enablePasswordLifeTime.answer = [websiteSettings?.password_life_time_enabled?.toString()];
 			formValue.numberOfPasswords = websiteSettings?.password_history?.toString() || 0 + '';
 			this.NationalIdLength.answer = [websiteSettings?.national_id_length?.toString()];
 			this.numberOfDecimalsDigitsForBenefits.answer = [
@@ -1183,6 +1200,7 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				limited_sessions: this.formGroup.value.limited_sessions,
+				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
 				social_media: this.socialMediaFormGroupValue,
 				online_meeting: this.meetingSetting,
 				show_candidate_document: this.formGroup.value.show_candidate_document,
@@ -1213,7 +1231,7 @@ export class SettingsFormComponent implements OnInit {
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
-				password_life_time_excluded_users: this.formGroup.value.password_life_time_excluded_users,
+				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
@@ -1236,6 +1254,19 @@ export class SettingsFormComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
+		}
+	}
+
+	enablePasswordLifeTiemInputs(event: boolean) {
+		this.isPasswordLifeTimeEnabled = event;
+		this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
+	}
+
+	switchPasswordUsersEnability(status: boolean): void {
+		if (!status) {
+			this.formGroup.controls[this.passwordLifeTimeExceptedUsers.key]?.disable();
+		} else {
+			this.formGroup.controls[this.passwordLifeTimeExceptedUsers.key]?.enable();
 		}
 	}
 
