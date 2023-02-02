@@ -23,8 +23,22 @@ export interface JobApplicationsStat {
 }
 
 export interface DelayedVacancy {
-	_id: string;
-	count: number;
+	key: string;
+	doc_count: number;
+}
+
+export interface DelayedVacanciesElastic {
+	buckets: DelayedVacancy[];
+}
+
+export interface MonthlyDataElastic {
+	buckets: MonthlyData[];
+}
+
+export interface MonthlyData {
+	key_as_string: string;
+	doc_count: number;
+	key: number;
 }
 
 export interface Total {
@@ -78,12 +92,13 @@ export interface Search {
 }
 
 export interface DashboardDataModel extends JobPostsCount, AverageNumbers, SearchKeyWords {
-	job_posting_stats?: JobPostingStat[];
-	job_applications_stats?: JobApplicationsStat[];
+	job_posting_stats?: MonthlyData[];
+	job_applications_stats?: MonthlyData[];
 	delayed_vacancies?: DelayedVacancy[];
 	job_analysis?: JobAnalysis;
 	percentages?: Percentage;
 	stage_count?: FunnelAnalytics[];
+	applicants_by_locations?: Aggregations[];
 }
 
 export interface StageCount {
@@ -94,7 +109,6 @@ export interface StageCount {
 }
 
 export interface AverageNumbers {
-	applicants_by_locations?: ApplicantsByLocation[];
 	average_applicants_per_job_post?: number | string;
 	average_application_ratio?: number | string;
 	avg_cost_per_hire?: number | string;
@@ -106,6 +120,7 @@ export interface AverageNumbers {
 
 export interface Percentage {
 	applications?: {
+		applicants_by_locations?: Aggregations[];
 		age_group: Aggregations[];
 		country: Aggregations[];
 		education: Aggregations[];
@@ -141,6 +156,21 @@ export interface JobPostsCount {
 	cancelled_job?: number;
 }
 
+export interface JobPostDataElastic extends AverageNumbers, JobPostsCount {
+	delayed_vacancies: DelayedVacancy[];
+	job_analysis: JobAnalysis;
+	job_posting_stats: MonthlyData[];
+}
+
+export interface JobApplicationDataElastic {
+	days_to_hire: string;
+	percentage: Percentage;
+	total_number_of_transfer: number;
+	jobAnalysis: JobAnalysis;
+	jobPostCount: JobPostsCount;
+	jobPostingStats: MonthlyDataElastic;
+}
+
 export interface StagesElasticResponse {
 	stages: { current_stage: { buckets: StageAggregationBucket[] } };
 	total: number;
@@ -173,6 +203,7 @@ export interface MonthlyDashboard {
 	id: number;
 	label: string;
 	value: number;
+	percentage?: number;
 }
 
 export interface DashboardTableRow {

@@ -725,10 +725,11 @@ export const apiPaths = {
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
 		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
+		getJobPostData: `${environment.apiPath}/dashboard/job-post-data`,
+		getJobApplicationData: `${environment.apiPath}/dashboard/job-application-data`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
-		getStagesCount: `${environment.apiPath}/dashboard/stages-count`,
 		getJobDetails: `${environment.apiPath}/dashboard/job-post-details/{status}`,
 		getApplicationsDetails: `${environment.apiPath}/dashboard/job-applications-details`,
 		JobApplicationsStats: `${environment.apiPath}/dashboard/job-applications-stats`,

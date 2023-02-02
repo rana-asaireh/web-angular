@@ -55,18 +55,17 @@
 			</div>
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
-			<div *ngIf="!countriesData.length" class="p-4 bg-white primary-radius light-shadow h-100">
+			<div
+				*ngIf="analytics.applicants_by_locations === undefined"
+				class="p-4 bg-white primary-radius light-shadow h-100"
+			>
 				<hyr-skeleton-loader></hyr-skeleton-loader>
 			</div>
 			<div
-				*ngIf="countriesData.length"
+				*ngIf="analytics.applicants_by_locations !== undefined"
 				class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden"
 			>
-				<hyr-geo-map
-					*ngIf="countriesData.length"
-					[countriesData]="countriesData"
-					(mapClicked)="mapClicked($event)"
-				></hyr-geo-map>
+				<hyr-geo-map [countriesData]="countriesData" (mapClicked)="mapClicked($event)"></hyr-geo-map>
 			</div>
 		</div>
 	</div>

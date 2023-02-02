@@ -11,17 +11,19 @@ import {
 	ApplicationDetailsList,
 	AverageNumbers,
 	DashboardTableRow,
-	DelayedVacancy,
 	FunnelAnalytics,
 	JobAnalysis,
-	JobApplicationsStat,
-	JobPostingStat,
 	JobPostsCount,
 	Percentage,
 	SearchKeyWords,
-	StageCount,
 	StagesElasticResponse,
 	StageAggregationBucket,
+	DelayedVacanciesElastic,
+	DelayedVacancy,
+	MonthlyData,
+	MonthlyDataElastic,
+	JobPostDataElastic,
+	JobApplicationDataElastic,
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -126,22 +128,6 @@ export class DashboardService {
 		return queryString;
 	}
 
-	getStagesCount(params: { stage_template?: string }, query: string): Observable<StageCount[]> {
-		return this.http
-			.get<StageCount[]>(apiPaths.dashboard.getStagesCount + '?' + query, { params })
-			.pipe(
-				map((stagesCount: StageCount[]) => {
-					const currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-					stagesCount.forEach(stageCount => {
-						if (stageCount.translations?.[currentLang]?.name) {
-							stageCount.name = stageCount.translations[currentLang].name;
-						}
-					});
-					return stagesCount;
-				}),
-			);
-	}
-
 	getJobsDetails(
 		status: string,
 		params: { [key: string]: string | number },
@@ -244,13 +230,27 @@ export class DashboardService {
 			{ params },
 		);
 	}
-
-	getJobApplicationsStats(query: any): Observable<JobApplicationsStat[]> {
-		return this.http.get<JobApplicationsStat[]>(`${apiPaths.dashboard.JobApplicationsStats}?${query}`);
+	getJobPostData(query: any): Observable<JobPostDataElastic> {
+		return this.http.get<JobPostDataElastic>(`${apiPaths.dashboard.getJobPostData}?${query}`);
 	}
 
-	getJobPostingStats(query: any): Observable<JobPostingStat[]> {
-		return this.http.get<JobPostingStat[]>(`${apiPaths.dashboard.JobPostingStats}?${query}`);
+	getJobApplicationData(query: any): Observable<JobApplicationDataElastic> {
+		return this.http.get<JobApplicationDataElastic>(`${apiPaths.dashboard.getJobApplicationData}?${query}`);
+	}
+	// getJobApplicationData(query: any): Observable<MonthlyData[]> {
+	// 	return this.http.get<MonthlyDataElastic>(`${apiPaths.dashboard.getJobApplicationData}?${query}`).pipe(
+	// 		map(data => {
+	// 			return data.buckets;
+	// 		}),
+	// 	);
+	// }
+
+	getJobPostingStats(query: any): Observable<MonthlyData[]> {
+		return this.http.get<MonthlyDataElastic>(`${apiPaths.dashboard.JobPostingStats}?${query}`).pipe(
+			map(data => {
+				return data.buckets;
+			}),
+		);
 	}
 
 	getJobPostCount(query: any): Observable<JobPostsCount> {
@@ -266,7 +266,13 @@ export class DashboardService {
 	}
 
 	getDelayedVacancies(query: any): Observable<DelayedVacancy[]> {
-		return this.http.get<DelayedVacancy[]>(`${apiPaths.dashboard.DelayedVacancies}?${query}`);
+		return this.http.get<DelayedVacanciesElastic>(`${apiPaths.dashboard.DelayedVacancies}?${query}`).pipe(
+			map(data => {
+				return data.buckets.filter(delayedVacancy => {
+					delayedVacancy.doc_count;
+				});
+			}),
+		);
 	}
 
 	getAverageNumber(query: any): Observable<AverageNumbers> {

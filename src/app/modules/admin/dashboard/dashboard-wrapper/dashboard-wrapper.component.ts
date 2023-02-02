@@ -7,7 +7,7 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
 import { Subject } from 'rxjs';
-import { DashboardDataModel, MonthlyDashboard } from '@shared/models/dashboard-data.model';
+import { DashboardDataModel, MonthlyDashboard, MonthlyData } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -53,15 +53,17 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	getAdvancedFiltersData($event: any = ''): void {
 		this.searchQuery = $event;
 		this.resetAnalytics();
-		this.loadApi('jobApplicationsStats');
-		this.loadApi('jobAnalysis');
-		this.loadApi('jobPostingStats');
+		this.loadApi('getJobApplicationData');
+		this.loadApi('getJobPostData');
+		// this.loadApi('jobAnalysis');
+		// this.loadApi('jobPostingStats');
 		this.loadApi('totalKeywordSearch');
-		this.loadApi('delayedVacancies');
-		this.loadApi('averageNumber');
-		this.loadApi('jobPostCount');
-		this.loadApi('jobApplicationPercentages');
+		// this.loadApi('delayedVacancies');
+		// this.loadApi('averageNumber');
+		// this.loadApi('jobPostCount');
+		// this.loadApi('jobApplicationPercentages');
 		this.loadApi('funnelAnalytics');
+		setTimeout(() => console.log(this.analytics), 3000);
 	}
 
 	initializeJobPostingAndJobApplication() {
@@ -95,19 +97,6 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.averageCostPerHire = 'N/A';
 	}
 
-	processJobPostingData(data: any): void {
-		this.jobPosting.map((item: any) => {
-			item.value =
-				data.find((value: any) => {
-					return item.id === value._id.month;
-				})?.count || 0;
-
-			// convert the value to percentage
-			const percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
-			item.percentage = isNaN(percentage) ? 0 : percentage;
-		});
-	}
-
 	processAverageData(data: any): void {
 		this.averageApplicationRatio =
 			data.average_application_ratio && data.average_application_ratio !== 'N/A'
@@ -128,23 +117,23 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	processCountriesData(data: any): void {
-		this.countriesData = data.map((country: any) => {
-			if (country.country) {
-				return [country?.country.toLowerCase(), country.count];
+		this.countriesData = data.buckets?.map((bucket: any) => {
+			if (bucket.value?.buckets[0]?.key) {
+				return [bucket.value?.buckets[0]?.key.toLowerCase(), bucket.doc_count];
 			}
 			return [];
 		});
 	}
 
-	processJobApplicationsData(data: any): void {
-		this.jobApplications.map((item: any) => {
+	processMonthlyDashboardData(monthlyDashboard: MonthlyDashboard[], data: MonthlyData[], total: number): void {
+		monthlyDashboard.map((item: MonthlyDashboard) => {
 			item.value =
 				data.find((value: any) => {
-					return item.id === value._id.month;
-				})?.count || 0;
+					return item.id === +value.key_as_string.slice(0, 2);
+				})?.doc_count || 0;
 
 			// convert the value to percentage
-			const percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+			const percentage = (Number(item.value) / Number(total)) * 100;
 			item.percentage = isNaN(percentage) ? 0 : percentage;
 		});
 	}
@@ -251,84 +240,125 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 
 	loadApi(name: string): void {
 		const apis = {
-			jobApplicationsStats: () => {
-				this.dashboardService.getJobApplicationsStats(this.searchQuery).subscribe(data => {
-					this.analytics.job_applications_stats = data;
-					if (this.analytics.total_job_applications) {
-						this.processJobApplicationsData(this.analytics.job_applications_stats);
+			//
+			getJobPostData: () => {
+				this.dashboardService.getJobPostData(this.searchQuery).subscribe(data => {
+					this.analytics = {
+						...this.analytics,
+						...data,
+					};
+					this.processAverageData(this.analytics);
+					if (this.analytics.job_posting_stats && this.analytics.total_published_jobs) {
+						this.processMonthlyDashboardData(
+							this.jobPosting,
+							this.analytics.job_posting_stats,
+							this.analytics.total_published_jobs,
+						);
+					}
+					if (this.analytics.total_job_applications && this.analytics.job_applications_stats) {
+						this.processMonthlyDashboardData(
+							this.jobPosting,
+							this.analytics.job_applications_stats,
+							this.analytics.total_job_applications,
+						);
+					}
+					this.processRequisitionStatistics(this.analytics.job_analysis?.total);
+					this.processPublishedJobsStatistics(this.analytics.job_analysis);
+				});
+			},
+			getJobApplicationData: () => {
+				this.dashboardService.getJobApplicationData(this.searchQuery).subscribe(data => {
+					this.analytics = {
+						...this.analytics,
+						...data,
+						applicants_by_locations: data.percentage?.applications?.applicants_by_locations,
+					};
+					if (this.analytics.total_job_applications && this.analytics.job_applications_stats) {
+						this.processMonthlyDashboardData(
+							this.jobPosting,
+							this.analytics.job_applications_stats,
+							this.analytics.total_job_applications,
+						);
 					}
 				});
 			},
-			jobAnalysis: () => {
-				this.dashboardService.getJobAnalysis(this.searchQuery).subscribe(data => {
-					this.analytics.job_analysis = data;
-					if (this.analytics.total_number_of_requisitions) {
-						this.processRequisitionStatistics(this.analytics.job_analysis.total);
-					}
-					if (this.analytics.total_published_jobs) {
-						this.processPublishedJobsStatistics(this.analytics.job_analysis);
-					}
-				});
-			},
-			jobPostingStats: () => {
-				this.dashboardService.getJobPostingStats(this.searchQuery).subscribe(data => {
-					this.analytics.job_posting_stats = data;
-					if (this.analytics.total_published_jobs) {
-						this.processJobPostingData(this.analytics.job_posting_stats);
-					}
-				});
-			},
-			jobApplicationPercentages: () => {
-				this.dashboardService.getJobApplicationPercentages(this.searchQuery).subscribe(data => {
-					this.analytics.percentages = { ...this.analytics.percentages, ...data };
-				});
-			},
+			// jobAnalysis: () => {
+			// 	this.dashboardService.getJobAnalysis(this.searchQuery).subscribe(data => {
+			// 		this.analytics.job_analysis = data;
+			// 		if (this.analytics.total_number_of_requisitions) {
+			// 			this.processRequisitionStatistics(this.analytics.job_analysis.total);
+			// 		}
+			// 		if (this.analytics.total_published_jobs) {
+			// 			this.processPublishedJobsStatistics(this.analytics.job_analysis);
+			// 		}
+			// 	});
+			// },
+			// jobPostingStats: () => {
+			// 	this.dashboardService.getJobPostingStats(this.searchQuery).subscribe(data => {
+			// 		this.analytics.job_posting_stats = data;
+			// 		if (this.analytics.total_published_jobs) {
+			// 		}
+			// 	});
+			// },
+			// jobApplicationPercentages: () => {
+			// 	this.dashboardService.getJobApplicationPercentages(this.searchQuery).subscribe(data => {
+			// 		this.analytics.percentages = { ...this.analytics.percentages, ...data };
+			// 	});
+			// },
 			totalKeywordSearch: () => {
 				this.dashboardService.getTotalKeywordSearch(this.searchQuery).subscribe(data => {
 					this.analytics.search = data.search;
 				});
 			},
-			delayedVacancies: () => {
-				this.dashboardService.getDelayedVacancies(this.searchQuery).subscribe(data => {
-					this.analytics.delayed_vacancies = data;
-				});
-			},
-			averageNumber: () => {
-				this.dashboardService.getAverageNumber(this.searchQuery).subscribe(data => {
-					this.analytics.applicants_by_locations = data.applicants_by_locations;
-					this.analytics.average_applicants_per_job_post = data.average_applicants_per_job_post;
-					this.analytics.average_application_ratio = data.average_application_ratio;
-					this.analytics.avg_cost_per_hire = data.avg_cost_per_hire;
-					this.analytics.avg_views_per_job_post = data.avg_views_per_job_post;
-					this.analytics.days_to_hire = data.days_to_hire;
-					this.analytics.total_job_applications = data.total_job_applications;
-					this.analytics.total_number_of_views = data.total_number_of_views;
-					this.processCountriesData(this.analytics.applicants_by_locations);
-					if (this.analytics.job_applications_stats) {
-						this.processJobApplicationsData(this.analytics.job_applications_stats);
-					}
-					this.processAverageData(data);
-				});
-			},
-			jobPostCount: () => {
-				this.dashboardService.getJobPostCount(this.searchQuery).subscribe(data => {
-					this.analytics.total_number_of_balance = data.total_number_of_balance;
-					this.analytics.total_number_of_requisitions = data.total_number_of_requisitions;
-					this.analytics.total_number_of_sourcing = data.total_number_of_sourcing;
-					this.analytics.total_number_of_successful = data.total_number_of_successful;
-					this.analytics.total_number_of_transfer = data.total_number_of_transfer;
-					this.analytics.total_on_hold_count = data.total_on_hold_count;
-					this.analytics.total_published_jobs = data.total_published_jobs;
-					this.analytics.cancelled_job = data.cancelled_job;
-					if (this.analytics.job_posting_stats) {
-						this.processJobPostingData(this.analytics.job_posting_stats);
-					}
-					if (this.analytics.job_analysis) {
-						this.processPublishedJobsStatistics(this.analytics.job_analysis);
-						this.processRequisitionStatistics(this.analytics.job_analysis.total);
-					}
-				});
-			},
+			// delayedVacancies: () => {
+			// 	this.dashboardService.getDelayedVacancies(this.searchQuery).subscribe(data => {
+			// 		this.analytics.delayed_vacancies = data;
+			// 	});
+			// },
+			// averageNumber: () => {
+			// 	this.dashboardService.getAverageNumber(this.searchQuery).subscribe(data => {
+			// 		this.analytics.applicants_by_locations = data.applicants_by_locations;
+			// 		this.analytics.average_applicants_per_job_post = data.average_applicants_per_job_post;
+			// 		this.analytics.average_application_ratio = data.average_application_ratio;
+			// 		this.analytics.avg_cost_per_hire = data.avg_cost_per_hire;
+			// 		this.analytics.avg_views_per_job_post = data.avg_views_per_job_post;
+			// 		this.analytics.days_to_hire = data.days_to_hire;
+			// 		this.analytics.total_job_applications = data.total_job_applications;
+			// 		this.analytics.total_number_of_views = data.total_number_of_views;
+			// 		this.processCountriesData(this.analytics.applicants_by_locations);
+			// 		if (this.analytics.job_applications_stats && this.analytics.total_job_applications) {
+			// 			this.processMonthlyDashboardData(
+			// 				this.jobApplications,
+			// 				this.analytics.job_applications_stats,
+			// 				this.analytics.total_job_applications,
+			// 			);
+			// 		}
+			// 		this.processAverageData(data);
+			// 	});
+			// },
+			// jobPostCount: () => {
+			// 	this.dashboardService.getJobPostCount(this.searchQuery).subscribe(data => {
+			// 		this.analytics.total_number_of_balance = data.total_number_of_balance;
+			// 		this.analytics.total_number_of_requisitions = data.total_number_of_requisitions;
+			// 		this.analytics.total_number_of_sourcing = data.total_number_of_sourcing;
+			// 		this.analytics.total_number_of_successful = data.total_number_of_successful;
+			// 		this.analytics.total_number_of_transfer = data.total_number_of_transfer;
+			// 		this.analytics.total_on_hold_count = data.total_on_hold_count;
+			// 		this.analytics.total_published_jobs = data.total_published_jobs;
+			// 		this.analytics.cancelled_job = data.cancelled_job;
+			// 		if (this.analytics.job_posting_stats && this.analytics.total_published_jobs) {
+			// 			this.processMonthlyDashboardData(
+			// 				this.jobPosting,
+			// 				this.analytics.job_posting_stats,
+			// 				this.analytics.total_published_jobs,
+			// 			);
+			// 		}
+			// 		if (this.analytics.job_analysis) {
+			// 			this.processPublishedJobsStatistics(this.analytics.job_analysis);
+			// 			this.processRequisitionStatistics(this.analytics.job_analysis.total);
+			// 		}
+			// 	});
+			// },
 			funnelAnalytics: () => {
 				this.dashboardService.getFunnelAnalytics(this.searchQuery).subscribe(data => {
 					if (!this.analytics?.percentages) {
