@@ -95,8 +95,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	setCurrentStage(): void {
-		this.currentStageName = this.applicantData.job_post.stages_clone.find(
-			(stage: Stage) => stage?._id === this.applicantData.current_stage.stage?._id,
+		this.currentStageName = this.applicantData?.job_post?.stages_clone?.find(
+			(stage: Stage) => stage?._id === this.applicantData?.current_stage.stage?._id,
 		);
 	}
 
@@ -123,17 +123,22 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	hasActiveInterview(): boolean {
 		if (this.applicantData.interview) {
-			return this.applicantData.interview_object?.stage === this.applicantData.current_stage.stage._id;
+			return this.applicantData.interview_object?.stage === this.applicantData?.current_stage?.stage?._id;
 		}
 		return false;
 	}
 	concatenateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
-		const tags = $event?.tags?.map((tag: any) => {
-			return {
-				name: tag.label,
-			};
-		});
+		if ($event.tags.length) {
+			$event.tags = $event.tags.map((tag: any) => {
+				if (typeof tag === 'string') {
+					return { name: tag };
+				}
+				return {
+					name: tag?.label,
+				};
+			});
+		}
 
 		const oldTags = this.applicantData.jobseeker?.tags?.map((tag: Tag) => {
 			return {
@@ -141,7 +146,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			};
 		});
 
-		const newTags = tags ? [...tags] : [];
+		const newTags = $event.tags ? [...$event.tags] : [];
 		this.submitTags([...oldTags, ...newTags]);
 	}
 

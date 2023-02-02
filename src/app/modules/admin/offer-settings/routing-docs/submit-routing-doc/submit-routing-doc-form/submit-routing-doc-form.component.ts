@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -27,6 +27,8 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		deleted: false,
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() previewClicked = new EventEmitter<any>();
+
 	editorContent = '';
 	offerLetterVariables!: OfferLetterVariables[];
 	name: InputBase<string> = new TextBox({
@@ -61,6 +63,14 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		}
 	}
 
+	preview(): void {
+		this.routingDocItemDetails.name = this.formGroup.value.name;
+		const editorContent = document.createElement('div');
+		editorContent.innerHTML = this.editorContent;
+		this.routingDocItemDetails.content = editorContent.innerHTML;
+		this.previewClicked.emit();
+	}
+
 	getVariables(): void {
 		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
 			this.offerLetterVariables = data.map((item: any) => {
@@ -87,5 +97,8 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 			this.formGroup.value.content = this.editorContent;
 			this.formSubmitted.emit(this.formGroup.value);
 		}
+	}
+	get documentType(): FormControl {
+		return this.formGroup.get('is_document') as FormControl;
 	}
 }
