@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { Approver, SharedOffersModel } from '@shared/models/shared-offers.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -51,9 +51,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isStatusPending = false;
 	steps: { status: string }[] = [];
 	reasonMessage = '';
-	rejectedApprover: any = {};
-	approvedApprover: any = {};
-	pendingApprover: any = {};
+	rejectedApprover: Approver | undefined;
+	approvedApprover: Approver | undefined;
+	pendingApprover: Approver | undefined;
 
 	constructor(
 		private modalService: NgbModal,
@@ -100,8 +100,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 	}
 
-	generateApprovers() {
-		this.sharedOffersItem.approvers.forEach((approver: any) => {
+	generateApprovers(): void {
+		this.sharedOffersItem.approvers.forEach((approver: Approver) => {
 			if (approver.approved === SHARED_ITEM_STATUS.PENDING) {
 				this.pendingApprover = approver;
 			}
@@ -114,21 +114,23 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		});
 	}
 
-	generateApproverSteps() {
-		this.sharedOffersItem.approvers?.forEach((approver: any) => {
+	generateApproverSteps(): void {
+		this.sharedOffersItem.approvers?.forEach((approver: Approver) => {
 			this.steps.push({ status: this.getStatus(approver) });
 		});
 	}
 
-	generatereasonMessage() {
-		const { reason } = this.sharedOffersItem.approvers.find(
-			(approver: any) => approver.approved === SHARED_ITEM_STATUS.REJECTED,
+	generatereasonMessage(): void {
+		const rejectedApprover = this.sharedOffersItem.approvers.find(
+			(approver: Approver) => approver.approved === SHARED_ITEM_STATUS.REJECTED,
 		);
-		const i = reason.search('reason') + 7;
-		this.reasonMessage = reason.slice(i);
+		if (rejectedApprover) {
+			const i = rejectedApprover.reason.search('reason') + 7;
+			this.reasonMessage = rejectedApprover.reason.slice(i);
+		}
 	}
 
-	getStatus(approver: any): string {
+	getStatus(approver: Approver): string {
 		if (approver.approved === this.SHARED_ITEM_STATUS.ACCEPTED) {
 			return 'approved';
 		} else if (approver.approved === this.SHARED_ITEM_STATUS.REJECTED) {

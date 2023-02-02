@@ -18,7 +18,7 @@ import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-sc
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
 	styleUrls: ['./jobs-shared-offers-list-v2.component.scss'],
 })
-export class jobsSharedOffersListV2Component implements OnInit {
+export class JobsSharedOffersListV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';

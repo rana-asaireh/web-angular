@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -7,7 +7,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './approvers-modal-v2.component.html',
 	styleUrls: ['./approvers-modal-v2.component.scss'],
 })
-export class ApproversModalV2Component implements OnInit {
+export class ApproversModalV2Component {
 	@Output() reasonClicked: EventEmitter<any> = new EventEmitter();
 
 	approvers: any[] = [];
@@ -19,6 +19,4 @@ export class ApproversModalV2Component implements OnInit {
 	steps: { status: string }[] = [];
 
 	constructor() {}
-
-	ngOnInit(): void {}
 }

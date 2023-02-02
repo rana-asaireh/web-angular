@@ -130,10 +130,6 @@
 					margin-left: 0 !important;
 				}
 			}
-
-			.justify-content-#{$breakPoint}-end {
-				justify-content: start !important;
-			}
 		}
 	}
 	.mr-auto {
@@ -166,10 +162,6 @@
 
 	.bg-fade {
 		background: linear-gradient(-90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
-	}
-
-	.justify-content-end {
-		justify-content: start !important;
 	}
 
 	.float-right {

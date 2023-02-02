@@ -3,8 +3,7 @@
 		<div class="d-flex flex-column flex-lg-row justify-content-between w-100">
 			<div>
 				<div>
-					<div class="text-color fs-14">#{{ sharedOffersItem?.job_post?.job_post_number }}</div>
-					<div class="d-flex flex-column flex-md-row my-1">
+					<div class="d-flex flex-column flex-md-row mb-1">
 						<span class="font-weight-bolder fs-18 text-heading">{{
 							sharedOffersItem?.job_post?.basic_details?.title
 						}}</span>
@@ -82,6 +81,15 @@
 					>
 						<span class="font-weight-bold">
 							{{ 'talent_acquisition.pending' | translate }}
+						</span>
+					</div>
+
+					<div
+						class="d-flex align-items-center text-color justify-content-center pt-2 pt-md-0"
+						*ngIf="!isStatusPending && !isStatusApproved && !isStatusRejected"
+					>
+						<span class="font-weight-bold">
+							{{ 'others.not_found' | translate }}
 						</span>
 					</div>
 				</div>
@@ -176,12 +184,12 @@
 				</div>
 
 				<div class="d-flex flex-column my-3">
-					<span class="font-weight-bolder mb-2"
-						>{{ 'talent_acquisition.moved_to_offer_date' | translate }}
+					<span class="font-weight-bolder mb-2">
+						{{ 'talent_acquisition.generated_offer_date' | translate }}
 					</span>
-					<span class="text-color">{{
-						findMoveToOfferStageTime(sharedOffersItem) | localizedDate: 'd MMM, y h:mm:ss a'
-					}}</span>
+					<span class="text-color">
+						{{ sharedOffersItem.created_at | localizedDate: 'd MMM, y h:mm:ss a' }}
+					</span>
 				</div>
 
 				<div class="d-flex flex-column fit-width-content">
@@ -232,14 +240,17 @@
 					<hyr-colored-arrow-stepper [steps]="steps"></hyr-colored-arrow-stepper>
 				</div>
 
-				<div *ngIf="isStatusPending && pendingApprover" class="text-color mb-1">
+				<div *ngIf="isStatusPending && pendingApprover" class="font-italic text-gray-light2 mb-1">
 					<span>
 						{{ 'talent_acquisition.pending' | translate }}
 						{{ pendingApprover?.approver?.full_name }}
 					</span>
 				</div>
 
-				<div *ngIf="isStatusApproved && approvedApprover" class="text-color d-flex flex-column">
+				<div
+					*ngIf="isStatusApproved && approvedApprover"
+					class="font-italic text-gray-light2 d-flex flex-column"
+				>
 					<span class="mb-1">
 						{{ 'talent_acquisition.last_approved_by' | translate }}
 						{{ approvedApprover?.approver?.full_name }}
@@ -250,7 +261,10 @@
 					</span>
 				</div>
 
-				<div *ngIf="isStatusRejected && rejectedApprover" class="d-flex flex-column text-color">
+				<div
+					*ngIf="isStatusRejected && rejectedApprover"
+					class="d-flex flex-column font-italic text-gray-light2"
+				>
 					<span class="mb-1">
 						{{ 'talent_acquisition.rejected_by' | translate }}
 						{{ rejectedApprover?.approver?.full_name }}
@@ -261,8 +275,10 @@
 					</span>
 				</div>
 
-				<div class="cursor-pointer mt-2 text-info" (click)="openApproversModal()">
-					{{ 'man_power_plan.view_details' | translate }}
+				<div class="mt-2 text-info">
+					<span class="cursor-pointer" (click)="openApproversModal()">
+						{{ 'man_power_plan.view_details' | translate }}
+					</span>
 				</div>
 			</div>
 		</div>
