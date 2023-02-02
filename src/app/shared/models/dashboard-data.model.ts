@@ -1,4 +1,3 @@
-import { JobSeeker } from './applicant';
 import { AggregationBucket, Aggregations } from './elastic.model';
 import { Translation } from './translations.model';
 
@@ -98,7 +97,7 @@ export interface DashboardDataModel extends JobPostsCount, AverageNumbers, Searc
 	job_analysis?: JobAnalysis;
 	percentages?: Percentage;
 	stage_count?: FunnelAnalytics[];
-	applicants_by_locations?: Aggregations[];
+	funnelAnalyticsStages?: FunnelAnalytics[];
 }
 
 export interface StageCount {
@@ -121,12 +120,12 @@ export interface AverageNumbers {
 export interface Percentage {
 	applications?: {
 		applicants_by_locations?: Aggregations[];
-		age_group: Aggregations[];
-		country: Aggregations[];
-		education: Aggregations[];
-		gender: Aggregations[];
-		nationality: Aggregations[];
-		sector: Aggregations[];
+		age_group: Aggregations;
+		country: Aggregations;
+		education: Aggregations;
+		gender: Aggregations;
+		nationality: Aggregations;
+		sector: Aggregations;
 		hiring_sources_percentage: FunnelAnalytics[];
 		hiring_types_percentage: FunnelAnalytics[];
 	};
@@ -178,20 +177,6 @@ export interface StagesElasticResponse {
 
 export interface StageAggregationBucket extends AggregationBucket {
 	order?: number;
-}
-export interface ApplicationDetails {
-	jobseeker: JobSeeker;
-	gender: Translation;
-	nationality: Translation;
-	highest_education: Translation;
-	job_title: string;
-}
-
-export interface ApplicationDetailsList {
-	docs: ApplicationDetails[];
-	page: number;
-	totalDocs: number;
-	limit: number;
 }
 
 export interface DashboardTableColumn {

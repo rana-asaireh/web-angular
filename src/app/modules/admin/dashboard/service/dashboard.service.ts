@@ -7,19 +7,11 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
 	AnalysisItem,
-	ApplicationDetails,
-	ApplicationDetailsList,
-	AverageNumbers,
 	DashboardTableRow,
 	FunnelAnalytics,
-	JobAnalysis,
-	JobPostsCount,
-	Percentage,
 	SearchKeyWords,
 	StagesElasticResponse,
 	StageAggregationBucket,
-	DelayedVacanciesElastic,
-	DelayedVacancy,
 	MonthlyData,
 	MonthlyDataElastic,
 	JobPostDataElastic,
@@ -27,13 +19,13 @@ import {
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { JobPostList } from '@shared/models/job-post-item.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe } from '@angular/common';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -132,8 +124,8 @@ export class DashboardService {
 		status: string,
 		params: { [key: string]: string | number },
 		dashboardFilterQueryString: string,
-	): Observable<JobPostList> {
-		return this.http.get<JobPostList>(
+	): Observable<ElasticResponse> {
+		return this.http.get<ElasticResponse>(
 			`${apiPaths.dashboard.getJobDetails.replace('{status}', status)}?${dashboardFilterQueryString}`,
 			{
 				params,
@@ -194,27 +186,29 @@ export class DashboardService {
 		return modal;
 	}
 
-	mapApplicationsToDashboardColumns(applications: ApplicationDetails[]): DashboardTableRow[] {
+	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		return applications.map((applicant: ApplicationDetails) => {
+		return applications.hits.hits.map((applicant: Hit) => {
 			return {
-				ref_number: applicant.jobseeker.job_seeker_sequential_id,
-				candidate_name: applicant.jobseeker.full_name,
-				candidate_email: applicant.jobseeker.email,
-				years_of_experience: applicant.jobseeker.years_of_experience,
-				nationality: applicant.nationality?.[currentLang]?.job_post,
-				gender: applicant.gender?.[currentLang]?.job_post,
-				age: applicant.jobseeker.date_of_birth
-					? this.agePipe.transform(applicant.jobseeker.date_of_birth + '')
+				ref_number: applicant._source.jobseeker.job_seeker_sequential_id,
+				candidate_name: applicant._source.jobseeker.full_name,
+				candidate_email: applicant._source.jobseeker.email,
+				years_of_experience: applicant._source.jobseeker.years_of_experience,
+				nationality: applicant._source.jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				gender: applicant._source.jobseeker.gender?.translations?.[currentLang]?.job_post,
+				age: applicant._source.jobseeker.date_of_birth
+					? this.agePipe.transform(applicant._source.jobseeker.date_of_birth + '')
 					: '',
-				mobile_number: applicant.jobseeker.mobile_number,
-				highest_education: applicant.highest_education?.[currentLang]?.job_post,
-				job_title: applicant.job_title,
+				mobile_number: applicant._source.jobseeker.mobile_number,
+				highest_education: applicant._source.jobseeker.highest_education?.translations?.[currentLang]?.job_post,
+				job_title: applicant._source.job_post.basic_details.title,
 				candidate_profile: {
 					isButton: true,
 					icon: 'visibility',
 					clicked: () => {
-						window.open(`/admin/talent-acquisition/candidate-search/profile/${applicant.jobseeker._id}`);
+						window.open(
+							`/admin/talent-acquisition/candidate-search/profile/${applicant._source.jobseeker._id}`,
+						);
 					},
 				},
 			};
@@ -224,60 +218,26 @@ export class DashboardService {
 	getApplicationsDetails(
 		params: { [key: string]: string | number | boolean },
 		dashboardFilterQueryString: string,
-	): Observable<ApplicationDetailsList> {
-		return this.http.get<ApplicationDetailsList>(
+	): Observable<ElasticResponse> {
+		return this.http.get<ElasticResponse>(
 			`${apiPaths.dashboard.getApplicationsDetails}?${dashboardFilterQueryString}`,
 			{ params },
 		);
 	}
 	getJobPostData(query: any): Observable<JobPostDataElastic> {
-		return this.http.get<JobPostDataElastic>(`${apiPaths.dashboard.getJobPostData}?${query}`);
+		return this.http.get<JobPostDataElastic>(`${apiPaths.dashboard.getJobPostData}?${query}`).pipe(
+			map(data => {
+				data.delayed_vacancies = data.delayed_vacancies.filter(vacancy => {
+					vacancy.doc_count;
+				});
+				return data;
+			}),
+		);
 	}
 
 	getJobApplicationData(query: any): Observable<JobApplicationDataElastic> {
-		return this.http.get<JobApplicationDataElastic>(`${apiPaths.dashboard.getJobApplicationData}?${query}`);
-	}
-	// getJobApplicationData(query: any): Observable<MonthlyData[]> {
-	// 	return this.http.get<MonthlyDataElastic>(`${apiPaths.dashboard.getJobApplicationData}?${query}`).pipe(
-	// 		map(data => {
-	// 			return data.buckets;
-	// 		}),
-	// 	);
-	// }
-
-	getJobPostingStats(query: any): Observable<MonthlyData[]> {
-		return this.http.get<MonthlyDataElastic>(`${apiPaths.dashboard.JobPostingStats}?${query}`).pipe(
+		return this.http.get<JobApplicationDataElastic>(`${apiPaths.dashboard.getJobApplicationData}?${query}`).pipe(
 			map(data => {
-				return data.buckets;
-			}),
-		);
-	}
-
-	getJobPostCount(query: any): Observable<JobPostsCount> {
-		return this.http.get<JobPostsCount>(`${apiPaths.dashboard.JobPostCount}?${query}`);
-	}
-
-	getJobApplicationPercentages(query: any): Observable<Percentage> {
-		return this.http.get<Percentage>(`${apiPaths.dashboard.JobApplicationPercentages}?${query}`);
-	}
-
-	getTotalKeywordSearch(query: any): Observable<SearchKeyWords> {
-		return this.http.get<SearchKeyWords>(`${apiPaths.dashboard.TotalKeywordSearch}?${query}`);
-	}
-
-	getDelayedVacancies(query: any): Observable<DelayedVacancy[]> {
-		return this.http.get<DelayedVacanciesElastic>(`${apiPaths.dashboard.DelayedVacancies}?${query}`).pipe(
-			map(data => {
-				return data.buckets.filter(delayedVacancy => {
-					delayedVacancy.doc_count;
-				});
-			}),
-		);
-	}
-
-	getAverageNumber(query: any): Observable<AverageNumbers> {
-		return this.http.get<AverageNumbers>(`${apiPaths.dashboard.AverageNumber}?${query}`).pipe(
-			map((data: any) => {
 				if (!isNaN(Number(data?.days_to_hire))) {
 					data.days_to_hire =
 						new DecimalPipe('en-Us').transform(data.days_to_hire, NUMBER_ROUND_2_DIGITS) || '';
@@ -287,9 +247,18 @@ export class DashboardService {
 		);
 	}
 
-	getJobAnalysis(query: any): Observable<JobAnalysis> {
-		return this.http.get<JobAnalysis>(`${apiPaths.dashboard.JobAnalysis}?${query}`);
+	getJobPostingStats(query: any): Observable<MonthlyData[]> {
+		return this.http.get<MonthlyDataElastic>(`${apiPaths.dashboard.JobPostingStats}?${query}`).pipe(
+			map(data => {
+				return data.buckets;
+			}),
+		);
 	}
+
+	getTotalKeywordSearch(query: any): Observable<SearchKeyWords> {
+		return this.http.get<SearchKeyWords>(`${apiPaths.dashboard.TotalKeywordSearch}?${query}`);
+	}
+
 	getApplicantsByCountryDetails(query: any): Observable<any> {
 		return this.http.get(`${apiPaths.dashboard.getApplicantsByCountryDetails.replace('/{id}', '')}?${query}`);
 	}

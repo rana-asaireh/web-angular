@@ -56,13 +56,13 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div
-				*ngIf="analytics.applicants_by_locations === undefined"
+				*ngIf="analytics.percentages?.applications?.applicants_by_locations === undefined"
 				class="p-4 bg-white primary-radius light-shadow h-100"
 			>
 				<hyr-skeleton-loader></hyr-skeleton-loader>
 			</div>
 			<div
-				*ngIf="analytics.applicants_by_locations !== undefined"
+				*ngIf="analytics.percentages?.applications?.applicants_by_locations !== undefined"
 				class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden"
 			>
 				<hyr-geo-map [countriesData]="countriesData" (mapClicked)="mapClicked($event)"></hyr-geo-map>
@@ -242,11 +242,11 @@
 	<div class="d-md-flex row-cols-md-2 mx-n2">
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.job_application_response"></hyr-skeleton-loader>
+				<hyr-skeleton-loader *ngIf="!analytics?.funnelAnalyticsStages"></hyr-skeleton-loader>
 				<hyr-funnel-analytics
-					*ngIf="analytics.percentages?.job_application_response"
+					*ngIf="analytics.funnelAnalyticsStages"
 					[formGroup]="formGroup"
-					[analysisItem]="analytics.percentages?.job_application_response"
+					[analysisItem]="analytics.funnelAnalyticsStages"
 					title="dashboard.funnel_analytics"
 				></hyr-funnel-analytics>
 			</div>

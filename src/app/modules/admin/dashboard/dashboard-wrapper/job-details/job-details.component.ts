@@ -5,9 +5,9 @@ import { DashboardModalComponent } from '@shared/components/dashboard-modal/dash
 import { getPaginationInitials } from '@shared/constants/general';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { ApplicationDetailsList, DashboardDataModel } from '@shared/models/dashboard-data.model';
+import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-// import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
@@ -113,15 +113,13 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
-			.subscribe((data: ApplicationDetailsList) => {
+			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
-						data.docs,
-					);
+					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);
 					this.modal.componentInstance.loading = false;
-					this.pagination.page = data.page;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = data.limit;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
 				}
 			});
 	}
@@ -131,7 +129,7 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getJobsDetails(status, params, dashboardFilterQueryString.toString())
-			.subscribe((elastic: any) => {
+			.subscribe((elastic: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = elastic.hits.hits.map((data: any) => {
 						return {

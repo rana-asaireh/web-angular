@@ -3,8 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ApplicationDetailsList, FunnelAnalytics } from '@shared/models/dashboard-data.model';
+import { FunnelAnalytics } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
@@ -87,15 +88,13 @@ export class ApplicationDetailsComponent implements OnChanges {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
-			.subscribe((data: ApplicationDetailsList) => {
+			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
-						data.docs,
-					);
+					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);
 					this.modal.componentInstance.loading = false;
-					this.pagination.page = data.page;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = data.limit;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
 				}
 			});
 	}
