@@ -7,7 +7,7 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
@@ -131,7 +131,7 @@ export class JobDetailsComponent implements OnInit {
 			.getJobsDetails(status, params, dashboardFilterQueryString.toString())
 			.subscribe((elastic: ElasticResponse) => {
 				if (this.modal) {
-					this.modal.componentInstance.rows = elastic.hits.hits.map((data: any) => {
+					this.modal.componentInstance.rows = elastic.hits.hits.map((data: Hit) => {
 						return {
 							job_number: data._source.job_post_number,
 							job_title: data._source.basic_details.title,
