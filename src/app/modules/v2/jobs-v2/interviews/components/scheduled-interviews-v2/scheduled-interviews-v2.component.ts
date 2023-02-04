@@ -23,7 +23,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	evaluationFormLayoutContent = '';
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsInterviewsSchema = jobsInterviewsSchema;
+	jobsInterviewsSchema = [...jobsInterviewsSchema];
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
@@ -52,11 +52,11 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		});
 	}
 
-	loadInterviews(page: number = 1): void {
+	loadInterviews(): void {
 		this.talentAcquisitionService
 			.getInterviews({
 				...this.route.snapshot.queryParams,
-				page,
+				page: this.paginationService.pagination.page,
 				approved: true,
 				active_interview: 'active',
 			})
@@ -70,16 +70,16 @@ export class ScheduledInterviewsV2Component implements OnInit {
 					this.paginationService.pagination.pageSize,
 				);
 				this.noResultsFound = !data?.hits?.hits?.length;
-				scrollTo();
 			});
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.paginationService.pagination.page);
+		this.loadInterviews();
 	}
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 }

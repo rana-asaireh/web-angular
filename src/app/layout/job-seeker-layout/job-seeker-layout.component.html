@@ -1,6 +1,14 @@
 <div class="bg-gray">
 	<div class="position-sticky w-100 z-index-10">
-		<hyr-header [showBurgerMenu]="true"></hyr-header>
+		<hyr-header
+			[showBurgerMenu]="
+				currentUrl !== '/job-seeker' &&
+				currentUrl !== '/job-seeker/complete-registration' &&
+				currentUrl !== '/job-seeker/registration-forms-list'
+					? true
+					: false
+			"
+		></hyr-header>
 	</div>
 	<div class="d-flex w-100 flex-grow h-100 content-container">
 		<hyr-left-nav

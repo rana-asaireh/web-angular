@@ -7,6 +7,7 @@ export interface Folder {
 	created_at: string;
 	updated_at: string;
 	__v: number;
+	deleted?: boolean;
 }
 
 export interface FoldersList extends PaginatedResponse {

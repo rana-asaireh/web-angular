@@ -153,8 +153,7 @@ export class CurrentUserService {
 	 * Set user data based where its add [local storage, session storage]
 	 */
 	setUserData(userData: any, rememberUser: boolean | string): void {
-		this.localStorageService.removeLocalStorageItem('user');
-		this.localStorageService.removeSessionStorageItem('user');
+		this.clearUserDataAndSessionFromLocalStorage();
 
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
@@ -164,6 +163,12 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
+	}
+
+	// clear user data and session from localStorage
+	clearUserDataAndSessionFromLocalStorage(): void {
+		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeSessionStorageItem('user');
 	}
 
 	/**

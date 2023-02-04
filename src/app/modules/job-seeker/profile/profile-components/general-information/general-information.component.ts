@@ -107,10 +107,10 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		let fileKey = '';
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
 			fileKey = this.fields.cvs.find(item => item.default).file;
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 		} else if (this.fields?.cvs?.[0]) {
 			fileKey = this.fields.cvs[0]?.file;
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 		}
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {

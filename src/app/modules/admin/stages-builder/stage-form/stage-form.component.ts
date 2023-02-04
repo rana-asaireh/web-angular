@@ -67,8 +67,9 @@ export class StageFormComponent implements OnInit {
 	});
 	associatedAction: InputBase<string> = new Dropdown({
 		key: 'action',
-		label: 'settings.stages_builder.associated_action',
+		label: 'associated_action',
 		options: [],
+		config: { translationsPrefix: 'settings.stages_builder' },
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
@@ -243,6 +244,7 @@ export class StageFormComponent implements OnInit {
 				};
 			}),
 		);
+		console.log(this.associatedAction);
 	}
 
 	translateField(item: StageAction): string {
