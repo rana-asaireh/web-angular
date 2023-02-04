@@ -8,6 +8,7 @@ import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',
@@ -85,6 +86,9 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		const formValues = this.formGroup.value;
 		const formData: JobExtraFieldInput = {
 			...this.inputBuilderService.formatPayLoad(this.formGroup),
+			...(formValues?.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
+				config: { defaultEmpty: true },
+			}),
 			...(formValues?.is_exportable && { is_exportable: formValues.is_exportable }),
 			...(formValues?.is_importable && { is_importable: formValues.is_importable }),
 			...(formValues?.visible_to_jobseeker && { visible_to_jobseeker: formValues.visible_to_jobseeker }),
