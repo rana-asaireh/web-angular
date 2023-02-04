@@ -10,7 +10,7 @@
 			<hyr-box-card
 				routerLink="./create"
 				fontIcon="add fs-40"
-				label="others.offer_settings.create_new_offer_letter"
+				label="settings.offer_settings.create_new_offer_letter"
 			></hyr-box-card>
 		</div>
 	</div>
@@ -50,24 +50,11 @@
 				[canDelete]="canDelete"
 				[canRestore]="canDelete"
 				[offerLetterItem]="offerLetterItem"
-				(updateClicked)="onUpdate(offerLetterItem._id)"
 				(deleteClicked)="onDelete(offerLetterItem)"
 				class="p-2"
 				*ngFor="let offerLetterItem of offerLettersList.docs; index as i"
 			>
 			</hyr-offer-letters-item>
-			<!-- <hyr-list-card
-				class="w-100 p-1 d-block"
-				*ngFor="let form of offerLettersList.docs; index as i"
-				[label]="form.name"
-				[id]="form._id"
-				(delete)="onDelete(form)"
-				(edit)="onEdit(form._id)"
-				[canEdit]="canEdit && !form.deleted"
-				[canDelete]="canDelete"
-				[canRestore]="canDelete"
-				[deleted]="form.deleted"
-			></hyr-list-card> -->
 		</div>
 		<hyr-no-results-found
 			[noResultsFound]="!offerLettersList?.docs?.length && searchQuery.status === 'deleted'"

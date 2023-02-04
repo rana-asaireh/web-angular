@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
 import { OfferLetter } from '@shared/models/offer-letter';
 
 @Component({
@@ -11,10 +12,15 @@ export class OfferLettersItemComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() canRestore = false;
-	@Output() updateClicked = new EventEmitter<any>();
 	@Output() deleteClicked = new EventEmitter<any>();
 
-	constructor() {}
+	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
+
+	onUpdate({ isPreview }: { isPreview: boolean }): void {
+		this.router.navigate([`admin/offer-settings/offer-letter/update/${this.offerLetterItem._id}`], {
+			state: { isPreview },
+		});
+	}
 }

@@ -23,6 +23,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		content: '',
 		deleted: false,
 	};
+	isPreview = false;
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private activatedRoute: ActivatedRoute,
@@ -33,12 +34,16 @@ export class SubmitOfferLetterComponent implements OnInit {
 	) {
 		// Get offer letter id
 		this.offerLetterId = this.activatedRoute.snapshot.paramMap.get('id');
+		this.isPreview = this.router?.getCurrentNavigation()?.extras?.state?.isPreview;
 	}
 
 	ngOnInit(): void {
 		if (this.offerLetterId) {
 			this.action = 'update';
 			this.getOfferLetterDetails();
+		}
+		if (this.isPreview) {
+			this.preview();
 		}
 	}
 

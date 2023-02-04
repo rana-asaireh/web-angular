@@ -4,7 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -47,7 +47,6 @@ export class OfferLettersListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private router: Router,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
@@ -94,10 +93,6 @@ export class OfferLettersListComponent implements OnInit {
 					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
 				},
 			);
-	}
-
-	onUpdate(id: string): void {
-		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
 	}
 
 	onDelete(form: any): void {
