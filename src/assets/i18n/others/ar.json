@@ -121,7 +121,9 @@
         "pending":"في الانتظار",
         "candidate_search_no_found_message":"لم نستطع العثور عن الذي تبحث عنه",
         "change":"تغيير الصورة",
-        "enter":"أدخل"
-
+        "enter":"أدخل",
+        "copy":"نسخ",
+        "copied":"تم النسخ",
+        "unable_to_copy_text":"لا يمكن نسخ النص"
     }
 }

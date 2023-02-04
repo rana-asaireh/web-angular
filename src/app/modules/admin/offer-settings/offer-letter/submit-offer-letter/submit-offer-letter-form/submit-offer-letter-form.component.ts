@@ -11,6 +11,7 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { DOC_EXTENSIONS } from '@shared/constants/inputs';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -82,6 +83,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		public editorService: EditorService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {}
@@ -154,5 +156,9 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 	get type(): FormControl {
 		return this.formGroup.get('is_document') as FormControl;
+	}
+
+	goBack(): void {
+		this.router.navigate(['/admin/offer-settings/offer-letter']);
 	}
 }

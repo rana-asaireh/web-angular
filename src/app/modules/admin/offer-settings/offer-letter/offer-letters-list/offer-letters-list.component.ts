@@ -38,7 +38,7 @@ export class OfferLettersListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canCreate = false;
-	canEdit = false;
+	canUpdate = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
 
@@ -68,7 +68,7 @@ export class OfferLettersListComponent implements OnInit {
 		});
 
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
 	}
 
@@ -78,9 +78,11 @@ export class OfferLettersListComponent implements OnInit {
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
+				limit: '12',
 			})
 			.subscribe(
 				data => {
+					console.log(data);
 					this.offerLettersList = data;
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
@@ -94,13 +96,8 @@ export class OfferLettersListComponent implements OnInit {
 			);
 	}
 
-	onEdit(id: string): void {
+	onUpdate(id: string): void {
 		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
-	}
-
-	changePage(event: any): void {
-		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDelete(form: any): void {
@@ -152,5 +149,10 @@ export class OfferLettersListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	changePage(event: any): void {
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
 	}
 }

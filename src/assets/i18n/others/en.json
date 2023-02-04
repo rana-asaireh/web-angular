@@ -34,7 +34,7 @@
         "no": "no",
         "yes": "yes",
         "ok": "ok",
-        "cancel": "cancel",
+        "cancel": "Cancel",
         "add": "add",
         "create": "Create",
         "close": "Close",
@@ -129,7 +129,11 @@
         "pending":"Pending",
         "candidate_search_no_found_message":"We couldn’t find what you’re looking for",
         "change":"Change",
-        "enter":"Enter"
+        "enter":"Enter",
+        "copy":"Copy",
+        "copied":"Copied",
+        "unable_to_copy_text":"Unable to copy text"
+
 
     }
 }

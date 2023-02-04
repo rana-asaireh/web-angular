@@ -17,6 +17,7 @@
 	}
 }
 .btn {
+	min-width: max-content;
 	font-size: inherit;
 
 	&:hover:not(.disabled) {

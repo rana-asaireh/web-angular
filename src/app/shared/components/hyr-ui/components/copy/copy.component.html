@@ -1,0 +1,7 @@
+<div class="position-relative bg-border content cursor-pointer rounded p-2" (click)="copyText()">
+	<div class="text-color message">{{ message }}</div>
+	<div class="copy position-absolute align-items-center justify-content-center bg-primary text-white rounded p-2">
+		<i class="ri-file-copy-line mr-1"></i>
+		<span>{{ (!isCopied ? 'others.copy' : 'others.copied') | translate }}</span>
+	</div>
+</div>
