@@ -92,7 +92,6 @@ export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-z
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
-export const FILE_UPLOAD_LABEL_REGEX = /[^أ-يa-zA-Z0-9_]/g;
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 	ACCEPT_OFFER: 'accept-offer',

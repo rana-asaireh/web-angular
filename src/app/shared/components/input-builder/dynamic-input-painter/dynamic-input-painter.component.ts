@@ -21,7 +21,6 @@ import {
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
-import { FILE_UPLOAD_LABEL_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -306,7 +305,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				break;
 			case this.inputBuilderTypes.UPLOAD:
 				this.inputSchema = new FileUpload({
-					key: this.inputData.key || this.inputData.label?.replace(FILE_UPLOAD_LABEL_REGEX, ''),
+					key: this.inputData.key || this.inputData.label,
 					value:
 						typeof this.inputData.answer !== 'undefined'
 							? Array.isArray(this.inputData.answer?.[0])
