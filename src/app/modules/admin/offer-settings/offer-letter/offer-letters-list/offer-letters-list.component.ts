@@ -4,7 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -41,6 +41,7 @@ export class OfferLettersListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
+	isLoading = false;
 
 	constructor(
 		private offerLetterService: OfferLetterService,
@@ -50,6 +51,7 @@ export class OfferLettersListComponent implements OnInit {
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -72,6 +74,8 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	getAllList(): any {
+		this.isLoading = true;
+
 		this.offerLetterService
 			.getAll({
 				page: this.paginationService.pagination.page,
@@ -81,16 +85,17 @@ export class OfferLettersListComponent implements OnInit {
 			})
 			.subscribe(
 				data => {
-					console.log(data);
 					this.offerLettersList = data;
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
 						data.totalDocs,
 						data.limit,
 					);
+					this.isLoading = false;
 				},
 				() => {
 					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
+					this.isLoading = false;
 				},
 			);
 	}
@@ -149,5 +154,11 @@ export class OfferLettersListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

@@ -38,6 +38,7 @@
 						icon="ri-eye-line"
 						class="mr-2"
 						(clicked)="onUpdate({ isPreview: true })"
+						*ngIf="canUpdate && !offerLetterItem.deleted"
 					>
 					</hyr-button>
 					<hyr-update-delete-restore

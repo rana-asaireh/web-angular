@@ -1,4 +1,42 @@
 <div class="h-100 text-wrap text-left">
+	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" class="w-100" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<div class="d-flex align-items-center">
+				<hyr-shared-filters
+					class="mr-1 flex-grow-1"
+					[isLoading]="false"
+					[form]="form"
+					[filter]="searchQuery.status"
+				></hyr-shared-filters>
+				<hyr-button
+					*ngIf="canCreate"
+					routerLink="./create"
+					label="settings.offer_settings.add_new"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div *ngIf="offerLettersList?.docs?.length || searchQuery.status === 'deleted'" class="d-flex flex-column">
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+
+		<div class="d-flex flex-wrap row-cols-md-2 my-3 row-cols-xl-3 mx-n2">
+			<hyr-offer-letters-item
+				[canUpdate]="canUpdate"
+				[canDelete]="canDelete"
+				[canRestore]="canDelete"
+				[offerLetterItem]="offerLetterItem"
+				(deleteClicked)="onDelete(offerLetterItem)"
+				class="p-2"
+				*ngFor="let offerLetterItem of offerLettersList.docs; index as i"
+			>
+			</hyr-offer-letters-item>
+		</div>
+	</div>
+
 	<div
 		*ngIf="!offerLettersList.docs.length && searchQuery.status !== 'deleted'"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
@@ -14,60 +52,19 @@
 			></hyr-box-card>
 		</div>
 	</div>
-	<div *ngIf="offerLettersList?.docs?.length || searchQuery.status === 'deleted'" class="h-100 d-flex flex-column">
-		<div class="page-head">
-			<div
-				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-			>
-				<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" class="w-100">
-					<ng-template #item>
-						<div class="d-flex align-items-center">
-							<hyr-shared-filters
-								class="mr-1 flex-grow-1"
-								[isLoading]="false"
-								[form]="form"
-								[filter]="searchQuery.status"
-							></hyr-shared-filters>
-							<hyr-button
-								*ngIf="canCreate"
-								routerLink="./create"
-								label="settings.offer_settings.add_new"
-								icon="ri-add-circle-fill"
-								size="btn-lg"
-							>
-							</hyr-button>
-						</div>
-					</ng-template>
-				</hyr-page-header-wrapper>
-			</div>
-		</div>
 
-		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+	<hyr-no-results-found
+		[noResultsFound]="!isLoading && !offerLettersList?.docs?.length && searchQuery.status === 'deleted'"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
 
-		<div class="d-flex flex-wrap row-cols-md-2 row-cols-xl-3 mx-n2">
-			<hyr-offer-letters-item
-				[canUpdate]="canUpdate"
-				[canDelete]="canDelete"
-				[canRestore]="canDelete"
-				[offerLetterItem]="offerLetterItem"
-				(deleteClicked)="onDelete(offerLetterItem)"
-				class="p-2"
-				*ngFor="let offerLetterItem of offerLettersList.docs; index as i"
-			>
-			</hyr-offer-letters-item>
-		</div>
-		<hyr-no-results-found
-			[noResultsFound]="!offerLettersList?.docs?.length && searchQuery.status === 'deleted'"
-			wraperClasses="min-vh-100"
-		></hyr-no-results-found>
-		<hyr-pagination
-			*ngIf="offerLettersList.docs && offerLettersList.totalDocs"
-			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			[maxSize]="5"
-		></hyr-pagination>
-	</div>
+	<hyr-pagination
+		*ngIf="offerLettersList.docs && offerLettersList.totalDocs"
+		class="d-flex align-items-end justify-content-end text-capitalize"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

@@ -1,4 +1,4 @@
-import { Component, ContentChild, EventEmitter, Input, OnChanges, Output, TemplateRef } from '@angular/core';
+import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
@@ -6,14 +6,13 @@ import { ToastService } from '@shared/services/toast/toast.service';
 	templateUrl: './copy.component.html',
 	styleUrls: ['./copy.component.scss'],
 })
-export class CopyComponent implements OnChanges {
+export class CopyComponent {
 	@Input() message = '';
 	@Output() copyClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	isCopied = false;
-	constructor(private toastService: ToastService) {}
 
-	ngOnChanges(): void {}
+	constructor(private toastService: ToastService) {}
 
 	copyText(): void {
 		if (this.isCopied) {

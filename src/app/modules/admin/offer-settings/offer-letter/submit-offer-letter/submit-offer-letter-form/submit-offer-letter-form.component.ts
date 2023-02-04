@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -18,7 +18,7 @@ import { Router } from '@angular/router';
 	templateUrl: './submit-offer-letter-form.component.html',
 	styleUrls: ['./submit-offer-letter-form.component.scss'],
 })
-export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
+export class SubmitOfferLetterFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -85,8 +85,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		public editorService: EditorService,
 		private router: Router,
 	) {}
-
-	ngOnInit(): void {}
 
 	ngOnChanges(): void {
 		if (!this.offerLetterVariables) {

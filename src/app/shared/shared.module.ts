@@ -118,7 +118,6 @@ import { DashboardModalComponent } from './components/dashboard-modal/dashboard-
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
-import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,

@@ -71,17 +71,9 @@ export class SubmitOfferLetterComponent implements OnInit {
 		if (this.action === 'create') {
 			this.offerLetterService.create(offerLetterData).subscribe(
 				() => {
-					this.toastService.show(
-						this.translateService.instant('settings.offer_settings.new_offer_letter_added_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.isLoading = false;
-					// redirect to list after success
-					setTimeout(() => {
-						this.router.navigate(['/admin/offer-settings/offer-letter']);
-					}, REDIRECT_AFTER_TIME);
+					this.onSubmitSuccess({
+						message: 'settings.offer_settings.new_offer_letter_added_successfully',
+					});
 				},
 				() => {
 					this.isLoading = false;
@@ -90,28 +82,34 @@ export class SubmitOfferLetterComponent implements OnInit {
 		} else {
 			this.offerLetterService.update(offerLetterData, this.offerLetterId).subscribe(
 				() => {
-					this.toastService.show(
-						this.translateService.instant('settings.offer_settings.offer_letter_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.isLoading = false;
-					// redirect to list after success
-					setTimeout(() => {
-						this.router.navigate(['/admin/offer-settings/offer-letter'], {
-							queryParams: {
-								...this.activatedRoute.snapshot.queryParams,
-								page: this.paginationService.getSelectedPage(),
-							},
-						});
-					}, REDIRECT_AFTER_TIME);
+					this.onSubmitSuccess({
+						message: 'settings.offer_settings.offer_letter_updated_successfully',
+					});
 				},
 				() => {
 					this.isLoading = false;
 				},
 			);
 		}
+	}
+
+	onSubmitSuccess({ message }: { message: string }): void {
+		this.toastService.show(this.translateService.instant(message), {
+			classname: 'bg-success text-light',
+		});
+
+		// redirect to list after success
+		setTimeout(() => {
+			this.router.navigate(['/admin/offer-settings/offer-letter'], {
+				queryParams:
+					this.action === 'update'
+						? {
+								...this.activatedRoute.snapshot.queryParams,
+								page: this.paginationService.getSelectedPage(),
+						  }
+						: {},
+			});
+		}, REDIRECT_AFTER_TIME);
 	}
 
 	goBack(): void {

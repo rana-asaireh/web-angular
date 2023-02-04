@@ -1,4 +1,4 @@
-<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="h-100">
+<form [formGroup]="formGroup" class="h-100 text-left">
 	<div class="h-100 no-gutters">
 		<div class="col-12">
 			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
@@ -42,7 +42,9 @@
 				type="btn-secondary"
 				(clicked)="preview()"
 				[loading]="isLoading"
-				[disabled]="(!editorContent && !type?.value) || (type?.value && !formGroup?.value?.document)"
+				[disabled]="
+					(!editorContent && !type?.value) || (type?.value && !formGroup?.value?.document) || isLoading
+				"
 				class="mx-2"
 			>
 			</hyr-button>
@@ -53,8 +55,10 @@
 				[disabled]="
 					formGroup.invalid ||
 					(!editorContent && !type?.value) ||
-					(type?.value && !formGroup?.value?.document)
+					(type?.value && !formGroup?.value?.document) ||
+					isLoading
 				"
+				(clicked)="onSubmit()"
 			>
 			</hyr-button>
 		</div>
