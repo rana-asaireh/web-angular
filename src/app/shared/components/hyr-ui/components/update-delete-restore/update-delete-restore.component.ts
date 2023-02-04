@@ -23,7 +23,7 @@ export class UpdateDeleteRestoreComponent {
 		this.deleteButtonClicked.emit();
 	}
 
-	onRestor(): void {
+	onRestore(): void {
 		this.restoreButtonClicked.emit();
 	}
 }

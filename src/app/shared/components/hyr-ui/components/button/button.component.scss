@@ -19,6 +19,7 @@
 .btn {
 	min-width: max-content;
 	font-size: inherit;
+	min-width: max-content !important;
 
 	&:hover:not(.disabled) {
 		box-shadow: 0 0 12px 1.5px rgb(0 0 0 / 7%);

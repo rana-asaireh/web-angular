@@ -11,6 +11,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -22,7 +23,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	searchQuery: any = {
 		query: '',
 	};
-	loaded = false;
+	isLoading = false;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -59,19 +60,20 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	getJobQuestionGroupsList(page: number = 1): void {
+		this.isLoading = true;
 		this.jobQuestionsService.getAll(page, this.searchQuery).subscribe(
 			(data: JobQuestions) => {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
-				this.loaded = true;
 				this.jobQuestionGroupsList = data;
+				this.isLoading = false;
 			},
 			() => {
-				this.loaded = true;
+				this.isLoading = false;
 			},
 		);
 	}
 
-	onEdit(id: string): void {
+	onUpdate(id: string): void {
 		this.router.navigate([`admin/job-question-builder/update/${id}`]);
 	}
 
@@ -80,7 +82,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.paginationService.updateURL();
 	}
 
-	deleteModal(form: JobQuestionsGroup): void {
+	handleDeleteRestoreModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
@@ -111,5 +113,11 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

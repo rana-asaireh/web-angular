@@ -109,7 +109,8 @@
 
     },
     "questions_builder": {
-        "questions_builder": "Questions Builder"
+        "questions_builder": "Questions Builder",
+        "created_on":"Created On"
     },
     "admin": {
         "users.create_label": "Create Users",
@@ -1276,7 +1277,8 @@
         "are_you_sure_want_to_remove_question": "Are you sure you want to remove this question?",
         "no_questionnaires_found": "No Questionnaires Found",
         "questionnaire_form": "Questionnaire Form",
-        "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
+        "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job",
+        "number_of_questions":"No. of Questions"
     },
     "form_builder": {
         "use_as_filter": "Use as a filter",
