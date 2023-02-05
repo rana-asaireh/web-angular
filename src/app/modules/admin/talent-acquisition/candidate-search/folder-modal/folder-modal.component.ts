@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Folder } from '@shared/models/folder.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-folder-modal',
@@ -24,11 +25,17 @@ export class FolderModalComponent implements OnInit {
 		},
 	};
 
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.folder',
+		type: 'submit',
+	};
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit() {
 		if (this.folder) {
 			this.folderName.answer = [this.folder?.name];
+		} else {
+			this.modalSchema.submitLabel = 'talent_acquisition.create_new';
 		}
 	}
 

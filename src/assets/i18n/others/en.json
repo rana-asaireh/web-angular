@@ -132,7 +132,7 @@
         "change":"Change",
         "add_new": "Add New",
         "enter":"Enter",
-        "download":"download"
-
+        "download":"download",
+        "comma":","
     }
 }

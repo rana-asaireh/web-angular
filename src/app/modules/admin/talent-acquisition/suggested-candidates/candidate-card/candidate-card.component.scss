@@ -1,9 +1,13 @@
 @import 'src/app/styles/variables.scss';
 
 .profile-image {
-	width: 216px;
-	height: 216px;
+	width: 108px;
+	height: 108px;
 	object-fit: cover;
+	@media (min-width: $md) {
+		width: 216px;
+		height: 216px;
+	}
 }
 
 .candidate-card-item {

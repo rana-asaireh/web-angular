@@ -150,4 +150,10 @@
 	.tab-content {
 		width: 100%;
 	}
+	:host-context([dir='rtl']) {
+		.sidebar .toggle {
+			left: -58% !important;
+			transform: translateY(-50%) rotate(180deg) !important;
+		}
+	}
 }

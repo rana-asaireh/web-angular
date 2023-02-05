@@ -153,7 +153,7 @@ $types: primary, success, danger, warning, dark, 'gold';
 .btn-sm {
 	height: $input-sm;
 	font-size: 16px;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-md;
 	&.icon-button {
 		width: $input-sm;
 	}
@@ -161,14 +161,14 @@ $types: primary, success, danger, warning, dark, 'gold';
 
 .btn-md {
 	height: $input-md;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-md;
 	&.icon-button {
 		width: $input-md;
 	}
 }
 .btn-lg {
 	height: $input-lg;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-md;
 	&.icon-button {
 		width: $input-lg;
 	}
