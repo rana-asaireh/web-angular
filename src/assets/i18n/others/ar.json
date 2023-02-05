@@ -119,13 +119,16 @@
         "accepted":"تم القبول",
         "waiting":"في الانتظار",
         "pending":"في الانتظار",
+        "question_mark":"؟",
         "candidate_search_no_found_message":"لم نستطع العثور عن الذي تبحث عنه",
         "change":"تغيير الصورة",
-         "add_new": "أضف جديد"
-,
+         "add_new": "أضف جديد",
         "enter":"أدخل",
+        "download":"تنزيل",
+        "comma":"،",
         "copy":"نسخ",
         "copied":"تم النسخ",
         "unable_to_copy_text":"لا يمكن نسخ النص"
+
     }
 }

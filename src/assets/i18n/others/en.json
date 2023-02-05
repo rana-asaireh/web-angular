@@ -127,6 +127,7 @@
         "accepted":"Accepted",
         "waiting":"Waiting",
         "pending":"Pending",
+        "question_mark":"?",
         "candidate_search_no_found_message":"We couldn’t find what you’re looking for",
         "change":"Change",
         "add_new": "Add New",
@@ -134,7 +135,8 @@
         "copy":"Copy",
         "copied":"Copied",
         "unable_to_copy_text":"Unable to copy text"
-
-
+,
+        "download":"download",
+        "comma":","
     }
 }

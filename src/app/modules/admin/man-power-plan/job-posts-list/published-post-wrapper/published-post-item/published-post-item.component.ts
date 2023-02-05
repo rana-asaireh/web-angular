@@ -76,45 +76,11 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
 
-		this.numberOfVacanciesCardInfoSchema = {
-			label: 'man_power_plan.no_of_vacancies',
-			value: this.jobPost?.basic_details?.number_of_vacancies || 0,
-			isFade: true,
-			isCenter: false,
-		};
-		this.numberOfClosedVacanciesCardInfoSchema = {
-			label: 'man_power_plan.closed_vacancies',
-			value: this.jobPost?.closed_vacancies || 0,
-			isFade: true,
-			isCenter: false,
-		};
-
-		this.numberOfViewsCardInfoSchema = {
-			label: 'man_power_plan.no_of_views',
-			value: this.jobPost?.views || 0,
-			isFade: true,
-			isCenter: false,
-		};
-
 		this.numberOfApplicationsCardInfoSchema = {
 			label: 'man_power_plan.no_of_applications',
 			value: this.jobPost?.applicants_count || 0,
 			isActive: this.canSeeApplications,
 			isFade: !this.canSeeApplications,
-			isCenter: false,
-		};
-
-		this.ApplicationRatioCardInfoSchema = {
-			label: 'man_power_plan.application_ratio',
-			value: this.jobPost?.closed_vacancies || 0,
-			isFade: true,
-			isCenter: false,
-		};
-
-		this.numberOfDaysOpenCardInfoSchema = {
-			label: 'man_power_plan.no_of_days_open',
-			value: this.numberOfDaysOpen,
-			isFade: true,
 			isCenter: false,
 		};
 	}

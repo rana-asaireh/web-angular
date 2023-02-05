@@ -17,6 +17,7 @@
 		&::after {
 			width: calc(1rem - 5px);
 			height: calc(1rem - 5px);
+			left: -2.1rem;
 		}
 	}
 	.switch {
@@ -38,20 +39,24 @@
 }
 
 .custom-control-label-filter::before {
-	left: 20rem !important;
+	right: 4px !important;
+	left: auto !important;
 }
 .custom-control-label-filter::after {
-	left: 20rem !important;
+	right: 4px !important;
+	left: auto !important;
 }
 :host-context([dir='rtl']) {
 	.custom-switch {
+		padding-right: 2.25rem !important;
 		.custom-control-input:checked ~ .custom-control-label::after {
 			background-color: var(--primary);
+			transform: translateX(-0.75rem);
 		}
 		.custom-control-label {
 			&::before {
 				left: inherit !important;
-				right: 2.25rem;
+				right: -2.1rem;
 				width: 2rem;
 				top: 0.11rem;
 			}
@@ -64,15 +69,15 @@
 			&.custom-control-input ~ .switch.custom-control-label::before {
 				background-color: $white;
 				left: inherit !important;
-				right: 1.7rem;
+				right: -2.1rem;
 			}
 			&.custom-control-input ~ .switch.custom-control-label::after {
 				left: inherit !important;
-				right: 2.9rem;
+				right: -1.9rem;
 			}
 			&.custom-control-input:checked ~ .switch.custom-control-label::after {
 				left: inherit !important;
-				right: 2.6rem;
+				right: -1.7rem;
 			}
 		}
 	}
@@ -92,12 +97,12 @@
 		padding: 0px !important;
 	}
 	.custom-control-label-filter::before {
-		left: initial;
-		right: 20rem !important;
+		left: 4px !important;
+		right: auto !important;
 	}
 	.custom-control-label-filter::after {
-		left: initial;
-		right: 20rem !important;
+		left: 4px !important;
+		right: auto !important;
 	}
 }
 .word-break {
