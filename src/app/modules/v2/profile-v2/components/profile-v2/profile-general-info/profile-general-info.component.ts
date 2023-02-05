@@ -1,5 +1,5 @@
-import { Component, Input, OnChanges } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -13,6 +13,7 @@ import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/c
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { SkillsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/skills/skills-modal/skills-modal.component';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -22,7 +23,8 @@ import { TagsService } from 'src/app/modules/job-seeker/profile/profile-componen
 export class ProfileGeneralInfoComponent implements OnChanges {
 	listCurrentWorkExperience: any[] = [];
 	currentWorkExperience: any;
-
+	@Input() canEdit = false;
+	@Output() profileUpdated = new EventEmitter();
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
@@ -33,8 +35,9 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		private tagsService: TagsService,
 	) {}
 	@Input() profile?: Profile;
-	applicantObject!: Applicant;
-	profileImage: any;
+	@Input() applicantObject!: Applicant;
+	profileImage: SafeUrl | undefined = undefined;
+	profileImageError = false;
 	actions = [
 		APPLICANT_ACTIONS_KEYS.ADD_TAG,
 		APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
@@ -46,13 +49,9 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	ngOnChanges(): void {
 		this.getProfileImage();
 		this.getCurrentWork();
-		if (this.profile) {
-			this.applicantObject = this.generateApplicantObject(this.profile);
-		}
 	}
 
 	getProfileImage(): void {
-		console.log(this.profile);
 		if (this.profile?.profile_picture) {
 			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
@@ -105,13 +104,6 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		}
 	}
 
-	generateApplicantObject(profile: Profile): any {
-		return {
-			_id: profile?._id,
-			jobseeker: profile,
-		};
-	}
-
 	addTags(event: any): void {
 		const tags = this.tagsService.concatenateTags(event, this.profile);
 		if (this.profile) {
@@ -130,5 +122,10 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	}
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+	openGeneralModal(): void {
+		const generalModal = this.modalService.open(GeneralInfoModalComponent, { size: 'lg' });
+		generalModal.componentInstance.profile = this.profile;
+		generalModal.result.then(() => this.profileUpdated.emit());
 	}
 }

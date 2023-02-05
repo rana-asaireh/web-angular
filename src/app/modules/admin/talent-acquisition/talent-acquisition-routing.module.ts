@@ -7,7 +7,6 @@ import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-c
 import { AccessGuard } from './guards/access.guard';
 import { FoldersListGuard } from './guards/folders-list.guard';
 import { CandidateSearchGuard } from './candidate-search/guards/candidate-search.guard';
-// import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
 import { CandidateProfileGuard } from './guards/candidate-profile.guard';
 import { SuggestedCandidatesGuard } from './guards/suggested-candidates.guard';
 import { ApplicantAnalysisGuard } from './guards/applicant-analysis.guard';

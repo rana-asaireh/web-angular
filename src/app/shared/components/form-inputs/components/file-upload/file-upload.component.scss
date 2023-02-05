@@ -189,7 +189,7 @@
 		}
 		.single {
 			.dropzoneTemplate {
-				width: fit-content;
+				// width: fit-content;
 			}
 			.drag {
 				file-preview-item {
@@ -265,7 +265,7 @@
 	.drag-container {
 		height: 252px !important;
 		width: auto !important;
-		max-width: 440px !important;
+		// max-width: 440px !important;
 		background-color: $light-bg3;
 		border: dashed 1px #e5e5e5 !important;
 	}
@@ -278,5 +278,13 @@
 			right: 129px !important;
 			left: 0;
 		}
+	}
+}
+::ng-deep {
+	#dropZone {
+		max-width: none !important;
+	}
+	ngx-awesome-uploader {
+		max-width: none !important;
 	}
 }

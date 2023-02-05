@@ -33,7 +33,22 @@ export interface RegistrationForm {
 
 export interface Schema extends RegistrationFormSection {
 	fullWidth?: boolean;
-	customView?: { title: string; fields: { fields: string[]; separator?: string }[] };
+	customView?: {
+		mainTitle: { title: string; formatter: Function };
+		fields: {
+			title?: string;
+			fields: string[];
+			separator?: string;
+			withSpacing?: string;
+			formatter?: Function;
+			isList?: boolean;
+		}[];
+		actionButton?: {
+			icon?: string;
+			label: string;
+			action: Function;
+		};
+	};
 	section?: string;
 	apiCall: Function;
 }

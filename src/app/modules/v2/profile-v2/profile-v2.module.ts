@@ -11,6 +11,8 @@ import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { ProfileGeneralInfoComponent } from './components/profile-v2/profile-general-info/profile-general-info.component';
 import { UserTagComponent } from './components/profile-v2/user-tag/user-tag.component';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { GeneralInfoModalComponent } from './components/profile-v2/profile-general-info/general-info-modal/general-info-modal.component';
 
 const declarations = [
 	ProfileV2Component,
@@ -21,7 +23,7 @@ const declarations = [
 ];
 
 @NgModule({
-	declarations: [...declarations],
+	declarations: [...declarations, GeneralInfoModalComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -34,5 +36,6 @@ const declarations = [
 		ApplicantActionsModule,
 	],
 	exports: [...declarations],
+	providers: [LocalizedDatePipe],
 })
 export class ProfileV2Module {}

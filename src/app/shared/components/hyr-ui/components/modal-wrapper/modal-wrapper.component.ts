@@ -9,6 +9,7 @@ import { MODAL_TYPE } from '@shared/constants/general';
 })
 export class ModalWrapperComponent implements OnInit {
 	@Input() modalSchema!: ModalWrapper;
+	@Input() isLoading = false;
 	@Output() submitClicked = new EventEmitter();
 	@Output() closeButtonClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;

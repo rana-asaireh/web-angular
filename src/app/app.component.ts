@@ -32,7 +32,6 @@ export class AppComponent implements OnInit {
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
 		this.loadProgressBarConfig();
-		this.ngbModalConfig.backdropClass = 'w-100';
 	}
 
 	readLanguageFromUrl(): void {
@@ -77,6 +76,7 @@ export class AppComponent implements OnInit {
 
 	loadModalDefaultConfig(): void {
 		this.modalConfig.centered = true;
+		this.ngbModalConfig.backdropClass = 'w-100';
 	}
 
 	loadToolTipConfig(): void {

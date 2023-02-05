@@ -3,7 +3,8 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Schema } from '@shared/models/registration-form.model';
-// import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { yearMonthDay } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-profile-info-modal',
 	templateUrl: './profile-info-modal.component.html',
@@ -11,6 +12,7 @@ import { Schema } from '@shared/models/registration-form.model';
 })
 export class ProfileInfoModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
+	isLoading = false;
 	sectionFormArray = new FormArray([]);
 	constructor() {}
 
@@ -34,29 +36,38 @@ export class ProfileInfoModalComponent implements OnInit {
 	@Input() fields: any;
 	formGroup = new FormGroup({});
 	RegistrationFormStep: any;
-	websiteSettings: any;
-	log(): void {
-		console.log(this.schema);
-		// console.log(this.fields?.[this.schema?.section]);
-		console.log(this.sectionFormArray.getRawValue());
+	websiteSettings!: WebsiteSettings;
+	submitSection(): void {
+		//TODO:: Fix loading behavior when error is being intercepted
+		//this.isLoading=true;
 		const formattedResponse = {};
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
 			if (field.type === 'composite') {
 				if (field?.[field?.key]?.length) {
-					field?.[field?.key]?.forEach((subChild: any) => {
+					field?.[field?.key]?.forEach((subChild: any, index: number) => {
 						Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {
 							if (!formattedResponse[field.key]) {
-								formattedResponse[field.key] = [{}];
+								formattedResponse[field.key] = [];
 							}
-							formattedResponse[field.key][0][key] = value?.[key];
+							if (!formattedResponse[field.key][index]) {
+								formattedResponse[field.key][index] = {};
+							}
+							if (value.type === 'date') {
+								formattedResponse[field.key][index][key] = yearMonthDay(value?.[key]);
+							} else {
+								formattedResponse[field.key][index][key] = value?.[key];
+							}
 						});
 					});
 				}
 			} else {
-				formattedResponse[field.key] = field?.[field.key];
+				if (field.type === 'date') {
+					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
+				} else {
+					formattedResponse[field.key] = field?.[field.key];
+				}
 			}
 		});
-		console.log(formattedResponse);
 		this.schema.apiCall(formattedResponse);
 	}
 }

@@ -39,6 +39,7 @@ export interface DynamicInput {
 	isShowMore?: boolean;
 	filterConfig?: FilterConfig;
 	isCard?: boolean;
+	formatter?: Function; // used to format profile schema builder fields
 }
 
 export interface DynamicInputConfigs {
@@ -90,6 +91,10 @@ export interface DynamicInputConfigs {
 	fileUploadType?: fileUpload;
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
+	isSearchable?: boolean;
+	addTag?: boolean;
+	canClearAll?: boolean;
+	isDisabled?: boolean;
 }
 
 export interface Validations {

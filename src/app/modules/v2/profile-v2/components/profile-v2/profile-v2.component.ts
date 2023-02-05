@@ -1,10 +1,20 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { COMPOSITE } from '@shared/constants/general';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, GRADES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	GRADES,
+	INPUT_BUILDER_TYPES,
+	PDF_EXTENSIONS,
+} from '@shared/constants/inputs';
+import { Applicant } from '@shared/models/applicant';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { PublicAction } from '@shared/models/public-action-modal';
@@ -14,14 +24,19 @@ import {
 	RegistrationFormStep,
 	RegistrationFormSection,
 } from '@shared/models/registration-form.model';
+import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { AgePipe } from '@shared/pipes/age.pipe';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { generateDateObject } from '@shared/utilities/dates';
-// import { certificate, educationInformation, professionalExperience, profile, summary, tags, workExperience } from '@v2/profile-v2/schemas/schema';
+import { downloadFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
 
 @Component({
@@ -33,8 +48,177 @@ export class ProfileV2Component implements OnInit {
 	@Input() extendedFields: any = {};
 	profile!: Profile;
 	customSections: Schema[] = [];
-	applicantObject!: any;
+	applicantObject!: Applicant;
+	isLoading = false;
+	canEdit = false;
+	tag: DynamicInput = {
+		key: 'tags',
+		label: 'job_seeker.tags_label',
+		value: '',
+		placeholder: 'job_seeker.tags_placeholder',
+		validations: {
+			exists: true,
+		},
+		config: {},
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+	};
+	schemaUtils = {
+		apiCalls: {
+			professionalInformation: (data: any) =>
+				this.profileService.submitProfessionalInformation(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('professional_information');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				),
+			personalInformation: (data: any) =>
+				this.profileService.submitPersonalInformation(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('personal_information');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				),
 
+			workExperiences: (data: any) => {
+				this.profileService.submitWorkExperiences(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('work_experiences');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+			},
+			education: (data: any) => {
+				this.profileService.submitEducation(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('education');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						console.log('test');
+						this.isLoading = false;
+						this.ref.detectChanges();
+					},
+				);
+			},
+			certificates: (data: any) => {
+				this.profileService.submitCertificates(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('certificates');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+			},
+			tags: (data: any) => {
+				this.profileService.submitTags(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('tags');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+			},
+			summary: (data: any) => {
+				//TODO:: to be implemented
+				this.profileService.updateCustomField(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('other_information');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+			},
+			customSection: (data: any) => {
+				this.profileService.updateCustomField(data).subscribe(
+					result => {
+						console.log(result);
+						this.showToastMessage('other_information');
+						this.modalService.dismissAll();
+						this.loadProfileData();
+						this.isLoading = false;
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+			},
+		},
+		pipe: {
+			age: (data: string) => this.agePipe.transform(data),
+			date: (data: string) => this.localizedDate.transform(data, 'mediumDate'),
+			language: (langs: [any]) => {
+				let text = '';
+				langs?.forEach((lang: any, index: number) => {
+					text +=
+						(index ? ', ' : '') +
+						(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+							?.job_seeker || lang?.language?.job_seeker) +
+						' (' +
+						this.translateService.instant('job_seeker.' + lang.level) +
+						')';
+				});
+				return text || 'N/A';
+			},
+			text: (data: any) => {
+				return (
+					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
+					data?.name ||
+					data ||
+					'N/A'
+				);
+			},
+			booleanType: (data: boolean) => {
+				return data
+					? this.translateService.instant('job_seeker.yes')
+					: this.translateService.instant('job_seeker.no');
+			},
+			rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
+				if (rolesAndResponsibilities.length === 1) {
+					rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
+					console.log(rolesAndResponsibilities[0].split('\n'));
+					return rolesAndResponsibilities[0].split('\n');
+				}
+				return 'N/A';
+			},
+		},
+	};
 	schema: Schema[] = [
 		{
 			title: 'job_seeker.professional_experience',
@@ -51,6 +235,7 @@ export class ProfileV2Component implements OnInit {
 					},
 					dropdown_values_key: DROPDOWN_VALUES.SECTORS,
 					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'functional_area',
@@ -63,6 +248,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'experience_level',
@@ -75,6 +261,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'highest_education',
@@ -87,6 +274,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'current_job_type',
@@ -99,6 +287,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'notice_period',
@@ -111,6 +300,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					dropdown_values_key: DROPDOWN_VALUES.NOTICE_PERIODS,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'years_of_experience',
@@ -122,6 +312,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 						min: 0,
 					},
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'last_month_salary',
@@ -133,6 +324,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 						min: 0,
 					},
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'expected_monthly_salary',
@@ -144,6 +336,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 						min: 0,
 					},
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'preferred_currency',
@@ -151,12 +344,10 @@ export class ProfileV2Component implements OnInit {
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					label: 'job_seeker.preferred_currency',
 					dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 			],
-			apiCall: (data: any) =>
-				this.profileService.submitProfessionalInformation(data).subscribe(result => {
-					console.log(result);
-				}),
+			apiCall: (data: any) => this.schemaUtils.apiCalls?.professionalInformation(data),
 		},
 		{
 			title: 'job_seeker.personal_information',
@@ -172,6 +363,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'marital_status',
@@ -184,6 +376,7 @@ export class ProfileV2Component implements OnInit {
 					},
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'gender',
@@ -196,6 +389,7 @@ export class ProfileV2Component implements OnInit {
 					},
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES.GENDERS,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'visa_status',
@@ -208,6 +402,7 @@ export class ProfileV2Component implements OnInit {
 					},
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'residency_id',
@@ -218,6 +413,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'date_of_birth',
@@ -228,6 +424,7 @@ export class ProfileV2Component implements OnInit {
 						max: generateDateObject(new Date()),
 					},
 					type: INPUT_BUILDER_TYPES.DATE,
+					formatter: (data: any) => this.schemaUtils.pipe.date(data),
 				},
 				{
 					key: 'home_address',
@@ -238,6 +435,7 @@ export class ProfileV2Component implements OnInit {
 						exists: true,
 					},
 					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'driving_license',
@@ -251,6 +449,7 @@ export class ProfileV2Component implements OnInit {
 						{ _id: 'true', option: 'true', label: 'yes' },
 						{ _id: 'false', option: 'false', label: 'no' },
 					],
+					formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
 				},
 				{
 					key: 'country_of_issue',
@@ -262,6 +461,7 @@ export class ProfileV2Component implements OnInit {
 					},
 					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 				{
 					key: 'languages',
@@ -269,6 +469,7 @@ export class ProfileV2Component implements OnInit {
 					isCard: true,
 					multiple: true,
 					type: 'composite',
+					formatter: (data: any) => this.schemaUtils.pipe.language(data),
 					children: [
 						{
 							type: 'dropdown_values',
@@ -319,10 +520,7 @@ export class ProfileV2Component implements OnInit {
 					],
 				},
 			],
-			apiCall: (data: any) =>
-				this.profileService.submitPersonalInformation(data).subscribe(result => {
-					console.log(result);
-				}),
+			apiCall: (data: any) => this.schemaUtils.apiCalls?.personalInformation(data),
 		},
 		{
 			title: 'job_seeker.work_experiences',
@@ -338,58 +536,69 @@ export class ProfileV2Component implements OnInit {
 							key: 'company',
 							label: 'job_seeker.company',
 							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
 						},
 						{
 							key: 'job',
 							label: 'job_seeker.job_title',
 							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
 						},
 						{
 							key: 'sector',
 							label: 'job_seeker.sector',
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 							dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
 						},
 						{
 							key: 'country',
 							label: 'job_seeker.country',
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 							dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
 						},
 						{
 							key: 'city',
 							label: 'job_seeker.city',
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 							dropdown_values_key: DROPDOWN_VALUES.CITIES,
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
 						},
 						{
 							key: 'start_date',
 							label: 'job_seeker.start_date',
 							type: INPUT_BUILDER_TYPES.DATE,
+							formatter: (data: any) => this.schemaUtils.pipe.date(data),
 						},
 						{
 							key: 'end_date',
 							label: 'job_seeker.end_date',
 							type: INPUT_BUILDER_TYPES.DATE,
+							formatter: (data: any) => this.schemaUtils.pipe.date(data),
 						},
 						{
 							key: 'currently_working',
 							label: 'job_seeker.currently_working',
 							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							value: 'false',
 							validations: {
 								exists: false,
 								isFloat: false,
 								isEmail: false,
 								isBoolean: true,
 							},
+							formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
 						},
 						{
 							key: 'default',
 							label: 'job_seeker.default',
 							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							value: false,
 							config: {
 								isSwitch: true,
 							},
+							formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
 						},
 						{
 							key: 'roles_and_responsibilities',
@@ -399,10 +608,41 @@ export class ProfileV2Component implements OnInit {
 					],
 				},
 			],
-			apiCall: (data: any) =>
-				this.profileService.submitWorkExperiences(data).subscribe(result => {
-					console.log(result);
-				}),
+			customView: {
+				mainTitle: { title: 'job', formatter: (data: any) => this.schemaUtils.pipe.text(data) },
+				fields: [
+					{ fields: ['company'], formatter: (data: any) => this.schemaUtils.pipe.text(data) },
+					{ fields: ['sector'], formatter: (data: any) => this.schemaUtils.pipe.text(data) },
+					{
+						fields: ['country', 'city'],
+						separator: ',',
+						withSpacing: 'mr-1',
+						formatter: (data: any) => this.schemaUtils.pipe.text(data),
+					},
+					{
+						fields: ['start_date', 'end_date'],
+						separator: '-',
+						withSpacing: 'mx-1',
+						formatter: (data: any) => this.schemaUtils.pipe.date(data),
+					},
+					{
+						fields: ['currently_working'],
+						title: 'job_seeker.currently_working',
+						formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
+					},
+					{
+						fields: ['default'],
+						title: 'job_seeker.default',
+						formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
+					},
+					{
+						fields: ['roles_and_responsibilities'],
+						formatter: (data: any) => this.schemaUtils.pipe.rolesAndResponsibilities(data),
+						isList: true,
+					},
+				],
+			},
+			apiCall: (data: any) => this.schemaUtils.apiCalls.workExperiences(data),
 		},
 		{
 			title: 'job_seeker.summary',
@@ -411,13 +651,11 @@ export class ProfileV2Component implements OnInit {
 					key: 'summary',
 					label: 'job_seeker.summary',
 					type: INPUT_BUILDER_TYPES.FREE_TEXT,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
 				},
 			],
 			fullWidth: true,
-			apiCall: (data: any) =>
-				this.profileService.submitWorkExperiences(data).subscribe(result => {
-					console.log(result);
-				}),
+			apiCall: (data: any) => this.schemaUtils.apiCalls.summary(data),
 		},
 		{
 			title: 'job_seeker.education',
@@ -499,50 +737,138 @@ export class ProfileV2Component implements OnInit {
 				},
 			],
 			customView: {
-				title: 'university_or_school',
+				mainTitle: {
+					title: 'university_or_school',
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
+				},
 				fields: [
-					{ fields: ['currently_studying'] },
-					{ fields: ['start_date', 'end_date'], separator: '-' },
-					{ fields: ['grade', 'grading_system'], separator: '/' },
-					{ fields: ['educational_qualification'] },
-					{ fields: ['field_of_study'] },
-					{ fields: ['city', 'country'], separator: ',' },
+					{
+						fields: ['currently_studying'],
+						title: 'job_seeker.currently_studying',
+						formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
+					},
+					{
+						fields: ['start_date', 'end_date'],
+						separator: '-',
+						withSpacing: 'mx-2',
+						formatter: (data: any) => this.schemaUtils.pipe.date(data),
+					},
+					{
+						title: 'job_seeker.grading_system',
+						fields: ['grade', 'grading_system'],
+						separator: '/',
+						formatter: (data: any) => this.schemaUtils.pipe.text(data),
+					},
+					{
+						fields: ['educational_qualification'],
+						formatter: (data: any) => this.schemaUtils.pipe.text(data),
+					},
+					{ fields: ['field_of_study'], formatter: (data: any) => this.schemaUtils.pipe.text(data) },
+					{
+						fields: ['city', 'country'],
+						separator: ',',
+						withSpacing: 'mr-1',
+						formatter: (data: any) => this.schemaUtils.pipe.text(data),
+					},
 				],
 			},
-			apiCall: (data: any) =>
-				this.profileService.submitEducation(data).subscribe(result => {
-					console.log(result);
-				}),
+			apiCall: (data: any) => this.schemaUtils?.apiCalls?.education(data),
 		},
 		{
 			title: 'job_seeker.certificates',
-			fields: [],
-			apiCall: (data: any) =>
-				this.profileService.submitCertificates(data).subscribe(result => {
-					console.log(result);
-				}),
+			section: 'certificates',
+			fields: [
+				{
+					key: 'certificates',
+					label: 'Certificates',
+					type: 'composite',
+					multiple: true,
+					children: [
+						{
+							key: 'start_date',
+							label: 'job_seeker.start_date',
+							value: '',
+							type: 'date',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'end_date',
+							label: 'job_seeker.end_date',
+							value: '',
+							type: INPUT_BUILDER_TYPES.DATE,
+							validations: {
+								exists: true,
+							},
+						},
+
+						{
+							key: 'certificate',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							label: 'job_seeker.certificate',
+							validations: { exists: true },
+						},
+						{
+							key: 'institute_name',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							label: 'job_seeker.institute_name',
+							validations: { exists: true },
+						},
+
+						{
+							key: 'document',
+							label: '',
+							value: '',
+							type: INPUT_BUILDER_TYPES.UPLOAD,
+							config: {
+								hideTopLabel: true,
+								showPreviewContainer: true,
+								accept: '.pdf',
+								extensions: PDF_EXTENSIONS,
+								icon: 'upload_file',
+							},
+							validations: { exists: true },
+						},
+					],
+				},
+			],
+			apiCall: (data: any) => this.schemaUtils?.apiCalls?.certificates(data),
+			customView: {
+				mainTitle: { title: 'certificate', formatter: (data: any) => this.schemaUtils.pipe.text(data) },
+				fields: [
+					{ fields: ['institute_name'], formatter: (data: any) => this.schemaUtils.pipe.text(data) },
+					{
+						fields: ['start_date', 'end_date'],
+						separator: '-',
+						withSpacing: 'mx-1',
+						formatter: (data: any) => this.schemaUtils.pipe.date(data),
+					},
+				],
+				actionButton: {
+					icon: 'ri-eye-line',
+					label: 'job_seeker.view_certificate',
+					action: (fileKey: string) =>
+						downloadFile(
+							apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
+							fileKey,
+						),
+				},
+			},
 		},
 		{
 			title: 'job_seeker.tags',
-			fields: [
-				{
-					key: 'tags',
-					label: 'job_seeker.tags_label',
-					value: '',
-					placeholder: 'job_seeker.tags_placeholder',
-					validations: {
-						exists: true,
-					},
-					config: {
-						multiple: true,
-					},
-					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				},
-			],
-			apiCall: (data: any) =>
-				this.profileService.submitTags(data).subscribe(result => {
-					console.log(result);
-				}),
+			section: 'tags',
+			fields: [],
+			apiCall: (data: any) => this.schemaUtils.apiCalls.tags(data),
+			fullWidth: true,
+		},
+		{
+			title: 'job_seeker.other_information',
+			fields: [],
+			apiCall: (data: any) => {
+				this.schemaUtils.apiCalls.customSection(data);
+			},
 		},
 	];
 	applicationId?: string;
@@ -559,6 +885,12 @@ export class ProfileV2Component implements OnInit {
 		private profileService: ProfileService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private applicationDetailService: ApplicationDetailService,
+		private tagsService: TagsService,
+		private agePipe: AgePipe,
+		private localizedDate: LocalizedDatePipe,
+		private ref: ChangeDetectorRef,
+		private translateService: TranslateService,
+		private currentUser: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -567,11 +899,14 @@ export class ProfileV2Component implements OnInit {
 		this.action = this.route.snapshot.queryParams.action;
 		if (id) {
 			this.loadCandidateData(id);
+		} else {
+			this.loadProfileData();
 		}
 		if (this.action) {
 			this.loadActionDetails();
 		}
 		this.loadWebsiteSettings();
+		this.addTagOptions();
 	}
 
 	loadWebsiteSettings(): void {
@@ -579,6 +914,24 @@ export class ProfileV2Component implements OnInit {
 			this.websiteSettings = websiteSettings;
 		});
 	}
+
+	loadProfileData = (): void => {
+		this.profileService.profile().subscribe((data: Profile) => {
+			Object.keys(data.custom_fields).forEach(key => {
+				const customFieldValue = data.custom_fields[key];
+				// If field value is array and first item contains job_seeker, then its a multi dropdown list
+				if (Array.isArray(customFieldValue) && customFieldValue.length && customFieldValue[0].job_seeker) {
+					data[key] = customFieldValue.map((fieldValueItem: DropdownItem) => fieldValueItem._id);
+				}
+			});
+			this.profile = { ...JSON.parse(JSON.stringify(data)) };
+			// call dynamic registration form fields schema just for new dynamic reg forms
+			if (data.registration_form?.dynamic_registration_form) {
+				this.getRegistrationFormDetails(data.registration_form._id);
+			}
+			this.canEdit = true;
+		});
+	};
 
 	loadActionDetails(): void {
 		this.applicationDetailService.getSharedActionDetails(this.action || '').subscribe((data: PublicAction) => {
@@ -607,8 +960,7 @@ export class ProfileV2Component implements OnInit {
 
 	getRegistrationFormDetails(id: string): void {
 		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
-			// const registrationForm= JSON.parse(JSON.stringify(data))
-			let m: any[] = [];
+			let allFieldsArray: any[] = [];
 			const customSteps = data.steps
 				.map((step: RegistrationFormStep) => {
 					// generate array of custom field with custom composites and their children fields
@@ -618,9 +970,9 @@ export class ProfileV2Component implements OnInit {
 							section.fields.forEach((field: DynamicInput) => {
 								// get the composite if at least on of its children is custom
 								if (!field?.children?.length) {
-									m.push(field);
+									allFieldsArray.push(field);
 								} else {
-									m.push(field?.children);
+									allFieldsArray.push(field?.children);
 								}
 								if (field.type === COMPOSITE) {
 									const customCompositeFields: DynamicInput[] = [];
@@ -642,7 +994,7 @@ export class ProfileV2Component implements OnInit {
 										field.children = customCompositeFields;
 										if (field.children.length) {
 											customFields.push(field);
-											m.push(field.children);
+											allFieldsArray.push(field.children);
 										}
 									}
 								} else if (!field.pre_defined) {
@@ -662,8 +1014,20 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			m = [].concat.apply([], m);
-			this.addDependencies(m);
+			if (this.customSections.length && this.schema?.[this.schema.length - 1]?.fields) {
+				this.schema[this.schema.length - 1].fields = [];
+				this.customSections.forEach(section => {
+					section.fields.forEach(field => {
+						field.formatter = this.schemaUtils?.pipe?.[field.type] || this.schemaUtils.pipe.text;
+						this.schema?.[this.schema.length - 1].fields.push(field);
+					});
+				});
+			} else {
+				this.schema.pop();
+			}
+			console.log(this.schema?.[this.schema.length - 1]);
+			allFieldsArray = [].concat.apply([], allFieldsArray);
+			this.addDependencies(allFieldsArray);
 		});
 	}
 
@@ -748,6 +1112,25 @@ export class ProfileV2Component implements OnInit {
 				}
 			});
 		});
-		console.log(this.schema);
+	}
+	addTagOptions(): void {
+		this.tagsService.get().subscribe((result: Tag[]) => {
+			this.tag.options = result.map((item: Tag) => {
+				return {
+					_id: item.name + '',
+					option: item.name,
+				};
+			});
+		});
+		const schemaIndex = this.schema.findIndex(schema => {
+			return schema.section === 'tags';
+		});
+		this.tag.formatter = (data: any) => this.schemaUtils.pipe.text(data);
+		this.schema?.[schemaIndex]?.fields?.push(this.tag);
+	}
+	showToastMessage(sectionName: string) {
+		this.toastService.show('job_seeker.' + sectionName + '_update_success', {
+			classname: 'bg-success text-light',
+		});
 	}
 }

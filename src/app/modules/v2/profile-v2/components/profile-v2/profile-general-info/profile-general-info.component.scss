@@ -1,0 +1,20 @@
+.profile-pic-overlay {
+	background: rgb(0, 0, 0);
+	background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+	z-index: 2;
+}
+.profile-pic-container {
+	height: 367px;
+	max-height: 367px;
+	object-fit: cover;
+}
+.default-profile-pic {
+	font-size: 394px;
+	transform: translateX(-9%);
+}
+:host-context([dir='rtl']) {
+	.default-profile-pic {
+		font-size: 394px;
+		transform: translateX(9%);
+	}
+}

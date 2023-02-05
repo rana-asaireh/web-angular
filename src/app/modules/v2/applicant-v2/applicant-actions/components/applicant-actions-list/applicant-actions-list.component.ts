@@ -31,6 +31,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
 import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { buttonSize } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -56,6 +57,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
+	@Input() size: buttonSize = 'btn-sm';
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();

@@ -70,6 +70,7 @@ import { RegistrationFormSectionFormComponent } from './registration-form/compon
 import { ProfileCustomFieldsComponent } from './profile/profile-components/profile-custom-fields/profile-custom-fields.component';
 import { EditCustomProfileSectionModalComponent } from './profile/profile-components/profile-custom-fields/edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { ExtendedFieldsItemsComponent } from './profile/profile-components/extended-fields-items/extended-fields-items.component';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -145,7 +146,7 @@ const components = [
 		NgbModule,
 		FormBuilderModule,
 	],
-	providers: [AgePipe, CustomFieldValuePipe],
+	providers: [AgePipe, CustomFieldValuePipe, LocalizedDatePipe],
 	exports: [components],
 })
 export class JobSeekerModule {}
