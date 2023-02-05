@@ -57,7 +57,6 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('getJobPostData');
 		this.loadApi('totalKeywordSearch');
 		this.loadApi('funnelAnalytics');
-		setTimeout(() => console.log(this.analytics), 3000);
 	}
 
 	initializeJobPostingAndJobApplication() {
