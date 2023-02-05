@@ -228,7 +228,7 @@ export class DashboardService {
 		return this.http.get<JobPostDataElastic>(`${apiPaths.dashboard.getJobPostData}?${query}`).pipe(
 			map(data => {
 				data.delayed_vacancies = data.delayed_vacancies.filter(vacancy => {
-					vacancy.doc_count;
+					return vacancy?.doc_count;
 				});
 				return data;
 			}),
