@@ -1257,7 +1257,7 @@ export class SettingsFormComponent implements OnInit {
 		}
 	}
 
-	enablePasswordLifeTiemInputs(event: boolean) {
+	enablePasswordLifeTimeInputs(event: boolean) {
 		this.isPasswordLifeTimeEnabled = event;
 		this.switchPasswordUsersEnability(this.isPasswordLifeTimeEnabled);
 	}
