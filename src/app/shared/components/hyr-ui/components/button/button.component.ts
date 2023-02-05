@@ -18,6 +18,7 @@ export class ButtonComponent {
 	@Input() isIconBold = false;
 	@Input() buttonType = 'button';
 	@Input() blockOn: buttonBlockOn = 'none';
+	@Input() isCenter = true;
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

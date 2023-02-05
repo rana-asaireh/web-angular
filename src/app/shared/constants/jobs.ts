@@ -92,3 +92,11 @@ export const DASHBOARD_JOB_STATUS = {
 	SOURCING: 'sourcing',
 	BALANCE: 'balance',
 };
+
+export const SHARED_OFFERS_ACTIONS = {
+	VIEW_CV: 'view_cv',
+	VIEW_PROFILE: 'view_profile',
+	VIEW_JOB_DETAILS: 'view_job_details',
+	VIEW_EVALUATION_FORM: 'view_evaluation_form',
+	VIEW_UPLOADED_DOCUMENTS: 'view_uploaded_documents',
+};
