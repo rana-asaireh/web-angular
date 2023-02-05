@@ -147,10 +147,16 @@ export class JobPostImportModalComponent implements OnInit {
 					if (rows.length) {
 						this.jobsList = rows;
 					}
-					if (this.progress === sheet.rowCount) {
+					if (this.progress === sheet?.rowCount) {
 						setTimeout(() => {
 							this.loading = false;
 						}, 1000);
+					}
+					if (!sheet) {
+						this.toastService.show(this.translateService.instant('man_power_plan.wrong_template'), {
+							classname: 'bg-danger text-light',
+						});
+						this.loading = false;
 					}
 				});
 			}
