@@ -138,6 +138,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			const i = this.rejectedApprover.reason.search('reason') + 7;
 			this.reasonMessage = this.rejectedApprover.reason.slice(i);
 		}
+
+		if (this.isCandidateStatusRejected && this.isSharedWithCandidate) {
+			this.reasonMessage = this.sharedOffersItem?.approved_by_jobseeker?.reason;
+		}
 	}
 
 	getStatus(approver: Approver): string {

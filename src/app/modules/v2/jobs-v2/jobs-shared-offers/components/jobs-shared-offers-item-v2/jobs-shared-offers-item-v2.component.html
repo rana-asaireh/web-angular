@@ -100,21 +100,6 @@
 							{{ 'talent_acquisition.accepted' | translate }}
 						</span>
 					</div>
-
-					<div
-						class="d-flex align-items-center text-color justify-content-center pt-2 pt-md-0"
-						*ngIf="
-							(!isSharedWithCandidate && !isStatusPending && !isStatusApproved && !isStatusRejected) ||
-							(isSharedWithCandidate &&
-								!isCandidateStatusAccepted &&
-								!isCandidateStatusPending &&
-								!isCandidateStatusRejected)
-						"
-					>
-						<span class="font-weight-bold">
-							{{ 'others.not_found' | translate }}
-						</span>
-					</div>
 				</div>
 			</div>
 		</div>
@@ -261,8 +246,8 @@
 				class="col-12 col-xl-6 col-xxl-4 d-flex flex-column justify-content-xxl-end align-items-xxl-end pl-xxl-3"
 			>
 				<ng-container *ngIf="!isSharedWithCandidate">
+					<div class="text-color mb-1">{{ 'talent_acquisition.approvers_status' | translate }}</div>
 					<ng-container *ngIf="sharedOffersItem.approvers.length">
-						<div class="text-color mb-1">{{ 'talent_acquisition.approvers_status' | translate }}</div>
 						<div class="d-flex justify-content-xxl-end mb-1">
 							<hyr-colored-arrow-stepper [steps]="steps"></hyr-colored-arrow-stepper>
 						</div>
@@ -308,7 +293,7 @@
 							</span>
 						</div>
 					</ng-container>
-					<div class="text-color" *ngIf="!sharedOffersItem.approvers.length">
+					<div class="text-gray-light2" *ngIf="!sharedOffersItem.approvers.length">
 						{{ 'others.not_found' | translate }}
 					</div>
 				</ng-container>
