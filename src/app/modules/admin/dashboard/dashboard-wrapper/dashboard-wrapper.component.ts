@@ -59,7 +59,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('funnelAnalytics');
 	}
 
-	initializeJobPostingAndJobApplication() {
+	initializeJobPostingAndJobApplication(): void {
 		this.jobPosting = [
 			{ id: 1, label: 'dashboard.month_jan', value: 0 },
 			{ id: 2, label: 'dashboard.month_feb', value: 0 },
