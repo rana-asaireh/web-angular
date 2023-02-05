@@ -14,19 +14,29 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { SHARED_OFFERS_ACTIONS } from '@shared/constants/jobs';
+import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-	selector: 'hyr-shared-buttons',
-	templateUrl: './shared-buttons.component.html',
-	styleUrls: ['./shared-buttons.component.scss'],
+	selector: 'hyr-jobs-shared-offers-actions-modal-v2',
+	templateUrl: './jobs-shared-offers-actions-modal-v2.component.html',
+	styleUrls: ['./jobs-shared-offers-actions-modal-v2.component.scss'],
 })
-export class SharedButtonsComponent implements OnInit {
+export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() jobApplication!: Applicant;
 	@Input() isSharedProfile = false;
 	@Input() canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
+	SharedOffersActions = {
+		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
+		[SHARED_OFFERS_ACTIONS.VIEW_PROFILE]: () => this.viewProfile(this.jobSeeker._id),
+		[SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS]: () => this.viewJobDetails(this.jobPost._id),
+		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
+		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(this.jobApplication._id),
+	};
 
 	constructor(
 		private router: Router,
@@ -36,6 +46,7 @@ export class SharedButtonsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -59,7 +70,7 @@ export class SharedButtonsComponent implements OnInit {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
 	}
 
-	downloadCv(fileName: string): void {
+	downloadCV(fileName: string): void {
 		if (fileName) {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
 		} else {
@@ -86,5 +97,49 @@ export class SharedButtonsComponent implements OnInit {
 			.subscribe((documents: ApplicantDocument[]) => {
 				this.talentAcquisitionService.openApplicantDocumentsService(documents);
 			});
+	}
+
+	openActionsModal(): void {
+		const modal = this.modalService.open(ActionsSheetModalComponent, { size: 'md' });
+		modal.componentInstance.actionsList = [
+			{
+				key: SHARED_OFFERS_ACTIONS.VIEW_CV,
+				label: 'man_power_plan.view_cv',
+				icon: 'ri-file-text-line',
+			},
+			{
+				key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
+				label: 'talent_acquisition.view_profile',
+				icon: 'ri-user-line',
+			},
+			{
+				key: SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS,
+				label: 'talent_acquisition.view_job_details',
+				icon: 'ri-briefcase-4-fill',
+			},
+
+			...(this.canViewEvaluationForms
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM,
+							label: 'talent_acquisition.view_evaluation_forms',
+							icon: 'ri-file-2-line',
+						},
+				  ]
+				: []),
+			...(this.canViewApplicationDocuments && !this.isSharedProfile
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
+							label: 'talent_acquisition.view_uploaded_documents',
+							icon: 'ri-file-copy-2-line',
+						},
+				  ]
+				: []),
+		];
+
+		modal.componentInstance.actionClicked.subscribe(({ action }: { action: { key: string } }) => {
+			this.SharedOffersActions[action?.key]?.();
+		});
 	}
 }

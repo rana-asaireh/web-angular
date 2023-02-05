@@ -97,14 +97,31 @@
 			<div class="col-12 col-md-12 col-lg-4 no-gutters px-3 py-3 job-card-border text-left">
 				<div class="mb-3 font-weight-bold">{{ 'man_power_plan.vacancies_stats' | translate }}</div>
 				<div class="row gap-2">
-					<hyr-info-section-card
-						class="col-12"
-						[cardInfoSchema]="numberOfVacanciesCardInfoSchema"
-					></hyr-info-section-card>
-					<hyr-info-section-card
-						class="col-12"
-						[cardInfoSchema]="numberOfClosedVacanciesCardInfoSchema"
-					></hyr-info-section-card>
+					<hyr-fade-card-wrapper class="col-12">
+						<ng-template #bodyTemplate>
+							<div>
+								<div class="mb-2 text-heading font-weight-bolder">
+									{{ jobPost?.basic_details?.number_of_vacancies || 0 }}
+								</div>
+								<div class="text-color">
+									{{ 'man_power_plan.no_of_vacancies' | translate }}
+								</div>
+							</div>
+						</ng-template>
+					</hyr-fade-card-wrapper>
+
+					<hyr-fade-card-wrapper class="col-12">
+						<ng-template #bodyTemplate>
+							<div>
+								<div class="mb-2 text-heading font-weight-bolder">
+									{{ this.jobPost?.closed_vacancies || 0 }}
+								</div>
+								<div class="text-color">
+									{{ 'man_power_plan.closed_vacancies' | translate }}
+								</div>
+							</div>
+						</ng-template>
+					</hyr-fade-card-wrapper>
 				</div>
 			</div>
 
@@ -112,8 +129,20 @@
 				<div class="mb-3 px-2 font-weight-bold">{{ 'man_power_plan.jobs_Stats' | translate }}</div>
 				<div class="d-flex flex-row flex-wrap no-gutters row-gap-2">
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-info-section-card [cardInfoSchema]="numberOfViewsCardInfoSchema"></hyr-info-section-card>
+						<hyr-fade-card-wrapper>
+							<ng-template #bodyTemplate>
+								<div>
+									<div class="mb-2 text-heading font-weight-bolder">
+										{{ jobPost?.views || 0 }}
+									</div>
+									<div class="text-color">
+										{{ 'man_power_plan.no_of_views' | translate }}
+									</div>
+								</div>
+							</ng-template>
+						</hyr-fade-card-wrapper>
 					</div>
+
 					<div
 						class="col-6 col-lg-12 col-xxl-6 px-2"
 						[ngClass]="{ 'cursor-pointer': canSeeApplications }"
@@ -121,19 +150,44 @@
 							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []
 						"
 					>
-						<hyr-info-section-card
-							[cardInfoSchema]="numberOfApplicationsCardInfoSchema"
-						></hyr-info-section-card>
+						<div class="p-4 bg-links rounded-lg">
+							<div class="mb-2 text-white font-weight-bolder">
+								{{ jobPost?.applicants_count || 0 }}
+							</div>
+							<div class="text-white">
+								{{ 'man_power_plan.no_of_applications' | translate }}
+							</div>
+						</div>
 					</div>
+
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-info-section-card
-							[cardInfoSchema]="ApplicationRatioCardInfoSchema"
-						></hyr-info-section-card>
+						<hyr-fade-card-wrapper>
+							<ng-template #bodyTemplate>
+								<div>
+									<div class="mb-2 text-heading font-weight-bolder">
+										{{ jobPost?.closed_vacancies || 0 }}
+									</div>
+									<div class="text-color">
+										{{ 'man_power_plan.application_ratio' | translate }}
+									</div>
+								</div>
+							</ng-template>
+						</hyr-fade-card-wrapper>
 					</div>
+
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-info-section-card
-							[cardInfoSchema]="numberOfDaysOpenCardInfoSchema"
-						></hyr-info-section-card>
+						<hyr-fade-card-wrapper>
+							<ng-template #bodyTemplate>
+								<div>
+									<div class="mb-2 text-heading font-weight-bolder">
+										{{ numberOfDaysOpen || 0 }}
+									</div>
+									<div class="text-color">
+										{{ 'man_power_plan.no_of_days_open' | translate }}
+									</div>
+								</div>
+							</ng-template>
+						</hyr-fade-card-wrapper>
 					</div>
 				</div>
 			</div>

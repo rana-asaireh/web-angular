@@ -142,7 +142,7 @@
         "save_search": "Save Search",
         "last_seen": "Last Seen",
         "incomplete_profile": "Incomplete Profile",
-        "reference_id": "Reference id",
+        "reference_id": "Reference ID",
         "no_applicants_in_this_stage": "no applicants in this stage",
         "comments": "Comments",
         "functional_areas": "Functional Areas",
@@ -622,7 +622,16 @@
         "hr_and_min_later":"{{hrs}} Hr and {{mins}} Min Later",
         "hr_later":"{{hrs}} Hour Later",
         "min_later":"{{mins}} Min Later",
-        "enter_your_comments":"Enter Your Comments"
+        "posted_on": "Posted on",
+        "view_details":"View Details",
+        "share_offer_with_candidate_message":"Are you sure you want to share this offer to candidate?",
+        "offer_preview":"Offer Preview",
+        "approvers_status":"Approvers Status",
+        "last_approved_by":"Last Approved by",
+        "rejected_by":"Rejected by",
+        "enter_your_comments":"Enter Your Comments",
+        "approver_status":"Approver  Status",
+        "uploaded_by":"Uploaded By"
         
     }
 }

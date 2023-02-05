@@ -43,7 +43,6 @@ import { SubmittedOfferStatusCardComponent } from './application-page/applicatio
 import { BoardingActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/boarding-action-form/boarding-action-form.component';
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
-import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
 import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
 import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
@@ -75,9 +74,6 @@ import { EvaluationApproversModalComponent } from './application-page/applicatio
 import { InterviewSlotDetailsWithActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-slot-details-with-action/interview-slot-details-with-action.component';
 import { InterviewActionBehalfOfCandidateComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-behalf-of-candidate/interview-action-behalf-of-candidate.component';
 import { ApplicationDocumentsModalComponent } from './application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
-import { SharedOfferActionItemComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-action-item/shared-offer-action-item.component';
-import { SharedButtonsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-buttons/shared-buttons.component';
-import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
@@ -124,7 +120,6 @@ const declarations = [
 	ActionsListPipe,
 	SharedActionComponent,
 	CandidateCardComponent,
-	SharedOfferActionsListComponent,
 	OffersListHistoryComponent,
 	ShareOfferModalComponent,
 	EvaluationResultsComponent,
@@ -143,8 +138,6 @@ const declarations = [
 	DynamicDocumentModalComponent,
 	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
-	SharedButtonsComponent,
-	SharedFilterActionsComponent,
 ];
 @NgModule({
 	declarations: [
@@ -160,7 +153,6 @@ const declarations = [
 		InterviewSlotDetailsWithActionComponent,
 		InterviewActionBehalfOfCandidateComponent,
 		ApplicationDocumentsModalComponent,
-		SharedOfferActionItemComponent,
 	],
 	imports: [
 		CommonModule,

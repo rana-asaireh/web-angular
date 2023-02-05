@@ -91,7 +91,9 @@ hyr-job-seeker-layout {
 	}
 }
 hyr-public-pages-layout {
-	background-color: $body;
+	.page-content {
+		background-color: $body;
+	}
 }
 .paragraph-container > * {
 	margin: 0 !important;

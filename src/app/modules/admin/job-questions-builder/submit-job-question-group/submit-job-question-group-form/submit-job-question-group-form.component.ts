@@ -138,6 +138,16 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 			.finally();
 	}
 
+	onSubmitQuestionsSuccess({ toastMessage }: { toastMessage: string }): void {
+		this.toastService.show(this.translateService.instant(toastMessage), {
+			classname: 'bg-success text-light',
+		});
+		setTimeout(() => {
+			this.isSubmiting = false;
+			this.router.navigate(['/admin/job-question-builder']);
+		}, REDIRECT_AFTER_TIME);
+	}
+
 	submitQuestionsGroup(): void {
 		this.isSubmiting = true;
 		this.formGroup.markAllAsTouched();
@@ -145,36 +155,32 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		if (this.action === 'create') {
 			this.jobQuestionsService
 				.create({ name: this.formGroup.value.questionGroupName, questions: this.questionsList })
-				.subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('settings.job_questions.questionnaire_added_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					setTimeout(() => {
+				.subscribe(
+					() => {
+						this.onSubmitQuestionsSuccess({
+							toastMessage: 'settings.job_questions.questionnaire_added_successfully',
+						});
+					},
+					() => {
 						this.isSubmiting = false;
-						this.router.navigate(['/admin/job-question-builder']);
-					}, REDIRECT_AFTER_TIME);
-				});
+					},
+				);
 		} else {
 			this.jobQuestionsService
 				.update(
 					{ name: this.formGroup.value.questionGroupName, questions: this.questionsList },
 					this.questionGroupId,
 				)
-				.subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('settings.job_questions.questionnaire_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					setTimeout(() => {
+				.subscribe(
+					() => {
+						this.onSubmitQuestionsSuccess({
+							toastMessage: 'settings.job_questions.questionnaire_updated_successfully',
+						});
+					},
+					() => {
 						this.isSubmiting = false;
-						this.router.navigate(['/admin/job-question-builder']);
-					}, REDIRECT_AFTER_TIME);
-				});
+					},
+				);
 		}
 	}
 

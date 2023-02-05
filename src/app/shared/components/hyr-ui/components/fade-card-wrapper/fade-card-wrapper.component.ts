@@ -8,7 +8,6 @@ import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
 export class FadeCardWrapperComponent {
 	@ContentChild('bodyTemplate') bodyTemplateRef!: TemplateRef<any>;
 	@Input() withPadding = true;
-	@Input() showHeader = true;
 
 	constructor() {}
 }

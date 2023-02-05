@@ -15,14 +15,21 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./accept-offer-modal.component.scss'],
 })
 export class AcceptOfferModalComponent implements OnInit {
+	@Input() config = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: '',
+			confirmButtonLabel: '',
+			cancelButtonLabel: '',
+		},
+		validation: {},
+	};
 	@Input() isJoiningDateRequired = false;
 	@Input() isSignatureRequired = false;
 	@Input() isApproveReasonRequired = false;
 	@Input() allowedJoiningDates?: number[];
 	formGroup: FormGroup = new FormGroup({});
-	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.approve_offer',
-	};
+	modalSchema!: ModalWrapper;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -69,6 +76,11 @@ export class AcceptOfferModalComponent implements OnInit {
 	};
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title: 'talent_acquisition.approve' || this.config.labels.modalTitle,
+			submitLabel: this.config.labels.confirmButtonLabel,
+			isCloseButtonShown: true,
+		};
 		this.checkIfReasonRequired();
 	}
 
