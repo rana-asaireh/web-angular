@@ -73,6 +73,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.loadPermissions();
 		this.generateApproverSteps();
 		this.generateApprovers();
+		this.generatereasonMessage();
 
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =
@@ -94,10 +95,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				(this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
 					this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING) &&
 				!this.isCanAcceptRejectOffer;
-
-			if (this.isStatusRejected) {
-				this.generatereasonMessage();
-			}
 		} else {
 			this.isCandidateStatusRejected =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;

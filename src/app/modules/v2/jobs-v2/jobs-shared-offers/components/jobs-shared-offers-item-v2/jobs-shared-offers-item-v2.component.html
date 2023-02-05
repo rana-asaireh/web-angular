@@ -261,7 +261,7 @@
 
 						<div
 							*ngIf="isStatusApproved && approvedApprover"
-							class="font-italic text-gray-light2 d-flex flex-column"
+							class="font-italic text-gray-light2 d-flex flex-column align-items-end"
 						>
 							<span class="mb-1">
 								{{ 'talent_acquisition.last_approved_by' | translate }}
@@ -275,7 +275,7 @@
 
 						<div
 							*ngIf="isStatusRejected && rejectedApprover"
-							class="d-flex flex-column font-italic text-gray-light2"
+							class="d-flex flex-column align-items-end font-italic text-gray-light2"
 						>
 							<span class="mb-1">
 								{{ 'talent_acquisition.rejected_by' | translate }}

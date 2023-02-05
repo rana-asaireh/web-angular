@@ -13,8 +13,7 @@ import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/comp
 import { InterviewsV2Component } from '@v2/jobs-v2/interviews/components/interviews-v2/interviews-v2.component';
 import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
 import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
-import { OffersSharedWithCandidatesV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/offers-shared-with-candidates/offers-shared-with-candidates-v2.component';
-import { OfferRequisitionV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/offer-requisition-page/offer-requisition-v2.component';
+import { JobsSharedOffersListV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/jobs-shared-offers-list-v2/jobs-shared-offers-list-v2.component';
 
 const routes: Routes = [
 	{
@@ -33,11 +32,11 @@ const routes: Routes = [
 				children: [
 					{
 						path: 'offer-requisitions',
-						component: OfferRequisitionV2Component,
+						component: JobsSharedOffersListV2Component,
 					},
 					{
 						path: 'with-candidates',
-						component: OffersSharedWithCandidatesV2Component,
+						component: JobsSharedOffersListV2Component,
 					},
 				],
 			},

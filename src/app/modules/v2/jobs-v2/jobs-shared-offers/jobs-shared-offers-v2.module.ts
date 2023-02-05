@@ -12,8 +12,6 @@ import { JobsSharedOffersItemV2Component } from './components/jobs-shared-offers
 import { JobsSharedOffersActionsModalV2Component } from './components/jobs-shared-offers-actions-modal-v2/jobs-shared-offers-actions-modal-v2.component';
 import { ApproversModalV2Component } from './components/approvers-modal-v2/approvers-modal-v2.component';
 import { JobsSharedOffersGroupV2Component } from './components/jobs-shared-offers-group-v2/jobs-shared-offers-group-v2.component';
-import { OfferRequisitionV2Component } from './components/offer-requisition-page/offer-requisition-v2.component';
-import { OffersSharedWithCandidatesV2Component } from './components/offers-shared-with-candidates/offers-shared-with-candidates-v2.component';
 
 @NgModule({
 	declarations: [
@@ -22,8 +20,6 @@ import { OffersSharedWithCandidatesV2Component } from './components/offers-share
 		JobsSharedOffersActionsModalV2Component,
 		ApproversModalV2Component,
 		JobsSharedOffersGroupV2Component,
-		OfferRequisitionV2Component,
-		OffersSharedWithCandidatesV2Component,
 	],
 	imports: [
 		CommonModule,
