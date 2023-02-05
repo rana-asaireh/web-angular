@@ -238,10 +238,9 @@ export class DashboardService {
 	getJobApplicationData(query: any): Observable<JobApplicationDataElastic> {
 		return this.http.get<JobApplicationDataElastic>(`${apiPaths.dashboard.getJobApplicationData}?${query}`).pipe(
 			map(data => {
-				if (!isNaN(Number(data?.days_to_hire))) {
-					data.days_to_hire =
-						new DecimalPipe('en-Us').transform(data.days_to_hire, NUMBER_ROUND_2_DIGITS) || '';
-				}
+				data.days_to_hire = !isNaN(Number(data?.days_to_hire))
+					? new DecimalPipe('en-Us').transform(data.days_to_hire, NUMBER_ROUND_2_DIGITS) || 'N/A'
+					: 'N/A';
 				return data;
 			}),
 		);
