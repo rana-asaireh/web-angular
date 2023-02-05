@@ -12,8 +12,7 @@ export class OfferLettersItemComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() canRestore = false;
-	@Output() deleteClicked = new EventEmitter<any>();
-
+	@Output() deleteRestoreClicked = new EventEmitter<any>();
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {}

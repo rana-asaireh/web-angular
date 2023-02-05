@@ -46,7 +46,8 @@
 						[canDelete]="canDelete && !offerLetterItem.deleted"
 						[canRestore]="canRestore && offerLetterItem.deleted"
 						(updateButtonClicked)="onUpdate({ isPreview: false })"
-						(deleteButtonClicked)="deleteClicked.emit()"
+						(deleteButtonClicked)="deleteRestoreClicked.emit()"
+						(restoreButtonClicked)="deleteRestoreClicked.emit()"
 					>
 					</hyr-update-delete-restore>
 				</div>

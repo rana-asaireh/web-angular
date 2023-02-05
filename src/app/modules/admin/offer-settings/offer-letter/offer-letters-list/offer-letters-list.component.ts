@@ -35,7 +35,6 @@ export class OfferLettersListComponent implements OnInit {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
-	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canCreate = false;
 	canUpdate = false;
@@ -73,7 +72,7 @@ export class OfferLettersListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
 	}
 
-	getAllList(): any {
+	getAllList(): void {
 		this.isLoading = true;
 
 		this.offerLetterService
@@ -94,13 +93,16 @@ export class OfferLettersListComponent implements OnInit {
 					this.isLoading = false;
 				},
 				() => {
-					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
+					this.toastService.show(
+						this.translateService.instant('settings.offer_settings.loading_failed_message'),
+						{ classname: 'bg-danger text-light' },
+					);
 					this.isLoading = false;
 				},
 			);
 	}
 
-	onDelete(form: any): void {
+	onDeleteRestore(form: any): void {
 		const deleted = form.deleted;
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });

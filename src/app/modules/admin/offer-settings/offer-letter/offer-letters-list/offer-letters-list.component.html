@@ -20,16 +20,17 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 
-	<div *ngIf="offerLettersList?.docs?.length || searchQuery.status === 'deleted'" class="d-flex flex-column">
-		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
-
-		<div class="d-flex flex-wrap row-cols-md-2 my-3 row-cols-xl-3 mx-n2">
+	<div *ngIf="!isLoading && offerLettersList?.docs?.length" class="d-flex flex-column">
+		<div
+			class="d-flex flex-wrap row-cols-md-2 my-3 row-cols-xl-3 mx-n2"
+			*ngIf="!isLoading && offerLettersList?.docs?.length"
+		>
 			<hyr-offer-letters-item
 				[canUpdate]="canUpdate"
 				[canDelete]="canDelete"
 				[canRestore]="canDelete"
 				[offerLetterItem]="offerLetterItem"
-				(deleteClicked)="onDelete(offerLetterItem)"
+				(deleteRestoreClicked)="onDeleteRestore(offerLetterItem)"
 				class="p-2"
 				*ngFor="let offerLetterItem of offerLettersList.docs; index as i"
 			>
@@ -37,24 +38,8 @@
 		</div>
 	</div>
 
-	<div
-		*ngIf="!offerLettersList.docs.length && searchQuery.status !== 'deleted'"
-		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
-	>
-		<div class="fs-20 mb-5 font-weight-bold text-headings">
-			{{ 'settings.offer_settings.offer_letter' | translate }}
-		</div>
-		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
-			<hyr-box-card
-				routerLink="./create"
-				fontIcon="add fs-40"
-				label="settings.offer_settings.create_new_offer_letter"
-			></hyr-box-card>
-		</div>
-	</div>
-
 	<hyr-no-results-found
-		[noResultsFound]="!isLoading && !offerLettersList?.docs?.length && searchQuery.status === 'deleted'"
+		[noResultsFound]="!isLoading && !offerLettersList?.docs?.length"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 
