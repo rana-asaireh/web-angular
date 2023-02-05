@@ -27,6 +27,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	@Input() canViewEvaluationForms = false;
 	@Input() canViewApplicationDocuments = false;
 	@Input() websiteSettings?: WebsiteSettings;
+	@Input() isSharedWithCandidate = false;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	modalConfigInput = {
 		labels: {
@@ -54,6 +55,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	rejectedApprover: Approver | undefined;
 	approvedApprover: Approver | undefined;
 	pendingApprover: Approver | undefined;
+	isCandidateStatusRejected = false;
+	isCandidateStatusAccepted = false;
+	isCandidateStatusPending = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -70,28 +74,37 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.generateApproverSteps();
 		this.generateApprovers();
 
-		this.isCanAcceptRejectOffer =
-			(this.sharedOffersItem?.current_approver &&
-				this.sharedOffersItem.current_approver?.includes(this.currentUserId)) ||
-			(this.isSuperAdmin &&
-				this.sharedOffersItem.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
-				this.sharedOffersItem.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
+		if (!this.isSharedWithCandidate) {
+			this.isCanAcceptRejectOffer =
+				(this.sharedOffersItem?.current_approver &&
+					this.sharedOffersItem?.current_approver?.includes(this.currentUserId)) ||
+				(this.isSuperAdmin &&
+					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
+					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
 
-		this.isStatusRejected =
-			this.sharedOffersItem.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED ||
-			this.sharedOffersItem.approved_by_approvers === SHARED_ITEM_STATUS.REJECTED;
+			this.isStatusRejected =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED ||
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.REJECTED;
 
-		this.isStatusApproved =
-			this.sharedOffersItem.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED &&
-			this.sharedOffersItem.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
+			this.isStatusApproved =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED &&
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
 
-		this.isStatusPending =
-			(this.sharedOffersItem.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
-				this.sharedOffersItem.approved_by_approvers === SHARED_ITEM_STATUS.PENDING) &&
-			!this.isCanAcceptRejectOffer;
+			this.isStatusPending =
+				(this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
+					this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING) &&
+				!this.isCanAcceptRejectOffer;
 
-		if (this.isStatusRejected) {
-			this.generatereasonMessage();
+			if (this.isStatusRejected) {
+				this.generatereasonMessage();
+			}
+		} else {
+			this.isCandidateStatusRejected =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;
+			this.isCandidateStatusAccepted =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.ACCEPTED;
+			this.isCandidateStatusPending =
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
 		}
 	}
 
@@ -101,39 +114,36 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	generateApprovers(): void {
-		this.sharedOffersItem.approvers.forEach((approver: Approver) => {
-			if (approver.approved === SHARED_ITEM_STATUS.PENDING) {
+		this.sharedOffersItem?.approvers?.forEach((approver: Approver) => {
+			if (approver?.approved === SHARED_ITEM_STATUS.PENDING) {
 				this.pendingApprover = approver;
 			}
-			if (approver.approved === SHARED_ITEM_STATUS.ACCEPTED) {
+			if (approver?.approved === SHARED_ITEM_STATUS.ACCEPTED) {
 				this.approvedApprover = approver;
 			}
-			if (approver.approved === SHARED_ITEM_STATUS.REJECTED) {
+			if (approver?.approved === SHARED_ITEM_STATUS.REJECTED) {
 				this.rejectedApprover = approver;
 			}
 		});
 	}
 
 	generateApproverSteps(): void {
-		this.sharedOffersItem.approvers?.forEach((approver: Approver) => {
+		this.sharedOffersItem?.approvers?.forEach((approver: Approver) => {
 			this.steps.push({ status: this.getStatus(approver) });
 		});
 	}
 
 	generatereasonMessage(): void {
-		const rejectedApprover = this.sharedOffersItem.approvers.find(
-			(approver: Approver) => approver.approved === SHARED_ITEM_STATUS.REJECTED,
-		);
-		if (rejectedApprover) {
-			const i = rejectedApprover.reason.search('reason') + 7;
-			this.reasonMessage = rejectedApprover.reason.slice(i);
+		if (this.rejectedApprover && !this.isSharedWithCandidate) {
+			const i = this.rejectedApprover.reason.search('reason') + 7;
+			this.reasonMessage = this.rejectedApprover.reason.slice(i);
 		}
 	}
 
 	getStatus(approver: Approver): string {
-		if (approver.approved === this.SHARED_ITEM_STATUS.ACCEPTED) {
+		if (approver?.approved === this.SHARED_ITEM_STATUS.ACCEPTED) {
 			return 'approved';
-		} else if (approver.approved === this.SHARED_ITEM_STATUS.REJECTED) {
+		} else if (approver?.approved === this.SHARED_ITEM_STATUS.REJECTED) {
 			return 'rejected';
 		}
 		return '';

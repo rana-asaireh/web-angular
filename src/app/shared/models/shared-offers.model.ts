@@ -7,6 +7,12 @@ import { Applicant } from './applicant';
 
 export interface ApprovedByJobseeker {
 	approved: number;
+	shared_at: Date;
+	action_at: Date;
+	joining_date: Date;
+	pad_signature: string;
+	reason: string;
+	signature_image: string;
 }
 
 export interface OfferLetter {

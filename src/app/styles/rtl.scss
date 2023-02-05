@@ -56,14 +56,14 @@
 				&.pr-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
 						padding-left: map-get($spacers, $index) !important;
-						padding-right: 15px !important;
+						padding-right: 0 !important;
 					}
 				}
 
 				&.pl-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
 						padding-right: map-get($spacers, $index) !important;
-						padding-left: 15px !important;
+						padding-left: 0 !important;
 					}
 				}
 
@@ -129,6 +129,10 @@
 					margin-right: -(map-get($spacers, $index)) !important;
 					margin-left: 0 !important;
 				}
+			}
+
+			.text-#{$breakPoint}-right {
+				text-align: left !important;
 			}
 		}
 	}
