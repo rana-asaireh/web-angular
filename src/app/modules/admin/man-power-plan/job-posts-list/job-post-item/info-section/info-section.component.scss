@@ -1,4 +1,4 @@
-@import '../../../../../../../app/styles/variables.scss';
+@import 'variables.scss';
 .fixed-rectangle {
 	min-width: 200px;
 	min-height: 70px;
@@ -10,4 +10,8 @@
 			width: 100% !important;
 		}
 	}
+}
+
+.stats-card {
+	max-width: 250px;
 }

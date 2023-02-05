@@ -10,7 +10,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { Admin } from '@shared/models/admin.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_STATUS } from '@shared/constants/jobs';
-import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
 
 @Component({
@@ -27,9 +26,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() websiteSettings: any = null;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() selectedUpdated = new EventEmitter<any>();
-	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
-	numberOfClosedVacanciesCardInfoSchema!: InfoSectionCard;
-	numberOfVacanciesStillOpen!: InfoSectionCard;
+	numberOfVacanciesStillOpen!: number;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status!: Status;
@@ -72,24 +69,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 	ngOnInit(): void {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.numberOfVacanciesCardInfoSchema = {
-			label: 'man_power_plan.total_budgeted_vacancies',
-			value: this.jobPost.basic_details.number_of_vacancies,
-		};
-		this.numberOfClosedVacanciesCardInfoSchema = {
-			label: 'man_power_plan.vacancies_filled',
-			value: this.jobPost?.closed_vacancies || 0,
-			valueColor: 'text-danger',
-		};
-		this.numberOfVacanciesStillOpen = {
-			label: 'man_power_plan.vacancies_still_open',
-			value:
-				this.jobPost.basic_details.number_of_vacancies - this.jobPost?.closed_vacancies <= 0
-					? 0
-					: this.jobPost.basic_details.number_of_vacancies - this.jobPost?.closed_vacancies,
-			valueColor: 'text-success',
-		};
 		this.getStatus();
+		this.numberOfVacanciesStillOpen =
+			this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies <= 0
+				? 0
+				: this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies;
 	}
 
 	formatRecruiterStr(): void {

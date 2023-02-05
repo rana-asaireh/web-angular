@@ -37,7 +37,7 @@
 					display: block;
 					position: absolute;
 					top: calc(var(--spacing) / -30s);
-					left: -2px;
+					left: -1.5px;
 					width: calc(var(--spacing) + 13px);
 					height: calc(var(--spacing) - 6px);
 					border: solid var(--primary);
@@ -98,8 +98,7 @@
 		.tree {
 			li {
 				padding-right: calc(2 * var(--spacing) - var(--radius) + 3px);
-				//TODO: fix tree view in arabic
-				padding-left: 0;
+				padding-left: calc(2 * var(--spacing) - var(--radius) + -35px);
 			}
 
 			ul {
@@ -108,13 +107,12 @@
 				li {
 					border-right: 2px solid var(--primary);
 					border-left: 0 !important;
-					padding-left: 0;
 					&::before {
 						content: '';
 						display: block;
 						position: absolute;
 						top: calc(var(--spacing) / -30s);
-						right: -2px;
+						right: -1.7px;
 						width: calc(var(--spacing) + 13px);
 						height: calc(var(--spacing) - 6px);
 						border: solid var(--primary);
@@ -144,6 +142,7 @@
 			border-left: 0px !important;
 			border-right: 2px solid var(--primary);
 			margin-right: calc(var(--radius) - var(--spacing));
+			margin-left: 0 !important;
 		}
 	}
 }
