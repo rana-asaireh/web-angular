@@ -269,7 +269,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		} else if (!filterAnswer?.length && affectedFilterSection && affectedFilterSection.config) {
 			affectedFilterSection.config.max = 100;
 		}
-		//for change url param if new range have been selected
+		// for change url param if new range have been selected
 		const routeParam = this.route.snapshot.queryParams;
 		if (
 			filterAnswer?.[filterAnswer.length - 1] &&
