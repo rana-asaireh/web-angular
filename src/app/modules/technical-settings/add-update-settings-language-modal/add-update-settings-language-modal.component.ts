@@ -93,7 +93,9 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		this.langauageName.answer = [this.language?.name];
 		this.langauageAbbreviation.answer = [this.language?.abbreviation];
 		this.langauageDirection.answer = [this.language?.right_to_left + ''];
-		this.isDefaultLanguage.answer = [this.language?.is_default ? 'is_default' : ''];
+		if (this.language?.is_default) {
+			this.isDefaultLanguage.answer = ['is_default'];
+		}
 	}
 
 	onSubmit(): void {

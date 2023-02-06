@@ -72,7 +72,7 @@ export class SystemLanguagesComponent implements OnInit {
 		}
 		modalReference.result
 			.then(data => {
-				data = { ...data, is_default: data.is_default?.[0] || 'false' };
+				data = { ...data, is_default: data.is_default?.[0] ? 'true' : 'false' };
 				if (!item) {
 					this.disctionaryLanguagesService
 						.createDictionaryLanguage(this.apiPathsObject.create, data)
