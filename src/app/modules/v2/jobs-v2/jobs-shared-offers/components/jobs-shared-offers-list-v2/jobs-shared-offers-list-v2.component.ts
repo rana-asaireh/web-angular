@@ -19,6 +19,7 @@ import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-sc
 	styleUrls: ['./jobs-shared-offers-list-v2.component.scss'],
 })
 export class JobsSharedOffersListV2Component implements OnInit {
+	isSharedWithCandidate = false;
 	websiteSettings!: WebsiteSettings;
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';
@@ -57,6 +58,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 			.then(() => {
 				this.route.queryParamMap.subscribe((params: ParamMap) => {
 					this.paginationService.pagination.page = +(params.get('page') || '1');
+					this.isSharedWithCandidate = this.route.snapshot.url[0].path === 'with-candidates';
 					this.getSharedOffersList();
 				});
 			});
@@ -72,6 +74,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 		this.applicationDetailService
 			.sharedOffersList({
 				...this.route.snapshot.queryParams,
+				shared_with_candidate: this.isSharedWithCandidate,
 				page,
 			})
 			.subscribe((data: any) => {

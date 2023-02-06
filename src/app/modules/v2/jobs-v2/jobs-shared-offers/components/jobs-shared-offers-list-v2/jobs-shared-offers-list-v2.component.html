@@ -28,6 +28,7 @@
 			[sharedOffers]="sharedOffers"
 			[websiteSettings]="websiteSettings"
 			(offerUpdated)="offerUpdated()"
+			[isSharedWithCandidate]="isSharedWithCandidate"
 			*ngFor="let sharedOffers of sharedOffersList.docs; let i = index"
 		></hyr-jobs-shared-offers-group-v2>
 	</div>

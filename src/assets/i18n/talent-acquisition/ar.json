@@ -613,8 +613,9 @@
         "last_approved_by":"الموافقة الأخيرة تمت من قبل",
         "rejected_by":"تم الرفض من قبل ",
         "enter_your_comments":"أدخل ملاحظاتك",
-        "approver_status":"حالة المعتمد"
-
-
+        "approver_status":"حالة المعتمد",
+        "offer_accepted_by_candidate_on":"تم قبول العرض من قبل المرشح في",
+        "pending_candidate_acceptance":"بانتظار الموافقة من قبل المرشح",
+        "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في"
     }
 }
