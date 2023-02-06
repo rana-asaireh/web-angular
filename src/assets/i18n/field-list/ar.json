@@ -261,7 +261,8 @@
         "last_month_salary_from":"الراتب الشهري الاخير من",
         "last_month_salary_to":"الراتب الشهري الاخير إلى",
         "base_salary_from":"الراتب الأساسي من",
-        "base_salary_to":"الراتب الأساسي إلى"
-
+        "base_salary_to":"الراتب الأساسي إلى",
+        "language":"لغة",
+        "level":"مستوى"
 }
 }

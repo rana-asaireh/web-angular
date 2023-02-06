@@ -62,9 +62,9 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			isFlat: true,
 		},
 		options: [
-			{ _id: 'beginner', option: 'beginner' },
-			{ _id: 'intermediate', option: 'intermediate' },
-			{ _id: 'expert', option: 'expert' },
+			{ _id: 'beginner', option: 'fields_list.beginner' },
+			{ _id: 'intermediate', option: 'fields_list.intermediate' },
+			{ _id: 'expert', option: 'fields_list.expert' },
 		],
 	};
 

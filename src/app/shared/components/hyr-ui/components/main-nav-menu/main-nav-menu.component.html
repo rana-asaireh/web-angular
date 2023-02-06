@@ -1,11 +1,18 @@
 <div class="d-flex h-100 navbar-container">
-	<nav class="sidebar bg-white position-relative border-right mr-3" #sidebar [ngClass]="{ close: isCollapsed }">
+	<nav
+		class="sidebar bg-white position-relative border-right"
+		#sidebar
+		[ngClass]="{
+			close: isCollapsed,
+			'mr-0 mr-lg-3': activeSection && activeSection.children && activeSection.children.length
+		}"
+	>
 		<div class="menu-bar position-sticky top-main-sidebar">
 			<i
 				(click)="handleMenuToggle()"
 				class="ri-arrow-right-s-line toggle sidebar-arrow position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center"
 				[ngClass]="{
-					'd-none d-md-flex': !(activeSection && activeSection.children && activeSection.children.length),
+					'd-none d-lg-flex': !(activeSection && activeSection.children && activeSection.children.length),
 					'd-flex': activeSection && activeSection.children && activeSection.children.length
 				}"
 			></i>

@@ -13,7 +13,7 @@
 		<div class="mb-4 text-left">
 			<div class="d-flex flex-wrap row-gap-2" [ngClass]="schema.fullWidth ? 'mx-n3' : ' mx-n2'">
 				<div
-					[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-md-4 px-2'"
+					[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-md-6 col-lg-4 px-2'"
 					*ngFor="let field of schema?.fields"
 				>
 					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
@@ -29,20 +29,30 @@
 									class="d-flex flex-column px-3 pt-3 text-left"
 									*ngIf="!Array?.isArray(fieldValue) || !schema.fullWidth; else multiple"
 								>
-									<h5>{{ field.label | translate }}</h5>
+									<h5>
+										{{
+											(field?.config?.translationsPrefix
+												? field?.config?.translationsPrefix + '.'
+												: '') + field.label | translate
+										}}
+									</h5>
 									<p
 										[ngClass]="field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'"
 										*ngIf="field?.formatter"
 										(click)="field.type === 'upload' && downloadFile(fieldValue)"
 									>
-										{{ field?.formatter(fieldValue) }}
+										{{ field?.formatter(fieldValue) | translate }}
 									</p>
 								</div>
 								<ng-template #multiple>
-									<div class="d-flex gap-1 px-3 pt-3 text-left">
+									<p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">
+										{{ 'others.not_found' | translate }}
+									</p>
+
+									<div class="d-flex gap-1 px-3 pt-3 text-left" *ngIf="fieldValue?.length">
 										<ng-container *ngFor="let subfield of fieldValue">
 											<p class="text-color border py-2 px-3" *ngIf="field?.formatter">
-												{{ field?.formatter(subfield) }}
+												{{ field?.formatter(subfield) | translate }}
 											</p>
 										</ng-container>
 									</div>
@@ -98,7 +108,7 @@
 												class="text-color d-inline-block"
 												*ngIf="fields?.formatter && !fields.isList"
 											>
-												{{ fields?.formatter(section?.[field])	 }}</span
+												{{ fields?.formatter(section?.[field]) | translate	 }}</span
 											>
 											<span *ngIf="!last" [ngClass]="[fields?.withSpacing??'']">{{
 												fields?.separator
@@ -110,7 +120,7 @@
 						</ng-container>
 					</ng-template>
 					<ng-template #empty>
-						<p class="my-2">N/A</p>
+						<p class="my-2">{{ 'others.not_found' | translate }}</p>
 					</ng-template>
 				</ng-template>
 			</hyr-primary-card-wrapper>

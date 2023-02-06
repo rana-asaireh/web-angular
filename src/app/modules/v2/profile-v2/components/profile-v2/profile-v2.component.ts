@@ -193,7 +193,7 @@ export class ProfileV2Component implements OnInit {
 						this.translateService.instant('job_seeker.' + lang.level) +
 						')';
 				});
-				return text || 'N/A';
+				return text || 'others.not_found';
 			},
 			text: (data: any) => {
 				return (
@@ -201,7 +201,7 @@ export class ProfileV2Component implements OnInit {
 					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
 					data?.name ||
 					data ||
-					'N/A'
+					'others.not_found'
 				);
 			},
 			booleanType: (data: boolean) => {
@@ -215,7 +215,7 @@ export class ProfileV2Component implements OnInit {
 					console.log(rolesAndResponsibilities[0].split('\n'));
 					return rolesAndResponsibilities[0].split('\n');
 				}
-				return 'N/A';
+				return 'others.not_found';
 			},
 		},
 	};
@@ -465,16 +465,19 @@ export class ProfileV2Component implements OnInit {
 				},
 				{
 					key: 'languages',
-					label: 'Languages',
+					label: 'languages',
 					isCard: true,
 					multiple: true,
 					type: 'composite',
+					config: {
+						translationsPrefix: 'fields_list',
+					},
 					formatter: (data: any) => this.schemaUtils.pipe.language(data),
 					children: [
 						{
 							type: 'dropdown_values',
 							key: 'language',
-							label: 'Language',
+							label: 'language',
 							placeholder: '',
 							options: [],
 							validations: {
@@ -491,7 +494,7 @@ export class ProfileV2Component implements OnInit {
 						{
 							type: 'dropdown_list',
 							key: 'level',
-							label: 'Level',
+							label: 'level',
 							placeholder: '',
 							options: [
 								{
@@ -514,6 +517,7 @@ export class ProfileV2Component implements OnInit {
 								hideTopLabel: true,
 								enum: true,
 								isFlat: true,
+								translationsPrefix: 'fields_list',
 							},
 							dependency: [],
 						},
@@ -863,13 +867,6 @@ export class ProfileV2Component implements OnInit {
 			apiCall: (data: any) => this.schemaUtils.apiCalls.tags(data),
 			fullWidth: true,
 		},
-		{
-			title: 'job_seeker.other_information',
-			fields: [],
-			apiCall: (data: any) => {
-				this.schemaUtils.apiCalls.customSection(data);
-			},
-		},
 	];
 	applicationId?: string;
 	action?: string;
@@ -1014,18 +1011,22 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			if (this.customSections.length && this.schema?.[this.schema.length - 1]?.fields) {
-				this.schema[this.schema.length - 1].fields = [];
+			if (this.customSections.length) {
+				const other_information_schema: Schema = {
+					title: 'job_seeker.other_information',
+					fields: [],
+					apiCall: (data_: any) => {
+						this.schemaUtils.apiCalls.customSection(data_);
+					},
+				};
 				this.customSections.forEach(section => {
 					section.fields.forEach(field => {
 						field.formatter = this.schemaUtils?.pipe?.[field.type] || this.schemaUtils.pipe.text;
-						this.schema?.[this.schema.length - 1].fields.push(field);
+						other_information_schema.fields.push(field);
 					});
 				});
-			} else {
-				this.schema.pop();
+				this.schema.push(other_information_schema);
 			}
-			console.log(this.schema?.[this.schema.length - 1]);
 			allFieldsArray = [].concat.apply([], allFieldsArray);
 			this.addDependencies(allFieldsArray);
 		});

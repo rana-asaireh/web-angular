@@ -83,6 +83,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	openSkillModal(): void {
 		const skillModal = this.modalService.open(SkillsModalComponent);
 		skillModal.componentInstance.sectionData = { value: this.profile?.skills };
+		skillModal.result.then(() => this.profileUpdated.emit());
 	}
 	openProfileVideoModal(video: string): void {
 		const profileVideoModal = this.modalService.open(ProfileVideoModalComponent, { size: 'lg' });

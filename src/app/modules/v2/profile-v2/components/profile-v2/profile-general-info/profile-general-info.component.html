@@ -13,10 +13,13 @@
 			[src]="profileImage"
 			(error)="profileImageError = true"
 		/>
-		<div *ngIf="profileImageError" class="d-flex profile-pic-container postiion-relative">
+		<div
+			*ngIf="profileImageError || !profileImage"
+			class="d-flex profile-pic-container justify-content-center align-items-center"
+		>
 			<i class="ri-user-2-fill position-absolute text-primary default-profile-pic"></i>
 		</div>
-		<div class="position-absolute pt-3 px-3 d-flex gap-1 top-0 right-0">
+		<div class="position-absolute pt-3 px-3 d-flex gap-1 top-0 right-0 profile-actions">
 			<hyr-button
 				*ngIf="canEdit"
 				icon="ri-pencil-fill"
