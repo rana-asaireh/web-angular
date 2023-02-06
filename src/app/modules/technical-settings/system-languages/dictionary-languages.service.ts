@@ -37,7 +37,7 @@ export class DictionaryLanguagesService {
 
 	setPreferredDictionaryLanguage(language: string): Observable<SystemLanguage> {
 		return this.http.put<SystemLanguage>(`${apiPaths.dictionaryLanguages.setPreferredLanguage}`, {
-			preferred_lang: language,
+			lang: language,
 		});
 	}
 }
