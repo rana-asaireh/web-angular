@@ -28,20 +28,13 @@
 		</div>
 
 		<div class="d-flex col-12 mt-4">
-			<hyr-button
-				label="others.cancel"
-				type="btn-secondary"
-				(clicked)="goBack()"
-				[loading]="isLoading"
-				[disabled]="isLoading"
-			>
+			<hyr-button label="others.cancel" type="btn-secondary" (clicked)="goBack()" [disabled]="isLoading">
 			</hyr-button>
 
 			<hyr-button
 				label="settings.offer_settings.preview"
 				type="btn-secondary"
 				(clicked)="preview()"
-				[loading]="isLoading"
 				[disabled]="
 					(!editorContent && !type?.value) || (type?.value && !formGroup?.value?.document) || isLoading
 				"

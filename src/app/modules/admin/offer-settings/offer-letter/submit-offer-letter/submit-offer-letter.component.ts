@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME, INPUT_ACTION } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
@@ -13,7 +13,8 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./submit-offer-letter.component.scss'],
 })
 export class SubmitOfferLetterComponent implements OnInit {
-	action = 'create';
+	INPUT_ACTION = INPUT_ACTION;
+	action = INPUT_ACTION.CREATE;
 	isLoading = false;
 	mode = 'edit';
 	offerLetterId: string | null = '';
@@ -24,6 +25,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		deleted: false,
 	};
 	isPreview = false;
+
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private activatedRoute: ActivatedRoute,
@@ -39,7 +41,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 	ngOnInit(): void {
 		if (this.offerLetterId) {
-			this.action = 'update';
+			this.action = INPUT_ACTION.UPDATE;
 			this.getOfferLetterDetails();
 		}
 		if (this.isPreview) {
@@ -68,7 +70,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 	submitOfferLetterForm(offerLetterData: any): void {
 		this.isLoading = true;
 
-		if (this.action === 'create') {
+		if (this.action === INPUT_ACTION.CREATE) {
 			this.offerLetterService.create(offerLetterData).subscribe(
 				() => {
 					this.onSubmitSuccess({
@@ -102,7 +104,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		setTimeout(() => {
 			this.router.navigate(['/admin/offer-settings/offer-letter'], {
 				queryParams:
-					this.action === 'update'
+					this.action === INPUT_ACTION.UPDATE
 						? {
 								...this.activatedRoute.snapshot.queryParams,
 								page: this.paginationService.getSelectedPage(),

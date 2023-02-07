@@ -87,7 +87,8 @@ hyr-admin-layout {
 }
 hyr-public-pages-layout {
 	.page-content {
-		background-color: $body;
+		min-height: 100vh !important;
+		background-color: $body !important;
 	}
 }
 .paragraph-container > * {

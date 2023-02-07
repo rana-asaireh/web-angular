@@ -1,7 +1,7 @@
 <hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 	<ng-template #itemTemplate>
 		<div>
-			<div class="image">
+			<div class="offer-image-container">
 				<img
 					class="w-100 h-100"
 					src="/assets/images/settings-page/offer-letter/offer-letter.png"
@@ -37,7 +37,7 @@
 						type="btn-outline-dark"
 						icon="ri-eye-line"
 						class="mr-2"
-						(clicked)="onUpdate({ isPreview: true })"
+						(clicked)="onUpdate(true)"
 						*ngIf="canUpdate && !offerLetterItem.deleted"
 					>
 					</hyr-button>
@@ -45,7 +45,7 @@
 						[canUpdate]="canUpdate && !offerLetterItem.deleted"
 						[canDelete]="canDelete && !offerLetterItem.deleted"
 						[canRestore]="canRestore && offerLetterItem.deleted"
-						(updateButtonClicked)="onUpdate({ isPreview: false })"
+						(updateButtonClicked)="onUpdate()"
 						(deleteButtonClicked)="deleteRestoreClicked.emit()"
 						(restoreButtonClicked)="deleteRestoreClicked.emit()"
 					>
