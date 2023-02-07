@@ -2,6 +2,7 @@
 	<ng-template #itemTemplate>
 		<div
 			class="d-flex align-items-center cursor-pointer p-3"
+			[ngClass]="[action.color ? action.color : 'text-color']"
 			*ngFor="let action of actionsList"
 			(click)="actionClickedFunction(action)"
 		>
