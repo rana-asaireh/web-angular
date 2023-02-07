@@ -232,6 +232,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				if (this.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
 			});
 	}
 

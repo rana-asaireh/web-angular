@@ -302,7 +302,13 @@ export class JobSubmitComponent implements OnInit {
 					});
 					this.activeModal.close();
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
+						this.router.navigate(['/admin/man-power-plan'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				},
 				_ => {
@@ -378,6 +384,7 @@ export class JobSubmitComponent implements OnInit {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: this.paginationService.getSelectedPage(),
+									scrollTop: true,
 								},
 							});
 						}, REDIRECT_AFTER_TIME);
@@ -398,6 +405,7 @@ export class JobSubmitComponent implements OnInit {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: this.paginationService.getSelectedPage(),
+								scrollTop: true,
 							},
 						});
 					}, REDIRECT_AFTER_TIME);
@@ -409,6 +417,7 @@ export class JobSubmitComponent implements OnInit {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
 							page: this.paginationService.getSelectedPage(),
+							scrollTop: true,
 						},
 					});
 				}, REDIRECT_AFTER_TIME);
