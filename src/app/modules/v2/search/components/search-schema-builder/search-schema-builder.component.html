@@ -4,9 +4,9 @@
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
 					*ngIf="
-						section?.filterConfig?.fieldVisibiltyDependsOn
+						section?.schemaConfig?.fieldVisibiltyDependsOn
 							? filtersV2Service.canShowSectionFilter({
-									fieldVisibiltyDependsOn: section.filterConfig?.fieldVisibiltyDependsOn,
+									fieldVisibiltyDependsOn: section.schemaConfig?.fieldVisibiltyDependsOn,
 									websiteSettings: this.websiteSettings,
 									section: section
 							  })

@@ -126,6 +126,7 @@
         "residency_id": "معرف الإقامة",
         "address": "العنوان",
         "cv": "السيرة الذاتية",
+        "cv_new": "السيرة الذاتية",
         "linkedin_url": "لينكدان",
         "facebook_url": "فيسبوك",
         "twitter_url": "تويتر",
@@ -250,6 +251,7 @@
         "agencies": "الوكالات",
         "preferred_currency": "العملة المفضلة",
         "profile_video": "فيديو الملف الشخصي",
+        "profile_video_new": "فيديو",
         "other_information": "معلومات أخرى",
         "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",    
         "candidate_details":"تفاصيل المرشح"

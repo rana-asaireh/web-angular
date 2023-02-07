@@ -296,6 +296,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	}
 
 	ngOnChanges(changes: SimpleChanges) {
+		console.log(this.bindLabel);
 		if (changes.multiple) {
 			this.itemsList.clearSelected();
 		}

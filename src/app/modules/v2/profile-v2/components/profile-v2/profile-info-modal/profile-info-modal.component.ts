@@ -17,6 +17,7 @@ export class ProfileInfoModalComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
+		console.log();
 		this.RegistrationFormStep = {
 			order: 0,
 			steps_count: 0,

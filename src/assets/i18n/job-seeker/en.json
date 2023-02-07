@@ -125,6 +125,7 @@
         "residency_id": "Residency Id",
         "address": "address",
         "cv": "cv",
+        "cv_new": "CV",
         "linkedin_url": "linkedin",
         "facebook_url": "facebook",
         "twitter_url": "twitter",
@@ -273,7 +274,8 @@
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
         "view_documents":"View Documents",
         "posted_on":"Posted on",
-        "profile_video": "Profile Video",
+        "profile_video": "Video",
+        "profile_video_new": "Profile Video",
         "other_information": "Other Information",
         "other_information_update_success": "Other Information updated successfully",
         "candidate_details":"Candidate Details"

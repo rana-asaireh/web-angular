@@ -59,7 +59,11 @@ export class ProfileV2Component implements OnInit {
 		validations: {
 			exists: true,
 		},
-		config: {},
+		config: {
+			isSearchable: true,
+			addTag: true,
+			multiple: true,
+		},
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 	};
 	schemaUtils = {
@@ -181,7 +185,7 @@ export class ProfileV2Component implements OnInit {
 		},
 		pipe: {
 			age: (data: string) => this.agePipe.transform(data),
-			date: (data: string) => this.localizedDate.transform(data, 'mediumDate'),
+			date: (data: Date) => (data ? this.localizedDate.transform(data, 'mediumDate') : 'others.not_found'),
 			language: (langs: [any]) => {
 				let text = '';
 				langs?.forEach((lang: any, index: number) => {
@@ -212,7 +216,6 @@ export class ProfileV2Component implements OnInit {
 			rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
 				if (rolesAndResponsibilities.length === 1) {
 					rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
-					console.log(rolesAndResponsibilities[0].split('\n'));
 					return rolesAndResponsibilities[0].split('\n');
 				}
 				return 'others.not_found';
@@ -446,8 +449,8 @@ export class ProfileV2Component implements OnInit {
 						classes: 'mt-2',
 					},
 					options: [
-						{ _id: 'true', option: 'true', label: 'yes' },
-						{ _id: 'false', option: 'false', label: 'no' },
+						{ _id: 'true', option: 'true', label: 'fields_list.true' },
+						{ _id: 'false', option: 'false', label: 'fields_list.false' },
 					],
 					formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
 				},
@@ -523,6 +526,52 @@ export class ProfileV2Component implements OnInit {
 						},
 					],
 				},
+				{
+					key: 'employee_email',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					label: 'job_seeker.second_email',
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
+				},
+				{
+					key: 'middle_name',
+					label: 'job_seeker.middle_name',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
+				},
+				{
+					key: 'second_nationality',
+					label: 'job_seeker.second_nationality',
+					placeholder: 'others.shared.select.placeholder',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: false,
+					},
+					options: [],
+					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
+				},
+				{
+					key: 'home_number',
+					label: 'job_seeker.home_number',
+					type: INPUT_BUILDER_TYPES.PHONE,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
+				},
+				{
+					key: 'national_security_id',
+					label: 'job_seeker.national_security_id',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatter: (data: any) => this.schemaUtils.pipe.text(data),
+				},
+				{
+					key: 'joining_date',
+					label: 'job_seeker.joining_date',
+					type: INPUT_BUILDER_TYPES.DATE,
+					formatter: (data: any) => this.schemaUtils.pipe.date(data),
+					config: {
+						defaultEmpty: true,
+					},
+				},
 			],
 			apiCall: (data: any) => this.schemaUtils.apiCalls?.personalInformation(data),
 		},
@@ -584,7 +633,7 @@ export class ProfileV2Component implements OnInit {
 						{
 							key: 'currently_working',
 							label: 'job_seeker.currently_working',
-							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 							value: 'false',
 							validations: {
 								exists: false,
@@ -592,22 +641,80 @@ export class ProfileV2Component implements OnInit {
 								isEmail: false,
 								isBoolean: true,
 							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
 							formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
 						},
 						{
 							key: 'default',
 							label: 'job_seeker.default',
-							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 							value: false,
 							config: {
 								isSwitch: true,
 							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
 							formatter: (data: any) => this.schemaUtils.pipe.booleanType(data),
 						},
 						{
 							key: 'roles_and_responsibilities',
 							label: 'job_seeker.roles_and_responsibilities',
 							type: INPUT_BUILDER_TYPES.FREE_TEXT,
+						},
+						{
+							key: 'project_field',
+							label: 'job_seeker.project_field',
+							placeholder: 'others.shared.select.placeholder',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							validations: {
+								exists: false,
+							},
+							options: [],
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
+							dropdown_values_key: DROPDOWN_VALUES.PROJECT_FIELD,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+						},
+						{
+							key: 'project_sub_field',
+							label: 'job_seeker.project_subfield',
+							placeholder: 'others.shared.select.placeholder',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							validations: {
+								exists: false,
+							},
+							options: [],
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
+
+							dropdown_values_key: DROPDOWN_VALUES.PROJECT_SUBFIELD,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+						},
+						{
+							key: 'project_product',
+							label: 'job_seeker.project_product',
+							placeholder: 'others.shared.select.placeholder',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							validations: {
+								exists: false,
+							},
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
+
+							options: [],
+							dropdown_values_key: DROPDOWN_VALUES.PRODUCT,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+						},
+						{
+							key: 'remark',
+							label: 'job_seeker.remark',
+							type: INPUT_BUILDER_TYPES.FREE_TEXT,
+							validations: {
+								exists: false,
+							},
+							formatter: (data: any) => this.schemaUtils.pipe.text(data),
 						},
 					],
 				},
@@ -735,7 +842,17 @@ export class ProfileV2Component implements OnInit {
 						{
 							key: 'currently_studying',
 							label: 'job_seeker.currently_studying',
-							type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							validations: {
+								exists: false,
+								isFloat: false,
+								isEmail: false,
+								isBoolean: true,
+							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
 						},
 					],
 				},
@@ -891,6 +1008,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.addTagOptions();
 		const id = this.route.snapshot.params.id;
 		this.applicationId = this.route.snapshot.queryParams.application;
 		this.action = this.route.snapshot.queryParams.action;
@@ -903,7 +1021,6 @@ export class ProfileV2Component implements OnInit {
 			this.loadActionDetails();
 		}
 		this.loadWebsiteSettings();
-		this.addTagOptions();
 	}
 
 	loadWebsiteSettings(): void {
@@ -1092,6 +1209,7 @@ export class ProfileV2Component implements OnInit {
 	}
 
 	addDependencies(registrationForm: DynamicInput[]): void {
+		console.log(registrationForm);
 		this.schema.forEach(section => {
 			section.fields.forEach(field => {
 				if (field.children?.length) {
@@ -1120,6 +1238,7 @@ export class ProfileV2Component implements OnInit {
 				return {
 					_id: item.name + '',
 					option: item.name,
+					label: item.name,
 				};
 			});
 		});

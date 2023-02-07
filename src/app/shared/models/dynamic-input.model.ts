@@ -37,7 +37,7 @@ export interface DynamicInput {
 	custom_field_path?: string;
 	is_hospital?: boolean;
 	isShowMore?: boolean;
-	filterConfig?: FilterConfig;
+	schemaConfig?: SchemaConfig;
 	isCard?: boolean;
 	formatter?: Function; // used to format profile schema builder fields
 }
@@ -95,6 +95,7 @@ export interface DynamicInputConfigs {
 	addTag?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
+	isTagMenu?: boolean;
 }
 
 export interface Validations {
@@ -119,7 +120,7 @@ export interface Option {
 	with_comment?: boolean;
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
-	filterConfig?: FilterConfig;
+	schemaConfig?: SchemaConfig;
 }
 
 export interface Dependency {
@@ -138,7 +139,7 @@ export interface SearchEvent {
 	input: InputBase;
 }
 
-export interface FilterConfig {
+export interface SchemaConfig {
 	/* Hide filter sections or options using website setting keys for example
 	Performance measurement takes two fields to show the section so we pass in
 	['internal_database','performance_measurement_enabled']
