@@ -203,13 +203,14 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			updateData.notification_title = this.formGroup.controls.notification_title?.value;
 		} else {
 			updateData.email_enabled = this.formGroup.controls.email_enabled?.value;
-			if (updateData.translations) {
-				updateData.translations[this.selectedLanguage] = {
-					...updateData.translations[this.selectedLanguage],
-					content: this.editorContent,
-					subject: this.formGroup.controls.subject?.value,
-				};
+			if (!updateData.translations) {
+				updateData.translations = {};
 			}
+			updateData.translations[this.selectedLanguage] = {
+				...updateData.translations[this.selectedLanguage],
+				content: this.editorContent,
+				subject: this.formGroup.controls.subject?.value,
+			};
 		}
 		this.formSubmitted.emit(updateData);
 	}
