@@ -22,6 +22,7 @@ export class SearchInputComponent implements OnChanges {
 	};
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputValue = '';
+	@Input() disableSearch = false;
 	@Output() resetSearch = new EventEmitter();
 	@Output() submitSearch = new EventEmitter();
 
@@ -29,5 +30,11 @@ export class SearchInputComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		this.formGroup.get(JOB_POST_GENERAL.TERM)?.patchValue(this.inputValue);
+		if (this.inputSchema) {
+			this.inputSchema = {
+				...this.inputSchema,
+				config: { ...this.inputSchema?.config, isReadOnly: this.disableSearch },
+			};
+		}
 	}
 }

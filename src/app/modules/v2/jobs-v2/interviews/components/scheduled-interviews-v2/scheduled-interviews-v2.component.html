@@ -5,6 +5,9 @@
 			[withDynamicFilter]="withDynamicFilter"
 			[searchSchema]="jobsInterviewsSchema"
 			[websiteSettings]="websiteSettings"
+			[isSearchInputVisible]="true"
+			(resetSearch)="reset($event)"
+			[disableSearch]="true"
 		></hyr-search-schema-builder>
 	</div>
 	<div class="col-md-8 col-lg-9">
