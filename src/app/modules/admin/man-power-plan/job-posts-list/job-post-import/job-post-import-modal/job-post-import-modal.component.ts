@@ -88,6 +88,7 @@ export class JobPostImportModalComponent implements OnInit {
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateJobPostsFile(file);
 				},
+				disabled: false,
 			},
 		});
 	}
@@ -120,6 +121,8 @@ export class JobPostImportModalComponent implements OnInit {
 		reader.onload = () => {
 			const buffer = reader.result;
 			if (buffer) {
+				// to prevent user from upload a file when the first still uploading
+				this.bulkJobPosts = { ...this.bulkJobPosts, config: { ...this.bulkJobPosts?.config, disabled: true } };
 				const rows: any[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
