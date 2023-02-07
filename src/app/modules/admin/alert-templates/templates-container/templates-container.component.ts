@@ -12,6 +12,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -27,7 +29,8 @@ export class TemplatesContainerComponent implements OnInit {
 	smsEnabled = false;
 	canResetAllEmailsTemplate = false;
 	ALERT_TYPE = ALERT_TYPE;
-
+	dictionaryLanguages: DictionaryLanguage[] = [];
+	selectedLanguage = '';
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -36,16 +39,25 @@ export class TemplatesContainerComponent implements OnInit {
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
 		this.getAlertTemplatesList();
 		this.getWebsiteSettings();
 		this.initRoles();
+		this.getDictionaryLanguages();
 	}
 
 	initRoles(): void {
 		this.canResetAllEmailsTemplate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_RESET);
+	}
+
+	getDictionaryLanguages(): void {
+		this.dictionaryService.getAllLanguages().subscribe(languages => {
+			this.dictionaryLanguages = languages;
+			this.selectedLanguage = languages[0]?.abbreviation?.toUpperCase();
+		});
 	}
 
 	getAlertTemplatesList(): void {

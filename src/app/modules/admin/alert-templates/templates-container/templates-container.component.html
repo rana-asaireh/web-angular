@@ -30,6 +30,8 @@
 						<hyr-alerts-center-editor-form
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
+							[dictionaryLanguages]="dictionaryLanguages"
+							[(selectedLanguage)]="selectedLanguage"
 							[canResetTemplate]="canResetAllEmailsTemplate"
 							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitAlertTemplate($event)"
