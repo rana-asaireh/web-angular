@@ -22,7 +22,6 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 	langauageName: DynamicInput = {
 		key: 'name',
 		label: 'technical_settings.language_name',
-		placeholder: 'technical_settings.language_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -32,7 +31,6 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 	langauageAbbreviation: DynamicInput = {
 		key: 'abbreviation',
 		label: 'technical_settings.language_abbreviation',
-		placeholder: 'technical_settings.language_abbreviation',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
@@ -67,7 +65,6 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		label: 'technical_settings.is_default_language',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: { hideTopLabel: true },
-		validations: {},
 		options: [
 			{
 				_id: '1',

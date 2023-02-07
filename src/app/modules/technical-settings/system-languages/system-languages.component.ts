@@ -8,7 +8,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { SystemLanguage, SystemLanguages } from '@shared/models/system-languages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { isNotNullable } from '@shared/utilities/object';
-import { ApiPaths, FilterStatusOptions } from '../../../shared/models/dropdown-values.model';
+import { ApiPaths, FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { DropdownValuesPopupService } from '../../admin/dropdown-values/popups/popup.service';
 import { AddUpdateSettingsLanguageModalComponent } from '../add-update-settings-language-modal/add-update-settings-language-modal.component';
 import { DictionaryLanguagesService } from './dictionary-languages.service';
@@ -33,7 +33,7 @@ export class SystemLanguagesComponent implements OnInit {
 		public paginationService: PaginationService,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
-		private disctionaryLanguagesService: DictionaryLanguagesService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
@@ -53,7 +53,7 @@ export class SystemLanguagesComponent implements OnInit {
 	}
 
 	getDictionaryLanguagesList(): void {
-		this.disctionaryLanguagesService
+		this.dictionaryLanguagesService
 			.getDictionaryLanguagesList(this.apiPathsObject.list, this.searchQuery)
 			.subscribe(data => {
 				this.list = data;
@@ -74,7 +74,7 @@ export class SystemLanguagesComponent implements OnInit {
 			.then(data => {
 				data = { ...data, is_default: data.is_default?.[0] ? 'true' : 'false' };
 				if (!item) {
-					this.disctionaryLanguagesService
+					this.dictionaryLanguagesService
 						.createDictionaryLanguage(this.apiPathsObject.create, data)
 						.subscribe(_ => {
 							this.toastService.show('technical_settings.dictionary_language_added_successfully', {
@@ -83,7 +83,7 @@ export class SystemLanguagesComponent implements OnInit {
 							this.getDictionaryLanguagesList();
 						});
 				} else {
-					this.disctionaryLanguagesService
+					this.dictionaryLanguagesService
 						.updateDictionaryLanguage(this.apiPathsObject.update, item?._id, data)
 						.subscribe(_ => {
 							this.toastService.show('technical_settings.dictionary_language_updated_successfully', {
@@ -106,7 +106,7 @@ export class SystemLanguagesComponent implements OnInit {
 			)
 			.result.then(
 				() => {
-					this.disctionaryLanguagesService
+					this.dictionaryLanguagesService
 						.deleteDictionaryLanguage(this.apiPathsObject.delete, item._id, item.deleted)
 						.subscribe(
 							() => {
@@ -147,6 +147,7 @@ export class SystemLanguagesComponent implements OnInit {
 	}
 
 	canChangeOnLanguage(item: SystemLanguage): boolean {
+		// TODO: to be removed later, when published languages in system
 		return !(
 			item?.abbreviation?.toLowerCase() === LANGUAGE.EN ||
 			item?.abbreviation?.toLowerCase() === LANGUAGE.AR ||
