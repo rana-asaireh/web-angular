@@ -141,6 +141,7 @@ export interface FilterConfig {
 	*/
 	fieldVisibiltyDependsOn?: string;
 	affectedFiltersToReset?: string[];
+	abilityToShowDeletedItems?: boolean;
 	min?: number;
 	max?: number;
 }

@@ -55,6 +55,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
+	isDeletedOptionsShown = false;
 
 	constructor(
 		public paginationService: PaginationService,
@@ -275,5 +276,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (filterAnswer) {
 			this.defaultGradingSystem = filterAnswer[0];
 		}
+	}
+
+	showDeletedFilterOptions(): void {
+		this.isDeletedOptionsShown = true;
 	}
 }
