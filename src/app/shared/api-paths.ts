@@ -7,6 +7,7 @@ export const apiPaths = {
 		deleteDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
 		updateDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
 		setPreferredLanguage: `${environment.apiPath}/users/preferred-lang`,
+		dictionaryLanguagesAbbreviationsList: `${environment.apiPath}/language-code`,
 	},
 	translation: {
 		sync: environment.apiPath + '/translation/sync',

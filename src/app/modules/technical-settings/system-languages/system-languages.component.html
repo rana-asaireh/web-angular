@@ -26,6 +26,7 @@
 					(delete)="onDelete(item)"
 					(edit)="createUpdateLanguage(item)"
 					[canDelete]="canChangeOnLanguage(item)"
+					[canRestore]="true"
 					[deleted]="item.deleted"
 				></hyr-list-card>
 			</div>
