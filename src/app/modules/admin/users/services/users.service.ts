@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterStatusOptions } from '@shared/models/user.model';
+import { FilterStatusOptions, User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -63,5 +63,16 @@ export class UsersService {
 
 	updateProfilePicture(profilePicture: string): Observable<any> {
 		return this.http.put(apiPaths.admin.users.updateProfilePicture, { profile_picture: profilePicture });
+	}
+
+	getMyProfile(): Observable<User> {
+		return this.http.get<User>(apiPaths.admin.users.myProfile);
+	}
+
+	updateMicrosoftAuthentication(
+		action: string,
+		data: { access_token?: string; refresh_token?: string },
+	): Observable<void> {
+		return this.http.put<void>(apiPaths.admin.users.updateMicrosoftAuth.replace('{action}', action), data);
 	}
 }

@@ -7,6 +7,9 @@ import * as ace from 'ace-builds';
 import { Ace } from 'ace-builds';
 import Editor = Ace.Editor;
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-landing-settings',
@@ -22,6 +25,7 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	isHtmlCollapsed = false;
 	isStyleCollapsed = false;
 	isJavascriptCollapsed = false;
+	bulkTranslations!: FileUpload;
 
 	constructor(
 		private landingService: LandingService,
@@ -29,7 +33,26 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 		private toastService: ToastService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initForm();
+	}
+
+	initForm(): void {
+		this.bulkTranslations = new FileUpload({
+			key: 'bulkTranslations',
+			label: 'technical_settings.import_translation_file',
+			config: {
+				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
+				hideTopLabel: true,
+				asButton: true,
+				showPreviewContainer: false,
+				customValidator: (file: File): Observable<boolean> => {
+					return this.landingService.validateTranslationFile(file);
+				},
+			},
+		});
+	}
 
 	ngAfterViewInit(): void {
 		if (this.htmlEditor && this.javascriptEditor) {

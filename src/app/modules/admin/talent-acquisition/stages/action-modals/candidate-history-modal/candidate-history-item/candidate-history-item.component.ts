@@ -1,6 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Applicant } from '@shared/models/applicant';
+import { StageObj } from '@shared/models/process-logs.model';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -11,11 +14,13 @@ export class CandidateHistoryItemComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService, public translateService: TranslateService) {}
 
 	@Input() historyItem: any;
+	@Input() applicant!: Applicant;
 	public isCollapsed = true;
 	dangerStages = ['Junk', 'Unsuccessful'];
 	currentLanguage = 'EN';
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.translateCommentStageName();
 	}
 
 	translateField(item: any): string {
@@ -24,6 +29,30 @@ export class CandidateHistoryItemComponent implements OnInit {
 			item?.translations?.[this.currentLanguage]?.job_seeker ||
 			item?.translations?.[this.currentLanguage]?.name ||
 			''
+		);
+	}
+
+	// to translate the stages name back with stage comments in proccess logs
+	// TODO: to be unify with [HYR-5032] ticket solution
+	translateCommentStageName(): void {
+		this.historyItem.stages = this.historyItem.stages.map((stage: StageObj) => {
+			return {
+				...stage,
+				comments: stage.comments.map(stageComment => {
+					return {
+						...stageComment,
+						comment: stageComment.comment.map(commentItem => {
+							return this.getStage(commentItem)?.translations?.[this.currentLanguage].name || commentItem;
+						}),
+					};
+				}),
+			};
+		});
+	}
+
+	getStage(stageName: string): Stage | undefined {
+		return this.applicant.job_post.stages_clone?.find(
+			stage => stage.name.toLowerCase() === stageName.toLowerCase(),
 		);
 	}
 }

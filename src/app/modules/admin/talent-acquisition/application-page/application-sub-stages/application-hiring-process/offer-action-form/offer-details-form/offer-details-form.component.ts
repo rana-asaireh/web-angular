@@ -33,7 +33,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
-import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -41,6 +41,7 @@ import { JOB_CURRENCY } from '@shared/constants/jobs';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
+import { Education } from '@shared/models/education.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -172,7 +173,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	currentRoutingDoc!: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
 	tableStyle =
-		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } </style>';
+		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse; direction : ltr;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .arabic-words {text-align: right;font-family: "Loew Next Arabic";} .main-table .english-words {text-align: left} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";} .main-table .arabic-words * {text-align: left} .main-table .english-words * {text-align: right; font-family: "Loew Next Arabic";} .main-table .text-align-center{text-align : center; } .main-table .direction-rtl{direction : rtl; } </style>';
 	cellBorder = 'style="border: 1px solid #DCDBD4;"';
 	generatedCurrency?: string;
 	generatedCurrencyInWords?: Translation;
@@ -370,6 +371,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				const filterControl = filterQuery.control;
 				const filterControlValidation = filterControl.valid;
 				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
+					this.isGenerateNewOfferDisabled = true;
 					const isSalaryOutOfRange = this.isOutOfRange(
 						filterControl.value,
 						this.salaryScale.from,
@@ -379,12 +381,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					isSalaryOutOfRange
 						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
 						: this.calculateBenefits(filterQuery);
-					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
 					}
-					this.isGenerateNewOfferDisabled = !filterControlValidation;
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
@@ -409,6 +409,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// and to make replacement button disabled before benefit modal is open
+				this.isGenerateNewOfferDisabled = !event.control.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -560,7 +562,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						)}</td>
 						<td ${this.cellBorder} class="english-words text-align-center">${this.formatBenefitNumber(info?.value, false)}</td>
 						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>    
-						<td ${this.cellBorder} class="english-words> "${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
+						<td ${this.cellBorder} class="english-words">${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
 
 						let yearlySubBenefit = '';
 						// show sub yearly Benefits
@@ -911,10 +913,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					downloadFile(
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)),
-						response.file,
-					);
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)));
 				});
 		}
 	}
@@ -986,6 +985,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Date}',
 				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, LANGUAGE.EN),
 			},
+			{
+				name: '${Long_Date}',
+				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, LANGUAGE.EN),
+			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
@@ -1040,6 +1043,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					: formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'EE, MMM d, y',
+							undefined,
+							LANGUAGE.EN,
+					  ),
+			},
+			{
+				name: '${Long_Joining_Date}',
+				value: this.application.job_post?.extra_details?.immediately
+					? this.translateService.instant('settings.offer_settings.immediately')
+					: formattedDate.transform(
+							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
+							'MMMM-d-y',
 							undefined,
 							LANGUAGE.EN,
 					  ),
@@ -1101,6 +1115,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					: '',
 			},
 			{
+				name: '${Long_Candidate_Date_Of_Birth}',
+				value: this.application?.jobseeker?.date_of_birth
+					? formattedDate.transform(
+							yearMonthDay(new Date(this.application?.jobseeker?.date_of_birth)),
+							'MMMM-d-y',
+							undefined,
+							LANGUAGE.EN,
+					  )
+					: '',
+			},
+			{
 				name: '${Candidate_Marital_Status}',
 				value: this.application?.jobseeker?.marital_status?.job_seeker
 					? this.application?.jobseeker?.marital_status?.job_seeker
@@ -1136,6 +1161,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Salary_Scale_Units_Rtl}',
 				value: this.generateSalaryScaleUnits('rtl'),
 			},
+			{
+				name: '${Candidate_Highest_Education_Degree}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
+			{
+				name: '${Candidate_Major}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
 		];
 
 		if (offer) {
@@ -1146,6 +1185,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+
+	getHighestEducationInformation(educationInformations: Education[]): Education {
+		let highestEducationalInformation = educationInformations[0];
+		educationInformations.forEach(educationalInformation => {
+			const educationOrder = educationalInformation?.educational_qualification?.order || 0;
+			const highestEducationOrder = highestEducationalInformation?.educational_qualification?.order || 0;
+			if (
+				educationOrder > highestEducationOrder ||
+				(educationOrder === highestEducationOrder &&
+					new Date(educationalInformation.start_date || MIN_DATE) >=
+						new Date(highestEducationalInformation.start_date || MIN_DATE))
+			) {
+				highestEducationalInformation = educationalInformation;
+			}
+		});
+		return highestEducationalInformation;
 	}
 
 	getOrgStructureUnit(): string {

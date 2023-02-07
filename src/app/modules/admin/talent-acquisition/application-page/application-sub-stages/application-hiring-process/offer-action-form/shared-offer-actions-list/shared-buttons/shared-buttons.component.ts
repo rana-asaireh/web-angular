@@ -61,7 +61,7 @@ export class SharedButtonsComponent implements OnInit {
 
 	downloadCv(fileName: string): void {
 		if (fileName) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)));
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
