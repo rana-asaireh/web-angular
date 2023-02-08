@@ -99,4 +99,6 @@ export const SHARED_OFFERS_ACTIONS = {
 	VIEW_JOB_DETAILS: 'view_job_details',
 	VIEW_EVALUATION_FORM: 'view_evaluation_form',
 	VIEW_UPLOADED_DOCUMENTS: 'view_uploaded_documents',
+	ACCEPT: 'accept',
+	REJECT: 'reject',
 };

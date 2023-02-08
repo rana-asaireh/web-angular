@@ -14,6 +14,7 @@ import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 export class JobsSharedOffersGroupV2Component implements OnInit {
 	@Input() sharedOffers!: JobOffers;
 	@Input() websiteSettings?: WebsiteSettings;
+	@Input() isSharedWithCandidate = false;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	isSuperAdmin = false;
 	canViewEvaluationForms = false;
