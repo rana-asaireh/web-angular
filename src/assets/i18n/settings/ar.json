@@ -1077,7 +1077,8 @@
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
             "edit_salary_range": "تعديل نطاق الرواتب",
-            "generate_in_job_currency": "إنشاء بعملة الوظيفة"
+            "generate_in_job_currency": "إنشاء بعملة الوظيفة",
+            "add_new":"أضف جديد"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
@@ -1592,6 +1593,7 @@
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
         "delete_value_success": "تم حذف {{value}} بنجاح",
-        "restore_value_success": "تمت استعادة {{value}} بنجاح"
+        "restore_value_success": "تمت استعادة {{value}} بنجاح",
+        "created_on":"أُنشى في"
 }
 }

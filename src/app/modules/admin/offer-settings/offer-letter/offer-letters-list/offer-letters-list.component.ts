@@ -35,22 +35,22 @@ export class OfferLettersListComponent implements OnInit {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
-	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canCreate = false;
-	canEdit = false;
+	canUpdate = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
+	isLoading = false;
 
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private router: Router,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -68,16 +68,19 @@ export class OfferLettersListComponent implements OnInit {
 		});
 
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
 	}
 
-	getAllList(): any {
+	getAllList(): void {
+		this.isLoading = true;
+
 		this.offerLetterService
 			.getAll({
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
+				limit: '12',
 			})
 			.subscribe(
 				data => {
@@ -87,23 +90,19 @@ export class OfferLettersListComponent implements OnInit {
 						data.totalDocs,
 						data.limit,
 					);
+					this.isLoading = false;
 				},
 				() => {
-					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
+					this.toastService.show(
+						this.translateService.instant('settings.offer_settings.loading_failed_message'),
+						{ classname: 'bg-danger text-light' },
+					);
+					this.isLoading = false;
 				},
 			);
 	}
 
-	onEdit(id: string): void {
-		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
-	}
-
-	changePage(event: any): void {
-		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
-	}
-
-	onDelete(form: any): void {
+	onDeleteRestore(form: any): void {
 		const deleted = form.deleted;
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
@@ -152,5 +151,16 @@ export class OfferLettersListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	changePage(event: any): void {
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

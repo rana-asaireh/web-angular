@@ -34,7 +34,7 @@
         "no": "no",
         "yes": "yes",
         "ok": "ok",
-        "cancel": "cancel",
+        "cancel": "Cancel",
         "add": "Add",
         "create": "Create",
         "close": "Close",
@@ -132,6 +132,10 @@
         "change":"Change",
         "add_new": "Add New",
         "enter":"Enter",
+        "copy":"Copy",
+        "copied":"Copied",
+        "unable_to_copy_text":"Unable to copy text"
+,
         "download":"download",
         "comma":","
     }

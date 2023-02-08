@@ -5,7 +5,7 @@
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="row flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
+	<div class="flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
