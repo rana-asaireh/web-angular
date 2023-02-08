@@ -375,7 +375,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					config: {
 						isReadOnly: this.disabled,
-						defaultEmpty: this.inputData.config?.defaultEmpty ? true : false,
 						...this.inputData?.config,
 					},
 					value: this.inputData?.answer?.[0] || '',
