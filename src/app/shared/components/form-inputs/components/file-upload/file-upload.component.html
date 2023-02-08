@@ -1,5 +1,6 @@
 <div
-	class="position-relative file-upload-component w-100"
+	class="position-relative file-upload-component"
+	[ngClass]="input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100'"
 	[id]="input.key"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single']"
 	(mouseenter)="showDeleteIcon = true"
