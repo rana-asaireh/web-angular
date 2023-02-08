@@ -32,7 +32,7 @@
 			[cropperOptions]="cropperOptions"
 		>
 			<!--Custom template -->
-			<div class="dropzoneTemplate d-flex align-items-center justify-content-center" id="dropzoneTemplate">
+			<div class="dropzoneTemplate d-flex align-items-center" id="dropzoneTemplate">
 				<ng-container
 					*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
 					[ngTemplateOutlet]="dragDropTemplate"
