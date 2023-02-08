@@ -13,7 +13,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class SkillsModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
-	loading = false;
+	isLoading = false;
 	modalSchema: ModalWrapper = {
 		title: 'job_seeker.skills',
 	};
@@ -28,7 +28,7 @@ export class SkillsModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				this.loading = true;
+				this.isLoading = true;
 				this.profileService.submitSkills(this.formGroup.value).subscribe(
 					() => {
 						this.toastService.show('job_seeker.skills_update_success', {
@@ -36,7 +36,7 @@ export class SkillsModalComponent implements OnInit {
 						});
 						this.modal.close(true);
 					},
-					() => (this.loading = false),
+					() => (this.isLoading = false),
 				);
 			}
 		}

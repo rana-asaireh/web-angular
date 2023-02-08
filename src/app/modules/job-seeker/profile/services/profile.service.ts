@@ -86,6 +86,14 @@ export class ProfileService {
 		);
 	}
 
+	submitSummary(data: string): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.summary, data).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
+	}
+
 	updateCustomField(data: any): Observable<any> {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}

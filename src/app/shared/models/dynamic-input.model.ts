@@ -39,7 +39,7 @@ export interface DynamicInput {
 	isShowMore?: boolean;
 	schemaConfig?: SchemaConfig;
 	isCard?: boolean;
-	formatter?: Function; // used to format profile schema builder fields
+	formatterKey?: string; // used to format profile schema builder fields
 }
 
 export interface DynamicInputConfigs {

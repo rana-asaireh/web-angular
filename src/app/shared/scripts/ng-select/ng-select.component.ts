@@ -296,7 +296,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	}
 
 	ngOnChanges(changes: SimpleChanges) {
-		console.log(this.bindLabel);
 		if (changes.multiple) {
 			this.itemsList.clearSelected();
 		}
@@ -304,7 +303,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			this._setItems(changes.items.currentValue || []);
 		}
 		if (changes.isOpen) {
-			console.log(changes.isOpen);
 			this._manualOpen = isDefined(changes.isOpen.currentValue);
 		}
 		if (changes?.searchTerm?.currentValue) {

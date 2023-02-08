@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
 			<hyr-skills-form [formGroup]="formGroup" [sectionFormData]="sectionData"></hyr-skills-form>

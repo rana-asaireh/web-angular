@@ -15,9 +15,14 @@
 		<hyr-profile-schema-builder
 			[fields]="profile"
 			[schemas]="schema"
+			[schemaUtils]="schemaUtils"
+			[customSection]="customSections"
+			[allFieldsArray]="allFieldsArray"
 			[websiteSettings]="websiteSettings"
 			[isLoading]="isLoading"
 			[canEdit]="canEdit"
+			(editModalClicked)="openEditModal($event)"
+			(actionClicked)="actionLookup($event)"
 		></hyr-profile-schema-builder>
 	</div>
 </div>

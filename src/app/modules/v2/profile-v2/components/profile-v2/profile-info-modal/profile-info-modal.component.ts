@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { Schema } from '@shared/models/registration-form.model';
+import { RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 @Component({
@@ -13,11 +13,11 @@ import { yearMonthDay } from '@shared/utilities/dates';
 export class ProfileInfoModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	isLoading = false;
+	schemaUtils?: any;
 	sectionFormArray = new FormArray([]);
 	constructor() {}
 
 	ngOnInit(): void {
-		console.log();
 		this.RegistrationFormStep = {
 			order: 0,
 			steps_count: 0,
@@ -36,11 +36,9 @@ export class ProfileInfoModalComponent implements OnInit {
 	@Input() schema!: Schema;
 	@Input() fields: any;
 	formGroup = new FormGroup({});
-	RegistrationFormStep: any;
+	RegistrationFormStep!: RegistrationFormStep;
 	websiteSettings!: WebsiteSettings;
 	submitSection(): void {
-		//TODO:: Fix loading behavior when error is being intercepted
-		//this.isLoading=true;
 		const formattedResponse = {};
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
 			if (field.type === 'composite') {
@@ -69,6 +67,6 @@ export class ProfileInfoModalComponent implements OnInit {
 				}
 			}
 		});
-		this.schema.apiCall(formattedResponse);
+		this.schemaUtils[this.schema.apiCallKey](formattedResponse);
 	}
 }
