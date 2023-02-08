@@ -39,6 +39,7 @@ export class ProfileInfoModalComponent implements OnInit {
 	RegistrationFormStep!: RegistrationFormStep;
 	websiteSettings!: WebsiteSettings;
 	submitSection(): void {
+		this.isLoading = true;
 		const formattedResponse = {};
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
 			if (field.type === 'composite') {
