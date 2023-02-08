@@ -30,12 +30,12 @@ export function generateDateObject(dateObject: any, local = false): any {
 	};
 }
 
-export function generateTimeObject(dateObject: string): any {
-	const splitTime = dateObject.split(':');
+export function generateTimeObject(dateObject: any): any {
+	const date = new Date(dateObject);
 	return {
-		hour: +splitTime[0],
-		minute: +splitTime[1],
-		second: +splitTime[2] || 0,
+		hour: date.getUTCHours(),
+		minute: date.getUTCMinutes(),
+		second: date.getUTCSeconds(),
 	};
 }
 

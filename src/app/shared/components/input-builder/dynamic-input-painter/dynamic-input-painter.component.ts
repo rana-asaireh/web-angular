@@ -12,7 +12,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { generateDateObject, generateTimeObject } from '@shared/utilities/dates';
+import { generateDateObject } from '@shared/utilities/dates';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import {
 	DROPDOWN_VALUES,
@@ -378,7 +378,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						defaultEmpty: this.inputData.config?.defaultEmpty ? true : false,
 						...this.inputData?.config,
 					},
-					value: this.generateTimeValue(this.inputData.answer),
+					value: this.inputData?.answer?.[0] || '',
 				});
 				this.addSchemaControl();
 				break;
@@ -514,22 +514,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 		return dateValue;
-	}
-
-	generateTimeValue(value: any): any {
-		let timeValue = '';
-		if (value) {
-			if (Array.isArray(value)) {
-				timeValue = value[0];
-			} else {
-				timeValue = value;
-			}
-
-			if (typeof timeValue !== 'object') {
-				timeValue = generateTimeObject(timeValue);
-			}
-		}
-		return timeValue;
 	}
 
 	generateFileExtensions(acceptTypes: string[]): string[] {

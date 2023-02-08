@@ -87,7 +87,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		const formData: JobExtraFieldInput = {
 			...this.inputBuilderService.formatPayLoad(this.formGroup),
 			...(formValues?.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
-				config: { defaultEmpty: true },
+				answer: [{}],
 			}),
 			...(formValues?.is_exportable && { is_exportable: formValues.is_exportable }),
 			...(formValues?.is_importable && { is_importable: formValues.is_importable }),
