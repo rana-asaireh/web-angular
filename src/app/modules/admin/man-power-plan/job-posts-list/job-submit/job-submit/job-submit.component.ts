@@ -106,7 +106,7 @@ export class JobSubmitComponent implements OnInit {
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.jobExtraFieldsService.findOne(),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
-			this.orgStructureList = currentUserOrgStructures;
+			this.orgStructureList = currentUserOrgStructures.docs;
 			this.admins = admins;
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;
@@ -116,7 +116,7 @@ export class JobSubmitComponent implements OnInit {
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
 					this.jobPost = response;
 					this.orgStructureService
-						.getItem(response.basic_details.org_structure._id)
+						.getItem(response.basic_details.org_structure._id, true)
 						.subscribe((orgStructure: OrgStructure) => {
 							const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
 							if (!orgExists) {
@@ -472,17 +472,19 @@ export class JobSubmitComponent implements OnInit {
 			this.jobExtraFields = [];
 			return;
 		}
+		// keeps the old extra fields if the extra fields are deleted
+		this.jobExtraFields = jobExtraFieldsFromJobPost;
 		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
 			// find index from JobPostExtraFields, if field from JobExtraFields is exists
 			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (index > -1) {
-				// if exists, fill answered data from jobpost details
-				field.answer = jobExtraFieldsFromJobPost[index]?.answer;
-				field.comment = jobExtraFieldsFromJobPost[index]?.comment;
-				field.options = jobExtraFieldsFromJobPost[index]?.options;
-				// if you want more details from JobPostExtraFields you can use this.jobExtraFields({...field, ...jobExtraFieldsFromJobPost[index]})
+			if (
+				index === -1 &&
+				!this.router.url.includes('requestJob') &&
+				!this.router.url.includes('publish') &&
+				!this.router.url.includes('edit-vacancy')
+			) {
+				this.jobExtraFields.push(field);
 			}
-			this.jobExtraFields.push(field);
 		});
 	}
 

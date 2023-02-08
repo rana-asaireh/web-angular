@@ -10,7 +10,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { myJobsSchema } from '@v2/search/schemas/my-jobs-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
 
 @Component({
@@ -30,7 +29,7 @@ export class MyJobsV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	myJobsSchema = myJobsSchema;
+	myJobsSchema = [...myJobsSchema];
 
 	constructor(
 		private jobsService: JobsService,
@@ -66,13 +65,13 @@ export class MyJobsV2Component implements OnInit {
 				data?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
-			scrollTo();
 		});
 	}
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	reset(event: FormGroup): void {

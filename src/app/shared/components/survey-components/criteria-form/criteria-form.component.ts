@@ -59,8 +59,11 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	criterionType = new Dropdown({
 		key: 'type',
 		value: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
-		label: 'settings.evaluation_form.type',
-		placeholder: 'settings.evaluation_form.type',
+		label: 'type',
+		placeholder: 'type',
+		config: {
+			translationsPrefix: 'settings.evaluation_form',
+		},
 		options: [
 			{
 				id: 0,

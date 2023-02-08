@@ -1461,8 +1461,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.jobPost) {
-			const jobType = this.jobPost.extra_details.job_type;
-			if (jobType.job_seeker?.includes('Contract')) {
+			const jobType = this.jobPost.extra_details?.job_type;
+			if (jobType?.job_seeker?.includes('Contract')) {
 				this.contratJobTypeId = jobType._id;
 			} else {
 				this.contratJobTypeId = '';
@@ -3074,10 +3074,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructureSearch(event: SearchEvent): void {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: event?.data?.term || '' })
-			.subscribe((orgStructureList: OrgStructure[]) => {
-				this.orgStructureList = orgStructureList;
-				this.updateOrgStructureList.emit(orgStructureList);
-				event.input.options = orgStructureList.map((orgStructure: OrgStructure, index: number) => {
+			.subscribe((orgStructureList: OrgStructureDocs) => {
+				this.orgStructureList = orgStructureList.docs;
+				this.updateOrgStructureList.emit(orgStructureList.docs);
+				event.input.options = orgStructureList.docs.map((orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
 						key: orgStructure._id,

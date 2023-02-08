@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../input-base';
+import { InputBase, Option } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
@@ -167,15 +167,17 @@ export class DropdownComponent implements OnInit, OnChanges {
 			} else {
 				currentOptions.push(changes.input.currentValue.config.currentOption);
 			}
-			currentOptions?.forEach((currentOption: any) => {
-				if (!this.input.options?.find((option: any) => option.key === currentOption.key)) {
-					this.input.options?.splice(
-						0,
-						this.input.options.length,
-						...this.input.options.concat(currentOptions),
-					);
-				}
-			});
+			currentOptions
+				.filter((option: Option) => option.key)
+				?.forEach((currentOption: any) => {
+					if (!this.input.options?.find((option: any) => option.key === currentOption.key)) {
+						this.input.options?.splice(
+							0,
+							this.input.options.length,
+							...this.input.options.concat(currentOptions),
+						);
+					}
+				});
 		}
 	}
 }

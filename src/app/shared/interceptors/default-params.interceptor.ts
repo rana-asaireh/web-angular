@@ -9,17 +9,17 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 
 	intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
 		const urlObject = new URL(request.urlWithParams);
+		const defaultParams: { [key: string]: string } = { referer: window.location.href };
 		const containsLangParam = urlObject.searchParams.get('lang');
 		if (!containsLangParam) {
-			return next.handle(this.addLanguageParam(request));
+			defaultParams.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		}
-		return next.handle(request);
+		return next.handle(this.addParams(request, defaultParams));
 	}
-	addLanguageParam(request: HttpRequest<unknown>): HttpRequest<unknown> {
+
+	addParams(request: HttpRequest<unknown>, params: { [key: string]: string }): HttpRequest<unknown> {
 		return request.clone({
-			setParams: {
-				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
-			},
+			setParams: params,
 		});
 	}
 }
