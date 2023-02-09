@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ViewGuard } from './guards/view.guard';
-import { SubmitJobExtraFieldsGroupFormComponent } from './submit-job-extra-fields-group-form/submit-job-extra-fields-group-form.component';
+import { JobExtraInputFieldGroupComponent } from './components/job-extra-input-field-group/job-extra-input-field-group.component';
 
-const routes: Routes = [{ path: '', component: SubmitJobExtraFieldsGroupFormComponent, canActivate: [ViewGuard] }];
+const routes: Routes = [{ path: '', component: JobExtraInputFieldGroupComponent, canActivate: [ViewGuard] }];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],

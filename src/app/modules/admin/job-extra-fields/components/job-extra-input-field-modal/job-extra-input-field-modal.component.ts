@@ -8,6 +8,8 @@ import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { INPUT_ACTION } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',
@@ -18,9 +20,10 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	@Input() inputData: JobExtraFieldInput | undefined;
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
-	@Input() action = 'create';
+	@Input() action!: string;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
+	INPUT_ACTION = INPUT_ACTION;
 
 	isExportable: InputBase<string | boolean> = new Checkbox({
 		key: 'is_exportable',
@@ -49,7 +52,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	});
-	INPUT_ACTION: any = { CREATE: 'create', UPDATE: 'update' };
+	modalSchema!: ModalWrapper;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -58,6 +61,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.action = this.inputData ? this.INPUT_ACTION.UPDATE : INPUT_ACTION.CREATE;
 		this.isExportable.value = this.inputData?.is_exportable || false;
 		this.isImportable.value = this.inputData?.is_importable || false;
 		this.isVisibleForJobSeeker.value = this.inputData?.visible_to_jobseeker || false;
@@ -67,6 +71,14 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 			'visible_to_jobseeker',
 			this.inputsGenerator.generateFormControl(this.isVisibleForJobSeeker),
 		);
+		this.modalSchema = {
+			title:
+				this.action === this.INPUT_ACTION.CREATE
+					? 'settings.form_builder.add_new_input'
+					: 'settings.form_builder.update_input',
+			type: 'submit',
+			submitLabel: this.action === this.INPUT_ACTION.CREATE ? 'others.create' : 'others.update',
+		};
 	}
 
 	checkboxUpdated(event: any, field: JobPostField): void {

@@ -1,25 +1,28 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { JobExtraFieldsService } from '../service/job-extra-fields.service';
+import { JobExtraFieldsService } from '../../service/job-extra-fields.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { NavigationStart, Router } from '@angular/router';
+import { ActivatedRoute, NavigationStart, ParamMap, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/job-extra-input-field-modal.component';
+import { JobExtraInputFieldModalComponent } from '../job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { compareObject } from '@shared/utilities/object';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+
 @Component({
-	selector: 'hyr-submit-job-extra-fields-group-form',
-	templateUrl: './submit-job-extra-fields-group-form.component.html',
-	styleUrls: ['./submit-job-extra-fields-group-form.component.scss'],
+	selector: 'hyr-job-extra-input-field-group',
+	templateUrl: './job-extra-input-field-group.component.html',
+	styleUrls: ['./job-extra-input-field-group.component.scss'],
 })
-export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
+export class JobExtraInputFieldGroupComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	inputBuilderModalReference: NgbModalRef | null = null;
 	extraFieldsList: JobExtraFieldInput[] = [];
@@ -34,6 +37,10 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	dismissChanges = false;
 	deleteAllExtraFields = false;
 	submitChangesClicked = false;
+	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchQuery: any = {
+		query: '',
+	};
 	/* showWarningMsg Set when the first version of the extra fields array is not equal to the current
 	extra fields array (there are some modifications to the array)*/
 	showWarningMsg = false;
@@ -44,12 +51,20 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getJobExtraFieldsGroupsList();
-		this.checkIfRedirectionAllowed();
+		// this.checkIfRedirectionAllowed();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const queryParams = this.route.snapshot.queryParams;
+			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = { query: queryParams?.term || '', filter: this.selectedFilter };
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobExtraFieldsGroupsList({ page: this.paginationService.pagination.page });
+		});
 	}
 
 	checkIfRedirectionAllowed(): void {
@@ -81,6 +96,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			}
 		});
 	}
+
 	showRedirectionConfirmation(event: any): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',
@@ -97,9 +113,14 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		);
 	}
 
-	getJobExtraFieldsGroupsList(): void {
+	getJobExtraFieldsGroupsList({ page = 1 }: { page: number }): void {
+		console.log(page);
+		this.jobExtraFieldsService.getAll().subscribe(data => {
+			console.log(data);
+		});
 		this.jobExtraFieldsService.findOne().subscribe((data: JobExtraFieldsGroup) => {
 			if (data) {
+				console.log(data);
 				this.extraFieldsGroupId = data._id;
 				this.action = this.INPUT_ACTION.UPDATE;
 				data.job_extra_fields.forEach((extraField: JobExtraFieldInput) => {
@@ -128,9 +149,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 
 	showExtraFieldsBuilderModal(input: JobExtraFieldInput | null = null, index: number = -1): void {
 		this.inputBuilderModalReference = this.modalService.open(JobExtraInputFieldModalComponent, {
-			size: 'lg',
 			centered: true,
-			backdrop: 'static',
 		});
 
 		this.inputBuilderModalReference.componentInstance.action = input
@@ -199,9 +218,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.action === this.INPUT_ACTION.CREATE) {
-			this.jobExtraFieldsService
-				.create({ job_extra_fields: this.extraFieldsList })
-				.subscribe((data: JobExtraFieldsGroup) => {
+			this.jobExtraFieldsService.create({ job_extra_fields: this.extraFieldsList }).subscribe(
+				(data: JobExtraFieldsGroup) => {
 					this.submitChangesClicked = true;
 					this.showWarningMsg = false;
 					this.toastService.show(
@@ -212,7 +230,11 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 					);
 					this.action = this.INPUT_ACTION.UPDATE;
 					this.extraFieldsGroupId = data._id;
-				});
+				},
+				() => {
+					console.log('sadsadasd');
+				},
+			);
 		} else {
 			this.jobExtraFieldsService
 				.update({ job_extra_fields: this.extraFieldsList }, this.extraFieldsGroupId)
@@ -267,5 +289,11 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

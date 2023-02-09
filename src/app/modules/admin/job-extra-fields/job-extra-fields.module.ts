@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 
 import { JobExtraFieldsBuilderRoutingModule } from './job-extra-fields-routing.module';
 import { SharedModule } from '@shared/shared.module';
-import { SubmitJobExtraFieldsGroupFormComponent } from './submit-job-extra-fields-group-form/submit-job-extra-fields-group-form.component';
+import { JobExtraInputFieldGroupComponent } from './components/job-extra-input-field-group/job-extra-input-field-group.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { JobExtraInputFieldItemComponent } from './components/job-extra-input-field-item/job-extra-input-field-item.component';
 
 @NgModule({
-	declarations: [SubmitJobExtraFieldsGroupFormComponent],
+	declarations: [JobExtraInputFieldGroupComponent, JobExtraInputFieldItemComponent],
 	imports: [CommonModule, JobExtraFieldsBuilderRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class JobExtraFieldsModule {}

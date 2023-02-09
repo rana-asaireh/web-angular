@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SubmitJobExtraFieldsGroupFormComponent } from './submit-job-extra-fields-group-form.component';
+import { JobExtraInputFieldGroupComponent } from './job-extra-input-field-group.component';
 
 describe('SubmitJobExtraFieldsFormComponent', () => {
-	let component: SubmitJobExtraFieldsGroupFormComponent;
-	let fixture: ComponentFixture<SubmitJobExtraFieldsGroupFormComponent>;
+	let component: JobExtraInputFieldGroupComponent;
+	let fixture: ComponentFixture<JobExtraInputFieldGroupComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [SubmitJobExtraFieldsGroupFormComponent],
+			declarations: [JobExtraInputFieldGroupComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(SubmitJobExtraFieldsGroupFormComponent);
+		fixture = TestBed.createComponent(JobExtraInputFieldGroupComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
