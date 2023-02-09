@@ -1,11 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SystemLanguage } from '@shared/models/system-languages.model';
-import { DictionaryLanguagesService } from '../system-languages/dictionary-languages.service';
 
 @Component({
 	selector: 'hyr-add-update-settings-language-modal',
@@ -15,7 +13,6 @@ import { DictionaryLanguagesService } from '../system-languages/dictionary-langu
 export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 	@Input() header = '';
 	@Input() language!: SystemLanguage;
-	@Output() settingsLanguageUpdated = new EventEmitter<any>();
 	formGroup = new FormGroup({});
 	IS_DEFAULT = 'is_default';
 
@@ -28,15 +25,23 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		},
 		answer: [],
 	};
-	langauageAbbreviation: DynamicInput = {
-		key: 'abbreviation',
-		label: 'technical_settings.language_abbreviation',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+	langauageNativeName: DynamicInput = {
+		key: 'native_name',
+		label: 'technical_settings.language_native_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
 		},
 		answer: [],
-		options: [],
+	};
+	langauageAbbreviation: DynamicInput = {
+		key: 'abbreviation',
+		label: 'technical_settings.language_abbreviation',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+		answer: [],
 	};
 	langauageDirection: DynamicInput = {
 		key: 'right_to_left',
@@ -75,41 +80,26 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		answer: [],
 	};
 
-	constructor(public activeModal: NgbActiveModal, private disctionaryLanguagesService: DictionaryLanguagesService) {}
+	constructor(public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {
 		if (this.language) {
 			this.setInitialValues();
 		}
-		this.getDictionaryLanguagesAbbreviationsList();
-	}
-
-	getDictionaryLanguagesAbbreviationsList(term?: string): void {
-		const api = apiPaths.dictionaryLanguages.dictionaryLanguagesAbbreviationsList;
-		this.disctionaryLanguagesService
-			.getDictionaryLanguagesAbbreviations(term ? api + '?name=' + term : api)
-			.subscribe(data => {
-				this.langauageAbbreviation = {
-					...this.langauageAbbreviation,
-					options: data?.docs?.map(abbreviation => {
-						return {
-							_id: abbreviation.code,
-							option: abbreviation.code + ' - ' + abbreviation.language,
-						};
-					}),
-				};
-			});
 	}
 
 	setInitialValues(): void {
 		const initialLanguageValues = {
 			name: this.language?.name,
+			native_name: this.language?.native_name,
 			right_to_left: this.language?.right_to_left + '',
 			abbreviation: this.language?.abbreviation,
 			is_default: this.language?.is_default + '',
 		};
+		this.langauageAbbreviation.config = { ...this.langauageAbbreviation?.config, isReadOnly: true };
 		this.formGroup.patchValue(initialLanguageValues);
 		this.langauageName.answer = [this.language?.name];
+		this.langauageNativeName.answer = [this.language?.native_name];
 		this.langauageAbbreviation.answer = [this.language?.abbreviation];
 		this.langauageDirection.answer = [this.language?.right_to_left + ''];
 		if (this.language?.is_default) {
@@ -120,7 +110,6 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid && this.formGroup.value) {
-			this.settingsLanguageUpdated.emit(this.formGroup.value);
 			this.activeModal.close(this.formGroup.value);
 		}
 	}
