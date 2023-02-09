@@ -155,7 +155,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				isCheckBoxShown: !filter?.filterConfig?.abilityToShowDeletedItems
 					? true
 					: bucket.value.buckets[0]?.deleted === 'true' && !filter.isShowDeleted
-					? false
+					? this.filtersV2Service.isOptionIsSelctedAndDeleted(bucket, filter)
 					: true,
 			},
 		};
