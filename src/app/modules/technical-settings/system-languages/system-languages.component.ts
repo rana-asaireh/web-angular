@@ -54,7 +54,10 @@ export class SystemLanguagesComponent implements OnInit {
 
 	getDictionaryLanguagesList(): void {
 		this.dictionaryLanguagesService
-			.getDictionaryLanguagesList(this.apiPathsObject.list, this.searchQuery)
+			.getDictionaryLanguagesList(this.apiPathsObject.list, {
+				...this.searchQuery,
+				page: this.paginationService.pagination.page,
+			})
 			.subscribe(data => {
 				this.list = data;
 				this.paginationService.setPagination(
