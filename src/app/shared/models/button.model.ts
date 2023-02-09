@@ -20,5 +20,5 @@ export type buttonType =
 	| 'btn-outline-dark'
 	| 'btn-outline-gold';
 
-export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg';
+export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';
 export type buttonBlockOn = 'none' | 'sm' | 'md' | 'lg';

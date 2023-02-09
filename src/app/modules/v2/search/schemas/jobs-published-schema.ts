@@ -43,7 +43,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['contract_period'],
 				},
 			},
@@ -53,7 +53,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 				key: 'contract_period',
@@ -86,7 +86,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
 				},
 			},
@@ -96,7 +96,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 				key: 'org_structure_levels',
@@ -116,7 +116,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},

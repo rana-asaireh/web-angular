@@ -6,18 +6,18 @@
 			border-bottom-right-radius: 0 !important;
 		}
 	}
-}
-// ::TODO: implement input-group in arabic layout
-::host-context(dir=rtl) {
-	.input-group {
-		input {
-			border-top-right-radius: initial !important;
-			border-bottom-right-radius: initial !important;
-			border-top-left-radius: 0 !important;
-			border-bottom-left-radius: 0 !important;
+	[dir='rtl'] {
+		.input-group {
+			input {
+				border-top-right-radius: 0.25rem !important;
+				border-bottom-right-radius: 0.25rem !important;
+				border-top-left-radius: 0 !important;
+				border-bottom-left-radius: 0 !important;
+			}
 		}
 	}
 }
+
 .sm {
 	height: $input-sm !important;
 	font-size: 16px;

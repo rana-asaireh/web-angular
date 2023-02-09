@@ -1,17 +1,7 @@
-<div class="bg-white py-3 px-4">
-	<form [formGroup]="formGroup" class="p-4">
-		<div class="d-flex justify-content-between p-3 align-items-center">
-			<h1 class="fs-20 font-weight-bold">{{ 'job_seeker.skills' | translate }}</h1>
-
-			<hyr-button type="btn-outline-primary" icon="close" (clicked)="modal.dismiss(false)"></hyr-button>
-		</div>
-		<hr />
-		<hyr-skills-form [formGroup]="formGroup" [sectionFormData]="sectionData"></hyr-skills-form>
-		<div class="mt-4">
-			<div class="row">
-				<hyr-button label="Cancel" (clicked)="modal.dismiss(false)"> </hyr-button>
-				<hyr-button label="Update" (clicked)="submit()" [loading]="loading" [disabled]="loading"> </hyr-button>
-			</div>
-		</div>
-	</form>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()" [isLoading]="isLoading">
+	<ng-template #itemTemplate>
+		<form [formGroup]="formGroup">
+			<hyr-skills-form [formGroup]="formGroup" [sectionFormData]="sectionData"></hyr-skills-form>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

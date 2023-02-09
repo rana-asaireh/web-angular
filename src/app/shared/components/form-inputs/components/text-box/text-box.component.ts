@@ -137,6 +137,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	};
 
 	onChange(): void {
+		console.log(this.field);
 		if (this.input?.type === 'number') {
 			this.minErrorMsg = false;
 			this.maxErrorMsg = false;
