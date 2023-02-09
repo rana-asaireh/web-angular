@@ -55,7 +55,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
-	isDeletedOptionsShown = false;
 
 	constructor(
 		public paginationService: PaginationService,
@@ -145,31 +144,54 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		return {
-			label: bucket.value.buckets[0]?.key,
+			label:
+				bucket.value.buckets[0]?.deleted === 'true'
+					? bucket.value.buckets[0]?.key + ' - deleted'
+					: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
+			filterConfig: {
+				isCheckBoxShown: !filter?.filterConfig?.abilityToShowDeletedItems
+					? true
+					: bucket.value.buckets[0]?.deleted === 'true' && !filter.isShowDeleted
+					? false
+					: true,
+			},
 		};
 	}
 
-	showMoreHandler(section: DynamicInput, filter: FiltersSchema): void {
-		section.isShowMore = !section.isShowMore;
+	showMoreHandler(section: DynamicInput, filter: FiltersSchema, isShowMoreClicked?: boolean): void {
+		if (isShowMoreClicked) {
+			section.isShowMore = !section.isShowMore;
+		}
 		this.searchSchema.forEach(schemaFilter => {
 			if (schemaFilter.key === filter.key) {
 				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
-						if (section.isShowMore) {
+						if (section.isShowMore && !section.isShowDeleted) {
 							filterSection.options = filterSection.config?.cachedOptions;
+						} else if (section.isShowMore && section.isShowDeleted) {
+							this.handleCachedOptionsWhenHaveDeleted(filterSection);
 						} else {
 							filterSection.options = filterSection.options?.slice(
 								0,
 								this.filtersV2Service.OPTIONS_LIMIT,
 							);
 						}
+						if (!section.isShowDeleted && !section.isShowMore) {
+							this.formatFilter();
+						}
 						filterSection.keyReference = Math.random();
 					}
 				});
 			}
+		});
+	}
+
+	handleCachedOptionsWhenHaveDeleted(section: DynamicInput): void {
+		section.options = section?.config?.cachedOptions?.map((option: Option) => {
+			return { ...option, filterConfig: { ...option?.filterConfig, isCheckBoxShown: true } };
 		});
 	}
 
@@ -278,7 +300,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 	}
 
-	showDeletedFilterOptions(): void {
-		this.isDeletedOptionsShown = true;
+	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {
+		section.isShowDeleted = !section.isShowDeleted;
+		this.showMoreHandler(section, filter, false);
 	}
 }

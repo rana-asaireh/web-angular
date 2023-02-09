@@ -21,6 +21,7 @@ import {
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -186,11 +187,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
+							const isShown = option?.filterConfig?.isCheckBoxShown;
 							return {
 								key: option._id,
 								value: option.option,
 								label: option.label,
 								secondary_label: option.count || option.secondary_label,
+								isCheckBoxShown: isNotNullable(isShown) ? isShown : true,
 							};
 						}),
 						...this.inputData?.config,
