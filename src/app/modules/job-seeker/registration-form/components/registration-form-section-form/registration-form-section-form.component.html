@@ -27,7 +27,7 @@
 				(uploadStarted)="uploadStarted.emit()"
 				(uploadEnded)="uploadEnded.emit()"
 				[keyReference]="field.keyReference"
-				translationsPrefix="fields_list"
+				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 				[disabled]="field?.config?.isReadOnly ? field!.config!.isReadOnly! : false"
 			></hyr-dynamic-input-painter>
@@ -67,7 +67,7 @@
 					"
 					[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 					[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
-					translationsPrefix="fields_list"
+					[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 					[renderCountryWithCity]="false"
 					[keyReference]="subField.keyReference"
 					(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
@@ -205,7 +205,7 @@
 											[selectedCountry]="
 												getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
 											"
-											translationsPrefix="fields_list"
+											[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 											[renderCountryWithCity]="false"
 											[keyReference]="subField.keyReference"
 											(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
@@ -338,7 +338,7 @@
 											[selectedCountry]="
 												getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
 											"
-											translationsPrefix="fields_list"
+											[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 											[renderCountryWithCity]="false"
 											[keyReference]="subField.keyReference"
 											(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"

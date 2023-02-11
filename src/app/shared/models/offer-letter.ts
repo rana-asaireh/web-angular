@@ -11,6 +11,7 @@ export interface OfferLetter {
 	content?: string;
 	is_document?: boolean;
 	document?: string;
+	created_at?: string;
 }
 export interface OfferLetters {
 	_id: string;

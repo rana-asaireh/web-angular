@@ -27,11 +27,11 @@ import { ActionCategory } from '@shared/models/stages.model';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
-import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
+import { MoveCandidateToNextStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { dateToTimeZoneUTC, generateDateObject } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
+import { MoveCandidateToPreviousStageModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import {

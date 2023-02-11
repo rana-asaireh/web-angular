@@ -39,6 +39,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
+	@Input() withTranslationPrefix = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 
@@ -267,7 +268,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any, sectionIndex: number, fieldIndex: number, mainCompositeFieldIndex: number = -1): void {
-		if ($event.input.dependency.length) {
+		if ($event.input?.dependency?.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				inputType: $event.input.type,
@@ -616,6 +617,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	): void {
 		let applyCheckboxAction = true;
 		fieldData.dependency?.forEach((dependency: Dependency) => {
+			console.log(dependency.affected_field);
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
 			// affected field
 			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
@@ -656,6 +658,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			let otherFieldToBeEqualedValue: any = [];
 			if (dependency.other_field_to_be_equaled) {
 				const otherFieldToBeEqualed = this.getAffectField(dependency.other_field_to_be_equaled);
+				console.log(otherFieldToBeEqualed);
 				let otherFieldToBeEqualedControl = null;
 
 				// get other field to be equaled in composite case

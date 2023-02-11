@@ -43,7 +43,7 @@ import {
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 } from '@shared/constants/stages';
-import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
+import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;

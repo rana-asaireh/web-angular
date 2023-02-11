@@ -89,19 +89,6 @@ export class RegistrationFormComponent implements OnInit {
 						if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && field.multiple && data[field.key]) {
 							data[field.key] = data[field.key].map((option: DropdownItem) => option?._id || option);
 						}
-						// TODO: enhancements and connect with backend
-						if (field?.label === 'Skills' && field?.children) {
-							field.children[1].type = 'dropdown_list';
-							field.children[1].config = { hideTopLabel: true, enum: true, isFlat: true };
-							field.children[0].config = { hideTopLabel: true, isFlat: true };
-							field.isCard = true;
-						}
-						if (field?.label === 'Languages' && field?.children) {
-							field.children[1].type = 'dropdown_list';
-							field.children[1].config = { hideTopLabel: true, enum: true, isFlat: true };
-							field.children[0].config = { hideTopLabel: true, isFlat: true };
-							field.isCard = true;
-						}
 					});
 				});
 

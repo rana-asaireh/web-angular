@@ -3,6 +3,7 @@ import { ProfileService } from '../../../services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-skills-modal',
@@ -12,8 +13,10 @@ import { Component, Input, OnInit } from '@angular/core';
 export class SkillsModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
-	loading = false;
-
+	isLoading = false;
+	modalSchema: ModalWrapper = {
+		title: 'job_seeker.skills',
+	};
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
@@ -25,7 +28,7 @@ export class SkillsModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				this.loading = true;
+				this.isLoading = true;
 				this.profileService.submitSkills(this.formGroup.value).subscribe(
 					() => {
 						this.toastService.show('job_seeker.skills_update_success', {
@@ -33,7 +36,7 @@ export class SkillsModalComponent implements OnInit {
 						});
 						this.modal.close(true);
 					},
-					() => (this.loading = false),
+					() => (this.isLoading = false),
 				);
 			}
 		}

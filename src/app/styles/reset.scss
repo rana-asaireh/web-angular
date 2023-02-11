@@ -85,9 +85,15 @@ hyr-admin-layout {
 		background-color: $body;
 	}
 }
+hyr-job-seeker-layout {
+	.page-body-content {
+		background-color: $body;
+	}
+}
 hyr-public-pages-layout {
 	.page-content {
-		background-color: $body;
+		min-height: 100vh !important;
+		background-color: $body !important;
 	}
 }
 .paragraph-container > * {
