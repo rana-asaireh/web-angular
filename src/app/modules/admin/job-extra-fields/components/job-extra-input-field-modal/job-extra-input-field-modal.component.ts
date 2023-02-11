@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { JobExtraFieldInputItem } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldItem } from '@shared/models/job-extra_fields.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { INPUT_ACTION } from '@shared/constants/general';
 
@@ -17,7 +17,7 @@ import { INPUT_ACTION } from '@shared/constants/general';
 	styleUrls: ['./job-extra-input-field-modal.component.scss'],
 })
 export class JobExtraInputFieldModalComponent implements OnInit {
-	@Input() inputData: JobExtraFieldInputItem | undefined;
+	@Input() inputData: JobExtraFieldItem | undefined;
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
 	@Input() action!: string;
@@ -96,7 +96,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	submitInput(): void {
 		this.formGroup.markAllAsTouched();
 		const formValues = this.formGroup.value;
-		const formData: JobExtraFieldInputItem = {
+		const formData: JobExtraFieldItem = {
 			...this.inputBuilderService.formatPayLoad(this.formGroup),
 			...(formValues?.is_exportable && { is_exportable: formValues.is_exportable }),
 			...(formValues?.is_importable && { is_importable: formValues.is_importable }),

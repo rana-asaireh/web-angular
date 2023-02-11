@@ -27,10 +27,11 @@
 .border-0 {
 	outline: none;
 }
+
 .border-primary {
 	border: $border-width solid var(--primary) !important;
 }
 
 .border-white-smoke {
-	border: $border-width solid var(--white-smoke) !important;
+	border: $border-width solid $white-smoke !important;
 }

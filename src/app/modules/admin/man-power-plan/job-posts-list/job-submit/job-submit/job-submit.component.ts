@@ -20,7 +20,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
-import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -351,8 +351,8 @@ export class JobSubmitComponent implements OnInit {
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
-			this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-				this.jobExtraFields = extraFields?.job_extra_fields || [];
+			this.jobExtraFieldsService.getAll().subscribe((data: JobExtraFieldsList) => {
+				this.jobExtraFields = data?.docs || [];
 			});
 		}
 	}
