@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { Router } from '@angular/router';
 import { combineLatest } from 'rxjs';
@@ -28,7 +28,12 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() jobApplication!: Applicant;
 	@Input() isSharedProfile = false;
+	@Input() isCanAcceptRejectOffer = false;
+	@Input() isSharedWithCandidate = false;
 	@Input() canViewEvaluationForms = false;
+	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
+	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
+
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
 		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
@@ -36,6 +41,8 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		[SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS]: () => this.viewJobDetails(this.jobPost._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM]: () => this.viewEvaluationForms(this.jobApplication._id),
 		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(this.jobApplication._id),
+		[SHARED_OFFERS_ACTIONS.ACCEPT]: () => this.openAcceptOfferModal.emit(),
+		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openAcceptOfferModal.emit(),
 	};
 
 	constructor(
@@ -133,6 +140,22 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
 							label: 'talent_acquisition.view_uploaded_documents',
 							icon: 'ri-file-copy-2-line',
+						},
+				  ]
+				: []),
+			...(this.isCanAcceptRejectOffer && !this.isSharedWithCandidate && !this.isSharedProfile
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.ACCEPT,
+							label: 'talent_acquisition.accept',
+							icon: 'ri-checkbox-circle-fill',
+							color: 'text-success',
+						},
+						{
+							key: SHARED_OFFERS_ACTIONS.REJECT,
+							label: 'talent_acquisition.reject',
+							icon: 'ri-close-circle-fill',
+							color: 'text-danger',
 						},
 				  ]
 				: []),
