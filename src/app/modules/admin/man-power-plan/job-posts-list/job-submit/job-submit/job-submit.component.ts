@@ -135,12 +135,13 @@ export class JobSubmitComponent implements OnInit {
 									this.jobApprovers = response.basic_details.approvers;
 									this.numberOfApplications = response.applicants_count;
 									if (response?.job_extra_fields?.length) {
-										this.fillExtraFieldsValuesFromResponse(
-											jobExtraFieldsGroup?.job_extra_fields,
-											response?.job_extra_fields,
-										);
+										// this.fillExtraFieldsValuesFromResponse(
+										// 	jobExtraFieldsGroup?.job_extra_fields,
+										// 	response?.job_extra_fields,
+										// );
 									} else {
-										this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+										// this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+										console.log(jobExtraFieldsGroup);
 									}
 								},
 							);

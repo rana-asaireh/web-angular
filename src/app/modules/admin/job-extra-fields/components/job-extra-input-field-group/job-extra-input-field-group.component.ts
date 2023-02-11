@@ -5,14 +5,14 @@ import { JobExtraFieldsService } from '../../service/job-extra-fields.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, NavigationStart, ParamMap, Router } from '@angular/router';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+// import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput, JobExtraFields, JobExtraFieldInputItem } from '@shared/models/job-extra_fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobExtraInputFieldModalComponent } from '../job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { compareObject } from '@shared/utilities/object';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { INPUT_ACTION, REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -25,8 +25,12 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 export class JobExtraInputFieldGroupComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	inputBuilderModalReference: NgbModalRef | null = null;
+
 	extraFieldsList: JobExtraFieldInput[] = [];
 	extraFieldsListClone: JobExtraFieldInput[] = [];
+
+	list!: JobExtraFields;
+
 	extraFieldsGroupId = '';
 	canCreate = false;
 	canUpdate = false;
@@ -41,6 +45,7 @@ export class JobExtraInputFieldGroupComponent implements OnInit {
 	searchQuery: any = {
 		query: '',
 	};
+	isLoading = false;
 	/* showWarningMsg Set when the first version of the extra fields array is not equal to the current
 	extra fields array (there are some modifications to the array)*/
 	showWarningMsg = false;
@@ -63,8 +68,14 @@ export class JobExtraInputFieldGroupComponent implements OnInit {
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { query: queryParams?.term || '', filter: this.selectedFilter };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getJobExtraFieldsGroupsList({ page: this.paginationService.pagination.page });
+			this.getJobExtraFieldsGroupsList(this.paginationService.pagination.page);
 		});
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_DELETE);
 	}
 
 	checkIfRedirectionAllowed(): void {
@@ -113,45 +124,40 @@ export class JobExtraInputFieldGroupComponent implements OnInit {
 		);
 	}
 
-	getJobExtraFieldsGroupsList({ page = 1 }: { page: number }): void {
+	getJobExtraFieldsGroupsList(page = 1): void {
 		console.log(page);
-		this.jobExtraFieldsService.getAll().subscribe(data => {
-			console.log(data);
+		this.jobExtraFieldsService.getAll({ ...this.route.snapshot.queryParams }).subscribe(data => {
+			console.log(data, 'dataaaaaaaaaaaaaaaaaaaaaaa');
+			this.list = data;
 		});
-		this.jobExtraFieldsService.findOne().subscribe((data: JobExtraFieldsGroup) => {
-			if (data) {
-				console.log(data);
-				this.extraFieldsGroupId = data._id;
-				this.action = this.INPUT_ACTION.UPDATE;
-				data.job_extra_fields.forEach((extraField: JobExtraFieldInput) => {
-					if (extraField.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
-						extraField.config = {
-							...extraField.config,
-							hideTopLabel: false,
-						};
-					}
-					this.extraFieldsList.push(extraField);
-					this.extraFieldsListClone.push(extraField);
-				});
-			} else {
-				this.extraFieldsGroupId = '';
-				this.action = this.INPUT_ACTION.CREATE;
-				this.extraFieldsList = [];
-			}
-		});
+
+		// this.jobExtraFieldsService.findOne().subscribe((data: JobExtraFieldsGroup) => {
+		// 	if (data) {
+		// 		console.log(data);
+		// 		this.extraFieldsGroupId = data._id;
+		// 		this.action = this.INPUT_ACTION.UPDATE;
+		// 		data.job_extra_fields.forEach((extraField: JobExtraFieldInput) => {
+		// 			if (extraField.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+		// 				extraField.config = {
+		// 					...extraField.config,
+		// 					hideTopLabel: false,
+		// 				};
+		// 			}
+		// 			this.extraFieldsList.push(extraField);
+		// 			this.extraFieldsListClone.push(extraField);
+		// 		});
+		// 	} else {
+		// 		this.extraFieldsGroupId = '';
+		// 		this.action = this.INPUT_ACTION.CREATE;
+		// 		this.extraFieldsList = [];
+		// 	}
+		// });
 	}
 
-	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_DELETE);
-	}
-
-	showExtraFieldsBuilderModal(input: JobExtraFieldInput | null = null, index: number = -1): void {
+	showExtraFieldsBuilderModal(input: JobExtraFieldInputItem | null = null): void {
 		this.inputBuilderModalReference = this.modalService.open(JobExtraInputFieldModalComponent, {
 			centered: true,
 		});
-
 		this.inputBuilderModalReference.componentInstance.action = input
 			? this.INPUT_ACTION.UPDATE
 			: this.INPUT_ACTION.CREATE;
@@ -159,26 +165,34 @@ export class JobExtraInputFieldGroupComponent implements OnInit {
 		this.inputBuilderModalReference.componentInstance.showValidations = true;
 
 		this.inputBuilderModalReference.result.then(
-			(modalData: { value: JobExtraFieldInput; action: string }) => {
+			(modalData: { value: JobExtraFieldInputItem; action: string }) => {
 				if (modalData.value.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
 					modalData.value.config = {
 						...modalData.value.config,
 						hideTopLabel: false,
 					};
 				}
-				if (modalData.action === this.INPUT_ACTION.UPDATE && index >= 0) {
+				if (modalData.action === this.INPUT_ACTION.UPDATE) {
 					// add the new changes for the selected dynamic input
-					this.extraFieldsList[index] = modalData.value;
+					// this.extraFieldsList[index] = modalData.value;
+					console.log(modalData.value);
+					this.jobExtraFieldsService.update(modalData.value, modalData.value._id).subscribe(data => {
+						console.log(data, 'dataaaaaaaaaaaaaaaaaaaaaaa');
+					});
 				} else {
-					// on add new
-					const fieldExists = this.extraFieldsList.find(field => field.label === modalData.value.label);
-					if (fieldExists) {
-						this.toastService.show(this.translateService.instant('settings.extra_fields.cant_add_field'), {
-							classname: 'bg-danger text-light',
-						});
-						return;
-					}
-					this.extraFieldsList.push(modalData.value);
+					// // on add new
+					// const fieldExists = this.extraFieldsList.find(field => field.label === modalData.value.label);
+					// if (fieldExists) {
+					// 	this.toastService.show(this.translateService.instant('settings.extra_fields.cant_add_field'), {
+					// 		classname: 'bg-danger text-light',
+					// 	});
+					// 	return;
+					// }
+					// this.extraFieldsList.push(modalData.value);
+
+					this.jobExtraFieldsService.create(modalData.value).subscribe(data => {
+						console.log(data, 'dataaaaaaaaaaaaaaaaaaaaaaa');
+					});
 				}
 				this.showWarningMsg = !compareObject(this.extraFieldsList, this.extraFieldsListClone);
 				this.deleteAllExtraFields = false;
@@ -187,6 +201,59 @@ export class JobExtraInputFieldGroupComponent implements OnInit {
 
 			() => {},
 		);
+	}
+
+	onDeleteRestore(jobExtraFieldInputItem: JobExtraFieldInputItem): void {
+		const deleted = jobExtraFieldInputItem.deleted;
+		const name = jobExtraFieldInputItem.name;
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+
+		if (deleted) {
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.offer_settings.restore_form_modal_text',
+				{
+					form: name,
+				},
+			);
+		} else {
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.offer_settings.delete_form_modal_text',
+				{
+					form: name,
+				},
+			);
+		}
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.isLoading = true;
+					this.jobExtraFieldsService.delete(jobExtraFieldInputItem._id, deleted).subscribe(
+						() => {
+							this.toastService.show(
+								this.translateService.instant(
+									jobExtraFieldInputItem.deleted
+										? 'settings.restore_value_success'
+										: 'settings.delete_value_success',
+									{ value: jobExtraFieldInputItem.name },
+								),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
+						},
+
+						() => {
+							this.isLoading = false;
+						},
+						() => {
+							// set search bar filter to active
+							this.getJobExtraFieldsGroupsList();
+							this.isLoading = false;
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
 	}
 
 	deleteField(index: number): void {
@@ -215,43 +282,43 @@ export class JobExtraInputFieldGroupComponent implements OnInit {
 	}
 
 	submitExtraFieldsGroup(): void {
-		this.formGroup.markAllAsTouched();
-		scrollToFirstInvalidControl();
-		if (this.action === this.INPUT_ACTION.CREATE) {
-			this.jobExtraFieldsService.create({ job_extra_fields: this.extraFieldsList }).subscribe(
-				(data: JobExtraFieldsGroup) => {
-					this.submitChangesClicked = true;
-					this.showWarningMsg = false;
-					this.toastService.show(
-						this.translateService.instant('settings.extra_fields.extra_field_added_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.action = this.INPUT_ACTION.UPDATE;
-					this.extraFieldsGroupId = data._id;
-				},
-				() => {
-					console.log('sadsadasd');
-				},
-			);
-		} else {
-			this.jobExtraFieldsService
-				.update({ job_extra_fields: this.extraFieldsList }, this.extraFieldsGroupId)
-				.subscribe(() => {
-					this.submitChangesClicked = true;
-					this.showWarningMsg = false;
-					this.toastService.show(
-						this.translateService.instant('settings.extra_fields.extra_field_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					setTimeout(() => {
-						this.router.navigate(['/admin/job-extra-fields']);
-					}, REDIRECT_AFTER_TIME);
-				});
-		}
+		// this.formGroup.markAllAsTouched();
+		// scrollToFirstInvalidControl();
+		// if (this.action === this.INPUT_ACTION.CREATE) {
+		// 	this.jobExtraFieldsService.create({ job_extra_fields: this.extraFieldsList }).subscribe(
+		// 		(data: JobExtraFieldsGroup) => {
+		// 			this.submitChangesClicked = true;
+		// 			this.showWarningMsg = false;
+		// 			this.toastService.show(
+		// 				this.translateService.instant('settings.extra_fields.extra_field_added_successfully'),
+		// 				{
+		// 					classname: 'bg-success text-light',
+		// 				},
+		// 			);
+		// 			this.action = this.INPUT_ACTION.UPDATE;
+		// 			this.extraFieldsGroupId = data._id;
+		// 		},
+		// 		() => {
+		// 			console.log('sadsadasd');
+		// 		},
+		// 	);
+		// } else {
+		// 	this.jobExtraFieldsService
+		// 		.update({ job_extra_fields: this.extraFieldsList }, this.extraFieldsGroupId)
+		// 		.subscribe(() => {
+		// 			this.submitChangesClicked = true;
+		// 			this.showWarningMsg = false;
+		// 			this.toastService.show(
+		// 				this.translateService.instant('settings.extra_fields.extra_field_updated_successfully'),
+		// 				{
+		// 					classname: 'bg-success text-light',
+		// 				},
+		// 			);
+		// 			setTimeout(() => {
+		// 				this.router.navigate(['/admin/job-extra-fields']);
+		// 			}, REDIRECT_AFTER_TIME);
+		// 		});
+		// }
 	}
 
 	deleteJobExtraFieldsGroup(): void {

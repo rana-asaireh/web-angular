@@ -10,12 +10,20 @@ export interface JobExtraFieldsGroup {
 	deleted: boolean;
 	_id: string;
 	name: string;
-	job_extra_fields: JobExtraFieldInput[];
+	job_extra_fields?: JobExtraFieldInput[];
 	created_at: Date;
 	updated_at: Date;
 	__v: number;
 }
 
+export interface JobExtraFieldInputItem extends JobExtraFieldInput {
+	deleted: boolean;
+	_id: string;
+	name: string;
+	created_at: Date;
+	updated_at: Date;
+	__v: number;
+}
 export interface JobExtraFields extends PaginatedResponse {
-	docs: JobExtraFieldsGroup[];
+	docs: JobExtraFieldInputItem[];
 }

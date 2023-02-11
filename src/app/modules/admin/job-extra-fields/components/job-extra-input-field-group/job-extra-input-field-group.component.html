@@ -43,16 +43,16 @@
 	<form (ngSubmit)="submitExtraFieldsGroup()" [formGroup]="formGroup" class="mt-2">
 		<div
 			class="d-md-flex flex-md-wrap align-items-stretch row-cols-md-2 row-cols-xl-3 mx-n2"
-			*ngIf="extraFieldsList?.length"
+			*ngIf="list?.docs?.length"
 		>
 			<hyr-job-extra-input-field-item
 				[jobExtraInputFieldItem]="extraField"
 				[canDelete]="canDelete"
 				[canUpdate]="canUpdate"
-				(deleteButtonClicked)="deleteField(i)"
-				(updateButtonClicked)="showExtraFieldsBuilderModal(extraField, i)"
+				(deleteButtonClicked)="onDeleteRestore(extraField)"
+				(updateButtonClicked)="showExtraFieldsBuilderModal(extraField)"
 				class="w-100 p-2 d-block"
-				*ngFor="let extraField of extraFieldsList; index as i"
+				*ngFor="let extraField of list.docs; index as i"
 			>
 			</hyr-job-extra-input-field-item>
 		</div>
