@@ -51,8 +51,8 @@ export class JobExtraFieldsService {
 	 * create new job extra fields group
 	 * @return Observable
 	 */
-	create(jobExtraFieldsGroupData: JobExtraFieldItem): Observable<JobExtraFieldItem> {
-		return this.http.post(apiPaths.admin.jobExtraFields.create, jobExtraFieldsGroupData).pipe(
+	create(jobExtraFieldItem: JobExtraFieldItem): Observable<JobExtraFieldItem> {
+		return this.http.post(apiPaths.admin.jobExtraFields.create, jobExtraFieldItem).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -63,8 +63,8 @@ export class JobExtraFieldsService {
 	 * update job extra fields group
 	 * @return Observable
 	 */
-	update(jobExtraFieldsGroupData: JobExtraFieldItem, id: string): Observable<JobExtraFieldItem> {
-		return this.http.put(apiPaths.admin.jobExtraFields.update.replace('{id}', id), jobExtraFieldsGroupData).pipe(
+	update(jobExtraFieldItem: JobExtraFieldItem, id: string): Observable<JobExtraFieldItem> {
+		return this.http.put(apiPaths.admin.jobExtraFields.update.replace('{id}', id), jobExtraFieldItem).pipe(
 			map((data: any) => {
 				return data;
 			}),
