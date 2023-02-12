@@ -21,11 +21,11 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Input() customSection: Schema[] = [];
 	@Input() schemaUtils!: {
 		apiCalls: {
-			[key: string]: (param: { [key: string]: string } | { [key: string]: { [key: string]: string }[] }) => {};
+			[key: string]: any;
 		};
-		dataSource: { [key: string]: (key: DynamicInput) => {} };
-		pipe: { [key: string]: () => {} };
-		actions: { [key: string]: () => {} };
+		dataSource: { [key: string]: any };
+		pipe: { [key: string]: any };
+		actions: { [key: string]: any };
 	};
 	@Input() allFieldsArray: DynamicInput[] = [];
 	@Input() activeSectionIndex?: number = undefined;

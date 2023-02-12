@@ -19,6 +19,7 @@ import { SkillsLanguagesFormModalComponent } from './components/profile-v2/skill
 import { SkillsLanguagesFormComponent } from './components/profile-v2/skills-languages-form/skills-languages-form.component';
 import { SkillsLanguagesFormItemComponent } from './components/profile-v2/skills-languages-form/skills-languages-form-item/skills-languages-form-item.component';
 import { SocialMediaFormComponent } from './social-media-form/social-media-form.component';
+import { SkillsFormComponent } from './components/profile-v2/skills-languages-form/skills-form/skills-form.component';
 
 const declarations = [
 	ProfileV2Component,
@@ -33,6 +34,7 @@ const declarations = [
 	SkillsLanguagesFormComponent,
 	SkillsLanguagesFormItemComponent,
 	SocialMediaFormComponent,
+	SkillsFormComponent,
 ];
 
 @NgModule({

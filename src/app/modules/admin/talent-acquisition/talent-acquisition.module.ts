@@ -10,7 +10,6 @@ import { NgbButtonsModule, NgbDatepickerModule, NgbModule } from '@ng-bootstrap/
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { ApplicationStagesComponent } from './application-page/application-stages/application-stages.component';
 import { ApplicationSubStagesComponent } from './application-page/application-sub-stages/application-sub-stages.component';
-import { ApplicationGeneralInformationComponent } from './application-page/application-general-information/application-general-information.component';
 import { ApplicationProfileComponent } from './application-page/application-sub-stages/application-profile/application-profile.component';
 import { ApplicationHiringProcessComponent } from './application-page/application-sub-stages/application-hiring-process/application-hiring-process.component';
 import { ApplicationProcessLogsComponent } from './application-page/application-sub-stages/application-process-logs/application-process-logs.component';
@@ -75,20 +74,17 @@ import { ApplicationDocumentsModalComponent } from './application-page/applicati
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
-import { TagsModalComponent } from '../../job-seeker/profile/profile-components/tags/tags-modal/tags-modal.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
 	ApplicationStagesComponent,
 	ApplicationSubStagesComponent,
-	ApplicationGeneralInformationComponent,
 	ApplicationProfileComponent,
 	ApplicationHiringProcessComponent,
 	ApplicationProcessLogsComponent,
 	ApplicationTeamFeedsComponent,
 	ApplicationRatingComponent,
 	ApplicantCardComponent,
-	TagsModalComponent,
 	SuggestedCandidatesComponent,
 	CandidateCardComponent,
 	JobApplicantLookingStatusComponent,

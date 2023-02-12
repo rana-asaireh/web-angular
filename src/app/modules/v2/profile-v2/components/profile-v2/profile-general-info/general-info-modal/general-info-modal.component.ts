@@ -9,7 +9,7 @@ import { Profile } from '@shared/models/profile.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
 
 @Component({
 	selector: 'hyr-general-info-modal',

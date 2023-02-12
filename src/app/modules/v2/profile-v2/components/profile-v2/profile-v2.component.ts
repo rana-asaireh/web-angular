@@ -30,8 +30,8 @@ import { schema } from '@v2/profile-v2/schemas/schema';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
-import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { ProfileSubmitModalComponent } from './profile-submit-modal/profile-submit-modal.component';
 import { Translation } from '@shared/models/translations.model';
 @Component({

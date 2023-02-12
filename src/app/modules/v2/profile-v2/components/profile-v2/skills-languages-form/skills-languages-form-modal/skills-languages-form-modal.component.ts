@@ -1,5 +1,5 @@
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
