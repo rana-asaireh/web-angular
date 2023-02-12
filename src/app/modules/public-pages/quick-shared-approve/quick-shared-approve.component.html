@@ -66,6 +66,7 @@
 			type="button"
 			classes="btn-outline-success px-3"
 			label="others.accept"
+			[disabled]="isAcceptButtondisabled"
 			(clicked)="openActionModal(actionType, true)"
 		>
 		</hyr-button>

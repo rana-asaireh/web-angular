@@ -62,6 +62,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 	invalidStage = false;
 	websiteSettings!: WebsiteSettings;
+	isAcceptButtondisabled = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -140,16 +141,21 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 		this.applicationDetailService
 			.offerActionForApprovers({ status: 1, offerId, ...approveData, approverId: this.approver._id })
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				this.showPublicAction = false;
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.showPublicAction = false;
+				},
+				_ => {
+					this.isAcceptButtondisabled = false;
+				},
+			);
 	}
 
 	rejectOffer(offerId: string, reason: string): void {
@@ -236,11 +242,14 @@ export class QuickSharedApproveComponent implements OnInit {
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(
 						result => {
+							this.isAcceptButtondisabled = true;
 							if (result) {
 								this.acceptOffer(offerActionData.offerId, result);
 							}
 						},
-						() => {},
+						() => {
+							this.isAcceptButtondisabled = false;
+						},
 					);
 				});
 		} else {
@@ -324,16 +333,21 @@ export class QuickSharedApproveComponent implements OnInit {
 				...(acceptOfferData && { ...acceptOfferData }),
 				candidateId: this.approver._id,
 			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				this.setupPageData(this.actionToken);
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.setupPageData(this.actionToken);
+				},
+				_ => {
+					this.isAcceptButtondisabled = false;
+				},
+			);
 	}
 
 	rejectOfferForJobSeeker(reason: any): void {
@@ -406,7 +420,9 @@ export class QuickSharedApproveComponent implements OnInit {
 							this.acceptOfferForJobSeeker(result);
 						}
 					},
-					() => {},
+					() => {
+						this.isAcceptButtondisabled = false;
+					},
 				);
 			});
 	}
