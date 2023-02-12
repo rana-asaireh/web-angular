@@ -12,7 +12,9 @@ export class SkillsLanguagesFormComponent {
 	@Input() profile!: Profile;
 	@Input() canEdit = false;
 	@Output() profileUpdated = new EventEmitter();
+
 	constructor(private modalService: NgbModal) {}
+
 	openSkillModal(): void {
 		const skillModal = this.modalService.open(SkillsLanguagesFormModalComponent);
 		skillModal.componentInstance.sectionData = { value: this.profile?.skills };

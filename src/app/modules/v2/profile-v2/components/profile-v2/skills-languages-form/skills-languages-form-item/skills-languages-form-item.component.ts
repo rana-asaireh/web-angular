@@ -9,6 +9,7 @@ import { Translation } from '@shared/models/translations.model';
 	styleUrls: ['./skills-languages-form-item.component.scss'],
 })
 export class SkillsLanguagesFormItemComponent implements OnInit {
+	@Input() height = '6px';
 	@Input() field?: {
 		primaryLabel: {
 			name?: string;
@@ -23,7 +24,6 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
-	@Input() height = '6px';
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {

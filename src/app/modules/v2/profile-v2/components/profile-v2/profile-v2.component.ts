@@ -78,7 +78,7 @@ export class ProfileV2Component implements OnInit {
 		pipe: {
 			age: (data: string) => this.agePipe.transform(data),
 			date: (data: Date) => (data ? this.localizedDate.transform(data, 'mediumDate') : 'others.not_found'),
-			language: (langs: [any]) => {
+			language: (langs: [string | { language: unknown; level: string }]) => {
 				let text = '';
 				langs?.forEach((lang: any, index: number) => {
 					text +=
