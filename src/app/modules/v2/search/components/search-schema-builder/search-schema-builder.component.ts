@@ -146,7 +146,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		return {
 			label:
 				bucket.value.buckets[0]?.deleted === 'true'
-					? bucket.value.buckets[0]?.key + ' - deleted'
+					? bucket.value.buckets[0]?.key + ' - Deleted'
 					: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
