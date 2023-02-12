@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { OfferLetterService } from '../../offer-letter/service/offer-letter.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter, OfferLettersType } from '@shared/models/offer-letter';
@@ -16,7 +16,7 @@ import { Location } from '@angular/common';
 	styleUrls: ['./submit-offer-letter.component.scss'],
 })
 export class SubmitOfferLetterComponent implements OnInit {
-	@Input() offerType!: OfferLettersType;
+	offerType!: OfferLettersType;
 	INPUT_ACTION = INPUT_ACTION;
 	action = INPUT_ACTION.CREATE;
 	isLoading = false;
@@ -45,17 +45,12 @@ export class SubmitOfferLetterComponent implements OnInit {
 		private routingDocService: RoutingDocService,
 		private location: Location,
 	) {
-		// Get offer letter id
-		this.offerLetterId = this.route.snapshot.paramMap.get('id');
 		this.isPreview = this.router?.getCurrentNavigation()?.extras?.state?.isPreview;
 	}
 
 	ngOnInit(): void {
-		this.offerType =
-			this.route.snapshot.url[0].path === 'offer-letter'
-				? this.OFFER_LETTER_TYPES.OFFER_LETTER
-				: this.OFFER_LETTER_TYPES.ROUTING_DOCS;
-
+		this.offerLetterId = this.route.snapshot.paramMap.get('id');
+		this.offerType = this.route.snapshot.data.type;
 		if (this.offerLetterId) {
 			this.action = INPUT_ACTION.UPDATE;
 			this.getOfferLetterDetails();

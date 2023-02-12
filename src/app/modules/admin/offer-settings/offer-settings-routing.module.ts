@@ -25,14 +25,45 @@ import { SalaryBenefitsCreateGuard } from './salary-scale/salary-benefits/guards
 import { RoutingDocListGuard } from './routing-docs/guards/list.guard';
 import { RoutingDocCreateGuard } from './routing-docs/guards/routing-doc-create.guard';
 import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.guard';
+import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 
 const routes: Routes = [
-	{ path: 'offer-letter', component: OfferLettersListComponent, canActivate: [OfferLetterListGuard] },
-	{ path: 'offer-letter/create', component: SubmitOfferLetterComponent, canActivate: [CreateGuard] },
-	{ path: 'offer-letter/update/:id', component: SubmitOfferLetterComponent, canActivate: [UpdateGuard] },
-	{ path: 'routing-docs', component: OfferLettersListComponent, canActivate: [RoutingDocListGuard] },
-	{ path: 'routing-docs/create', component: SubmitOfferLetterComponent, canActivate: [RoutingDocCreateGuard] },
-	{ path: 'routing-docs/update/:id', component: SubmitOfferLetterComponent, canActivate: [RoutingDocUpdateGuard] },
+	{
+		path: 'offer-letter',
+		component: OfferLettersListComponent,
+		canActivate: [OfferLetterListGuard],
+		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
+	},
+	{
+		path: 'offer-letter/create',
+		component: SubmitOfferLetterComponent,
+		canActivate: [CreateGuard],
+		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
+	},
+	{
+		path: 'offer-letter/update/:id',
+		component: SubmitOfferLetterComponent,
+		canActivate: [UpdateGuard],
+		data: { type: OFFER_LETTER_TYPES.OFFER_LETTER },
+	},
+	{
+		path: 'routing-docs',
+		component: OfferLettersListComponent,
+		canActivate: [RoutingDocListGuard],
+		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
+	},
+	{
+		path: 'routing-docs/create',
+		component: SubmitOfferLetterComponent,
+		canActivate: [RoutingDocCreateGuard],
+		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
+	},
+	{
+		path: 'routing-docs/update/:id',
+		component: SubmitOfferLetterComponent,
+		canActivate: [RoutingDocUpdateGuard],
+		data: { type: OFFER_LETTER_TYPES.ROUTING_DOCS },
+	},
 	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
 	{ path: 'salary-scale/structure', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
 	{

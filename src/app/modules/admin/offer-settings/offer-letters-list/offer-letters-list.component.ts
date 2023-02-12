@@ -58,6 +58,7 @@ export class OfferLettersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.offerType = this.route.snapshot.data.type;
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -65,12 +66,6 @@ export class OfferLettersListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.term || '',
 			};
-
-			this.offerType =
-				this.route.snapshot.url[0].path === 'offer-letter'
-					? this.OFFER_LETTER_TYPES.OFFER_LETTER
-					: this.OFFER_LETTER_TYPES.ROUTING_DOCS;
-
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			// get offer list list
 			this.getAllList();
