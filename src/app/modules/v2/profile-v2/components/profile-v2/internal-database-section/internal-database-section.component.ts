@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { JobSeeker } from '@shared/models/applicant';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { Profile } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-internal-database-section',
@@ -9,7 +10,7 @@ import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 	styleUrls: ['./internal-database-section.component.scss'],
 })
 export class InternalDatabaseSectionComponent implements OnInit {
-	@Input() candidateData!: JobSeeker;
+	@Input() candidateData!: JobSeeker | Profile;
 	latestProject = '';
 	latestKeyTalent = '';
 	latestPerformanceResult = '';

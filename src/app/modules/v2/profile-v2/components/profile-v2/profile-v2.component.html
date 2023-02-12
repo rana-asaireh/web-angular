@@ -9,6 +9,7 @@
 			[applicantObject]="applicantObject"
 			(profileUpdated)="loadProfileData()"
 			[canEdit]="canEdit"
+			[canShowInternalDatabaseSection]="canShowInternalDatabaseSection"
 		></hyr-profile-general-info>
 	</div>
 	<div class="col-12 col-md-7 col-xl-9">
@@ -23,6 +24,7 @@
 			[canEdit]="canEdit"
 			(editModalClicked)="openEditModal($event)"
 			(actionClicked)="actionLookup($event)"
+			[activeSectionIndex]="activeSectionIndex"
 		></hyr-profile-schema-builder>
 	</div>
 </div>

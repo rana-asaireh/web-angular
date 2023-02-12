@@ -56,9 +56,9 @@
 				<span class="text-headings fs-16 font-weight-bold text-right">{{
 					'talent_acquisition.skills' | translate
 				}}</span>
-				<div *ngFor="let field of applicantData?.jobseeker?.skills | slice: 0:3" class="mb-1 fs-12">
-					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
-				</div>
+				<!-- <div *ngFor="let field of applicantData?.jobseeker?.skills | slice: 0:3" class="mb-1 fs-12">
+					<hyr-skills-languages-form height="5px" [field]="field"></hyr-skills-languages-form>
+				</div> -->
 			</div>
 			<div class="px-md-3 fs-12 text-center">
 				<hyr-circle-progress-bar

@@ -1,12 +1,11 @@
-<ng-container *ngFor="let schema of schemas">
+<ng-container *ngFor="let schema of schemas; let index = index">
 	<div class="d-flex justify-content-between mt-2 mb-3 align-items-baseline">
 		<h5 *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
 		<hyr-button
 			*ngIf="canEdit"
 			icon="ri-pencil-fill"
-			btn-size="btn-sm"
 			type="btn-outline-dark"
-			(clicked)="openModal(schema)"
+			(clicked)="openModal(schema, index)"
 		></hyr-button>
 	</div>
 	<ng-container *ngIf="!schema.customView">
@@ -27,7 +26,7 @@
 								></ng-container>
 								<ng-template #singular let-fieldValue>
 									<div
-										class="d-flex flex-column px-3 pt-3 text-left"
+										class="d-flex flex-column px-3 pt-3 text-left text-wrap"
 										*ngIf="!Array?.isArray(fieldValue) || !schema.fullWidth; else multiple"
 									>
 										<h5>
@@ -56,7 +55,10 @@
 											{{ 'others.not_found' | translate }}
 										</p>
 
-										<div class="d-flex gap-1 px-3 pt-3 text-left" *ngIf="fieldValue?.length">
+										<div
+											class="d-flex gap-1 px-3 pt-3 text-left flex-wrap"
+											*ngIf="fieldValue?.length"
+										>
 											<ng-container *ngFor="let subfield of fieldValue">
 												<p class="text-color border py-2 px-3">
 													{{
@@ -103,14 +105,17 @@
 									></hyr-button>
 								</div>
 								<ng-container *ngFor="let fields of schema.customView.fields">
-									<p>
+									<div class="mb-3">
 										<span *ngIf="fields?.title" class="mr-1 text-color"
 											>{{ fields.title + '' | translate }}:</span
 										>
 										<ng-container *ngFor="let field of fields?.fields; let last = last">
 											<div *ngIf="fields.isList && !checkIfHiddenField(field)">
 												<h5>{{ 'job_seeker.' + field | translate }}</h5>
-												<ul class="m-0 px-3 list-style">
+												<ul
+													class="m-0 px-3 list-style mb-3"
+													*ngIf="Array.isArray(schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])) else empty"
+												>
 													<ng-container
 														*ngFor="let item of schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])"
 													>
@@ -132,7 +137,7 @@
 												fields?.separator
 											}}</span>
 										</ng-container>
-									</p>
+									</div>
 								</ng-container>
 							</div>
 						</ng-container>

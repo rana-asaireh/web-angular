@@ -1,16 +1,16 @@
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ProfileService } from '../../../services/profile.service';
+import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
-	selector: 'hyr-skills-modal',
-	templateUrl: './skills-modal.component.html',
-	styleUrls: ['./skills-modal.component.scss'],
+	selector: 'hyr-skills-languages-form-modal',
+	templateUrl: './skills-languages-form-modal.component.html',
+	styleUrls: ['./skills-languages-form-modal.component.scss'],
 })
-export class SkillsModalComponent implements OnInit {
+export class SkillsLanguagesFormModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	isLoading = false;

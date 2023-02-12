@@ -1,20 +1,27 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 @Component({
-	selector: 'hyr-profile-info-modal',
-	templateUrl: './profile-info-modal.component.html',
-	styleUrls: ['./profile-info-modal.component.scss'],
+	selector: 'hyr-profile-submit-modal',
+	templateUrl: './profile-submit-modal.component.html',
+	styleUrls: ['./profile-submit-modal.component.scss'],
 })
-export class ProfileInfoModalComponent implements OnInit {
+export class ProfileSubmitModalComponent implements OnInit {
+	@Input() schema!: Schema;
+	@Input() fields!: Profile;
+	@Output() submitButtonClicked = new EventEmitter();
 	modalSchema!: ModalWrapper;
 	isLoading = false;
-	schemaUtils?: any;
 	sectionFormArray = new FormArray([]);
+	formGroup = new FormGroup({});
+	RegistrationFormStep!: RegistrationFormStep;
+	websiteSettings!: WebsiteSettings;
+
 	constructor() {}
 
 	ngOnInit(): void {
@@ -33,11 +40,7 @@ export class ProfileInfoModalComponent implements OnInit {
 			title: this.schema?.title,
 		};
 	}
-	@Input() schema!: Schema;
-	@Input() fields: any;
-	formGroup = new FormGroup({});
-	RegistrationFormStep!: RegistrationFormStep;
-	websiteSettings!: WebsiteSettings;
+
 	submitSection(): void {
 		this.isLoading = true;
 		const formattedResponse = {};
@@ -68,6 +71,6 @@ export class ProfileInfoModalComponent implements OnInit {
 				}
 			}
 		});
-		this.schemaUtils[this.schema.apiCallKey](formattedResponse);
+		this.submitButtonClicked.emit({ formattedResponse, apiCallKey: this.schema.apiCallKey });
 	}
 }

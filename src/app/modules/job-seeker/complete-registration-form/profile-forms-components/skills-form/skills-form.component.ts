@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobSeekerSkill, Skill } from '@shared/models/skills.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -67,15 +66,6 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			{ _id: 'expert', option: 'fields_list.expert' },
 		],
 	};
-
-	experienceDegree: InputBase<string> = new TextBox({
-		key: 'experienceDegree',
-		label: '',
-		placeholder: '',
-		validation: {
-			required: true,
-		},
-	});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

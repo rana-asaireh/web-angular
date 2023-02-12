@@ -19,40 +19,31 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Input() isLoading = false;
 	@Input() canEdit = false;
 	@Input() customSection: Schema[] = [];
-	@Input() schemaUtils!: any;
-	@Input() allFieldsArray: any[] = [];
+	@Input() schemaUtils!: {
+		apiCalls: { [key: string]: Function };
+		dataSource: { [key: string]: Function };
+		pipe: { [key: string]: Function };
+		actions: { [key: string]: Function };
+	};
+	@Input() allFieldsArray: DynamicInput[] = [];
+	@Input() activeSectionIndex?: number = undefined;
 	@Output() editModalClicked = new EventEmitter();
 	@Output() actionClicked = new EventEmitter();
 	Array = Array;
+
 	constructor(public modalService: NgbModal, private websiteSettingsService: WebsiteSettingsService) {}
+
 	ngOnChanges(): void {
 		if (this.schemas && this.fields) {
-			this.addCustomSection();
-			this.schemas.forEach(schema => {
-				schema.fields.forEach(field => {
-					if (field.children?.length) {
-						field.children.forEach(childField => {
-							if (childField && childField.dataSource) {
-								this.schemaUtils?.dataSource?.[childField.dataSource](childField);
-							}
-							this.addDependencies(childField);
-							if (field.children?.length) {
-								field.children = this.checkIfFieldShouldBeRemoved(childField, field.children);
-							}
-						});
-					} else {
-						if (field && field.dataSource) {
-							this.schemaUtils?.dataSource?.[field.dataSource](field);
-						}
-						this.addDependencies(field);
-						schema.fields = this.checkIfFieldShouldBeRemoved(field, schema.fields);
-					}
-				});
-			});
+			this.initSchemaFields();
+
+			if (this.customSection.length) {
+				this.addCustomSection();
+			}
 		}
 	}
 
-	findFieldValue(key: string, section?: string): any {
+	findFieldValue(key: string, section?: string): unknown {
 		let value = this.fields?.[key];
 		if (!value && section) {
 			value = this.checkIfSectionExists(section);
@@ -60,25 +51,25 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		return value;
 	}
 
-	checkIfSectionExists(section?: string): any {
+	checkIfSectionExists(section?: string): unknown {
 		if (section && this.fields?.[section]) {
 			return this.fields?.[section];
 		}
 		return null;
 	}
 
-	openModal(schema: Schema): void {
-		this.editModalClicked.emit({ schema });
+	openModal(schema: Schema, index: number): void {
+		this.editModalClicked.emit({ schema, index });
 	}
 
-	actionButtonClicked(actionKey?: string, fileKey?: string) {
+	actionButtonClicked(actionKey?: string, fileKey?: string): void {
 		this.actionClicked.emit({ actionKey, fileKey });
 	}
 
 	addCustomSection(): void {
-		this.schemas = this.schemas.filter(schema => schema.title !== 'job_seeker.other_information');
-		if (this.customSection.length) {
-			const other_information_schema: Schema = {
+		const customSectionIndex = this.schemas.findIndex(schema => schema.title === 'job_seeker.other_information');
+		if (customSectionIndex === -1) {
+			const otherInformationSectionSchema: Schema = {
 				title: 'job_seeker.other_information',
 				fields: [],
 				apiCallKey: 'customSection',
@@ -86,10 +77,18 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
 					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
-					other_information_schema.fields.push(field);
+					otherInformationSectionSchema.fields.push(field);
 				});
 			});
-			this.schemas.push(other_information_schema);
+			this.schemas.push(otherInformationSectionSchema);
+		} else {
+			this.schemas[customSectionIndex].fields = [];
+			this.customSection.forEach(section => {
+				section.fields.forEach(field => {
+					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					this.schemas?.[customSectionIndex]?.fields.push(field);
+				});
+			});
 		}
 	}
 
@@ -120,5 +119,33 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			}
 		}
 		return fields;
+	}
+
+	initSchemaFields(): void {
+		let schemasToBeLooped = this.schemas;
+		if (this.activeSectionIndex !== undefined && this.activeSectionIndex >= 0) {
+			schemasToBeLooped = [this.schemas?.[this.activeSectionIndex]];
+		}
+		schemasToBeLooped.forEach(schema => {
+			schema.fields.forEach(field => {
+				if (field.children?.length) {
+					field.children.forEach(childField => {
+						if (childField && childField.dataSource) {
+							this.schemaUtils?.dataSource?.[childField.dataSource](childField);
+						}
+						this.addDependencies(childField);
+						if (field.children?.length) {
+							field.children = this.checkIfFieldShouldBeRemoved(childField, field.children);
+						}
+					});
+				} else {
+					if (field && field.dataSource) {
+						this.schemaUtils?.dataSource?.[field.dataSource](field);
+					}
+					this.addDependencies(field);
+					schema.fields = this.checkIfFieldShouldBeRemoved(field, schema.fields);
+				}
+			});
+		});
 	}
 }

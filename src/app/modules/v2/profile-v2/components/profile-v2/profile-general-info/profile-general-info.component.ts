@@ -6,12 +6,12 @@ import { apiPaths } from '@shared/api-paths';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
+import { WorkExperience } from '@shared/models/work-experience.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/profile-video-modal/profile-video-modal.component';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
-import { SkillsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/skills/skills-modal/skills-modal.component';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
 
@@ -21,10 +21,13 @@ import { GeneralInfoModalComponent } from './general-info-modal/general-info-mod
 	styleUrls: ['./profile-general-info.component.scss'],
 })
 export class ProfileGeneralInfoComponent implements OnChanges {
-	listCurrentWorkExperience: any[] = [];
-	currentWorkExperience: any;
 	@Input() canEdit = false;
+	@Input() canShowInternalDatabaseSection = false;
+	@Input() profile?: Profile;
+	@Input() applicantObject!: Applicant;
 	@Output() profileUpdated = new EventEmitter();
+	listCurrentWorkExperience: WorkExperience[] = [];
+	currentWorkExperience?: WorkExperience;
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
@@ -34,8 +37,6 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		private candidateSearchService: CandidateSearchService,
 		private tagsService: TagsService,
 	) {}
-	@Input() profile?: Profile;
-	@Input() applicantObject!: Applicant;
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
 	actions = [
@@ -60,7 +61,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		}
 	}
 
-	getCurrentWork() {
+	getCurrentWork(): void {
 		if (this.profile?.work_experiences) {
 			this.listCurrentWorkExperience = [...this.profile.work_experiences];
 			this.listCurrentWorkExperience?.sort((itemA: any, itemB: any) => {
@@ -80,11 +81,6 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		}
 	}
 
-	openSkillModal(): void {
-		const skillModal = this.modalService.open(SkillsModalComponent);
-		skillModal.componentInstance.sectionData = { value: this.profile?.skills };
-		skillModal.result.then(() => this.profileUpdated.emit());
-	}
 	openProfileVideoModal(video: string): void {
 		const profileVideoModal = this.modalService.open(ProfileVideoModalComponent, { size: 'lg' });
 		profileVideoModal.componentInstance.video = video;

@@ -5,7 +5,7 @@ import { environment } from 'src/environments/environment';
 import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
-import { NgbModalConfig, NgbProgressbarConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModalConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-root',
@@ -20,7 +20,6 @@ export class AppComponent implements OnInit {
 		private phoneInputService: PhoneInputService,
 		private modalConfig: NgbModalConfig,
 		private toolTipConfig: NgbTooltipConfig,
-		private progressBar: NgbProgressbarConfig,
 		private ngbModalConfig: NgbModalConfig,
 	) {}
 
@@ -31,7 +30,6 @@ export class AppComponent implements OnInit {
 		this.checkCountryCodeFromCookies();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
-		this.loadProgressBarConfig();
 	}
 
 	readLanguageFromUrl(): void {
@@ -85,8 +83,5 @@ export class AppComponent implements OnInit {
 		} auto`;
 		// used to make sure the ngToolTip overflow over an element
 		this.toolTipConfig.container = 'body';
-	}
-	loadProgressBarConfig(): void {
-		this.progressBar.type = 'primary';
 	}
 }

@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { Profile } from '@shared/models/profile.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -86,9 +87,9 @@ export class ProfileService {
 		);
 	}
 
-	submitSummary(data: string): Observable<any> {
-		return this.http.put(apiPaths.jobSeeker.summary, data).pipe(
-			map((result: any) => {
+	submitSummary(data: string): Observable<Profile> {
+		return this.http.put<Profile>(apiPaths.jobSeeker.summary, data).pipe(
+			map(result => {
 				return result;
 			}),
 		);

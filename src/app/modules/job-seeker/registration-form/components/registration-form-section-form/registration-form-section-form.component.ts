@@ -617,7 +617,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	): void {
 		let applyCheckboxAction = true;
 		fieldData.dependency?.forEach((dependency: Dependency) => {
-			console.log(dependency.affected_field);
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
 			// affected field
 			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
@@ -658,7 +657,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			let otherFieldToBeEqualedValue: any = [];
 			if (dependency.other_field_to_be_equaled) {
 				const otherFieldToBeEqualed = this.getAffectField(dependency.other_field_to_be_equaled);
-				console.log(otherFieldToBeEqualed);
 				let otherFieldToBeEqualedControl = null;
 
 				// get other field to be equaled in composite case

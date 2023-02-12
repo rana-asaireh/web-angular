@@ -51,8 +51,6 @@ import { ChecklistModalComponent } from './application-page/application-sub-stag
 import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddSurveyModalComponent } from '../survey-builder/add-survey-modal/add-survey-modal.component';
-import { InternalDatabaseSectionComponent } from './suggested-candidates/internal-database-section/internal-database-section.component';
-import { InternalDatabaseItemComponent } from './suggested-candidates/internal-database-section/internal-database-item/internal-database-item.component';
 import { CalculateBenchmarkFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/calculate-benchmark-form/calculate-benchmark-form.component';
 import { JobQuestionnaireFilterModalComponent } from './components/job-questionnaire-filter-modal/job-questionnaire-filter-modal.component';
 import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
@@ -129,8 +127,6 @@ const declarations = [
 	ChecklistModalComponent,
 	AddSurveyModalComponent,
 	SurveyTableComponent,
-	InternalDatabaseSectionComponent,
-	InternalDatabaseItemComponent,
 	CalculateBenchmarkFormComponent,
 	OfferBenefitsModalComponent,
 	DynamicDocumentModalComponent,

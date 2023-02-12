@@ -12,8 +12,6 @@ import { ProfileComponentsComponent } from './profile/profile-components/profile
 import { GeneralInformationComponent } from './profile/profile-components/general-information/general-information.component';
 import { SummaryComponent } from './profile/profile-components/summary/summary.component';
 import { VideoProfileComponent } from './profile/profile-components/video-profile/video-profile.component';
-import { SkillsComponent } from './profile/profile-components/skills/skills.component';
-import { SkillItemComponent } from './profile/profile-components/skills/skill-item/skill-item.component';
 import { ProfessionalInformationComponent } from './profile/profile-components/professional-information/professional-information.component';
 import { PersonalInformationComponent } from './profile/profile-components/personal-information/personal-information.component';
 import { WorkExperienceComponent } from './profile/profile-components/work-experience/work-experience.component';
@@ -41,7 +39,6 @@ import { VisualInformationFormComponent } from './complete-registration-form/pro
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { FieldsFilterPipe } from './profile/pipe/fields-filter.pipe';
 import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
-import { SkillsModalComponent } from './profile/profile-components/skills/skills-modal/skills-modal.component';
 import { EducationModalComponent } from './profile/profile-components/education/education-modal/education-modal.component';
 import { WorkExperienceModalComponent } from './profile/profile-components/work-experience/work-experience-modal/work-experience-modal.component';
 import { ProfessionalInformationModalComponent } from './profile/profile-components/professional-information/professional-information-modal/professional-information-modal.component';
@@ -54,7 +51,6 @@ import { TagsFormComponent } from './profile/profile-components/tags/tags-form/t
 import { CertificatesModalComponent } from './profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 import { CertificatesFormComponent } from './profile/profile-components/certificates/certificates-form/certificates-form.component';
 import { PreviewLinkComponent } from './profile/profile-components/certificates/preview-link/preview-link.component';
-import { SocialMediaFormComponent } from './profile/profile-components/general-information/social-media-form/social-media-form.component';
 import { TagsContentComponent } from './profile/profile-components/tags/tags-content/tags-content.component';
 import { WorkExperienceDateFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/work-experience-date-form/work-experience-date-form.component';
 import { EmptyProfileSectionComponent } from './profile/profile-components/empty-profile-section/empty-profile-section.component';
@@ -91,8 +87,6 @@ const components = [
 	GeneralInformationComponent,
 	SummaryComponent,
 	VideoProfileComponent,
-	SkillsComponent,
-	SkillItemComponent,
 	ProfessionalInformationComponent,
 	PersonalInformationComponent,
 	WorkExperienceComponent,
@@ -106,7 +100,6 @@ const components = [
 	ProfileBaseComponent,
 	FieldsFilterPipe,
 	FieldParserPipe,
-	SkillsModalComponent,
 	EducationModalComponent,
 	WorkExperienceModalComponent,
 	ProfessionalInformationModalComponent,
@@ -119,7 +112,6 @@ const components = [
 	CertificatesModalComponent,
 	CertificatesFormComponent,
 	PreviewLinkComponent,
-	SocialMediaFormComponent,
 	TagsContentComponent,
 	WorkExperienceDateFormComponent,
 	EmptyProfileSectionComponent,

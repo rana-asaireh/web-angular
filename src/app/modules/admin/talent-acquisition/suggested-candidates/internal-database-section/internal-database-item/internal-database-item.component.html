@@ -1,7 +1,0 @@
-<span *ngIf="itemExists && !isDate && !isYesNo && !isNumber">{{ item }}</span>
-<span *ngIf="itemExists && !isDate && !isYesNo && isNumber">{{ item | number: NUMBER_ROUND_2_DIGITS }}</span>
-<span *ngIf="itemExists && isDate && !isYesNo">{{ item | localizedDate: 'd MMMM, y' }}</span>
-<span *ngIf="itemExists && !isDate && isYesNo">{{
-	item ? ('others.yes' | translate) : ('others.no' | translate)
-}}</span>
-<span *ngIf="!itemExists">-</span>
