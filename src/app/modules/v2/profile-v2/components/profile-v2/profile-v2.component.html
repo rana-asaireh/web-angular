@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between mt-3 mx-3 mb-2 align-items-center">
+	<span class="text-color fs-18">{{ 'job_seeker.candidate_details' | translate }}</span>
+	<hyr-back></hyr-back>
+</div>
+<div class="d-flex flex-wrap">
+	<div class="col-12 col-md-5 col-xl-3">
+		<hyr-profile-general-info
+			[profile]="profile"
+			[applicantObject]="applicantObject"
+			(profileUpdated)="loadProfileData()"
+			[canEdit]="canEdit"
+			[canShowInternalDatabaseSection]="canShowInternalDatabaseSection"
+		></hyr-profile-general-info>
+	</div>
+	<div class="col-12 col-md-7 col-xl-9">
+		<hyr-profile-schema-builder
+			[fields]="profile"
+			[schemas]="schema"
+			[schemaUtils]="schemaUtils"
+			[customSection]="customSections"
+			[allFieldsArray]="allFieldsArray"
+			[websiteSettings]="websiteSettings"
+			[isLoading]="isLoading"
+			[canEdit]="canEdit"
+			(editModalClicked)="openEditModal($event)"
+			(actionClicked)="actionLookup($event)"
+			[activeSectionIndex]="activeSectionIndex"
+		></hyr-profile-schema-builder>
+	</div>
+</div>

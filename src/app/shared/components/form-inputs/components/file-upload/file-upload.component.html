@@ -1,11 +1,12 @@
 <div
-	class="position-relative file-upload-component w-100"
+	class="position-relative file-upload-component"
+	[ngClass]="input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100'"
 	[id]="input.key"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single']"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="row flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
+	<div class="flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
@@ -32,7 +33,7 @@
 			[cropperOptions]="cropperOptions"
 		>
 			<!--Custom template -->
-			<div class="dropzoneTemplate d-flex align-items-center justify-content-center" id="dropzoneTemplate">
+			<div class="dropzoneTemplate d-flex align-items-center" id="dropzoneTemplate">
 				<ng-container
 					*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
 					[ngTemplateOutlet]="dragDropTemplate"

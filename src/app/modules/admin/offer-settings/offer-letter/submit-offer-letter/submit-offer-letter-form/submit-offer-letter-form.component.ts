@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -11,13 +11,14 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { DOC_EXTENSIONS } from '@shared/constants/inputs';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
 	templateUrl: './submit-offer-letter-form.component.html',
 	styleUrls: ['./submit-offer-letter-form.component.scss'],
 })
-export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
+export class SubmitOfferLetterFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -82,9 +83,8 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		public editorService: EditorService,
+		private router: Router,
 	) {}
-
-	ngOnInit(): void {}
 
 	ngOnChanges(): void {
 		if (!this.offerLetterVariables) {
@@ -154,5 +154,9 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 	get type(): FormControl {
 		return this.formGroup.get('is_document') as FormControl;
+	}
+
+	goBack(): void {
+		this.router.navigate(['/admin/offer-settings/offer-letter']);
 	}
 }

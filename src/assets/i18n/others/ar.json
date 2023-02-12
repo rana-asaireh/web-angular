@@ -125,6 +125,10 @@
          "add_new": "أضف جديد",
         "enter":"أدخل",
         "download":"تنزيل",
-        "comma":"،"
+        "comma":"،",
+        "copy":"نسخ",
+        "copied":"تم النسخ",
+        "unable_to_copy_text":"لا يمكن نسخ النص"
+
     }
 }

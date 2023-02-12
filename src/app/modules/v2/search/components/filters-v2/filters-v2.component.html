@@ -16,9 +16,9 @@
 
 	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">
 		<hyr-slider-range
-			[fromValue]="searchData.filterConfig?.min"
+			[fromValue]="searchData.schemaConfig?.min"
 			[from]="searchData.config?.min"
-			[toValue]="searchData.filterConfig?.max"
+			[toValue]="searchData.schemaConfig?.max"
 			[to]="searchData.config?.max"
 			[max]="searchData.config?.max"
 			[min]="searchData.config?.min"

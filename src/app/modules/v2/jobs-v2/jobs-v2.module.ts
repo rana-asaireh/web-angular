@@ -17,6 +17,7 @@ import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-a
 import { AllJobsV2Component } from './all-jobs-v2/all-jobs-v2.component';
 import { JobsModule } from '../../job-seeker/jobs/jobs.module';
 import { MyJobsV2Component } from './my-jobs-v2/my-jobs-v2.component';
+import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offers-v2.module';
 
 @NgModule({
@@ -36,6 +37,7 @@ import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offer
 		RouterModule,
 		SharedModule,
 		TalentAcquisitionModule,
+		JobSeekerModule,
 		JobsSharedOffersV2Module,
 	],
 	exports: [AllJobsV2Component],

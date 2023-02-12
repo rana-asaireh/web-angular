@@ -28,9 +28,10 @@
 	></hyr-button>
 	<hyr-button
 		*ngIf="!!modalSchema.isSubmitButtonShown"
-		[disabled]="!!modalSchema.isSubmitButtonDisabled"
+		[disabled]="!!modalSchema.isSubmitButtonDisabled || isLoading"
 		type="btn-primary"
 		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
 		(clicked)="onSubmitClick()"
+		[loading]="isLoading"
 	></hyr-button>
 </div>

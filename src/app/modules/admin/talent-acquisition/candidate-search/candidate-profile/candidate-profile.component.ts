@@ -11,8 +11,8 @@ import {
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { ProfileService } from '../../../../job-seeker/profile/services/profile.service';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { ProfileService } from '../../../../v2/profile-v2/services/profile.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { COMPOSITE } from '@shared/constants/general';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';

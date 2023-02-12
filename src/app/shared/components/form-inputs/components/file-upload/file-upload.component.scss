@@ -93,7 +93,7 @@
 /*reset and customize file uploader*/
 .uploader-wrapper {
 	height: initial;
-	max-width: auto;
+	max-width: none;
 }
 
 .file-placeholder {
@@ -188,9 +188,6 @@
 			}
 		}
 		.single {
-			.dropzoneTemplate {
-				width: fit-content;
-			}
 			.drag {
 				file-preview-item {
 					width: auto !important;
@@ -249,6 +246,7 @@
 			background: none !important;
 			border: none !important;
 			padding: 2px !important;
+			max-width: none !important;
 		}
 	}
 
@@ -265,7 +263,6 @@
 	.drag-container {
 		height: 252px !important;
 		width: auto !important;
-		max-width: 440px !important;
 		background-color: $light-bg3;
 		border: dashed 1px #e5e5e5 !important;
 	}
@@ -278,5 +275,13 @@
 			right: 129px !important;
 			left: 0;
 		}
+	}
+}
+::ng-deep {
+	#dropZone {
+		max-width: none !important;
+	}
+	ngx-awesome-uploader {
+		max-width: none !important;
 	}
 }

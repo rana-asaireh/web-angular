@@ -36,10 +36,12 @@ import { RoutingDocsListComponent } from './routing-docs/routing-docs-list/routi
 import { SubmitRoutingDocFormComponent } from './routing-docs/submit-routing-doc/submit-routing-doc-form/submit-routing-doc-form.component';
 import { RoutingDocPreviewComponent } from './routing-docs/submit-routing-doc/routing-doc-preview/routing-doc-preview.component';
 import { SubmitRoutingDocComponent } from './routing-docs/submit-routing-doc/submit-routing-doc.component';
+import { OfferLettersItemComponent } from './offer-letter/offer-letters-item/offer-letters-item.component';
 
 @NgModule({
 	declarations: [
 		OfferLettersListComponent,
+		OfferLettersItemComponent,
 		SubmitOfferLetterComponent,
 		SubmitOfferLetterFormComponent,
 		SalaryScaleStructureComponent,

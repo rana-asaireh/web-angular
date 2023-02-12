@@ -80,13 +80,10 @@ body {
 	opacity: 0.4;
 }
 
-hyr-admin-layout {
+hyr-admin-layout,
+hyr-public-pages-layout,
+hyr-job-seeker-layout {
 	.page-body-content {
-		background-color: $body;
-	}
-}
-hyr-public-pages-layout {
-	.page-content {
 		background-color: $body;
 	}
 }

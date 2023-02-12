@@ -1,0 +1,153 @@
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Profile } from '@shared/models/profile.model';
+import { Schema } from '@shared/models/registration-form.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
+@Component({
+	selector: 'hyr-profile-schema-builder',
+	templateUrl: './profile-schema-builder.component.html',
+	styleUrls: ['./profile-schema-builder.component.scss'],
+})
+export class ProfileSchemaBuilderComponent implements OnChanges {
+	@Input() schemas!: Schema[];
+	@Input() fields!: Profile;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isLoading = false;
+	@Input() canEdit = false;
+	@Input() customSection: Schema[] = [];
+	@Input() schemaUtils!: {
+		apiCalls: {
+			[key: string]: any;
+		};
+		dataSource: { [key: string]: any };
+		pipe: { [key: string]: any };
+		actions: { [key: string]: any };
+	};
+	@Input() allFieldsArray: DynamicInput[] = [];
+	@Input() activeSectionIndex?: number = undefined;
+	@Output() editModalClicked = new EventEmitter();
+	@Output() actionClicked = new EventEmitter();
+	Array = Array;
+
+	constructor(public modalService: NgbModal, private websiteSettingsService: WebsiteSettingsService) {}
+
+	ngOnChanges(): void {
+		if (this.schemas && this.fields) {
+			this.initSchemaFields();
+
+			if (this.customSection.length) {
+				this.addCustomSection();
+			}
+		}
+	}
+
+	findFieldValue(key: string, section?: string): unknown {
+		let value = this.fields?.[key];
+		if (!value && section) {
+			value = this.checkIfSectionExists(section);
+		}
+		return value;
+	}
+
+	checkIfSectionExists(section?: string): unknown {
+		if (section && this.fields?.[section]) {
+			return this.fields?.[section];
+		}
+		return null;
+	}
+
+	openModal(schema: Schema, index: number): void {
+		this.editModalClicked.emit({ schema, index });
+	}
+
+	actionButtonClicked(actionKey?: string, fileKey?: string): void {
+		this.actionClicked.emit({ actionKey, fileKey });
+	}
+
+	addCustomSection(): void {
+		const customSectionIndex = this.schemas.findIndex(schema => schema.title === 'job_seeker.other_information');
+		if (customSectionIndex === -1) {
+			const otherInformationSectionSchema: Schema = {
+				title: 'job_seeker.other_information',
+				fields: [],
+				apiCallKey: 'customSection',
+			};
+			this.customSection.forEach(section => {
+				section.fields.forEach(field => {
+					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					otherInformationSectionSchema.fields.push(field);
+				});
+			});
+			this.schemas.push(otherInformationSectionSchema);
+		} else {
+			this.schemas[customSectionIndex].fields = [];
+			this.customSection.forEach(section => {
+				section.fields.forEach(field => {
+					field.formatterKey = this.schemaUtils?.pipe?.[field.type] ? `${field.type}` : 'text';
+					this.schemas?.[customSectionIndex]?.fields.push(field);
+				});
+			});
+		}
+	}
+
+	addDependencies(field: DynamicInput): void {
+		this.allFieldsArray.forEach(registrationField => {
+			if (field.key === registrationField.key) {
+				field.dependency = registrationField.dependency;
+				field._id = registrationField?._id;
+			}
+		});
+	}
+
+	checkIfHiddenField(key: string): boolean {
+		return this.websiteSettingsService.isHiddenField(key);
+	}
+
+	checkIfFieldShouldBeRemoved(field: DynamicInput, fields: DynamicInput[]): DynamicInput[] {
+		let shouldBeKept = false;
+		if (field.schemaConfig?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS) {
+			const keys = field.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+				return this.websiteSettings?.[key];
+			});
+			if (keys && keys.length && field?.schemaConfig?.dependsOnWebsiteSettingKeys) {
+				shouldBeKept = keys.every((value: boolean) => value);
+			}
+			if (!shouldBeKept) {
+				fields = fields.filter(subField => subField.key !== field.key);
+			}
+		}
+		return fields;
+	}
+
+	initSchemaFields(): void {
+		let schemasToBeLooped = this.schemas;
+		if (this.activeSectionIndex !== undefined && this.activeSectionIndex >= 0) {
+			schemasToBeLooped = [this.schemas?.[this.activeSectionIndex]];
+		}
+		schemasToBeLooped.forEach(schema => {
+			schema.fields.forEach(field => {
+				if (field.children?.length) {
+					field.children.forEach(childField => {
+						if (childField && childField.dataSource) {
+							this.schemaUtils?.dataSource?.[childField.dataSource](childField);
+						}
+						this.addDependencies(childField);
+						if (field.children?.length) {
+							field.children = this.checkIfFieldShouldBeRemoved(childField, field.children);
+						}
+					});
+				} else {
+					if (field && field.dataSource) {
+						this.schemaUtils?.dataSource?.[field.dataSource](field);
+					}
+					this.addDependencies(field);
+					schema.fields = this.checkIfFieldShouldBeRemoved(field, schema.fields);
+				}
+			});
+		});
+	}
+}
