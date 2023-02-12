@@ -24,7 +24,7 @@ export class ApplicationDetailsComponent implements OnChanges {
 	pagination = getPaginationInitials();
 	formGroup: FormGroup = new FormGroup({});
 	stageTemplateInput: DynamicInput = {
-		key: 'stage_template',
+		key: 'application_stage_template',
 		label: 'man_power_plan.stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
@@ -63,12 +63,12 @@ export class ApplicationDetailsComponent implements OnChanges {
 	}
 
 	loadStagesCount(): void {
-		this.dashboardService
-			.getFunnelAnalytics(this.dashboardService.generateQueryString(this.formGroup).toString())
-			.subscribe(data => {
-				data.shift();
-				this.stagesCount = data;
-			});
+		const urlParameters = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		urlParameters.set('stage_template', this.dashboardFormGroup.value.application_stage_template || '');
+		this.dashboardService.getFunnelAnalytics(urlParameters.toString()).subscribe(data => {
+			data.shift();
+			this.stagesCount = data;
+		});
 	}
 
 	openApplicationsModal(stage: FunnelAnalytics): void {

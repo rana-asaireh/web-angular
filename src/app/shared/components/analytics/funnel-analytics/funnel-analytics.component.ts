@@ -54,6 +54,7 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 					this.stageTemplates = {
 						key: 'stage_template',
 						label: '',
+						answer: [this.formGroup?.value?.stage_template || ''],
 						placeholder: 'man_power_plan.stage_template',
 						config: {
 							hideTopLabel: true,

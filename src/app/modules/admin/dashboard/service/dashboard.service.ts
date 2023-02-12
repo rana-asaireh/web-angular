@@ -112,7 +112,7 @@ export class DashboardService {
 							queryString.append(key, levelId);
 						}
 					});
-				} else {
+				} else if (key !== 'application_stage_template') {
 					queryString.set(key, formGroup.value[key]);
 				}
 			}

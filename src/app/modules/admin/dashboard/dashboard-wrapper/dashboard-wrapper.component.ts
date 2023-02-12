@@ -57,6 +57,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 		this.loadApi('getJobPostData');
 		this.loadApi('totalKeywordSearch');
 		this.loadApi('funnelAnalytics');
+		this.loadApi('stageCount');
 	}
 
 	initializeJobPostingAndJobApplication(): void {
@@ -286,6 +287,12 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 			funnelAnalytics: () => {
 				this.dashboardService.getFunnelAnalytics(this.searchQuery).subscribe(data => {
 					this.analytics.funnelAnalyticsStages = data;
+				});
+			},
+			stageCount: () => {
+				const urlParamaters = this.dashboardService.generateQueryString(this.formGroup);
+				urlParamaters.set('stage_template', this.formGroup.value.application_stage_template || '');
+				this.dashboardService.getFunnelAnalytics(urlParamaters.toString()).subscribe(data => {
 					this.analytics.stage_count = data.slice(1);
 				});
 			},
