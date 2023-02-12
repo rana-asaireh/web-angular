@@ -31,7 +31,8 @@
 				[canRestore]="canDelete"
 				[offerLetterItem]="offerLetterItem"
 				(deleteRestoreClicked)="onDeleteRestore(offerLetterItem)"
-				class="p-2"
+				[offerType]="offerType"
+				class="w-100 w-sm-auto p-2"
 				*ngFor="let offerLetterItem of offerLettersList.docs; index as i"
 			>
 			</hyr-offer-letters-item>

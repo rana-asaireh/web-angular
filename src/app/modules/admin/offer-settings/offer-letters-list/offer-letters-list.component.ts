@@ -1,14 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-
 import { TranslateService } from '@ngx-translate/core';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { OfferLetterService } from '../service/offer-letter.service';
-
+import { OfferLetterService } from '../offer-letter/service/offer-letter.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { OfferLetters } from '@shared/models/offer-letter';
+import { OfferLetters, OfferLettersType } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -16,6 +12,8 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { RoutingDocService } from '../routing-docs/service/routing-doc.service';
+import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 
 @Component({
 	selector: 'hyr-offer-letters-list',
@@ -23,6 +21,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./offer-letters-list.component.scss'],
 })
 export class OfferLettersListComponent implements OnInit {
+	offerType!: OfferLettersType;
 	offerLettersList: OfferLetters = {
 		_id: '',
 		name: '',
@@ -35,12 +34,16 @@ export class OfferLettersListComponent implements OnInit {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
-	alertType = ALERT_TYPES.SUCCESS;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
 	isLoading = false;
+	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
+	offerLetterTypeService = {
+		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
+		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
+	};
 
 	constructor(
 		private offerLetterService: OfferLetterService,
@@ -51,9 +54,11 @@ export class OfferLettersListComponent implements OnInit {
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		private router: Router,
+		private routingDocService: RoutingDocService,
 	) {}
 
 	ngOnInit(): void {
+		this.offerType = this.route.snapshot.data.type;
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -61,7 +66,6 @@ export class OfferLettersListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.term || '',
 			};
-
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			// get offer list list
 			this.getAllList();
@@ -74,8 +78,7 @@ export class OfferLettersListComponent implements OnInit {
 
 	getAllList(): void {
 		this.isLoading = true;
-
-		this.offerLetterService
+		this.offerLetterTypeService[this.offerType]
 			.getAll({
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
@@ -127,7 +130,7 @@ export class OfferLettersListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.offerLetterService.delete(form._id, deleted).subscribe(
+					this.offerLetterTypeService[this.offerType].delete(form._id, deleted).subscribe(
 						() => {
 							this.toastService.show(
 								this.translateService.instant(

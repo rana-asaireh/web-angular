@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { OfferLetterService } from '../service/offer-letter.service';
+import { OfferLetterService } from '../../offer-letter/service/offer-letter.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OfferLetter } from '@shared/models/offer-letter';
+import { OfferLetter, OfferLettersType } from '@shared/models/offer-letter';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME, INPUT_ACTION } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
+import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -13,6 +16,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./submit-offer-letter.component.scss'],
 })
 export class SubmitOfferLetterComponent implements OnInit {
+	offerType!: OfferLettersType;
 	INPUT_ACTION = INPUT_ACTION;
 	action = INPUT_ACTION.CREATE;
 	isLoading = false;
@@ -25,21 +29,28 @@ export class SubmitOfferLetterComponent implements OnInit {
 		deleted: false,
 	};
 	isPreview = false;
+	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
+	offerLetterTypeService = {
+		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
+		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
+	};
 
 	constructor(
 		private offerLetterService: OfferLetterService,
-		private activatedRoute: ActivatedRoute,
+		private route: ActivatedRoute,
 		private router: Router,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private paginationService: PaginationService,
+		private routingDocService: RoutingDocService,
+		private location: Location,
 	) {
-		// Get offer letter id
-		this.offerLetterId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.isPreview = this.router?.getCurrentNavigation()?.extras?.state?.isPreview;
 	}
 
 	ngOnInit(): void {
+		this.offerLetterId = this.route.snapshot.paramMap.get('id');
+		this.offerType = this.route.snapshot.data.type;
 		if (this.offerLetterId) {
 			this.action = INPUT_ACTION.UPDATE;
 			this.getOfferLetterDetails();
@@ -51,7 +62,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 	getOfferLetterDetails(): void {
 		// get offer letter details
-		this.offerLetterService.getItem(this.offerLetterId).subscribe(
+		this.offerLetterTypeService[this.offerType].getItem(this.offerLetterId).subscribe(
 			(data: OfferLetter) => {
 				this.offerLetterItemDetails = data;
 			},
@@ -71,10 +82,13 @@ export class SubmitOfferLetterComponent implements OnInit {
 		this.isLoading = true;
 
 		if (this.action === INPUT_ACTION.CREATE) {
-			this.offerLetterService.create(offerLetterData).subscribe(
+			this.offerLetterTypeService[this.offerType].create(offerLetterData).subscribe(
 				() => {
 					this.onSubmitSuccess({
-						message: 'settings.offer_settings.new_offer_letter_added_successfully',
+						message:
+							this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER
+								? 'settings.offer_settings.new_offer_letter_added_successfully'
+								: 'settings.offer_settings.new_routing_doc_added_successfully',
 					});
 				},
 				() => {
@@ -82,10 +96,13 @@ export class SubmitOfferLetterComponent implements OnInit {
 				},
 			);
 		} else {
-			this.offerLetterService.update(offerLetterData, this.offerLetterId).subscribe(
+			this.offerLetterTypeService[this.offerType].update(offerLetterData, this.offerLetterId).subscribe(
 				() => {
 					this.onSubmitSuccess({
-						message: 'settings.offer_settings.offer_letter_updated_successfully',
+						message:
+							this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER
+								? 'settings.offer_settings.offer_letter_updated_successfully'
+								: 'settings.offer_settings.routing_doc_updated_successfully',
 					});
 				},
 				() => {
@@ -102,21 +119,28 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 		// redirect to list after success
 		setTimeout(() => {
-			this.router.navigate(['/admin/offer-settings/offer-letter'], {
-				queryParams:
-					this.action === INPUT_ACTION.UPDATE
-						? {
-								...this.activatedRoute.snapshot.queryParams,
-								page: this.paginationService.getSelectedPage(),
-						  }
-						: {},
-			});
+			this.router.navigate(
+				[
+					`/admin/offer-settings/${
+						this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER ? 'offer-letter' : 'routing-docs'
+					}`,
+				],
+				{
+					queryParams:
+						this.action === INPUT_ACTION.UPDATE
+							? {
+									...this.route.snapshot.queryParams,
+									page: this.paginationService.getSelectedPage(),
+							  }
+							: {},
+				},
+			);
 		}, REDIRECT_AFTER_TIME);
 	}
 
 	goBack(): void {
 		if (this.mode === 'edit') {
-			this.router.navigate(['/admin/offer-settings/offer-letter']);
+			this.location.back();
 		} else {
 			this.exitPreview();
 		}
