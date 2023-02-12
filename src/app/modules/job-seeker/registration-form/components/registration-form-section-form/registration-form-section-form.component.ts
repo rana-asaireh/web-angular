@@ -39,6 +39,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
+	@Input() withTranslationPrefix = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 
@@ -267,7 +268,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any, sectionIndex: number, fieldIndex: number, mainCompositeFieldIndex: number = -1): void {
-		if ($event.input.dependency.length) {
+		if ($event.input?.dependency?.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				inputType: $event.input.type,

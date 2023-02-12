@@ -10,7 +10,7 @@ import { JobSeeker } from '@shared/models/applicant';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({

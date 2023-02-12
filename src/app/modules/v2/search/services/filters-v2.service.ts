@@ -211,8 +211,8 @@ export class FiltersV2Service {
 		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
-			filter.filterConfig = {
-				...filter.filterConfig,
+			filter.schemaConfig = {
+				...filter.schemaConfig,
 				min: routeParam[filter.key + '_from']
 					? routeParam[filter.key + '_from']
 					: filter.config?.min ?? SLIDER_INITIAL_VALUES.MIN,
@@ -329,20 +329,20 @@ export class FiltersV2Service {
 		) {
 			if (props?.section?.options?.length) {
 				props.section.options = props.section.options.filter(data => {
-					const keys = data.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+					const keys = data.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 						return props.websiteSettings?.[key];
 					});
-					if (keys && keys.length && data?.filterConfig?.dependsOnWebsiteSettingKeys) {
+					if (keys && keys.length && data?.schemaConfig?.dependsOnWebsiteSettingKeys) {
 						return keys.every((value: boolean) => value);
 					}
 					return true;
 				});
 			}
-			if (Array.isArray(props?.section?.filterConfig?.dependsOnWebsiteSettingKeys)) {
-				const keys = props?.section?.filterConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
+			if (Array.isArray(props?.section?.schemaConfig?.dependsOnWebsiteSettingKeys)) {
+				const keys = props?.section?.schemaConfig?.dependsOnWebsiteSettingKeys?.map((key: string) => {
 					return props.websiteSettings?.[key];
 				});
-				if (keys && keys.length && props.section?.filterConfig?.dependsOnWebsiteSettingKeys) {
+				if (keys && keys.length && props.section?.schemaConfig?.dependsOnWebsiteSettingKeys) {
 					return keys.every((value: boolean) => value);
 				}
 			}

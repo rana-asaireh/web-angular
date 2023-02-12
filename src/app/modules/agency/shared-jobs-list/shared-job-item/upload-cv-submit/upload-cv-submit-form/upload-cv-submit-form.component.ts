@@ -15,7 +15,6 @@ import { VisaStatus } from '@shared/models/visa-status.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
-import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
 	DOC_EXTENSIONS,
@@ -480,24 +479,24 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}
 	}
 
-	openCertificatesModal(): void {
-		const modal = this.modalService.open(CertificatesModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-			scrollable: true,
-			size: 'xl',
-			animation: true,
-			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
-		});
-		modal.componentInstance.submitCertificates = false;
-		modal.componentInstance.sectionData = { value: this.certificates };
-		modal.result.then(
-			certificates => {
-				this.certificates.splice(0, this.certificates.length, ...certificates);
-			},
-			() => {},
-		);
-	}
+	// openCertificatesModal(): void {
+	// 	const modal = this.modalService.open(CertificatesModalComponent, {
+	// 		ariaLabelledBy: 'modal-basic-title',
+	// 		centered: true,
+	// 		scrollable: true,
+	// 		size: 'xl',
+	// 		animation: true,
+	// 		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+	// 	});
+	// 	modal.componentInstance.submitCertificates = false;
+	// 	modal.componentInstance.sectionData = { value: this.certificates };
+	// 	modal.result.then(
+	// 		certificates => {
+	// 			this.certificates.splice(0, this.certificates.length, ...certificates);
+	// 		},
+	// 		() => {},
+	// 	);
+	// }
 
 	checkCountryAndNationality(): void {
 		if (this.citizenVisaStatusObj && this.form.value.nationality === this.form.value.current_country_of_residence) {

@@ -6,16 +6,19 @@
 			border-top-left-radius: 0 !important;
 			border-bottom-left-radius: 0 !important;
 		}
-		:host-context([dir='rtl']) {
+	}
+	[dir='rtl'] {
+		.input-group-append {
 			button {
-				border-top-right-radius: initial !important;
-				border-bottom-right-radius: initial !important;
-				border-top-left-radius: 0 !important;
-				border-bottom-left-radius: 0 !important;
+				border-top-right-radius: 0 !important;
+				border-bottom-right-radius: 0 !important;
+				border-top-left-radius: 0.25rem !important;
+				border-bottom-left-radius: 0.25rem !important;
 			}
 		}
 	}
 }
+
 .btn {
 	font-size: inherit;
 	min-width: max-content !important;
@@ -169,6 +172,13 @@ $types: primary, success, danger, warning, dark, 'gold';
 .btn-lg {
 	height: $input-lg;
 	border-radius: $border-radius-md;
+	&.icon-button {
+		width: $input-lg;
+	}
+}
+.btn-xl {
+	height: $input-xl;
+	border-radius: 0.25rem;
 	&.icon-button {
 		width: $input-lg;
 	}
