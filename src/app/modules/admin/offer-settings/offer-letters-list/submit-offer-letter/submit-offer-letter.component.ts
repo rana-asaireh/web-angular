@@ -8,6 +8,7 @@ import { REDIRECT_AFTER_TIME, INPUT_ACTION } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -42,6 +43,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		private translateService: TranslateService,
 		private paginationService: PaginationService,
 		private routingDocService: RoutingDocService,
+		private location: Location,
 	) {
 		// Get offer letter id
 		this.offerLetterId = this.route.snapshot.paramMap.get('id');
@@ -143,11 +145,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 	goBack(): void {
 		if (this.mode === 'edit') {
-			this.router.navigate([
-				`/admin/offer-settings/${
-					this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER ? 'offer-letter' : 'routing-docs'
-				}`,
-			]);
+			this.location.back();
 		} else {
 			this.exitPreview();
 		}

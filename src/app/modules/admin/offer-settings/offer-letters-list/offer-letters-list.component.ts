@@ -1,11 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-
 import { TranslateService } from '@ngx-translate/core';
-
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { OfferLetterService } from '../offer-letter/service/offer-letter.service';
-
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OfferLetters, OfferLettersType } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';

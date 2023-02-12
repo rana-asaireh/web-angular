@@ -11,9 +11,9 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { DOC_EXTENSIONS } from '@shared/constants/inputs';
-import { Router } from '@angular/router';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -93,7 +93,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		private offerLetterService: OfferLetterService,
 		private routingDocService: RoutingDocService,
 		public editorService: EditorService,
-		private router: Router,
+		private location: Location,
 	) {}
 
 	ngOnChanges(): void {
@@ -171,10 +171,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	}
 
 	goBack(): void {
-		this.router.navigate([
-			`/admin/offer-settings/${
-				this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER ? 'offer-letter' : 'routing-docs'
-			}`,
-		]);
+		this.location.back();
 	}
 }
