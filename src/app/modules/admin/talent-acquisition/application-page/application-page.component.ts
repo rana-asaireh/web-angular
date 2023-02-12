@@ -54,6 +54,7 @@ export class ApplicationPageComponent implements OnInit {
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
+	agencyBackLink: { link: string } = { link: '' };
 
 	constructor(
 		private route: ActivatedRoute,
@@ -75,6 +76,16 @@ export class ApplicationPageComponent implements OnInit {
 			}
 		});
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+
+		// for agency back button url
+		if (this.isAgency) {
+			this.agencyBackLink = {
+				link:
+					'/agency/agency-details/' +
+					this.currentUserService.getUserData()?.user?._id +
+					'/shared-applications',
+			};
+		}
 	}
 
 	loadProfile(id: string): void {
