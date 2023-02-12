@@ -9,19 +9,19 @@
 				></hyr-dynamic-input-painter>
 				<div class="d-flex flex-wrap mt-2 row-gap-1">
 					<div
-						class="fs-12 text-primary mr-2 border-white-smoke rounded bg-white p-2"
+						class="fs-12 text-primary mr-2 border-white-smoke rounded-lg bg-white p-2"
 						*ngIf="jobExtraInputFieldItem?.is_exportable"
 					>
 						* {{ 'settings.extra_fields.exportable' | translate }}
 					</div>
 					<div
-						class="fs-12 text-primary mr-2 border-white-smoke rounded bg-white p-2"
+						class="fs-12 text-primary mr-2 border-white-smoke rounded-lg bg-white p-2"
 						*ngIf="jobExtraInputFieldItem?.is_importable"
 					>
 						* {{ 'settings.extra_fields.importable' | translate }}
 					</div>
 					<div
-						class="fs-12 text-primary border-white-smoke rounded bg-white p-2"
+						class="fs-12 text-primary border-white-smoke rounded-lg bg-white p-2"
 						*ngIf="jobExtraInputFieldItem?.visible_to_jobseeker"
 					>
 						* {{ 'settings.extra_fields.visible_to_jobseeker' | translate }}
