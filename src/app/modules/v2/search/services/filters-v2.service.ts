@@ -127,14 +127,11 @@ export class FiltersV2Service {
 
 	// to make checkbox visible if it was deleted and selected
 	isOptionIsSelctedAndDeleted(bucket: AggregationBucket, filter: DynamicInput): boolean {
-		if (
+		return !!(
 			bucket.value.buckets[0]?.deleted === 'true' &&
 			this.route.snapshot.queryParams?.[filter.key] &&
 			this.route.snapshot.queryParams?.[filter.key] === bucket?.key
-		) {
-			return true;
-		}
-		return false;
+		);
 	}
 
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
