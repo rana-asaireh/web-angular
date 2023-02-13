@@ -23,11 +23,13 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	sharingImage: InputBase<string> = new FileUpload({
 		key: 'default_social_sharing_image',
 		label: 'settings.website_social_media.sharing_image',
+		subLabel: 'settings.theme.upload_square_photo',
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
+			fileUploadType: 'with-button',
 		},
 		validation: { required: true },
 	});

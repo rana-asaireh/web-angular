@@ -81,8 +81,6 @@
 }
 
 .with-button {
-	min-width: 6.25rem;
-	min-height: 6.25rem;
 	border-radius: 0.75rem;
 	margin: 1rem;
 }
@@ -94,13 +92,6 @@
 .uploader-wrapper {
 	height: initial;
 	max-width: none;
-}
-
-.file-placeholder {
-	height: 120px;
-	width: 120px;
-	text-align: center;
-	text-transform: capitalize;
 }
 
 ::ng-deep {
@@ -266,10 +257,34 @@
 		background-color: $light-bg3;
 		border: dashed 1px #e5e5e5 !important;
 	}
+	.with-buttons-container {
+		min-height: 252px !important;
+		width: auto !important;
+		border: dashed 1px #e5e5e5 !important;
+	}
+	.with-buttons-title {
+		top: -33px;
+	}
 	.drag-image-container {
 		height: 146px;
 		object-fit: scale-down;
 	}
+
+	.with-button-image-container {
+		width: 200px;
+		height: 100px;
+		object-fit: contain;
+	}
+
+	@media (max-width: $xl) {
+		.with-button-image-container {
+			width: 100% !important;
+		}
+		.with-buttons-title {
+			top: 4px;
+		}
+	}
+
 	[dir='rtl'] {
 		.upload-buttons {
 			right: 129px !important;

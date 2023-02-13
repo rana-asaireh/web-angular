@@ -1,7 +1,7 @@
 @import 'src/app/styles/variables.scss';
 
 .select-input-md {
-	height: $input-md;
+	min-height: $input-md;
 	font-size: $font-size-md;
 	line-height: $line-height-lg;
 	::ng-deep {
@@ -12,7 +12,7 @@
 }
 
 .select-input-lg {
-	height: $input-lg;
+	min-height: $input-lg;
 	font-size: 1rem;
 	line-height: $line-height-lg;
 	::ng-deep {
@@ -25,7 +25,7 @@
 	}
 }
 .select-input-sm {
-	height: $input-sm;
+	min-height: $input-sm;
 	font-size: $font-size-sm;
 	line-height: $line-height-lg;
 	::ng-deep {
