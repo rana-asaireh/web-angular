@@ -12,8 +12,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
-import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -39,7 +40,7 @@ export class TemplatesContainerComponent implements OnInit {
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
-		private dictionaryService: DictionaryService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,10 +55,12 @@ export class TemplatesContainerComponent implements OnInit {
 	}
 
 	getDictionaryLanguages(): void {
-		this.dictionaryService.getAllLanguages().subscribe(languages => {
-			this.dictionaryLanguages = languages;
-			this.selectedLanguage = languages[0]?.abbreviation?.toUpperCase();
-		});
+		this.dictionaryLanguagesService
+			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList, { limit: 1000 })
+			.subscribe(languages => {
+				this.dictionaryLanguages = languages.docs;
+				this.selectedLanguage = languages.docs[0]?.abbreviation?.toUpperCase();
+			});
 	}
 
 	getAlertTemplatesList(): void {
@@ -121,12 +124,8 @@ export class TemplatesContainerComponent implements OnInit {
 				this.getAlertTemplatesList();
 				this.getAlertTemplateDetails(alertTemplateData._id);
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.toastService.show(this.translateService.instant(error?.error?.message), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
 			},
 		);
 	}
