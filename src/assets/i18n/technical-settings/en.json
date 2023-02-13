@@ -2,6 +2,7 @@
     "technical_settings": {
         "languages": "Languages",
         "language_name": "Language name",
+        "language_native_name": "Language native name",
         "language_abbreviation": "Language abbreviation",
         "language_direction": "Language direction",
         "rtl": "Right to left (RTL)",

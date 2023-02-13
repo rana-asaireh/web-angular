@@ -54,9 +54,17 @@ export class SystemLanguagesComponent implements OnInit {
 
 	getDictionaryLanguagesList(): void {
 		this.dictionaryLanguagesService
-			.getDictionaryLanguagesList(this.apiPathsObject.list, this.searchQuery)
+			.getDictionaryLanguagesList(this.apiPathsObject.list, {
+				...this.searchQuery,
+				page: this.paginationService.pagination.page,
+			})
 			.subscribe(data => {
 				this.list = data;
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
+				);
 			});
 	}
 
@@ -141,7 +149,7 @@ export class SystemLanguagesComponent implements OnInit {
 			);
 	}
 
-	changePage(event: any): void {
+	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
 	}

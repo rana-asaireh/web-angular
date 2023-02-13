@@ -21,12 +21,17 @@
 		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 			<div class="p-1" *ngFor="let item of list?.docs; index as i">
 				<hyr-list-card
-					[label]="item.is_default ? item?.name + ' (default)' : item?.name"
+					[label]="
+						item.is_default
+							? item?.name + ' - ' + item?.native_name + ' (default)'
+							: item?.name + ' - ' + item?.native_name
+					"
 					[id]="item._id"
 					(delete)="onDelete(item)"
 					(edit)="createUpdateLanguage(item)"
 					[canDelete]="canChangeOnLanguage(item)"
 					[canRestore]="true"
+					[canEdit]="!item.deleted"
 					[deleted]="item.deleted"
 				></hyr-list-card>
 			</div>

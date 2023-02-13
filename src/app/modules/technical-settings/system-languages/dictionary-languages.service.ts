@@ -3,12 +3,7 @@ import { Injectable } from '@angular/core';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import {
-	AddUpdateSystemLanguage,
-	LanguageCodes,
-	SystemLanguage,
-	SystemLanguages,
-} from '@shared/models/system-languages.model';
+import { AddUpdateSystemLanguage, SystemLanguage, SystemLanguages } from '@shared/models/system-languages.model';
 import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
@@ -25,13 +20,6 @@ export class DictionaryLanguagesService {
 					return data;
 				}),
 			);
-	}
-	getDictionaryLanguagesAbbreviations(apiPath: string): Observable<LanguageCodes> {
-		return this.http.get<LanguageCodes>(apiPath).pipe(
-			map((data: LanguageCodes) => {
-				return data;
-			}),
-		);
 	}
 
 	createDictionaryLanguage(apiPath: string, body: AddUpdateSystemLanguage): Observable<SystemLanguage> {

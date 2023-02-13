@@ -12,6 +12,7 @@ export interface SystemLanguage {
 	_id: string;
 	deleted: boolean;
 	name: string;
+	native_name: string;
 	abbreviation: string;
 	created_at: Date;
 	updated_at: Date;
@@ -22,17 +23,4 @@ export interface AddUpdateSystemLanguage {
 	right_to_left: string;
 	abbreviation: string;
 	is_default: string;
-}
-
-export interface LanguageCodes extends PaginatedResponse {
-	docs: LanguageCode[];
-}
-
-export interface LanguageCode {
-	_id: string;
-	language: string;
-	code: string;
-	__v: number;
-	created_at: Date;
-	updated_at: Date;
 }
