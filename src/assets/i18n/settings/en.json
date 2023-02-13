@@ -300,7 +300,10 @@
         "please_fill_in_the_layout_editor": "Please fill in the layout editor",
         "general_styles": "General Styles",
         "logo_styles": "Logo Styles",
-        "content_styles": "Content Styles"
+        "content_styles": "Content Styles",
+        "logo":"Logo",
+        "upload_high_quality_photo":"Upload a high quality photo",
+        "upload_square_photo":"Upload a square photo"
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",

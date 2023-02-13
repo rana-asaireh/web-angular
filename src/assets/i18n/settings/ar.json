@@ -294,7 +294,10 @@
         "please_fill_in_the_layout_editor": "يرجى ملء محرر التنسيق",
         "general_styles": "أنماط عامة",
         "logo_styles": "أنماط الشعار",
-        "content_styles": "أنماط المحتوى"
+        "content_styles": "أنماط المحتوى",
+        "logo":"الشعار",
+        "upload_high_quality_photo":"قم بتحميل صورة عالية الجودة",
+        "upload_square_photo":"قم بتحميل صورة مربعة"
     },
     "website_social_media": {
         "sharing_image": "صورة مشاركة الروابط الافتراضية",
