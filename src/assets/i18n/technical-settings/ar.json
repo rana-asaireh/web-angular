@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "phone_field_settings": "اعدادات حقل رقم الهاتف",
+        "phone_default_country": "الدولة الافتراضية لرقم الهاتف",
         "limited_sessions":"جلسات محدودة",
         "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time":"العمر الافتراضي لكلمة السر",
