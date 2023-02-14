@@ -1,13 +1,13 @@
 <div class="bg-white p-2 mb-2">
 	<div class="d-flex justify-content-end mb-1">
 		<hyr-button
-			*ngIf="canUpdate"
+			*ngIf="!event.deleted && canUpdate"
 			icon="edit"
 			classes="primary-border px-1 fs-16 btn-sm text-primary mr-2"
 			(clicked)="updateEvent()"
 		></hyr-button>
 		<hyr-button
-			*ngIf="canViewDetails"
+			*ngIf="!event.deleted && canViewDetails"
 			icon="visibility"
 			classes="primary-border px-1 fs-16 btn-sm text-primary mr-2"
 			(clicked)="openDetails()"
