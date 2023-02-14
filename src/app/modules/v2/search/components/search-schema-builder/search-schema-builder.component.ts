@@ -211,10 +211,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				if (filterInput.schemaConfig?.scrollToEndEnabled) {
 					param.page = filterInput.schemaConfig?.currentPage || 1;
 				}
-				console.log(param);
 				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
 					const filterOptions = filterInput.options;
-					console.log(data);
 					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
 						return {
 							_id: orgStructure._id,
