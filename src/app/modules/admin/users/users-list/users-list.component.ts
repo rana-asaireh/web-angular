@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersList, User, FilterStatusOptions, Role, UserFilterOptions } from '@shared/models/user.model';
+import { UsersList, User, FilterStatusOptions, Role, UserFilterOptions, Roles } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Params } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
@@ -17,6 +17,8 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -73,6 +75,7 @@ export class UsersListComponent implements OnInit {
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -85,14 +88,31 @@ export class UsersListComponent implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.searchQuery = { status: queryParams?.filter, name: queryParams?.query || '' };
-
+			this.searchQuery = {
+				status: queryParams?.filter,
+				name: queryParams?.query || '',
+				email: queryParams?.query || '',
+			};
+			this.setExtraFiltersValues(queryParams);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadUsers();
 		});
-		this.initFilters();
 		this.initRoles();
+		this.initFilters(this.route.snapshot.queryParams);
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
+
+	setExtraFiltersValues(param: Params): void {
+		if (param?.roles) {
+			this.searchQuery = { ...this.searchQuery, roles: param?.roles };
+			this.extraFilters[0].answer = Array.isArray(param?.roles) ? param?.roles : [param?.roles];
+		}
+		if (param?.org_structures) {
+			this.searchQuery = { ...this.searchQuery, org_structures: param?.org_structures };
+			this.extraFilters[1].answer = Array.isArray(param?.org_structures)
+				? param?.org_structures
+				: [param?.org_structures];
+		}
 	}
 
 	loadUsers(): void {
@@ -118,7 +138,7 @@ export class UsersListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
 	}
 
-	initFilters(): void {
+	initFilters(param?: Params): void {
 		const userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		combineLatest([this.usersService.getRolesList(), this.orgStructureService.getAll()]).subscribe(
 			([roles, orgStructures]) => {
@@ -143,6 +163,43 @@ export class UsersListComponent implements OnInit {
 						};
 					}),
 				};
+			},
+			_ => {
+				// Handle errors from either observable
+			},
+			() => {
+				// Add new record after combineLatest has finished adding
+				if (param?.roles) {
+					const rolesParams = typeof param?.roles === 'string' ? [param?.roles] : param?.roles;
+					rolesParams?.map((role: string) => {
+						if (!this.extraFilters[0].options?.find(option => option?._id === role)) {
+							this.usersService.getRole(role).subscribe(data => {
+								this.extraFilters[0].options?.push({
+									_id: data?._id,
+									option: data?.name,
+									label: data?.name,
+								});
+								this.extraFilters[0] = { ...this.extraFilters[0] };
+							});
+						}
+					});
+				}
+				if (param?.org_structures) {
+					const orgParams =
+						typeof param?.org_structures === 'string' ? [param?.org_structures] : param?.org_structures;
+					orgParams?.map((org: string) => {
+						if (!this.extraFilters[1].options?.find(option => option?._id === org)) {
+							this.orgStructureService.getItem(org).subscribe(data => {
+								this.extraFilters[1].options?.push({
+									_id: data?._id,
+									option: data?.name,
+									label: data?.name,
+								});
+								this.extraFilters[1] = { ...this.extraFilters[1] };
+							});
+						}
+					});
+				}
 			},
 		);
 	}
@@ -205,14 +262,23 @@ export class UsersListComponent implements OnInit {
 	}
 
 	submitSearch($event: any): void {
+		let eventParam: any;
+		this.extraFilters.forEach(item => {
+			if ($event?.[item.key]) {
+				eventParam = { ...eventParam, [item.key]: $event?.[item.key] };
+			}
+		});
 		this.searchQuery = {
-			page: 1,
-			name: $event.query,
-			email: $event.query,
-			status: $event.filter,
-			...$event,
+			...this.searchQuery,
+			...eventParam,
+			query: $event?.query,
 		};
-		this.loadUsers();
+		Object.keys(this.searchQuery).forEach(param => {
+			if (!isNotNullable(this.searchQuery[param])) {
+				delete this.searchQuery[param];
+			}
+		});
+		this.filtersV2Service.submitSearchBar(this.searchQuery as any);
 	}
 
 	showFixedRoleDescription(role: Role): void {
@@ -226,14 +292,26 @@ export class UsersListComponent implements OnInit {
 	}
 
 	orgStructureSearch($event: any): void {
+		const term = $event.data.term || '';
 		if ($event.input.key === 'org_structures') {
-			const term = $event.data.term || '';
 			this.orgStructureService.getAll({ name: term }).subscribe((data: OrgStructureDocs) => {
-				$event.input.options = data.docs.map((orgStructure: OrgStructure, index: number) => {
+				$event.input.options = data?.docs?.map((orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
-						key: orgStructure._id,
-						value: orgStructure.name,
+						key: orgStructure?._id,
+						value: orgStructure?.name,
+					};
+				});
+			});
+		} else if ($event.input.key === 'roles') {
+			this.usersService.getRolesList(term).subscribe((data: Roles) => {
+				$event.input.options = data?.docs?.map((role: Role, index: number) => {
+					return {
+						id: index,
+						key: role?._id,
+						value: role?.translations
+							? role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name
+							: role?.name,
 					};
 				});
 			});

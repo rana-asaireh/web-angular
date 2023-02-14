@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterStatusOptions, User } from '@shared/models/user.model';
+import { FilterStatusOptions, Role, User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -51,6 +51,9 @@ export class UsersService {
 			url += `?name=${name}`;
 		}
 		return this.http.get(url);
+	}
+	getRole(id: string): Observable<Role> {
+		return this.http.get<Role>(apiPaths.admin.role.replace('{id}', id));
 	}
 
 	getAdminWithRole(role: string, params: { name: string; value: string }[] = []): Observable<any> {
