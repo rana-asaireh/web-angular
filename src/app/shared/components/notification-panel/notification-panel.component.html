@@ -10,12 +10,12 @@
 				<span class="icon material-icons"> close </span>
 			</a>
 		</div>
-		<div class="overflow-auto h-100">
+		<div class="overflow-auto h-100" (scroll)="onNotificationsScroll($event)">
 			<ul class="p-0 list-unstyled">
 				<li
 					class="border-bottom p-3 cursor-pointer"
 					[ngClass]="{ 'opacity-3': notification.seen }"
-					*ngFor="let notification of notifications"
+					*ngFor="let notification of notifications?.docs || []"
 					(click)="showNotification(notification)"
 				>
 					<div class="d-flex">
