@@ -48,6 +48,15 @@ export class SalaryRangeComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings?.default_currency;
+			this.refreshTranslations();
+		});
+	}
+
+	refreshTranslations(): void {
+		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
+		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
+			// set the translations after reload to trigger onTranslationChange
+			this.translateService.setTranslation(this.translateService.currentLang, res);
 			this.getSalaryScaleLevels();
 		});
 	}
