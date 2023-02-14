@@ -120,7 +120,7 @@
         "users.restored_user_success_body": "تمت استعادة {{user}} بنجاح",
         "users.all_users": "جميع المستخدمين",
         "users.create_new": "انشاء جديد",
-        "users.user_details.create": "انشاء جديد",
+        "users.user_details.create": "انشاء مستخدم جديد",
         "users.user_details.edit": "تعديل بيانات المستخدم",
         "roles.super_admin": "المشرف العام",
         "roles.restore_text": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
@@ -1590,6 +1590,13 @@
             "list_of_variables": "قائمةالمتغيرات",
             "dynamic_document": "مستند ديناميكي"
         },
+        "users":{
+        "job_title": "المسمى الوظيفي",
+        "email": "الإيميل",
+        "phone_number": "رقم الهاتف",
+        "no_organization_structure_assigned":".لا يوجد هيكل تنظيمي",
+        "no_roles_assigned":".لا يوجد ادوار "
+    },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
         "delete_value_success": "تم حذف {{value}} بنجاح",

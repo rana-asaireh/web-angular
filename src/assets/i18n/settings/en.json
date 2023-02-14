@@ -126,8 +126,8 @@
         "users.restored_user_success_body": "{{user}} was restored successfully",
         "users.all_users": "all users",
         "users.create_new": "Create New",
-        "users.user_details.create": "create new",
-        "users.user_details.edit": "user details",
+        "users.user_details.create": "Create New User",
+        "users.user_details.edit": "Update User Details",
         "roles.super_admin": "super admin",
         "roles.restore_text": "are you sure you want to restore {{role}} ?",
         "roles.restored_success_body": "{{role}} was restored successfully",
@@ -1626,6 +1626,14 @@
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
     },
+    "users":{
+        "job_title":"Job Title",
+        "email":"Email",
+        "phone_number":"Phone Number",
+        "no_organization_structure_assigned":"No organization structure assigned.",
+        "no_roles_assigned":"No Roles Assigned."
+    },
+    
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
     "restore_value_success": "{{value}} was restored successfully",
     "delete_value_modal_text": "are you sure you want to delete {{value}}?",

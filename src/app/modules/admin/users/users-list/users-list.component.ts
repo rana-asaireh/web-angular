@@ -3,10 +3,9 @@ import { UsersService } from '../services/users.service';
 import { UsersList, User, FilterStatusOptions, Role, UserFilterOptions } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
@@ -17,6 +16,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { UserModalComponent } from '../user-modal/user-modal.component';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -24,9 +24,6 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 })
 export class UsersListComponent implements OnInit {
 	usersList: UsersList = { page: 0, limit: 0, totalDocs: 0 };
-	alertMessage = '';
-	alertType = ALERT_TYPES.SUCCESS;
-	loading = false;
 	searchLoading = false;
 	canCreate = false;
 	canEdit = false;
@@ -34,7 +31,7 @@ export class UsersListComponent implements OnInit {
 	searchQuery: UserFilterOptions = {
 		status: FilterStatusOptions.ACTIVE,
 	};
-	loaded = false;
+	isLoading = false;
 	noResultsFound = false;
 	form: FormGroup = new FormGroup({});
 	extraFilters: DynamicInput[] = [
@@ -64,6 +61,7 @@ export class UsersListComponent implements OnInit {
 		},
 	];
 	currentLang!: string;
+
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -73,20 +71,18 @@ export class UsersListComponent implements OnInit {
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
-		const routerStatus = this.route.snapshot.queryParamMap.get('status');
-		const routerAction = this.route.snapshot.queryParamMap.get('action');
-
-		if (routerStatus && routerAction) {
-			this.alertMessage = `settings.admin.users.create.${routerAction}`;
-		}
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
-
+			this.searchQuery = {
+				status: queryParams?.filter,
+				name: queryParams?.term || '',
+				email: queryParams?.term || '',
+			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadUsers();
 		});
@@ -96,18 +92,16 @@ export class UsersListComponent implements OnInit {
 	}
 
 	loadUsers(): void {
-		this.loading = true;
+		this.isLoading = true;
 		this.usersService.getUsersList({ page: this.paginationService.pagination.page, ...this.searchQuery }).subscribe(
 			(res: UsersList) => {
-				this.loaded = true;
-				this.loading = false;
 				this.usersList = res;
 				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 				this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
+				this.isLoading = false;
 			},
 			() => {
-				this.loading = false;
-				this.loaded = true;
+				this.isLoading = false;
 			},
 		);
 	}
@@ -147,7 +141,7 @@ export class UsersListComponent implements OnInit {
 		);
 	}
 
-	deleteModal(user: User, isRestore: boolean): void {
+	deleteModal(user: User): void {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (user.deleted) {
@@ -163,19 +157,19 @@ export class UsersListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
+					this.isLoading = true;
 					this.usersService.deleteUser(user._id, user.deleted).subscribe(
 						() => {
 							this.toastService.show(
 								this.translateService.instant(
-									isRestore ? 'settings.restore_value_success' : 'settings.delete_value_success',
+									user.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',
 									{ value: name },
 								),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
 						() => {
-							this.loading = false;
+							this.isLoading = false;
 						},
 						() => {
 							// set search bar filter to active
@@ -189,7 +183,7 @@ export class UsersListComponent implements OnInit {
 									);
 									this.usersList = res;
 								});
-							this.loading = false;
+							this.isLoading = false;
 						},
 					);
 				}
@@ -237,6 +231,19 @@ export class UsersListComponent implements OnInit {
 					};
 				});
 			});
+		}
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
+	}
+
+	openUserModal(user?: User): void {
+		const modalReference = this.modalService.open(UserModalComponent);
+		if (user) {
+			modalReference.componentInstance.userId = user._id;
 		}
 	}
 }

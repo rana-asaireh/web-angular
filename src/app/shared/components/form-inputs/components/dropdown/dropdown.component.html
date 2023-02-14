@@ -6,7 +6,7 @@
 		<ng-select
 			#select
 			[class.d-block]="input.options?.length || isLoaderHidden"
-			class="select-input w-100 d-none"
+			class="select-input w-100 h-100 d-none"
 			bindLabel="name"
 			[ngClass]="['select-input-' + size, input.config?.isFlat ? 'is-flat' : '']"
 			[multiple]="input?.config?.multiple"
