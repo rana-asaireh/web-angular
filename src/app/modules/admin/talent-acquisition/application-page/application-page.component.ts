@@ -14,6 +14,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -63,6 +64,7 @@ export class ApplicationPageComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		private paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -83,7 +85,8 @@ export class ApplicationPageComponent implements OnInit {
 				link:
 					'/agency/agency-details/' +
 					this.currentUserService.getUserData()?.user?._id +
-					'/shared-applications',
+					'/shared-applications?page=' +
+					(this.paginationService.getSelectedPage() || 1),
 			};
 		}
 	}
