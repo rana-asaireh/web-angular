@@ -1,3 +1,24 @@
-.color-input-container {
-	width: 50px;
+:host::ng-deep {
+	.color-input-container {
+		width: 62px;
+		height: 90px !important;
+		overflow: hidden;
+		border-radius: 10%;
+		display: inline-flex;
+		align-items: center;
+		position: relative;
+
+		& input[type='color'] {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			overflow: hidden;
+			border: none;
+			margin: 0;
+			padding: 0;
+			height: 109px !important;
+			width: 79px;
+		}
+	}
 }
