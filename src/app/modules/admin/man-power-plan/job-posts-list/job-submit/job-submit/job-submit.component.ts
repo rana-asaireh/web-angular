@@ -230,7 +230,11 @@ export class JobSubmitComponent implements OnInit {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
 				} else {
-					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+					if (this.isFullDetails) {
+						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+					} else {
+						this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+					}
 				}
 			}
 		}
