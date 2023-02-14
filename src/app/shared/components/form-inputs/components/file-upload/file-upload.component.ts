@@ -76,6 +76,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			...this.input.config,
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
+		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
 	}
 
 	truncate(str: string, num: number): string {

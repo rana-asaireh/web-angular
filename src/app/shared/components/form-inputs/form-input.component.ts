@@ -3,6 +3,7 @@ import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { formInputSize } from '@shared/models/form-input.model';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -25,7 +26,7 @@ export class FormInputComponent implements OnInit {
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() addTag = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
-	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() dropdownScrolled = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
@@ -57,6 +58,15 @@ export class FormInputComponent implements OnInit {
 			options: [],
 			config: {},
 		};
+	}
+
+	// to get input label specially radio input
+	getInputLabel(): string {
+		return this.input.controlType === CONTROLLER_TYPES.RADIO
+			? isNotNullable(this.input.label)
+				? this.input?.label
+				: this.input?.config?.mainRadioLabel
+			: this.input?.label;
 	}
 
 	isFormValid(): boolean {
@@ -128,6 +138,10 @@ export class FormInputComponent implements OnInit {
 
 	timePickerInputUpdated(event: any): void {
 		this.timePickerUpdated.emit(event);
+	}
+
+	dropdownScrolledToEndUpdated(event: any): void {
+		this.dropdownScrolledToEnd.emit(event);
 	}
 
 	ngOnInit(): void {}

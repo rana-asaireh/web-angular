@@ -5,7 +5,13 @@
 >
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup" class="mb-5">
-			<hyr-form-input [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input
+				*ngIf="tags"
+				(dropDownSearch)="autoTagsSearch($event)"
+				[controlName]="'tags'"
+				[input]="tags"
+				[form]="formGroup"
+			></hyr-form-input>
 		</form>
 	</ng-template>
 </hyr-modal-wrapper>

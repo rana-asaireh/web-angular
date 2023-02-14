@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { JobSeeker } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -16,6 +16,7 @@ export class CandidateHistoryModalComponent implements OnInit {
 	) {}
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() jobSeekerData!: JobSeeker;
+	@Input() applicant!: Applicant;
 	candidateHistoryList = [];
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.candidate_history',

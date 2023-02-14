@@ -6,11 +6,20 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
-	constructor(private toastService: ToastService, private domSanitizer: DomSanitizer, private injector: Injector) {
+	constructor(
+		private toastService: ToastService,
+		private domSanitizer: DomSanitizer,
+		private injector: Injector,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
+	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
 		});
@@ -25,21 +34,45 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				// to handle when user session is interrupted
+				if (error?.error?.message === 'session_interrupted') {
+					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
+					this.router.navigate(['auth'], {
+						relativeTo: this.activatedRoute,
+						queryParams: { ['isSessionInterrupted']: true },
+					});
+				}
 				// if TokenExpiredError, do not show error, refresh token will happen
-				if (error.status !== 401 && !suppressErrors) {
-					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
+				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {
+					let errorMessage = error?.error?.message || '';
+					if (errorMessage) {
+						errorMessage =
+							this.translateService?.instant(
+								this.hasTranslation('validation.' + error?.error?.message)
+									? 'validation.' + error?.error?.message
+									: error?.error?.message,
+							) || '';
+					}
+
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
-							if (index <= 1) {
-								errorMessage += this.translateService?.instant(
-									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
-									{ value: er?.value },
-								);
+							if (index <= 2) {
+								errorMessage +=
+									'<br>' +
+									(index + 1) +
+									'. ' +
+									this.translateService?.instant(
+										this.hasTranslation('validation.' + er?.msg)
+											? 'validation.' + er?.msg
+											: er?.msg,
+										{ value: er?.value },
+									);
 							}
 							return;
 						});
 					}
+
 					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 					if (!translatedErrorMessage.includes('validation.')) {

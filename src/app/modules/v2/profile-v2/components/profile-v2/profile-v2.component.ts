@@ -128,7 +128,7 @@ export class ProfileV2Component implements OnInit {
 		},
 		actions: {
 			downloadFile: (fileKey: string) =>
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey),
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))),
 		},
 	};
 

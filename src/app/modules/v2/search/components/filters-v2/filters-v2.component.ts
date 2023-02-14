@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -18,6 +18,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 export class FiltersV2Component implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
@@ -92,5 +93,9 @@ export class FiltersV2Component implements OnInit {
 
 	setLatestActiveFilter(filterKey: string): void {
 		this.filtersV2Service.latestActiveFilter = filterKey;
+	}
+
+	dropdownScrolledToEndUpdated($event: any): void {
+		this.dropdownScrolledToEnd.emit($event);
 	}
 }

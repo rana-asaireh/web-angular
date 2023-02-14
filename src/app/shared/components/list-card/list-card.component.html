@@ -34,13 +34,8 @@
 				*ngIf="canRestore && deleted"
 				(clicked)="delete.emit(id || label)"
 			></hyr-button>
-			<button
-				*ngIf="canDownload"
-				(click)="download.emit(id || label)"
-				class="btn btn-restore p-0 bg-white primary-border"
-			>
-				<span class="p-2 material-icons fs-16">download</span>
-			</button>
+			<hyr-button *ngIf="canDownload" (clicked)="download.emit(id || label)" icon="ri-download-fill">
+			</hyr-button>
 			<span class="material-icons mx-1 cursor-move" *ngIf="canReorder"> drag_indicator </span>
 		</div>
 	</div>

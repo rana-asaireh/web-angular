@@ -1,20 +1,3 @@
-<label
-	class="mb-2"
-	*ngIf="input?.config?.mainRadioLabel && (input?.config?.translationsPrefix || !input?.config?.hideTopLabel)"
->
-	<span *ngIf="input?.config?.translationsPrefix">
-		{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
-	</span>
-	<span *ngIf="!input?.config?.translationsPrefix && !input?.config?.hideTopLabel">
-		{{ input?.config?.mainRadioLabel | translate }}
-	</span>
-	<span
-		*ngIf="input?.validation?.required"
-		[ngbTooltip]="'validation.is_required' | translate"
-		class="text-danger fs-11"
-		>*</span
-	>
-</label>
 <div
 	class="d-flex"
 	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"

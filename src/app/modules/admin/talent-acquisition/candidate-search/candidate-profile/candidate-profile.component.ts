@@ -103,7 +103,15 @@ export class CandidateProfileComponent implements OnInit {
 		});
 	}
 
-	addTags(event: any): void {
+	addTags(event: { tags: (string | { label: string })[] }): void {
+		if (event.tags.length) {
+			event.tags = event.tags.map(tag => {
+				if (typeof tag === 'string') {
+					return { label: tag };
+				}
+				return tag;
+			});
+		}
 		const tags = this.tagsService.concatenateTags(event, this.profile);
 		this.profile.tags = [...tags];
 		this.submitTags(tags, this.profile._id);
@@ -115,6 +123,7 @@ export class CandidateProfileComponent implements OnInit {
 				classname: 'bg-success text-light',
 			});
 			this.closeModal();
+			this.loadCandidateData(this.profile._id);
 		});
 	}
 

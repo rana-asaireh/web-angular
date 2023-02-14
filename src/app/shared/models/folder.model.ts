@@ -8,8 +8,8 @@ export interface Folder {
 	updated_at: string;
 	__v: number;
 	created_by: { at: string; first_name: string; last_name: string; full_name: string };
-	deleted: boolean;
 	updated_by: { at: string; first_name: string; last_name: string; full_name: string };
+	deleted?: boolean;
 }
 
 export interface FoldersList extends PaginatedResponse {

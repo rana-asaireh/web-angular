@@ -35,7 +35,11 @@
 							</button>
 						</ng-template>
 						<ng-template ngbPanelContent>
-							<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
+							<hyr-filters-v2
+								[searchData]="section"
+								[formGroup]="formGroup"
+								(dropdownScrolledToEnd)="dropdownScrolledToEnd(section)"
+							></hyr-filters-v2>
 							<p
 								*ngIf="
 									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&

@@ -165,7 +165,8 @@ export class GeneralInfoModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.profile_picture.answer = [this.profile?.profile_picture];
 		this.profile_video.answer = [this.profile?.profile_video];
-		this.cv.answer = this.profile?.cvs.find((cv: any) => cv.default === true)?.file;
+		this.cv.answer =
+			this.profile?.cvs.find((cv: any) => cv.default === true)?.file || this.profile?.cvs?.slice(-1)[0]?.file;
 		this.current_country_of_residence.answer = [this.profile?.current_country_of_residence?._id || ''];
 		this.current_city_of_residence.answer = [this.profile?.current_city_of_residence?._id || ''];
 		this.first_name.answer = [this.profile?.first_name || ''];

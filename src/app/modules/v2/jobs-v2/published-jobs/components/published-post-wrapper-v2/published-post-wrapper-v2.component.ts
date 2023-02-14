@@ -28,9 +28,10 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	params = [];
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsPublishedSchema = jobsPublishedSchema;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
+	jobsPublishedSchema = [...jobsPublishedSchema];
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -73,7 +74,6 @@ export class PublishedPostWrapperV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
-				scrollTo();
 			});
 	}
 
@@ -87,6 +87,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	deleteJobPostItem(jobPostId: string): void {
