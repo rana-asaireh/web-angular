@@ -12,6 +12,7 @@
 				[filter]="searchQuery?.status || 'Active'"
 				[extraFilters]="extraFilters"
 				(extraFilterSearch)="orgStructureSearch($event)"
+				[useEvent]="true"
 			></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"

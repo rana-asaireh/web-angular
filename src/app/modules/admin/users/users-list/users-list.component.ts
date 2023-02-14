@@ -272,6 +272,7 @@ export class UsersListComponent implements OnInit {
 			...this.searchQuery,
 			...eventParam,
 			query: $event?.query,
+			filter: $event?.filter,
 		};
 		Object.keys(this.searchQuery).forEach(param => {
 			if (!isNotNullable(this.searchQuery[param])) {
