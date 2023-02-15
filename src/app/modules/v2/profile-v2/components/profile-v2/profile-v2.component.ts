@@ -6,6 +6,7 @@ import { apiPaths } from '@shared/api-paths';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { COMPOSITE } from '@shared/constants/general';
+import { Admin } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -29,10 +30,10 @@ import { schema } from '@v2/profile-v2/schemas/schema';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
-import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
-import { ProfileInfoModalComponent } from './profile-info-modal/profile-info-modal.component';
-
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
+import { ProfileSubmitModalComponent } from './profile-submit-modal/profile-submit-modal.component';
+import { Translation } from '@shared/models/translations.model';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -45,33 +46,39 @@ export class ProfileV2Component implements OnInit {
 	applicantObject!: Applicant;
 	isLoading = false;
 	canEdit = false;
+	canShowInternalDatabaseSection = false;
 	schema = schema;
 	editModal?: NgbModalRef;
+	activeSectionIndex?: number = undefined;
 	allFieldsArray: any[] = [];
 	schemaUtils = {
 		apiCalls: {
-			professionalInformation: (data: any) =>
-				this.apiCallFunctionTemplate('submitProfessionalInformation', 'professional_information', data),
-			personalInformation: (data: any) =>
-				this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information', data),
-			workExperiences: (data: any) =>
-				this.apiCallFunctionTemplate('submitWorkExperiences', 'work_experiences', data),
-			education: (data: any) => this.apiCallFunctionTemplate('submitEducation', 'education', data),
-			certificates: (data: any) => this.apiCallFunctionTemplate('submitCertificates', 'certificates', data),
-			tags: (data: { tags: any }) => {
+			professionalInformation: (data: { [key: string]: string }, index: number) =>
+				this.apiCallFunctionTemplate('submitProfessionalInformation', 'professional_information', data, index),
+			personalInformation: (data: { [key: string]: string }, index: number) =>
+				this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information', data, index),
+			workExperiences: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
+				this.apiCallFunctionTemplate('submitWorkExperiences', 'work_experiences', data, index),
+			education: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
+				this.apiCallFunctionTemplate('submitEducation', 'education', data, index),
+			certificates: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
+				this.apiCallFunctionTemplate('submitCertificates', 'certificates', data, index),
+			tags: (data: { tags: any }, index: number) => {
 				const formattedTags: { tags: { name: string }[] } = { tags: [] };
 				formattedTags.tags = data.tags?.map((tag: Tag) => {
 					return { name: tag?.name || tag };
 				});
-				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags);
+				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
 			},
-			summary: (data: any) => this.apiCallFunctionTemplate('submitSummary', 'other_information', data),
-			customSection: (data: any) => this.apiCallFunctionTemplate('updateCustomField', 'other_information', data),
+			summary: (data: { [key: string]: string }, index: number) =>
+				this.apiCallFunctionTemplate('submitSummary', 'other_information', data, index),
+			customSection: (data: { [key: string]: string }, index: number) =>
+				this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
 		},
 		pipe: {
 			age: (data: string) => this.agePipe.transform(data),
 			date: (data: Date) => (data ? this.localizedDate.transform(data, 'mediumDate') : 'others.not_found'),
-			language: (langs: [any]) => {
+			language: (langs: [string | { language: unknown; level: string }]) => {
 				let text = '';
 				langs?.forEach((lang: any, index: number) => {
 					text +=
@@ -84,7 +91,7 @@ export class ProfileV2Component implements OnInit {
 				});
 				return text || 'others.not_found';
 			},
-			text: (data: any) => {
+			text: (data: { translations: Translation; name: string }) => {
 				return (
 					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
 					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
@@ -121,13 +128,13 @@ export class ProfileV2Component implements OnInit {
 		},
 		actions: {
 			downloadFile: (fileKey: string) =>
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey),
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))),
 		},
 	};
 
 	applicationId?: string;
 	action?: string;
-	approver?: any;
+	approver?: Admin;
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
@@ -207,6 +214,7 @@ export class ProfileV2Component implements OnInit {
 				this.getRegistrationFormDetails(result.registration_form._id);
 			}
 			this.applicantObject = this.generateApplicantObject(this.profile);
+			this.canShowInternalDatabaseSection = !!this.websiteSettings.internal_database;
 		});
 	}
 
@@ -328,21 +336,29 @@ export class ProfileV2Component implements OnInit {
 				});
 		}
 	}
-	showToastMessage(sectionName: string) {
+	showToastMessage(sectionName: string): void {
 		this.toastService.show('job_seeker.' + sectionName + '_update_success', {
 			classname: 'bg-success text-light',
 		});
 	}
-	openEditModal($event: { schema: Schema }): void {
-		this.editModal = this.modalService.open(ProfileInfoModalComponent, { size: 'xl' });
+	openEditModal($event: { schema: Schema; index: number }): void {
+		this.editModal = this.modalService.open(ProfileSubmitModalComponent, { size: 'xl' });
 		this.editModal.componentInstance.schema = $event.schema;
 		this.editModal.componentInstance.fields = JSON.parse(JSON.stringify(this.profile));
 		this.editModal.componentInstance.websiteSettings = this.websiteSettings;
 		this.editModal.componentInstance.schemaUtils = this.schemaUtils.apiCalls;
 		this.editModal.componentInstance.isLoading = this.isLoading;
+		this.editModal.componentInstance.submitButtonClicked.subscribe(
+			(result: {
+				formattedResponse: { [key: string]: { [key: string]: string }[] } | { [key: string]: string };
+				apiCallKey: string;
+			}) => {
+				this.schemaUtils?.apiCalls?.[result?.apiCallKey](result?.formattedResponse, $event.index);
+			},
+		);
 	}
 
-	apiCallFunctionTemplate(apiName: string, messageName: string, data: any) {
+	apiCallFunctionTemplate(apiName: string, messageName: string, data: unknown, index: number): void {
 		this.profileService?.[apiName](data).subscribe(
 			() => {
 				this.showToastMessage(messageName);
@@ -352,6 +368,7 @@ export class ProfileV2Component implements OnInit {
 				if (this.editModal) {
 					this.editModal.componentInstance.isLoading = this.isLoading;
 				}
+				this.activeSectionIndex = index;
 			},
 			() => {
 				this.isLoading = false;

@@ -14,9 +14,6 @@ export class ApplicationDocumentsListComponent {
 	formatDate = formatDate;
 
 	downloadFile(document: ApplicantDocument): void {
-		downloadFileUsingUrl(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)),
-			document.file,
-		);
+		downloadFileUsingUrl(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)));
 	}
 }

@@ -80,20 +80,11 @@ body {
 	opacity: 0.4;
 }
 
-hyr-admin-layout {
-	.page-body-content {
-		background-color: $body;
-	}
-}
+hyr-admin-layout,
+hyr-public-pages-layout,
 hyr-job-seeker-layout {
 	.page-body-content {
 		background-color: $body;
-	}
-}
-hyr-public-pages-layout {
-	.page-content {
-		min-height: 100vh !important;
-		background-color: $body !important;
 	}
 }
 .paragraph-container > * {

@@ -10,6 +10,7 @@ import { environment } from 'src/environments/environment';
 export class FileUploadAdapter extends FilePickerAdapter {
 	uploadProgress = 0;
 	public persist = false;
+	public publicActionId = '';
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
 		super();
 	}
@@ -24,7 +25,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 			form.append('persist', String(this.persist));
 
 			if (this.currentUserService.isCurrentUserLoggedIn()) {
-				return this.sendRequest(form);
+				return this.sendRequest(form, this.publicActionId);
 			} else {
 				return new Observable(subscribe => {
 					grecaptcha.enterprise.ready(() => {
@@ -32,7 +33,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 							.execute(environment.recaptchaSiteKey, { action: 'UPLOAD_FILE' })
 							.then((token: any) => {
 								form.append('token', token);
-								this.sendRequest(form).subscribe(
+								this.sendRequest(form, this.publicActionId).subscribe(
 									response => {
 										subscribe.next(response);
 									},
@@ -54,8 +55,11 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		}
 	}
 
-	sendRequest(form: FormData): Observable<any> {
-		const api = apiPaths.files.upload;
+	sendRequest(form: FormData, action?: string): Observable<any> {
+		let api = apiPaths.files.upload;
+		if (action) {
+			api += `?action=${action}`;
+		}
 		const req = new HttpRequest('POST', api, form, { reportProgress: true });
 		return this.http.request(req).pipe(
 			map((res: any): any => {

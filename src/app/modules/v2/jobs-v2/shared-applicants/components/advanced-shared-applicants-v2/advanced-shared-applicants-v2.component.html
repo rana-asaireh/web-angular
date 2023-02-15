@@ -19,6 +19,10 @@
 					(resetSearch)="reset($event)"
 					[websiteSettings]="websiteSettings"
 				></hyr-search-schema-builder>
+				<div class="d-flex justify-content-end mb-1">
+					<hyr-dynamic-input-painter [inputData]="sortInput" (checkboxUpdated)="addSortToUrl($event)">
+					</hyr-dynamic-input-painter>
+				</div>
 			</ng-template>
 		</hyr-offcanvas-wrapper>
 		<hyr-applicant-card

@@ -20,3 +20,5 @@ export interface OfferLetters {
 	totalDocs: number;
 	limit: number;
 }
+
+export type OfferLettersType = 'OFFER_LETTER' | 'ROUTING_DOCS';

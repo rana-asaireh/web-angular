@@ -165,7 +165,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	initializeUploadLogo(patchValue: boolean = false): void {
 		this.logoUpload = {
 			key: 'logo',
-			label: '',
+			label: 'settings.theme.logo',
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 			config: {
 				accept: 'image/*',

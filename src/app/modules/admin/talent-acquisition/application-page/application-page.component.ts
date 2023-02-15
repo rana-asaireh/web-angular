@@ -9,7 +9,7 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 
@@ -155,7 +155,15 @@ export class ApplicationPageComponent implements OnInit {
 		}
 	}
 
-	addTags(event: any): void {
+	addTags(event: { tags: (string | { label: string })[] }): void {
+		if (event.tags.length) {
+			event.tags = event.tags.map(tag => {
+				if (typeof tag === 'string') {
+					return { label: tag };
+				}
+				return tag;
+			});
+		}
 		const tags = this.tagsService.concatenateTags(event, this.profile);
 		this.submitTags(tags, this.profile._id);
 	}

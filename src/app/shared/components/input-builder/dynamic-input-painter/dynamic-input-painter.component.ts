@@ -51,6 +51,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -159,7 +160,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isDisabled: this.disabled,
 						mainRadioLabel: this.inputData.label,
-						hideTopLabel: true,
+						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
 							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
 								? 'flex-row'
@@ -201,18 +202,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				if (this.inputData?.answer) {
-					console.log(this.inputData);
-					console.log(this.inputData.answer);
-					if (Array.isArray(this.inputData.answer)) {
-						this.inputData?.answer?.forEach(optionAnswer => {
-							const selectedOption = this.inputData?.options?.find(
-								option => option.option === optionAnswer,
-							);
-							if (selectedOption?.with_comment) {
-								this.selectedWithCommentOptions.push(optionAnswer);
-							}
-						});
-					}
+					this.inputData?.answer?.forEach(optionAnswer => {
+						const selectedOption = this.inputData?.options?.find(option => option.option === optionAnswer);
+						if (selectedOption?.with_comment) {
+							this.selectedWithCommentOptions.push(optionAnswer);
+						}
+					});
 				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:

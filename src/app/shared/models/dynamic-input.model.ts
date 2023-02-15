@@ -96,6 +96,7 @@ export interface DynamicInputConfigs {
 	canClearAll?: boolean;
 	isDisabled?: boolean;
 	isTagMenu?: boolean;
+	publicActionId?: string;
 }
 
 export interface Validations {
@@ -155,4 +156,6 @@ export interface SchemaConfig {
 	affectedFiltersToReset?: string[];
 	min?: number;
 	max?: number;
+	scrollToEndEnabled?: boolean;
+	currentPage?: number;
 }

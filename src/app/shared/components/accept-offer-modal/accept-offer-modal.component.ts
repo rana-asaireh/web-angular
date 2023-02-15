@@ -28,6 +28,7 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() isSignatureRequired = false;
 	@Input() isApproveReasonRequired = false;
 	@Input() allowedJoiningDates?: number[];
+	@Input() publicActionId!: string;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 
@@ -62,18 +63,7 @@ export class AcceptOfferModalComponent implements OnInit {
 			},
 		},
 	};
-	signatureImage: DynamicInput = {
-		key: 'signature_image',
-		placeholder: 'talent_acquisition.signature_image',
-		label: 'talent_acquisition.signature_image',
-		config: {
-			hideTopLabel: true,
-			accept: 'image/*',
-			extensions: IMAGE_EXTENSIONS,
-			showPreviewContainer: true,
-		},
-		type: INPUT_BUILDER_TYPES.UPLOAD,
-	};
+	signatureImage!: DynamicInput;
 
 	ngOnInit(): void {
 		this.modalSchema = {
@@ -81,7 +71,24 @@ export class AcceptOfferModalComponent implements OnInit {
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
 		};
+		this.initForm();
 		this.checkIfReasonRequired();
+	}
+
+	initForm(): void {
+		this.signatureImage = {
+			key: 'signature_image',
+			placeholder: 'talent_acquisition.signature_image',
+			label: 'talent_acquisition.signature_image',
+			config: {
+				hideTopLabel: true,
+				accept: 'image/*',
+				extensions: IMAGE_EXTENSIONS,
+				showPreviewContainer: true,
+				publicActionId: this.publicActionId,
+			},
+			type: INPUT_BUILDER_TYPES.UPLOAD,
+		};
 	}
 
 	checkIfReasonRequired(): void {

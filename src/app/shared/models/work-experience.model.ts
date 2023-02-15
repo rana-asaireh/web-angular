@@ -11,5 +11,5 @@ export interface WorkExperience {
 	city: City;
 	start_date: Date;
 	end_date: Date;
-	roles_and_responsibilities: string;
+	roles_and_responsibilities: string[];
 }

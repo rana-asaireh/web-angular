@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -23,7 +23,6 @@ import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
@@ -35,7 +34,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	templateUrl: './stages-v2.component.html',
 	styleUrls: ['./stages-v2.component.scss'],
 })
-export class StagesV2Component implements OnInit {
+export class StagesV2Component implements OnInit, OnDestroy {
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -146,7 +145,6 @@ export class StagesV2Component implements OnInit {
 				this.paginationService.pagination.page,
 				this.urlParams,
 			);
-			scrollTo();
 		});
 	}
 
@@ -283,6 +281,7 @@ export class StagesV2Component implements OnInit {
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	cvUploaded(formData: any): void {
@@ -399,9 +398,12 @@ export class StagesV2Component implements OnInit {
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
-				classname: 'bg-success text-light',
-			});
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
 			// refresh the stages
 			this.getJobDetails(this.jobId);
 			this.formGroup.patchValue({
@@ -592,5 +594,9 @@ export class StagesV2Component implements OnInit {
 			});
 			this.reset();
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.modalService.dismissAll();
 	}
 }

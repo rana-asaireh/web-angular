@@ -26,6 +26,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLoading = false;
 	@Input() isAgency = true;
+	@Input() emailDisabled = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});

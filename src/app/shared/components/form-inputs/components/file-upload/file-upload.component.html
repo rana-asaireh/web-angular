@@ -1,12 +1,14 @@
 <div
 	class="position-relative file-upload-component"
-	[ngClass]="input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100'"
 	[id]="input.key"
-	[ngClass]="[input.config?.multiple ? 'multi' : 'single']"
+	[ngClass]="[
+		input.config?.multiple ? 'multi' : 'single',
+		input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100'
+	]"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
+	<div class="row flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
@@ -24,7 +26,7 @@
 			class="uploader-wrapper d-flex m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="
 				input.config?.showPreviewContainer &&
-				input.config?.fileUploadType !== 'drag' &&
+				!['drag', 'with-button'].includes(input.config?.fileUploadType) &&
 				(input.config?.fileUploadType !== undefined ? true : false)
 			"
 			[ngClass]="input.config?.fileUploadType ? input.config?.fileUploadType : 'drag'"
@@ -33,29 +35,52 @@
 			[cropperOptions]="cropperOptions"
 		>
 			<!--Custom template -->
-			<div class="dropzoneTemplate d-flex align-items-center" id="dropzoneTemplate">
-				<ng-container
-					*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
-					[ngTemplateOutlet]="dragDropTemplate"
-				>
-				</ng-container>
-				<ng-container
-					*ngIf="
-						(!input.config?.multiple && input.config?.fileUploadType === 'with-button') ||
-						(input.config?.fileUploadType === 'with-hovered-buttons' && !uploader!.files.length)
-					"
-					[ngTemplateOutlet]="withButtonTemplate"
-				>
-				</ng-container>
-				<hyr-button
+			<div
+				class="dropzoneTemplate"
+				id="dropzoneTemplate"
+				[ngClass]="
+					input.config?.fileUploadType === 'with-button' && !uploader.files?.length
+						? 'with-buttons-container rounded-lg py-2'
+						: 'justify-content-center'
+				"
+			>
+				<div
+					class="my-4 pl-4"
 					*ngIf="
 						!input.config?.multiple &&
-						input.config?.fileUploadType === 'with-button' &&
+						(input.config?.fileUploadType === 'with-button' ||
+							input.config?.fileUploadType === 'with-hovered-buttons') &&
 						!uploader!.files.length
 					"
-					type="btn-secondary"
-					label="Upload Photo"
-				></hyr-button>
+				>
+					<h5 class="font-weight-bold">{{ input.label | translate }}</h5>
+					<span *ngIf="input?.subLabel" class="text-color">{{ input.subLabel! | translate }}</span>
+				</div>
+				<div class="d-flex flex-wrap align-items-center mb-4">
+					<ng-container
+						*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
+						[ngTemplateOutlet]="dragDropTemplate"
+					>
+					</ng-container>
+					<ng-container
+						*ngIf="
+							(!input.config?.multiple && input.config?.fileUploadType === 'with-button') ||
+							(input.config?.fileUploadType === 'with-hovered-buttons' && !uploader!.files.length)
+						"
+						[ngTemplateOutlet]="withButtonTemplate"
+					>
+					</ng-container>
+					<hyr-button
+						*ngIf="
+							!input.config?.multiple &&
+							input.config?.fileUploadType === 'with-button' &&
+							!uploader!.files.length
+						"
+						type="btn-secondary"
+						[label]="'others.upload' | translate"
+						class="ml-4 mt-2"
+					></hyr-button>
+				</div>
 			</div>
 		</ngx-awesome-uploader>
 	</div>
@@ -194,11 +219,33 @@
 			!input.config?.disableDeleteButton &&
 			!input.config?.disabled
 		"
-		class="upload-buttons position-absolute d-flex flex-column justify-content-between w-100"
+		[ngClass]="uploader.uploadType === 'single' ? 'w-100' : 'drag-preview'"
+		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-center rounded-lg px-4"
 	>
-		<hyr-button (clicked)="showUploadFileDialog()" type="btn-secondary" [label]="'others.change_photo' | translate">
-		</hyr-button>
-		<span class="remove-photo mt-2 fs-14" (click)="removeFiles()"> {{ 'others.remove_photo' | translate }} </span>
+		<div class="with-buttons-title position-relative my-3">
+			<h5 class="font-weight-bold">{{ input.label | translate }}</h5>
+			<span class="text-color" *ngIf="input?.subLabel">{{ input!.subLabel! | translate }}</span>
+		</div>
+		<ng-container *ngFor="let fileItem of uploader.files">
+			<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+				<img
+					*ngIf="uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image')"
+					[src]="sanitizeURL(fileItem.file)"
+					class="p-4 rounded-lg border with-button-image-container"
+				/>
+				<div class="d-flex flex-column">
+					<hyr-button
+						(clicked)="showUploadFileDialog()"
+						type="btn-secondary"
+						[label]="'others.change_photo' | translate"
+					>
+					</hyr-button>
+					<span class="remove-photo mt-2 fs-14" (click)="removeFiles()">
+						{{ 'others.remove_photo' | translate }}
+					</span>
+				</div>
+			</div>
+		</ng-container>
 	</div>
 </div>
 
@@ -237,12 +284,12 @@
 <!-- for buttons template -->
 <ng-template #withButtonTemplate>
 	<div
-		class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border"
-		*ngIf="!uploader!.files.length && !input.config?.multiple && input.config?.fileUploadType !== 'drag'"
+		class="d-flex flex-column justify-content-center align-items-center ml-4"
+		*ngIf="!uploader.files?.length && !input.config?.multiple && input.config?.fileUploadType !== 'drag'"
 		[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 		[ngStyle]="{ background: input.config?.bg }"
 	>
-		<div class="with-button border d-flex flex-column align-items-center justify-content-center">
+		<div class="rounded-lg p-5 border d-flex flex-column align-items-center justify-content-center">
 			<i class="ri-image-line fs-30 file-upload"></i>
 			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image">{{
 				'others.upload' | translate

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
-import { ProfileInfoModalComponent } from '@v2/profile-v2/components/profile-v2/profile-info-modal/profile-info-modal.component';
+import { ProfileSubmitModalComponent } from './components/profile-v2/profile-submit-modal/profile-submit-modal.component';
 import { ProfileSchemaBuilderComponent } from '@v2/profile-v2/components/profile-v2/profile-schema-builder/profile-schema-builder.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
@@ -13,17 +13,32 @@ import { UserTagComponent } from './components/profile-v2/user-tag/user-tag.comp
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { GeneralInfoModalComponent } from './components/profile-v2/profile-general-info/general-info-modal/general-info-modal.component';
+import { InternalDatabaseSectionComponent } from './components/profile-v2/internal-database-section/internal-database-section.component';
+import { InternalDatabaseItemComponent } from './components/profile-v2/internal-database-section/internal-database-item/internal-database-item.component';
+import { SkillsLanguagesFormModalComponent } from './components/profile-v2/skills-languages-form/skills-languages-form-modal/skills-languages-form-modal.component';
+import { SkillsLanguagesFormComponent } from './components/profile-v2/skills-languages-form/skills-languages-form.component';
+import { SkillsLanguagesFormItemComponent } from './components/profile-v2/skills-languages-form/skills-languages-form-item/skills-languages-form-item.component';
+import { SocialMediaFormComponent } from './social-media-form/social-media-form.component';
+import { SkillsFormComponent } from './components/profile-v2/skills-languages-form/skills-form/skills-form.component';
 
 const declarations = [
 	ProfileV2Component,
-	ProfileInfoModalComponent,
+	ProfileSubmitModalComponent,
 	ProfileSchemaBuilderComponent,
 	ProfileGeneralInfoComponent,
 	UserTagComponent,
+	GeneralInfoModalComponent,
+	InternalDatabaseSectionComponent,
+	InternalDatabaseItemComponent,
+	SkillsLanguagesFormModalComponent,
+	SkillsLanguagesFormComponent,
+	SkillsLanguagesFormItemComponent,
+	SocialMediaFormComponent,
+	SkillsFormComponent,
 ];
 
 @NgModule({
-	declarations: [...declarations, GeneralInfoModalComponent],
+	declarations: [...declarations],
 	imports: [
 		CommonModule,
 		FormsModule,

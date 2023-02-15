@@ -207,7 +207,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = ''): any {
 		const loadData = {
 			orgStructure: () => {
-				return this.orgStructureService.getAll({ name }).subscribe(data => {
+				const param = { name, page: 1 };
+				if (filterInput.schemaConfig?.scrollToEndEnabled) {
+					param.page = filterInput.schemaConfig?.currentPage || 1;
+				}
+				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
+					const filterOptions = filterInput.options;
 					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
 						return {
 							_id: orgStructure._id,
@@ -215,6 +220,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							option: orgStructure.name,
 						};
 					});
+					if (data.hasNextPage && filterInput?.schemaConfig?.scrollToEndEnabled) {
+						filterInput.schemaConfig.currentPage = data.nextPage;
+						if (filterOptions?.length) {
+							filterInput.options.push(...filterOptions);
+						}
+					}
 					filterInput.keyReference = Math.random();
 				});
 			},
@@ -289,5 +300,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (filterAnswer) {
 			this.defaultGradingSystem = filterAnswer[0];
 		}
+	}
+
+	dropdownScrolledToEnd(filterInput: DynamicInput): void {
+		this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
 	}
 }

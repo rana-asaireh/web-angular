@@ -2,13 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { JobSeeker } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Profile } from '@shared/models/profile.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ProfileService } from 'src/app/modules/job-seeker/profile/services/profile.service';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
 
 @Component({
 	selector: 'hyr-general-info-modal',
@@ -26,19 +27,6 @@ export class GeneralInfoModalComponent implements OnInit {
 		private modal: NgbActiveModal,
 	) {}
 
-	ngOnInit(): void {
-		this.profile_picture.answer = [this.profile?.profile_picture];
-		this.profile_video.answer = [this.profile?.profile_video];
-		this.cv.answer = this.profile?.cvs.find((cv: any) => cv.default === true)?.file;
-		this.current_country_of_residence.answer = [this.profile?.current_country_of_residence?._id || ''];
-		this.current_city_of_residence.answer = [this.profile?.current_city_of_residence?._id || ''];
-		this.first_name.answer = [this.profile?.first_name || ''];
-		this.middle_name.answer = [this.profile?.middle_name || ''];
-		this.last_name.answer = [this.profile?.last_name || ''];
-		this.email.answer = [this.profile?.email || ''];
-		this.mobile_number.answer = [this.profile?.mobile_number || ''];
-		this.employee_id.answer = [this.profile?.employee_id || ''];
-	}
 	formGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		submitLabel: 'others.save_changes',
@@ -174,45 +162,58 @@ export class GeneralInfoModalComponent implements OnInit {
 		},
 	};
 
+	ngOnInit(): void {
+		this.profile_picture.answer = [this.profile?.profile_picture];
+		this.profile_video.answer = [this.profile?.profile_video];
+		this.cv.answer =
+			this.profile?.cvs.find((cv: any) => cv.default === true)?.file || this.profile?.cvs?.slice(-1)[0]?.file;
+		this.current_country_of_residence.answer = [this.profile?.current_country_of_residence?._id || ''];
+		this.current_city_of_residence.answer = [this.profile?.current_city_of_residence?._id || ''];
+		this.first_name.answer = [this.profile?.first_name || ''];
+		this.middle_name.answer = [this.profile?.middle_name || ''];
+		this.last_name.answer = [this.profile?.last_name || ''];
+		this.email.answer = [this.profile?.email || ''];
+		this.mobile_number.answer = [this.profile?.mobile_number || ''];
+		this.employee_id.answer = [this.profile?.employee_id || ''];
+	}
+
 	submit(): void {
-		if (this.formGroup) {
-			this.formGroup.markAllAsTouched();
-			if (this.formGroup.valid) {
-				this.isLoading = true;
-				const data = {
-					...this.formGroup.value,
-					mobile_number: this.formGroup.value.mobile_number,
-					cv: {
-						file: this.formGroup.value.cv,
-						default: true,
-					},
-				};
-				this.profileService.submitGeneralInformation(data).subscribe(
-					(updatedData: any) => {
-						const userData = this.currentUserService.getUserData();
-						this.localStorageService.setLocalStorageItem(
-							'user',
-							JSON.stringify({
-								token: userData.token,
-								user: {
-									...userData.user,
-									full_name: updatedData.full_name,
-									first_name: updatedData.first_name,
-									middle_name: updatedData.middle_name,
-									last_name: updatedData.last_name,
-									profile_picture: updatedData.profile_picture,
-								},
-							}),
-						);
-						this.currentUserService.setProfilePicture(updatedData.profile_picture);
-						this.toastService.show('job_seeker.general_information_update_success', {
-							classname: 'bg-success text-light',
-						});
-						this.modal.close(true);
-					},
-					() => (this.isLoading = false),
-				);
-			}
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			this.isLoading = true;
+			const data = {
+				...this.formGroup.value,
+				mobile_number: this.formGroup.value.mobile_number,
+				cv: {
+					file: this.formGroup.value.cv,
+					default: true,
+				},
+			};
+			this.profileService.submitGeneralInformation(data).subscribe(
+				(updatedData: JobSeeker) => {
+					const userData = this.currentUserService.getUserData();
+					this.localStorageService.setLocalStorageItem(
+						'user',
+						JSON.stringify({
+							token: userData.token,
+							user: {
+								...userData.user,
+								full_name: updatedData.full_name,
+								first_name: updatedData.first_name,
+								middle_name: updatedData.middle_name,
+								last_name: updatedData.last_name,
+								profile_picture: updatedData.profile_picture,
+							},
+						}),
+					);
+					this.currentUserService.setProfilePicture(updatedData.profile_picture);
+					this.toastService.show('job_seeker.general_information_update_success', {
+						classname: 'bg-success text-light',
+					});
+					this.modal.close(true);
+				},
+				() => (this.isLoading = false),
+			);
 		}
 	}
 }
