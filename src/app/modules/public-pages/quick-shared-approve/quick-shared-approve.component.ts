@@ -416,6 +416,7 @@ export class QuickSharedApproveComponent implements OnInit {
 
 				modal.result.then(
 					result => {
+						this.isAcceptButtondisabled = true;
 						if (result) {
 							this.acceptOfferForJobSeeker(result);
 						}
@@ -429,7 +430,6 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
-
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.openProfileActionModal(action).subscribe(() => {});
