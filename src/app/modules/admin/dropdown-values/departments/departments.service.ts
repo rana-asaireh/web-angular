@@ -13,8 +13,8 @@ export class DepartmentsService {
 	getDepartmentsList(options: FilterOptions, type: string): Observable<List> {
 		return this.http.get<List>(
 			`${apiPaths.admin.dropdownValues.departments.list.replace('{type}', type)}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
+			${options.name ? '&name=' + options.name : ''}
+			${options.status ? '&status=' + options.status : ''}`,
 		);
 	}
 

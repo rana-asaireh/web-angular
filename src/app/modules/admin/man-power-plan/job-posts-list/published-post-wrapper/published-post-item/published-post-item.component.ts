@@ -218,16 +218,13 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		};
 		this.talentAcquisitionService.exportApplications(params).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
 		});
 	}
 
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.id).subscribe((data: { file_key: string }) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-				data.file_key,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
 		});
 	}
 

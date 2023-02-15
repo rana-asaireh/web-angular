@@ -71,7 +71,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			.getAll({
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
-				name: encodeURIComponent(this.searchQuery.name) || '',
+				name: this.searchQuery.name || '',
 			})
 			.subscribe(
 				(forms: EvaluationForms) => {

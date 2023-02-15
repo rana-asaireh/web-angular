@@ -22,8 +22,8 @@ export class LocationsService {
 		return this.http
 			.get<LocationList>(
 				`${apiPaths.admin.dropdownValues.locations.list}?page=${options?.page || '1'}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			${options.status ? '&status=' + options.status : ''}
+			${options.name ? '&name=' + options.name : ''}`,
 			)
 			.pipe(
 				map((data: any) => {
