@@ -134,6 +134,20 @@ export class FiltersV2Service {
 		);
 	}
 
+	checkIfSelectedOptionIsDeleted(filter: DynamicInput, aggregation: Aggregations): { key: string; value?: string }[] {
+		const deletedOptions: { key: string; value?: string }[] = [];
+
+		filter?.answer?.map(selectedOption => {
+			aggregation.buckets.forEach((bucket: AggregationBucket) => {
+				if (selectedOption === bucket?.key && bucket.value.buckets[0]?.deleted === 'true') {
+					deletedOptions.push({ key: filter.key, value: selectedOption });
+				}
+			});
+		});
+
+		return deletedOptions;
+	}
+
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
 		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
@@ -302,5 +316,30 @@ export class FiltersV2Service {
 			queryArray[query.key] = query.value;
 		});
 		this.submitSearchBar(queryArray);
+	}
+
+	resetSelectedDeletedOptions(searchQuery: { key: string; value?: string }[], filterKey: string): void {
+		this.paginationService.pagination.page = 1;
+		const valuesToDelete = searchQuery.map(param => {
+			return param.value;
+		});
+		const params = this.route.snapshot.queryParams;
+		if (params[filterKey] && params[filterKey].some((param: string) => valuesToDelete.includes(param))) {
+			const newParams = {};
+			for (const key in params) {
+				if (key !== filterKey) {
+					newParams[key] = params[key];
+				} else {
+					const filteredValues = params[key].filter((val: string) => !valuesToDelete.includes(val));
+					if (filteredValues.length > 0) {
+						newParams[key] = filteredValues;
+					}
+				}
+			}
+			this.router.navigate([], {
+				relativeTo: this.route,
+				queryParams: newParams,
+			});
+		}
 	}
 }

@@ -99,7 +99,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
 				}
-				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
+				if (
+					filterInput.key !== this.filtersV2Service.latestActiveFilter &&
+					!filterInput?.filterConfig?.abilityToShowDeletedItems
+				) {
 					filterInput.isShowMore = false;
 					filterInput.keyReference = Math.random();
 				}
@@ -169,6 +172,20 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			if (schemaFilter.key === filter.key) {
 				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
+						if (
+							!isShowMoreClicked &&
+							section?.filterConfig?.abilityToShowDeletedItems &&
+							!section.isShowDeleted &&
+							section.key === this.filtersV2Service.latestActiveFilter
+						) {
+							this.filtersV2Service.resetSelectedDeletedOptions(
+								this.filtersV2Service.checkIfSelectedOptionIsDeleted(
+									filterSection,
+									this.searchData?.aggregations[filterSection.key],
+								),
+								filterSection.key,
+							);
+						}
 						if (section.isShowMore && !section.isShowDeleted) {
 							filterSection.options = filterSection.config?.cachedOptions;
 						} else if (section.isShowMore && section.isShowDeleted) {
