@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Notification } from '@shared/models/notification.model';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
+import { Notification, NotificationsList } from '@shared/models/notification.model';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { ModalComponent } from '../modal/modal.component';
 @Component({
@@ -12,20 +12,32 @@ import { ModalComponent } from '../modal/modal.component';
 export class NotificationPanelComponent implements OnInit {
 	@Input() isNotificationPanelShown = false;
 	@Output() showNotificationPanelClicked = new EventEmitter();
-	notifications: Notification[] = [];
 	offcanvasSchema: OffcanvasWrapper = { title: 'others.notification' };
+	notifications!: NotificationsList;
 
 	constructor(private notificationsService: NotificationsService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.loadNotifications();
-		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
-			this.notifications = notifications;
-		});
+		this.notificationsService.notificationsObservable$.subscribe(
+			(event: { notifications: NotificationsList; append: boolean }) => {
+				if (event.append) {
+					// Loading next page, Append result to the current docs
+					event.notifications.docs = [...this.notifications.docs, ...event.notifications.docs];
+				}
+				this.notifications = event.notifications;
+			},
+		);
 	}
 
 	loadNotifications(): void {
 		this.notificationsService.loadNotifications();
+	}
+
+	loadNextPage(): void {
+		if (this.notifications.hasNextPage) {
+			this.notificationsService.loadNotifications((this.notifications.page || 1) + 1);
+		}
 	}
 
 	showNotification(notification: Notification): void {
@@ -36,8 +48,16 @@ export class NotificationPanelComponent implements OnInit {
 		if (!notification.seen) {
 			this.notificationsService.markAsSeen(notification._id).subscribe(() => {
 				notification.seen = true;
-				this.notificationsService.notificationsObservable.next(this.notifications);
+				this.notifications.unseen_notifications--;
+				this.notificationsService.notificationsObservable.next({
+					notifications: this.notifications,
+					append: false,
+				});
 			});
 		}
+	}
+
+	onNotificationsScroll(): void {
+		this.loadNextPage();
 	}
 }

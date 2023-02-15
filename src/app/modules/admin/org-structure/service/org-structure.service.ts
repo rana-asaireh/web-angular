@@ -96,7 +96,6 @@ export class OrgStructureService {
 	}
 
 	getCurrentUserOrgStructures(params?: any): Observable<OrgStructureDocs> {
-		console.log(params);
 		return this.http.get<OrgStructureDocs>(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
 			map((data: OrgStructureDocs) => {
 				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
