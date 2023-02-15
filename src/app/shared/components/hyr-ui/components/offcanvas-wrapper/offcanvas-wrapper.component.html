@@ -16,7 +16,7 @@
 				></hyr-button>
 			</div>
 		</div>
-		<div class="p-4 overflow-auto h-100">
+		<div class="p-4 overflow-auto h-100" (scroll)="onCanvasScroll($event)">
 			<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 		</div>
 		<div *ngIf="isFooterShown" class="offcanvas-footer right-0 bg-light p-3" [ngClass]="size">
