@@ -146,6 +146,10 @@ export class JobPostImportModalComponent implements OnInit {
 						} else {
 							header = row;
 						}
+						this.bulkJobPosts = {
+							...this.bulkJobPosts,
+							config: { ...this.bulkJobPosts?.config, disabled: false },
+						};
 					});
 					if (rows.length) {
 						this.jobsList = rows;
