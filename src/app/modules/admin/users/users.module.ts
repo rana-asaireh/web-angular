@@ -12,6 +12,6 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 
 @NgModule({
 	declarations: [UsersComponent, UsersListComponent, UserModalComponent, UserItemComponent],
-	imports: [CommonModule, SearchV2Module, SharedModule, ReactiveFormsModule, UsersRoutingModule, NgbModule],
+	imports: [CommonModule, NgbModule, UsersRoutingModule, SharedModule, SearchV2Module, ReactiveFormsModule],
 })
 export class UsersModule {}

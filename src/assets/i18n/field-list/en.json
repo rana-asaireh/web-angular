@@ -263,6 +263,8 @@
         "base_salary_from":"Base Salary From",
         "base_salary_to":"Base Salary to",
         "language":"Language",
-        "level":"Level"
+        "level":"Level",
+        "user_role":"User Role",
+        "user_organization_structure":"User Organization Structure"
     }
 }

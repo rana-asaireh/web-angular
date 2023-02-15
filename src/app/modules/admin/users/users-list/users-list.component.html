@@ -1,16 +1,27 @@
 <div class="d-flex flex-column text-capitalize text-wrap text-left">
-	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[withDynamicFilter]="false"
+				[searchSchema]="usersSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+	>
 		<ng-template #item>
 			<div class="d-flex">
-				<hyr-shared-filters
-					class="mr-0 mr-sm-2"
-					(formSubmitted)="submitSearch($event)"
-					[isLoading]="searchLoading"
-					[form]="form"
-					[filter]="searchQuery?.status || 'Active'"
-					[extraFilters]="extraFilters"
-					(extraFilterSearch)="orgStructureSearch($event)"
-				></hyr-shared-filters>
 				<hyr-button
 					label="settings.admin.users.create_new"
 					icon="ri-add-circle-fill"
