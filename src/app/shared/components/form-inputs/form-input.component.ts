@@ -31,6 +31,7 @@ export class FormInputComponent implements OnInit {
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
 	@Output() uploadStarted = new EventEmitter<any>();
+	@Output() uploadFailed = new EventEmitter<void>();
 	@Output() phoneInputUpdate = new EventEmitter<any>();
 	@Output() phoneInputChange = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();

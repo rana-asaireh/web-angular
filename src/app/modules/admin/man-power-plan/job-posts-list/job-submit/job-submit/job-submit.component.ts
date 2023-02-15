@@ -61,6 +61,9 @@ export class JobSubmitComponent implements OnInit {
 	isPublish = false;
 	jobPost!: JobPostGETModel;
 
+	// This will store the number of in progress uploads (for extra fields)
+	inProgressFileUploads = 0;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -167,6 +170,12 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	submitJobForm(extraData?: { comment: string }): void {
+		if (this.inProgressFileUploads) {
+			this.toastService.show(this.translateService.instant('man_power_plan.you_have_file_upload_in_progress'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
