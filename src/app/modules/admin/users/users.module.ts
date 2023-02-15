@@ -8,9 +8,10 @@ import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { UsersRoutingModule } from './users-routing.module';
 import { UserItemComponent } from './users-item/users-item.component';
+import { SearchV2Module } from '@v2/search/search-v2.module';
 
 @NgModule({
 	declarations: [UsersComponent, UsersListComponent, UserModalComponent, UserItemComponent],
-	imports: [CommonModule, SharedModule, ReactiveFormsModule, UsersRoutingModule, NgbModule],
+	imports: [CommonModule, SearchV2Module, SharedModule, ReactiveFormsModule, UsersRoutingModule, NgbModule],
 })
 export class UsersModule {}

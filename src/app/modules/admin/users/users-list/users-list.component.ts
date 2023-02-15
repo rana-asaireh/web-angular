@@ -209,16 +209,6 @@ export class UsersListComponent implements OnInit {
 		this.loadUsers();
 	}
 
-	showFixedRoleDescription(role: Role): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.header = this.translateService.instant('settings.roles.description');
-		modal.componentInstance.body = role.translations?.[this.currentLang]?.description;
-		modal.result.then(
-			() => {},
-			() => {},
-		);
-	}
-
 	orgStructureSearch($event: any): void {
 		if ($event.input.key === 'org_structures') {
 			const term = $event.data.term || '';
