@@ -17,8 +17,6 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -75,7 +73,6 @@ export class UsersListComponent implements OnInit {
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
 		public paginationService: PaginationService,
-		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -89,9 +86,8 @@ export class UsersListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
-				status: queryParams?.filter,
-				name: queryParams?.query || '',
-				email: queryParams?.query || '',
+				...this.searchQuery,
+				...queryParams,
 			};
 			this.setExtraFiltersValues(queryParams);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -259,27 +255,6 @@ export class UsersListComponent implements OnInit {
 		this.paginationService.changePage(event);
 		this.searchQuery.page = this.paginationService.pagination.page;
 		this.paginationService.updateURL();
-	}
-
-	submitSearch($event: any): void {
-		let eventParam: any;
-		this.extraFilters.forEach(item => {
-			if ($event?.[item.key]) {
-				eventParam = { ...eventParam, [item.key]: $event?.[item.key] };
-			}
-		});
-		this.searchQuery = {
-			...this.searchQuery,
-			...eventParam,
-			query: $event?.query,
-			filter: $event?.filter,
-		};
-		Object.keys(this.searchQuery).forEach(param => {
-			if (!isNotNullable(this.searchQuery[param])) {
-				delete this.searchQuery[param];
-			}
-		});
-		this.filtersV2Service.submitSearchBar(this.searchQuery as any);
 	}
 
 	showFixedRoleDescription(role: Role): void {

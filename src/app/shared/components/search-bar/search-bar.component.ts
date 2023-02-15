@@ -35,7 +35,6 @@ export class SearchBarComponent implements OnInit {
 	@Input() extraFilters: DynamicInput[] = [];
 	// for cities search bar because search bar used twice in countries and cities page
 	@Input() shouldReflectOnUrl = true;
-	@Input() useEvent = false;
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
@@ -127,32 +126,44 @@ export class SearchBarComponent implements OnInit {
 	onSubmit(): void {
 		this.trimQuery();
 		this.formData = this.form.value;
-		if (!this.useEvent) {
-			const rangeQuery = [];
-			if (this.showRangeFrom) {
-				rangeQuery.push({ key: 'rangeFrom', value: this.formData.rangeFrom });
-			}
-			if (this.showRangeTo) {
-				rangeQuery.push({ key: 'rangeTo', value: this.formData.rangeTo });
-			}
-			if (rangeQuery.length) {
+		const rangeQuery = [];
+		if (this.showRangeFrom) {
+			rangeQuery.push({ key: 'rangeFrom', value: this.formData.rangeFrom });
+		}
+		if (this.showRangeTo) {
+			rangeQuery.push({ key: 'rangeTo', value: this.formData.rangeTo });
+		}
+		if (rangeQuery.length) {
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'query', value: this.formData.query },
+				...rangeQuery,
+			]);
+		}
+		if (!this.showRangeFrom && !this.showRangeTo && !this.extraFilters.length) {
+			if (this.formData.filter && !isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
+			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
+				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
+			} else if (this.shouldReflectOnUrl) {
 				this.filtersV2Service.addSearchBarValuesToUrl([
+					{ key: 'filter', value: this.formData.filter },
 					{ key: 'query', value: this.formData.query },
-					...rangeQuery,
 				]);
 			}
-			if (!this.showRangeFrom && !this.showRangeTo) {
-				if (this.formData.filter && !isNotNullable(this.formData.query)) {
-					this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
-				} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
-					this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
-				} else if (this.shouldReflectOnUrl) {
-					this.filtersV2Service.addSearchBarValuesToUrl([
-						{ key: 'filter', value: this.formData.filter },
-						{ key: 'query', value: this.formData.query },
-					]);
+		}
+		// to handle extra filters searching
+		if (this.extraFilters.length) {
+			const extraFiltersParams: { key: string; value: string | string[] }[] = [];
+			this.extraFilters.map(extraFilter => {
+				if (this.formData[extraFilter.key]) {
+					extraFiltersParams.push({ key: extraFilter.key, value: this.formData[extraFilter.key] });
 				}
-			}
+			});
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'filter', value: this.formData?.filter },
+				{ key: 'query', value: this.formData?.query },
+				...extraFiltersParams,
+			]);
 		}
 		this.formSubmitted.emit(this.formData);
 	}
