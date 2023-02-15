@@ -113,7 +113,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.paginationService.setPagination(
 				page,
-				data?.hits?.total?.value,
+				data[0]?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
 			scrollTo();
