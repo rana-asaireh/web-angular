@@ -1,20 +1,16 @@
 <div class="page-head mb-1">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<div
-				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+			<hyr-shared-filters [filter]="searchQuery.status"> </hyr-shared-filters>
+			<hyr-button
+				label="talent_acquisition.create_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				blockOn="lg"
+				(clicked)="createUpdateFolder()"
+				*ngIf="canCreate"
 			>
-				<hyr-shared-filters [filter]="searchQuery.status"> </hyr-shared-filters>
-				<hyr-button
-					label="talent_acquisition.create_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					blockOn="lg"
-					(clicked)="createUpdateFolder()"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
-			</div>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
