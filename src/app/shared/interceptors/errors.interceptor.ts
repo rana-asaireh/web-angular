@@ -44,35 +44,19 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {
-					let errorMessage = error?.error?.message || '';
-					if (errorMessage) {
-						errorMessage =
-							this.translateService?.instant(
-								this.hasTranslation('validation.' + error?.error?.message)
-									? 'validation.' + error?.error?.message
-									: error?.error?.message,
-							) || '';
-					}
-
+					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
-							if (index <= 2) {
-								errorMessage +=
-									'<br>' +
-									(index + 1) +
-									'. ' +
-									this.translateService?.instant(
-										this.hasTranslation('validation.' + er?.msg)
-											? 'validation.' + er?.msg
-											: er?.msg,
-										{ value: er?.value },
-									);
+							if (index <= 1) {
+								errorMessage += this.translateService?.instant(
+									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
+									{ value: er?.value },
+								);
 							}
 							return;
 						});
 					}
-
 					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 					if (!translatedErrorMessage.includes('validation.')) {
