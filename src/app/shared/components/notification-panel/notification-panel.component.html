@@ -2,13 +2,14 @@
 	[offcanvasSchema]="offcanvasSchema"
 	(offcanvasClicked)="showNotificationPanelClicked.emit()"
 	[isCanvasOpen]="isNotificationPanelShown"
+	(offcanvasScrolled)="onNotificationsScroll()"
 >
 	<ng-template #itemTemplate>
-		<ul class="p-0">
+		<ul class="p-0 list-unstyled">
 			<li
 				class="p-3 cursor-pointer"
 				[ngClass]="{ 'notification-seen': notification.seen }"
-				*ngFor="let notification of notifications"
+				*ngFor="let notification of notifications?.docs || []"
 				(click)="showNotification(notification)"
 			>
 				<div class="d-flex">

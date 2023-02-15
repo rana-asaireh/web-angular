@@ -38,6 +38,7 @@ export interface User {
 	can_receive_applicant?: boolean;
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
+	microsoft_authentication?: MicrosoftUserAuthentication;
 }
 export interface UsersList {
 	docs?: User[];
@@ -87,4 +88,10 @@ export interface RouteParams {
 export interface UserData {
 	user: User;
 	token: string;
+}
+
+export interface MicrosoftUserAuthentication {
+	access_token: string;
+	refresh_token: string;
+	at: Date;
 }

@@ -89,10 +89,10 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		let fileKey = '';
 		if (this.profile && this.profile.cvs && this.profile.cvs.find(item => item.default)) {
 			fileKey = this.profile.cvs.find(item => item.default).file;
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 		} else if (this.profile?.cvs?.[0]) {
 			fileKey = this.profile.cvs[0]?.file;
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 		}
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {

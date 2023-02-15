@@ -39,6 +39,7 @@
 	[keyReference]="keyReference"
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
+	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
 	size="lg"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input

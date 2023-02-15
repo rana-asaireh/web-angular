@@ -66,6 +66,7 @@
 						[currency]="currency"
 						[websiteSettings]="websiteSettings"
 						[isCandidateSearch]="isCandidateSearch"
+						(tagsAdded)="addTags($event, candidate)"
 						(movedToInternalDatabase)="moveToInternal()"
 					></hyr-candidate-card>
 				</div>

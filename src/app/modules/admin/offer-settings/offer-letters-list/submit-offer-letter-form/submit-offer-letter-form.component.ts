@@ -3,15 +3,17 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { OfferLetterService } from '../../service/offer-letter.service';
-import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
+import { OfferLetterService } from '../../offer-letter/service/offer-letter.service';
+import { OfferLetter, OfferLettersType, OfferLetterVariables } from '@shared/models/offer-letter';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { DOC_EXTENSIONS } from '@shared/constants/inputs';
-import { Router } from '@angular/router';
+import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
+import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -19,6 +21,7 @@ import { Router } from '@angular/router';
 	styleUrls: ['./submit-offer-letter-form.component.scss'],
 })
 export class SubmitOfferLetterFormComponent implements OnChanges {
+	@Input() offerType!: OfferLettersType;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -79,11 +82,18 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		},
 	});
 
+	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
+	offerLetterTypeService = {
+		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
+		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
+	};
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
+		private routingDocService: RoutingDocService,
 		public editorService: EditorService,
-		private router: Router,
+		private location: Location,
 	) {}
 
 	ngOnChanges(): void {
@@ -91,8 +101,16 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 			this.getVariables();
 		}
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
-		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
-		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
+
+		if (this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER) {
+			this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
+			this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
+
+			if (!this.offerLetterItemDetails.is_document) {
+				this.formGroup.get('is_document')?.patchValue(false);
+			}
+		}
+
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
@@ -101,10 +119,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		// fill data in update case
 		if (this.offerLetterItemDetails.content) {
 			this.editorContent = this.offerLetterItemDetails.content;
-		}
-
-		if (!this.offerLetterItemDetails.is_document) {
-			this.formGroup.get('is_document')?.patchValue(false);
 		}
 	}
 
@@ -129,7 +143,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 			if (this.formGroup?.value?.document) {
 				downloadFile(
 					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.formGroup?.value?.document)),
-					this.formGroup?.value?.document,
 				);
 			}
 			return;
@@ -157,6 +170,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	}
 
 	goBack(): void {
-		this.router.navigate(['/admin/offer-settings/offer-letter']);
+		this.location.back();
 	}
 }

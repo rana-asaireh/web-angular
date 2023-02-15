@@ -1,19 +1,21 @@
 <div class="form-inputs-container text-left" *ngIf="input">
-	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">
+	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}
+			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}
 		</span>
 		<span *ngIf="!input?.config?.translationsPrefix">
-			{{ input['label'] | translate }}
+			{{ getInputLabel() | translate }}
 		</span>
-		<span *ngIf="input['subLabel']">({{ input['subLabel'] | translate }})</span>
-		<sup
-			*ngIf="input && input.validation && input.validation.required && input.label"
+		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+		<span
+			*ngIf="
+				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)
+			"
 			[ngbTooltip]="'validation.is_required' | translate"
-			class="text-danger fs-11"
-			>*</sup
+			class="text-danger fs-13"
+			>*</span
 		>
-		<div *ngIf="input?.config?.description">
+		<div class="text-body opacity-3" *ngIf="input?.config?.description">
 			{{ input?.config?.description | translate }}
 		</div>
 	</label>
@@ -50,7 +52,7 @@
 			(dropdownCleared)="dropdownCleared.emit($event)"
 			(dropdownRemove)="dropdownRemove.emit($event)"
 			(addTag)="addTag.emit($event)"
-			(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
+			(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
 			(dropdownScrolled)="dropdownScrolled.emit($event)"
 		>
 		</hyr-dropdown>

@@ -41,7 +41,7 @@
 			(click)="openApplication()"
 		>
 			<div *ngIf="showJobTitle">
-				{{ jobDetails.basic_details.title }}
+				{{ jobDetails?.basic_details?.title }}
 			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
@@ -143,5 +143,6 @@
 		[isDisabled]="isTagSubmitButtonDisabled"
 		(closeModal)="closeModal()"
 		(submitTags)="concatenateTags($event)"
+		[jobSeekerData]="applicantData.jobseeker"
 	></hyr-candidate-tags-modal>
 </ng-template>

@@ -229,6 +229,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 					modal.componentInstance.isSignatureRequired = data.signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(
 						result => {
 							if (result) {
@@ -390,6 +391,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+				modal.componentInstance.publicActionId = this.actionToken;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
 				}

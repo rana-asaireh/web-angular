@@ -51,6 +51,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -159,7 +160,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isDisabled: this.disabled,
 						mainRadioLabel: this.inputData.label,
-						hideTopLabel: true,
+						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
 							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
 								? 'flex-row'

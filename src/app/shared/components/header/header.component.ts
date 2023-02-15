@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
-import { Notification } from '@shared/models/notification.model';
 import { Router } from '@angular/router';
+import { NotificationsList } from '@shared/models/notification.model';
 
 @Component({
 	selector: 'hyr-header',
@@ -34,10 +34,8 @@ export class HeaderComponent implements OnInit {
 	}
 
 	loadNotificationsPermissions(): void {
-		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
-			this.unseenNotificationsCount = notifications.filter(
-				(notification: Notification) => !notification.seen,
-			).length;
+		this.notificationsService.notificationsObservable$.subscribe((event: { notifications: NotificationsList }) => {
+			this.unseenNotificationsCount = event?.notifications?.unseen_notifications;
 		});
 	}
 }

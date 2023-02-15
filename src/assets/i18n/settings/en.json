@@ -300,7 +300,10 @@
         "please_fill_in_the_layout_editor": "Please fill in the layout editor",
         "general_styles": "General Styles",
         "logo_styles": "Logo Styles",
-        "content_styles": "Content Styles"
+        "content_styles": "Content Styles",
+        "logo":"Logo",
+        "upload_high_quality_photo":"Upload a high quality photo",
+        "upload_square_photo":"Upload a square photo"
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",
@@ -1171,6 +1174,10 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "checklist_with_upload": "Checklist with upload",
+        "profile_approval": "Profile approval",
+        "offer_cycle": "Offer cycle",
+        "assessment": "Assessment",
         "candidate_approve_tooltip": "Available when the document is available for job seeker only",
         "officers": "Officers",
         "onboarding_officer": "Onboarding officer",
@@ -1190,7 +1197,7 @@
         "normal_stage": "Normal stage",
         "final_stage": "Final stage",
         "with_routing_doc": "With Routing Doc",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "drag_hint": "Make Order Using Click Hold And Move",
         "add_new_category": "Add New Category",
         "Project location": "Project location",
         "project_locations": "Project location",

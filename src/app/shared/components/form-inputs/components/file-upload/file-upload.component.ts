@@ -76,6 +76,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			...this.input.config,
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
+		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
 	}
 
 	truncate(str: string, num: number): string {
@@ -84,7 +85,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
-		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
+		if (changes?.input?.currentValue.value && this.input?.config?.showPreviewContainer) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					const files = [

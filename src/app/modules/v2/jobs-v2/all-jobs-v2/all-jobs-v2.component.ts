@@ -7,7 +7,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
-
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -29,9 +28,9 @@ export class AllJobsV2Component implements OnInit {
 	webSiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	allJobsSchema = allJobsSchema;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
+	allJobsSchema = [...allJobsSchema];
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -68,13 +67,13 @@ export class AllJobsV2Component implements OnInit {
 				data?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
-			scrollTo();
 		});
 	}
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	reset(event: FormGroup): void {

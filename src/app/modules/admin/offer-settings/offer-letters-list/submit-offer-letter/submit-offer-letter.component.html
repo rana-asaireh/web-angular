@@ -3,6 +3,7 @@
 		<div *ngIf="mode === 'edit'">
 			<hyr-submit-offer-letter-form
 				[action]="action"
+				[offerType]="offerType"
 				[isLoading]="isLoading"
 				[offerLetterItemDetails]="offerLetterItemDetails"
 				(formSubmitted)="submitOfferLetterForm($event)"

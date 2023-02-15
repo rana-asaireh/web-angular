@@ -1,15 +1,20 @@
 <div class="page-head mb-1">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<hyr-button
-				label="talent_acquisition.create_new"
-				icon="ri-add-circle-fill"
-				size="btn-lg"
-				blockOn="lg"
-				(clicked)="createUpdateFolder()"
-				*ngIf="canCreate"
+			<div
+				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 			>
-			</hyr-button>
+				<hyr-shared-filters [filter]="searchQuery.status"> </hyr-shared-filters>
+				<hyr-button
+					label="talent_acquisition.create_new"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					blockOn="lg"
+					(clicked)="createUpdateFolder()"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
@@ -37,15 +42,22 @@
 							icon="ri-pencil-fill"
 							size="btn-sm"
 							(clicked)="createUpdateFolder(folder)"
-							*ngIf="canDelete"
+							*ngIf="canDelete && !folder.deleted"
 						></hyr-button>
 						<hyr-button
 							type="btn-outline-danger"
 							icon="ri-delete-bin-line"
 							size="btn-sm"
 							(clicked)="deleteFolder(folder)"
-							*ngIf="canUpdate"
+							*ngIf="canUpdate && !folder.deleted"
 						></hyr-button>
+						<hyr-button
+							*ngIf="folder.deleted"
+							icon="ri-history-fill"
+							size="btn-sm"
+							(clicked)="deleteFolder(folder)"
+						>
+						</hyr-button>
 					</div>
 				</div>
 			</ng-template>
@@ -99,3 +111,4 @@
 		[maxSize]="5"
 	></hyr-pagination>
 </div>
+<hyr-no-results-found [noResultsFound]="!folderList?.docs?.length"></hyr-no-results-found>

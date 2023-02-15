@@ -33,6 +33,9 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				schemaConfig: {
+					scrollToEndEnabled: true,
+				},
 			},
 		] as DynamicInput[],
 	},

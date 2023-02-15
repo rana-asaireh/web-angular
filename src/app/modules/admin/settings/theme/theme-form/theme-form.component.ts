@@ -20,23 +20,27 @@ export class ThemeFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	logo: InputBase<string> = new FileUpload({
 		key: 'logo',
-		label: 'settings.theme.change_logo',
+		label: 'settings.theme.logo',
+		subLabel: 'settings.theme.upload_high_quality_photo',
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
+			fileUploadType: 'with-button',
 		},
 		validation: { required: true },
 	});
 	favIcon: InputBase<string> = new FileUpload({
 		key: 'favicon',
 		label: 'settings.theme.fav_icon',
+		subLabel: 'settings.theme.upload_square_photo',
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
+			fileUploadType: 'with-button',
 		},
 		validation: { required: true },
 	});

@@ -19,10 +19,12 @@ export function downloadFileUsingBlob(fileName: string, object: any): void {
  * @param fileName fileName - fileName
  */
 
-export function downloadFile(fileUlr: string, fileName: string): void {
+export function downloadFile(fileUlr: string, fileName?: string): void {
 	const a = document.createElement('a');
 	a.href = fileUlr;
-	a.download = fileName;
+	if (fileName) {
+		a.download = fileName;
+	}
 	a.target = '_blank';
 	a.click();
 }

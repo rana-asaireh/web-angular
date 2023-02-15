@@ -12,15 +12,19 @@
 		</div>
 
 		<div class="col-12 mt-4">
-			<div class="d-flex justify-content-start">
+			<div class="d-flex justify-content-start" *ngIf="offerType === OFFER_LETTER_TYPES.OFFER_LETTER">
 				<hyr-form-input [input]="templateType" [form]="formGroup"></hyr-form-input>
 			</div>
+
 			<div class="my-3">
-				<div *ngIf="formGroup.value?.is_document">
+				<div *ngIf="offerType === OFFER_LETTER_TYPES.OFFER_LETTER && formGroup.value?.is_document">
 					<hyr-form-input [input]="upload" [form]="formGroup"></hyr-form-input>
 				</div>
 				<hyr-editor
-					*ngIf="!formGroup.value?.is_document"
+					*ngIf="
+						(offerType === OFFER_LETTER_TYPES.OFFER_LETTER && !formGroup.value?.is_document) ||
+						offerType === OFFER_LETTER_TYPES.ROUTING_DOCS
+					"
 					(changed)="editorInputChanged($event)"
 					[editorData]="offerLetterItemDetails?.content || ''"
 				></hyr-editor>

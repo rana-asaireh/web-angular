@@ -14,6 +14,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FolderModalComponent } from '../candidate-search/folder-modal/folder-modal.component';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-folders',
@@ -40,6 +41,7 @@ export class FoldersComponent implements OnInit {
 		title: 'talent_acquisition.folder',
 		isCloseButtonShown: false,
 	};
+	searchQuery = { status: FilterStatusOptions.ACTIVE, term: '' };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -56,9 +58,13 @@ export class FoldersComponent implements OnInit {
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = {
+				status: queryParams.filter || FilterStatusOptions.ACTIVE,
+				term: queryParams?.query || '',
+			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			const query = params.get('term') || '';
-			this.getFolders(query);
+			this.getFolders();
 		});
 		this.initRoles();
 	}
@@ -69,33 +75,59 @@ export class FoldersComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_DELETE);
 	}
 
-	getFolders(name = ''): void {
-		this.talentAcquisitionService.getFolders({ ...this.paginationService.pagination, name }).subscribe(data => {
-			this.folderList = data;
-			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
-		});
+	getFolders(): void {
+		this.talentAcquisitionService
+			.getFolders(
+				{ page: this.paginationService.pagination.page, limit: this.paginationService.pagination.pageSize },
+				this.searchQuery,
+			)
+			.subscribe(data => {
+				this.folderList = data;
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
+				);
+			});
 	}
 
 	deleteFolder(folder: Folder): void {
 		const modalReference = this.modalService.open(ModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
+			ariaLabelledBy: folder.deleted ? 'restore-folder' : 'delete-folder',
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			'talent_acquisition.delete_folder_confirmation_title',
+			folder.deleted
+				? 'talent_acquisition.restore_folder_confirmation_title'
+				: 'talent_acquisition.delete_folder_confirmation_title',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.delete_folder_confirmation_body',
+			folder.deleted
+				? 'talent_acquisition.restore_folder_confirmation_body'
+				: 'talent_acquisition.delete_folder_confirmation_body',
 		);
 		modalReference.result
 			.then(() => {
-				this.talentAcquisitionService.deleteFolder(folder._id).subscribe(() => {
+				this.talentAcquisitionService.deleteFolder(folder._id, folder.deleted).subscribe(() => {
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.folder_deleted_successfully'),
+						this.translateService.instant(
+							folder.deleted
+								? 'talent_acquisition.folder_restored_successfully'
+								: 'talent_acquisition.folder_deleted_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 						},
 					);
+					// load data from the previous page if the deleted element was the last one in the current page
+					if (
+						this.paginationService.pagination.page > 1 &&
+						this.paginationService.pagination.collectionSize ===
+							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
+								(this.paginationService.pagination.pageSize - 1)
+					) {
+						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
+					}
 					this.getFolders();
 				});
 			})

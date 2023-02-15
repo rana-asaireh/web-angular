@@ -29,7 +29,7 @@ export class SharedJobsListV2Component implements OnInit {
 	USER_TYPES = USER_TYPES;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	agencySharedJobsSchema = agencySharedJobsSchema;
+	agencySharedJobsSchema = [...agencySharedJobsSchema];
 	websiteSettings!: WebsiteSettings;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	isFilterShown = false;

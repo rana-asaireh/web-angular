@@ -32,6 +32,9 @@ export const jobsRequisitionsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				schemaConfig: {
+					scrollToEndEnabled: true,
+				},
 			},
 		] as DynamicInput[],
 	},
