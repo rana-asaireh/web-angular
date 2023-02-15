@@ -62,12 +62,23 @@ export class AppComponent implements OnInit {
 	}
 
 	checkCountryCodeFromCookies(): void {
-		if (this.websiteSettings?.phone_default_country) {
-			localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
-		} else {
-			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
-				localStorage.setItem('countryCode', result.country);
-			});
+		const value = localStorage.getItem('countryCode');
+		if (
+			value &&
+			this.websiteSettings?.phone_default_country &&
+			this.websiteSettings?.phone_default_country?.iso_code === value
+		) {
+			return;
 		}
+		this.phoneInputService.lookupCurrentCountry().subscribe(
+			(result: { country: string }) => {
+				localStorage.setItem('countryCode', result.country);
+			},
+			error => {
+				if (error?.error?.title === 'Rate limit exceeded' && this.websiteSettings?.phone_default_country) {
+					localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
+				}
+			},
+		);
 	}
 }
