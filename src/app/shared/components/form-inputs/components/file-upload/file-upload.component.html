@@ -23,13 +23,14 @@
 			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
 			(uploadSuccess)="fileUploaded($event)"
 			(validationError)="validationFailed($event)"
-			class="uploader-wrapper d-flex m-0 justify-content-center align-items-center"
+			class="uploader-wrapper m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="
 				input.config?.showPreviewContainer &&
 				!['drag', 'with-button'].includes(input.config?.fileUploadType) &&
 				(input.config?.fileUploadType !== undefined ? true : false)
 			"
-			[ngClass]="input.config?.fileUploadType ? input.config?.fileUploadType : 'drag'"
+			[ngClass]="[input.config?.fileUploadType ? input.config?.fileUploadType : 'drag']"
+			[ngClass]="uploader.files.length ? 'd-none' : 'd-flex'"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
 			[cropperOptions]="cropperOptions"
@@ -40,12 +41,11 @@
 				id="dropzoneTemplate"
 				[ngClass]="
 					input.config?.fileUploadType === 'with-button' && !uploader.files?.length
-						? 'with-buttons-container rounded-lg py-2'
+						? 'with-buttons-container rounded-lg p-4'
 						: 'justify-content-center'
 				"
 			>
 				<div
-					class="my-4 pl-4"
 					*ngIf="
 						!input.config?.multiple &&
 						(input.config?.fileUploadType === 'with-button' ||
@@ -56,7 +56,7 @@
 					<h5 class="font-weight-bold">{{ input.label | translate }}</h5>
 					<span *ngIf="input?.subLabel" class="text-color">{{ input.subLabel! | translate }}</span>
 				</div>
-				<div class="d-flex flex-wrap align-items-center mb-4">
+				<div class="d-flex flex-wrap align-items-center py-4">
 					<ng-container
 						*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
 						[ngTemplateOutlet]="dragDropTemplate"
@@ -220,17 +220,17 @@
 			!input.config?.disabled
 		"
 		[ngClass]="uploader.uploadType === 'single' ? 'w-100' : 'drag-preview'"
-		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-center rounded-lg px-4"
+		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-center rounded-lg p-4"
 	>
 		<div class="with-buttons-title position-relative my-3">
 			<h5 class="font-weight-bold">{{ input.label | translate }}</h5>
 			<span class="text-color" *ngIf="input?.subLabel">{{ input!.subLabel! | translate }}</span>
 		</div>
 		<ng-container *ngFor="let fileItem of uploader.files">
-			<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+			<div class="d-flex flex-wrap align-items-center gap-3">
 				<img
 					*ngIf="uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image')"
-					[src]="sanitizeURL(fileItem.file)"
+					[src]="sanitizeURL(fileItem.file || uploadedFile?.file)"
 					class="p-4 rounded-lg border with-button-image-container"
 				/>
 				<div class="d-flex flex-column">
@@ -255,9 +255,7 @@
 		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer"
 		*ngIf="!uploader.files?.length"
 	>
-		<span class="drag-drop-icon mb-3"
-			><i class="ri-upload-2-line upload-icon text-primary position-absolute"></i
-		></span>
+		<span class="drag-drop-icon"><i class="ri-upload-2-line upload-icon text-primary position-absolute"></i></span>
 		<label *ngIf="input?.label" class="font-weight-bold">
 			{{ input.label | translate }}
 			<sup
@@ -284,7 +282,7 @@
 <!-- for buttons template -->
 <ng-template #withButtonTemplate>
 	<div
-		class="d-flex flex-column justify-content-center align-items-center ml-4"
+		class="d-flex flex-column justify-content-center align-items-center"
 		*ngIf="!uploader.files?.length && !input.config?.multiple && input.config?.fileUploadType !== 'drag'"
 		[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 		[ngStyle]="{ background: input.config?.bg }"
