@@ -99,10 +99,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						this.filtersV2Service.filterOptionsCountController(filterInput);
 					}
 				}
-				if (
-					filterInput.key !== this.filtersV2Service.latestActiveFilter &&
-					!filterInput?.filterConfig?.abilityToShowDeletedItems
-				) {
+				if (filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 					filterInput.isShowMore = false;
 					filterInput.keyReference = Math.random();
 				}
@@ -146,6 +143,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
+		if (filter?.filterConfig?.abilityToShowDeletedItems && bucket.value.buckets[0]?.deleted === 'true') {
+			filter?.filterConfig?.deletedOptions?.push(bucket.key);
+		}
 		return {
 			label:
 				bucket.value.buckets[0]?.deleted === 'true'
@@ -175,14 +175,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						if (
 							!isShowMoreClicked &&
 							section?.filterConfig?.abilityToShowDeletedItems &&
-							!section.isShowDeleted &&
-							section.key === this.filtersV2Service.latestActiveFilter
+							!section.isShowDeleted
 						) {
 							this.filtersV2Service.resetSelectedDeletedOptions(
-								this.filtersV2Service.checkIfSelectedOptionIsDeleted(
-									filterSection,
-									this.searchData?.aggregations[filterSection.key],
-								),
+								filterSection?.filterConfig?.deletedOptions || [],
 								filterSection.key,
 							);
 						}

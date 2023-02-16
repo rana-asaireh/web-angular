@@ -142,6 +142,7 @@ export interface FilterConfig {
 	*/
 	fieldVisibiltyDependsOn?: string;
 	affectedFiltersToReset?: string[];
+	deletedOptions?: string[];
 	abilityToShowDeletedItems?: boolean;
 	isCheckBoxShown?: boolean;
 	min?: number;

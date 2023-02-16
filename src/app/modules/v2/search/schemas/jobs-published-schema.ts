@@ -89,6 +89,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				filterConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
 					abilityToShowDeletedItems: true,
+					deletedOptions: [],
 				},
 			},
 			{
