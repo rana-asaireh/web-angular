@@ -1081,6 +1081,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
+	isNomineeShown = true;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -1472,6 +1473,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.isDisabled) {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
+		}
+
+		if (this.websiteSettings) {
+			this.isNomineeShown =
+				(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
+				(this.jobPost && !!this.jobPost?.nominated_candidates?.length);
 		}
 
 		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
