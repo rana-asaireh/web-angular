@@ -264,7 +264,7 @@
         "base_salary_to":"Base Salary to",
         "language":"Language",
         "level":"Level",
-        "user_role":"User Role",
-        "user_organization_structure":"User Organization Structure"
+        "role":"Role",
+        "organization_structure":"Organization Structure"
     }
 }

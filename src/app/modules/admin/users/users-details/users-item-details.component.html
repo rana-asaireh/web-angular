@@ -1,0 +1,18 @@
+<div class="d-flex flex-column align-items-start">
+	<div class="text-heading font-weight-bold">
+		{{ user | fullName }}
+	</div>
+	<div class="fs-14">
+		<span class="text-heading font-weight-bold"> {{ 'settings.users.job_title' | translate }}: </span>
+		<span class="text-color">{{ user.job_title ? user.job_title : '-' }}</span>
+	</div>
+	<div class="fs-14">
+		<span class="text-heading font-weight-bold"> {{ 'settings.users.email' | translate }}: </span>
+		<span class="text-color">{{ user.email ? user.email : '-' }}</span>
+	</div>
+	<div class="fs-14">
+		<span class="text-heading font-weight-bold"> {{ 'settings.users.phone_number' | translate }}: </span>
+
+		<span class="text-color">{{ user.phone_number ? user.phone_number : '-' }}</span>
+	</div>
+</div>
