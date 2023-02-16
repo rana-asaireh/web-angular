@@ -1681,7 +1681,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				job_template: this.formInitialValue?.job_template?._id,
 			});
 			this.selectedOrgStructure?.levels.forEach((level: Level, index: number) => {
-				this.onOrgStructureLevelUnitSelected(level, false);
+				this.onOrgStructureLevelUnitSelected(level, true);
 				this.orgStructureLevelApproverSchemas[index] = {
 					...this.orgStructureLevelApproverSchemas[index],
 					config: {
