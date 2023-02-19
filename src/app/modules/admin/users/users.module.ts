@@ -10,17 +10,9 @@ import { UsersRoutingModule } from './users-routing.module';
 import { UserItemComponent } from './users-item/users-item.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { UserItemDetailsComponent } from './users-details/users-item-details.component';
-import { UsersItemRoleComponent } from './users-role-item/users-item-role.component';
 
 @NgModule({
-	declarations: [
-		UsersComponent,
-		UsersListComponent,
-		UserModalComponent,
-		UserItemComponent,
-		UserItemDetailsComponent,
-		UsersItemRoleComponent,
-	],
+	declarations: [UsersComponent, UsersListComponent, UserModalComponent, UserItemComponent, UserItemDetailsComponent],
 	imports: [CommonModule, NgbModule, UsersRoutingModule, SharedModule, SearchV2Module, ReactiveFormsModule],
 })
 export class UsersModule {}
