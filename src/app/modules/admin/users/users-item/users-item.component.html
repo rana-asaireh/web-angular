@@ -32,30 +32,27 @@
 				<div class="text-heading font-weight-bold mb-2">
 					{{ 'settings.admin.users.user_roles_title' | translate }}
 				</div>
-
-				<div class="d-flex flex-wrap align-items-center row-gap-1" *ngIf="user.roles && user.roles.length">
-					<div *ngFor="let role of user.roles" class="d-flex mr-2">
-						<span
-							*ngIf="!role.fixed"
-							class="text-primary bg-primary-100 rounded p-2 cursor-pointer"
-							[routerLink]="'/admin/roles/view/' + role._id"
-						>
-							{{ role.name }}
-						</span>
-
-						<div *ngIf="role.fixed" class="d-flex text-primary bg-primary-100 rounded p-2">
-							<span>
-								{{ role.name }}
-							</span>
-
-							<i
-								class="ri-question-fill ml-1 cursor-pointer fs-16"
-								(click)="showFixedRoleDescription(role)"
-								*ngIf="role.fixed && role.translations?.[currentLang]?.description"
-							></i>
+				<hyr-show-more-modal title="settings.admin.users.user_roles_title" [itemsLength]="user.roles.length">
+					<ng-template #itemsContentTemplateRef>
+						<div class="d-contents">
+							<hyr-users-item-role
+								[userRole]="role"
+								[currentLang]="currentLang"
+								*ngFor="let role of user.roles.slice(0, 5)"
+							></hyr-users-item-role>
 						</div>
-					</div>
-				</div>
+					</ng-template>
+					<ng-template #modalContentTemplateRef>
+						<div class="d-flex flex-wrap align-items-center">
+							<hyr-users-item-role
+								[userRole]="role"
+								[currentLang]="currentLang"
+								(showFixedRoleDescription)="showFixedRoleDescription(role)"
+								*ngFor="let role of user.roles"
+							></hyr-users-item-role>
+						</div>
+					</ng-template>
+				</hyr-show-more-modal>
 
 				<div
 					*ngIf="!(user.roles && user.roles.length)"
@@ -70,16 +67,32 @@
 					{{ 'settings.admin.users.org_structures_title' | translate }}
 				</div>
 
-				<div
-					class="d-flex flex-wrap align-items-center row-gap-1"
-					*ngIf="user.admin_org_structures && user.admin_org_structures.length"
-				>
-					<div
-						*ngFor="let orgStructure of user.admin_org_structures"
-						class="text-primary bg-primary-100 rounded p-2 mr-2"
+				<div *ngIf="user.admin_org_structures && user.admin_org_structures.length">
+					<hyr-show-more-modal
+						title="settings.admin.users.org_structures_title"
+						[itemsLength]="user.admin_org_structures.length"
 					>
-						{{ orgStructure.name }}
-					</div>
+						<ng-template #itemsContentTemplateRef>
+							<div class="d-contents">
+								<div
+									*ngFor="let orgStructure of user.admin_org_structures.slice(0, 5)"
+									class="text-primary bg-primary-100 rounded p-2 mr-2 mb-2"
+								>
+									{{ orgStructure.name }}
+								</div>
+							</div>
+						</ng-template>
+						<ng-template #modalContentTemplateRef>
+							<div class="d-flex flex-wrap align-items-center row-gap-1">
+								<div
+									*ngFor="let orgStructure of user.admin_org_structures"
+									class="text-primary bg-primary-100 rounded p-2 mr-2"
+								>
+									{{ orgStructure.name }}
+								</div>
+							</div>
+						</ng-template>
+					</hyr-show-more-modal>
 				</div>
 
 				<div

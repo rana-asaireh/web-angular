@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { User } from '@shared/models/user.model';
 
 @Component({
@@ -6,8 +6,6 @@ import { User } from '@shared/models/user.model';
 	templateUrl: './users-item-details.component.html',
 	styleUrls: ['./users-item-details.component.scss'],
 })
-export class UserItemDetailsComponent implements OnInit {
+export class UserItemDetailsComponent {
 	@Input() user!: User;
-
-	ngOnInit(): void {}
 }

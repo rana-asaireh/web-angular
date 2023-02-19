@@ -1,0 +1,17 @@
+<div class="d-flex flex-wrap">
+	<ng-container [ngTemplateOutlet]="itemsContentTemplateRef"></ng-container>
+
+	<i
+		class="ri-more-fill text-primary bg-primary-100 rounded p-2 cursor-pointer font-weight-bolder fit-height-content fit-width-content"
+		(click)="showMoreClicked()"
+		*ngIf="itemsLength > 5"
+	></i>
+
+	<ng-template #modal>
+		<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModalClicked()">
+			<ng-template #itemTemplate>
+				<ng-container [ngTemplateOutlet]="modalContentTemplateRef"></ng-container>
+			</ng-template>
+		</hyr-modal-wrapper>
+	</ng-template>
+</div>

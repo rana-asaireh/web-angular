@@ -279,7 +279,7 @@ export class UserModalComponent implements OnInit {
 	}
 
 	onSubmitSuccess({ message }: { message: string }): void {
-		this.activeModal.dismiss();
+		this.activeModal.close({ isOnSubmitSuccess: true });
 		this.toastService.show(this.translateService.instant(message), {
 			classname: 'bg-success text-light',
 		});

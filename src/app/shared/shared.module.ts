@@ -119,6 +119,7 @@ import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinn
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
+import { ShowMoreModalComponent } from './components/hyr-ui/components/show-more-modal/user-modal.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -225,6 +226,7 @@ const components = [
 	CopyComponent,
 	UpdateDeleteRestoreComponent,
 	FocusRemoverDirective,
+	ShowMoreModalComponent,
 ];
 
 @NgModule({
