@@ -83,6 +83,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				// to hide deleted items on reset
+				if (
+					filterInput?.filterConfig?.abilityToShowDeletedItems &&
+					!Object.keys(this.route.snapshot.queryParams).length
+				) {
+					filterInput.isShowDeleted = false;
+				}
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData.aggregations && !filterInput.dataSource) {
