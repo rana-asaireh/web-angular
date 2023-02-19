@@ -49,7 +49,10 @@ export class AppComponent implements OnInit {
 				const fragment = document.createRange().createContextualFragment(settings.body_scripts);
 				document.getElementsByTagName('body')[0].prepend(fragment);
 			}
-			this.checkCountryCodeFromCookies();
+			const cachedCountryCode = localStorage.getItem('countryCode');
+			if (!cachedCountryCode) {
+				this.checkCountryCodeFromCookies();
+			}
 		});
 	}
 
@@ -62,24 +65,18 @@ export class AppComponent implements OnInit {
 	}
 
 	checkCountryCodeFromCookies(): void {
-		const value = localStorage.getItem('countryCode');
-		if (!value) {
-			this.phoneInputService.lookupCurrentCountry().subscribe(
-				(result: { country: string }) => {
-					localStorage.setItem('countryCode', result.country);
-				},
-				error => {
-					if (
-						error?.error?.error?.title === 'Rate limit exceeded' &&
-						this.websiteSettings?.phone_default_country
-					) {
-						localStorage.setItem(
-							'countryCode',
-							this.websiteSettings?.phone_default_country?.iso_code || '',
-						);
-					}
-				},
-			);
-		}
+		this.phoneInputService.lookupCurrentCountry().subscribe(
+			(result: { country: string }) => {
+				localStorage.setItem('countryCode', result.country);
+			},
+			error => {
+				if (
+					error?.error?.error?.title === 'Rate limit exceeded' &&
+					this.websiteSettings?.phone_default_country
+				) {
+					localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
+				}
+			},
+		);
 	}
 }
