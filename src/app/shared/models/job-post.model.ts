@@ -350,6 +350,7 @@ export interface JobPostGETModel {
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
 	comment?: string;
+	show_nominee_section: boolean;
 }
 
 export interface JobPosts {

@@ -248,7 +248,7 @@ export class JobPostSubmitService {
 				sector: !!formData.criteriaSector,
 				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
 				return {
 					first_name: candidate.first_name,
 					last_name: candidate.last_name,

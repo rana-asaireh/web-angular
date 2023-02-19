@@ -1475,10 +1475,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isFormDisabled.emit({ value: true });
 		}
 
+		// show or hide nominee section in job form
 		if (this.websiteSettings) {
 			this.isNomineeShown =
-				(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
-				(this.jobPost && !!this.jobPost?.nominated_candidates?.length);
+				(!this.jobPost && this.websiteSettings?.show_nominee_section) || this.jobPost?.show_nominee_section;
 		}
 
 		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
