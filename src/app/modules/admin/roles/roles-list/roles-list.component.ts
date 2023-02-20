@@ -67,14 +67,12 @@ export class RolesListComponent implements OnInit {
 					this.loaded = true;
 					this.loading = false;
 					this.roles.docs = roles.docs.map((role: Item) => {
-						return role.fixed
-							? role
-							: {
-									...role,
-									name:
-										role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-											?.name || role.name,
-							  };
+						return {
+							...role,
+							name:
+								role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+									?.name || role.name,
+						};
 					});
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
