@@ -30,6 +30,7 @@
 				[keyReference]="field.keyReference"
 				translationsPrefix="fields_list"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
+				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
 
