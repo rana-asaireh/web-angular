@@ -150,12 +150,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
-		if (filter?.filterConfig?.abilityToShowDeletedItems && bucket.value.buckets[0]?.deleted === 'true') {
+		if (bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true') {
 			filter?.filterConfig?.deletedOptions?.push(bucket.key);
 		}
 		return {
 			label:
-				bucket.value.buckets[0]?.deleted === 'true'
+				bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true'
 					? bucket.value.buckets[0]?.key + ' - Deleted'
 					: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
@@ -164,7 +164,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			filterConfig: {
 				isCheckBoxShown: !filter?.filterConfig?.abilityToShowDeletedItems
 					? true
-					: bucket.value.buckets[0]?.deleted === 'true' && !filter.isShowDeleted
+					: bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true' && !filter.isShowDeleted
 					? this.filtersV2Service.isOptionIsSelctedAndDeleted(bucket, filter)
 					: true,
 			},
@@ -186,7 +186,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						) {
 							this.filtersV2Service.resetSelectedDeletedOptions(
 								filterSection?.filterConfig?.deletedOptions || [],
-								filterSection.key,
+								filterSection,
+								this.searchSchema,
 							);
 						}
 						if (section.isShowMore && !section.isShowDeleted) {

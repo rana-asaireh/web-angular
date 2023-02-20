@@ -12,6 +12,7 @@ import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -304,13 +305,13 @@ export class FiltersV2Service {
 		this.submitSearchBar(queryArray);
 	}
 
-	resetSelectedDeletedOptions(searchQuery: string[], filterKey: string): void {
+	resetSelectedDeletedOptions(searchQuery: string[], filter: DynamicInput, searchSchema: FiltersSchema[]): void {
 		this.paginationService.pagination.page = 1;
 		const params = this.route.snapshot.queryParams;
-		if (params[filterKey] && params[filterKey].some((param: string) => searchQuery.includes(param))) {
+		if (params[filter.key] && params[filter.key].some((param: string) => searchQuery.includes(param))) {
 			const newParams = {};
 			for (const key in params) {
-				if (key !== filterKey) {
+				if (key !== filter.key) {
 					newParams[key] = params[key];
 				} else {
 					const filteredValues = params[key].filter((val: string) => !searchQuery.includes(val));
@@ -319,10 +320,34 @@ export class FiltersV2Service {
 					}
 				}
 			}
+			filter?.filterConfig?.affectedFiltersToReset?.forEach(affectedFilterKey => {
+				searchSchema.forEach(section => {
+					section.filter_inputs.forEach(filterInput => {
+						if (filterInput.key === affectedFilterKey) {
+							this.deleteParamWithValue(filterInput, newParams);
+						}
+					});
+				});
+			});
 			this.router.navigate([], {
 				relativeTo: this.route,
 				queryParams: newParams,
 			});
+		}
+	}
+
+	deleteParamWithValue(filter: DynamicInput, params: Object) {
+		const relatedOptions = params[filter.key];
+		if (Array.isArray(relatedOptions)) {
+			const newValues = relatedOptions.filter(value => !filter?.filterConfig?.deletedOptions?.includes(value));
+			if (newValues.length === 0) {
+				filter.options = [];
+				delete params[filter.key];
+			} else {
+				params[filter.key] = newValues;
+			}
+		} else if (relatedOptions === filter?.filterConfig?.deletedOptions?.[0]) {
+			delete params[filter.key];
 		}
 	}
 }

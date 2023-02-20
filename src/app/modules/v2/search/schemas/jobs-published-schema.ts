@@ -100,6 +100,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				filterConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					deletedOptions: [],
 				},
 				key: 'org_structure_levels',
 				label: 'org_structure_levels',
