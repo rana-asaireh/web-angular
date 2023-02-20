@@ -73,7 +73,6 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
 		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
-			console.log(this.input.value);
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					const files = [

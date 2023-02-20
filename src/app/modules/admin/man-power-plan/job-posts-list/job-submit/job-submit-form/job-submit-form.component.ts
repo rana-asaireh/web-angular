@@ -3077,10 +3077,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructureSearch(event: SearchEvent): void {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: event?.data?.term || '' })
-			.subscribe((orgStructureList: OrgStructure[]) => {
-				this.orgStructureList = orgStructureList;
-				this.updateOrgStructureList.emit(orgStructureList);
-				event.input.options = orgStructureList.map((orgStructure: OrgStructure, index: number) => {
+			.subscribe((orgStructureList: OrgStructureDocs) => {
+				this.orgStructureList = orgStructureList.docs;
+				this.updateOrgStructureList.emit(orgStructureList.docs);
+				event.input.options = orgStructureList.docs.map((orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
 						key: orgStructure._id,

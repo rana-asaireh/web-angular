@@ -1,12 +1,12 @@
 <button
 	type="button"
-	class="burger-menu-btn d-flex"
+	class="burger-menu-btn d-lg-none d-flex"
 	[attr.aria-expanded]="!isCollapsed"
 	aria-controls="collapseExample"
 	(click)="isCollapsed = !isCollapsed"
 	[ngClass]="!isCollapsed ? 'open' : ''"
 >
-	<i class="ri-menu-line"></i>
+	<span class="material-icons d-flex justify-content-center align-items-center w-100 h-100">menu</span>
 </button>
 <div class="landing-page-mobile-panel-container">
 	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="!isCollapsed ? 'open' : ''">
