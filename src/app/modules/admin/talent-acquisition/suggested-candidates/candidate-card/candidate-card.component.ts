@@ -3,7 +3,7 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -53,7 +53,8 @@ export class CandidateCardComponent implements OnInit {
 		'edit_internal_database_fields',
 		'move_to_internal_database',
 	];
-	profileImage!: any;
+	profileImage: SafeUrl | undefined = undefined;
+	profileImageError = false;
 	jobseekerSkills: ProfileSkill[] = [];
 	canShowInternalDatabaseFields = false;
 	public internalDatabaseSectionCollapsed = true;
