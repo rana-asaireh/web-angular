@@ -43,6 +43,7 @@
 				[canCreate]="canCreate"
 				[canEdit]="canEdit"
 				[canDelete]="canDelete"
+				[currentLang]="currentLang"
 				(deleteModal)="deleteModal(user)"
 				(openUserModal)="openUserModal(user)"
 				*ngFor="let user of usersList.docs"
