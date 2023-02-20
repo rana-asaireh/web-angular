@@ -96,7 +96,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.actionsList = [
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
-				icon: 'description',
+				icon: 'ri-eye-fill',
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				label: 'talent_acquisition.view_documents',
@@ -276,7 +276,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
-				icon: 'grading',
+				icon: 'ri-file-text-line',
 				type: 'custom',
 				action: () => {
 					this.openEvaluationFormsModal();

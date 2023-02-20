@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -19,6 +19,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { ChecklistWithUploadModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -28,6 +30,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
 	defaultCurrency = '';
+	currentLanguage = 'EN';
 	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [
@@ -67,6 +70,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
@@ -122,5 +126,27 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList();
 		}
+	}
+	openModal(applicantData: Applicant, currentStage: Stage): void {
+		{
+			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
+				centered: true,
+				size: 'lg',
+			});
+			console.log(currentStage);
+			modal.componentInstance.currentStage = currentStage;
+			modal.componentInstance.application = applicantData;
+			modal.componentInstance.jobPost = applicantData.job_post;
+			modal.result.then(
+				_ => {},
+				() => {},
+			);
+		}
+	}
+
+	getCurrentStage(applicantData: Applicant): Stage | undefined {
+		return applicantData?.job_post?.stages_clone?.find(
+			(stage: Stage) => stage?._id === applicantData?.current_stage.stage?._id,
+		);
 	}
 }

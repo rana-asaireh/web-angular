@@ -11,7 +11,7 @@ import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-rou
 import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/components/jobs-requisitions-v2/jobs-requisitions-v2.component';
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
 import { InterviewsV2Component } from '@v2/jobs-v2/interviews/components/interviews-v2/interviews-v2.component';
-import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
+import { AdvancedSharedApplicantsV2Component } from '@v2/applicant-v2/shared-applicants/components/advanced-shared-applicants-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
 import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2.component';
 import { JobsSharedOffersListV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/jobs-shared-offers-list-v2/jobs-shared-offers-list-v2.component';
 

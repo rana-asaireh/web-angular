@@ -45,7 +45,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	SHARED_ITEM_STATUS = SHARED_ITEM_STATUS;
 	currentUserId = '';
 	isSuperAdmin = false;
-	applicantAvatar = '';
 	isCanAcceptRejectOffer = false;
 	isStatusRejected = false;
 	isStatusApproved = false;
@@ -232,10 +231,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	viewJobDetails(jobId: string): void {
 		this.router.navigateByUrl(`/jobs/details/${jobId}`);
-	}
-
-	viewProfile(userId: string): void {
-		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);
 	}
 
 	openApproversModal(): void {

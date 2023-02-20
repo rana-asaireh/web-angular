@@ -35,8 +35,6 @@ export class CheckboxComponent implements OnChanges {
 	}
 
 	ngOnChanges(change: SimpleChanges): void {
-		console.log(this.input.key, this.form);
-
 		// preselect checkboxes for related checkboxes
 		if (this.input.config?.checkedValues) {
 			this.selectedCheckboxes = [...this.input.config?.checkedValues];

@@ -12,6 +12,7 @@ import { JobsSharedOffersItemV2Component } from './components/jobs-shared-offers
 import { JobsSharedOffersActionsModalV2Component } from './components/jobs-shared-offers-actions-modal-v2/jobs-shared-offers-actions-modal-v2.component';
 import { ApproversModalV2Component } from './components/approvers-modal-v2/approvers-modal-v2.component';
 import { JobsSharedOffersGroupV2Component } from './components/jobs-shared-offers-group-v2/jobs-shared-offers-group-v2.component';
+import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 
 @NgModule({
 	declarations: [
@@ -30,6 +31,7 @@ import { JobsSharedOffersGroupV2Component } from './components/jobs-shared-offer
 		RouterModule,
 		SharedModule,
 		TalentAcquisitionModule,
+		ProfileV2Module,
 	],
 	exports: [],
 })

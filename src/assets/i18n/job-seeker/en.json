@@ -141,7 +141,7 @@
         "profile_grade": "Grade: {{grade}} out of {{grading_system}}",
         "general_information": "General Information",
         "contact_information": "Contact information",
-        "registration_date": "Registration date",
+        "registration_date": "Registration Date",
         "last_seen": "Last seen",
         "reference": "Reference Id:",
         "summary": "Summary",

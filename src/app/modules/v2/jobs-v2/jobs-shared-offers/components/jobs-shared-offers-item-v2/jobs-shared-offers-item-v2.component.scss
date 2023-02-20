@@ -1,15 +1,4 @@
 @import 'src/app/styles/variables';
-.applicant-profile-container {
-	width: 40px;
-	height: 40px;
-	overflow: hidden;
-	img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-}
-
 .job-card-border {
 	border-color: $border-color;
 	border-style: solid;
