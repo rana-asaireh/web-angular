@@ -1122,6 +1122,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "unmandotary": "غير مطلوب",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",

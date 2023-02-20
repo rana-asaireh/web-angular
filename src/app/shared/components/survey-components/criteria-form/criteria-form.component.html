@@ -46,10 +46,10 @@
 						></hyr-form-input>
 					</div>
 					<div
-						class="mt-2 mt-lg-0"
+						class="d-flex mt-2 mt-lg-0"
 						[ngClass]="{
 							'col-lg-3': criteria.value.type !== questionTypes.FREE_QUESTION,
-							'col-lg-10': criteria.value.type === questionTypes.FREE_QUESTION
+							'col-lg-8': criteria.value.type === questionTypes.FREE_QUESTION
 						}"
 					>
 						<hyr-form-input
@@ -57,6 +57,11 @@
 							[input]="criterionType"
 							[form]="criteria"
 							(dropdownChanged)="criterionTypeChanged($event, criteria)"
+						></hyr-form-input>
+						<hyr-form-input
+							controlName="not_required"
+							[input]="required"
+							[form]="criteria"
 						></hyr-form-input>
 					</div>
 					<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">

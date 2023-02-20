@@ -28,7 +28,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
-		criteria: { id: string; weight: number; value: number; type: string; not_calculated?: boolean }[];
+		criteria: {
+			id: string;
+			weight: number;
+			value: number;
+			type: string;
+			not_calculated?: boolean;
+			not_required?: boolean;
+		}[];
 		comments: string;
 	} = {
 		categoryId: '',
@@ -103,6 +110,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
 					not_calculated: criterion.not_calculated,
+					not_required: criterion.not_required,
 				};
 			});
 		this.calculateCategoryScore();
@@ -167,12 +175,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
 		const totalCriteriaWeight = this.categoryInformation.criteria
-			.filter(
-				criteria =>
+			.filter(criteria => {
+				console.log(criteria);
+				return (
 					!criteria?.not_calculated &&
 					(criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-						(criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criteria.weight)),
-			)
+						(criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criteria.weight))
+				);
+			})
 			.map(criteria => criteria.weight)
 			.reduce((totalScore: number, currentScore: number) => totalScore + currentScore, 0);
 		totalCriteriaWeight

@@ -16,6 +16,7 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-criteria-form',
@@ -83,6 +84,14 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		],
 		validation: {
 			required: true,
+		},
+	});
+	required: InputBase<boolean> = new Checkbox({
+		key: 'not_required',
+		label: 'settings.stages_builder.unmandotary',
+		value: false,
+		config: {
+			hideTopLabel: true,
 		},
 	});
 
@@ -276,6 +285,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 								weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 							}),
 							type: this.inputsGenerator.generateFormControl(this.criterionType),
+							not_required: this.inputsGenerator.generateFormControl(this.required),
 						});
 					}),
 				),
@@ -289,6 +299,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 					name: item.display_name,
 					weight: item.weight,
 					type: item.type,
+					not_required: !!item.not_required,
 				};
 			}),
 		);
@@ -302,6 +313,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				name: this.inputsGenerator.generateFormControl(this.criteriaName),
 				weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 				type: this.inputsGenerator.generateFormControl(this.criterionType),
+				not_required: this.inputsGenerator.generateFormControl(this.required),
 			}),
 		);
 	}
