@@ -100,6 +100,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
+	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
+	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	registrationFormsData: RegistrationForm[] = [];
 	isPublish = false;
 	canEditOnPublish = true;
@@ -1558,6 +1560,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue?.joiningDate) {
 				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
 				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
+			}
+
+			if (this.formInitialValue?.salaryCurrencyItem) {
+				const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
+				if (currencyField) {
+					const currencyExists = currencyField.options?.find(
+						currency => currency.key === this.formInitialValue.salaryCurrencyItem?._id,
+					);
+					if (!currencyExists?.value) {
+						currencyField.options?.unshift({
+							id: -1,
+							key: this.formInitialValue.salaryCurrencyItem?._id,
+							value:
+								this.formInitialValue.salaryCurrencyItem?.translations?.[
+									this.currentUserService.getCurrentLanguage()?.toUpperCase()
+								]?.name || this.formInitialValue.salaryCurrencyItem.name,
+						});
+					}
+				}
 			}
 			this.form.patchValue({
 				...this.formInitialValue,

@@ -527,6 +527,9 @@
 					[formGroup]="form"
 					[inputData]="field"
 					[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+					(uploadStarted)="extraFieldUploadStarted.emit()"
+					(uploadEnded)="extraFieldUploadEnded.emit()"
+					(uploadFailed)="extraFieldUploadEnded.emit()"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

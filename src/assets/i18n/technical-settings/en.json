@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "password_life_time_enabled": "Enable password life time",
         "password_life_time":"Password Life Time",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions":"Limited Sessions",

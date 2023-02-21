@@ -61,6 +61,9 @@ export class JobSubmitComponent implements OnInit {
 	isPublish = false;
 	jobPost!: JobPostGETModel;
 
+	// This will store the number of in progress uploads (for extra fields)
+	inProgressFileUploads = 0;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -167,6 +170,12 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	submitJobForm(extraData?: { comment: string }): void {
+		if (this.inProgressFileUploads) {
+			this.toastService.show(this.translateService.instant('man_power_plan.you_have_file_upload_in_progress'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
@@ -302,7 +311,13 @@ export class JobSubmitComponent implements OnInit {
 					});
 					this.activeModal.close();
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
+						this.router.navigate(['/admin/man-power-plan'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				},
 				_ => {
@@ -378,6 +393,7 @@ export class JobSubmitComponent implements OnInit {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: this.paginationService.getSelectedPage(),
+									scrollTop: true,
 								},
 							});
 						}, REDIRECT_AFTER_TIME);
@@ -398,6 +414,7 @@ export class JobSubmitComponent implements OnInit {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: this.paginationService.getSelectedPage(),
+								scrollTop: true,
 							},
 						});
 					}, REDIRECT_AFTER_TIME);
@@ -409,6 +426,7 @@ export class JobSubmitComponent implements OnInit {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
 							page: this.paginationService.getSelectedPage(),
+							scrollTop: true,
 						},
 					});
 				}, REDIRECT_AFTER_TIME);
@@ -442,7 +460,7 @@ export class JobSubmitComponent implements OnInit {
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
-			let controlInputValues = formInputValue?.[field.label];
+			let controlInputValues = formInputValue?.[field.key];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
 					// change time object to String

@@ -2,6 +2,7 @@
     "man_power_plan": {
         "update": "Update",
         "nominee_updated": "Nominee updated",
+        "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
         "no_of_openings": "No of openings",
         "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",
@@ -317,6 +318,7 @@
         "save_and_publish_job": "Save and publish job",
         "job_post_published_successfully": "Job post was published successfully!",
         "contract_type":"Contract Type",
-        "stage_template": "Stage Template"
+        "stage_template": "Stage Template",
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
     }
 }

@@ -30,6 +30,8 @@ export class LoginComponent implements OnInit {
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
 	sessionInterruptedError = false;
+	isPasswordExpired = false;
+	RESET_PASSWORD = 'resetPassword';
 
 	constructor(
 		private authService: AuthService,
@@ -143,10 +145,7 @@ export class LoginComponent implements OnInit {
 				this.errorMsg = error?.error?.message;
 				// to navigate to forget password page if the password lifetime expired
 				if (this.errorMsg === 'please_reset_your_password') {
-					this.router.navigate(['forget-password'], {
-						relativeTo: this.activatedRoute,
-						queryParams: { ['isPasswordExpired']: true },
-					});
+					this.isPasswordExpired = true;
 				}
 			},
 		);
@@ -299,5 +298,25 @@ export class LoginComponent implements OnInit {
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUser.setUserData(data, rememberMe);
 		this.onLoginPassed();
+	}
+
+	onResetLinkClicked(event: string): void {
+		const data = {
+			email: event,
+			token: '',
+			emailType: this.RESET_PASSWORD,
+		};
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise
+				.execute(environment.recaptchaSiteKey, { action: 'FORGET_PASSWORD' })
+				.then((token: any) => {
+					data.token = token;
+					this.authService.forgetPassword(data).subscribe(() => {
+						this.toastService.show('login.reset_link_sent_success_message', {
+							classname: 'bg-success text-light',
+						});
+					});
+				});
+		});
 	}
 }

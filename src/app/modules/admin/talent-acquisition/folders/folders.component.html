@@ -25,7 +25,11 @@
 					<div class="folder-head rounded-top"></div>
 					<div class="folder rounded-right rounded-bottom"></div>
 				</div>
-				<a class="mb-0 mt-2 mx-3" [routerLink]="'./folder/' + folder._id">
+				<a
+					class="folder-name text-truncate mb-0 mt-2 mx-3"
+					[title]="folder.name"
+					[routerLink]="'./folder/' + folder._id"
+				>
 					{{ folder.name }}
 				</a>
 			</div>
