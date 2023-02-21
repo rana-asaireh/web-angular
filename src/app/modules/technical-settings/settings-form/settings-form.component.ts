@@ -490,14 +490,6 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	defaultLanguage: DynamicInput = {
-		key: 'default_language',
-		label: 'technical_settings.default_language',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
 	targetedOrgStructureEnabled: DynamicInput = {
 		key: 'targeted_org_structure_enabled',
 		label: 'technical_settings.targeted_org_structure_enabled',
@@ -952,7 +944,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
-			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
@@ -1195,7 +1186,6 @@ export class SettingsFormComponent implements OnInit {
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
-				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
