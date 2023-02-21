@@ -12,6 +12,8 @@
         "is_default_language": "Is default language?",
         "dictionary_language_added_successfully": "Dictionary language added successfully",
         "dictionary_language_updated_successfully": "Dictionary language updated successfully",
+        "phone_field_settings": "Phone field settings",
+        "phone_default_country": "Phone default country",
         "password_life_time":"Password Life Time",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions":"Limited Sessions",
