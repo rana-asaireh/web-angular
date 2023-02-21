@@ -30,3 +30,9 @@
 .border-primary {
 	border: $border-width solid var(--primary) !important;
 }
+
+.gradient-border {
+	border-width: 1px;
+	border-style: solid;
+	border-image: linear-gradient(to bottom, $gradient-border, rgba(0, 0, 0, 0)) 0 100%;
+}
