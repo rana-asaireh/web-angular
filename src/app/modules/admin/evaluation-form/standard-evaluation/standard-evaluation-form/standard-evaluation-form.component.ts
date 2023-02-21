@@ -214,10 +214,15 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	submitEvaluationForm(submit: boolean): void {
-		if (submit) {
+		const haveFreeQuestionsUniqueName = this.freeQuestionsNamesValid(this.categories);
+		if (!haveFreeQuestionsUniqueName) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.free_questions_name_unique'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		} else if (submit) {
 			this.form.markAllAsTouched();
 			scrollToFirstInvalidControl();
-			const haveFreeQuestionsUniqueName = this.freeQuestionsNamesValid(this.categories);
 			if (this.form.valid && haveFreeQuestionsUniqueName) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
@@ -232,11 +237,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 					},
 					() => {},
 				);
-			} else if (!haveFreeQuestionsUniqueName) {
-				this.toastService.show(this.translateService.instant('talent_acquisition.free_questions_name_unique'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
 			}
 		} else {
 			this.submitEvaluationRequest(submit);
