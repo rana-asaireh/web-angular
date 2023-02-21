@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
         "no_of_openings": "No of openings",
         "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",
