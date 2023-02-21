@@ -322,6 +322,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {
+		this.filtersV2Service.latestActiveFilter = '';
 		section.isShowDeleted = !section.isShowDeleted;
 		this.showMoreHandler(section, filter, false);
 	}
