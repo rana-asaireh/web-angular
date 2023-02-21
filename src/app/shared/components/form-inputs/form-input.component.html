@@ -115,6 +115,7 @@
 			(inputUpdated)="fileInputUpdated($event)"
 			(fileRemoved)="fileRemoved.emit($event)"
 			(uploadStarted)="fileInputUploadStarted($event)"
+			(uploadFailed)="uploadFailed.emit()"
 			[form]="form"
 		>
 		</hyr-file-upload>
