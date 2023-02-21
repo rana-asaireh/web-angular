@@ -127,6 +127,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		this.fillFormData();
+		console.log(this.templateData);
 	}
 
 	fillFormData(): void {
@@ -151,8 +152,15 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			name: this.templateData.name,
 			email_variables: [...this.templateData.email_variables],
 			lang: this.templateData.lang,
-			subject: this.formGroup.value.subject,
-			content: this.editorContent,
+			subject: this.templateData.subject || '',
+			content: this.templateData.content || '',
+			translations: {
+				...this.templateData.translations,
+				[this.selectedLanguage]: {
+					content: this.editorContent,
+					subject: this.formGroup.controls.subject?.value,
+				},
+			},
 		});
 	}
 
@@ -172,18 +180,21 @@ export class EditorFormComponent implements OnInit, OnChanges {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.templateData.content = '';
-					this.formSubmitted.emit({
-						_id: res._id,
-						name: res.name,
-						variables: [...res.email_variables],
-						lang: res.lang,
-						subject: res.subject,
-						content: res.content,
-						email_enabled: res.email_enabled,
-						notification_enabled: res.notification_enabled,
-						notification_title: res.notification_title,
-						notification_content: res.notification_content,
-					});
+					this.templateData._id = res._id;
+					this.templateData.name = res.name;
+					this.templateData.email_variables = [...res.email_variables];
+					this.templateData.lang = res.lang;
+					this.templateData.subject = res.subject;
+					this.templateData.content = res.content;
+					this.templateData.email_enabled = res.email_enabled;
+					this.templateData.notification_enabled = res.notification_enabled;
+					this.templateData.notification_title = res.notification_title;
+					this.templateData.notification_content = res.notification_content;
+					this.templateData.translations = res.translations;
+					this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
+					this.formGroup.controls.subject?.patchValue(
+						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+					);
 				});
 			})
 			.catch(() => {});

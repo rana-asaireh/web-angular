@@ -8,12 +8,14 @@ import { AlertTemplate } from '@shared/models/templates';
 })
 export class EmailTemplatePreviewComponent implements OnInit {
 	@Output() exitPreviewClicked = new EventEmitter<any>();
+	@Input() selectedLanguage!: string;
 	@Input() emailTemplateItemDetails: AlertTemplate = {
 		_id: '',
 		content: '',
 		name: '',
 		subject: '',
 		email_variables: [],
+		translations: {},
 	};
 
 	constructor() {}
