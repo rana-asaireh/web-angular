@@ -12,6 +12,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-roles-list',
@@ -133,6 +134,7 @@ export class RolesListComponent implements OnInit {
 									this.roles = res;
 								});
 							this.loading = false;
+							scrollTo();
 						},
 					);
 				}

@@ -103,6 +103,7 @@ export class RolesSubmitFormComponent implements OnInit {
 					),
 					{ classname: 'bg-success text-light' },
 				);
+				scrollTo();
 			},
 			() => {
 				scrollTo();
