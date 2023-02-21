@@ -128,9 +128,13 @@ export class RolesListComponent implements OnInit {
 						},
 						() => {
 							this.rolesService
-								.get({ page: 1, status: this.searchQuery.status })
+								.get({ page: this.paginationService.pagination.page, status: this.searchQuery.status })
 								.subscribe((res: Roles) => {
-									this.paginationService.setPagination(1, res.totalDocs, res.limit);
+									this.paginationService.setPagination(
+										this.paginationService.pagination.page,
+										res.totalDocs,
+										res.limit,
+									);
 									this.roles = res;
 								});
 							this.loading = false;

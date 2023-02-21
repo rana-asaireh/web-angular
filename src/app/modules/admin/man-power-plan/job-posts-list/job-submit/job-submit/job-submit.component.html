@@ -29,6 +29,8 @@
 	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 	(updateOrgStructureList)="updateOrgStructureList($event)"
 	(isFormDisabled)="formDisabled($event)"
+	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
+	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
 ></hyr-job-submit-form>
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"

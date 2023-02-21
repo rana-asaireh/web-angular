@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { environment } from 'src/environments/environment';
 @Component({
@@ -6,14 +6,12 @@ import { environment } from 'src/environments/environment';
 	templateUrl: './forget-password.component.html',
 	styleUrls: ['./forget-password.component.scss'],
 })
-export class ForgetPasswordComponent implements OnInit {
+export class ForgetPasswordComponent {
 	isLoading = false;
 	formSubmittedSuccessfully = false;
 	errorMsg = '';
 
 	constructor(private authService: AuthService) {}
-
-	ngOnInit(): void {}
 
 	forgetPasswordSubmitted(forgetPasswordData: { email: string; emailType: string }): void {
 		const data = {

@@ -2,14 +2,19 @@
 	<h2 class="fs-20 text-capitalize m-0">
 		{{ 'talent_acquisition.folders' | translate }}
 	</h2>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="talent_acquisition.create_new"
-		(clicked)="createUpdateFolder()"
-		*ngIf="canCreate"
+	<div
+		class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 	>
-	</hyr-button>
+		<hyr-search-bar class="mr-1" [filter]="searchQuery.status"> </hyr-search-bar>
+		<hyr-button
+			type="button"
+			classes="btn-primary"
+			label="talent_acquisition.create_new"
+			(clicked)="createUpdateFolder()"
+			*ngIf="canCreate"
+		>
+		</hyr-button>
+	</div>
 </div>
 <hyr-spinner *ngIf="!folderList"></hyr-spinner>
 <div *ngIf="folderList" class="row mx-n1">
@@ -20,7 +25,11 @@
 					<div class="folder-head rounded-top"></div>
 					<div class="folder rounded-right rounded-bottom"></div>
 				</div>
-				<a class="mb-0 mt-2 mx-3" [routerLink]="'./folder/' + folder._id">
+				<a
+					class="folder-name text-truncate mb-0 mt-2 mx-3"
+					[title]="folder.name"
+					[routerLink]="'./folder/' + folder._id"
+				>
 					{{ folder.name }}
 				</a>
 			</div>
@@ -30,15 +39,22 @@
 					classes="p-1 m-1 border-body text-danger"
 					icon="delete"
 					(clicked)="deleteFolder(folder)"
-					*ngIf="canUpdate"
+					*ngIf="canUpdate && !folder.deleted"
 				></hyr-button>
 				<hyr-button
 					type="button"
 					classes="p-1 m-1 text-body border-body text-primary"
 					icon="edit"
 					(clicked)="createUpdateFolder(folder)"
-					*ngIf="canDelete"
+					*ngIf="canDelete && !folder.deleted"
 				></hyr-button>
+				<button
+					*ngIf="folder.deleted"
+					(click)="deleteFolder(folder)"
+					class="btn btn-delete p-0 bg-white primary-border mr-1"
+				>
+					<span class="p-2 material-icons fs-16 text-danger">restore</span>
+				</button>
 			</div>
 		</div>
 	</div>
@@ -52,3 +68,4 @@
 		[maxSize]="5"
 	></hyr-pagination>
 </div>
+<hyr-no-results-found [noResultsFound]="!folderList?.docs?.length"></hyr-no-results-found>

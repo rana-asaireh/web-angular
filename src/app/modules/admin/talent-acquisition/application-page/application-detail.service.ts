@@ -8,6 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { JobOffer } from '@shared/models/applicant';
 import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -208,7 +209,9 @@ export class ApplicationDetailService {
 	 */
 	offerActionForApprovers(body?: any): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.talentAcquisition.offerActionForApprovers.replace('{id}', body.offerId), body)
+			.put(apiPaths.admin.talentAcquisition.offerActionForApprovers.replace('{id}', body.offerId), body, {
+				params: { ...(isNotNullable(body.approverId) && { approverId: body.approverId }) },
+			})
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -222,7 +225,9 @@ export class ApplicationDetailService {
 	 */
 	offerActionForSeeker(body?: any): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body)
+			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body, {
+				params: { ...(isNotNullable(body.approverId) && { approverId: body.approverId }) },
+			})
 			.pipe(
 				map((data: any) => {
 					return data;

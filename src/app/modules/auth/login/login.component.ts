@@ -1,6 +1,6 @@
 import { Component, OnInit, NgZone } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -29,6 +29,9 @@ export class LoginComponent implements OnInit {
 	errorMsg = '';
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
+	sessionInterruptedError = false;
+	isPasswordExpired = false;
+	RESET_PASSWORD = 'resetPassword';
 
 	constructor(
 		private authService: AuthService,
@@ -37,7 +40,6 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
-
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
@@ -47,6 +49,9 @@ export class LoginComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
+		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
 		if (confirmationToken) {
@@ -138,6 +143,10 @@ export class LoginComponent implements OnInit {
 			error => {
 				this.isLoading = false;
 				this.errorMsg = error?.error?.message;
+				// to navigate to forget password page if the password lifetime expired
+				if (this.errorMsg === 'please_reset_your_password') {
+					this.isPasswordExpired = true;
+				}
 			},
 		);
 	};
@@ -289,5 +298,25 @@ export class LoginComponent implements OnInit {
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUser.setUserData(data, rememberMe);
 		this.onLoginPassed();
+	}
+
+	onResetLinkClicked(event: string): void {
+		const data = {
+			email: event,
+			token: '',
+			emailType: this.RESET_PASSWORD,
+		};
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise
+				.execute(environment.recaptchaSiteKey, { action: 'FORGET_PASSWORD' })
+				.then((token: any) => {
+					data.token = token;
+					this.authService.forgetPassword(data).subscribe(() => {
+						this.toastService.show('login.reset_link_sent_success_message', {
+							classname: 'bg-success text-light',
+						});
+					});
+				});
+		});
 	}
 }

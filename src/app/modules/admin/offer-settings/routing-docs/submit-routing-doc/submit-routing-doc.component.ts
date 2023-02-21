@@ -46,8 +46,7 @@ export class SubmitRoutingDocComponent implements OnInit {
 		});
 	}
 
-	preview($event: any): void {
-		this.routingDocItemDetails.content = $event.editorContent;
+	preview(): void {
 		this.mode = 'preview';
 	}
 

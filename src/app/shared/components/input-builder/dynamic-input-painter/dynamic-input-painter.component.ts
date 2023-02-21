@@ -44,6 +44,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	@Output() uploadFailed: EventEmitter<void> = new EventEmitter();
 	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
@@ -160,7 +161,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
-						hideTopLabel: true,
+						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
 							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
 								? 'flex-row'

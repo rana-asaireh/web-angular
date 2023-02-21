@@ -60,6 +60,9 @@ export class JobSubmitComponent implements OnInit {
 	isPublish = false;
 	jobPost!: JobPostGETModel;
 
+	// This will store the number of in progress uploads (for extra fields)
+	inProgressFileUploads = 0;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -104,7 +107,7 @@ export class JobSubmitComponent implements OnInit {
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.jobExtraFieldsService.findOne(),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
-			this.orgStructureList = currentUserOrgStructures;
+			this.orgStructureList = currentUserOrgStructures.docs;
 			this.admins = admins;
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;
@@ -165,6 +168,12 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	submitJobForm(extraData?: { comment: string }): void {
+		if (this.inProgressFileUploads) {
+			this.toastService.show(this.translateService.instant('man_power_plan.you_have_file_upload_in_progress'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
@@ -300,7 +309,13 @@ export class JobSubmitComponent implements OnInit {
 					});
 					this.activeModal.close();
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan']);
+						this.router.navigate(['/admin/man-power-plan'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
 					}, REDIRECT_AFTER_TIME);
 				},
 				_ => {
@@ -375,7 +390,8 @@ export class JobSubmitComponent implements OnInit {
 							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
-									page: '1',
+									page: this.paginationService.getSelectedPage(),
+									scrollTop: true,
 								},
 							});
 						}, REDIRECT_AFTER_TIME);
@@ -396,6 +412,7 @@ export class JobSubmitComponent implements OnInit {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
+								scrollTop: true,
 							},
 						});
 					}, REDIRECT_AFTER_TIME);
@@ -407,6 +424,7 @@ export class JobSubmitComponent implements OnInit {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
 							page: '1',
+							scrollTop: true,
 						},
 					});
 				}, REDIRECT_AFTER_TIME);
@@ -440,7 +458,7 @@ export class JobSubmitComponent implements OnInit {
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
-			let controlInputValues = formInputValue?.[field.label];
+			let controlInputValues = formInputValue?.[field.key];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
 					// change time object to String
@@ -470,17 +488,19 @@ export class JobSubmitComponent implements OnInit {
 			this.jobExtraFields = [];
 			return;
 		}
+		// keeps the old extra fields if the extra fields are deleted
+		this.jobExtraFields = jobExtraFieldsFromJobPost;
 		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
 			// find index from JobPostExtraFields, if field from JobExtraFields is exists
 			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
-			if (index > -1) {
-				// if exists, fill answered data from jobpost details
-				field.answer = jobExtraFieldsFromJobPost[index]?.answer;
-				field.comment = jobExtraFieldsFromJobPost[index]?.comment;
-				field.options = jobExtraFieldsFromJobPost[index]?.options;
-				// if you want more details from JobPostExtraFields you can use this.jobExtraFields({...field, ...jobExtraFieldsFromJobPost[index]})
+			if (
+				index === -1 &&
+				!this.router.url.includes('requestJob') &&
+				!this.router.url.includes('publish') &&
+				!this.router.url.includes('edit-vacancy')
+			) {
+				this.jobExtraFields.push(field);
 			}
-			this.jobExtraFields.push(field);
 		});
 	}
 

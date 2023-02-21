@@ -1,5 +1,6 @@
 {
     "forget_password": {
+        "password_expired_message": "Your password was expired, please reset it",
         "forget_password": "Forget Password",
         "your_email": "Your Email",
         "email_sent_to_you": "An Email has been sent to you to reset your password.",

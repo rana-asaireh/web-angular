@@ -12,7 +12,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
@@ -210,9 +210,9 @@ export class AdvancedSearchComponent implements OnInit {
 	getOrgStructureList(event?: SearchEvent): void {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: event?.data.term || '', showAllOrgs: true })
-			.subscribe((data: OrgStructure[]) => {
-				this.orgStructureList = data;
-				this.orgStructure.options = populateDropDownItems(data);
+			.subscribe((data: OrgStructureDocs) => {
+				this.orgStructureList = data.docs;
+				this.orgStructure.options = populateDropDownItems(data.docs);
 			});
 	}
 

@@ -72,6 +72,7 @@
 				label="job_seeker.accept_offer"
 				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
+				[disabled]="isAcceptOfferButtonDisabled"
 			></hyr-button>
 		</div>
 	</div>

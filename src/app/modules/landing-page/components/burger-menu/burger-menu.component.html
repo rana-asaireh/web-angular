@@ -1,33 +1,104 @@
 <button
 	type="button"
-	class="btn btn-outline-primary outline-none burger-menu-btn d-flex p-1 shadow-none"
-	(click)="collapse.toggle()"
+	class="burger-menu-btn d-lg-none d-flex"
 	[attr.aria-expanded]="!isCollapsed"
 	aria-controls="collapseExample"
-	[class]="hideClass"
+	(click)="isCollapsed = !isCollapsed"
+	[ngClass]="!isCollapsed ? 'open' : ''"
 >
-	<span class="material-icons"> menu </span>
+	<span class="material-icons d-flex justify-content-center align-items-center w-100 h-100">menu</span>
 </button>
-<div
-	#collapse="ngbCollapse"
-	[(ngbCollapse)]="isCollapsed"
-	class="w-100 bg-white position-absolute menu-container mt-3 border-top border-bottom"
-	[class]="hideClass"
->
-	<ul class="list-unstyled">
-		<li
-			*ngFor="let item of linksData; let last = last"
-			class="py-3 px-4 burger-menu-item"
-			[ngClass]="{ 'border-bottom': !last }"
+<div class="landing-page-mobile-panel-container">
+	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="!isCollapsed ? 'open' : ''">
+		<div class="p-3 d-flex justify-content-between align-items-center border-bottom">
+			<div class="sidebar_logo">
+				<hyr-logo></hyr-logo>
+			</div>
+			<div>
+				<a class="cursor-pointer px-3" (click)="isCollapsed = !isCollapsed">
+					<span class="icon material-icons"> close </span>
+				</a>
+				<a class="cursor-pointer" (click)="currentUserService.switchLanguage(getNotSelectedLanguage())">
+					<span class="text-body icon material-icons">language</span>
+				</a>
+			</div>
+		</div>
+		<div
+			class="px-3 py-5 bg-primary d-flex border-bottom align-items-center"
+			*ngIf="currentUserService.isCurrentUserLoggedIn()"
 		>
-			<a [href]="item.link"> {{ item.label | translate }}</a>
-			
-		</li>
-		<li class="py-3 px-3 d-flex">
-			<hyr-login-bar></hyr-login-bar>
-		</li>
-		<li class="border-bottom border-top bg-primary py-2">
-			<hyr-language-selector selectorType="button" classes="m-0"></hyr-language-selector>
-		</li>
-	</ul>
+			<div
+				class="d-flex align-items-center user-logo-container align-items-center justify-content-center primary-border rounded-circle sidebar_user_avatar"
+			>
+				<img
+					(error)="userLogoLoadingError = true"
+					[src]="userLogo"
+					class="rounded-circle"
+					alt="user"
+					*ngIf="userLogo && !userLogoLoadingError"
+				/>
+				<span
+					*ngIf="!userLogo || userLogoLoadingError"
+					class="rounded-circle text-white fs-26 opacity-4 material-icons"
+				>
+					person_outline
+				</span>
+			</div>
+			<div class="font-weight-bold mx-2">
+				<div class="font-weight-bold text-white fs-16">{{ user?.full_name }}</div>
+				<div class="user-role fs-12 text-white opacity-1">{{ userRole }}</div>
+			</div>
+		</div>
+		<div class="overflow-auto h-100">
+			<ul class="list-unstyled fs-20">
+				<li
+					*ngFor="let item of linksData; let last = last"
+					class="px-4 burger-menu-item"
+					[ngClass]="{ 'border-bottom': !last }"
+				>
+					<a [href]="item.link" class="text-body"> {{ item.label | translate }}</a>
+				</li>
+				<hr *ngIf="linksData?.length" />
+				<li
+					class="p-4 font-weight-bold d-flex flex-row align-items-center"
+					*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+					[routerLink]="currentUserService.getUserDefaultPage()"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.to_the_system' | translate }}</span>
+				</li>
+				<li
+					class="p-4 font-weight-bold d-flex flex-row align-items-center"
+					*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+					[routerLink]="currentUserService.getUserDefaultPage()"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.profile' | translate }}</span>
+				</li>
+				<li
+					class="p-4 fs-14 font-weight-bold d-flex flex-row align-items-center"
+					*ngIf="
+						currentUserService.isProfileCompleted() ||
+						currentUserService.getUserType() !== userTypes.JOB_SEEKER
+					"
+					routerLink="/user-settings/change-password"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.settings' | translate }}</span>
+				</li>
+				<li
+					class="p-4 d-flex flex-row align-items-center"
+					*ngIf="currentUserService.isCurrentUserLoggedIn()"
+					(click)="logout()"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'others.sign_out' | translate }}</span>
+				</li>
+				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
+					<a routerLink="/auth" class="fs-16 text-dark font-weight-600">{{ 'login.login' | translate }}</a>
+				</li>
+				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
+					<a routerLink="/auth/jobseeker/signup" class="fs-16 text-dark font-weight-600">{{
+						'login.sign_up' | translate
+					}}</a>
+				</li>
+			</ul>
+		</div>
+	</aside>
 </div>
