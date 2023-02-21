@@ -46,8 +46,10 @@ export class SkillsLanguagesFormItemComponent implements OnInit {
 
 	translateSkills(): void {
 		if (this.field?.primaryLabel) {
-			this.field.primaryLabel.job_seeker = this.field.primaryLabel.translations?.AR?.job_seeker;
-			this.field.primaryLabel.job_post = this.field.primaryLabel.translations?.AR?.job_post;
+			this.field.primaryLabel.job_seeker =
+				this.field.primaryLabel.translations?.AR?.job_seeker || this.field.primaryLabel.job_seeker;
+			this.field.primaryLabel.job_post =
+				this.field.primaryLabel.translations?.AR?.job_post || this.field.primaryLabel.job_post;
 		}
 	}
 }
