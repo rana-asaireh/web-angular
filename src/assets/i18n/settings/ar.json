@@ -181,7 +181,7 @@
         "experience_level": "مستوى الخبرة",
         "from_value_should_be_less_than_to_value": "القيمة العليا يجب أن تكون أقل من الحد الأعلى",
         "min_should_be_less_than_max": "القيمة الصغرى يجب أن تكون أقل من الحد الأعلى",
-        "drag_tip": "قم بإجراء الطلب باستخدام Dragag and Hold",
+        "draged_tip": "قم بإجراء الطلب باستخدام (اضغط وحرّك)",
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",

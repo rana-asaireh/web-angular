@@ -180,7 +180,7 @@
         "experience_level": "Experience Level",
         "from_value_should_be_less_than_to_value": "From value should be less than To value",
         "min_should_be_less_than_max": "Min should be less than Max",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "draged_tip": "Make Order Using Click Hold And Move",
         "gender": "Gender",
         "genders": "Genders",
         "visa_status": "Visa Status",
