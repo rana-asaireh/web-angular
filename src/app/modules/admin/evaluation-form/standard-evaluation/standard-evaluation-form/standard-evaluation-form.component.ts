@@ -223,7 +223,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		} else if (submit) {
 			this.form.markAllAsTouched();
 			scrollToFirstInvalidControl();
-			if (this.form.valid && haveFreeQuestionsUniqueName) {
+			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
 					'talent_acquisition.submit_evaluation_confirmation_header',
