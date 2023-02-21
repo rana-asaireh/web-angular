@@ -67,9 +67,6 @@ export class GeneralInfoModalComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 		},
-		validations: {
-			exists: true,
-		},
 	};
 	cv: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
