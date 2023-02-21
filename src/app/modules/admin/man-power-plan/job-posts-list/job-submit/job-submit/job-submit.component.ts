@@ -390,7 +390,7 @@ export class JobSubmitComponent implements OnInit {
 							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
-									page: this.paginationService.getSelectedPage(),
+									page: '1',
 									scrollTop: true,
 								},
 							});
