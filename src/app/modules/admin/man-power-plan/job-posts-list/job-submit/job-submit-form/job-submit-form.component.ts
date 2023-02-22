@@ -79,6 +79,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./job-submit-form.component.scss'],
 })
 export class VacancySubmitFormComponent implements OnInit, OnChanges {
+	@Input() isCopy = false;
 	@Input() isFullDetails = false;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() formInitialValue: any = null;
@@ -1478,7 +1479,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		// show or hide nominee section in job form
 		if (this.websiteSettings) {
 			this.isNomineeShown =
-				(!this.jobPost && this.websiteSettings?.show_nominee_section) || this.jobPost?.show_nominee_section;
+				(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
+				(this.websiteSettings?.show_nominee_section && this.isCopy) ||
+				this.jobPost?.show_nominee_section;
 		}
 
 		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
