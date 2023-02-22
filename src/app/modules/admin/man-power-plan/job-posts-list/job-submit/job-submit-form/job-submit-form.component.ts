@@ -109,6 +109,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dayOfTommorow = this.today.getDate() + 1;
 	filterByOrg = false;
 	hideSalaryScale = false;
+	otherId = '';
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -1109,6 +1110,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
 		private orgStructureService: OrgStructureService,
+		private changeDetectorRef: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -2491,6 +2493,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
+				response.docs.forEach(country => {
+					if (country.is_other) {
+						this.otherId = country._id;
+					}
+				});
+
 				if (fieldName === 'countryOfTheJob') {
 					this.countryOfTheJobJInfo = { countryOfTheJobList: response, term: term || '' };
 				} else if (fieldName === 'nationalities') {
@@ -2519,6 +2527,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}
 					this.cityOfTheJobInfo = { cityOfTheJobList: response, term: term || '' };
 					this.populateDropdownValues(response, 'cityOfTheJob', keepOldValues);
+					this.checkIfCountryValueIsOther();
 				});
 		} else {
 			this.populateDropdownValues({ docs: [] }, 'cityOfTheJob');
@@ -2854,6 +2863,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	dropdownChanged(event: any, field: JobPostField): void {
+		if (field.key === 'countryOfTheJob') {
+			this.checkIfCountryValueIsOther();
+		}
 		if (typeof field.dropdownChanged === 'function') {
 			field.dropdownChanged(event);
 		}
@@ -3160,5 +3172,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	targetedOrgStructureClear($event: { event: { input: InputBase } }): void {
 		this.targetedOrgStructureSearch({ data: { term: '' }, input: $event.event.input });
+	}
+
+	checkIfCountryValueIsOther(): void {
+		if (this.form.controls.countryOfTheJob.value === this.otherId) {
+			this.changeCityValidation(false);
+		} else {
+			this.changeCityValidation(true);
+		}
+	}
+	changeCityValidation(required: boolean): void {
+		this.extraDetailsFields.forEach((field, index) => {
+			if (field.key === 'cityOfTheJob' && !required) {
+				this.form.removeControl('cityOfTheJob');
+				field = { ...field, validation: {} };
+			} else if (field.key === 'cityOfTheJob' && required) {
+				if (field?.validation?.required) {
+					return;
+				} else {
+					field = { ...field, validation: { required: true } };
+				}
+			}
+			this.extraDetailsFields[index] = field;
+			this.changeDetectorRef.detectChanges();
+		});
 	}
 }
