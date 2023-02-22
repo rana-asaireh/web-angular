@@ -76,6 +76,7 @@
         "month": "Month",
         "reset": "Reset",
         "deleted": "deleted",
+        "status":"status",
         "press_enter_to_add": "Press Enter To Add Value",
         "validation_errors": "Validation Errors",
         "candidate_search": "Candidate search",
