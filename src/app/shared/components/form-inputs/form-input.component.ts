@@ -23,6 +23,7 @@ export class FormInputComponent implements OnInit {
 	@Output() dropdownOpened = new EventEmitter<any>();
 	@Output() dropdownCleared = new EventEmitter<any>();
 	@Output() dropdownRemove = new EventEmitter<any>();
+	@Output() dropdownValueAssignedOnLoad = new EventEmitter<any>();
 	@Output() addTag = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter();
