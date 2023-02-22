@@ -62,7 +62,7 @@ export class ProfileService {
 	submitEducation(data: { education_information: any[] }): Observable<any> {
 		data.education_information = data.education_information.map((education: any) => {
 			for (const [key, value] of Object.entries(education)) {
-				if (education[key].year && education[key].month && education[key].day) {
+				if (education[key]?.year && education[key]?.month && education[key]?.day) {
 					education[key] = yearMonthDay(value);
 				}
 			}
