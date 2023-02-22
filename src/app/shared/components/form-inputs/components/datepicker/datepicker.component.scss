@@ -66,6 +66,14 @@
 			padding: 0 6px 0 6px !important;
 			border: 0 !important;
 		}
+		ngb-datepicker-navigation-select > .form-select > option {
+			background-color: rgba($white, 0.1) !important;
+			border-radius: $border-radius-md;
+			color: $black;
+			font-weight: $font-weight-lighter;
+			padding: 0 6px 0 6px !important;
+			border: 0 !important;
+		}
 		.range .ngb-dp-navigation-select {
 			justify-content: center;
 			padding-left: 3rem;
