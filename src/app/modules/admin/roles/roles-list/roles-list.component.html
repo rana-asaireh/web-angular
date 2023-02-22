@@ -2,41 +2,23 @@
 
 <hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
 	<ng-template #item>
-		<hyr-shared-filters [filter]="searchQuery?.status"></hyr-shared-filters>
-		<hyr-button
-			icon="ri-add-circle-fill"
-			size="btn-lg"
-			label="settings.admin.users.create_new"
-			routerLink="./create"
-			*ngIf="canCreate"
-			blockOn="md"
-		>
-		</hyr-button>
+		<div class="d-flex align-items-center">
+			<hyr-shared-filters [filter]="searchQuery?.status" class="mr-2 flex-grow-1"></hyr-shared-filters>
+			<hyr-button
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				label="others.add_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+				blockOn="md"
+			>
+			</hyr-button>
+		</div>
 	</ng-template>
 </hyr-page-header-wrapper>
-<div
-	*ngIf="loaded && !roles.docs.length && !searchQuery.name && !searchQuery.status"
-	class="user-list-container h-100 d-flex flex-column"
->
-	<div class="d-flex align-items-center justify-content-center h-100">
-		<div class="create-user align-middle text-center">
-			<div class="create-user-section">
-				<div class="create-user-label text-capitalize fs-20 mb-3 text-headings">
-					{{ 'settings.admin.roles.create_label' | translate }}
-				</div>
-			</div>
-			<div class="create-user-action">
-				<hyr-button label="settings.admin.users.create_button" routerLink="./create" *ngIf="canCreate">
-				</hyr-button>
-			</div>
-		</div>
-	</div>
-</div>
-<div class="">
-	<div
-		*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
-		class="h-100 d-flex flex-column"
-	>
+
+<div class="text-wrap">
+	<div *ngIf="loaded && roles.docs.length" class="h-100 d-flex flex-column mt-3">
 		<div class="row h-100 mx-n2">
 			<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
@@ -80,7 +62,7 @@
 		</div>
 	</div>
 	<hyr-no-results-found
-		[noResultsFound]="!this.roles?.docs?.length"
+		[noResultsFound]="loaded && !this.roles?.docs?.length"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination
