@@ -14,7 +14,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
+import { EVALUATION_FORM_QUESTION_TYPES, EVALUATION_TYPE } from '@shared/constants/general';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
@@ -30,10 +30,12 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Input() evaluationFormDetails: any;
 	@Input() action = 'create';
 	@Input() evaluationFormScore!: number;
+	@Input() type = EVALUATION_TYPE.SURVEY_FORM;
 	showWeightShouldBe100 = false;
 	showWeightShouldBeLessThan100 = false;
 	showCategoryWeightShouldBeZero = false;
 	questionTypes = EVALUATION_FORM_QUESTION_TYPES;
+	evaluationTypes = EVALUATION_TYPE;
 	totalCriteriaWeight!: InputBase<string>;
 	criteriaCount = new Counter({
 		key: 'criteriaCount',

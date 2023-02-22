@@ -19,6 +19,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import {
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_FORM_QUESTION_TYPES,
+	EVALUATION_TYPE,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
@@ -35,6 +36,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Input() action = 'create';
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	@Input() evaluationFormScore = 100;
+	type = EVALUATION_TYPE.EVALUATION_FORM;
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
