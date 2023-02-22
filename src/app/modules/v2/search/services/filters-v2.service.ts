@@ -12,6 +12,7 @@ import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -123,6 +124,15 @@ export class FiltersV2Service {
 				count: bucket.doc_count,
 			};
 		});
+	}
+
+	// to make checkbox visible if it was deleted and selected
+	isOptionIsSelctedAndDeleted(bucket: AggregationBucket, filter: DynamicInput): boolean {
+		return !!(
+			bucket.value.buckets[0]?.deleted === 'true' &&
+			this.route.snapshot.queryParams?.[filter.key] &&
+			this.route.snapshot.queryParams?.[filter.key] === bucket?.key
+		);
 	}
 
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
@@ -293,5 +303,51 @@ export class FiltersV2Service {
 			queryArray[query.key] = query.value;
 		});
 		this.submitSearchBar(queryArray);
+	}
+
+	resetSelectedDeletedOptions(searchQuery: string[], filter: DynamicInput, searchSchema: FiltersSchema[]): void {
+		this.paginationService.pagination.page = 1;
+		const params = this.route.snapshot.queryParams;
+		if (params[filter.key] && params[filter.key].some((param: string) => searchQuery.includes(param))) {
+			const newParams = {};
+			for (const key in params) {
+				if (key !== filter.key) {
+					newParams[key] = params[key];
+				} else {
+					const filteredValues = params[key].filter((val: string) => !searchQuery.includes(val));
+					if (filteredValues.length > 0) {
+						newParams[key] = filteredValues;
+					}
+				}
+			}
+			filter?.filterConfig?.affectedFiltersToReset?.forEach(affectedFilterKey => {
+				searchSchema.forEach(section => {
+					section.filter_inputs.forEach(filterInput => {
+						if (filterInput.key === affectedFilterKey) {
+							this.deleteParamWithValue(filterInput, newParams);
+						}
+					});
+				});
+			});
+			this.router.navigate([], {
+				relativeTo: this.route,
+				queryParams: newParams,
+			});
+		}
+	}
+
+	deleteParamWithValue(filter: DynamicInput, params: Object) {
+		const relatedOptions = params[filter.key];
+		if (Array.isArray(relatedOptions)) {
+			const newValues = relatedOptions.filter(value => !filter?.filterConfig?.deletedOptions?.includes(value));
+			if (newValues.length === 0) {
+				filter.options = [];
+				delete params[filter.key];
+			} else {
+				params[filter.key] = newValues;
+			}
+		} else if (relatedOptions === filter?.filterConfig?.deletedOptions?.[0]) {
+			delete params[filter.key];
+		}
 	}
 }
