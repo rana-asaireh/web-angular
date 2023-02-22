@@ -11,8 +11,6 @@ import { Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { Location } from '@angular/common';
-
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -45,7 +43,6 @@ export class RolesSubmitFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -115,9 +112,5 @@ export class RolesSubmitFormComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 }

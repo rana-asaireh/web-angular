@@ -16,17 +16,9 @@
 
 		<div class="d-flex mt-4" *ngIf="(canCreate || canUpdate) && !isViewMode">
 			<hyr-button
-				label="others.cancel"
-				type="btn-secondary"
-				(clicked)="goBack()"
-				[disabled]="isLoading"
-				class="mr-2"
-			>
-			</hyr-button>
-
-			<hyr-button
-				[disabled]="!formGroup.valid"
-				label="{{ 'others.' + (roleId ? 'update' : 'create_now') | translate }}"
+				[disabled]="!formGroup.valid || isLoading"
+				[loading]="isLoading"
+				label="{{ 'others.' + (roleId ? 'update' : 'create') | translate }}"
 				buttonType="submit"
 			>
 			</hyr-button>
