@@ -11,6 +11,7 @@ import { Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-roles-submit-form',
@@ -34,6 +35,7 @@ export class RolesSubmitFormComponent implements OnInit {
 	});
 	canCreate = false;
 	canUpdate = false;
+	isLoading = false;
 
 	constructor(
 		private rolesService: RolesService,
@@ -43,6 +45,7 @@ export class RolesSubmitFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -72,6 +75,7 @@ export class RolesSubmitFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.isLoading = true;
 		const permissions: { _id: string }[] = [];
 		this.formGroup?.value?.categories?.forEach((category: any) => {
 			category?.groups?.forEach((group: any) => {
@@ -104,10 +108,16 @@ export class RolesSubmitFormComponent implements OnInit {
 					{ classname: 'bg-success text-light' },
 				);
 				scrollTo();
+				this.isLoading = false;
 			},
 			() => {
 				scrollTo();
+				this.isLoading = false;
 			},
 		);
+	}
+
+	goBack(): void {
+		this.location.back();
 	}
 }

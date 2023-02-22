@@ -14,10 +14,19 @@
 			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
 
-		<div class="mt-2" *ngIf="(canCreate || canUpdate) && !isViewMode">
+		<div class="d-flex mt-4" *ngIf="(canCreate || canUpdate) && !isViewMode">
+			<hyr-button
+				label="others.cancel"
+				type="btn-secondary"
+				(clicked)="goBack()"
+				[disabled]="isLoading"
+				class="mr-2"
+			>
+			</hyr-button>
+
 			<hyr-button
 				[disabled]="!formGroup.valid"
-				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
+				label="{{ 'others.' + (roleId ? 'update' : 'create_now') | translate }}"
 				buttonType="submit"
 			>
 			</hyr-button>
