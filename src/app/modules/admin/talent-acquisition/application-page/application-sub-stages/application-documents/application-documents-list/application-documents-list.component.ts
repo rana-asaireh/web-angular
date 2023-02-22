@@ -4,6 +4,7 @@ import { ApplicantDocument } from '@shared/models/applicant';
 import { formatDate } from '@angular/common';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-application-documents-list',
@@ -12,7 +13,7 @@ import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download
 })
 export class ApplicationDocumentsListComponent implements OnInit {
 	@Input() documents: ApplicantDocument[] = [];
-	constructor(private translateService: TranslateService) {}
+	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {}
 
@@ -21,13 +22,17 @@ export class ApplicationDocumentsListComponent implements OnInit {
 	}
 
 	renderLabel(document: ApplicantDocument): string {
+		const documentRole = document?.created_by?.roles[0]?.translations
+			? document?.created_by?.roles[0]?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+					.name
+			: document?.created_by?.roles[0]?.name;
 		return `<div class='fs-16 text-headings'>
       				${document.name}
     			</div>
 				<div >
     				<div class=' fs-12 text-body '>
       					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
-						${document.created_by.name} (${document.roles})
+						${document.created_by.name} (${documentRole})
     				</div>
     				<div class=' fs-12  date-label text-body'>
     					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>

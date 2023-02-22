@@ -3,9 +3,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
-import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-offers-list-history',
@@ -22,7 +21,6 @@ export class OffersListHistoryComponent implements OnInit {
 		public modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
 		public translateService: TranslateService,
-		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -47,9 +45,7 @@ export class OffersListHistoryComponent implements OnInit {
 
 	previewRoutingDoc(fileName: any): void {
 		if (fileName && fileName.routing_doc_file) {
-			this.filesService.getFile(fileName.routing_doc_file).subscribe(res => {
-				downloadFileUsingBlob(fileName.routing_doc_file, res);
-			});
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName.routing_doc_file)));
 		}
 	}
 

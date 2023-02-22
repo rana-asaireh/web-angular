@@ -13,7 +13,7 @@
 			{{ 'man_power_plan.applied' | translate }}
 		</div>
 		<hyr-button
-			*ngIf="!nominatedCandidate.applied && showActions"
+			*ngIf="!nominatedCandidate?.applied && showActions"
 			type="button"
 			classes="btn-outline-primary btn-sm w-100 mx-1"
 			label="man_power_plan.invite"
@@ -34,6 +34,14 @@
 			classes="btn-outline-primary btn-sm w-100 mx-1"
 			label="man_power_plan.view_cv"
 			(clicked)="downloadCandidateCV()"
+		>
+		</hyr-button>
+		<hyr-button
+			*ngIf="!nominatedCandidate.applied"
+			type="button"
+			classes="btn-outline-primary btn-sm w-100 mx-1"
+			label="man_power_plan.update"
+			(clicked)="updateNominationModal()"
 		>
 		</hyr-button>
 	</div>

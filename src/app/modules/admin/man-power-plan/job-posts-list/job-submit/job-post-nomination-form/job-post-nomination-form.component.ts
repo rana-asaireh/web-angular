@@ -1,14 +1,9 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-job-post-nomination-form',
@@ -21,55 +16,10 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	@Input() cvsUploaded: boolean[] = [];
 	@Input() emailsUnique!: boolean[];
 	@Input() disabled = false;
+	@Input() jobPostId = '';
+	@Input() isCopy = false;
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	nominatedCandidatesFormArray: FormArray = new FormArray([]);
-	schemas: InputBase<string>[] = [
-		new TextBox({
-			key: 'first_name',
-			value: '',
-			label: 'man_power_plan.first_name',
-			validation: {
-				required: true,
-			},
-		}),
-		new TextBox({
-			key: 'last_name',
-			value: '',
-			label: 'man_power_plan.last_name',
-			validation: {
-				required: true,
-			},
-		}),
-		new PhoneInput({
-			key: 'phone_number',
-			type: 'phone-input',
-			label: 'man_power_plan.phone_number',
-			value: '',
-			validation: { required: true },
-		}),
-		new TextBox({
-			key: 'email',
-			type: 'email',
-			label: 'man_power_plan.email',
-			validation: { required: true },
-		}),
-		new FileUpload({
-			key: 'cv',
-			label: '',
-			value: '',
-			config: {
-				hideTopLabel: true,
-				accept: '.pdf,.doc,.docx',
-				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
-				icon: 'upload_file',
-				classes: 'text-primary fs-40',
-				mainHint: 'man_power_plan.upload_cv',
-				subHint: 'job_seeker.maximum_upload_3_mb',
-				fileMaxSize: 3,
-				disableDeleteButton: false,
-				showPreviewContainer: true,
-			},
-		}),
-	];
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -82,6 +32,9 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.isCopy) {
+			this.formInitialValue.nominated_candidates = [];
+		}
 		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {
 			this.nominatedCandidatesFormArray.clear();
 			this.formInitialValue.nominated_candidates.forEach((nominatedCandidateFormValue: any) => {
@@ -91,7 +44,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	}
 
 	addNewNominateCandidateForm(formValue?: any): void {
-		const formGroup = this.inputGeneratorService.generateFormGroup(this.schemas);
+		const formGroup = this.inputGeneratorService.generateFormGroup(this.inputGeneratorService.nominationInputs());
 		if (formValue) {
 			formGroup.patchValue(formValue);
 		}
