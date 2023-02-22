@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "show_deleted": "Show deleted",
+        "hide_deleted": "Hide deleted",
         "same_field_already_added":"Same Field Already Added",
         "contract_periods":"Contract Periods",
         "education_grading_system_range": "Grading System Range",

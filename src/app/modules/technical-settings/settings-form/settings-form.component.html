@@ -78,6 +78,18 @@
 				></hyr-form-input>
 			</div>
 		</div>
+		<h6 class="my-2 fs-16">{{ 'technical_settings.phone_field_settings' | translate }}:</h6>
+		<div class="row p-2">
+			<div class="col-md-6 bg-body p-2">
+				<div class="my-3">
+					<hyr-form-input
+						[input]="phoneDefaultCountry"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, phoneDefaultCountry)"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
 		<div>
 			<hyr-dynamic-input-painter
 				[inputData]="internalDatabase"

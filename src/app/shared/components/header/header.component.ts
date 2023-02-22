@@ -37,8 +37,4 @@ export class HeaderComponent implements OnInit {
 	triggerLeftNavDisplay(): void {
 		this.leftNavService.triggerLeftNavDisplay();
 	}
-
-	switchLanguage(lang: string): void {
-		this.currentUserService.switchLanguage(lang);
-	}
 }
