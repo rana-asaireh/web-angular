@@ -1,19 +1,17 @@
-@import 'src/app/styles/variables.scss';
+@import 'variables.scss';
 
 .profile-image {
 	width: 108px;
-	height: 108px;
+	min-height: 108px;
 	object-fit: cover;
 	@media (min-width: $md) {
 		width: 216px;
-		height: 216px;
+		min-height: 216px;
 	}
 }
 
 .candidate-card-item {
-	border-color: $border-color;
-	border-style: solid;
-	border-width: 1px 0;
+	border-width: 0;
 	@media (min-width: $lg) {
 		border-width: 0 0 0 1px;
 	}

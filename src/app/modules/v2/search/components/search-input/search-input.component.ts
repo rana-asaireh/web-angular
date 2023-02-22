@@ -44,12 +44,13 @@ export class SearchInputComponent implements OnChanges {
 			?.patchValue(this.value ? this.value : this.filtersV2Service.setSearchInputValue());
 	}
 	searchSubmit(event: FormGroup): void {
+		const value = event?.value?.term.trim();
 		if (this.functionProvided) {
-			return this.TermUpdated.emit({ term: event?.value?.term });
+			return this.TermUpdated.emit({ term: value });
 		}
 		if (!this.searchInputValue || this.searchInputValue === '') {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value });
 	}
 }
