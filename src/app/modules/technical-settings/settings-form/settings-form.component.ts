@@ -57,6 +57,16 @@ export class SettingsFormComponent implements OnInit {
 	};
 	websiteSettings: any = {};
 	isMeetingFormValid = true;
+	phoneDefaultCountry = new Dropdown({
+		key: 'phone_default_country',
+		value: '',
+		label: 'technical_settings.phone_default_country',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -818,6 +828,7 @@ export class SettingsFormComponent implements OnInit {
 			this.canSeeAllUploadedDocuments,
 			this.passwordLifeTimeExceptedUsers,
 			this.sessionsLimitationExceptedUsers,
+			this.phoneDefaultCountry,
 		]);
 
 		combineLatest([
@@ -847,6 +858,10 @@ export class SettingsFormComponent implements OnInit {
 					'job_seeker',
 				);
 				this.jobSeekerCountryOfResidence.options = populateDropDownItems(
+					(countriesJobSeeker as List).docs,
+					'job_seeker',
+				);
+				this.phoneDefaultCountry.options = populateDropDownItems(
 					(countriesJobSeeker as List).docs,
 					'job_seeker',
 				);
@@ -911,6 +926,7 @@ export class SettingsFormComponent implements OnInit {
 					return user?.user?._id;
 				}),
 			];
+			formValue.phone_default_country = websiteSettings?.phone_default_country?._id;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
@@ -1059,6 +1075,9 @@ export class SettingsFormComponent implements OnInit {
 		let loadData: Observable<any> = new Observable();
 		let optionValueKey = '';
 		switch (input.key) {
+			case this.phoneDefaultCountry.key:
+				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
+				break;
 			case this.jobSeekerCountryOfResidence.key:
 				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
 				break;
@@ -1144,6 +1163,9 @@ export class SettingsFormComponent implements OnInit {
 				},
 				hidden_fields: this.formGroup.value.hidden_fields?.map((item: any) => {
 					return item.label || item;
+				}),
+				...(this.formGroup.value.phone_default_country && {
+					phone_default_country: this.formGroup.value.phone_default_country,
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
@@ -1289,6 +1311,16 @@ export class SettingsFormComponent implements OnInit {
 					),
 				},
 				this.jobSeekerCountryOfResidence,
+			) as any;
+		}
+		if (websiteSettings?.phone_default_country) {
+			this.phoneDefaultCountry = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings?.phone_default_country?._id,
+					value: this.translateField(websiteSettings?.phone_default_country, 'job_seeker'),
+				},
+				this.phoneDefaultCountry,
 			) as any;
 		}
 		if (websiteSettings.default_values?.job_post_country_of_residence) {

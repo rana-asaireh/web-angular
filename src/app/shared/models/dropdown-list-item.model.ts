@@ -12,6 +12,7 @@ export interface DropdownListItem {
 	updated_at: Date;
 	name?: string;
 	translations?: Translation;
+	iso_code?: string;
 }
 
 export interface DropdownItem {
