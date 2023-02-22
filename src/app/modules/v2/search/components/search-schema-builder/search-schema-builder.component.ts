@@ -57,7 +57,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
-	userLanguage!: string;
+	userLanguage = '';
 
 	constructor(
 		public paginationService: PaginationService,

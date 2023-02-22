@@ -8,9 +8,9 @@
 			item.isClickable ? 'cursor-pointer' : ''
 		]"
 	>
-		<span (click)="itemClicked.emit(item)">
-			{{ item.name }}
-		</span>
+		<div (click)="itemClicked.emit(item)">
+			{{ item.label }}
+		</div>
 
 		<i
 			class="ml-1 cursor-pointer fs-16"
@@ -20,11 +20,14 @@
 		></i>
 	</div>
 
-	<i
-		class="ri-more-fill text-primary bg-primary-100 rounded p-2 cursor-pointer font-weight-bolder fit-height-content fit-width-content"
-		(click)="showMoreClicked()"
+	<hyr-button
 		*ngIf="items.length > 5"
-	></i>
+		type="btn-secondary"
+		icon="ri-more-fill"
+		[isIconBold]="true"
+		(clicked)="showMoreClicked()"
+	>
+	</hyr-button>
 
 	<ng-template #modal>
 		<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModalClicked()">
@@ -39,9 +42,9 @@
 						]"
 						*ngFor="let item of items"
 					>
-						<span (click)="itemClicked.emit(item)">
-							{{ item.name }}
-						</span>
+						<div (click)="itemClicked.emit(item)">
+							{{ item.label }}
+						</div>
 
 						<i
 							class="ri-question-fill ml-1 cursor-pointer fs-16"

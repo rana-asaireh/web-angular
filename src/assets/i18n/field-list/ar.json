@@ -264,7 +264,7 @@
         "base_salary_to":"الراتب الأساسي إلى",
         "language":"لغة",
         "level":"مستوى",
-        "user_role":"دور المستخدم",
-        "user_organization_structure":"الهيكل التنظيمي للمستخدم"
+        "role":"دور المستخدم",
+        "organization_structure":"الهيكل التنظيمي للمستخدم"
 }
 }

@@ -5,10 +5,10 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FilesService } from '@shared/services/files.service';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
-import { ShowMoreModaList } from '@shared/models/show-more-modal-model';
+import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
 
 @Component({
 	selector: 'hyr-users-item',
@@ -23,9 +23,10 @@ export class UserItemComponent implements OnInit {
 	@Input() currentLang!: string;
 	@Output() deleteModal = new EventEmitter<any>();
 	@Output() openUserModal = new EventEmitter<any>();
-	profile_picture: any = '';
-	formattedRoles!: ShowMoreModaList;
-	formattedOrgStructures!: ShowMoreModaList;
+	profileImage: SafeUrl | undefined = undefined;
+	profileImageError = false;
+	formattedRoles!: ChipsTagsList;
+	formattedOrgStructures!: ChipsTagsList;
 
 	constructor(
 		public modalService: NgbModal,
@@ -45,27 +46,30 @@ export class UserItemComponent implements OnInit {
 	formatRoles(): void {
 		this.formattedRoles = this.user?.roles?.map((role: Role) => {
 			return {
-				name: role.translations?.[this.currentLang]?.name || role.name,
+				label: role.translations?.[this.currentLang]?.name || role.name,
 				_id: role._id,
 				icon: 'ri-question-fill',
 				isClickable: !role.fixed,
 				isShowIcon: role.fixed && role.translations?.[this.currentLang]?.description,
 			};
-		}) as ShowMoreModaList;
+		}) as ChipsTagsList;
 	}
 
 	formatOrgStructures(): void {
 		this.formattedOrgStructures = this.user?.admin_org_structures?.map((orgStructures: OrgStructure) => {
 			return {
-				name: orgStructures.name,
+				label: orgStructures.name,
 				isClickable: false,
 			};
-		}) as ShowMoreModaList;
+		}) as ChipsTagsList;
 	}
 
 	showFixedRoleDescription($event: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.header = this.translateService.instant('settings.roles.description');
+		modal.componentInstance.modalSchema = {
+			title: 'settings.role_description',
+			isSubmitButtonShown: false,
+		};
 		modal.componentInstance.body = this.user.roles.find((role: Role) => role._id === $event._id)?.translations?.[
 			this.currentLang
 		]?.description;
@@ -87,7 +91,7 @@ export class UserItemComponent implements OnInit {
 		if (this.user.profile_picture) {
 			this.filesService.getFile(this.user.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
-				this.profile_picture = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 			});
 		}
 	}

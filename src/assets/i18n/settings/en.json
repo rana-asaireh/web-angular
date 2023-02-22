@@ -1633,18 +1633,16 @@
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
     },
-    "users":{
-        "job_title":"Job Title",
-        "email":"Email",
-        "phone_number":"Phone Number",
-        "no_organization_structure_assigned":"No organization structure assigned.",
-        "no_roles_assigned":"No Roles Assigned."
-    },
-    
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
     "restore_value_success": "{{value}} was restored successfully",
     "delete_value_modal_text": "are you sure you want to delete {{value}}?",
     "delete_value_success": "{{value}} was deleted successfully",
-     "created_on":"Created On"
+    "created_on":"Created On",
+    "job_title":"Job Title",
+    "email":"Email",
+    "phone_number":"Phone Number",
+    "no_organization_structure_assigned":"No organization structure assigned.",
+    "no_roles_assigned":"No Roles Assigned.",
+    "role_description":"Role Description"
 
 }}

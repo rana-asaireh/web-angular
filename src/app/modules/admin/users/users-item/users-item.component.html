@@ -3,11 +3,19 @@
 		<div class="p-4">
 			<div class="d-flex justify-content-between">
 				<div class="d-flex flex-column flex-md-row">
-					<div class="mr-md-2 user-image-container d-flex justify-content-center align-items-center">
-						<img [src]="profile_picture" alt="user-photo" *ngIf="profile_picture" class="rounded-lg" />
+					<div
+						class="mr-md-2 user-image-container d-flex justify-content-center align-items-center overflow-hidden"
+					>
+						<img
+							*ngIf="!profileImageError && profileImage"
+							[src]="profileImage"
+							(error)="profileImageError = true"
+							alt="user-photo"
+							class="rounded-lg w-100 h-100"
+						/>
 						<div
 							class="d-flex align-items-center justify-content-center w-100 h-100 light-bg rounded-lg"
-							*ngIf="!profile_picture"
+							*ngIf="profileImageError || !profileImage"
 						>
 							<i class="ri-user-3-line text-heading fs-25"></i>
 						</div>
@@ -32,19 +40,19 @@
 				<div class="text-heading font-weight-bold mb-2">
 					{{ 'settings.admin.users.user_roles_title' | translate }}
 				</div>
-				<hyr-show-more-modal
+				<hyr-chips-tags-list-modal
 					title="settings.admin.users.user_roles_title"
 					[items]="formattedRoles"
 					(itemClicked)="viewRole($event)"
 					(iconClicked)="showFixedRoleDescription($event)"
 				>
-				</hyr-show-more-modal>
+				</hyr-chips-tags-list-modal>
 
 				<div
 					*ngIf="!(user.roles && user.roles.length)"
 					class="text-warning p-2 rounded bg-gold-100 fit-width-content"
 				>
-					{{ 'settings.users.no_roles_assigned' | translate }}
+					{{ 'settings.no_roles_assigned' | translate }}
 				</div>
 			</div>
 
@@ -53,14 +61,17 @@
 					{{ 'settings.admin.users.org_structures_title' | translate }}
 				</div>
 
-				<hyr-show-more-modal title="settings.admin.users.org_structures_title" [items]="formattedOrgStructures">
-				</hyr-show-more-modal>
+				<hyr-chips-tags-list-modal
+					title="settings.admin.users.org_structures_title"
+					[items]="formattedOrgStructures"
+				>
+				</hyr-chips-tags-list-modal>
 
 				<div
 					*ngIf="!(user.admin_org_structures && user.admin_org_structures.length)"
 					class="text-warning p-2 rounded bg-gold-100 fit-width-content"
 				>
-					{{ 'settings.users.no_organization_structure_assigned' | translate }}
+					{{ 'settings.no_organization_structure_assigned' | translate }}
 				</div>
 			</div>
 		</div>

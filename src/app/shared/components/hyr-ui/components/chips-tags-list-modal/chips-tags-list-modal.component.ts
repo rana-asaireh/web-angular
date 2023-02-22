@@ -2,16 +2,16 @@ import { TranslateService } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { ShowMoreModaList } from '@shared/models/show-more-modal-model';
+import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
 
 @Component({
-	selector: 'hyr-show-more-modal',
-	templateUrl: './user-modal.component.html',
-	styleUrls: ['./user-modal.component.scss'],
+	selector: 'hyr-chips-tags-list-modal',
+	templateUrl: './chips-tags-list-modal.component.html',
+	styleUrls: ['./chips-tags-list-modal.component.scss'],
 })
-export class ShowMoreModalComponent implements OnInit {
+export class ChipsTagsListModalComponent implements OnInit {
 	@Input() title!: string;
-	@Input() items!: ShowMoreModaList;
+	@Input() items!: ChipsTagsList;
 	@Input() textColor!: string;
 	@Input() bgColor!: string;
 	@Output() itemClicked = new EventEmitter();
