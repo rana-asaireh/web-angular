@@ -1,4 +1,4 @@
-<div class="input-group" [formGroup]="form">
+<!-- <div class="input-group" [formGroup]="form">
 	<ngb-timepicker
 		[formControlName]="input['key']"
 		[meridian]="input.config?.meridian"
@@ -9,4 +9,32 @@
 		[spinners]="input.config?.spinners"
 		[readonlyInputs]="input.config?.isReadOnly"
 	></ngb-timepicker>
+</div> -->
+
+<div class="d-flex flex-row" [formGroup]="form">
+	<hyr-form-input
+		(textBoxUpdated)="onHourChange()"
+		(textBoxBlur)="onBlur()"
+		[input]="hours"
+		[form]="form"
+		[fGroupName]="input['key']"
+		controlName="hour"
+	></hyr-form-input>
+	<div class="align-self-center mt-3">:</div>
+	<hyr-form-input
+		(textBoxUpdated)="onMinuteChange()"
+		(textBoxBlur)="onBlur()"
+		[input]="minutes"
+		[form]="form"
+		[fGroupName]="input['key']"
+		controlName="minute"
+	></hyr-form-input>
+	<div class="pt-4 px-1">
+		<hyr-button
+			[label]="!isPM ? 'am' : 'pm'"
+			type="button"
+			classes="btn-outline-primary"
+			(clicked)="toggleTime()"
+		></hyr-button>
+	</div>
 </div>
