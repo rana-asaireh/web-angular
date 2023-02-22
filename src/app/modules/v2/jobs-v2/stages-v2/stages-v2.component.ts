@@ -73,7 +73,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		},
 	};
 	activeStage: Stage = this.defaultStage;
-	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 	selectedApplicantsIdsForBulkInterview: string[] = [];
 	searchQuery: {
@@ -166,7 +165,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.defaultCurrency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 	}
