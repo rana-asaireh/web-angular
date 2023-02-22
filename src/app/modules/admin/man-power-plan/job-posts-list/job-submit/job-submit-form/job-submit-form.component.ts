@@ -80,6 +80,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 })
 export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
+	@Input() jobPostId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
@@ -94,7 +95,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
+	@Input() isCopy = false;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();

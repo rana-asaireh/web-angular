@@ -510,10 +510,13 @@
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<hyr-job-post-nomination-form
 			[formGroup]="form"
+			[jobPostId]="jobPostId"
+			[isCopy]="isCopy"
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
 			[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+			(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		></hyr-job-post-nomination-form>
 	</div>
 	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">
