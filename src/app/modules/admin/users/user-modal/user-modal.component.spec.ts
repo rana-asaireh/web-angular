@@ -6,15 +6,15 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 import { SharedModule } from '@shared/shared.module';
 
-import { UserDetailComponent } from './user-detail.component';
+import { UserModalComponent } from './user-modal.component';
 
-describe('UserDetailComponent', () => {
-	let component: UserDetailComponent;
-	let fixture: ComponentFixture<UserDetailComponent>;
+describe('UserModalComponent', () => {
+	let component: UserModalComponent;
+	let fixture: ComponentFixture<UserModalComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [UserDetailComponent],
+			declarations: [UserModalComponent],
 
 			imports: [
 				HttpClientModule,
@@ -27,7 +27,7 @@ describe('UserDetailComponent', () => {
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(UserDetailComponent);
+		fixture = TestBed.createComponent(UserModalComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

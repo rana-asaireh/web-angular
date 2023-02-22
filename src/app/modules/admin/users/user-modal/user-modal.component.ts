@@ -1,5 +1,5 @@
 import { combineLatest } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -17,18 +17,18 @@ import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
-
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 type actionType = 'edit' | 'create';
 
 @Component({
-	selector: 'hyr-user-detail',
-	templateUrl: './user-detail.component.html',
-	styleUrls: ['./user-detail.component.scss'],
+	selector: 'hyr-user-modal',
+	templateUrl: './user-modal.component.html',
+	styleUrls: ['./user-modal.component.scss'],
 })
-export class UserDetailComponent implements OnInit {
+export class UserModalComponent implements OnInit {
 	userId = '';
 	action: actionType = 'create';
 	loading = false;
@@ -110,25 +110,28 @@ export class UserDetailComponent implements OnInit {
 		label: 'settings.admin.users.job_title',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+	modalSchema!: ModalWrapper;
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
 		public route: ActivatedRoute,
 		public userService: UsersService,
-		private router: Router,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
 		private toastService: ToastService,
-		private paginationService: PaginationService,
+		public activeModal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
-		const params = this.route.snapshot.paramMap;
-		const id = params ? params.get('id') : null;
-		this.userId = id || '';
-		this.action = id ? 'edit' : 'create';
-		this.loadData(id || undefined);
+		this.action = this.userId ? 'edit' : 'create';
+		this.loadData(this.userId || undefined);
+		this.modalSchema = {
+			title: 'settings.admin.users.user_details.' + this.action,
+			submitLabel: 'settings.admin.forms.' + this.action,
+			type: 'submit',
+		};
 	}
 
 	loadData(id?: string): void {
@@ -240,7 +243,7 @@ export class UserDetailComponent implements OnInit {
 		});
 	}
 
-	onSubmit = () => {
+	onSubmit(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
 			this.formData = {
@@ -252,16 +255,7 @@ export class UserDetailComponent implements OnInit {
 				this.loading = true;
 				this.userService.createUser(this.formData).subscribe(
 					() => {
-						this.toastService.show(
-							this.translateService.instant('settings.admin.users.create.user_created_success'),
-							{ classname: 'bg-success text-light' },
-						);
-						this.router.navigate(['/admin/users'], {
-							queryParams: {
-								...this.route.snapshot.queryParams,
-								page: this.paginationService.getSelectedPage(),
-							},
-						});
+						this.onSubmitSuccess({ message: 'settings.admin.users.create.user_created_success' });
 					},
 					() => {
 						this.loading = false;
@@ -271,17 +265,9 @@ export class UserDetailComponent implements OnInit {
 				this.loading = true;
 				this.userService.updateUser(this.userId, this.formData).subscribe(
 					(result: User) => {
-						this.toastService.show(
-							this.translateService.instant('settings.admin.users.create.user_updated_success'),
-							{ classname: 'bg-success text-light' },
-						);
-						this.router.navigate(['/admin/users'], {
-							queryParams: {
-								...this.route.snapshot.queryParams,
-								page: this.paginationService.getSelectedPage(),
-							},
+						this.onSubmitSuccess({
+							message: 'settings.admin.users.create.user_updated_success',
 						});
-						this.loading = false;
 						this.setUserData(result);
 					},
 					() => {
@@ -290,7 +276,15 @@ export class UserDetailComponent implements OnInit {
 				);
 			}
 		}
-	};
+	}
+
+	onSubmitSuccess({ message }: { message: string }): void {
+		this.activeModal.close({ isOnSubmitSuccess: true });
+		this.toastService.show(this.translateService.instant(message), {
+			classname: 'bg-success text-light',
+		});
+		this.loading = false;
+	}
 
 	rolesSearch(event: any): void {
 		this.userService.getRolesList(event?.data?.term).subscribe((result: any) => {

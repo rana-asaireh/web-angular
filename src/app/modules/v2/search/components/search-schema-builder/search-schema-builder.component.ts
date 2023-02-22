@@ -13,12 +13,14 @@ import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
-
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { Role } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -55,6 +57,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
+	userLanguage = '';
 
 	constructor(
 		public paginationService: PaginationService,
@@ -62,12 +65,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private orgStructureService: OrgStructureService,
 		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
+		private usersService: UsersService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 		this.expandedPanelsIds = [];
 		this.formatFilter();
+		this.userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	ngOnDestroy(): void {
@@ -252,6 +258,30 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						});
 						filterInput.keyReference = Math.random();
 					});
+			},
+			userRole: () => {
+				return this.usersService.getRolesList().subscribe((data: { docs: Role[] }) => {
+					(filterInput.options = data.docs?.map((role: Role) => {
+						return {
+							_id: role._id,
+							option: role.translations?.[this.userLanguage]?.name,
+							label: role.translations?.[this.userLanguage]?.name,
+						};
+					})),
+						(filterInput.keyReference = Math.random());
+				});
+			},
+			userOrganizationStructure: () => {
+				return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
+					(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
+						return {
+							_id: orgStructure._id,
+							option: orgStructure.name,
+							label: orgStructure.name,
+						};
+					})),
+						(filterInput.keyReference = Math.random());
+				});
 			},
 		};
 
