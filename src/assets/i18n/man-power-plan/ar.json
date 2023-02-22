@@ -1,5 +1,8 @@
 {
     "man_power_plan": {
+        "update": "تحديث",
+        "nominee_updated": "تم تحديث المرشح",
+        "wrong_template": "هذا القالب غير مقبول، الرجاء تحميل قالب اخر من القوالب المتاحة للوظائف ثم استخدمها",
         "no_of_openings": "عدد الوظائف المتاحة",
         "contract_periods":"مدة العقود",
         "criteriaSector": "معيار القطاع",
@@ -260,6 +263,7 @@
         "contract_type":"نوع العقد",
         "comment":"تعليق",
         "by":"من قبل؟",
-        "stage_template": "قالب المراحل"
+        "stage_template": "قالب المراحل",
+        "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع"
     }
 }

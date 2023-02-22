@@ -1,5 +1,7 @@
 {
 "login": {
+    "send_reset_link": "Send reset link",
+    "reset_link_sent_success_message": "Reset password link has been sent to your email successfully",
     "email": "Email",
     "password": "Password",
     "enter_your_email": "Enter Your Email",

@@ -234,6 +234,14 @@ export class FiltersV2Service {
 		}
 	}
 
+	deleteQueryParamWithRemoveFromBrowserHistory(param: string) {
+		const currentUrl = new URL(window.location.href);
+		const params = new URLSearchParams(currentUrl.search);
+		params.delete(param);
+		currentUrl.search = params.toString();
+		window.history.replaceState({}, '', currentUrl.toString());
+	}
+
 	getInternalData(q: string): Observable<any> {
 		return this.http.get(environment.apiPath + `/drop-downs?q=${q}&name=`).pipe(
 			map((data: any) => {

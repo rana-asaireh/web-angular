@@ -183,6 +183,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		label: '',
 	});
 	calculatedBenefits?: CalculatedBenefits;
+	isThereBenefits = false;
 	withRoutingDoc = false;
 	LANGUAGE = '';
 
@@ -409,6 +410,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// to reset form on change salary after replacement
+				if (this.isOfferEditModeActive) {
+					this.isOfferEditModeActive = false;
+					this.isGenerateNewOfferDisabled = true;
+					this.isThereBenefits = false;
+					this.offerLetterChanged({ id: this.currentOfferLetter._id });
+					this.routingDocChanged({ id: this.currentRoutingDoc._id });
+				}
 				// and to make replacement button disabled before benefit modal is open
 				this.isGenerateNewOfferDisabled = !event.control.valid;
 				this.generatedCurrency =
@@ -448,6 +457,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
 		this.calculatedBenefits = calculatedBenefits;
 		const benefits = calculatedBenefits.benefits;
+		this.isThereBenefits = !!calculatedBenefits?.benefits?.length;
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 		if (!this.noBenefits) {
@@ -815,6 +825,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	// reset offer letter and benefits table and show replace button
+	// on change of offer letter or routing doc or offer info after replacement
+	resetOfferOnChangeAfterReplacement(): void {
+		if (this.isOfferEditModeActive) {
+			this.isOfferEditModeActive = false;
+			this.isGenerateNewOfferDisabled = true;
+			this.formGroup.get('salaryToBeOffer')?.setValue('');
+			this.isThereBenefits = false;
+			this.offerLetterChanged({ id: this.currentOfferLetter._id });
+			this.routingDocChanged({ id: this.currentRoutingDoc._id });
+		}
+	}
+
 	offerLetterChanged($event: any): void {
 		const offer = this.offerLettersList.find((offerLetter: OfferLetter) => {
 			return offerLetter._id === $event.id;
@@ -824,6 +847,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.offerEditorContent =
 				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
 		}
+		this.resetOfferOnChangeAfterReplacement();
 	}
 
 	routingDocChanged($event: any): void {
@@ -838,9 +862,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) ||
 				'';
 		}
+		this.resetOfferOnChangeAfterReplacement();
 	}
 
 	salaryScaleLevelChanged(): void {
+		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
 		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
 			.map((selectedUnit: any) => selectedUnit.name)
@@ -928,6 +954,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
+			this.isGeneratingNewOfferLabel = true;
 			this.isGenerateNewOfferDisabled = true;
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,

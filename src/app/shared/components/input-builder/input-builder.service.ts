@@ -19,7 +19,8 @@ export class InputBuilderService {
 				? inputData?.key
 				: formValues.inputLabel
 				? snakeCase(
-						formValues.inputLabel +
+						' ' +
+							formValues.inputLabel +
 							' ' +
 							formValues.inputTypes +
 							(formValues.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && formValues.isFloat

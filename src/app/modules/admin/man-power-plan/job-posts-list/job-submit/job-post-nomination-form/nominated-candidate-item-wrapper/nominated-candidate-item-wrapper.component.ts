@@ -11,10 +11,12 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 	@Input() nominatedCandidateFormGroup: FormGroup = new FormGroup({});
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() formInitialValue: any;
+	@Input() jobPostId = '';
 	@Input() schemas: InputBase<string>[] = [];
 	@Output() fileUploaded = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() emailUpdated = new EventEmitter<any>();
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	showCandidateCard = true;
 	isEmailUnique = true;
 
