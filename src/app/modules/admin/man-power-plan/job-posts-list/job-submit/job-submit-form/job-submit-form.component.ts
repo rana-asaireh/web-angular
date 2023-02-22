@@ -3018,8 +3018,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadExtraFields(): void {
-		this.jobExtraFieldsService.findOne().subscribe(response => {
-			this.jobExtraFields = response?.job_extra_fields;
+		this.jobExtraFieldsService.getAll().subscribe(data => {
+			this.jobExtraFields = data?.docs;
 		});
 	}
 

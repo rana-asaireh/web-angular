@@ -1,0 +1,51 @@
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex justify-content-between flex-column h-100 text-wrap text-left">
+			<div class="px-3 pt-3 pb-2 mb-2 h-75 input-item">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[disabled]="true"
+					[inputData]="jobExtraInputFieldItem"
+				></hyr-dynamic-input-painter>
+				<div class="d-flex flex-wrap mt-2 row-gap-1">
+					<div
+						class="fs-12 text-primary mr-2 border-white-smoke rounded-lg bg-white p-2"
+						*ngIf="jobExtraInputFieldItem?.is_exportable"
+					>
+						* {{ 'settings.extra_fields.exportable' | translate }}
+					</div>
+					<div
+						class="fs-12 text-primary mr-2 border-white-smoke rounded-lg bg-white p-2"
+						*ngIf="jobExtraInputFieldItem?.is_importable"
+					>
+						* {{ 'settings.extra_fields.importable' | translate }}
+					</div>
+					<div
+						class="fs-12 text-primary border-white-smoke rounded-lg bg-white p-2"
+						*ngIf="jobExtraInputFieldItem?.visible_to_jobseeker"
+					>
+						* {{ 'settings.extra_fields.visible_to_jobseeker' | translate }}
+					</div>
+				</div>
+			</div>
+
+			<div class="d-flex justify-content-between align-items-center p-3">
+				<div>
+					<span class="text-heading">{{ 'settings.form_builder.input_type' | translate }}: </span>
+					<span class="text-color">{{
+						'settings.form_builder.' + jobExtraInputFieldItem.type | translate
+					}}</span>
+				</div>
+				<hyr-update-delete-restore
+					[canDelete]="canDelete && !jobExtraInputFieldItem.deleted"
+					[canUpdate]="canUpdate && !jobExtraInputFieldItem.deleted"
+					[canRestore]="canDelete && jobExtraInputFieldItem.deleted"
+					(deleteButtonClicked)="deleteButtonClicked.emit()"
+					(updateButtonClicked)="updateButtonClicked.emit()"
+					(restoreButtonClicked)="deleteButtonClicked.emit()"
+				>
+				</hyr-update-delete-restore>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
