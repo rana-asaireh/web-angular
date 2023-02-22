@@ -12,6 +12,14 @@
 		<div class="d-flex align-items-center justify-content-center">
 			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
 			<div class="seperator"></div>
+			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
+				<span
+					class="icon material-icons p-2 rounded-circle bg-body fs-32"
+					(click)="isHelpPanelShown = !isHelpPanelShown"
+				>
+					help
+				</span>
+			</div>
 			<div
 				*ngIf="isAuthenticated"
 				class="position-relative clickable"
@@ -40,3 +48,8 @@
 	[isNotificationPanelShown]="isNotificationPanelShown"
 	(showNotificationPanelClicked)="isNotificationPanelShown = false"
 ></hyr-notification-panel>
+
+<hyr-help-panel
+	[isHelpPanelShown]="isHelpPanelShown"
+	(showHelpPanelClicked)="isHelpPanelShown = false"
+></hyr-help-panel>

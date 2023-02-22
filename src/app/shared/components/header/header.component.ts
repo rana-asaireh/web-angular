@@ -14,6 +14,7 @@ export class HeaderComponent implements OnInit {
 	isNavbarCollapsed = true;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
+	isHelpPanelShown = false;
 	unseenNotificationsCount = 0;
 
 	constructor(
