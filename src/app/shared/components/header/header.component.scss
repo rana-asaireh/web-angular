@@ -1,22 +1,38 @@
 @import 'src/app/styles/variables';
+
 .notification-count {
 	min-width: 8px;
 	height: 8px;
 	right: 9px;
 	top: 8px;
 }
+
 .logo-container > hyr-logo > * {
 	width: 300px;
 	height: 31px;
 }
+
 ::ng-deep {
 	.notification-button {
 		.rounded-circle {
 			width: 37px !important;
 			height: 37px !important;
-			background-color: $light-bg;
-			color: $black;
+			background-color: $light-bg !important;
+			color: $black !important;
 			font-size: 24px;
+		}
+
+		.btn {
+			color: $black !important;
+			color: #212529;
+			background-color: #fcfbfd !important;
+			border-color: #fcfbfd !important;
+		}
+
+		.btn:hover {
+			color: #212529;
+			background-color: #e9e2f0 !important;
+			border-color: #e3d9ec !important;
 		}
 	}
 }

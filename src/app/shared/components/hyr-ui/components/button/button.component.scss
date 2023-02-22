@@ -1,5 +1,5 @@
 @use "sass:map";
-@import 'src/app/styles/variables';
+@import 'variables.scss';
 ::ng-deep {
 	.input-group-append {
 		button {
@@ -53,6 +53,11 @@
 		&.btn-lg {
 			width: $input-lg;
 			font-size: 1.5rem;
+		}
+		&.btn-light {
+			background: rgba(0, 0, 0, 0.2);
+			color: white;
+			border: 0 !important;
 		}
 	}
 }
