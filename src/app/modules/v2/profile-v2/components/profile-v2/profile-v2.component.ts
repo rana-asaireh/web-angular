@@ -65,7 +65,11 @@ export class ProfileV2Component implements OnInit {
 				this.apiCallFunctionTemplate('submitCertificates', 'certificates', data, index),
 			tags: (data: { tags: any }, index: number) => {
 				const formattedTags: { tags: { name: string }[] } = { tags: [] };
-				formattedTags.tags = data.tags?.map((tag: Tag) => {
+				formattedTags.tags = data.tags?.map((tag: Tag | { label: string }) => {
+					if ('label' in tag) {
+						tag = tag as { label: string };
+						return { name: tag.label };
+					}
 					return { name: tag?.name || tag };
 				});
 				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);

@@ -40,6 +40,7 @@
 											[ngClass]="
 												field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'
 											"
+											class="line-break-auto"
 											(click)="
 												field.type === 'upload' &&
 													actionButtonClicked('downloadFile', fieldValue)

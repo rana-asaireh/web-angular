@@ -56,9 +56,6 @@ export class GeneralInfoModalComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 		},
-		validations: {
-			exists: true,
-		},
 	};
 	profile_video: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,

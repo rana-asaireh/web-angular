@@ -38,7 +38,7 @@ export interface DynamicInput {
 	is_hospital?: boolean;
 	isShowMore?: boolean;
 	schemaConfig?: SchemaConfig;
-	isCard?: boolean;
+	is_card?: boolean;
 	formatterKey?: string; // used to format profile schema builder fields
 }
 
