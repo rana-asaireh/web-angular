@@ -195,7 +195,7 @@ export class JobPostSubmitService {
 				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
 					? formData.expectedMonthlySalaryTo
 					: undefined,
-				salary_currency: formData.salaryCurrency,
+				...(isNotNullable(formData.salaryCurrency) && { salary_currency: formData.salaryCurrency }),
 				internal_hiring: formData.internalHiring,
 				targeted_org_structures: formData.targetedOrgStructures,
 				job_description: formData.jobDescription,
