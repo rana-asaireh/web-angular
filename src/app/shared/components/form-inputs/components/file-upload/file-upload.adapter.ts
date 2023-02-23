@@ -99,6 +99,6 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		b.name = fileName;
 
 		//Cast to a File() type
-		return new File([blob], fileName);
+		return new File([blob], fileName, { type: blob.type });
 	};
 }
