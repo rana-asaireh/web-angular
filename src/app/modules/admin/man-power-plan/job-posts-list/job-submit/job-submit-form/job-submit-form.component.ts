@@ -1481,7 +1481,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isNomineeShown =
 				(!this.jobPost && this.websiteSettings?.show_nominee_section) ||
 				(this.websiteSettings?.show_nominee_section && this.isCopy) ||
-				this.jobPost?.show_nominee_section;
+				(this.jobPost?.show_nominee_section && !this.isCopy);
 		}
 
 		if (changes?.websiteSettings?.currentValue && this.checkIfCantEditBeforePublish()) {
