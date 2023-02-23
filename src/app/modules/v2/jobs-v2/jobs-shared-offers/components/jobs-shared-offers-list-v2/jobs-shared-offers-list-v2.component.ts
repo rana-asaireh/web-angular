@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { JOB_POST_GENERAL, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -29,6 +29,8 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	jobsSharedOffersSchema = jobsSharedOffersSchema;
+	searchInputValue = '';
+
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		public modalService: NgbModal,
@@ -57,6 +59,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 			})
 			.then(() => {
 				this.route.queryParamMap.subscribe((params: ParamMap) => {
+					this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 					this.paginationService.pagination.page = +(params.get('page') || '1');
 					this.isSharedWithCandidate = this.route.snapshot.url[0].path === 'with-candidates';
 					this.getSharedOffersList();

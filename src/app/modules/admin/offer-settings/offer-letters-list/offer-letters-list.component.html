@@ -1,5 +1,11 @@
 <div class="h-100 text-wrap text-left">
-	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" class="w-100" (resetSearch)="reset($event)">
+	<hyr-page-header-wrapper
+		[canShowFilter]="false"
+		[canShowSearch]="true"
+		class="w-100"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
+	>
 		<ng-template #item>
 			<div class="d-flex align-items-center">
 				<hyr-shared-filters

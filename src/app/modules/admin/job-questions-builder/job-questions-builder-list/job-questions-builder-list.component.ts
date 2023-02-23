@@ -8,7 +8,7 @@ import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
@@ -28,6 +28,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchInputValue = '';
 
 	constructor(
 		public modalService: NgbModal,
@@ -47,7 +48,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { query: queryParams?.term || '', filter: this.selectedFilter };
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobQuestionGroupsList(this.paginationService.pagination.page);
 		});

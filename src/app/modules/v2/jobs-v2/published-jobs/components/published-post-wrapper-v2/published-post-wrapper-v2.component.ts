@@ -31,6 +31,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	jobsPublishedSchema = [...jobsPublishedSchema];
+	searchInputValue = '';
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -51,6 +52,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.loadPublishedPosts();
 		});
 	}
