@@ -1,5 +1,3 @@
-<hyr-spinner *ngIf="loading"></hyr-spinner>
-
 <hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
 	<ng-template #item>
 		<div class="d-flex align-items-center">
@@ -18,7 +16,7 @@
 </hyr-page-header-wrapper>
 
 <div class="text-wrap">
-	<div *ngIf="loaded && roles.docs.length" class="h-100 d-flex flex-column mt-3">
+	<div *ngIf="!isLoading && roles.docs.length" class="h-100 d-flex flex-column mt-3">
 		<div class="row h-100 mx-n2">
 			<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
@@ -62,7 +60,7 @@
 		</div>
 	</div>
 	<hyr-no-results-found
-		[noResultsFound]="loaded && !this.roles?.docs?.length"
+		[noResultsFound]="!isLoading && !this.roles?.docs?.length"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination
