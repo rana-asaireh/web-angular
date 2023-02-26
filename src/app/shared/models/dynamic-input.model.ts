@@ -97,6 +97,7 @@ export interface DynamicInputConfigs {
 	isDisabled?: boolean;
 	isTagMenu?: boolean;
 	publicActionId?: string;
+	fileMaxSize?: string;
 }
 
 export interface Validations {

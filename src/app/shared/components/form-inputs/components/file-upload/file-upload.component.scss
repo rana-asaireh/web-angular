@@ -5,7 +5,7 @@
 	padding: 1rem !important;
 	border-radius: $border-radius-md !important;
 	background-color: $white !important;
-	min-height: 16rem !important;
+	min-height: 15.7rem !important;
 	min-width: 100% !important;
 	display: flex;
 	flex-direction: column;
@@ -217,7 +217,7 @@
 			display: none;
 		}
 		.file-drop-wrapper {
-			padding-top: 5px !important;
+			padding-top: 0 !important;
 		}
 		file-preview-container,
 		.file-drop-wrapper {
@@ -236,7 +236,7 @@
 		#dropZone {
 			background: none !important;
 			border: none !important;
-			padding: 2px !important;
+			padding: 0 !important;
 			max-width: none !important;
 		}
 	}
