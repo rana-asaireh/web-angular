@@ -319,7 +319,7 @@
 						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
-				<div class="d-flex row px-2 pt-3">
+				<div class="d-flex flex-column px-2 pt-3">
 					<hyr-job-post-field
 						*ngFor="let field of internalHiringFields"
 						[formGroup]="form"
@@ -330,14 +330,27 @@
 						(dropDownSearch)="dropDownSearch($event, field)"
 					>
 					</hyr-job-post-field>
-					<hyr-dynamic-input-painter
-						*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
-						class="col-md"
-						[inputData]="targetedOrgStructures"
-						[formGroup]="form"
-						(dropDownSearch)="targetedOrgStructureSearch($event)"
-						(dropDownCleared)="targetedOrgStructureClear($event)"
-					></hyr-dynamic-input-painter>
+					<div class="d-flex py-2">
+						<hyr-dynamic-input-painter
+							*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
+							class="col-md"
+							[inputData]="targetedOrgStructures"
+							[formGroup]="form"
+							(dropDownSearch)="targetedOrgStructureSearch($event)"
+							(dropDownCleared)="targetedOrgStructureClear($event)"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							*ngIf="
+								convertToBePublicDate &&
+								form.getRawValue()?.internalHiring === 'yes' &&
+								form.getRawValue()?.jobStartDate &&
+								form.getRawValue()?.jobExpiryDate
+							"
+							class="col-md"
+							[inputData]="convertToBePublicDate"
+							[formGroup]="form"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 			</div>
 		</div>

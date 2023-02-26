@@ -1021,6 +1021,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
+	convertToBePublicDate: DynamicInput = {
+		key: 'convertToBePublicDate',
+		label: '',
+		placeholder: 'man_power_plan.convert_to_be_public_date',
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: { hideTopLabel: true },
+	};
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
@@ -1490,6 +1497,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.canEditOnPublish = true;
 			}
 		}
+
 		if (this.form.controls.internalHiring) {
 			this.form.controls.internalHiring.patchValue('both');
 		}
@@ -1661,6 +1669,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}),
 				},
 			};
+		}
+
+		if (this.formInitialValue?.convertToBePublicDate) {
+			this.formatConvertToPublicDate();
 		}
 	}
 	checkIfCantEditBeforePublish(): boolean {
@@ -2979,6 +2991,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				};
 			}
 		}
+		this.formatConvertToPublicDate();
+	}
+
+	formatConvertToPublicDate(): void {
+		const minDate = fromNgbDateToDate(this.form.get('jobStartDate')?.value);
+		minDate.setDate(minDate.getDate() + 2);
+		const maxDate = fromNgbDateToDate(this.form.get('jobExpiryDate')?.value);
+		maxDate.setDate(maxDate.getDate());
+
+		if (this.convertToBePublicDate) {
+			this.convertToBePublicDate = {
+				...this.convertToBePublicDate,
+				validations: { min: generateDateObject(minDate), max: generateDateObject(maxDate) },
+			};
+		}
 	}
 
 	jobExpiryDateSchemaCreated(event: any): void {
@@ -2992,6 +3019,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobJoiningDateSchemaCreated(event: any): void {
 		this.jobJoiningDateSchema = event;
 	}
+
 	get jobDescription(): AbstractControl {
 		return this.form.controls.jobDescription;
 	}
