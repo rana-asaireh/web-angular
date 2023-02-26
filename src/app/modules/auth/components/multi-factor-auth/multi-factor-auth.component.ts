@@ -114,6 +114,9 @@ export class MultiFactorAuthComponent implements OnInit {
 
 	focusNext(index: number): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
-		(document?.querySelector(`.${nextElementSiblingId} input`) as HTMLElement).focus();
+		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
+		if (nextInputToFocusOn) {
+			(nextInputToFocusOn as HTMLElement)?.focus();
+		}
 	}
 }
