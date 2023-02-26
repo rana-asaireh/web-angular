@@ -15,56 +15,55 @@
 	</ng-template>
 </hyr-page-header-wrapper>
 
-<div class="text-wrap">
-	<div *ngIf="!isLoading && roles.docs.length" class="h-100 d-flex flex-column mt-3">
-		<div class="row h-100 mx-n2">
-			<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
-				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
-					<ng-template #itemTemplate>
-						<div class="d-flex flex-column w-100">
-							<div
-								class="position-relative roles-list-alignment mb-4 w-100"
-								[ngClass]="{ 'bg-primary-100': role.fixed }"
-							>
-								<div class="icon-container bg-primary-100 rounded">
-									<i class="ri-key-fill fs-31 position-absolute text-primary"></i>
-								</div>
-							</div>
-							<p class="text-center" [ngClass]="{ 'mt-n5': !role.fixed, 'pb-5': role.fixed }">
-								{{ role.name }}
-							</p>
-							<div class="d-flex justify-content-center pb-5 gap-1" *ngIf="!role.fixed">
-								<hyr-button
-									icon="ri-pencil-fill"
-									type="btn-outline-dark"
-									*ngIf="canEdit && !role.deleted"
-									(clicked)="onEdit(role._id)"
-								></hyr-button>
-								<hyr-button
-									icon="ri-delete-bin-7-fill"
-									type="btn-outline-danger"
-									*ngIf="canDelete && !role.deleted"
-									(clicked)="onDelete(role)"
-								></hyr-button>
-								<hyr-button
-									icon="ri-history-fill"
-									type="btn-outline-danger"
-									*ngIf="canDelete && !role.fixed && role.deleted"
-									(clicked)="onDelete(role)"
-								></hyr-button>
+<hyr-no-results-found
+	[noResultsFound]="!isLoading && !this.roles?.docs?.length"
+	wraperClasses="min-vh-100"
+></hyr-no-results-found>
+
+<div class="text-wrap mt-3" *ngIf="!isLoading && roles.docs.length">
+	<div class="row h-100 mx-n2">
+		<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column w-100">
+						<div
+							class="position-relative roles-list-alignment mb-4 w-100"
+							[ngClass]="{ 'bg-primary-100': role.fixed }"
+						>
+							<div class="icon-container bg-primary-100 rounded">
+								<i class="ri-key-fill fs-31 position-absolute text-primary"></i>
 							</div>
 						</div>
-					</ng-template>
-				</hyr-primary-card-wrapper>
-			</div>
+						<p class="text-center" [ngClass]="{ 'mt-n5': !role.fixed, 'pb-5': role.fixed }">
+							{{ role.name }}
+						</p>
+						<div class="d-flex justify-content-center pb-5 gap-1" *ngIf="!role.fixed">
+							<hyr-button
+								icon="ri-pencil-fill"
+								type="btn-outline-dark"
+								*ngIf="canEdit && !role.deleted"
+								(clicked)="onEdit(role._id)"
+							></hyr-button>
+							<hyr-button
+								icon="ri-delete-bin-7-fill"
+								type="btn-outline-danger"
+								*ngIf="canDelete && !role.deleted"
+								(clicked)="onDelete(role)"
+							></hyr-button>
+							<hyr-button
+								icon="ri-history-fill"
+								type="btn-outline-danger"
+								*ngIf="canDelete && !role.fixed && role.deleted"
+								(clicked)="onDelete(role)"
+							></hyr-button>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 	</div>
-	<hyr-no-results-found
-		[noResultsFound]="!isLoading && !this.roles?.docs?.length"
-		wraperClasses="min-vh-100"
-	></hyr-no-results-found>
+
 	<hyr-pagination
-		*ngIf="roles.docs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
