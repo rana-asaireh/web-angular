@@ -48,7 +48,7 @@ export class LoginComponent implements OnInit {
 		label: 'login.password',
 		type: 'password',
 		placeholder: 'login.enter_your_password',
-		validation: { required: true, min: 5 },
+		validation: { required: true, min: 8 },
 		config: { hideTopLabel: true },
 	});
 	rememberMe: InputBase<boolean> = new Checkbox({
