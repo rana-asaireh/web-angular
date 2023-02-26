@@ -222,9 +222,6 @@ export const schema: Schema[] = [
 				value: '',
 				label: 'job_seeker.home_address',
 				placeholder: 'job_seeker.home_address',
-				validations: {
-					exists: true,
-				},
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				formatterKey: 'text',
 			},
@@ -257,7 +254,7 @@ export const schema: Schema[] = [
 			{
 				key: 'languages',
 				label: 'languages',
-				isCard: true,
+				is_card: true,
 				multiple: true,
 				type: 'composite',
 				config: {
