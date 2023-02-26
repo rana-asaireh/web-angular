@@ -44,7 +44,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	environment = environment;
 	uploadedFile: any;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
-	cropperOptions = { aspectRatio: 1 / 1, minCropBoxWidth: 55, minCropBoxHeight: 55 };
+	cropperOptions = { minCropBoxWidth: 55, minCropBoxHeight: 55 };
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
