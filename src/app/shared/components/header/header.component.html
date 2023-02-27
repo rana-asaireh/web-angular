@@ -19,6 +19,14 @@
 					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
 				></span>
 			</div>
+			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
+				<hyr-button
+					[curve]="true"
+					icon="ri-question-line"
+					type="btn-light"
+					(clicked)="helpPanelShown(!isHelpPanelShown)"
+				></hyr-button>
+			</div>
 			<hyr-user-card class="ml-2" *ngIf="isAuthenticated"></hyr-user-card>
 		</div>
 	</div>
@@ -27,4 +35,9 @@
 		[isNotificationPanelShown]="isNotificationPanelShown"
 		(showNotificationPanelClicked)="isNotificationPanelShown = false"
 	></hyr-notification-panel>
+	<hyr-help-panel
+		*ngIf="isAuthenticated"
+		[isHelpPanelShown]="isHelpPanelShown"
+		(showHelpPanelClicked)="isHelpPanelShown = false"
+	></hyr-help-panel>
 </nav>

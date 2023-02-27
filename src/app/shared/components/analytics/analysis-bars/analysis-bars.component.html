@@ -4,14 +4,14 @@
 		<div class="items-list px-1">
 			<div class="my-2" *ngFor="let value of valuesToPopulate">
 				<div class="d-flex justify-content-between fs-13">
-					<span>{{ value?.name }}</span>
-					<span>{{ value?.percentage | number: NUMBER_ROUND_2_DIGITS }}%</span>
+					<span>{{ value?.value?.buckets[0]?.key || value.key }}</span>
+					<span>{{ (value.doc_count / total) * 100 | number: NUMBER_ROUND_2_DIGITS }}%</span>
 				</div>
-				<ngb-progressbar height="6px" [value]="value?.percentage"></ngb-progressbar>
+				<ngb-progressbar height="6px" [value]="(value.doc_count / total) * 100"></ngb-progressbar>
 			</div>
 		</div>
 		<hyr-button
-			*ngIf="analysisItem?.values.length > defaultListLimit"
+			*ngIf="analysisItem?.buckets.length > defaultListLimit"
 			(clicked)="limit === defaultListLimit ? showMore() : showLess()"
 			[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
 		></hyr-button>

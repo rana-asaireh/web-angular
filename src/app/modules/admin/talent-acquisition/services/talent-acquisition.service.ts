@@ -31,6 +31,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
+import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
@@ -386,6 +387,21 @@ export class TalentAcquisitionService {
 				return data;
 			}),
 		);
+	}
+
+	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.admin.talentAcquisition.updateNominee
+					.replace('{jobPostId}', jobPostId)
+					.replace('{nominateId}', nominateId),
+				params,
+			)
+			.pipe(
+				map((res: any) => {
+					return res;
+				}),
+			);
 	}
 
 	/**

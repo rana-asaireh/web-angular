@@ -34,14 +34,14 @@
 		<hyr-info-card
 			icon="pause_circle"
 			[title]="'dashboard.total_number_of_on_hold' | translate"
-			[count]="analytics.job_analysis.total.on_hold_count"
+			[count]="analytics.total_on_hold_count"
 		></hyr-info-card>
 	</div>
 	<div class="col-lg-3 col-md-4 col-sm-12 mb-2 cursor-pointer" (click)="openModal(DASHBOARD_JOB_STATUS.CANCELED)">
 		<hyr-info-card
 			icon="cancel"
 			[title]="'dashboard.total_number_of_canceled' | translate"
-			[count]="analytics.job_analysis.total.cancelled_count"
+			[count]="analytics.cancelled_job"
 		></hyr-info-card>
 	</div>
 	<div
@@ -52,7 +52,7 @@
 		<hyr-info-card
 			icon="send"
 			[title]="'dashboard.total_number_of_transfer' | translate"
-			[count]="analytics.total_number_of_transfer || 0"
+			[count]="analytics.total_number_of_transfer"
 		></hyr-info-card>
 	</div>
 	<div class="col-lg-3 col-md-4 col-sm-12 mb-2 cursor-pointer" (click)="openModal(DASHBOARD_JOB_STATUS.SOURCING)">

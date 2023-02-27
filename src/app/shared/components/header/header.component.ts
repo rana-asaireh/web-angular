@@ -13,6 +13,7 @@ export class HeaderComponent implements OnInit {
 	@Input() isFlat = false;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
+	isHelpPanelShown = false;
 	unseenNotificationsCount = 0;
 
 	constructor(

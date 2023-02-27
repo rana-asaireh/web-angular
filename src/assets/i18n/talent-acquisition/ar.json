@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "free_questions_name_unique" : "يجب أن تكون أسماء الأسئلة الحرة غير متكررة لكل مجموعة ",
         "approval_status": "حالة القبول",
         "interview_suggested_date":"الموعد المقترح للمقابلة",
         "joining_date_changed": "تاريخ الانضمام تغير من",

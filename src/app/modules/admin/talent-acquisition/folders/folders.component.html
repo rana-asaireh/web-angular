@@ -28,7 +28,8 @@
 							<div class="folder rounded-right rounded-bottom bg-primary"></div>
 						</div>
 						<a
-							class="mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							class="folder-name text-truncate mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							[title]="folder.name"
 							[routerLink]="'./folder/' + folder._id"
 						>
 							{{ folder.name }}

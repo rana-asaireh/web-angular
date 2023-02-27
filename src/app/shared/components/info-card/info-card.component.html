@@ -2,6 +2,7 @@
 	<span class="material-icons" *ngIf="icon">{{ icon }}</span>
 	<div class="d-flex flex-column ml-3 {{ classes || '' }}">
 		<span>{{ title }}</span>
-		<span class="fs-22 text-primary">{{ count }}</span>
+		<hyr-skeleton-loader *ngIf="count === undefined"></hyr-skeleton-loader>
+		<span *ngIf="count !== undefined" class="fs-22 text-primary">{{ count }}</span>
 	</div>
 </div>

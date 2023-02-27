@@ -24,6 +24,11 @@
 				><i class="ri-error-warning-fill text-white px-2"></i>
 				{{ 'validation.session_interrupted' | translate }}</span
 			>
+			<span
+				class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+				*ngIf="isPasswordExpired"
+				>{{ 'forget_password.password_expired_message' | translate }}</span
+			>
 
 			<div class="mb-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
@@ -44,7 +49,9 @@
 					<span class="fs-16 text-primary">{{ 'login.reset_multi_factor_code' | translate }}</span>
 				</a>
 			</div>
-			<span class="text-danger fs-11" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+			<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{
+				'validation.' + errorMsg | translate
+			}}</span>
 			<hyr-button
 				buttonType="submit"
 				label="login.sign_in"
@@ -54,6 +61,12 @@
 				[block]="true"
 				[loading]="isLoading"
 				[disabled]="!form.valid || isLoading"
+			></hyr-button>
+			<hyr-button
+				*ngIf="isPasswordExpired"
+				label="login.send_reset_link"
+				type="btn-primary"
+				(clicked)="onResetLinkClicked(form?.value?.email)"
 			></hyr-button>
 
 			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">

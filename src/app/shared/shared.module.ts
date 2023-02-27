@@ -118,6 +118,7 @@ import { DashboardModalComponent } from './components/dashboard-modal/dashboard-
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
+import { HelpPanelComponent } from './components/help-panel/help-panel.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
 const components = [
@@ -227,6 +228,7 @@ const components = [
 	UpdateDeleteRestoreComponent,
 	FocusRemoverDirective,
 	ChipsTagsListModalComponent,
+	HelpPanelComponent,
 ];
 
 @NgModule({

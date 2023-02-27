@@ -37,6 +37,7 @@ export interface DynamicInput {
 	custom_field_path?: string;
 	is_hospital?: boolean;
 	isShowMore?: boolean;
+	isShowDeleted?: boolean;
 	schemaConfig?: SchemaConfig;
 	is_card?: boolean;
 	formatterKey?: string; // used to format profile schema builder fields
@@ -155,6 +156,9 @@ export interface SchemaConfig {
 	*/
 	fieldVisibiltyDependsOn?: string;
 	affectedFiltersToReset?: string[];
+	deletedOptions?: string[];
+	abilityToShowDeletedItems?: boolean;
+	isCheckBoxShown?: boolean;
 	min?: number;
 	max?: number;
 	scrollToEndEnabled?: boolean;

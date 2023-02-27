@@ -30,6 +30,7 @@
 				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 				[disabled]="field?.config?.isReadOnly ? field!.config!.isReadOnly! : false"
+				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
 

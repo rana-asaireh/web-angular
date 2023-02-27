@@ -5,14 +5,14 @@
 	<hyr-dynamic-input-painter
 		*ngIf="websiteSettings?.stage_templates_enabled"
 		[inputData]="stageTemplateInput"
-		[formGroup]="formGroup"
+		[formGroup]="dashboardFormGroup"
 		(dropDownChanged)="loadStagesCount()"
 		(dropDownSearch)="searchTemplates($event)"
 		(dropDownCleared)="stageTemplateSearch()"
 	></hyr-dynamic-input-painter>
 </div>
 <div class="d-flex flex-wrap bg-white p-4">
-	<div class="w-100 text-center p-3" *ngIf="!stagesCount.length">
+	<div class="w-100 text-center p-3" *ngIf="!stagesCount?.length">
 		{{ 'dashboard.no_statistics_available' | translate }}
 	</div>
 	<div
