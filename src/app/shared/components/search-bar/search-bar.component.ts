@@ -154,14 +154,14 @@ export class SearchBarComponent implements OnInit {
 		// to handle extra filters searching
 		if (this.extraFilters.length) {
 			const extraFiltersParams: { key: string; value: string | string[] }[] = [];
-			this.extraFilters.map(extraFilter => {
+			this.extraFilters.forEach(extraFilter => {
 				if (this.formData[extraFilter.key]) {
 					extraFiltersParams.push({ key: extraFilter.key, value: this.formData[extraFilter.key] });
 				}
 			});
 			this.filtersV2Service.addSearchBarValuesToUrl([
 				{ key: 'filter', value: this.formData?.filter },
-				{ key: 'query', value: this.formData?.query },
+				...(isNotNullable(this.formData?.query) ? [{ key: 'query', value: this.formData.query }] : []),
 				...extraFiltersParams,
 			]);
 		}

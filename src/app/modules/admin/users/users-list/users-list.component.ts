@@ -86,7 +86,6 @@ export class UsersListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
-				...this.searchQuery,
 				...queryParams,
 			};
 			this.setExtraFiltersValues(queryParams);
@@ -160,9 +159,7 @@ export class UsersListComponent implements OnInit {
 					}),
 				};
 			},
-			_ => {
-				// Handle errors from either observable
-			},
+			undefined,
 			() => {
 				// Add new record after combineLatest has finished adding
 				if (param?.roles) {
