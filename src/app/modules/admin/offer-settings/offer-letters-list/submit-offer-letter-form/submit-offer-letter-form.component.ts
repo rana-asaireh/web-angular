@@ -37,7 +37,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		content: '',
 		deleted: false,
 	};
-	name!: InputBase<string>;
+	name: InputBase<string> | undefined;
 	templateType = new Radio({
 		key: 'is_document',
 		label: 'settings.offer_settings.offer_type',
@@ -87,6 +87,14 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	) {}
 
 	ngOnChanges(): void {
+		this.generateFormControls();
+
+		if (!this.offerLetterVariables) {
+			this.getVariables();
+		}
+	}
+
+	generateFormControls(): void {
 		this.name = new TextBox({
 			key: 'name',
 			label: `settings.offer_settings.${
@@ -98,9 +106,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 			},
 		});
 
-		if (!this.offerLetterVariables) {
-			this.getVariables();
-		}
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 
 		if (this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER) {
