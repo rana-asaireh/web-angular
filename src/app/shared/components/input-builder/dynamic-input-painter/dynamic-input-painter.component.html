@@ -8,6 +8,7 @@
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
 	(dropdownCleared)="dropDownItemCleared($event, inputData)"
 	(textBoxChange)="textBoxUpdated($event, inputData)"
+	(textBoxUpdated)="textBoxInputUpdated($event, inputData)"
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"

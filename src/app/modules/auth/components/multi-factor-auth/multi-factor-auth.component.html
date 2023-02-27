@@ -1,14 +1,17 @@
-<div *ngIf="!isMfaUpdated" class="d-flex flex-wrap justify-content-between align-items-center auth-page-wrapper">
+<div
+	*ngIf="!isMfaUpdated"
+	class="d-flex flex-wrap justify-content-between align-items-center auth-page-wrapper text-left"
+>
 	<div class="col-md-6 p-2">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<h1 class="font-weight-bolder fs-48">
-					{{ 'reset_multi_factor_authentication.creat_a_new' | translate }}
+					{{ 'reset_multi_factor_authentication.create_a_new' | translate }}
 					<span class="text-primary">{{
 						'reset_multi_factor_authentication.multi_factor_code' | translate
 					}}</span>
 				</h1>
-				<span class="fs-18 mt-3">{{ 'reset_multi_factor_authentication.mfa_code_note' | translate }}</span>
+				<span class="fs-18 mt-3">{{ 'reset_multi_factor_authentication.mfa_code_note_key' | translate }}</span>
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
@@ -18,31 +21,34 @@
 				<img [src]="qrCode" />
 			</div>
 			<div class="mt-4">
-				<span>{{ 'reset_multi_factor_authentication.new_code' | translate }}</span>
+				<span>{{ 'reset_multi_factor_authentication.new_code_key' | translate }}</span>
 				<div class="mfa-inputs d-flex justify-content-between mt-2">
 					<hyr-dynamic-input-painter
 						*ngFor="let mfaInput of mfaNums.controls; let i = index"
+						[ngClass]="'mfa' + i"
 						formArrayName="mfaInputs"
 						class="mfa-input"
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
+						(textBoxInputChanged)="mfaInputUpdated($event, i)"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 			<div class="my-4">
-				<span>{{ 'reset_multi_factor_authentication.confirm_code' | translate }}</span>
+				<span>{{ 'reset_multi_factor_authentication.confirm_code_key' | translate }}</span>
 				<div class="mfa-inputs d-flex justify-content-between mt-2">
 					<hyr-dynamic-input-painter
 						*ngFor="let mfaInput of confirmMfaInputs.controls; let i = index"
 						formArrayName="confirmMfaInputs"
 						class="mfa-input"
+						[ngClass]="'mfa' + (i + MFA_NUMBER_OF_INPUTS)"
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
+						(textBoxInputChanged)="mfaInputUpdated($event, i + MFA_NUMBER_OF_INPUTS)"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 			<hyr-button
-				(clicked)="onSubmit()"
 				buttonType="submit"
 				label="reset_multi_factor_authentication.reset_mfa_submit_label"
 				id="submit-btn"
