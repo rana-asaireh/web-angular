@@ -330,26 +330,30 @@
 						(dropDownSearch)="dropDownSearch($event, field)"
 					>
 					</hyr-job-post-field>
-					<div class="d-flex py-2">
-						<hyr-dynamic-input-painter
-							*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
-							class="col-md"
-							[inputData]="targetedOrgStructures"
-							[formGroup]="form"
-							(dropDownSearch)="targetedOrgStructureSearch($event)"
-							(dropDownCleared)="targetedOrgStructureClear($event)"
-						></hyr-dynamic-input-painter>
-						<hyr-dynamic-input-painter
-							*ngIf="
-								convertToBePublicDate &&
-								form.getRawValue()?.internalHiring === 'yes' &&
-								form.getRawValue()?.jobStartDate &&
-								form.getRawValue()?.jobExpiryDate
-							"
-							class="col-md"
-							[inputData]="convertToBePublicDate"
-							[formGroup]="form"
-						></hyr-dynamic-input-painter>
+					<div class="internal-added-fields d-flex col-md py-2">
+						<div class="w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
+								class="col-md"
+								[inputData]="targetedOrgStructures"
+								[formGroup]="form"
+								(dropDownSearch)="targetedOrgStructureSearch($event)"
+								(dropDownCleared)="targetedOrgStructureClear($event)"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="
+									convertToBePublicDate &&
+									form.getRawValue()?.internalHiring === 'yes' &&
+									form.getRawValue()?.jobStartDate &&
+									form.getRawValue()?.jobExpiryDate
+								"
+								class="col-md"
+								[inputData]="convertToBePublicDate"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
 				</div>
 			</div>
