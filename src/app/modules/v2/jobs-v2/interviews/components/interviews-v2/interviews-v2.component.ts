@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { InterviewGETModelPaginated, interviewType } from '@shared/models/interview.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FormGroup } from '@angular/forms';
-import { INTERVIEW_TYPES } from '@shared/constants/general';
+import { INTERVIEW_TYPES, JOB_POST_GENERAL } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
@@ -42,6 +42,8 @@ export class InterviewsV2Component implements OnInit {
 		[INTERVIEW_TYPES.CANCELLED]: {},
 	};
 	interviewType!: interviewType;
+	searchInputValue = '';
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
@@ -54,6 +56,7 @@ export class InterviewsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.loadInterviews();
 		});
 		this.route.paramMap.subscribe(param => {
@@ -107,7 +110,7 @@ export class InterviewsV2Component implements OnInit {
 		this.paginationService.updateURL();
 		scrollTo();
 	}
-	reset($event: FormGroup) {
+	reset($event: FormGroup): void {
 		this.filtersV2Service.resetFilters($event);
 	}
 }

@@ -19,6 +19,7 @@
 		[canShowFilter]="true"
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
 			<div class="d-flex">

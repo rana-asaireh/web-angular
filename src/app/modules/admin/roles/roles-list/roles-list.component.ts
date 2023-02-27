@@ -8,7 +8,7 @@ import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
@@ -29,6 +29,8 @@ export class RolesListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
+	searchInputValue = '';
+
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
@@ -48,7 +50,7 @@ export class RolesListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.term || '',
 			};
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getRoles();
 		});

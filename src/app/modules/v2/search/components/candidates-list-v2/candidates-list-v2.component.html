@@ -1,16 +1,14 @@
 <div class="d-flex flex-column no-gutters">
 	<!-- Search page header -->
 	<div class="d-flex flex-column no-gutters">
-		<div class="col-12 col-lg-7 col-xl-5">
-			<hyr-search-input
-				[canShowFilter]="true"
-				[canShowSearch]="true"
-				(resetSearch)="reset($event)"
-				(filterClicked)="isFilterShown = true"
-				[value]="searchInputValue"
-			></hyr-search-input>
-		</div>
-
+		<hyr-page-header-wrapper
+			[canShowFilter]="true"
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			(filterClicked)="isFilterShown = true"
+			[searchInputValue]="searchInputValue"
+		>
+		</hyr-page-header-wrapper>
 		<div
 			*ngIf="candidates"
 			class="d-flex flex-column flex-lg-row justify-content-between my-3 py-3 border-top border-bottom no-gutters"

@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { UserModalComponent } from '../user-modal/user-modal.component';
@@ -34,6 +34,7 @@ export class UsersListComponent implements OnInit {
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	usersSchema = usersSchema;
 	currentLang!: string;
+	searchInputValue = '';
 
 	constructor(
 		private usersService: UsersService,
@@ -51,6 +52,7 @@ export class UsersListComponent implements OnInit {
 		this.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.loadUsers();
 		});
 		this.initRoles();

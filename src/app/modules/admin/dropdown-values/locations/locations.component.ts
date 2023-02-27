@@ -27,6 +27,7 @@ export class LocationsComponent implements OnInit {
 		name: '',
 		status: '',
 	};
+	searchInputValue = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -50,6 +51,7 @@ export class LocationsComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				name: queryParams?.term || '',
 			};
+			this.searchInputValue = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadLocationList(this.paginationService.pagination.page);

@@ -1,4 +1,9 @@
-<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
+<hyr-page-header-wrapper
+	[canShowFilter]="false"
+	[canShowSearch]="true"
+	(resetSearch)="reset($event)"
+	[searchInputValue]="searchInputValue"
+>
 	<ng-template #item>
 		<div class="d-flex align-items-center">
 			<hyr-shared-filters [filter]="searchQuery?.status" class="mr-2 flex-grow-1"></hyr-shared-filters>

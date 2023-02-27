@@ -1,6 +1,10 @@
 <div class="h-100 d-flex flex-column">
 	<div class="page-head mb-2">
-		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<hyr-page-header-wrapper
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			[searchInputValue]="searchInputValue"
+		>
 			<ng-template #item>
 				<hyr-shared-filters class="mr-1" [filter]="this.searchQuery.status"></hyr-shared-filters>
 				<hyr-button
