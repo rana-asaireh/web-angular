@@ -1,0 +1,16 @@
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div
+			class="text-decoration-none d-flex justify-content-between py-4 px-3 cursor-pointer"
+			(click)="itemClicked.emit()"
+		>
+			<div class="d-flex">
+				<i [ngClass]="[icon]" class="mr-3 fs-18 text-primary"></i>
+				<p class="m-0 font-weight-bold text-color fs-18">
+					{{ label | translate }}
+				</p>
+			</div>
+			<hyr-form-input [controlName]="controlName" [input]="input" [form]="formGroup"> </hyr-form-input>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

@@ -138,6 +138,7 @@
         "unable_to_copy_text":"Unable to copy text"
 ,
         "download":"download",
-        "comma":","
+        "comma":",",
+        "alert":"Alert"
     }
 }

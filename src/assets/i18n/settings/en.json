@@ -1102,9 +1102,8 @@
         "invalid_variables": "Formula contains invalid variable",
         "edit_salary_range": "Edit Salary Range",
         "generate_in_job_currency":"Generate in job currency",
-         "add_new":"Add New"
-
-
+         "add_new":"Add New",
+         "approvers_list":"Approvers List"
     },
     "email_templates": {
         "checklist_item": "Checklist Item",

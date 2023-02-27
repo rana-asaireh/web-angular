@@ -33,6 +33,7 @@ import { BenefitTypeModalComponent } from './salary-scale/salary-benefits/submit
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/main-benefit-item-form/main-benefit-item-form.component';
 import { OfferLettersItemComponent } from './offer-letters-list/offer-letters-item/offer-letters-item.component';
+import { offerRequisitionCardComponent } from './offer-requisition/offer-requisition/offer-requisition-card/offer-requisition-card.component';
 
 @NgModule({
 	declarations: [
@@ -66,6 +67,7 @@ import { OfferLettersItemComponent } from './offer-letters-list/offer-letters-it
 		SalaryBenefitsListComponent,
 		BenefitTypeModalComponent,
 		MainBenefitItemFormComponent,
+		offerRequisitionCardComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule, NgbNavModule],
 })
