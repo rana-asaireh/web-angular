@@ -98,14 +98,16 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			.filter(
 				criterion =>
 					criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-					(criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criterion.weight),
+					criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			)
 			.map(criterion => {
 				return {
 					id: criterion._id,
 					weight:
-						this.categoryFreeQuestions.length && this.weightedQuestionsWeightSum
-							? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
+						this.categoryFreeQuestions.length &&
+						this.weightedQuestionsWeightSum &&
+						criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
+							? this.weightedQuestionsWeightSum / this.categoryFreeQuestions.length
 							: criterion.weight,
 					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
@@ -176,11 +178,11 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		this.categoryScore = 0;
 		const totalCriteriaWeight = this.categoryInformation.criteria
 			.filter(criteria => {
-				console.log(criteria);
 				return (
 					!criteria?.not_calculated &&
 					(criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-						(criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criteria.weight))
+						criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) &&
+					!(!criteria.value && criteria.not_required)
 				);
 			})
 			.map(criteria => criteria.weight)
