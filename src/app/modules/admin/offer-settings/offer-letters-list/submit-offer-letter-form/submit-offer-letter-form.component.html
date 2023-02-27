@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" class="h-100 text-left">
 	<div class="h-100 no-gutters">
 		<div class="col-12">
-			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input *ngIf="name" [input]="name" [form]="formGroup"></hyr-form-input>
 			<div class="mt-4">
 				<div class="mb-3">{{ 'settings.offer_settings.list_of_variables' | translate }}</div>
 				<div class="d-flex flex-wrap row-gap-1">
