@@ -3,7 +3,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { SystemLanguage, SystemLanguages } from '@shared/models/system-languages.model';
 import { ToastService } from '@shared/services/toast/toast.service';

@@ -6,9 +6,8 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar class="mr-1" [filter]="searchQuery.status"> </hyr-search-bar>
+			<hyr-shared-filters class="mr-1" [filter]="searchQuery.status"> </hyr-shared-filters>
 			<hyr-button
-				type="button"
 				classes="btn-primary"
 				label="settings.dropdown_values.create_new"
 				(click)="createUpdateLanguage()"

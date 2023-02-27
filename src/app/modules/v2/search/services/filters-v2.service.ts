@@ -412,7 +412,7 @@ export class FiltersV2Service {
 					}
 				}
 			}
-			filter?.filterConfig?.affectedFiltersToReset?.forEach(affectedFilterKey => {
+			filter?.schemaConfig?.affectedFiltersToReset?.forEach(affectedFilterKey => {
 				searchSchema.forEach(section => {
 					section.filter_inputs.forEach(filterInput => {
 						if (filterInput.key === affectedFilterKey) {
@@ -431,14 +431,14 @@ export class FiltersV2Service {
 	deleteParamWithValue(filter: DynamicInput, params: Object) {
 		const relatedOptions = params[filter.key];
 		if (Array.isArray(relatedOptions)) {
-			const newValues = relatedOptions.filter(value => !filter?.filterConfig?.deletedOptions?.includes(value));
+			const newValues = relatedOptions.filter(value => !filter?.schemaConfig?.deletedOptions?.includes(value));
 			if (newValues.length === 0) {
 				filter.options = [];
 				delete params[filter.key];
 			} else {
 				params[filter.key] = newValues;
 			}
-		} else if (relatedOptions === filter?.filterConfig?.deletedOptions?.[0]) {
+		} else if (relatedOptions === filter?.schemaConfig?.deletedOptions?.[0]) {
 			delete params[filter.key];
 		}
 	}

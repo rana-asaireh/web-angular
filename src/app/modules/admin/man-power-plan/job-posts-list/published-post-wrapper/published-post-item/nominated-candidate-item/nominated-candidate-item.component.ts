@@ -4,14 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NominatedCandidateItemActionsComponent } from './nominated-candidate-item-actions/nominated-candidate-item-actions.component';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
-import { JobPostListService } from '../../../job-post-list.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { UpdateNominationFormModalComponent } from '../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
-import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-nominated-candidate-item',

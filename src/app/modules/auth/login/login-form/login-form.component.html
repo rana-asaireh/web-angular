@@ -18,8 +18,6 @@
 	<hyr-button
 		*ngIf="isPasswordExpired"
 		label="login.send_reset_link"
-		type="button"
-		classes="btn-primary w-100 my-3"
 		(clicked)="expiredLinkClicked.emit(form?.value?.email)"
 	></hyr-button>
 	<hyr-button

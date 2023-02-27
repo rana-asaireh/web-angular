@@ -34,6 +34,10 @@ export class HeaderComponent implements OnInit {
 		this.isNotificationPanelShown = value;
 	}
 
+	helpPanelShown(value: boolean): void {
+		this.isHelpPanelShown = value;
+	}
+
 	loadNotificationsPermissions(): void {
 		this.notificationsService.notificationsObservable$.subscribe((event: { notifications: NotificationsList }) => {
 			this.unseenNotificationsCount = event?.notifications?.unseen_notifications;

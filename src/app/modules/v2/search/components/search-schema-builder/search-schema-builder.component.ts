@@ -88,7 +88,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
 				// to hide deleted items on reset
 				if (
-					filterInput?.filterConfig?.abilityToShowDeletedItems &&
+					filterInput?.schemaConfig?.abilityToShowDeletedItems &&
 					!Object.keys(this.route.snapshot.queryParams).length
 				) {
 					filterInput.isShowDeleted = false;
@@ -154,7 +154,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
 		if (bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true') {
-			filter?.filterConfig?.deletedOptions?.push(bucket.key);
+			filter?.schemaConfig?.deletedOptions?.push(bucket.key);
 		}
 		return {
 			label:
@@ -164,8 +164,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
-			filterConfig: {
-				isCheckBoxShown: !filter?.filterConfig?.abilityToShowDeletedItems
+			schemaConfig: {
+				isCheckBoxShown: !filter?.schemaConfig?.abilityToShowDeletedItems
 					? true
 					: bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true' && !filter.isShowDeleted
 					? this.filtersV2Service.isOptionIsSelctedAndDeleted(bucket, filter)
@@ -184,11 +184,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					if (filterSection.key === section.key) {
 						if (
 							!isShowMoreClicked &&
-							section?.filterConfig?.abilityToShowDeletedItems &&
+							section?.schemaConfig?.abilityToShowDeletedItems &&
 							!section.isShowDeleted
 						) {
 							this.filtersV2Service.resetSelectedDeletedOptions(
-								filterSection?.filterConfig?.deletedOptions || [],
+								filterSection?.schemaConfig?.deletedOptions || [],
 								filterSection,
 								this.searchSchema,
 							);
@@ -215,7 +215,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	handleCachedOptionsWhenHaveDeleted(section: DynamicInput): void {
 		section.options = section?.config?.cachedOptions?.map((option: Option) => {
-			return { ...option, filterConfig: { ...option?.filterConfig, isCheckBoxShown: true } };
+			return { ...option, schemaConfig: { ...option?.schemaConfig, isCheckBoxShown: true } };
 		});
 	}
 

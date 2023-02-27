@@ -136,6 +136,9 @@ export const schema: Schema[] = [
 				label: 'job_seeker.preferred_currency',
 				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 				formatterKey: 'text',
+				validations: {
+					exists: true,
+				},
 			},
 		],
 		apiCallKey: 'professionalInformation',
