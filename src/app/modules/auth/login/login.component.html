@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center auth-page-wrapper no-gutters">
-	<div class="col-md-6 py-2 pr-2">
+	<div class="col-md-6 py-2 pr-2 text-left">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<h1 class="font-weight-bolder fs-48">{{ 'login.hi' | translate }}</h1>
@@ -19,10 +19,12 @@
 	<div class="col-md-4 px-0">
 		<form class="w-100" (ngSubmit)="onSubmit()" [formGroup]="form">
 			<span
-				class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+				class="badge badge-danger text-wrap w-100 fs-14 mb-3 mt-2 p-3 text-white font-weight-normal d-flex align-items-center text-left"
 				*ngIf="sessionInterruptedError"
-				>{{ 'validation.session_interrupted' | translate }}</span
+				><i class="ri-error-warning-fill text-white px-2"></i>
+				{{ 'validation.session_interrupted' | translate }}</span
 			>
+
 			<div class="mb-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
 			</div>

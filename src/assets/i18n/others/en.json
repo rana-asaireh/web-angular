@@ -130,13 +130,12 @@
         "pending":"Pending",
         "question_mark":"?",
         "candidate_search_no_found_message":"We couldn’t find what you’re looking for",
-        "change":"Change",
+        "change_key":"Change",
         "add_new": "Add New",
         "enter":"Enter",
         "copy":"Copy",
         "copied":"Copied",
-        "unable_to_copy_text":"Unable to copy text"
-,
+        "unable_to_copy_text":"Unable to copy text",
         "download":"download",
         "comma":","
     }
