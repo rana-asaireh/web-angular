@@ -104,6 +104,8 @@ import { UpdateJoiningDateComponent } from './components/update-joining-date/upd
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
+import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -196,7 +198,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, FilesViewerComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -213,6 +215,7 @@ const components = [
 		NgbNavModule,
 		NgbCollapseModule,
 		AngularSignaturePadModule,
+		NgxDocViewerModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

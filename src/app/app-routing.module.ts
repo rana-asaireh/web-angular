@@ -15,8 +15,14 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
+import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 
 const routes: Routes = [
+	{
+		path: 'viewer',
+		component: FilesViewerComponent,
+		canActivate: [AuthenticatedGuard],
+	},
 	{
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
