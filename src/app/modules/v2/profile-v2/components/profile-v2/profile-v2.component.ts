@@ -34,6 +34,7 @@ import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { ProfileSubmitModalComponent } from './profile-submit-modal/profile-submit-modal.component';
 import { Translation } from '@shared/models/translations.model';
+import { isObject } from '@shared/scripts/ng-select/value-utils';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -66,11 +67,14 @@ export class ProfileV2Component implements OnInit {
 			tags: (data: { tags: any }, index: number) => {
 				const formattedTags: { tags: { name: string }[] } = { tags: [] };
 				formattedTags.tags = data.tags?.map((tag: Tag | { label: string }) => {
-					if ('label' in tag) {
+					if (isObject(tag) && 'label' in tag) {
 						tag = tag as { label: string };
 						return { name: tag.label };
 					}
-					return { name: tag?.name || tag };
+					if (isObject(tag) && 'name' in tag) {
+						return { name: tag.name };
+					}
+					return { name: tag };
 				});
 				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
 			},
