@@ -1,0 +1,30 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+
+@Component({
+	selector: 'hyr-signature-form',
+	templateUrl: './signature-form.component.html',
+	styleUrls: ['./signature-form.component.scss'],
+})
+export class SignatureFormComponent implements OnInit {
+	@Input() formGroup = new FormGroup({});
+	@Input() controlName = '';
+	signatureImage!: DynamicInput;
+	constructor() {}
+
+	ngOnInit(): void {
+		this.signatureImage = {
+			key: this.controlName ? this.controlName + '_' : '' + 'signature_image',
+			placeholder: 'talent_acquisition.' + (this.controlName ? this.controlName + '_' : '') + 'signature_image',
+			label: 'talent_acquisition.' + (this.controlName ? this.controlName + '_' : '') + 'signature_image',
+			config: {
+				hideTopLabel: true,
+				accept: 'image/*',
+				showPreviewContainer: true,
+			},
+			type: INPUT_BUILDER_TYPES.UPLOAD,
+		};
+	}
+}
