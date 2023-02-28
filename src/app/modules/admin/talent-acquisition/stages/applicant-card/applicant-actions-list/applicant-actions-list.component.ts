@@ -87,7 +87,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	folderList: any = {};
 	candidateRating!: Rating[];
 	isLoading = false;
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log(this.applicantData);
+	}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
