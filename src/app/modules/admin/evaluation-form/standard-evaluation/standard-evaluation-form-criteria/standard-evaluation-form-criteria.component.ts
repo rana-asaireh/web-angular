@@ -82,6 +82,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				required: !this.criterion?.not_calculated && !this.criterion.not_required,
 			},
 			config: {
+				isReadOnly: this.isPreview,
 				hideTopLabel: true,
 			},
 		});
