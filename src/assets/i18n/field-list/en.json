@@ -267,6 +267,7 @@
         "language":"Language",
         "level":"Level",
         "role":"Role",
-        "organization_structure":"Organization Structure"
+        "organization_structure":"Organization Structure",
+        "salary_range": "Salary Range"
     }
 }
