@@ -4,11 +4,9 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobOffer } from '@shared/models/applicant';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-on-site-candidate-signature',
@@ -27,29 +25,6 @@ export class OnSiteCandidateSignatureComponent {
 		private toastService: ToastService,
 		private applicationDetailService: ApplicationDetailService,
 	) {}
-
-	signatureImage: DynamicInput = {
-		key: 'signature_image',
-		placeholder: 'talent_acquisition.signature_image',
-		label: 'talent_acquisition.signature_image',
-		config: {
-			hideTopLabel: true,
-			accept: 'image/*',
-			showPreviewContainer: true,
-		},
-		type: INPUT_BUILDER_TYPES.UPLOAD,
-	};
-	initialSignatureImage: DynamicInput = {
-		key: 'initial_signature_image',
-		placeholder: 'talent_acquisition.signature_image',
-		label: 'talent_acquisition.signature_image',
-		config: {
-			hideTopLabel: true,
-			accept: 'image/*',
-			showPreviewContainer: true,
-		},
-		type: INPUT_BUILDER_TYPES.UPLOAD,
-	};
 
 	submit(): void {
 		if (

@@ -11,20 +11,23 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class SignatureFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() controlName = '';
+	@Input() publicActionId!: string;
 	signatureImage!: DynamicInput;
 	constructor() {}
 
 	ngOnInit(): void {
 		this.signatureImage = {
-			key: this.controlName ? this.controlName + '_' : '' + 'signature_image',
-			placeholder: 'talent_acquisition.' + (this.controlName ? this.controlName + '_' : '') + 'signature_image',
-			label: 'talent_acquisition.' + (this.controlName ? this.controlName + '_' : '') + 'signature_image',
+			key: `${this.controlName ? this.controlName + '_' : ''}signature_image`,
+			placeholder: `talent_acquisition.${this.controlName ? this.controlName + '_' : ''}signature_image`,
+			label: `talent_acquisition.${this.controlName ? this.controlName + '_' : ''}signature_image`,
 			config: {
 				hideTopLabel: true,
 				accept: 'image/*',
 				showPreviewContainer: true,
+				publicActionId: this.publicActionId,
 			},
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 		};
+		console.log(this.signatureImage.key);
 	}
 }

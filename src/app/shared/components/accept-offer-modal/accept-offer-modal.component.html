@@ -13,10 +13,14 @@
 		></hyr-dynamic-input-painter>
 	</div>
 	<ng-container *ngIf="isSignatureRequired">
-		<hyr-signature-form [formGroup]="formGroup"></hyr-signature-form>
+		<hyr-signature-form [formGroup]="formGroup" [publicActionId]="publicActionId"></hyr-signature-form>
 	</ng-container>
 	<ng-container *ngIf="isInitialSignatureRequired">
-		<hyr-signature-form [formGroup]="formGroup" controlName="initial"></hyr-signature-form>
+		<hyr-signature-form
+			[formGroup]="formGroup"
+			controlName="initial"
+			[publicActionId]="publicActionId"
+		></hyr-signature-form>
 	</ng-container>
 </div>
 <div class="modal-footer d-flex justify-content-center">

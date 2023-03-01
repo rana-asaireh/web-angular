@@ -266,8 +266,8 @@ export class ApplicationDetailService {
 		body: {
 			signature_image: string;
 			pad_signature: string;
-			initial_signature_image: string;
-			initial_pad_signature: string;
+			initial_signature_image?: string;
+			initial_pad_signature?: string;
 		},
 	): Observable<JobOffer> {
 		if (body.signature_image) {
