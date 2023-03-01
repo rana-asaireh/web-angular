@@ -1605,6 +1605,8 @@
         "phone_number": "رقم الهاتف",
         "no_organization_structure_assigned":"لا يوجد هيكل تنظيمي.",
         "no_roles_assigned":"لا يوجد ادوار.",
-        "role_description":"وصف الدور"
+        "role_description":"وصف الدور",
+        "create_new_user": "انشاء مستخدم جديد",
+        "update_user_details": "تعديل بيانات المستخدم"
 }
 }

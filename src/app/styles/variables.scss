@@ -126,6 +126,14 @@ $xl: 1200px;
 $xxl: 1400px;
 $xxxl: 1600px;
 
+$break-points: (
+	sm: $sm,
+	md: $md,
+	lg: $lg,
+	xl: $xl,
+	xxl: $xxl,
+);
+
 //line heights
 $line-height-base: 1.25;
 $line-height-sm: 1;
