@@ -3,31 +3,19 @@
 		<div class="mb-4">
 			<div class="d-flex p-15 justify-content-between mb-4">
 				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
-				<hyr-form-input
-					[input]="alertEnabled"
-					[form]="formGroup"
-					class="row d-flex justify-content-end"
-				></hyr-form-input>
+				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 			</div>
-			<div class="d-flex align-items-start flex-column mb-4" *ngIf="is_delay">
-				<div class="d-flex">
-					<hyr-form-input
-						[input]="addIsDelay"
-						class="p-0"
-						[form]="formGroup"
-						(change)="onCheckboxIsDelayChange($event)"
-					></hyr-form-input>
-					<label for="addIsDelay"
-						><span>{{ 'settings.days.is_delay' | translate }}</span></label
-					>
-				</div>
-				<div class="">
-					<hyr-dynamic-input-painter
-						*ngIf="delay_enabled"
-						[inputData]="delay"
-						[formGroup]="formGroup"
-					></hyr-dynamic-input-painter>
-				</div>
+			<div class="d-flex align-items-start flex-column mb-4" *ngIf="isDelayShown">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="delayEnabledToggle"
+					(change)="onCheckboxIsDelayChange()"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="delayEnabledToggle.value"
+					[inputData]="delay"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
 			</div>
 			<p class="fs-14">
 				{{
