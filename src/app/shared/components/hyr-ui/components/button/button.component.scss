@@ -90,8 +90,8 @@ $types: primary, success, danger, warning, dark, 'gold';
 	background-color: $gray-100;
 	border-color: $gray-100;
 	&:hover {
-		background-color: $notification-background-color;
-		border-color: $notification-border-color;
+		background-color: $bg-light2-background-color;
+		border-color: $bg-light2-border-color;
 	}
 }
 

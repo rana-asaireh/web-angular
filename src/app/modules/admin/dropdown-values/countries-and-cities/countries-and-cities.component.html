@@ -24,7 +24,7 @@
 							<hyr-search-input
 								[canShowSearch]="true"
 								[functionProvided]="true"
-								(TermUpdated)="submitCountriesSearch($event)"
+								(termUpdated)="submitCountriesSearch($event)"
 								(resetSearch)="reset({ event: $event, source: 'country' })"
 							></hyr-search-input>
 						</div>
@@ -117,7 +117,7 @@
 								<hyr-search-input
 									[canShowSearch]="true"
 									[functionProvided]="true"
-									(TermUpdated)="submitCitiesSearch($event)"
+									(termUpdated)="submitCitiesSearch($event)"
 									(resetSearch)="reset({ event: $event, source: 'city' })"
 								></hyr-search-input>
 							</div>
