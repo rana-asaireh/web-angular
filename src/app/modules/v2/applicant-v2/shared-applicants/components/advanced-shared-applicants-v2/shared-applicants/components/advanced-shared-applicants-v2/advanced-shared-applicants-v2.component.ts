@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { sharedApplicantsSchema } from '@v2/search/schemas/shared-applicants-schema';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
@@ -66,6 +66,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private translateService: TranslateService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -133,7 +134,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 				centered: true,
 				size: 'lg',
 			});
-			console.log(currentStage);
 			modal.componentInstance.currentStage = currentStage;
 			modal.componentInstance.application = applicantData;
 			modal.componentInstance.jobPost = applicantData.job_post;
@@ -148,5 +148,9 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		return applicantData?.job_post?.stages_clone?.find(
 			(stage: Stage) => stage?._id === applicantData?.current_stage.stage?._id,
 		);
+	}
+
+	viewJobDetails(applicantData: Applicant) {
+		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${applicantData.job_post._id}`);
 	}
 }
