@@ -47,7 +47,11 @@ export class LocationsComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				name: queryParams?.query || '',
+				name: queryParams?.query
+					? queryParams?.query.includes('%')
+						? encodeURIComponent(encodeURIComponent(encodeURIComponent(queryParams?.query)))
+						: encodeURIComponent(queryParams?.query)
+					: '',
 			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');

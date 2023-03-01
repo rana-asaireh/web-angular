@@ -89,7 +89,9 @@ export class SalaryRangeComponent implements OnInit {
 		this.salaryRangeService
 			.getSalaryRanges({
 				page: this.paginationService.pagination.page,
-				name: this.searchQuery.name,
+				name: this.searchQuery.name.includes('%')
+					? encodeURIComponent(encodeURIComponent(encodeURIComponent(this.searchQuery.name)))
+					: encodeURIComponent(encodeURIComponent(this.searchQuery.name)),
 				rangeFrom: this.searchQuery.rangeFrom,
 				rangeTo: this.searchQuery.rangeTo,
 			})

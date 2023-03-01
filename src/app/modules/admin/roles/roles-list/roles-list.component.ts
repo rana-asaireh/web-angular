@@ -60,7 +60,9 @@ export class RolesListComponent implements OnInit {
 			.get({
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
-				name: this.searchQuery.name,
+				name: this.searchQuery.name.includes('%')
+					? encodeURIComponent(encodeURIComponent(encodeURIComponent(this.searchQuery.name)))
+					: encodeURIComponent(this.searchQuery.name),
 			})
 			.subscribe(
 				roles => {
