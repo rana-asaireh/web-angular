@@ -28,6 +28,5 @@ export class SignatureFormComponent implements OnInit {
 			},
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 		};
-		console.log(this.signatureImage.key);
 	}
 }

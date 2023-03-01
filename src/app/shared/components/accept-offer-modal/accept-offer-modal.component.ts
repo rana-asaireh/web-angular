@@ -73,7 +73,6 @@ export class AcceptOfferModalComponent implements OnInit {
 		if (this.formGroup.value.signature_image) {
 			this.formGroup.value.pad_signature = '';
 		}
-		console.log(this.formGroup);
 		if (
 			(!this.isSignatureRequired ||
 				(this.isSignatureRequired &&
@@ -109,7 +108,6 @@ export class AcceptOfferModalComponent implements OnInit {
 			this.isInitialSignatureRequired &&
 			!(this.formGroup.value.initial_pad_signature || this.formGroup.value.initial_signature_image)
 		) {
-			console.log('yes');
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
