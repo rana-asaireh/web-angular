@@ -22,16 +22,15 @@
 		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
-			<div class="d-flex">
-				<hyr-button
-					label="settings.admin.users.create_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					(clicked)="openUserModal()"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
-			</div>
+			<hyr-button
+				label="settings.admin.users.create_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				blockOn="sm"
+				(clicked)="openUserModal()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
