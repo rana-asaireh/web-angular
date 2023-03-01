@@ -54,11 +54,6 @@
 			width: $input-lg;
 			font-size: 1.5rem;
 		}
-		&.btn-light {
-			background: rgba(0, 0, 0, 0.2);
-			color: white;
-			border: 0 !important;
-		}
 	}
 }
 
@@ -82,6 +77,22 @@ $types: primary, success, danger, warning, dark, 'gold';
 
 .btn-outline-dark {
 	border-color: $gray-300 !important ;
+}
+
+.btn-darkness {
+	background: rgba(0, 0, 0, 0.2);
+	color: white;
+	border: 0 !important;
+}
+
+.btn-light2 {
+	color: $black;
+	background-color: $gray-100;
+	border-color: $gray-100;
+	&:hover {
+		background-color: $notification-background-color;
+		border-color: $notification-border-color;
+	}
 }
 
 .btn-outline-gold {

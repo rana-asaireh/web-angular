@@ -17,22 +17,9 @@
 		.rounded-circle {
 			width: 37px !important;
 			height: 37px !important;
-			background-color: $light-bg !important;
-			color: $black !important;
+			background-color: $light-bg;
+			color: $black;
 			font-size: 24px;
-		}
-
-		.btn {
-			color: $black !important;
-			color: #212529;
-			background-color: #fcfbfd !important;
-			border-color: #fcfbfd !important;
-		}
-
-		.btn:hover {
-			color: #212529;
-			background-color: #e9e2f0 !important;
-			border-color: #e3d9ec !important;
 		}
 	}
 }
