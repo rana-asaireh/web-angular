@@ -1644,6 +1644,7 @@
     "phone_number":"Phone Number",
     "no_organization_structure_assigned":"No organization structure assigned.",
     "no_roles_assigned":"No Roles Assigned.",
-    "role_description":"Role Description"
-
+    "role_description":"Role Description",
+    "create_new_user": "Create New User",
+    "update_user_details": "Update User Details"
 }}
