@@ -1,3 +1,7 @@
+import { AssessmentSubmission } from './assessment.model';
+import { ChecklistResponse } from './checklist.mode';
+import { HireOfferModel } from './hiring-offer.model';
+import { InterviewGETModel } from './interview.model';
 import { Stage } from './stages.model';
 import { Comment } from './team-feeds.model';
 
@@ -15,6 +19,8 @@ export interface By {
 	_id: string;
 	first_name: string;
 	last_name: string;
+	full_name: string;
+	at: Date;
 }
 
 export interface StageObj {
@@ -24,12 +30,28 @@ export interface StageObj {
 	comments: Comment[];
 	by: By;
 	at: Date;
+	interview: InterviewGETModel;
+	created_by: By;
+	updated_by: By;
 }
 
-export interface ProcessLogs {
-	_id: string;
-	current_stage: CurrentStage;
-	stages: StageObj[];
+export interface ProcessLog {
+	job_application: string;
+	stage: Stage;
+	moved_back: boolean;
+	comments: Comment[];
+	interview: InterviewGETModel;
+	checklist: ChecklistResponse[];
+	offer: HireOfferModel;
+	shared: {
+		shared: any[];
+		shared_status: any[];
+	};
+	assessment_submission: AssessmentSubmission;
+	created_by: By;
+	updated_by: By;
+	created_at: Date;
+	updated_at: Date;
 }
 
 export interface DownloadProcessLogs {

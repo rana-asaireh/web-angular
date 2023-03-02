@@ -1,0 +1,27 @@
+<hyr-button
+	*ngIf="hasStageInfo"
+	label="talent_acquisition.view_stage_details"
+	icon="visibility"
+	classes="btn-primary btn-sm mt-3 mb-2 ml-3"
+	(clicked)="isProcessLogCollapsed = !isProcessLogCollapsed"
+></hyr-button>
+<div #collapse="ngbCollapse" [(ngbCollapse)]="isProcessLogCollapsed">
+	<hyr-interview-process-log
+		*ngIf="currentAction === STAGE_ACTIONS.INTERVIEW"
+		[processLog]="processLog"
+	></hyr-interview-process-log>
+	<hyr-checklist-process-log
+		*ngIf="currentAction === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD"
+		[processLog]="processLog"
+	></hyr-checklist-process-log>
+	<hyr-offer-process-log
+		*ngIf="currentAction === STAGE_ACTIONS.OFFER_CYCLE"
+		[processLog]="processLog"
+	></hyr-offer-process-log>
+	<hyr-assessment-process-log *ngIf="currentAction === STAGE_ACTIONS.ASSESSMENT" [processLog]="processLog">
+	</hyr-assessment-process-log>
+</div>
+<hyr-profile-approval-process-log
+	*ngIf="currentAction === STAGE_ACTIONS.PROFILE_APPROVAL"
+	[processLog]="processLog"
+></hyr-profile-approval-process-log>

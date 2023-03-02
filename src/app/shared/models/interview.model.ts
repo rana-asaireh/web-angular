@@ -70,6 +70,8 @@ export interface Evaluation {
 	score: number;
 	by: Evaluator;
 	submitted: boolean;
+	created_at: Date;
+	updated_at: Date;
 }
 
 export interface Interviewer {

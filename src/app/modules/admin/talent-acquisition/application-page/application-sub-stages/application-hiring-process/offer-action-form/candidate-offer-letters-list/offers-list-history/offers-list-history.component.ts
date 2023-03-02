@@ -16,6 +16,7 @@ export class OffersListHistoryComponent implements OnInit {
 	@Input() applicationId!: string;
 	@Input() currentStageId = '';
 	@Input() withRoutingDoc = false;
+	@Input() withDeleted = false;
 	offersList!: HiringOfferModel[];
 
 	constructor(
@@ -32,7 +33,7 @@ export class OffersListHistoryComponent implements OnInit {
 	getOffersList(): void {
 		if (this.applicationId) {
 			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, this.currentStageId, false)
+				.getApplicationOffersHistory(this.applicationId, this.currentStageId, false, this.withDeleted)
 				.subscribe((data: HiringOfferModel[]) => {
 					this.offersList = data;
 				});

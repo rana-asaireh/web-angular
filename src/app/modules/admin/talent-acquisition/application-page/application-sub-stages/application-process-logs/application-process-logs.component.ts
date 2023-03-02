@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DownloadProcessLogs, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
@@ -21,7 +21,7 @@ import { Stage } from '@shared/models/stages.model';
 })
 export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
-	logs!: ProcessLogs;
+	logs!: ProcessLog[];
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
@@ -43,16 +43,16 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
 			this.translateCommentStageName();
-			this.logs.stages.reverse();
+			this.logs.reverse();
 		});
 	}
 
 	// to translate the stages name back with stage comments in proccess logs
 	translateCommentStageName(): void {
-		this.logs.stages = this.logs.stages.map((stage: StageObj) => {
+		this.logs = this.logs.map((processLog: ProcessLog) => {
 			return {
-				...stage,
-				comments: stage.comments.map(stageComment => {
+				...processLog,
+				comments: processLog.comments.map(stageComment => {
 					return {
 						...stageComment,
 						comment: stageComment.comment.map(commentItem => {
@@ -71,7 +71,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	downloadProcessLogs(): void {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const processLogs: DownloadProcessLogs[] = [];
-		this.logs.stages?.forEach(stage => {
+		this.logs?.forEach(stage => {
 			const fullStageComment: string[] = [];
 			if (stage?.stage?.name === APPLICATION_STAGES.APPLIED) {
 				fullStageComment.push(
@@ -86,15 +86,17 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				fullStageComment.reverse();
 			}
 			const stageAction = fullStageComment.join(' ');
-			const stageActionDate = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'd MMM, y'));
-			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.at), 'h:mm a'));
+			const stageActionDate = JSON.stringify(
+				processDate.transform(yearMonthDay(stage.created_by?.at), 'd MMM, y'),
+			);
+			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.created_by?.at), 'h:mm a'));
 			const stageComment = {
 				is_stage: true,
 				action: stageAction.toString(),
-				time: isNotNullable(stage?.at) ? stageActionTime : '',
-				date: isNotNullable(stage?.at) ? stageActionDate : '',
+				time: isNotNullable(stage?.created_by?.at) ? stageActionTime : '',
+				date: isNotNullable(stage?.created_by?.at) ? stageActionDate : '',
 				file: '',
-				action_by: isNotNullable(stage?.by) ? stage?.by?.first_name + ' ' + stage?.by?.last_name : '',
+				action_by: isNotNullable(stage?.created_by) ? stage?.created_by?.full_name : '',
 			};
 			processLogs.push(stageComment);
 			stage?.comments?.forEach(comment => {

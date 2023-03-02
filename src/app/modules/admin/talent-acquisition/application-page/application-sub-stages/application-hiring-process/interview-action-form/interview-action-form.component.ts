@@ -15,7 +15,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -61,7 +61,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
-	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() evaluationResults: EvaluationResult[] | Evaluation[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;

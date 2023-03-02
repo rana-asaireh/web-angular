@@ -1,0 +1,16 @@
+<div *ngFor="let shared of processLog.shared?.shared || []">
+	<div class="d-flex flex-column mt-2 ml-3">
+		<span class="text-capitalize font-weight-bold"> {{ shared.by?.full_name }}</span>
+		<span class="fs-13 opacity-2">{{ shared.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+		<span *ngIf="shared.accepted === undefined" class="font-italic opacity-4">
+			"{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}"</span
+		>
+		<span *ngIf="shared.accepted" class="font-italic opacity-4"
+			>"{{ 'talent_acquisition.accepted' | translate }} "</span
+		>
+		<span *ngIf="shared.accepted === false" class="font-italic opacity-4"
+			>"{{ 'talent_acquisition.rejected' | translate }}, {{ 'talent_acquisition.reason' | translate }}:
+			{{ shared.reason }}""
+		</span>
+	</div>
+</div>

@@ -1,7 +1,7 @@
 import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.module';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
@@ -96,6 +96,13 @@ import { SharedOfferActionItemComponent } from './application-page/application-s
 import { SharedButtonsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-buttons/shared-buttons.component';
 import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
+import { ProcessLogStageInfoComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/process-log-stage-info.component';
+import { InterviewProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/interview-process-log/interview-process-log.component';
+import { OfferProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/offer-process-log/offer-process-log.component';
+import { ChecklistProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/checklist-process-log/checklist-process-log.component';
+import { ChecklistItemProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/checklist-process-log/checklist-item-process-log/checklist-item-process-log.component';
+import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
+import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -174,6 +181,13 @@ const declarations = [
 	MoveToUnsuccessfulModalComponent,
 	SharedButtonsComponent,
 	SharedFilterActionsComponent,
+	ProcessLogStageInfoComponent,
+	InterviewProcessLogComponent,
+	OfferProcessLogComponent,
+	ChecklistProcessLogComponent,
+	ChecklistItemProcessLogComponent,
+	ProfileApprovalProcessLogComponent,
+	AssessmentProcessLogComponent,
 ];
 @NgModule({
 	declarations: [
@@ -208,5 +222,6 @@ const declarations = [
 		SortingCriteriaModule,
 	],
 	exports: [declarations],
+	providers: [DatePipe],
 })
 export class TalentAcquisitionModule {}

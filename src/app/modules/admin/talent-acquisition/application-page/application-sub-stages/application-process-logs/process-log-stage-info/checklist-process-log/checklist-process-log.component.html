@@ -1,0 +1,14 @@
+<div class="mt-2" *ngIf="processLog.checklist?.length">
+	<div *ngFor="let category of processLog.stage?.categories || []" class="card mb-4">
+		<h6 class="card-header">
+			{{ category.name }}
+		</h6>
+		<hyr-checklist-item-process-log
+			*ngFor="let checklist of category.check_list; let isLast = last"
+			class="p-3"
+			[ngClass]="{ 'border-bottom': !isLast }"
+			[checklist]="checklist"
+			[processLog]="processLog"
+		></hyr-checklist-item-process-log>
+	</div>
+</div>
