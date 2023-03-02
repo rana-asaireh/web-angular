@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -36,7 +36,7 @@ import { InterviewService } from '../../../services/interview.service';
 	templateUrl: './applicant-actions-list.component.html',
 	styleUrls: ['./applicant-actions-list.component.scss'],
 })
-export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
+export class ApplicantActionsListComponent implements AfterViewInit {
 	constructor(
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
@@ -87,7 +87,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	folderList: any = {};
 	candidateRating!: Rating[];
 	isLoading = false;
-	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [

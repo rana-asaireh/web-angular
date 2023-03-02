@@ -69,12 +69,12 @@ export class CandidateSearchService {
 	 * get all jobs [published & not expired]
 	 * @return Observable
 	 */
-	getJobsList(currentJobPost: string, title: string): Observable<any> {
+	getJobsList(currentJobPost: string, title: string, userId?: string): Observable<any> {
 		return this.http
 			.get(
 				`${apiPaths.jobSeeker.jobPost}?published=${true}&expired=${false}&title=${
 					title || ''
-				}&current_job_post=${currentJobPost || ''}`,
+				}&current_job_post=${currentJobPost || ''}&exlcude_jobs_for_jobseeker=${userId || ''}`,
 			)
 			.pipe(
 				map((data: any) => {
