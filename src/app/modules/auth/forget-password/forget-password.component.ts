@@ -6,14 +6,13 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EXTERNAL_PAGES_CONSTANTS } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 @Component({
 	selector: 'hyr-forget-password',
 	templateUrl: './forget-password.component.html',
 	styleUrls: ['./forget-password.component.scss'],
 })
 export class ForgetPasswordComponent implements OnInit {
-	isPasswordExpired = false;
 	isLoading = false;
 	formSubmittedSuccessfully = false;
 	errorMsg = '';
@@ -36,7 +35,6 @@ export class ForgetPasswordComponent implements OnInit {
 		private authService: AuthService,
 		private inputsGenerator: InputsGeneratorService,
 		private route: ActivatedRoute,
-		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -49,10 +47,6 @@ export class ForgetPasswordComponent implements OnInit {
 		} else {
 			this.forgetWhat = EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR;
 		}
-
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.isPasswordExpired = params.get('isPasswordExpired') === 'true';
-		});
 	}
 
 	forgetPasswordSubmitted(forgetPasswordData: { email: string; emailType: string }): void {

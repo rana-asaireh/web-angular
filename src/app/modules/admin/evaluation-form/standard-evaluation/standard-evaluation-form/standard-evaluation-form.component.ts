@@ -213,11 +213,16 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	submitEvaluationForm(submit: boolean): void {
-		if (submit) {
+		const haveFreeQuestionsUniqueName = this.freeQuestionsNamesValid(this.categories);
+		if (!haveFreeQuestionsUniqueName) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.free_questions_name_unique'), {
+				classname: 'bg-danger text-light',
+			});
+		} else if (submit) {
 			this.form.markAllAsTouched();
 			scrollToFirstInvalidControl();
-			if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
-				const modalReference = this.modalService.open(ModalComponent, { centered: true });
+			if (this.form.valid) {
+				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
 					'talent_acquisition.submit_evaluation_confirmation_header',
 				);

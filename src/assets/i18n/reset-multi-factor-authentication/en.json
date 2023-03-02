@@ -1,12 +1,12 @@
 {
     "reset_multi_factor_authentication":{
-        "mfa_not_matched": "Your entered code not matched",
-        "new_code": "New Code",
-        "confirm_code": "Confirm Code",
+        "mfa_not_matched_key": "Your entered code not matched",
+        "new_code_key": "New Code",
+        "confirm_code_key": "Confirm Code",
         "reset_mfa_submit_label": "Reset Multi-factor Code",
-        "creat_a_new": "Create a new",
+        "create_a_new": "Create a new",
         "multi_factor_code": "multi-factor code.",
-        "mfa_code_note": "Your code must be different from previous used codes.",
+        "mfa_code_note_key": "Your code must be different from previous used codes.",
         "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
     }
 }

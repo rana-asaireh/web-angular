@@ -1,5 +1,5 @@
 <div class="page-head mb-1">
-	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchInputValue">
 		<ng-template #item>
 			<div class="d-flex align-items-center">
 				<hyr-shared-filters [filter]="searchQuery.status" class="mr-2 flex-grow-1"> </hyr-shared-filters>
@@ -28,7 +28,8 @@
 							<div class="folder rounded-right rounded-bottom bg-primary"></div>
 						</div>
 						<a
-							class="mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							class="folder-name text-truncate mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							[title]="folder.name"
 							[routerLink]="'./folder/' + folder._id"
 						>
 							{{ folder.name }}

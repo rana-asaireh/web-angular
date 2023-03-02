@@ -3,7 +3,7 @@
 		<hyr-primary-card-wrapper class="col-12 col-lg-6 px-md-0 mt-3" [showHeader]="false" [withPadding]="false">
 			<ng-template #itemTemplate>
 				<div class="d-flex flex-column justify-content-between p-3 mb-2">
-					<div class="d-flex flex-wrap align-items-baseline justify-content-between">
+					<div class="d-flex flex-wrap align-items-baseline justify-content-between mb-3">
 						<h5>
 							{{ 'settings.dropdown_values.country' | translate }}
 						</h5>
@@ -24,7 +24,7 @@
 							<hyr-search-input
 								[canShowSearch]="true"
 								[functionProvided]="true"
-								(TermUpdated)="submitCountriesSearch($event)"
+								(termUpdated)="submitCountriesSearch($event)"
 								(resetSearch)="reset({ event: $event, source: 'country' })"
 							></hyr-search-input>
 						</div>
@@ -92,7 +92,7 @@
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column justify-content-between p-3 mb-2">
-						<div class="d-flex flex-wrap align-items-baseline justify-content-between">
+						<div class="d-flex flex-wrap align-items-baseline justify-content-between mb-3">
 							<h5>
 								{{
 									(isUniversity
@@ -109,30 +109,30 @@
 								*ngIf="isUniversity ? canCreateUniversity : canCreateCity"
 							>
 							</hyr-button>
-							<div
-								class="d-flex flex-wrap flex-lg-nowrap align-items-end gap-3 justify-content-between no-gutters w-100"
-							>
-								<div class="col-12 col-xl-7">
-									<hyr-search-input
-										[canShowSearch]="true"
-										[functionProvided]="true"
-										(TermUpdated)="submitCitiesSearch($event)"
-										(resetSearch)="reset({ event: $event, source: 'city' })"
-									></hyr-search-input>
-								</div>
-								<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
-									<hyr-shared-filters
-										(formSubmitted)="submitCitiesSearch($event)"
-										[filter]="citiesSelectedFilter"
-										[shouldReflectOnUrl]="false"
-										[functionProvided]="true"
-									></hyr-shared-filters>
-								</div>
-							</div>
-							<span class="text-left mt-3 text-black-50">{{
-								'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
-							}}</span>
 						</div>
+						<div
+							class="d-flex flex-wrap flex-lg-nowrap align-items-end gap-3 justify-content-between no-gutters w-100"
+						>
+							<div class="col-12 col-xl-7">
+								<hyr-search-input
+									[canShowSearch]="true"
+									[functionProvided]="true"
+									(termUpdated)="submitCitiesSearch($event)"
+									(resetSearch)="reset({ event: $event, source: 'city' })"
+								></hyr-search-input>
+							</div>
+							<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
+								<hyr-shared-filters
+									(formSubmitted)="submitCitiesSearch($event)"
+									[filter]="citiesSelectedFilter"
+									[shouldReflectOnUrl]="false"
+									[functionProvided]="true"
+								></hyr-shared-filters>
+							</div>
+						</div>
+						<span class="text-left mt-3 text-black-50">{{
+							'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
+						}}</span>
 					</div>
 					<div
 						class="d-flex flex-wrap px-3 row-gap-1 no-gutters border-top p-2 rounded-0"

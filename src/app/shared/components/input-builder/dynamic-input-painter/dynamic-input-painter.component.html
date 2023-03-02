@@ -7,11 +7,14 @@
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
 	(dropdownCleared)="dropDownItemCleared($event, inputData)"
+	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 	(textBoxChange)="textBoxUpdated($event, inputData)"
+	(textBoxUpdated)="textBoxInputUpdated($event, inputData)"
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
 	(fileUpdated)="uploadEnded.emit()"
+	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
 	size="lg"
 ></hyr-form-input>
@@ -41,6 +44,7 @@
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
 	size="lg"
+	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input
 	[input]="comment"

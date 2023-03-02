@@ -10,7 +10,7 @@ import { JobExtraFieldsList, JobExtraFieldItem } from '@shared/models/job-extra_
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobExtraInputFieldModalComponent } from '../job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { INPUT_ACTION } from '@shared/constants/general';
+import { INPUT_ACTION, JOB_POST_GENERAL } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
@@ -32,6 +32,7 @@ export class JobExtraInputFieldListComponent implements OnInit {
 		term: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
+	searchInputValue = '';
 
 	constructor(
 		private jobExtraFieldsService: JobExtraFieldsService,
@@ -51,6 +52,8 @@ export class JobExtraInputFieldListComponent implements OnInit {
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { term: queryParams?.term || '', status: this.selectedFilter };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+
 			this.getJobExtraFieldsList();
 		});
 	}

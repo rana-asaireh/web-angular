@@ -12,7 +12,14 @@
 			<span>{{ 'login.reset_multi_factor_code' | translate }}</span>
 		</a>
 	</div>
-	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+	<span class="text-danger fs-12" *ngIf="errorMsg && !isPasswordExpired">{{
+		'validation.' + errorMsg | translate
+	}}</span>
+	<hyr-button
+		*ngIf="isPasswordExpired"
+		label="login.send_reset_link"
+		(clicked)="expiredLinkClicked.emit(form?.value?.email)"
+	></hyr-button>
 	<hyr-button
 		(clicked)="onSubmit()"
 		label="login.sign_in"

@@ -40,22 +40,36 @@
 								[formGroup]="formGroup"
 								(dropdownScrolledToEnd)="dropdownScrolledToEnd(section)"
 							></hyr-filters-v2>
-							<p
-								*ngIf="
-									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
-									section.type === INPUTS_TYPES.MULTIPLE_CHOICES
-								"
-								[id]="section.key"
-								(click)="showMoreHandler(section, filter)"
-								class="text-primary cursor-pointer pl-1 text-left"
-							>
-								{{
-									(section?.isShowMore
-										? 'fields_list.' + 'show_less_new'
-										: 'fields_list.' + 'show_all_new'
-									) | translate
-								}}
-							</p>
+							<div class="d-flex gap-1 mb-3">
+								<p
+									*ngIf="
+										section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+										section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+									"
+									[id]="section.key"
+									(click)="showMoreHandler(section, filter, true)"
+									class="text-primary cursor-pointer pl-1 text-left"
+								>
+									{{
+										(section?.isShowMore
+											? 'fields_list.' + 'show_less_new'
+											: 'fields_list.' + 'show_all_new'
+										) | translate
+									}}
+								</p>
+								<p
+									*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
+									(click)="showDeletedFilterOptions(section, filter)"
+									class="text-primary cursor-pointer pl-1 text-left"
+								>
+									{{
+										(section?.isShowDeleted
+											? 'fields_list.hide_deleted'
+											: 'fields_list.show_deleted'
+										) | translate
+									}}
+								</p>
+							</div>
 						</ng-template>
 					</ngb-panel>
 				</ngb-accordion>

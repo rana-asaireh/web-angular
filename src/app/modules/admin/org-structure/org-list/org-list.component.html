@@ -1,7 +1,11 @@
 <hyr-spinner *ngIf="!organizationList"></hyr-spinner>
 <div class="h-100" *ngIf="organizationList">
 	<div class="h-100 d-flex flex-column">
-		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<hyr-page-header-wrapper
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			[searchInputValue]="searchInputValue"
+		>
 			<ng-template #item>
 				<div class="d-flex align-items-center">
 					<hyr-shared-filters

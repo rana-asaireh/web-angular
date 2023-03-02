@@ -1,6 +1,6 @@
 <nav class="py-2" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div class="d-flex justify-content-between align-items-center w-100">
-		<div class="logo-container">
+		<div class="logo-container px-4">
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
 		<div class="d-flex align-items-center">
@@ -10,7 +10,7 @@
 					<hyr-button
 						[curve]="true"
 						icon="ri-notification-2-line"
-						type="btn-light"
+						type="btn-light2"
 						(clicked)="notificationPanelShown(!isNotificationPanelShown)"
 					></hyr-button>
 				</div>
@@ -18,6 +18,14 @@
 					*ngIf="unseenNotificationsCount"
 					class="rounded-circle position-absolute bg-danger notification-count text-center text-white fs-12"
 				></span>
+			</div>
+			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">
+				<hyr-button
+					[curve]="true"
+					icon="ri-question-line"
+					type="btn-light"
+					(clicked)="helpPanelShown(!isHelpPanelShown)"
+				></hyr-button>
 			</div>
 			<hyr-user-card class="ml-2" *ngIf="isAuthenticated"></hyr-user-card>
 		</div>
@@ -27,4 +35,9 @@
 		[isNotificationPanelShown]="isNotificationPanelShown"
 		(showNotificationPanelClicked)="isNotificationPanelShown = false"
 	></hyr-notification-panel>
+	<hyr-help-panel
+		*ngIf="isAuthenticated"
+		[isHelpPanelShown]="isHelpPanelShown"
+		(showHelpPanelClicked)="isHelpPanelShown = false"
+	></hyr-help-panel>
 </nav>

@@ -1,7 +1,7 @@
 <div class="" *ngIf="analysisItem">
 	<div class="page-head fs-16 font-weight-bold d-flex justify-content-between">
 		<span>
-			{{ (title | translate) || analysisItem.name }}
+			{{ title | translate }}
 		</span>
 		<hyr-dynamic-input-painter
 			*ngIf="formGroup && stageTemplates"
@@ -14,7 +14,7 @@
 	</div>
 	<div class="d-flex flex-column justify-content-between p-4">
 		<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of valuesToPopulate">
-			<div class="row w-100" *ngIf="item?.count || item.total_applications">
+			<div class="row w-100" *ngIf="item?.count || item?.total_applications">
 				<div class="col-12">
 					<span class="text-center fs-12 text-headings mb-0">{{ translateField(item) }}</span>
 				</div>
@@ -22,7 +22,7 @@
 					<label
 						class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label cursor-pointer"
 					>
-						{{ item?.count ? item.count : item.total_applications }}
+						{{ item?.count ? item?.count : item?.total_applications }}
 					</label>
 					<div
 						[ngbTooltip]="item.percentage && item.percentage < 20 ? translateField(item) : ''"

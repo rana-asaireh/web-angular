@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap">
 	<div
-		class="d-flex align-items-center rounded p-2 mr-2 mb-2"
+		class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
 		*ngFor="let item of items.slice(0, 5)"
 		[ngClass]="[
 			textColor ? textColor : 'text-primary',
@@ -24,8 +24,8 @@
 		*ngIf="items.length > 5"
 		type="btn-secondary"
 		icon="ri-more-fill"
-		[isIconBold]="true"
 		(clicked)="showMoreClicked()"
+		class="fs-22"
 	>
 	</hyr-button>
 
@@ -34,7 +34,7 @@
 			<ng-template #itemTemplate>
 				<div class="d-flex flex-wrap">
 					<div
-						class="d-flex align-items-center rounded p-2 mr-2 mb-2"
+						class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
 						[ngClass]="[
 							textColor ? textColor : 'text-primary',
 							bgColor ? bgColor : 'bg-primary-100',

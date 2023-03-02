@@ -30,6 +30,7 @@
 				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 				[disabled]="field?.config?.isReadOnly ? field!.config!.isReadOnly! : false"
+				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
 
@@ -269,18 +270,22 @@
 					{{ 'fields_list.' + field.label | translate }}
 				</h5>
 				<!-- composite fields groups -->
-				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }">
+				<div
+					[ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }"
+					*ngFor="
+						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
+						let mainCompositeFieldIndex = index
+					"
+				>
+					<span class="my-1"
+						>{{ 'fields_list.' + field.label | translate }} {{ mainCompositeFieldIndex + 1 }}
+					</span>
 					<div
 						class="composite-section"
 						[ngClass]="{
 							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.is_card,
 							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.is_card
 						}"
-						*ngFor="
-							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
-								?.controls;
-							let mainCompositeFieldIndex = index
-						"
 					>
 						<div
 							class="d-flex flex-wrap w-100"

@@ -18,7 +18,8 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() showActions = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLast!: boolean;
-	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
+	@Output() nominatedCandidateInvited = new EventEmitter<any>();
 
 	constructor(private modalService: NgbModal) {}
 
@@ -29,6 +30,24 @@ export class NominatedCandidateItemComponent implements OnInit {
 				this.nominatedCandidate = candidate;
 			}
 		}
+		this.formatNominationCandidate();
+	}
+
+	// to reload nominee data if is a candidate in the system
+	formatNominationCandidate(): void {
+		if (this.nominatedCandidate?.jobseeker) {
+			this.nominatedCandidate = {
+				...this.nominatedCandidate,
+				first_name: this.nominatedCandidate?.jobseeker?.first_name,
+				last_name: this.nominatedCandidate?.jobseeker?.last_name,
+				email: this.nominatedCandidate?.jobseeker?.email,
+				cv:
+					this.nominatedCandidate?.jobseeker?.cvs?.[this.nominatedCandidate?.jobseeker?.cvs?.length - 1]
+						?.file ||
+					this.nominatedCandidate?.cv ||
+					'',
+			};
+		}
 	}
 
 	prepareCandidateInformation(nominatedCandidateFormGroup: FormGroup, formInitialValue: any): any {
@@ -37,11 +56,15 @@ export class NominatedCandidateItemComponent implements OnInit {
 		);
 		if (candidate) {
 			return {
+				_id: candidate._id,
 				first_name: candidate.first_name,
 				last_name: candidate.last_name,
 				email: candidate.email,
 				phone_number: candidate.phone_number,
-				cv: candidate.cv,
+				cv: candidate?.cv,
+				applied: candidate?.applied,
+				invited: candidate?.invited,
+				jobseeker: candidate?.jobseeker,
 			};
 		}
 		return null;
@@ -52,8 +75,11 @@ export class NominatedCandidateItemComponent implements OnInit {
 		modal.componentInstance.nominatedCandidate = this.nominatedCandidate;
 		modal.componentInstance.jobPostId = this.jobPostId;
 		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.componentInstance.nominatedCandidateUpdate.subscribe(() => {
-			this.nominatedCandidateUpdate.emit();
+		modal.componentInstance.nominatedCandidateUpdated.subscribe(() => {
+			this.nominatedCandidateUpdated.emit();
+		});
+		modal.componentInstance.nominatedCandidateInvited.subscribe(() => {
+			this.nominatedCandidateInvited.emit();
 		});
 	}
 }

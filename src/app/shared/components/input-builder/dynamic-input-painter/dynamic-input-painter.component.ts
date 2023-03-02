@@ -21,6 +21,7 @@ import {
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -40,13 +41,16 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() keyReference: number | undefined;
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	@Output() dropdownValueAssignedOnLoad = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	@Output() uploadFailed: EventEmitter<void> = new EventEmitter();
 	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
+	@Output() textBoxInputChanged: EventEmitter<any> = new EventEmitter();
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
@@ -186,11 +190,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isDisabled: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
+							const isShown = option?.filterConfig?.isCheckBoxShown;
 							return {
 								key: option._id,
 								value: option.option,
 								label: option.label,
 								secondary_label: option.count || option.secondary_label,
+								isCheckBoxShown: isNotNullable(isShown) ? isShown : true,
 							};
 						}),
 						...this.inputData?.config,
@@ -455,6 +461,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 		this.textBoxChanged.emit({ event: $event, input: inputData });
 	}
 
+	textBoxInputUpdated($event: any, inputData: DynamicInput): void {
+		this.textBoxInputChanged.emit({ event: $event, input: inputData });
+	}
 	phoneUpdated($event: any, inputData: DynamicInput): void {
 		this.phoneChanged.emit({ event: $event, input: inputData });
 	}
@@ -465,6 +474,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
 		this.dropDownChanged.emit({ event: $event, input: inputData });
+	}
+
+	dropdownValueAssignedOnLoadUpdated($event: any, inputData: DynamicInput): void {
+		this.dropdownValueAssignedOnLoad.emit({ event: $event, input: inputData });
 	}
 
 	dropDownItemCleared($event: any, inputData: DynamicInput): void {

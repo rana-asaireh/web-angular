@@ -1,6 +1,13 @@
 import { environment } from '../../environments/environment';
 
 export const apiPaths = {
+	dictionaryLanguages: {
+		dictionaryLanguagesList: `${environment.apiPath}/dictionary-languages/filter`,
+		createDictionaryLanguage: `${environment.apiPath}/dictionary-languages`,
+		deleteDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		updateDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		setPreferredLanguage: `${environment.apiPath}/users/preferred-lang`,
+	},
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},
@@ -483,6 +490,7 @@ export const apiPaths = {
 			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 			exportApplications: `${environment.apiPath}/job-applications/export`,
 			getApplicantData: `${environment.apiPath}/job-applications/{id}/applicant-data`,
+			updateNominee: `${environment.apiPath}/job-post/{jobPostId}/nominated-candidate/{nominateId}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -729,12 +737,21 @@ export const apiPaths = {
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
 		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
+		getJobPostData: `${environment.apiPath}/dashboard/job-post-data`,
+		getJobApplicationData: `${environment.apiPath}/dashboard/job-application-data`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
-		getStagesCount: `${environment.apiPath}/dashboard/stages-count`,
 		getJobDetails: `${environment.apiPath}/dashboard/job-post-details/{status}`,
 		getApplicationsDetails: `${environment.apiPath}/dashboard/job-applications-details`,
+		JobApplicationsStats: `${environment.apiPath}/dashboard/job-applications-stats`,
+		JobPostingStats: `${environment.apiPath}/dashboard/job-posting-stats`,
+		JobPostCount: `${environment.apiPath}/dashboard/job-post-count`,
+		JobApplicationPercentages: `${environment.apiPath}/dashboard/job-application-percentages`,
+		TotalKeywordSearch: `${environment.apiPath}/dashboard/total-keyword-search`,
+		DelayedVacancies: `${environment.apiPath}/dashboard/delayed-vacancies`,
+		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
+		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

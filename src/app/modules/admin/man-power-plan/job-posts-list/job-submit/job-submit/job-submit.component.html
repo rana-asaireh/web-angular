@@ -6,6 +6,8 @@
 </div>
 <hyr-job-submit-form
 	[form]="form"
+	[isCopy]="isCopy"
+	[jobPostId]="id"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
 	[isFullDetails]="isFullDetails"
@@ -23,6 +25,9 @@
 	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 	(updateOrgStructureList)="updateOrgStructureList($event)"
 	(isFormDisabled)="formDisabled($event)"
+	(nominatedCandidateUpdated)="loadData()"
+	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
+	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
 ></hyr-job-submit-form>
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"

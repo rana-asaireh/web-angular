@@ -61,6 +61,7 @@ export class ListComponent implements OnInit, OnChanges {
 	canDelete = false;
 	languages: any[] = [];
 	isAgeGroup = false;
+	searchInputValue = '';
 
 	constructor(
 		private listService: ListService,
@@ -73,6 +74,7 @@ export class ListComponent implements OnInit, OnChanges {
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 	) {}
+
 	ngOnChanges(): void {
 		if (this.loadItem) {
 			this.loadItems();
@@ -89,7 +91,7 @@ export class ListComponent implements OnInit, OnChanges {
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
-
+			this.searchInputValue = queryParams?.term || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadItems();
 		});
