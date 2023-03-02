@@ -35,7 +35,7 @@ export class SearchInputComponent implements OnChanges {
 	@Input() value = '';
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
-	@Output() TermUpdated = new EventEmitter();
+	@Output() termUpdated = new EventEmitter();
 
 	constructor(private filtersV2Service: FiltersV2Service, private paginationService: PaginationService) {}
 
@@ -48,7 +48,7 @@ export class SearchInputComponent implements OnChanges {
 	searchSubmit(event: FormGroup): void {
 		const value = event?.value?.term.trim();
 		if (this.functionProvided) {
-			return this.TermUpdated.emit({ term: value });
+			return this.termUpdated.emit({ term: value });
 		}
 		if (!this.searchInputValue || this.searchInputValue === '') {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
