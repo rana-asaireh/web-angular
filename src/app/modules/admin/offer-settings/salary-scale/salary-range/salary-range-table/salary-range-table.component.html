@@ -1,12 +1,12 @@
 <table class="w-100 text-left">
-	<thead class="w-100 bg-primary-300">
-		<tr>
+	<thead class="w-100">
+		<tr class="bg-primary-300">
 			<th
 				*ngFor="let column of columns; index as i; let last = last"
-				class="px-1 py-2 p-md-3 text-heading"
-				[ngClass]="{ 'd-flex justify-content-end': last }"
+				class="p-2 p-lg-3 text-heading table-header-item"
+				[ngClass]="{ 'text-right': last }"
 			>
-				<span>{{ column.label | translate }}</span>
+				<span>{{ column.label | translate }} </span>
 			</th>
 		</tr>
 	</thead>
@@ -20,8 +20,8 @@
 				<td *ngIf="cell.EDIT || cell.DELETE">
 					<div class="d-flex align-items-center justify-content-end">
 						<hyr-update-delete-restore
-							[canDelete]="true"
-							[canUpdate]="true"
+							[canDelete]="canDelete"
+							[canUpdate]="canEdit"
 							(deleteButtonClicked)="delete.emit({ row: row, index: i })"
 							(updateButtonClicked)="edit.emit({ row: row, index: i })"
 						>

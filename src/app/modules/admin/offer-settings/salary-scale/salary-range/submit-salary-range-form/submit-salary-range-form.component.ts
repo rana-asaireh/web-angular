@@ -86,7 +86,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			this.levelSchemas = this.levels.map((level, index) => {
 				return new Dropdown({
 					key: this.getLevelControlName(level),
-					label: 'settings.offer_settings.' + level.name,
+					label: level.name,
 					placeholder: 'others.select',
 					config: {
 						isDisabled: !!index,

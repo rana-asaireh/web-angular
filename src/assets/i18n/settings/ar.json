@@ -1082,10 +1082,7 @@
             "content_is_required": "المحتوى مطلوب",
             "edit_salary_range": "تعديل نطاق الرواتب",
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
-            "add_new":"أضف جديد",
-            "L1": "مستوى ١",
-		    "L2": "مستوى ٢",
-		    "L3": "مستوى  ٣"
+            "add_new":"أضف جديد"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
