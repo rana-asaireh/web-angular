@@ -128,8 +128,8 @@ export class UserModalComponent implements OnInit {
 		this.action = this.userId ? 'edit' : 'create';
 		this.loadData(this.userId || undefined);
 		this.modalSchema = {
-			title: 'settings.admin.users.user_details.' + this.action,
-			submitLabel: 'settings.admin.forms.' + this.action,
+			title: this.userId ? 'settings.update_user_details' : 'settings.create_new_user',
+			submitLabel: this.userId ? 'others.update' : 'others.create',
 			type: 'submit',
 		};
 	}
