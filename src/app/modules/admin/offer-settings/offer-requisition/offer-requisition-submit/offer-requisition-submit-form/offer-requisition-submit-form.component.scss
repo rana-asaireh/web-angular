@@ -1,0 +1,9 @@
+@import 'variables.scss';
+
+::ng-deep {
+	.form-inputs-container {
+		label {
+			font-weight: $font-weight-bold;
+		}
+	}
+}

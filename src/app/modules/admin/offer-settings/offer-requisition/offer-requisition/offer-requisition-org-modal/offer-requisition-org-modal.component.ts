@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -7,13 +7,11 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './offer-requisition-org-modal.component.html',
 	styleUrls: ['./offer-requisition-org-modal.component.scss'],
 })
-export class OfferRequisitionOrgModalComponent implements OnInit {
+export class OfferRequisitionOrgModalComponent {
 	modalSchema: ModalWrapper = {
-		title: 'settings.offer_settings.offer_requisition_modal',
+		title: 'others.alert',
 		isSubmitButtonShown: false,
 		isCloseButtonShown: false,
 	};
 	constructor(public modal: NgbActiveModal) {}
-
-	ngOnInit(): void {}
 }
