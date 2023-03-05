@@ -20,8 +20,8 @@
 				<td *ngIf="cell.EDIT || cell.DELETE">
 					<div class="d-flex align-items-center justify-content-end">
 						<hyr-update-delete-restore
-							[canDelete]="canDelete"
-							[canUpdate]="canEdit"
+							[canDelete]="true"
+							[canUpdate]="true"
 							(deleteButtonClicked)="delete.emit({ row: row, index: i })"
 							(updateButtonClicked)="edit.emit({ row: row, index: i })"
 						>

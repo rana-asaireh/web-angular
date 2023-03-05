@@ -18,7 +18,6 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { salaryRangeSchema } from '@v2/search/schemas/salary-range-schema';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -44,7 +43,6 @@ export class SalaryRangeComponent implements OnInit {
 	searchInputValue = '';
 	salaryRangeSchema = salaryRangeSchema;
 	currentLang = '';
-	canCreate = false;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -67,7 +65,6 @@ export class SalaryRangeComponent implements OnInit {
 			this.websiteSettings = settings;
 		});
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_CREATE);
 	}
 
 	refreshTranslations(): void {
