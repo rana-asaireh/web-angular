@@ -7,6 +7,7 @@ import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
 
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-submit-salary-range',
@@ -19,22 +20,36 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
 	salaryRange: SalaryRange | null = null;
-	title!: string;
-	modalSchema: ModalWrapper = { title: this.title, submitLabel: 'others.ok' };
+	title = '';
+	modalSchema: ModalWrapper = {};
+	currentLang = '';
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
 		public activeModal: NgbActiveModal,
 		private salaryRangeService: SalaryRangeService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result;
+			this.levels = result.map(level => {
+				return {
+					...level,
+					units: level.units.map(uint => {
+						return {
+							...uint,
+							name: uint?.translations[this.currentLang]?.name || uint.name,
+						};
+					}),
+				};
+			});
 		});
+		this.modalSchema = { title: this.title, submitLabel: 'others.ok' };
 	}
 
 	onFormSubmitted(): void {
