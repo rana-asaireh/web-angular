@@ -4,6 +4,7 @@ import { SettingsFormComponent } from './settings-form/settings-form.component';
 import { LandingSettingsComponent } from './landing-settings/landing-settings.component';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
+import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
@@ -14,6 +15,7 @@ const routes: Routes = [
 		path: 'form-builder',
 		loadChildren: () => import('./form-builder/form-builder.module').then(m => m.FormBuilderModule),
 	},
+	{ path: 'languages', component: SystemLanguagesComponent },
 ];
 
 @NgModule({

@@ -30,6 +30,8 @@
 						<hyr-alerts-center-editor-form
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
+							[dictionaryLanguages]="dictionaryLanguages"
+							[(selectedLanguage)]="selectedLanguage"
 							[canResetTemplate]="canResetAllEmailsTemplate"
 							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitAlertTemplate($event)"
@@ -75,6 +77,7 @@
 		<hyr-email-template-preview
 			*ngIf="selectedAlertTemplate"
 			[emailTemplateItemDetails]="selectedAlertTemplate"
+			[selectedLanguage]="selectedLanguage"
 			(exitPreviewClicked)="exitPreview()"
 		>
 		</hyr-email-template-preview>

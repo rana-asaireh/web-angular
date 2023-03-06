@@ -31,6 +31,7 @@ export interface DictionaryLanguage {
 	_id: string;
 	name: string;
 	abbreviation: string;
+	native_name: string;
 }
 
 export interface Dictionary {
