@@ -1,54 +1,76 @@
 <div class="h-100 dark-shadow">
-	<header class="page-head text-capitalize">
-		{{ 'settings.offer_settings.salary_scale_structures' | translate }}
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-shared-filters
-				(formSubmitted)="searchSubmitted()"
-				[form]="form"
-				[filter]="selectedFilter"
-			></hyr-shared-filters>
-			<hyr-button
-				class="mx-1"
-				label="settings.offer_settings.add_new_unit"
-				(clicked)="openCreateModal()"
-				*ngIf="canCreate"
-			>
-			</hyr-button>
-		</div>
-	</header>
-	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between mb-2">
-		<hyr-arrow-stepper
-			[highlightedStep]="selectedLevelIndex"
-			[clickable]="true"
-			(stepSelected)="salaryLevelSelected($event)"
-			class="w-100 text-capitalize fs-21"
-			[steps]="levels"
-		>
-		</hyr-arrow-stepper>
-		<div class="d-flex align-items-center">
-			<div class="mx-1">
-				<hyr-button
-					type="btn-outline-primary"
-					icon="create"
-					routerLink="/admin/offer-settings/salary-scale/structure"
-				>
-				</hyr-button>
-			</div>
-		</div>
+	<div class="mb-3">
+		<hyr-page-header-wrapper [canShowSearch]="true">
+			<ng-template #item>
+				<hyr-shared-filters
+					(formSubmitted)="searchSubmitted()"
+					[form]="form"
+					[filter]="selectedFilter"
+				></hyr-shared-filters>
+				<hyr-back size="btn-lg"></hyr-back>
+			</ng-template>
+		</hyr-page-header-wrapper>
 	</div>
 
-	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
-		<div class="p-1" *ngFor="let unit of units?.docs">
-			<hyr-list-card
-				[label]="unit.name"
-				[id]="unit._id"
-				(delete)="onDelete(unit)"
-				(edit)="openUpdateModal(unit)"
-				[canEdit]="canEdit && !unit.deleted"
-				[canDelete]="canDelete"
-				[canRestore]="canDelete"
-				[deleted]="unit.deleted"
-			></hyr-list-card>
+	<div class="mb-4">
+		<hyr-primary-card-wrapper [showHeader]="false">
+			<ng-template #itemTemplate>
+				<div class="d-flex justify-content-between align-items-md-center mb-2 gap-1">
+					<hyr-secondary-stepper
+						[clickable]="true"
+						[highlightedStep]="selectedLevelIndex"
+						[steps]="levels"
+						title="talent_acquisition.level"
+						[clickableUpToIndex]="levels?.length ?? -1"
+						(stepSelected)="salaryLevelSelected($event)"
+					></hyr-secondary-stepper>
+
+					<hyr-button
+						icon="ri-pencil-fill"
+						type="btn-outline-dark"
+						[isIconBold]="true"
+						routerLink="/admin/offer-settings/salary-scale/structure"
+					>
+					</hyr-button>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+		<h6 class="text-color text-left">
+			{{ 'settings.offer_settings.list_of_levels' | translate }}
+			{{ 'settings.offer_settings.name_units' | translate: { index: selectedLevelIndex + 1 } }}
+		</h6>
+		<hyr-button
+			size="btn-lg"
+			icon="ri-add-circle-fill"
+			label="settings.offer_settings.add_units"
+			class="w-sm-100"
+			blockOn="sm"
+			(clicked)="openCreateModal()"
+			*ngIf="canCreate"
+		>
+		</hyr-button>
+	</div>
+
+	<div class="d-flex flex-wrap mx-n2">
+		<div class="col-12 col-md-6 p-2" *ngFor="let unit of units?.docs">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<div class="py-3">
+						<hyr-list-card
+							[label]="unit.name"
+							[id]="unit._id"
+							(delete)="onDelete(unit)"
+							(edit)="openUpdateModal(unit)"
+							[canEdit]="canEdit && !unit.deleted"
+							[canDelete]="canDelete"
+							[canRestore]="canDelete"
+							[deleted]="unit.deleted"
+							[createdOn]="unit?.created_by?.at"
+						></hyr-list-card>
+					</div> </ng-template
+			></hyr-primary-card-wrapper>
 		</div>
 	</div>
 	<div class="w-100 p-4" *ngIf="units">

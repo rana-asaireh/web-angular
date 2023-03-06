@@ -1103,9 +1103,11 @@
         "invalid_variables": "Formula contains invalid variable",
         "edit_salary_range": "Edit Salary Range",
         "generate_in_job_currency":"Generate in job currency",
-         "add_new":"Add New"
-
-
+         "add_new":"Add New",
+         "number_of_levels":"Number of Levels",
+         "add_units":"Add Units",
+         "list_of_levels":"List Of Levels",
+         "name_units":"{{index}} Units"
     },
     "email_templates": {
         "checklist_item": "Checklist Item",

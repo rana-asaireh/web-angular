@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { buttonSize } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-back',
@@ -16,6 +17,7 @@ export class BackComponent implements OnInit {
 		query: '',
 	};
 	currentLang = '';
+	@Input() size: buttonSize = 'btn-md';
 
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();

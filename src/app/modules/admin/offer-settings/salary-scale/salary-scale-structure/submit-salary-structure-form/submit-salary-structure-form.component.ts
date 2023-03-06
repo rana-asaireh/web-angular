@@ -36,7 +36,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	salaryScaleLevelsCounter = new Counter({
 		key: 'salaryScaleLevelsCounter',
 		value: 1,
-		label: '',
+		label: 'settings.offer_settings.number_of_levels',
 		validation: {
 			required: true,
 		},

@@ -1,10 +1,10 @@
-@import 'src/app/styles/variables.scss';
+@import 'variables.scss';
 
 .form-control {
 	//TODO:: to be updated to var*/
 	color: rgba($text-color, 0.4);
 	&:disabled {
-		background: transparent !important;
+		background: $white !important;
 	}
 	border-radius: 0 !important;
 }
