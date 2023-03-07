@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Admin } from '@shared/models/admin.model';
 import { Approver } from '@shared/models/approver.model';
-import { HiringManager, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { FieldsTranslations, HiringManager, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -35,6 +35,8 @@ export class JobPostSubmitService {
 	canEditJobRequestTimeFrame = false;
 	isCreate = false;
 	isEditOnBudgetedVacancies = false;
+	currentUserLanguage = '';
+
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -53,6 +55,7 @@ export class JobPostSubmitService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getJobPost(id: string): Observable<JobPostGETModel> {
@@ -116,6 +119,7 @@ export class JobPostSubmitService {
 		levelsApprovers: any[],
 		hiringManagers: any[],
 		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -148,6 +152,7 @@ export class JobPostSubmitService {
 						? this.convertVisibilityObjectToIDArray(formData)
 						: [],
 				},
+				translations,
 			};
 		}
 		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
@@ -262,6 +267,7 @@ export class JobPostSubmitService {
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
+			translations,
 		} as JobPost;
 	}
 
@@ -354,8 +360,12 @@ export class JobPostSubmitService {
 					targetedOrgStructures: jobPost.extra_details.targeted_org_structures?.map(
 						orgStructure => orgStructure?._id,
 					),
-					jobDescription: jobPost.extra_details.job_description,
-					jobRequirements: jobPost.extra_details.job_requirements,
+					jobDescription:
+						jobPost.translations[this.currentUserLanguage]?.job_description ||
+						jobPost.extra_details.job_description,
+					jobRequirements:
+						jobPost.translations[this.currentUserLanguage]?.job_requirements ||
+						jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
 						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),
@@ -411,7 +421,7 @@ export class JobPostSubmitService {
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,
-			title: jobPost.basic_details.title,
+			title: jobPost.translations[this.currentUserLanguage]?.title || jobPost.basic_details.title,
 			orgStructure: jobPost.basic_details.org_structure?._id,
 			recruiters: jobPost.basic_details.recruiters?.map((unit: any) => unit._id),
 			recruitersItem: jobPost.basic_details.recruiters,

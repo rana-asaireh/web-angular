@@ -10,6 +10,14 @@
 	>
 	</hyr-button>
 </div>
+
+<div class="tabs-container p-2 mb-2">
+	<hyr-languages-tabs
+		(changeLanguage)="changeLanguage($event)"
+		[selectedLanguage]="selectedLanguage"
+	></hyr-languages-tabs>
+</div>
+
 <hyr-job-submit-form
 	[form]="form"
 	[jobPost]="jobPost"
@@ -26,9 +34,11 @@
 	[numberOfApplications]="numberOfApplications"
 	[fixedStages]="fixedStages"
 	[jobExtraFields]="jobExtraFields"
+	[selectedLanguage]="selectedLanguage"
 	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 	(updateOrgStructureList)="updateOrgStructureList($event)"
 	(isFormDisabled)="formDisabled($event)"
+	(templateChanged)="templateChanged($event)"
 ></hyr-job-submit-form>
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"

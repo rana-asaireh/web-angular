@@ -104,6 +104,7 @@ import { UpdateJoiningDateComponent } from './components/update-joining-date/upd
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
+import { LanguagesTabsComponent } from './components/languages-tabs/languages-tabs.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -193,6 +194,7 @@ const components = [
 	DashboardModalComponent,
 	UpdateJoiningDateComponent,
 	FocusRemoverDirective,
+	LanguagesTabsComponent,
 ];
 
 @NgModule({

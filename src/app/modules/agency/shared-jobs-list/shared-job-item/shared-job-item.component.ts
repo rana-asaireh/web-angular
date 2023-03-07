@@ -31,6 +31,7 @@ export class SharedJobItemComponent implements OnInit {
 	isAdmin = false;
 	websiteSettings: WebsiteSettings | undefined;
 	USER_TYPES = USER_TYPES;
+	currentUserLanguage = '';
 
 	constructor(
 		private router: Router,
@@ -70,6 +71,8 @@ export class SharedJobItemComponent implements OnInit {
 		if (this.isAdmin) {
 			this.getWebsiteSettings();
 		}
+
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	uploadCVClicked(): void {

@@ -55,6 +55,7 @@ export class JobDetailsComponent implements OnInit {
 	canShare = false;
 	isAllShareOptionsOff = false;
 	encodeURIComponent = encodeURIComponent;
+	currentUserLanguage = '';
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
@@ -66,6 +67,8 @@ export class JobDetailsComponent implements OnInit {
 			this.jobId = params.get('id') as string;
 			this.getJobDetails(this.jobId);
 		});
+
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	formatExtraFields(): void {

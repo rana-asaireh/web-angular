@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { JobPosts } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 
@@ -18,12 +19,14 @@ export class JobPostSmallCardComponent implements OnInit {
 	@Input() sectors = '';
 	jobPosts!: JobPosts;
 	isNotNullable = isNotNullable;
+	currentUserLanguage = '';
 
-	constructor(private jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(private jobSeekerJobsService: JobSeekerJobsService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
 		this.isFlatCard = this.isFlatCard === 'true';
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getJobsList(limit: string): any {

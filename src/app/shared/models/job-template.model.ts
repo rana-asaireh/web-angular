@@ -32,6 +32,9 @@ export interface JobTemplate {
 	recruiters?: Admin[];
 	approvers?: Approver[];
 	hiring_managers?: HiringManager[];
+	translations: {
+		[key in string]: { job_description: string; job_requirements: string; job_title: string };
+	};
 }
 
 export interface JobDegree {

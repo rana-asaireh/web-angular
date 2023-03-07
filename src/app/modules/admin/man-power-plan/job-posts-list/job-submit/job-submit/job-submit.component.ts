@@ -12,7 +12,13 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
-import { HiringManager, JobPost, UnitApprover, JobPostGETModel } from '@shared/models/job-post.model';
+import {
+	HiringManager,
+	JobPost,
+	UnitApprover,
+	JobPostGETModel,
+	FieldsTranslations,
+} from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -28,6 +34,8 @@ import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobTemplate } from '@shared/models/job-template.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -60,6 +68,9 @@ export class JobSubmitComponent implements OnInit {
 	hideSaveButton = false;
 	isPublish = false;
 	jobPost!: JobPostGETModel;
+	selectedLanguage = '';
+	currentUserLanguage = '';
+	translations: FieldsTranslations = {};
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -77,6 +88,7 @@ export class JobSubmitComponent implements OnInit {
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private modalService: NgbModal,
 		private paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -96,6 +108,7 @@ export class JobSubmitComponent implements OnInit {
 			}
 		});
 		this.loadData();
+		this.selectedLanguage = this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadData(): void {
@@ -115,6 +128,7 @@ export class JobSubmitComponent implements OnInit {
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
 					this.jobPost = response;
+					this.translations = this.jobPost.translations;
 					this.orgStructureService
 						.getItem(response.basic_details.org_structure._id, true)
 						.subscribe((orgStructure: OrgStructure) => {
@@ -171,6 +185,8 @@ export class JobSubmitComponent implements OnInit {
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
 			const formData = this.form.getRawValue();
+			this.generateTranslations();
+
 			if (extraData?.comment) {
 				formData.comment = extraData.comment;
 			}
@@ -218,16 +234,34 @@ export class JobSubmitComponent implements OnInit {
 					if (this.id && !this.isCopy) {
 						if (this.isPublish) {
 							this.openConfirmationModal('man_power_plan.publish_job_post_confirmation').subscribe(() => {
-								this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+								this.updateJobPost(
+									formData,
+									levelsApprovers,
+									hiringManagers,
+									this.jobExtraFields,
+									this.translations,
+								);
 							});
 						} else {
-							this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+							this.updateJobPost(
+								formData,
+								levelsApprovers,
+								hiringManagers,
+								this.jobExtraFields,
+								this.translations,
+							);
 						}
 					} else {
-						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+						this.createWithFullDetails(
+							formData,
+							levelsApprovers,
+							hiringManagers,
+							this.jobExtraFields,
+							this.translations,
+						);
 					}
 				} else {
-					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers, this.translations);
 				}
 			}
 		}
@@ -246,6 +280,7 @@ export class JobSubmitComponent implements OnInit {
 		levelsApprovers: UnitApprover[],
 		hiringManagers: any[],
 		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
@@ -253,6 +288,8 @@ export class JobSubmitComponent implements OnInit {
 			levelsApprovers,
 			hiringManagers,
 			jobExtraFields,
+			translations,
+			false,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -281,7 +318,12 @@ export class JobSubmitComponent implements OnInit {
 		);
 	}
 
-	createWithBasicDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+	createWithBasicDetails(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		translations: FieldsTranslations,
+	): void {
 		this.loading = true;
 		const jobExtraFields: JobExtraFieldInput[] = [];
 		this.jobPostListService
@@ -291,6 +333,7 @@ export class JobSubmitComponent implements OnInit {
 					levelsApprovers,
 					hiringManagers,
 					jobExtraFields,
+					translations,
 					true,
 				),
 			)
@@ -316,6 +359,7 @@ export class JobSubmitComponent implements OnInit {
 		levelsApprovers: UnitApprover[],
 		hiringManagers: any[],
 		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
@@ -327,6 +371,8 @@ export class JobSubmitComponent implements OnInit {
 					levelsApprovers,
 					hiringManagers,
 					jobExtraFields,
+					translations,
+					false,
 				) as JobPost,
 			)
 			.subscribe(
@@ -512,5 +558,51 @@ export class JobSubmitComponent implements OnInit {
 					subscribe.error();
 				});
 		});
+	}
+
+	generateTranslations(): void {
+		const formData = this.form.getRawValue();
+		this.translations[this.selectedLanguage] = {
+			title: formData.title,
+			job_description: formData.jobDescription,
+			job_requirements: formData.jobRequirements,
+		};
+	}
+
+	fillTranslations(): void {
+		this.form
+			.get('title')
+			?.patchValue(
+				this.translations[this.selectedLanguage]?.title || this.translations[this.currentUserLanguage]?.title,
+			);
+		this.form
+			.get('jobDescription')
+			?.patchValue(
+				this.translations[this.selectedLanguage]?.job_description ||
+					this.translations[this.currentUserLanguage]?.job_description,
+			);
+		this.form
+			.get('jobRequirements')
+			?.patchValue(
+				this.translations[this.selectedLanguage]?.job_requirements ||
+					this.translations[this.currentUserLanguage]?.job_requirements,
+			);
+	}
+
+	changeLanguage(language: string): void {
+		this.generateTranslations();
+		this.selectedLanguage = language?.toUpperCase();
+		this.fillTranslations();
+	}
+
+	templateChanged(template: JobTemplate): void {
+		Object.keys(template.translations).forEach((lang: string) => {
+			this.translations[lang] = {
+				title: template.translations[lang].job_title,
+				job_description: template.translations[lang].job_description,
+				job_requirements: template.translations[lang].job_requirements,
+			};
+		});
+		this.generateTranslations();
 	}
 }

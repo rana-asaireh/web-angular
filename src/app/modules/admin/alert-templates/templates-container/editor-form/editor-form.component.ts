@@ -127,7 +127,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		this.fillFormData();
-		console.log(this.templateData);
 	}
 
 	fillFormData(): void {

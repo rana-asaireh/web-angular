@@ -5,6 +5,7 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { SuggestedJobItem } from '@shared/models/suggested-jobs.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -16,10 +17,13 @@ export class SuggestedJobItemComponent implements OnInit {
 	@Input() suggestedJobItem!: SuggestedJobItem;
 	jobPost!: JobPostGETModel;
 	isAllShareOptionsOff = false;
+	currentUserLanguage = '';
+
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -27,6 +31,7 @@ export class SuggestedJobItemComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	openSocialSharePopup(): void {

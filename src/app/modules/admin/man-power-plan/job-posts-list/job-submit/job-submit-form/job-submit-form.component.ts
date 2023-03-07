@@ -94,9 +94,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
+	@Input() selectedLanguage = '';
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
+	@Output() templateChanged: EventEmitter<any> = new EventEmitter();
 	registrationFormsData: RegistrationForm[] = [];
 	isPublish = false;
 	canEditOnPublish = true;
@@ -1362,6 +1364,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
+				this.templateChanged.emit(template);
+
 				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
 					sector?.options?.unshift({
 						id: -1,
@@ -1426,9 +1430,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
-					title: template.job_title,
-					jobDescription: template.job_description,
-					jobRequirements: template.job_requirements,
+					title: template.translations[this.selectedLanguage]?.job_title || template.job_title,
+					jobDescription:
+						template.translations[this.selectedLanguage]?.job_description || template.job_description,
+					jobRequirements:
+						template.translations[this.selectedLanguage]?.job_requirements || template.job_requirements,
 					sector: template.sector?._id,
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,
