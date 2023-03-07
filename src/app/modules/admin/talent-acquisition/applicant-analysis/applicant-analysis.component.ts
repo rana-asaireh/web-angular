@@ -3,6 +3,7 @@ import { Location } from '@angular/common';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { print } from '@shared/utilities/print';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-applicant-analysis',
@@ -10,6 +11,7 @@ import { print } from '@shared/utilities/print';
 	styleUrls: ['./applicant-analysis.component.scss'],
 })
 export class ApplicantAnalysisComponent implements OnInit {
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	constructor(
 		private location: Location,
 		private route: ActivatedRoute,
