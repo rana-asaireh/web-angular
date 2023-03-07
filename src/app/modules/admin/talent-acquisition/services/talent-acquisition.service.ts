@@ -603,7 +603,9 @@ export class TalentAcquisitionService {
 							if (value.name === 'Unknown') {
 								value.name = this.translateService.instant('others.unknown');
 							} else if (!value.translations) {
-								value.name = this.translateService.instant(`others.${value.name}`);
+								if (item.name !== 'Applications Received By Age Group') {
+									value.name = this.translateService.instant(`others.${value.name}`);
+								}
 							} else {
 								value.name = this.translateFieldService.translateField(value);
 							}
@@ -620,11 +622,10 @@ export class TalentAcquisitionService {
 					if (100 - Math.ceil(value.total)) {
 						value.values.push({
 							name: this.translateService.instant('others.other'),
-							percentage: 100 - Math.ceil(value.total),
+							percentage: 100 - value.total,
 						});
 					}
 				});
-
 				return { mainBarsData, otherBarsData };
 			}),
 		);
