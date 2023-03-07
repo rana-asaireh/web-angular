@@ -44,6 +44,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	sharedApplicantsSchema = [...sharedApplicantsSchema];
 	websiteSettings!: WebsiteSettings;
 	isFilterShown = false;
+	numberOfSharedOffer = 0;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	sortInput: DynamicInput = {
 		key: 'shared_date',
@@ -53,7 +54,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			{ _id: '1', option: 'shared_date:1', label: this.translateService.instant('others.asc') },
 			{ _id: '2', option: 'shared_date:-1', label: this.translateService.instant('others.desc') },
 		],
-		config: { isNgbRadio: true },
 		answer: ['shared_date:-1'],
 	};
 
@@ -106,6 +106,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			this.searchData = data;
+			this.numberOfSharedOffer = data?.hits?.total?.value;
 			this.filtersV2Service.allAggregations = data?.all_aggregations;
 			this.applicantsList = this.filtersV2Service.formatElasticHits(data.hits);
 			this.paginationService.setPagination(

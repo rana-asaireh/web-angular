@@ -21,3 +21,8 @@
 		</div>
 	</ng-container>
 </div>
+<hyr-no-results-found
+	label="others.no_form_found"
+	[noResultsFound]="!category?.check_list?.length"
+	wraperClasses="min-vh-100"
+></hyr-no-results-found>

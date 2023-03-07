@@ -97,10 +97,10 @@
 	</ng-template>
 
 	<ng-template #viewDocumentsModal>
-		<hyr-application-documents [applicationId]="applicantData._id"></hyr-application-documents>
-		<div class="modal-footer justify-content-right">
-			<hyr-button label="others.cancel" (clicked)="closeViewDocumentsModal()"></hyr-button>
-		</div>
+		<hyr-application-documents
+			[applicationId]="applicantData._id"
+			(closeButtonClicked)="closeModal()"
+		></hyr-application-documents>
 	</ng-template>
 
 	<ng-template #moveCandidateToNextStageModal>
