@@ -188,10 +188,7 @@
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="
-			(item.document && item.can_confirm?.length && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
-			getFieldStatus() === CHECKLIST_STATUS.CONFIRMED
-		"
+		*ngIf="isConfirmedStatusVisible()"
 	>
 		{{
 			'talent_acquisition.confirmed_by'
