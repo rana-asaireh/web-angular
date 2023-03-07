@@ -36,24 +36,28 @@ export class SubmitSalaryRangeComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result.map(level => {
-				return {
-					...level,
-					units: level.units.map(uint => {
-						return {
-							...uint,
-							name: uint?.translations[this.currentLang]?.name || uint.name,
-						};
-					}),
-				};
-			});
-		});
+		this.getSalaryScaleLevels();
 		this.modalSchema = { title: this.title, submitLabel: 'others.ok' };
 	}
 
 	onFormSubmitted(): void {
 		this.closeModal();
+	}
+
+	getSalaryScaleLevels(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+			this.levels = result.map(level => {
+				return {
+					...level,
+					units: level.units.map(unit => {
+						return {
+							...unit,
+							name: unit?.translations[this.currentLang]?.name || unit.name,
+						};
+					}),
+				};
+			});
+		});
 	}
 
 	closeModal(): void {

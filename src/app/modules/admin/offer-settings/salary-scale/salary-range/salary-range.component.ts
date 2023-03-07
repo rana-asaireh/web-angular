@@ -96,7 +96,7 @@ export class SalaryRangeComponent implements OnInit {
 			});
 			this.columns = result.map(level => {
 				return {
-					label: 'settings.offer_settings.' + level.name,
+					label: level.name,
 				};
 			});
 			this.columns.push({
