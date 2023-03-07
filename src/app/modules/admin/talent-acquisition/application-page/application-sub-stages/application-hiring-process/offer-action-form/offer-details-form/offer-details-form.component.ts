@@ -382,10 +382,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					isSalaryOutOfRange
 						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
 						: this.calculateBenefits(filterQuery);
+					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
 					}
+					this.isGenerateNewOfferDisabled = !filterControlValidation;
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
@@ -419,7 +421,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.routingDocChanged({ id: this.currentRoutingDoc._id });
 				}
 				// and to make replacement button disabled before benefit modal is open
-				this.isGenerateNewOfferDisabled = !event.control.valid;
+				this.isGenerateNewOfferDisabled = !event.control?.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
