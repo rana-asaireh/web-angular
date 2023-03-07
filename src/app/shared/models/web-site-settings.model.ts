@@ -93,6 +93,7 @@ export interface WebsiteSettings {
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	ability_to_show_is_ex_employee: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
