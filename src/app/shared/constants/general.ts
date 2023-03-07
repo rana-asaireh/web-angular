@@ -133,6 +133,7 @@ export const SHARED_ITEM_STATUS = {
 };
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE: 'your job application has been moved to next stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:

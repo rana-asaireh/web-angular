@@ -6,6 +6,20 @@
 		<ul class="list-unstyled fs-14 text-primary">
 			<li *ngFor="let alertTemplate of alertTemplateGroup.value">
 				<hyr-button
+					*ngIf="alertTemplate.name != 'your job application has been moved to next stage'"
+					[classes]="
+						alertTemplateDetails?.name === alertTemplate.name
+							? 'text-primary font-weight-bold px-0 py-1'
+							: 'px-0 py-1 text-left'
+					"
+					[label]="alertTemplate.name"
+					(clicked)="showEmailTemplate(alertTemplate)"
+				></hyr-button>
+				<hyr-button
+					*ngIf="
+						alertTemplate.name == 'your job application has been moved to next stage' &&
+						ability_to_notify_the_candidate_once_move_user_from_stage_to_other
+					"
 					[classes]="
 						alertTemplateDetails?.name === alertTemplate.name
 							? 'text-primary font-weight-bold px-0 py-1'

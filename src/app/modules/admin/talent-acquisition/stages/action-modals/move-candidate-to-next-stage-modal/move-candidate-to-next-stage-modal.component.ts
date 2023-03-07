@@ -35,6 +35,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	alertTemplate?: AlertTemplate;
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
+	ability_to_notify_the_candidate_once_move_user_from_stage_to_other!: boolean;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
@@ -71,10 +73,16 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		if (this.nextStage.actions?.length) {
 			switch (this.nextStage.actions[0].name) {
 				case STAGE_ACTIONS.OFFER_CYCLE:
-					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE;
+					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE;
+				case STAGE_ACTIONS.INTERVIEW:
+					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE;
+
 				case STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD:
 					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE;
 			}
+		}
+		if (!this.nextStage.actions?.length) {
+			return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE;
 		}
 		switch (this.nextStage.order) {
 			// Successful stage
@@ -104,12 +112,21 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	hideNotifyCandidate(): boolean {
 		if (this.nextStage.actions?.length) {
-			if (this.nextStage.actions[0].name === STAGE_ACTIONS.INTERVIEW) {
-				return false;
-			}
 			if (this.nextStage.name === STAGE_ACTIONS.JUNK) {
 				return false;
+			} else if (
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE &&
+					!this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other) ||
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW &&
+					!this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other)
+			) {
+				return false;
 			}
+		} else if (
+			!this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other &&
+			!this.nextStage.actions?.length
+		) {
+			return false;
 		}
 		return true;
 	}
@@ -164,6 +181,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
+			this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other =
+				data?.ability_to_notify_the_candidate_once_move_user_from_stage_to_other;
 		});
 	}
 }
