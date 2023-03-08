@@ -35,7 +35,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	alertTemplate?: AlertTemplate;
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
-	notify_candidate_once_moved!: boolean;
+	notifyCandidateOnceMoved!: boolean;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -99,12 +99,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			if (this.nextStage.name === STAGE_ACTIONS.JUNK) {
 				return false;
 			} else if (
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notify_candidate_once_moved) ||
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notify_candidate_once_moved)
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notifyCandidateOnceMoved) ||
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notifyCandidateOnceMoved)
 			) {
 				return false;
 			}
-		} else if (!this.notify_candidate_once_moved && !this.nextStage.actions?.length) {
+		} else if (!this.notifyCandidateOnceMoved && !this.nextStage.actions?.length) {
 			return false;
 		}
 		return true;
@@ -160,7 +160,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
-			this.notify_candidate_once_moved = data?.notify_candidate_once_moved;
+			this.notifyCandidateOnceMoved = data?.notify_candidate_once_moved;
 		});
 	}
 }
