@@ -1,0 +1,37 @@
+import { BulkJobTemplateFieldsTranslations } from '@shared/models/job-template.model';
+
+export function generateTranslationsFromImports({
+	headers,
+	values,
+}: {
+	headers: string[];
+	values: string[];
+}): BulkJobTemplateFieldsTranslations {
+	const translations = {};
+	const map = new Map();
+	const translationKeywords = [
+		['job requirements', 'تفصايل متطلبات الوظيفة'],
+		['job description', 'الوصف الوظيفي'],
+		['job title', 'عنوان الوظيفة'],
+	];
+
+	map.set(translationKeywords[0], 'job_requirements');
+	map.set(translationKeywords[1], 'job_description');
+	map.set(translationKeywords[2], 'job_title');
+
+	translationKeywords.forEach(translationKeywordItem => {
+		headers
+			.filter(header => translationKeywordItem.some(Keyword => header.toLowerCase().includes(Keyword)))
+			.forEach(header => {
+				const headerValueIndex = headers.findIndex(item => item === header) - 1;
+				const langIndex = header.lastIndexOf('-') + 2;
+				const lang = header.slice(langIndex).trim();
+				translations[lang] = {
+					...translations[lang],
+					[map.get(translationKeywordItem)]: values[headerValueIndex],
+				};
+			});
+	});
+
+	return translations;
+}

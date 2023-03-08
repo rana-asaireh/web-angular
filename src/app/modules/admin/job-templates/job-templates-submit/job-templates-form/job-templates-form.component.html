@@ -1,4 +1,10 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+	<div class="tabs-container p-2 mb-2">
+		<hyr-languages-tabs
+			(changeLanguage)="changeLanguage($event)"
+			[selectedLanguage]="selectedLanguage"
+		></hyr-languages-tabs>
+	</div>
 	<div class="d-flex flex-column justify-content-between p-3 w-100 bg-white">
 		<div class="row my-1">
 			<hyr-form-input class="col-12 col-md-4" [input]="title" [form]="formGroup"></hyr-form-input>

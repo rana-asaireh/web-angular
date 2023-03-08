@@ -48,6 +48,10 @@ export interface JobTemplateResponse extends PaginatedResponse {
 	docs: JobTemplate[];
 }
 
+export type BulkJobTemplateFieldsTranslations = {
+	[key in string]: { job_description: string; job_requirements: string; job_title: string };
+};
+
 export interface BulkJobTemplateObject {
 	title?: string;
 	functional_area?: string;
@@ -66,4 +70,5 @@ export interface BulkJobTemplateObject {
 	job_description?: string;
 	job_code?: string;
 	job_title?: string;
+	translations: BulkJobTemplateFieldsTranslations;
 }

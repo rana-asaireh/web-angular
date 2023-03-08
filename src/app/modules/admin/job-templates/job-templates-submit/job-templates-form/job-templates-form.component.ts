@@ -44,12 +44,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	hiringManagers: Option[] = [];
-
 	label = 'settings.admin.forms.create';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsSchemas: Dropdown[] = [];
+	selectedLanguage = '';
+	currentUserLanguage = '';
+	translations = {};
 
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -266,6 +268,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.languages,
 				);
 			}
+			if (changes.formValue.currentValue.languages) {
+				this.translations = changes.formValue.currentValue.translations;
+			}
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 				this.orgStructureList = currentUserOrgStructures?.docs;
 				const optionExists = this.orgStructureList.some(
@@ -323,6 +328,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.filterByOrg = websiteSettings?.filter_by_org;
 			this.disableHiringManagersAndApprovers = websiteSettings?.connect_org_structure_with_job_template;
 		});
+
+		this.selectedLanguage = this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {
@@ -332,8 +339,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		this.generateTranslations();
 		if (this.formGroup.valid) {
-			this.formSubmitted.emit(this.formGroup.value);
+			this.formSubmitted.emit({ ...this.formGroup.value, translations: this.translations });
 		}
 	}
 
@@ -956,5 +964,41 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				value: admin.full_name,
 			};
 		});
+	}
+
+	generateTranslations(): void {
+		const formData = this.formGroup.getRawValue();
+		this.translations[this.selectedLanguage] = {
+			job_title: formData.job_title,
+			job_description: formData.job_description,
+			job_requirements: formData.job_requirements,
+		};
+	}
+
+	fillTranslations(): void {
+		this.formGroup
+			.get('job_title')
+			?.patchValue(
+				this.translations[this.selectedLanguage]?.job_title ||
+					this.translations[this.currentUserLanguage]?.job_title,
+			);
+		this.formGroup
+			.get('job_description')
+			?.patchValue(
+				this.translations[this.selectedLanguage]?.job_description ||
+					this.translations[this.currentUserLanguage]?.job_description,
+			);
+		this.formGroup
+			.get('job_requirements')
+			?.patchValue(
+				this.translations[this.selectedLanguage]?.job_requirements ||
+					this.translations[this.currentUserLanguage]?.job_requirements,
+			);
+	}
+
+	changeLanguage(language: string): void {
+		this.generateTranslations();
+		this.selectedLanguage = language?.toUpperCase();
+		this.fillTranslations();
 	}
 }

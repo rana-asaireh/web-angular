@@ -79,6 +79,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 				};
 			}),
 			recruiters: event.recruiters,
+			translations: event.translations,
 		};
 		if (!event.years_of_experience_from) {
 			// if event.years_of_experience_from is empty set it to null so that BE can detect it as null

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ExcelOrgStructureAdminsUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { generateTranslationsFromImports } from '@shared/utilities/generate-translations-from-imports';
 import * as Excel from 'exceljs';
 
 @Injectable({
@@ -198,6 +199,7 @@ export class JobPostImportService {
 			visible_to_jobseeker: visibleToJobseeker,
 			stage_template: stageTemplate,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
+			translations: generateTranslationsFromImports({ headers, values }),
 		};
 	}
 
