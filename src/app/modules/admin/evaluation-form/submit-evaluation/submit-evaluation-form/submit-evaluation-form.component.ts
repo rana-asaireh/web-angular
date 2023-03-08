@@ -168,7 +168,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 								display_name: item.name,
 								weight: Number(item.weight),
 								type: item.type,
-								not_required: !!item.not_required,
+								optional: !!item.optional,
 							};
 						}),
 						number_of_free_questions: criteriaForm.criterias.filter(

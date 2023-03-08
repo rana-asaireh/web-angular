@@ -34,7 +34,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			value: number;
 			type: string;
 			not_calculated?: boolean;
-			not_required?: boolean;
+			optional?: boolean;
 		}[];
 		comments: string;
 	} = {
@@ -112,7 +112,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
 					not_calculated: criterion.not_calculated,
-					not_required: criterion.not_required,
+					optional: criterion.optional,
 				};
 			});
 		this.calculateCategoryScore();
@@ -182,7 +182,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					!criteria?.not_calculated &&
 					(criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
 						criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) &&
-					!(!criteria.value && criteria.not_required)
+					!(!criteria.value && criteria.optional)
 				);
 			})
 			.map(criteria => criteria.weight)

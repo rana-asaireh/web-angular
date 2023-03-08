@@ -6,7 +6,7 @@
 					<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
 					<span class="text-white-space">{{ criterion.display_name }}</span
 					><span
-						*ngIf="!criterion.not_required"
+						*ngIf="!criterion.optional"
 						[ngbTooltip]="'validation.is_required' | translate"
 						class="ml-2 text-danger fs-13"
 						>*</span

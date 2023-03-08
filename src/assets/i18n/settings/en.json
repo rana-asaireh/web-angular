@@ -1158,7 +1158,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
-        "unmandotary": "Optional",
+        "optional": "Optional",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
         "offer_cycle": "Offer cycle",

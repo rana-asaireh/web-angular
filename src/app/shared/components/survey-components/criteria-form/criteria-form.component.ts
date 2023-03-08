@@ -88,9 +88,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	required: InputBase<boolean> = new Checkbox({
-		key: 'not_required',
-		label: 'settings.stages_builder.unmandotary',
+	optional: InputBase<boolean> = new Checkbox({
+		key: 'optional',
+		label: 'settings.stages_builder.optional',
 		value: false,
 		config: {
 			hideTopLabel: true,
@@ -287,7 +287,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 								weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 							}),
 							type: this.inputsGenerator.generateFormControl(this.criterionType),
-							not_required: this.inputsGenerator.generateFormControl(this.required),
+							optional: this.inputsGenerator.generateFormControl(this.optional),
 						});
 					}),
 				),
@@ -301,7 +301,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 					name: item.display_name,
 					weight: item.weight,
 					type: item.type,
-					not_required: !!item.not_required,
+					optional: !!item.optional,
 				};
 			}),
 		);
@@ -315,7 +315,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				name: this.inputsGenerator.generateFormControl(this.criteriaName),
 				weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 				type: this.inputsGenerator.generateFormControl(this.criterionType),
-				not_required: this.inputsGenerator.generateFormControl(this.required),
+				optional: this.inputsGenerator.generateFormControl(this.optional),
 			}),
 		);
 	}
