@@ -668,8 +668,8 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	abilityToNotifyTheCandidateOnceMoveUserFromStageToOther: DynamicInput = {
-		key: 'ability_to_notify_the_candidate_once_move_user_from_stage_to_other',
-		label: 'technical_settings.ability_to_notify_the_candidate_once_move_user_from_stage_to_other',
+		key: 'notify_candidate_once_moved',
+		label: 'technical_settings.notify_candidate_once_moved',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1008,8 +1008,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
-			formValue.ability_to_notify_the_candidate_once_move_user_from_stage_to_other =
-				websiteSettings.ability_to_notify_the_candidate_once_move_user_from_stage_to_other;
+			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
 
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
 			formValue.notify_candidate = websiteSettings.notify_candidate;
@@ -1256,8 +1255,7 @@ export class SettingsFormComponent implements OnInit {
 				notify_candidate: this.formGroup.value.notify_candidate,
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
-				ability_to_notify_the_candidate_once_move_user_from_stage_to_other: !!this.formGroup.value
-					.ability_to_notify_the_candidate_once_move_user_from_stage_to_other,
+				notify_candidate_once_moved: !!this.formGroup.value.notify_candidate_once_moved,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!this.formGroup.value.enable_line_score_evaluation_form
 					: false,

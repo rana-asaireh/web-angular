@@ -12,6 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -27,7 +28,7 @@ export class TemplatesContainerComponent implements OnInit {
 	smsEnabled = false;
 	canResetAllEmailsTemplate = false;
 	ALERT_TYPE = ALERT_TYPE;
-
+	websiteSettings!: WebsiteSettings;
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -57,6 +58,7 @@ export class TemplatesContainerComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.smsEnabled = settings.sms_settings?.enabled;
+			this.websiteSettings = settings;
 		});
 	}
 

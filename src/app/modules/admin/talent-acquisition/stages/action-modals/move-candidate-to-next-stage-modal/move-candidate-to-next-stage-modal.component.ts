@@ -12,9 +12,9 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
-import { EMAIL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { STAGE_ACTIONS, STAGE_EMAIL } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
@@ -35,7 +35,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	alertTemplate?: AlertTemplate;
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
-	ability_to_notify_the_candidate_once_move_user_from_stage_to_other!: boolean;
+	notify_candidate_once_moved!: boolean;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -63,36 +63,20 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: AlertTemplate[]) => {
-			this.alertTemplate = data[0];
-		});
+		this.alertTemplatesService
+			.getItemByName(this.getStageName(this.nextStage))
+			.subscribe((data: AlertTemplate[]) => {
+				this.alertTemplate = data[0];
+			});
 	}
 
 	// This functions is used to get email template name as stored in Database so backend can return the email template settings
-	getStageName(): string {
-		if (this.nextStage.actions?.length) {
-			switch (this.nextStage.actions[0].name) {
-				case STAGE_ACTIONS.OFFER_CYCLE:
-					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE;
-				case STAGE_ACTIONS.INTERVIEW:
-					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE;
-
-				case STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD:
-					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE;
-			}
-		}
-		if (!this.nextStage.actions?.length) {
-			return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE;
-		}
-		switch (this.nextStage.order) {
-			// Successful stage
-			case STAGE_ORDER.SUCCESSFUL:
-				return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE;
-			// UnSuccessful stage
-			case STAGE_ORDER.UNSUCCESSFUL:
-				return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE;
-		}
-		return '';
+	getStageName(nextStage: any): string {
+		return nextStage.actions.length
+			? STAGE_EMAIL[nextStage.actions[0].name]
+			: [999, 1000].includes(nextStage.order)
+			? STAGE_EMAIL[nextStage.order]
+			: STAGE_EMAIL.default;
 	}
 
 	getModalData(): void {
@@ -115,17 +99,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			if (this.nextStage.name === STAGE_ACTIONS.JUNK) {
 				return false;
 			} else if (
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE &&
-					!this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other) ||
-				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW &&
-					!this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other)
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notify_candidate_once_moved) ||
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notify_candidate_once_moved)
 			) {
 				return false;
 			}
-		} else if (
-			!this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other &&
-			!this.nextStage.actions?.length
-		) {
+		} else if (!this.notify_candidate_once_moved && !this.nextStage.actions?.length) {
 			return false;
 		}
 		return true;
@@ -181,8 +160,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
-			this.ability_to_notify_the_candidate_once_move_user_from_stage_to_other =
-				data?.ability_to_notify_the_candidate_once_move_user_from_stage_to_other;
+			this.notify_candidate_once_moved = data?.notify_candidate_once_moved;
 		});
 	}
 }

@@ -18,7 +18,8 @@
 				<hyr-button
 					*ngIf="
 						alertTemplate.name == 'your job application has been moved to next stage' &&
-						ability_to_notify_the_candidate_once_move_user_from_stage_to_other
+						websiteSettings &&
+						websiteSettings.notify_candidate_once_moved
 					"
 					[classes]="
 						alertTemplateDetails?.name === alertTemplate.name
