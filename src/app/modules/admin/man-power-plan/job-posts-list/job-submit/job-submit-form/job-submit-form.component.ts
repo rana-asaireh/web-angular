@@ -1304,9 +1304,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				configs: {
 					...jobCitySchema?.configs,
 					allOption: {
-						_id: allCitiesOption._id,
+						_id: allCitiesOption?._id,
 						label:
-							allCitiesOption.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]
+							allCitiesOption?.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]
 								?.job_post,
 					},
 				},
@@ -1319,9 +1319,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				configs: {
 					...genderSchema?.configs,
 					allOption: {
-						_id: bothGendersOption._id,
+						_id: bothGendersOption?._id,
 						label:
-							bothGendersOption.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]
+							bothGendersOption?.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]
 								?.job_post,
 					},
 				},
@@ -1564,9 +1564,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
 				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
 			}
+			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
+				this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
+			}
 			this.form.patchValue({
 				...this.formInitialValue,
 			});
+
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
@@ -1671,9 +1675,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			};
 		}
 
-		if (this.formInitialValue?.convertToBePublicDate) {
-			this.formatConvertToPublicDate();
-		}
+		this.formatConvertToPublicDate();
 	}
 	checkIfCantEditBeforePublish(): boolean {
 		return (
@@ -2995,17 +2997,49 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	formatConvertToPublicDate(): void {
-		const minDate = fromNgbDateToDate(this.form.get('jobStartDate')?.value);
+		const startDate = this.form.get('jobStartDate')?.value;
+		const endDate = this.form.get('jobExpiryDate')?.value;
+
+		if (this.checkIfDateIsBiggerThanOtherInOneDay(yearMonthDay(startDate), yearMonthDay(endDate))) {
+			this.form?.controls?.convertToBePublicDate.patchValue('');
+		}
+
+		let maxDate = new Date();
+		const minDate = fromNgbDateToDate(startDate || new Date());
 		minDate.setDate(minDate.getDate() + 2);
-		const maxDate = fromNgbDateToDate(this.form.get('jobExpiryDate')?.value);
-		maxDate.setDate(maxDate.getDate());
+		if (endDate) {
+			maxDate = fromNgbDateToDate(endDate);
+			maxDate.setDate(maxDate.getDate());
+		}
 
 		if (this.convertToBePublicDate) {
 			this.convertToBePublicDate = {
 				...this.convertToBePublicDate,
-				validations: { min: generateDateObject(minDate), max: generateDateObject(maxDate) },
+				validations: {
+					min: generateDateObject(minDate),
+					...(isNotNullable(endDate) && { max: generateDateObject(maxDate) }),
+				},
+				...(isNotNullable(startDate) &&
+					isNotNullable(endDate) && {
+						config: {
+							...this.convertToBePublicDate?.config,
+							isReadOnly: this.checkIfDateIsBiggerThanOtherInOneDay(
+								yearMonthDay(startDate),
+								yearMonthDay(endDate),
+							),
+						},
+					}),
 			};
 		}
+	}
+
+	checkIfDateIsBiggerThanOtherInOneDay(dateA: string, dateB: string): boolean {
+		const date1 = new Date(dateA);
+		const date2 = new Date(dateB);
+
+		const oneDayInMs = 24 * 60 * 60 * 1000; // number of milliseconds in one day
+
+		return date2.getTime() - date1.getTime() === oneDayInMs;
 	}
 
 	jobExpiryDateSchemaCreated(event: any): void {
