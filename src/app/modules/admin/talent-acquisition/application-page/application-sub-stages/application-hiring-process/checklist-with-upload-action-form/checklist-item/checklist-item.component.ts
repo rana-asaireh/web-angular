@@ -667,16 +667,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
 		const whoDidTheLastAction = this.lastAction?.created_by;
+		// don't show the status if the user who did the action and approved the action
+		if (whoDidTheLastAction?._id === this.lastAction?.response?.by?._id) {
+			return false;
+		}
 		if (this.item.incharge?.length && this.item.can_confirm?.length) {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
-				// check above comment
-				if (
-					this.item.incharge.includes(IN_CHARGE.RECRUITER) &&
-					this.item.can_confirm.includes(IN_CHARGE.RECRUITER) &&
-					whoDidTheLastAction?.type === USER_TYPES.ADMIN
-				) {
-					return false;
-				}
 				return (
 					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
 					this.item.can_confirm.includes(IN_CHARGE.RECRUITER) ||
@@ -724,7 +720,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.can_confirm?.length &&
 				this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
 				this.getFieldStatus() === CHECKLIST_STATUS.CONFIRMED) &&
-			!(this.lastAction?.created_by.type === USER_TYPES.ADMIN)
+			this.lastAction?.created_by?._id !== this.lastAction?.response?.by?._id
 		) {
 			return true;
 		}
