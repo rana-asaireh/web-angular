@@ -3,9 +3,11 @@ import { BulkJobTemplateFieldsTranslations } from '@shared/models/job-template.m
 export function generateTranslationsFromImports({
 	headers,
 	values,
+	isJobPost = false,
 }: {
 	headers: string[];
 	values: string[];
+	isJobPost?: boolean;
 }): BulkJobTemplateFieldsTranslations {
 	const translations = {};
 	const map = new Map();
@@ -17,7 +19,7 @@ export function generateTranslationsFromImports({
 
 	map.set(translationKeywords[0], 'job_requirements');
 	map.set(translationKeywords[1], 'job_description');
-	map.set(translationKeywords[2], 'job_title');
+	map.set(translationKeywords[2], isJobPost ? 'title' : 'job_title');
 
 	translationKeywords.forEach(translationKeywordItem => {
 		headers

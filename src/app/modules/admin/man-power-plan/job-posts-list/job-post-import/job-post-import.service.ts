@@ -88,6 +88,8 @@ export class JobPostImportService {
 			selectionCriteriaFunctionalArea,
 			selectionCriteriaApplicantLanguage,
 		] = values;
+		const translations = generateTranslationsFromImports({ headers, values, isJobPost: true });
+
 		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
 			['Selection Criteria - Applicant Language ?', 'معايير لغة المتقدم'].includes(col),
 		);
@@ -199,7 +201,7 @@ export class JobPostImportService {
 			visible_to_jobseeker: visibleToJobseeker,
 			stage_template: stageTemplate,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
-			translations: generateTranslationsFromImports({ headers, values }),
+			translations,
 		};
 	}
 

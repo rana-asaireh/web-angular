@@ -268,7 +268,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.languages,
 				);
 			}
-			if (changes.formValue.currentValue.languages) {
+			if (changes.formValue.currentValue.translations) {
 				this.translations = changes.formValue.currentValue.translations;
 			}
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
@@ -352,7 +352,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			const orgStructureLevels = {};
 			changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
 				if (this.selectedOrgStructure) {
-					orgStructureLevels[this.selectedOrgStructure.levels[index]._id] = unit;
+					orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
 				}
 			});
 			const salaryScaleUnits = {};
@@ -378,7 +378,17 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
 				}),
 				recruiters: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => admin._id),
+				job_title:
+					changes.formValue.currentValue.translations[this.selectedLanguage]?.job_title ||
+					changes.formValue.currentValue.translations[this.currentUserLanguage]?.job_title,
+				job_description:
+					changes.formValue.currentValue.translations[this.selectedLanguage]?.job_description ||
+					changes.formValue.currentValue.translations[this.currentUserLanguage]?.job_description,
+				job_requirements:
+					changes.formValue.currentValue.translations[this.selectedLanguage]?.job_requirements ||
+					changes.formValue.currentValue.translations[this.currentUserLanguage]?.job_requirements,
 			});
+
 			this.recruiters = {
 				...this.recruiters,
 				config: {
@@ -396,15 +406,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			const approvers = {};
 			this.selectedOrgStructure?.levels.forEach((level, index) => {
 				this.onOrgStructureLevelUnitSelected(level, true);
-				hiringManagers[level._id] = this.formValue.hiring_managers[index].admins.map(
+				hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
 					(admin: Admin) => admin._id,
 				);
-				approvers[level._id] = this.formValue.approvers[index].admins.map((admin: Admin) => admin._id);
+				approvers[level._id] = this.formValue.approvers[index]?.admins.map((admin: Admin) => admin._id);
 				this.approverInputs[index] = {
 					...this.approverInputs[index],
 					config: {
 						...this.approverInputs[index].config,
-						currentOption: this.formValue.approvers[index].admins.map((admin: Admin) => {
+						currentOption: this.formValue.approvers[index]?.admins.map((admin: Admin) => {
 							return {
 								id: 0,
 								key: admin._id,
@@ -417,7 +427,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					...this.hiringManagerInputs[index],
 					config: {
 						...this.hiringManagerInputs[index].config,
-						currentOption: this.formValue.hiring_managers[index].admins.map((admin: Admin) => {
+						currentOption: this.formValue.hiring_managers[index]?.admins.map((admin: Admin) => {
 							return {
 								id: 0,
 								key: admin._id,
