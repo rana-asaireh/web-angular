@@ -22,7 +22,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
-import { EvaluationResult } from '@shared/models/evaluation.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -43,7 +43,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	evaluator = '';
 	evaluationFilled = false;
 	hasPermission = false;
-	currentEvaluation: EvaluationResult | undefined;
+	currentEvaluation: Evaluation | undefined;
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
@@ -134,7 +134,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	checkIfCurrentUserFilledEvaluation(): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id;
-		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: EvaluationResult) => {
+		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: Evaluation) => {
 			return evaluation?.by?._id === currentUserId;
 		});
 		if (this.currentEvaluation) {
@@ -269,7 +269,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					key: 'evaluation_form',
 					label: 'talent_acquisition.evaluation_form',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					options: this.interview.evaluation.map((evaluation: EvaluationResult) => {
+					options: this.interview.evaluation.map((evaluation: Evaluation) => {
 						return {
 							_id: evaluation._id,
 							option:
@@ -288,7 +288,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			modalReference.result
 				.then((formValue: { evaluation_form: string }) => {
 					const form = this.interview.evaluation.find(
-						(evaluation: EvaluationResult) => evaluation._id === formValue.evaluation_form,
+						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
 					)?.evaluation_form;
 					this.viewEvaluationForm(form);
 				})
@@ -345,7 +345,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		}
 	}
 
-	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: EvaluationResult): boolean {
+	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
 		const evaluerId = evaluation.by._id;
 		return !!interviewers.filter(interviewer => interviewer.interviewer._id === evaluerId).length;
 	}

@@ -11,7 +11,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { EvaluationResult } from '@shared/models/evaluation.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -68,7 +68,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	hasActiveInterview = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
-	evaluationResults: EvaluationResult[] = [];
+	evaluationResults: Evaluation[] = [];
 	unsuccessfulStage: Stage | undefined;
 	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
@@ -903,7 +903,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.activeInterview?.evaluation?.length && this.activeInterview?.interviewers?.length) {
 			return (
 				this.activeInterview?.evaluation.filter(
-					(evaluation: EvaluationResult) =>
+					(evaluation: Evaluation) =>
 						evaluation.submitted &&
 						this.activeInterview?.interviewers.some(
 							interviewer => interviewer.interviewer._id === evaluation.by?._id,

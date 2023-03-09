@@ -3,7 +3,7 @@ import { InterviewApprover, Interviewer, InterviewGETModel } from '@shared/model
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
-import { EvaluationResult } from '@shared/models/evaluation.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Component({
 	selector: 'hyr-evaluation-approvers',
@@ -28,7 +28,7 @@ export class EvaluationApproversComponent implements OnChanges {
 					(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 				) &&
 				this.activeInterview?.evaluation?.filter(
-					(evaluation: EvaluationResult) =>
+					(evaluation: Evaluation) =>
 						evaluation.submitted &&
 						this.isInterviewerSubmittedEvalution(this.activeInterview?.interviewers, evaluation),
 				)?.length >= this.activeInterview?.interviewers?.length
@@ -44,7 +44,7 @@ export class EvaluationApproversComponent implements OnChanges {
 			});
 	}
 
-	isInterviewerSubmittedEvalution(interviewers: Interviewer[] | undefined, evaluation: EvaluationResult): boolean {
+	isInterviewerSubmittedEvalution(interviewers: Interviewer[] | undefined, evaluation: Evaluation): boolean {
 		const evaluerId = evaluation.by._id;
 		return !!interviewers?.find(interviewer => interviewer.interviewer._id === evaluerId);
 	}

@@ -7,7 +7,7 @@ import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
-import { EvaluationResult } from '@shared/models/evaluation.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
@@ -716,7 +716,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getEvaluationResults(interviewId: string): Observable<EvaluationResult[]> {
+	getEvaluationResults(interviewId: string): Observable<Evaluation[]> {
 		return this.http.get(apiPaths.admin.talentAcquisition.evaluationResults.replace('{id}', interviewId)).pipe(
 			map((data: any) => {
 				return data;
