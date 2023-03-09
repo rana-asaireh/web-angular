@@ -63,20 +63,22 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 					if (dropdownId) {
 						if (this.checklist.input_definition.dropdown_values_key === DROPDOWN_VALUES.CITIES) {
 							const countryCityId = dropdownId.split(',');
-							combineLatest([
-								this.listService.getItem(
-									apiPaths.admin.dropdownValues.countries,
-									countryCityId[0],
-									DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								),
-								this.listService.getItem(
-									apiPaths.admin.dropdownValues.cities,
-									countryCityId[1],
-									DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-								),
-							]).subscribe((data: DropdownListItem[]) => {
-								this.checklistValue = data[0]?.job_seeker + ' - ' + data[1]?.job_seeker;
-							});
+							if (countryCityId.length === 2) {
+								combineLatest([
+									this.listService.getItem(
+										apiPaths.admin.dropdownValues.countries,
+										countryCityId[0],
+										DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+									),
+									this.listService.getItem(
+										apiPaths.admin.dropdownValues.cities,
+										countryCityId[1],
+										DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+									),
+								]).subscribe((data: DropdownListItem[]) => {
+									this.checklistValue = data[0]?.job_seeker + ' - ' + data[1]?.job_seeker;
+								});
+							}
 						} else {
 							this.listService
 								.getItem(
@@ -106,8 +108,7 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 			}
 			this.lastAction = lastAction;
 			if (this.checklistResponse.actions.length >= 2) {
-				const beforeLastAction = this.checklistResponse.actions[1];
-				this.beforeLastAction = beforeLastAction;
+				this.beforeLastAction = this.checklistResponse.actions[1];
 			}
 		}
 	}

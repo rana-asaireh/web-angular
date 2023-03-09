@@ -10,34 +10,32 @@
 							{{ processLog.offer.created_at | localizedDate: 'd MMM, y h:mm a' }}
 						</span>
 					</span>
-					<span class="d-flex flex-md-nowrap fs-12"
+					<span class="d-flex flex-nowrap fs-12"
 						>{{ 'talent_acquisition.created_by' | translate }}:
 						{{ processLog.offer.created_by | fullName }}</span
 					>
 				</div>
 			</div>
 			<div class="d-flex flex-wrap justify-content-end col-lg-8 mt-3 mt-lg-0 px-md-0">
-				<div class="d-flex">
-					<hyr-button
-						*ngIf="processLog.offer.offer_file"
-						type="button"
-						classes="btn-primary mt-2 btn-sm mx-1"
-						label="job_seeker.preview_offer"
-						(clicked)="previewFile(processLog.offer.offer_file)"
-					></hyr-button>
-					<hyr-button
-						*ngIf="processLog.offer.routing_doc_file"
-						type="button"
-						classes="btn-primary mt-2 btn-sm mx-1"
-						label="job_seeker.preview_routing_doc"
-						(clicked)="previewFile(processLog.offer.routing_doc_file)"
-					></hyr-button>
-					<hyr-button
-						label="talent_acquisition.offers_history"
-						(clicked)="showOffersHistoryModal()"
-						classes="btn-sm btn-outline-primary mt-2 mx-1"
-					></hyr-button>
-				</div>
+				<hyr-button
+					*ngIf="processLog.offer.offer_file"
+					type="button"
+					classes="btn-primary mt-2 btn-sm mx-1"
+					label="job_seeker.preview_offer"
+					(clicked)="previewFile(processLog.offer.offer_file)"
+				></hyr-button>
+				<hyr-button
+					*ngIf="processLog.offer.routing_doc_file"
+					type="button"
+					classes="btn-primary mt-2 btn-sm mx-1"
+					label="job_seeker.preview_routing_doc"
+					(clicked)="previewFile(processLog.offer.routing_doc_file)"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.offers_history"
+					(clicked)="showOffersHistoryModal()"
+					classes="btn-sm btn-outline-primary mt-2 mx-1"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

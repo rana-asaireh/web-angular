@@ -8,9 +8,8 @@ import { HireOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./submitted-offer-status-card.component.scss'],
 })
 export class SubmittedOfferStatusCardComponent {
+	@Input() activeOffer!: HireOfferModel;
 	document = document;
 
 	constructor(public translateService: TranslateService) {}
-
-	@Input() activeOffer!: HireOfferModel;
 }

@@ -18,14 +18,14 @@ export class ChecklistProcessLogComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		this.assignCheckistValues();
+		this.assignChecklistValues();
 	}
 
-	assignCheckistValues(): void {
+	assignChecklistValues(): void {
 		this.checklistMap = {};
 		this.processLog.checklist.forEach((checklist: ChecklistResponse) => {
 			if (checklist.hospital) {
-				const hospitalObj = (checklist.hospital as any) as DropdownListItem;
+				const hospitalObj = (checklist.hospital as unknown) as DropdownListItem;
 				checklist.hospital =
 					hospitalObj.translations?.[this.currentLanguage]?.job_post || hospitalObj?.job_post || '';
 			}

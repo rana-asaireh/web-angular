@@ -15,11 +15,11 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { EvaluationResult } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
@@ -61,7 +61,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
-	@Input() evaluationResults: EvaluationResult[] | Evaluation[] = [];
+	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;

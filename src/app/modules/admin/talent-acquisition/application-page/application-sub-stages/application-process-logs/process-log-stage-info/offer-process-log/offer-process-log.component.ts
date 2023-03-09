@@ -12,6 +12,7 @@ import { OffersListHistoryComponent } from '../../../application-hiring-process/
 })
 export class OfferProcessLogComponent {
 	@Input() processLog!: ProcessLog;
+
 	constructor(private modalService: NgbModal) {}
 
 	previewFile(fileKey: string): void {

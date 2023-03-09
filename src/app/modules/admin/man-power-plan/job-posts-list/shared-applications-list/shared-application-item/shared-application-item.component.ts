@@ -7,7 +7,7 @@ import { StageAction } from '@shared/models/stages.model';
 import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { Observable } from 'rxjs';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { EvaluationResult } from '@shared/models/evaluation.model';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ElasticResponse } from '@shared/models/elastic.model';

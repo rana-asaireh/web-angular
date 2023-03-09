@@ -7,7 +7,7 @@ import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { EvaluationResult } from '@shared/models/evaluation.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';

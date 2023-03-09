@@ -102,7 +102,7 @@ import { OfferProcessLogComponent } from './application-page/application-sub-sta
 import { ChecklistProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/checklist-process-log/checklist-process-log.component';
 import { ChecklistItemProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/checklist-process-log/checklist-item-process-log/checklist-item-process-log.component';
 import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
-import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
+
 const declarations = [
 	StagesListComponent,
 	ApplicationPageComponent,
@@ -187,7 +187,6 @@ const declarations = [
 	ChecklistProcessLogComponent,
 	ChecklistItemProcessLogComponent,
 	ProfileApprovalProcessLogComponent,
-	AssessmentProcessLogComponent,
 ];
 @NgModule({
 	declarations: [

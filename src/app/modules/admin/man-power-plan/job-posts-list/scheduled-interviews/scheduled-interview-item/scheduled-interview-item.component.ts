@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewApprover, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
@@ -22,6 +22,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
+import { EvaluationResult } from '@shared/models/evaluation.model';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -42,7 +43,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	evaluator = '';
 	evaluationFilled = false;
 	hasPermission = false;
-	currentEvaluation: Evaluation | undefined;
+	currentEvaluation: EvaluationResult | undefined;
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
@@ -133,7 +134,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	checkIfCurrentUserFilledEvaluation(): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id;
-		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: Evaluation) => {
+		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: EvaluationResult) => {
 			return evaluation?.by?._id === currentUserId;
 		});
 		if (this.currentEvaluation) {
@@ -268,7 +269,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					key: 'evaluation_form',
 					label: 'talent_acquisition.evaluation_form',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					options: this.interview.evaluation.map((evaluation: Evaluation) => {
+					options: this.interview.evaluation.map((evaluation: EvaluationResult) => {
 						return {
 							_id: evaluation._id,
 							option:
@@ -287,7 +288,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			modalReference.result
 				.then((formValue: { evaluation_form: string }) => {
 					const form = this.interview.evaluation.find(
-						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
+						(evaluation: EvaluationResult) => evaluation._id === formValue.evaluation_form,
 					)?.evaluation_form;
 					this.viewEvaluationForm(form);
 				})
@@ -344,7 +345,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		}
 	}
 
-	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
+	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: EvaluationResult): boolean {
 		const evaluerId = evaluation.by._id;
 		return !!interviewers.filter(interviewer => interviewer.interviewer._id === evaluerId).length;
 	}

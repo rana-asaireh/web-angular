@@ -122,15 +122,14 @@ export class ApplicationDetailService {
 		active: boolean = true,
 		withDeleted: boolean = false,
 	): Observable<any> {
-		const params: any = {
-			stage: currentStageId,
-			active,
-			with_deleted: withDeleted,
-		};
 		return this.http.get<HiringOfferModel[]>(
 			apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
 			{
-				params,
+				params: {
+					stage: currentStageId,
+					active,
+					with_deleted: withDeleted,
+				},
 			},
 		);
 	}
