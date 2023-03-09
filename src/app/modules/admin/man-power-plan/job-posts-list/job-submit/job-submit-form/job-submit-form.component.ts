@@ -3000,7 +3000,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const startDate = this.form.get('jobStartDate')?.value;
 		const endDate = this.form.get('jobExpiryDate')?.value;
 
-		if (this.checkIfDateIsBiggerThanOtherInOneDay(yearMonthDay(startDate), yearMonthDay(endDate))) {
+		if (
+			this.form?.controls?.convertToBePublicDate &&
+			this.checkIfDateIsBiggerThanOtherInOneDay(yearMonthDay(startDate), yearMonthDay(endDate))
+		) {
 			this.form?.controls?.convertToBePublicDate.patchValue('');
 		}
 
