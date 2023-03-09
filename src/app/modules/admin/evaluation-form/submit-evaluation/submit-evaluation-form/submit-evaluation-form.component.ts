@@ -315,7 +315,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		modal.componentInstance.markingCriteria = this.prepareMarkingCriteriaForPreview(
 			this.formGroup.value.evaluation_marking_criteria,
 		);
-		console.log(this.formGroup.value.evaluation_marking_criteria);
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
 	}
 

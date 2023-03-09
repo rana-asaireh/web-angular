@@ -52,6 +52,7 @@ export class LoginFormComponent implements OnInit {
 	};
 	websiteSettings: any = {};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private authService: AuthService,

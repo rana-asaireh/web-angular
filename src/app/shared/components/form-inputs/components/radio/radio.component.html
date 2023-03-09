@@ -1,18 +1,4 @@
 <div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
-		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
-		</span>
-		<span *ngIf="!input?.config?.translationsPrefix && !input?.config?.hideTopLabel">
-			{{ input?.config?.mainRadioLabel | translate }}
-		</span>
-		<span
-			*ngIf="input?.validation?.required"
-			[ngbTooltip]="'validation.is_required' | translate"
-			class="text-danger fs-13"
-			>*</span
-		>
-	</label>
 	<div class="d-flex flex-wrap custom-radio-container" [ngClass]="input.config?.radioListClasses">
 		<div
 			*ngFor="let radio of input?.config?.values; index as i"

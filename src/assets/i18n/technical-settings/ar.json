@@ -1,7 +1,15 @@
 {
     "technical_settings": {
+        "limited_sessions":"جلسات محدودة",
+        "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
+        "password_life_time":"العمر الافتراضي لكلمة السر",
+        "password_life_time_excepted_users": "المستخدمون المستثنون من كلمة المرور المحدودة",
+        "number_of_passwords":"عدد كلمات السر",
         "can_see_current_process_stage":"يستطيع رؤية المرحلة الحالية",
         "can_update_joining_date": "تفعيل القدرة على تغيير تاريخ الانضمام",
+        "upload_file_complete":"تم تحميل الملف بنجاح",
+        "at_least_one_row" :"على الاقل يجب أن يكون صف واحد في الملف",
+        "import_translation_file" : "تحميل ملف الترجمة",
         "number_of_decimals_digits_for_benefits" : "عدد الخانات العشرية للمزايا",
         "line_score_from_5_points" : "تفعيل خط النتيجة من 5 نقاط",
         "enable_skip_evaluation_question" : "تفعيل القدرة على تخطي سؤال التقييم",
@@ -117,6 +125,13 @@
         "national_id_length":"طول الرقم الوطني",
         "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
         "matching_score_enabled": "تفعيل نتيجة المطابقة",
-        "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة"
+        "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة",
+        "microsoft": {
+            "title": "مايكروسوفت",
+            "enabled": "مفعل",
+            "api_link": "لنك الAPI",
+            "scope": "المجال",
+            "client_id": "رقم العميل"
+        }
     }
 }
