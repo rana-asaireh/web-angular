@@ -1,28 +1,52 @@
-<div class="h-100 light-shadow bg-white">
-	<header class="page-head">
-		<h2 class="fs-20 m-0">
-			{{ 'settings.offer_settings.salary_range' | translate }}
-		</h2>
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-shared-filters
-				class="mr-1"
-				[hideFilter]="true"
-				[showRangeFrom]="true"
-				[showRangeTo]="true"
-			></hyr-shared-filters>
-			<hyr-button label="settings.offer_settings.create_new" (clicked)="openAddRangePopup()"> </hyr-button>
-		</div>
-	</header>
-	<div class="p-3">
+<div>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[withDynamicFilter]="false"
+				[searchSchema]="salaryRangeSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
+	>
+		<ng-template #item>
+			<hyr-button
+				label="settings.offer_settings.add_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				blockOn="sm"
+				(clicked)="openAddRangePopup()"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<hyr-no-results-found
+		[noResultsFound]="noResultsFound"
+		label="settings.offer_settings.no_results_found"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
+
+	<div *ngIf="!loading && salaryRangesList?.docs?.length" class="mt-3 overflow-auto">
 		<hyr-salary-range-table
 			[columns]="columns"
 			[rows]="rows"
 			(edit)="onEdit($event)"
 			(delete)="onDelete($event)"
 		></hyr-salary-range-table>
-		<div *ngIf="noResultsFound" class="text-headings d-flex justify-content-center opacity-2 m-5">
-			{{ 'settings.offer_settings.no_results_found' | translate }}
-		</div>
+
 		<hyr-pagination
 			*ngIf="salaryRangesList && salaryRangesList.totalPages > 1"
 			(valueChange)="changePage($event)"

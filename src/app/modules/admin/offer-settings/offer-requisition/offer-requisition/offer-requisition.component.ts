@@ -139,4 +139,10 @@ export class OfferRequisitionComponent implements OnInit {
 			this.loadData();
 		});
 	}
+
+	viewFixed({ inRange }: { inRange: boolean }): void {
+		this.router.navigate([`/admin/offer-settings/offer-requisition/fixed`], {
+			queryParams: { approvers_first: this.formGroup.controls.approvers_first.value, in_range: inRange },
+		});
+	}
 }

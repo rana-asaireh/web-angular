@@ -1107,7 +1107,8 @@
          "number_of_levels":"Number of Levels",
          "add_units":"Add Units",
          "list_of_levels":"List Of Levels",
-         "name_units":"{{index}} Units"
+         "name_units":"{{index}} Units",
+         "approvers_list":"Approvers List"
     },
     "email_templates": {
         "checklist_item": "Checklist Item",
@@ -1646,6 +1647,7 @@
     "phone_number":"Phone Number",
     "no_organization_structure_assigned":"No organization structure assigned.",
     "no_roles_assigned":"No Roles Assigned.",
-    "role_description":"Role Description"
-
+    "role_description":"Role Description",
+    "create_new_user": "Create New User",
+    "update_user_details": "Update User Details"
 }}

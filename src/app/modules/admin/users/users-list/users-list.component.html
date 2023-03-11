@@ -22,16 +22,15 @@
 		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
-			<div class="d-flex">
-				<hyr-button
-					label="settings.admin.users.create_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					(clicked)="openUserModal()"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
-			</div>
+			<hyr-button
+				label="settings.admin.users.create_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				blockOn="sm"
+				(clicked)="openUserModal()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
@@ -48,7 +47,7 @@
 				(deleteModal)="deleteModal(user)"
 				(openUserModal)="openUserModal(user)"
 				*ngFor="let user of usersList.docs"
-				class="w-100 w-sm-auto p-2"
+				class="w-100 w-xl-auto p-2"
 			>
 			</hyr-users-item>
 		</div>

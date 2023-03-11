@@ -70,14 +70,12 @@
 	fill: var(--primary);
 }
 
-$break-points: (
-	sm: $sm,
-	md: $md,
-	lg: $lg,
-);
-
-.w-btn-auto {
-	width: auto;
+@each $breakPoint, $value in $break-points {
+	.w-#{$breakPoint}-auto {
+		@media (min-width: $value) {
+			width: auto !important;
+		}
+	}
 }
 
 @each $name, $value in $break-points {

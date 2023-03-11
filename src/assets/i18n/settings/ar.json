@@ -1086,7 +1086,8 @@
             "number_of_levels":"عدد المستويات",
             "add_units":"إضافة وحدات",
             "list_of_levels":"قائمة المستويات",
-            "name_units":"وحدات {{index}}"   
+            "name_units":"وحدات {{index}}"   ,
+             "approvers_list":"قائمة المعتمدين"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
@@ -1480,7 +1481,7 @@
             "Webhook" : "رسائل أخطاء الويبهوك",
             "Website" : "رسائل أخطاء الموقع الألكتروني",
             "Zoom" : "رسائل أخطاء زوم",
-            "Tags" : "رسائل أخطاء العلامات",           
+            "Tags" : "رسائل أخطاء العلامات",
             "Assessment builder": "منشئ التقييمات",
             "Candidate search": "بحث المرشح",
             "Data translations": "ترجمة البيانات",
@@ -1609,6 +1610,8 @@
         "phone_number": "رقم الهاتف",
         "no_organization_structure_assigned":"لا يوجد هيكل تنظيمي.",
         "no_roles_assigned":"لا يوجد ادوار.",
-        "role_description":"وصف الدور"
+        "role_description":"وصف الدور",
+        "create_new_user": "انشاء مستخدم جديد",
+        "update_user_details": "تعديل بيانات المستخدم"
 }
 }

@@ -45,11 +45,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
+		placeholder: 'others.select',
 		validation: { required: true },
 	});
 	parent: InputBase<string> = new Dropdown({
 		key: 'parent',
 		label: 'settings.org_structure.unit.parent',
+		placeholder: 'others.select',
 		validation: { required: true },
 		config: {
 			isSearchable: true,
@@ -58,6 +60,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
+		placeholder: 'others.select',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
 			multiple: true,
@@ -67,6 +70,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	approvers: Dropdown<string[]> = new Dropdown({
 		key: 'approvers',
 		label: 'settings.org_structure.unit.approvers',
+		placeholder: 'others.select',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
 			multiple: true,
@@ -140,7 +144,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		return new TextBox({
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			placeholder: 'others.enter',
 			validation: {
 				required: true,
 			},

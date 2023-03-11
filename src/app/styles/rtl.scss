@@ -10,13 +10,10 @@
 		text-align: right !important;
 	}
 
-	$break-points: (
-		sm: $sm,
-		md: $md,
-		lg: $lg,
-		xl: $xl,
-		xxl: $xxl,
-	);
+	.text-right {
+		text-align: left !important;
+	}
+
 	@for $index from 0 to 5 {
 		.pr-#{$index} {
 			padding-left: map-get($spacers, $index) !important;

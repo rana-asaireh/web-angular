@@ -267,6 +267,8 @@
         "language":"لغة",
         "level":"مستوى",
         "role":"دور المستخدم",
-        "organization_structure":"الهيكل التنظيمي للمستخدم"
+        "organization_structure":"الهيكل التنظيمي للمستخدم",
+        "salary_range": "نطاق الراتب"
+
 }
 }
