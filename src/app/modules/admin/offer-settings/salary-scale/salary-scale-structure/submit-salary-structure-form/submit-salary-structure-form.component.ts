@@ -42,6 +42,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			isDisabled: true,
+			hideTopLabel: true,
 		},
 	});
 
