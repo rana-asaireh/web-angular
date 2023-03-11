@@ -770,7 +770,7 @@ export const schema: Schema[] = [
 
 					{
 						key: 'document',
-						label: '',
+						label: 'fields_list.document',
 						value: '',
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						config: {
