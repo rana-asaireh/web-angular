@@ -115,6 +115,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 				classname: 'bg-success text-light',
 			});
 			this.closeModal();
+			this.profileUpdated.emit();
 		});
 	}
 	closeModal(): void {

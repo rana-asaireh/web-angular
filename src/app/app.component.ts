@@ -88,7 +88,7 @@ export class AppComponent implements OnInit {
 
 	loadModalDefaultConfig(): void {
 		this.modalConfig.centered = true;
-		this.ngbModalConfig.backdropClass = 'w-100';
+		this.ngbModalConfig.backdropClass = 'w-100 h-100';
 	}
 
 	loadToolTipConfig(): void {

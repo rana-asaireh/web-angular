@@ -4,9 +4,9 @@
 <div class="d-flex flex-wrap">
 	<div
 		[ngClass]="{
-			'col-md-6 ': !field.children?.length,
+			'col-md-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
 			'd-contents': field.flat_field,
-			'col-12': field.children?.length && !field.flat_field,
+			'col-12': (field.children?.length && !field.flat_field) || field?.schemaConfig?.fullWidth,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
 				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)

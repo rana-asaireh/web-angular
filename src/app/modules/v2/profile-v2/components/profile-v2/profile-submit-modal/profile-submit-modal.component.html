@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitSection()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
-		<div [ngClass]="schema?.fullWidth ? 'col-12' : ''">
+		<div class="mx-n3">
 			<hyr-registration-form-section-form
 				[registrationSection]="schema"
 				[formSections]="[schema]"
