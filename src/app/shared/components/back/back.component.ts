@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
+import { buttonSize } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-back',
@@ -14,6 +15,8 @@ export class BackComponent {
 		id: '',
 		query: '',
 	};
+	currentLang = '';
+	@Input() size: buttonSize = 'btn-md';
 
 	goBack(): void {
 		if (this.url.link) {

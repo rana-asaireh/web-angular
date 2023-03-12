@@ -234,16 +234,3 @@ $types: primary, success, danger, warning, dark, 'gold';
 		display: none;
 	}
 }
-
-$break-points: (
-	sm: $sm,
-	md: $md,
-	lg: $lg,
-);
-@each $name, $value in $break-points {
-	@media (max-width: $value) {
-		.w-#{$name}-100 {
-			width: 100%;
-		}
-	}
-}

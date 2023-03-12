@@ -1083,6 +1083,10 @@
             "edit_salary_range": "تعديل نطاق الرواتب",
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
             "add_new":"أضف جديد",
+            "number_of_levels":"عدد المستويات",
+            "add_units":"إضافة وحدات",
+            "list_of_levels":"قائمة المستويات",
+            "name_units":"وحدات {{index}}"   ,
              "approvers_list":"قائمة المعتمدين"
         },
         "email_templates": {
