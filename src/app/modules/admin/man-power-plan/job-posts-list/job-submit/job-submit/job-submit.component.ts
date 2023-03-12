@@ -36,6 +36,7 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -67,10 +68,12 @@ export class JobSubmitComponent implements OnInit {
 	hiringManagerComment?: string;
 	hideSaveButton = false;
 	isPublish = false;
+	canEditOnPublish = true;
 	jobPost!: JobPostGETModel;
 	selectedLanguage = '';
 	currentUserLanguage = '';
 	translations: FieldsTranslations = {};
+	isDisabled = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -94,6 +97,14 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.isPublish = !!this.activatedRoute?.snapshot?.queryParams?.publish;
+		this.isDisabled =
+			this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.websiteSettings?.edit_job_on_request &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+			(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish);
+
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
@@ -108,7 +119,8 @@ export class JobSubmitComponent implements OnInit {
 			}
 		});
 		this.loadData();
-		this.selectedLanguage = this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.selectedLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadData(): void {
@@ -163,6 +175,10 @@ export class JobSubmitComponent implements OnInit {
 				});
 			}
 		});
+	}
+
+	canEditOnPublishChanged($event: boolean): void {
+		this.canEditOnPublish = $event;
 	}
 
 	checkForCommentAndSubmitJobForm(): void {
@@ -579,6 +595,10 @@ export class JobSubmitComponent implements OnInit {
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();
+		this.formInitialValue = {
+			...this.form.getRawValue(),
+			...this.translations[language],
+		};
 	}
 
 	templateChanged(template: JobTemplate): void {
