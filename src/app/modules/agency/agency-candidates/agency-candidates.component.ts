@@ -1,7 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { USER_TYPES } from '@shared/constants/users';
 import { AgencyCandidates } from '@shared/models/applicant';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { AgencyService } from '../services/agency.service';
 
 @Component({
@@ -11,6 +14,7 @@ import { AgencyService } from '../services/agency.service';
 })
 export class AgencyCandidatesComponent implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
+	isAgencyUser = false;
 	params = { page: 1 };
 	agencyCandidates!: AgencyCandidates;
 
@@ -18,9 +22,11 @@ export class AgencyCandidatesComponent implements OnInit {
 		private agencyService: AgencyService,
 		public activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.isAgencyUser = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
 		if (!this.jobInfo) {
 			this.jobInfo = this.agencyService.getParams(this.activatedRoute?.snapshot?.params);
 		}
@@ -43,5 +49,19 @@ export class AgencyCandidatesComponent implements OnInit {
 		this.params.page = event;
 		scrollTo();
 		this.paginationService.updateURL();
+	}
+
+	reset(): void {
+		this.params = { page: 1 };
+		this.loadCandidates();
+	}
+
+	changeQuery(event: any): void {
+		if (!event?.event?.id && !event.event.date) {
+			delete this.params[event.input.key];
+		} else {
+			this.params = { ...this.params, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
+		}
+		this.loadCandidates();
 	}
 }

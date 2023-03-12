@@ -15,7 +15,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	BULK_CANDIDATE_UPLOAD_SHEET_NAME,
+	BULK_UPLOAD_SHEET_NAME,
+	SUPPRESS_ERRORS_FLAG,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Params } from '@angular/router';
 import { AgencyCandidate, AgencyCandidates } from '@shared/models/applicant';
@@ -56,6 +61,20 @@ export class AgencyService {
 		availability: 'Availability',
 		visa_status: 'Visa Status',
 		visa_expiry_date: 'Visa Expiry Date / Optional',
+		job_post: 'Job Post',
+	};
+	agencyNewFlowFieldsMap: any = {
+		first_name: 'First Name',
+		last_name: 'Last Name',
+		email: 'Email',
+		mobile_number: 'Mobile Number',
+		job_title: 'Job Title',
+		gender: 'Gender',
+		cv_link: 'Cv',
+		date_of_birth: 'Date of Birth',
+		nationality: 'Nationality',
+		highest_education: 'Highest Education',
+		years_of_experience: 'Years of Experience',
 		job_post: 'Job Post',
 	};
 
@@ -210,21 +229,27 @@ export class AgencyService {
 		);
 	}
 
-	getBulkCvTemplate(): Observable<any> {
-		return this.http.get(apiPaths.agency.bulkCvsTemplate).pipe(
-			map((data: any) => {
-				return data;
-			}),
+	getBulkCvTemplate(agencyNewFlow = false): Observable<any> {
+		return this.http
+			.get(!agencyNewFlow ? apiPaths.agency.bulkCvsTemplate : apiPaths.agency.bulkCandidateTemplate)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	validateBulkCvs(agencyNewFlow = false, cvs: any): Observable<any> {
+		return this.http.patch(
+			!agencyNewFlow ? apiPaths.agency.validateBulkCvs : apiPaths.agency.validateBulkCandidate,
+			cvs,
+			{
+				params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
+			},
 		);
 	}
 
-	validateBulkCvs(cvs: any): Observable<any> {
-		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs, {
-			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
-		});
-	}
-
-	validateCvsFile(file: File, jobPostId: string): Observable<boolean> {
+	validateCvsFile(agencyNewFlow = false, file: File, jobPostId: string): Observable<boolean> {
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
@@ -234,15 +259,18 @@ export class AgencyService {
 			if (buffer) {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
+					const sheet = workbook.getWorksheet(
+						!agencyNewFlow ? BULK_UPLOAD_SHEET_NAME : BULK_CANDIDATE_UPLOAD_SHEET_NAME,
+					);
 					const firstRow = sheet.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							rows.push(this.parseRow(firstRow, row, jobPostId));
+							rows.push(this.parseRow(agencyNewFlow, firstRow, row, jobPostId));
 						}
 					});
+					console.log(rows);
 					if (rows.length) {
-						this.validateBulkCvs(rows).subscribe(
+						this.validateBulkCvs(agencyNewFlow, rows).subscribe(
 							() => {
 								subject.next(false);
 								this.toastService.show(
@@ -264,9 +292,9 @@ export class AgencyService {
 		return subject.asObservable();
 	}
 
-	parseRow(firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
+	parseRow(agencyNewFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		const newRow = {};
-		Object.keys(this.fieldsMap).map(key => {
+		Object.keys(!agencyNewFlow ? this.fieldsMap : this.agencyNewFlowFieldsMap).map(key => {
 			const text = this.getCellValue(firstRow, row, key)?.text || undefined;
 			newRow[key] = text;
 			if (key === 'job_post') {
@@ -361,8 +389,19 @@ export class AgencyService {
 		return this.http.delete<AgencyCandidates>(apiPaths.agency.deleteCandidate.replace('{id}', candidateId));
 	}
 
-	getAgencyCandidates(jobId: string, params: object): Observable<AgencyCandidates> {
-		return this.http.get<AgencyCandidates>(apiPaths.agency.getAgencyCandidates.replace('{id}', jobId), params);
+	getAgencyCandidates(jobId: string, params: any): Observable<AgencyCandidates> {
+		return this.http.get<AgencyCandidates>(apiPaths.agency.getAgencyCandidates.replace('{id}', jobId), { params });
+	}
+
+	convertAgencyCandidate(candidateId: string, body: CandidateData): Observable<AgencyCandidate> {
+		return this.http.put<AgencyCandidate>(
+			apiPaths.agency.convertAgencyCandidate.replace('{id}', candidateId),
+			body,
+		);
+	}
+
+	getAgencyCandidate(candidateId: string): Observable<AgencyCandidate> {
+		return this.http.get<AgencyCandidate>(apiPaths.agency.getAgencyCandidate.replace('{id}', candidateId));
 	}
 
 	getParams(params: Params): { jobId: string; jobTitle: string } | undefined {

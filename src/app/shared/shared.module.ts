@@ -109,6 +109,7 @@ import { AgencyCandidateInfoComponent } from '../modules/agency/agency-candidate
 import { AgencyCandidatesListItemComponent } from '../modules/agency/agency-candidates-list/agency-candidates-list-item/agency-candidates-list-item.component';
 import { AgencyCandidatesComponent } from '../modules/agency/agency-candidates/agency-candidates.component';
 import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-buttons/agency-shared-buttons.component';
+import { AgencyCandidatesFilterComponent } from '../modules/agency/agency-candidates-filter/agency-candidates-filter.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -203,6 +204,7 @@ const components = [
 	AgencyCandidatesListItemComponent,
 	AgencySharedButtonsComponent,
 	AgencyCandidateModalComponent,
+	AgencyCandidatesFilterComponent,
 ];
 
 @NgModule({

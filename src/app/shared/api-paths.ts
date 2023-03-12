@@ -728,7 +728,10 @@ export const apiPaths = {
 		deleteCandidate: `${environment.apiPath}/agencies/remove-agency-candidate/{id}`,
 		getAgencyCandidates: `${environment.apiPath}/agencies/agency-candidates/{id}`,
 		convertAgencyCandidate: `${environment.apiPath}/agencies/convert-agency-candidate/{id}`,
+		getAgencyCandidate: `${environment.apiPath}/agencies/candidate/{id}`,
+		bulkCandidateTemplate: `${environment.apiPath}/agencies/bulk-candidate-template`,
 		agencyCandidateAction: `${environment.apiPath}/agencies/agency-candidate-action/{action}/{id}`,
+		validateBulkCandidate: `${environment.apiPath}/agencies/bulk-candidate-upload`,
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,

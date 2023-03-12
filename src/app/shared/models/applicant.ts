@@ -107,6 +107,9 @@ export interface AgencyCandidate extends JobSeeker {
 	uploaded_by_agency?: UploadedByAgency;
 	sequential_id?: number;
 	recruiter_response?: RecruiterResponse;
+	cv_link?: string;
+	field_of_study?: string;
+	job_post?: string;
 }
 
 export interface RecruiterResponse {

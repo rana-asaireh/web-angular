@@ -1,5 +1,11 @@
 {
     "talent_acquisition": {
+        "agency" : "الوكالة",
+        "uploaded_by_agency" : "تم الرفع من قبل الوكالة",
+        "accept_candidate_header" :"قبول المرشح",
+        "accept_candidate_body" :"هل أنت متأكد أنك تريد قبول المرشح ؟",
+        "candidate_accepted_successfully" : "تم قبول المرشح بنجاح",
+        "reject_candidate_header": "رفض المرشح",
         "current_status" : "الحالة الحالية",
         "delete_candidate_header" : "حذف المرشح",
         "delete_candidate_body" : "هل أنت متأكد أنك تريد حذق المرشح ؟",

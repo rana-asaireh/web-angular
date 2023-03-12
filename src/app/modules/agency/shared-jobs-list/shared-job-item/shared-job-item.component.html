@@ -48,7 +48,7 @@
 				[form]="formGroup"
 				[input]="bulkCvs"
 				class="d-flex w-100"
-				(fileUpdated)="agenciesService.validateCvsFile($event, sharedJob.job_post._id)"
+				(fileUpdated)="agenciesService.validateCvsFile(this.agencyNewFlow, $event, sharedJob.job_post._id)"
 			></hyr-form-input>
 		</div>
 	</div>

@@ -1,11 +1,23 @@
+<div class="col-md-12 mb-2">
+	<hyr-agency-candidates-filter
+		*ngIf="!isAgencyUser"
+		(resetFilter)="reset()"
+		(queryChanges)="changeQuery($event)"
+	></hyr-agency-candidates-filter>
+</div>
 <div class="col-md-12">
-	<hyr-agency-shared-buttons [jobId]="jobInfo?.jobId"></hyr-agency-shared-buttons>
-	<div *ngIf="agencyCandidates">
-		<hyr-agency-candidates-list-item [user]="agencyCandidate" *ngFor="let agencyCandidate of agencyCandidates.docs">
+	<hyr-agency-shared-buttons *ngIf="isAgencyUser" [jobId]="jobInfo?.jobId"></hyr-agency-shared-buttons>
+	<div *ngIf="agencyCandidates && agencyCandidates.docs?.length">
+		<hyr-agency-candidates-list-item
+			[user]="agencyCandidate"
+			[isAgencyUser]="isAgencyUser"
+			*ngFor="let agencyCandidate of agencyCandidates.docs"
+			(refreshApplicants)="loadCandidates()"
+		>
 		</hyr-agency-candidates-list-item>
 	</div>
 	<hyr-no-results-found
-		[noResultsFound]="!agencyCandidates || !agencyCandidates.docs.length"
+		[noResultsFound]="!agencyCandidates || !agencyCandidates.docs?.length"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination

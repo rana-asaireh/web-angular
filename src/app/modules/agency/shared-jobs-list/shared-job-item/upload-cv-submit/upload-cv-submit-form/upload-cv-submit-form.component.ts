@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -30,7 +30,7 @@ import {
 	templateUrl: './upload-cv-submit-form.component.html',
 	styleUrls: ['./upload-cv-submit-form.component.scss'],
 })
-export class UploadCvSubmitFormComponent implements OnInit {
+export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
@@ -38,6 +38,8 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() emailDisabled = false;
+	@Input() isEmailRequired: boolean | undefined;
+	@Input() currentOptions = {};
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -73,6 +75,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			key: 'date_of_birth',
 			label: 'agency.date_of_birth',
 			validation: { required: false },
+			config: {
+				hideField: true,
+			},
 		}),
 		new Dropdown({
 			key: 'gender',
@@ -111,6 +116,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			config: {
 				isSearchable: true,
 				currentOption: {},
+				hideField: true,
 			},
 			options: [],
 			validation: { required: false },
@@ -121,6 +127,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			config: {
 				isSearchable: true,
 				currentOption: {},
+				hideField: true,
 			},
 			options: [],
 			validation: { required: false },
@@ -131,6 +138,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			config: {
 				isSearchable: true,
 				currentOption: {},
+				hideField: true,
 			},
 			options: [],
 			validation: { required: false },
@@ -146,17 +154,20 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			type: 'number',
 			label: 'agency.current_salary',
 			validation: { required: false, min: 0, max: 10000000 },
+			config: { hideField: true },
 		}),
 		new TextBox({
 			key: 'expected_monthly_salary',
 			type: 'number',
 			label: 'agency.expected_salary',
 			validation: { required: false, min: 0, max: 10000000 },
+			config: { hideField: true },
 		}),
 		new Datepicker({
 			key: 'availability',
 			label: 'agency.availability',
 			validation: { required: false },
+			config: { hideField: true },
 		}),
 		new PhoneInput({
 			key: 'mobile_number',
@@ -171,6 +182,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			config: {
 				isSearchable: true,
 				currentOption: {},
+				hideField: true,
 			},
 			options: [],
 			validation: { required: false },
@@ -178,7 +190,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Datepicker({
 			key: 'visa_expiry_date',
 			label: 'agency.visa_expiry_date_if_any',
-			config: { defaultEmpty: true },
+			config: { defaultEmpty: true, hideField: true },
 		}),
 	];
 	fileUploadInputs: FileUpload[] = [
@@ -196,6 +208,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
 				showPreviewContainer: true,
+				hideField: true,
 			},
 		}),
 		new FileUpload({
@@ -239,6 +252,33 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadGenders(1);
 	}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (typeof changes.isEmailRequired?.currentValue === 'boolean') {
+			const emailSchema = this.schemas?.find(schema => {
+				return schema.key === 'email';
+			});
+			if (emailSchema) {
+				emailSchema.validation = { ...emailSchema?.validation, required: this.isEmailRequired };
+			}
+		}
+		if (changes.currentOptions?.currentValue) {
+			this.schemas.forEach(schema => {
+				if (schema.config?.currentOption) {
+					schema.config.currentOption = this.currentOptions[schema.key];
+					schema = { ...schema };
+				}
+			});
+
+			this.form.patchValue(this.formValue);
+			this.fileUploadInputs.forEach(fileUploadInput => {
+				if (fileUploadInput.key === 'cv' && this.formValue) {
+					fileUploadInput.value = this.formValue.cv;
+					fileUploadInput = { ...fileUploadInput };
+				}
+			});
+		}
+	}
+
 	convertHiddenFieldsIntoOptional(): void {
 		this.schemas.forEach((schema: InputBase<string>, index: number) => {
 			if (this.websiteSettingsService.isHiddenField(schema.key)) {
@@ -248,14 +288,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				};
 			}
 		});
-		if (this.websiteSettings.apply_new_agency_work_flow && this.isAgency) {
-			const emailSchema = this.schemas?.find(schema => {
-				return schema.key === 'email';
-			});
-			if (emailSchema) {
-				emailSchema.validation = { ...emailSchema?.validation, required: false };
-			}
-		}
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {

@@ -58,6 +58,7 @@ export interface CandidateData {
 	sector_experience: string;
 	gender: string;
 	job_post?: string;
+	cv_link?: string;
 }
 
 export interface AgencyModel extends PaginatedResponse {

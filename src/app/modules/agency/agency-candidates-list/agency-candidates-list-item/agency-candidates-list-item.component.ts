@@ -5,7 +5,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { USER_TYPES } from '@shared/constants/users';
 import { AgencyCandidate } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -20,13 +19,14 @@ import { AgencyService } from '../../services/agency.service';
 export class AgencyCandidatesListItemComponent implements OnInit {
 	@Input() user!: AgencyCandidate;
 	@Output() refreshApplicants = new EventEmitter();
-	isAgencyUser!: boolean;
+	@Input() isAgencyUser!: boolean;
 	reason: DynamicInput = {
 		key: 'reject_reason',
 		label: 'talent_acquisition.reject_reason',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
 			exists: true,
+			min: 8,
 		},
 	};
 	constructor(
@@ -38,9 +38,7 @@ export class AgencyCandidatesListItemComponent implements OnInit {
 		private toastService: ToastService,
 	) {}
 
-	ngOnInit(): void {
-		this.isAgencyUser = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
-	}
+	ngOnInit(): void {}
 
 	deleteCandidate(): void {
 		const modalReference = this.modalService.open(ModalComponent);
@@ -105,7 +103,7 @@ export class AgencyCandidatesListItemComponent implements OnInit {
 		modalReference.componentInstance.inputs = [this.reason];
 		modalReference.result.then(
 			(data: { reject_reason: string }) => {
-				this.agencyService.agencyCandidateAction(this.user._id, true, data.reject_reason).subscribe(() => {
+				this.agencyService.agencyCandidateAction(this.user._id, false, data.reject_reason).subscribe(() => {
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.candidate_rejected_successfully'),
 						{
