@@ -7,14 +7,14 @@
 		<hyr-profile-general-info
 			[profile]="profile"
 			[applicantObject]="applicantObject"
-			(profileUpdated)="loadProfileData()"
+			(profileUpdated)="profileUpdated()"
 			[canEdit]="canEdit"
 			[canShowInternalDatabaseSection]="canShowInternalDatabaseSection"
 		></hyr-profile-general-info>
 	</div>
 	<div class="col-12 col-md-7 col-xl-9">
 		<hyr-profile-schema-builder
-			[fields]="profile"
+			[fields]="clonedApiResponse"
 			[schemas]="schema"
 			[schemaUtils]="schemaUtils"
 			[customSection]="customSections"

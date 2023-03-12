@@ -26,13 +26,13 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		dataSource: { [key: string]: any };
 		pipe: { [key: string]: any };
 		actions: { [key: string]: any };
+		changeApiValue: { [key: string]: any };
 	};
 	@Input() allFieldsArray: DynamicInput[] = [];
 	@Input() activeSectionIndex?: number = undefined;
 	@Output() editModalClicked = new EventEmitter();
 	@Output() actionClicked = new EventEmitter();
 	Array = Array;
-
 	constructor(public modalService: NgbModal, private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnChanges(): void {
@@ -58,6 +58,15 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			return this.fields?.[section];
 		}
 		return null;
+	}
+
+	setFieldValue(key: string, newValue: unknown, section?: string): void {
+		const value = this.fields?.[key];
+		if (!value && section && this.fields?.[section]) {
+			this.fields[section] = newValue;
+		} else {
+			this.fields[key] = newValue;
+		}
 	}
 
 	openModal(schema: Schema, index: number): void {
@@ -139,6 +148,15 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 						if (field.children?.length) {
 							field.children = this.checkIfFieldShouldBeRemoved(childField, field.children);
 						}
+						if (this.schemaUtils.changeApiValue?.[childField.key]) {
+							this.setFieldValue(
+								childField.key,
+								this.schemaUtils.changeApiValue?.[childField.key]?.(
+									this.findFieldValue(childField.key, schema?.section),
+								),
+								schema?.section,
+							);
+						}
 					});
 				} else {
 					if (field && field.dataSource) {
@@ -146,6 +164,15 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 					}
 					this.addDependencies(field);
 					schema.fields = this.checkIfFieldShouldBeRemoved(field, schema.fields);
+					if (this.schemaUtils.changeApiValue?.[field.key]) {
+						this.setFieldValue(
+							field.key,
+							this.schemaUtils.changeApiValue?.[field.key]?.(
+								this.findFieldValue(field.key, schema?.section),
+							),
+							schema?.section,
+						);
+					}
 				}
 			});
 		});

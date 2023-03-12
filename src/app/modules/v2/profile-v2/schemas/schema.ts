@@ -591,6 +591,9 @@ export const schema: Schema[] = [
 				label: 'job_seeker.summary',
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
 				formatterKey: 'text',
+				schemaConfig: {
+					fullWidth: true,
+				},
 			},
 		],
 		fullWidth: true,
@@ -767,7 +770,7 @@ export const schema: Schema[] = [
 
 					{
 						key: 'document',
-						label: '',
+						label: 'fields_list.document',
 						value: '',
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						config: {
@@ -821,6 +824,9 @@ export const schema: Schema[] = [
 				},
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				formatterKey: 'text',
+				schemaConfig: {
+					fullWidth: true,
+				},
 			},
 		],
 		apiCallKey: 'tags',

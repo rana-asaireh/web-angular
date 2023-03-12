@@ -163,4 +163,5 @@ export interface SchemaConfig {
 	max?: number;
 	scrollToEndEnabled?: boolean;
 	currentPage?: number;
+	fullWidth?: boolean;
 }
