@@ -18,7 +18,7 @@ export class CreateTranslateLoader {
 	}
 }
 
-function moduleHttpLoaderFactory(http: HttpClient) {
+function moduleHttpLoaderFactory(http: HttpClient): any {
 	const baseTranslateUrl = window.location.origin + '/assets/i18n';
 	const pathTemplate = `{baseTranslateUrl}/{moduleName}/{language}`;
 	const options: IModuleTranslationOptions = {
@@ -53,6 +53,7 @@ function moduleHttpLoaderFactory(http: HttpClient) {
 			{ baseTranslateUrl, moduleName: 'user-settings', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'landing-page', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'assessment-builder', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'audit-log', pathTemplate },
 		],
 	};
 	return new ModuleTranslateLoader(http, options);

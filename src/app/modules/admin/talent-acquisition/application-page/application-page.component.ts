@@ -14,6 +14,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -54,6 +55,7 @@ export class ApplicationPageComponent implements OnInit {
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
+	agencyBackLink: { link: string } = { link: '' };
 
 	constructor(
 		private route: ActivatedRoute,
@@ -62,6 +64,7 @@ export class ApplicationPageComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		private paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -75,6 +78,17 @@ export class ApplicationPageComponent implements OnInit {
 			}
 		});
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+
+		// for agency back button url
+		if (this.isAgency) {
+			this.agencyBackLink = {
+				link:
+					'/agency/agency-details/' +
+					this.currentUserService.getUserData()?.user?._id +
+					'/shared-applications?page=' +
+					(this.paginationService.getSelectedPage() || 1),
+			};
+		}
 	}
 
 	loadProfile(id: string): void {
@@ -110,21 +124,19 @@ export class ApplicationPageComponent implements OnInit {
 				if (cuurentStageClone) {
 					currentStageOrder = cuurentStageClone.order;
 				}
-				if (currentStageOrder !== STAGE_ORDER.JUNK) {
-					this.stages = data.stages_clone.map((stage: Stage) => {
-						if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {
-							if (
-								currentStageOrder >= stage.order &&
-								this.application.stages?.find(appStage => appStage.stage._id === stage._id)
-							) {
-								stage.clickable = true;
-							}
-						} else if (currentStageOrder >= stage.order) {
+				this.stages = data.stages_clone.map((stage: Stage) => {
+					if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {
+						if (
+							currentStageOrder >= stage.order &&
+							this.application.stages?.find(appStage => appStage.stage._id === stage._id)
+						) {
 							stage.clickable = true;
 						}
-						return stage;
-					});
-				}
+					} else if (currentStageOrder >= stage.order) {
+						stage.clickable = true;
+					}
+					return stage;
+				});
 			}
 			this.getHiringMgrString();
 			this.getRecruiterString();
@@ -157,7 +169,15 @@ export class ApplicationPageComponent implements OnInit {
 		}
 	}
 
-	addTags(event: any): void {
+	addTags(event: { tags: (string | { label: string })[] }): void {
+		if (event.tags.length) {
+			event.tags = event.tags.map(tag => {
+				if (typeof tag === 'string') {
+					return { label: tag };
+				}
+				return tag;
+			});
+		}
 		const tags = this.tagsService.concatenateTags(event, this.profile);
 		this.submitTags(tags, this.profile._id);
 	}

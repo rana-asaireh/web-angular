@@ -1,5 +1,10 @@
 {
     "man_power_plan": {
+        "update": "Update",
+        "nominee_updated": "Nominee updated",
+        "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
+        "no_of_openings": "No of openings",
+        "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",
         "criteriaFunctionArea": "Criteria Function Area",
         "applications": "Applications",
@@ -87,8 +92,11 @@
         "request_job": "Request Job",
         "details": "Details",
         "date_created": "Date Created",
+        "created_by" : "Created By",
         "date_requested": "Date Requested",
         "date_published": "Date Published",
+        "published_by" :"Published by",
+        "closed_by" :"Closed by",
         "date_closed": "Date Closed",
         "approver": "Approver",
         "current_requisition_status": "Current Requisition Status",
@@ -310,6 +318,7 @@
         "save_and_publish_job": "Save and publish job",
         "job_post_published_successfully": "Job post was published successfully!",
         "contract_type":"Contract Type",
-        "stage_template": "Stage Template"
+        "stage_template": "Stage Template",
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
     }
 }

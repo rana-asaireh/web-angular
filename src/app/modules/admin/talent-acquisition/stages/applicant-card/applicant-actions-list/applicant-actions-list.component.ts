@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -36,7 +36,7 @@ import { InterviewService } from '../../../services/interview.service';
 	templateUrl: './applicant-actions-list.component.html',
 	styleUrls: ['./applicant-actions-list.component.scss'],
 })
-export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
+export class ApplicantActionsListComponent implements AfterViewInit {
 	constructor(
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
@@ -87,7 +87,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	folderList: any = {};
 	candidateRating!: Rating[];
 	isLoading = false;
-	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
@@ -616,8 +615,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			fileKey = this.applicantData.job_seeker_cv;
 		}
 
-		const fullNamePipe = new FullNamePipe();
-		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
@@ -625,11 +622,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 			return;
 		}
-		const fileExtension = fileKey.split('.');
-		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
-			fileName + '.' + fileExtension[fileExtension.length - 1],
-		);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {

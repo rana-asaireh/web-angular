@@ -349,6 +349,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/contract-types',
 										hasPermission: websiteSettings.enable_contract_type,
 									},
+									{
+										title: 'settings.dropdown_values.contract_periods',
+										link: '/admin/dropdown-values/job-post/contract-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -594,6 +599,11 @@ export class LeftNavService {
 						link: '/admin/assessment-builder',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
 					},
+					{
+						title: 'audit_log.audit_log',
+						link: '/admin/audit-log',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
+					},
 				],
 			},
 			{
@@ -656,6 +666,16 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
 				],
+			},
+			{
+				section: 'languages',
+				title: 'technical_settings.languages',
+				id: '16',
+				icon: '<span class="material-icons-outlined">language</span>',
+				children: [],
+				link: '/system-admin/languages',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 		];
 	}

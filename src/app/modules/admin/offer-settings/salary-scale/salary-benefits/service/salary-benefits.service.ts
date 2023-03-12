@@ -23,7 +23,7 @@ export class SalaryBenefitsService {
 	 */
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, page?: number): Observable<JobBenefit> {
 		return this.http
-			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=createdAt:-1`)
+			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=created_at:-1`)
 			.pipe(
 				map((data: any) => {
 					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();

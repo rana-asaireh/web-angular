@@ -13,7 +13,7 @@
 			<div class="d-flex flex-column align-items-start flex-wrap mb-3 border-bottom-1 col-12 col-md-5 pl-0">
 				<hyr-applicant-main-info
 					[jobSeekerData]="sharedOffer.job_seeker"
-					[applicationDate]="sharedOffer.job_application.createdAt"
+					[applicationDate]="sharedOffer.job_application.created_at"
 				></hyr-applicant-main-info>
 			</div>
 			<div class="grey-border pl-4 col-12 col-md-3">
@@ -41,7 +41,7 @@
 				<div class="d-flex flex-md-column py-2 pt-md-0">
 					<span class="text-headings">{{ 'talent_acquisition.generated_offer_date' | translate }}</span>
 					<span class="ml-2 ml-md-0">{{
-						sharedOffer.createdAt | localizedDate: 'd MMM, y  h:mm:ss a '
+						sharedOffer.created_at | localizedDate: 'd MMM, y  h:mm:ss a '
 					}}</span>
 				</div>
 				<hyr-button

@@ -95,7 +95,8 @@
 			[nominatedCandidate]="nominatedCandidate"
 			[jobPostId]="jobPost._id"
 			[websiteSettings]="websiteSettings"
-			(nominatedCandidateUpdate)="reloadJobPost.emit()"
+			(nominatedCandidateUpdated)="loadJobPost()"
+			(nominatedCandidateInvited)="loadJobPost()"
 		></hyr-nominated-candidate-item>
 	</div>
 	<div class="d-md-flex p-3 mx-n1">
@@ -106,12 +107,13 @@
 			<div class="text-body f-14">{{ 'man_power_plan.no_of_views' | translate }}</div>
 		</div>
 		<div
-			class="border border-primary mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center {{
-				canSeeApplications ? 'cursor-pointer' : ''
-			}} rounded w-100"
+			[ngClass]="{ 'cursor-pointer border-primary': canSeeApplications }"
+			class="border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
 			[routerLink]="canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []"
 		>
-			<div class="text-primary font-weight-bold fs-20">{{ jobPost.applicants_count }}</div>
+			<div [ngClass]="{ 'text-primary': canSeeApplications }" class="font-weight-bold fs-20">
+				{{ jobPost.applicants_count }}
+			</div>
 			<div class="text-body fs-14">{{ 'man_power_plan.no_of_applications' | translate }}</div>
 		</div>
 		<div

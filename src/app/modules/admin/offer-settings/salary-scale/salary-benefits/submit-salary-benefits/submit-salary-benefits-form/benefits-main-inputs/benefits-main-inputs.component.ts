@@ -246,6 +246,10 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			});
 	}
 
+	dropDownChanged(event: any): void {
+		event.input.value = event?.id;
+	}
+
 	getNationalitiesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
@@ -317,6 +321,5 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	countryCleared(): void {
 		this.mainInfo.controls.city.patchValue([]);
 		this.city.options = [];
-		this.getCountriesList();
 	}
 }

@@ -266,7 +266,8 @@ export class GeneralInformationFormComponent implements OnInit {
 					}
 				}
 				if (item.name === 'cvs') {
-					data[cvKey] = item.value.find((cv: any) => cv.default === true)?.file;
+					data[cvKey] =
+						item.value?.find((cv: any) => cv.default === true)?.file || item.value?.slice(-1)[0]?.file;
 				}
 				if (item.name === 'profile_picture') {
 					data[profilePictureKey] = item.value;

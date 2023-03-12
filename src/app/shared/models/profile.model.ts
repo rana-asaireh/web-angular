@@ -90,8 +90,8 @@ export interface HighestEducation {
 	job_seeker: string;
 	__v: number;
 	key?: string;
-	createdAt?: Date;
-	updatedAt?: Date;
+	created_at?: Date;
+	updated_at?: Date;
 }
 export interface JobType extends DropdownListItem {
 	order: number;
@@ -152,8 +152,7 @@ export interface Profile {
 	summary: string;
 	ratings: Rating[];
 	total_rating?: number;
-	createdAt: Date;
-	updatedAt: Date;
+	updated_at: Date;
 	internal_database_fields?: InternalDatabaseFields;
 	middle_name?: string;
 	address1?: string;

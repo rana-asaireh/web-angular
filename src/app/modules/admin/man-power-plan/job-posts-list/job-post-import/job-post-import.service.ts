@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ExcelOrgStructureAdminsUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import * as Excel from 'exceljs';
 
@@ -17,7 +18,7 @@ export class JobPostImportService {
 			if (typeof cell.value === 'object') {
 				let value: any = cell.value;
 				value = value?.richText?.map((item: any) => item.text)?.join(',') || value?.toString();
-				values.push(value);
+				values.push(value || '');
 			} else {
 				values.push(cell?.value?.toString() || '');
 			}
@@ -30,9 +31,7 @@ export class JobPostImportService {
 		// remove units hearders, + 1 for first heard for counts
 		headers.splice(orgStructureColIndex + 1, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
-		const orgUnits = values
-			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
-			.filter(item => item);
+		const orgUnitsData = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		const benefitColIndex = headers.findIndex(col => ['Benefits', 'الفوائد'].includes(col));
 		// salary scale Structure
 		const startDateColIndex = headers.findIndex(col => ['Start date', 'تاريخ بدء الوظيفة '].includes(col));
@@ -46,8 +45,6 @@ export class JobPostImportService {
 			orgStructure,
 			// here will show orgUnits...
 			recruiters,
-			approvers,
-			hiringManagers,
 			budgeted,
 			numberOfVacancies,
 			jobType,
@@ -86,6 +83,8 @@ export class JobPostImportService {
 			selectionCriteriaApplicantNationality,
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
+			selectionCriteriaSector,
+			selectionCriteriaFunctionalArea,
 			selectionCriteriaApplicantLanguage,
 		] = values;
 		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
@@ -94,14 +93,15 @@ export class JobPostImportService {
 		let stageTemplate!: string;
 		let extraValues!: string[];
 		if (websiteSettings.stage_templates_enabled) {
-			stageTemplate = values[selectionCriteriaApplicantLanguageIndex + 1];
-			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 2, values.length);
-		} else {
+			stageTemplate = values[selectionCriteriaApplicantLanguageIndex];
 			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 1, values.length);
+		} else {
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex, values.length);
 		}
 
-		const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
-		const formatedHiring = hiringManagers && this.getUnitsAdmin(orgUnits, hiringManagers);
+		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
+			orgUnitsData,
+		);
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -122,15 +122,15 @@ export class JobPostImportService {
 			basic_details: {
 				title,
 				org_structure: orgStructure,
-				org_structure_units: orgUnits,
+				org_structure_units: orgStructureUnits,
 				recruiters: recruiters
 					? recruiters
 							?.split(',')
 							?.map((recruiter: string) => recruiter?.trim())
 							?.filter(item => item)
 					: undefined,
-				approvers: formatedApprovers || undefined,
-				hiring_managers: formatedHiring || undefined,
+				approvers: approversOrgStructureUnits.length ? approversOrgStructureUnits : undefined,
+				hiring_managers: hiringManagersOrgStructureUnits.length ? hiringManagersOrgStructureUnits : undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
@@ -191,6 +191,8 @@ export class JobPostImportService {
 				experience_level: selectionCriteriaApplicantExperienceLevel || false,
 				gender: selectionCriteriaApplicantGender || false,
 				language: selectionCriteriaApplicantLanguage || false,
+				sector: selectionCriteriaSector || false,
+				functional_area: selectionCriteriaFunctionalArea,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
@@ -199,15 +201,42 @@ export class JobPostImportService {
 		};
 	}
 
-	getUnitsAdmin(units: string[], admins: string): any[] {
-		return units.map(unit => {
-			return {
-				unit_id: unit,
-				admins: admins
-					?.split(',')
-					?.map(item => item.trim())
-					.filter(item => item),
-			};
-		});
+	getUnitsAdmin(unit: string, admins: string): ExcelOrgStructureAdminsUnit {
+		return {
+			unit_id: unit,
+			admins: admins
+				?.split(',')
+				?.map(item => item.trim())
+				.filter(item => item),
+		};
+	}
+
+	fillUnitsData(
+		data: string[],
+	): {
+		orgStructureUnits: string[];
+		approversOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
+		hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[];
+	} {
+		const orgStructureUnits: string[] = [];
+		const approversOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
+		const hiringManagersOrgStructureUnits: ExcelOrgStructureAdminsUnit[] = [];
+
+		/* this is a function to filter orgStructureUnits data into arrays ,'
+				index of i is OrgStructureUnit
+				index of i+1 is the Approvers for i OrgStructureUnit
+				index of i+2 is the HiringManagers for i OrgStructureUnit */
+		for (let i = 0; i <= data.length - 3; i += 3) {
+			if (data[i]) {
+				orgStructureUnits.push(data[i]);
+				if (data[i + 1]) {
+					approversOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 1]));
+				}
+				if (data[i + 2]) {
+					hiringManagersOrgStructureUnits.push(this.getUnitsAdmin(data[i], data[i + 2]));
+				}
+			}
+		}
+		return { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits };
 	}
 }

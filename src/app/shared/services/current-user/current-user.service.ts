@@ -12,6 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,6 +37,7 @@ export class CurrentUserService {
 		private router: Router,
 		private injector: Injector,
 		private http: HttpClient,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {
 		setTimeout(() => {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
@@ -45,6 +47,10 @@ export class CurrentUserService {
 		});
 	}
 
+	switchPreferredLanguage(lang: string): void {
+		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe();
+	}
+
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
@@ -52,6 +58,7 @@ export class CurrentUserService {
 	switchLanguage(lang: string): void {
 		// i think here we need to reload the page
 		if (lang !== this.getCurrentLanguage()) {
+			this.switchPreferredLanguage(lang);
 			this.localStorageService.setLocalStorageItem('language', lang);
 			location.reload();
 			return;
@@ -153,8 +160,7 @@ export class CurrentUserService {
 	 * Set user data based where its add [local storage, session storage]
 	 */
 	setUserData(userData: any, rememberUser: boolean | string): void {
-		this.localStorageService.removeLocalStorageItem('user');
-		this.localStorageService.removeSessionStorageItem('user');
+		this.clearUserDataAndSessionFromLocalStorage();
 
 		if (rememberUser) {
 			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
@@ -164,6 +170,12 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
+	}
+
+	// clear user data and session from localStorage
+	clearUserDataAndSessionFromLocalStorage(): void {
+		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeSessionStorageItem('user');
 	}
 
 	/**

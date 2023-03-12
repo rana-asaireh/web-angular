@@ -31,6 +31,8 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
+import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -233,18 +235,21 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getFolders(options: any = {}): Observable<any> {
-		return this.http
-			.get(
-				`${apiPaths.admin.talentAcquisition.foldersList}
-				?${options.page ? 'page=' + options.page : ''}
-			    &${options.limit ? 'limit=' + options.limit : ''}`,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	getFolders(options: any = {}, params?: { status: string; term: string }): Observable<any> {
+		let foldersUrl = apiPaths.admin.talentAcquisition.foldersList
+			.replace('{page}', options.page)
+			.replace('{limit}', options.limit);
+		if (isNotNullable(params?.status)) {
+			foldersUrl = foldersUrl + '&status=' + params?.status;
+		}
+		if (isNotNullable(params?.term)) {
+			foldersUrl = foldersUrl + '&name=' + params?.term;
+		}
+		return this.http.get(foldersUrl).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	createFolder(folder: { name: string }): Observable<any> {
@@ -255,12 +260,16 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	deleteFolder(id: string): Observable<any> {
-		return this.http.delete(apiPaths.admin.talentAcquisition.deleteFolder.replace('{id}', id)).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	deleteFolder(id: string, isRestore?: boolean): Observable<any> {
+		return this.http
+			.delete(
+				apiPaths.admin.talentAcquisition.deleteFolder.replace('{id}', id).replace('{restore}', isRestore + ''),
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	updateFolder(id: string, name: string): Observable<any> {
@@ -378,6 +387,21 @@ export class TalentAcquisitionService {
 				return data;
 			}),
 		);
+	}
+
+	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.admin.talentAcquisition.updateNominee
+					.replace('{jobPostId}', jobPostId)
+					.replace('{nominateId}', nominateId),
+				params,
+			)
+			.pipe(
+				map((res: any) => {
+					return res;
+				}),
+			);
 	}
 
 	/**

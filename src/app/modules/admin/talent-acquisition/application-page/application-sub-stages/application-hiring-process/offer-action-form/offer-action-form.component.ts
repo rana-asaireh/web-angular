@@ -70,8 +70,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	offerSubmitted($event: any): void {
 		if (this.applicationId) {
-			this.isGenerateNewOfferDisabled = true;
-			this.isGeneratingNewOfferLabel = true;
 			if (!$event.salary_scale_units.length) {
 				$event.salary_scale_units.push(null);
 			}

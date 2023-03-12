@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../input-base';
+import { InputBase, Option } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
@@ -23,6 +23,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
 	@Output() dropdownScrolled = new EventEmitter<any>();
+	@Output() dropdownValueAssignedOnLoad = new EventEmitter<any>();
 	@Output() addTag = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
@@ -158,6 +159,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		// init the value
 		if (this.input.value) {
 			this.menuModel = this.input.value;
+			this.dropdownValueAssignedOnLoad.emit({ id: this.input.value, input: this.input });
 		}
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
@@ -167,15 +169,17 @@ export class DropdownComponent implements OnInit, OnChanges {
 			} else {
 				currentOptions.push(changes.input.currentValue.config.currentOption);
 			}
-			currentOptions?.forEach((currentOption: any) => {
-				if (!this.input.options?.find((option: any) => option.key === currentOption.key)) {
-					this.input.options?.splice(
-						0,
-						this.input.options.length,
-						...this.input.options.concat(currentOptions),
-					);
-				}
-			});
+			currentOptions
+				.filter((option: Option) => option.key)
+				?.forEach((currentOption: any) => {
+					if (!this.input.options?.find((option: any) => option.key === currentOption.key)) {
+						this.input.options?.splice(
+							0,
+							this.input.options.length,
+							...this.input.options.concat(currentOptions),
+						);
+					}
+				});
 		}
 	}
 }

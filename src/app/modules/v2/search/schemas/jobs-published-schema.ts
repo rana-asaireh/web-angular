@@ -43,6 +43,24 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
+				filterConfig: {
+					affectedFiltersToReset: ['contract_period'],
+				},
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				filterConfig: {
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+				},
+				key: 'contract_period',
+				label: 'contract_periods',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
 			},
 			{
 				config: {
@@ -70,6 +88,8 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				answer: [],
 				filterConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
+					abilityToShowDeletedItems: true,
+					deletedOptions: [],
 				},
 			},
 			{
@@ -80,6 +100,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				filterConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					deletedOptions: [],
 				},
 				key: 'org_structure_levels',
 				label: 'org_structure_levels',

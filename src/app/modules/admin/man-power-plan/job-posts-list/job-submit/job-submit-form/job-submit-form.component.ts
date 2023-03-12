@@ -70,6 +70,8 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { ActivatedRoute } from '@angular/router';
+import { isNotNullable } from '@shared/utilities/object';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -78,6 +80,8 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
+	@Input() jobPostId = '';
+	@Input() jobPost!: JobPostGETModel;
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
@@ -91,9 +95,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
+	@Input() isCopy = false;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
+	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
+	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	registrationFormsData: RegistrationForm[] = [];
 	isPublish = false;
 	canEditOnPublish = true;
@@ -104,6 +112,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dayOfTommorow = this.today.getDate() + 1;
 	filterByOrg = false;
 	hideSalaryScale = false;
+	otherId = '';
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -292,6 +301,37 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+		},
+		{
+			key: 'contractPeriod',
+			label: 'contract_periods',
+			classes: 'col-md-3 mb-3',
+			options: [],
+			isHidden: true,
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
+				this.loadContractPeriods(1, false, event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				this.loadContractPeriods(1, false, event.id);
+			},
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.contractPeriodsInfo.contractPeriodList.nextPage) {
+					return;
+				}
+				if (this.contractPeriodsInfo.contractPeriodList.nextPage) {
+					field.lastRequestedPage = this.contractPeriodsInfo.contractPeriodList.nextPage;
+					this.loadContractPeriods(
+						this.contractPeriodsInfo.contractPeriodList.nextPage,
+						true,
+						this.contractPeriodsInfo.term,
+					);
+				}
+			},
+			validation: { required: false },
+			lastRequestedPage: 0,
+			lastScroll: 0,
+			disabled: true,
 		},
 		{
 			key: 'jobStartDate',
@@ -915,6 +955,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	stageList: Stage[] = [];
 	registrationForms: RegistrationForm[] = [];
 	contractTypesInfo!: { contractTypeList: List; term: string };
+	contractPeriodsInfo!: { contractPeriodList: List; term: string };
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -990,6 +1031,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
 		},
+		[DROPDOWN_VALUES.COTRACT_PERIOD]: () => {
+			this.loadContractPeriods(1, false);
+		},
 		[DROPDOWN_VALUES.SECTOR]: () => {
 			this.loadSectors(1, true);
 		},
@@ -1042,6 +1086,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	stageTemplatesEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
 	enableVisibiltyBoxOrgStructureUnits = false;
+	contratJobTypeId = '';
 
 	constructor(
 		private route: ActivatedRoute,
@@ -1068,6 +1113,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private lookupsService: LookupsService,
 		private translateFieldService: TranslateFieldService,
 		private orgStructureService: OrgStructureService,
+		private changeDetectorRef: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -1155,9 +1201,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						},
 						lastRequestedPage: 0,
 						lastScroll: 0,
-						validation: {
-							required: true,
-						},
 				  })
 				: '';
 			this.websiteSettings = websiteSettings;
@@ -1320,9 +1363,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
 
-			if (!this.jobExtraFields.length) {
-				this.loadExtraFields();
-			}
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				this.jobApprovers = template.approvers;
 				this.jobRecruiters = template.recruiters || [];
@@ -1427,6 +1467,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.jobPost) {
+			const jobType = this.jobPost.extra_details?.job_type;
+			if (jobType?.job_seeker?.includes('Contract')) {
+				this.contratJobTypeId = jobType._id;
+			} else {
+				this.contratJobTypeId = '';
+			}
+			this.loadJobTypes(1, false, this.contratJobTypeId);
+		}
 		if (this.isDisabled) {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
@@ -1513,6 +1562,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue?.joiningDate) {
 				const startDate = fromNgbDateToDate(this.formInitialValue?.jobStartDate);
 				this.changeValidationMinOnSchema(this.jobJoiningDateSchema, startDate);
+			}
+
+			if (this.formInitialValue?.salaryCurrencyItem) {
+				const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
+				if (currencyField) {
+					const currencyExists = currencyField.options?.find(
+						currency => currency.key === this.formInitialValue.salaryCurrencyItem?._id,
+					);
+					if (!currencyExists?.value) {
+						currencyField.options?.unshift({
+							id: -1,
+							key: this.formInitialValue.salaryCurrencyItem?._id,
+							value:
+								this.formInitialValue.salaryCurrencyItem?.translations?.[
+									this.currentUserService.getCurrentLanguage()?.toUpperCase()
+								]?.name || this.formInitialValue.salaryCurrencyItem.name,
+						});
+					}
+				}
 			}
 			this.form.patchValue({
 				...this.formInitialValue,
@@ -2428,6 +2496,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
+				response.docs.forEach(country => {
+					if (country.is_other) {
+						this.otherId = country._id;
+					}
+				});
+
 				if (fieldName === 'countryOfTheJob') {
 					this.countryOfTheJobJInfo = { countryOfTheJobList: response, term: term || '' };
 				} else if (fieldName === 'nationalities') {
@@ -2456,6 +2530,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}
 					this.cityOfTheJobInfo = { cityOfTheJobList: response, term: term || '' };
 					this.populateDropdownValues(response, 'cityOfTheJob', keepOldValues);
+					this.checkIfCountryValueIsOther();
 				});
 		} else {
 			this.populateDropdownValues({ docs: [] }, 'cityOfTheJob');
@@ -2565,8 +2640,30 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
+				// To control hide and show the contract period field (shown just on contract job type selected)
+				const contractPeriodIndex = this.extraDetailsFields.findIndex(field => field.key === 'contractPeriod');
+				if (!isNotNullable(this.contratJobTypeId)) {
+					this.contratJobTypeId = response.docs.find(type => type.job_seeker.includes('Contract'))?._id || '';
+				}
+				if (isNotNullable(this.contratJobTypeId) && term === this.contratJobTypeId) {
+					this.extraDetailsFields[contractPeriodIndex].isHidden = false;
+				} else {
+					this.extraDetailsFields[contractPeriodIndex].isHidden = true;
+				}
 				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
 				this.populateDropdownValues(response, 'jobType', keepOldValues);
+			});
+	}
+	loadContractPeriods(page: number, keepOldValues: boolean, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.contract_periods,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.contractPeriodsInfo = { contractPeriodList: response, term: term || '' };
+				this.populateDropdownValues(response, 'contractPeriod', keepOldValues);
 			});
 	}
 	loadMinimumEducation(page: number, keepOldValues: boolean, term?: string): void {
@@ -2718,10 +2815,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post || fieldObject.name,
+									value: fieldObject?.translations
+										? fieldObject?.translations?.[this.language].job_post
+										: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
+					options = this.removeDuplicatedOption(options, fieldValue[0]);
 				} else {
 					options.splice(
 						options.length,
@@ -2732,16 +2832,43 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post || fieldObject.name,
+									value: fieldObject?.translations
+										? fieldObject?.translations?.[this.language].job_post
+										: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
+					options = this.removeDuplicatedOption(options, fieldValue);
 				}
 			}
 		}
 	}
 
+	removeDuplicatedOption(
+		options: { id: string; key: string; value: string }[],
+		fieldValue: string,
+	): { id: string; key: string; value: string }[] {
+		let optionIndex = -1;
+		const optionsWithoutDuplication: { id: string; key: string; value: string }[] = [];
+		options.map(item => {
+			optionIndex = optionsWithoutDuplication.findIndex(
+				option => option.key === fieldValue || option.key === item.key,
+			);
+			if (!optionsWithoutDuplication.length) {
+				optionsWithoutDuplication.push(item);
+			} else if (optionIndex > -1) {
+				options.splice(optionIndex, 1);
+			} else {
+				optionsWithoutDuplication.push(item);
+			}
+		});
+		return optionsWithoutDuplication;
+	}
+
 	dropdownChanged(event: any, field: JobPostField): void {
+		if (field.key === 'countryOfTheJob') {
+			this.checkIfCountryValueIsOther();
+		}
 		if (typeof field.dropdownChanged === 'function') {
 			field.dropdownChanged(event);
 		}
@@ -2983,10 +3110,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructureSearch(event: SearchEvent): void {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: event?.data?.term || '' })
-			.subscribe((orgStructureList: OrgStructure[]) => {
-				this.orgStructureList = orgStructureList;
-				this.updateOrgStructureList.emit(orgStructureList);
-				event.input.options = orgStructureList.map((orgStructure: OrgStructure, index: number) => {
+			.subscribe((orgStructureList: OrgStructureDocs) => {
+				this.orgStructureList = orgStructureList.docs;
+				this.updateOrgStructureList.emit(orgStructureList.docs);
+				event.input.options = orgStructureList.docs.map((orgStructure: OrgStructure, index: number) => {
 					return {
 						id: index,
 						key: orgStructure._id,
@@ -3048,5 +3175,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	targetedOrgStructureClear($event: { event: { input: InputBase } }): void {
 		this.targetedOrgStructureSearch({ data: { term: '' }, input: $event.event.input });
+	}
+
+	checkIfCountryValueIsOther(): void {
+		if (this.form.controls.countryOfTheJob.value === this.otherId) {
+			this.changeCityValidation(false);
+		} else {
+			this.changeCityValidation(true);
+		}
+	}
+	changeCityValidation(required: boolean): void {
+		this.extraDetailsFields.forEach((field, index) => {
+			if (field.key === 'cityOfTheJob' && !required) {
+				this.form.removeControl('cityOfTheJob');
+				field = { ...field, validation: {} };
+			} else if (field.key === 'cityOfTheJob' && required) {
+				if (field?.validation?.required) {
+					return;
+				} else {
+					field = { ...field, validation: { required: true } };
+				}
+			}
+			this.extraDetailsFields[index] = field;
+			this.changeDetectorRef.detectChanges();
+		});
 	}
 }
