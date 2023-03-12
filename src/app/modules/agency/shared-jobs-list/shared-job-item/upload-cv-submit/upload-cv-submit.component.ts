@@ -119,7 +119,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	uploadCV(candidateData: CandidateData): void {
-		this.agencyService.applyToJob(candidateData).subscribe(
+		this.agencyService.applyToJob(candidateData, !!this.websiteSettings?.apply_new_agency_work_flow).subscribe(
 			() => {
 				this.isLoading = false;
 				this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {

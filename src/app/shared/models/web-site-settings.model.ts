@@ -93,6 +93,7 @@ export interface WebsiteSettings {
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	apply_new_agency_work_flow: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

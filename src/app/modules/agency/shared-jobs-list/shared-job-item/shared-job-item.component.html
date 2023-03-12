@@ -5,8 +5,8 @@
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
-						'/agency/uploaded-job-applications/' + sharedJob.job_post._id,
-						{ jobTitle: sharedJob.job_post.basic_details.title }
+						'/agency/uploaded-job-applications/applications',
+						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
 				  ]
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"

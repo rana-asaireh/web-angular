@@ -103,6 +103,18 @@ export interface JobSeeker {
 	uploaded_by: UploadedBy;
 }
 
+export interface AgencyCandidate extends JobSeeker {
+	uploaded_by_agency?: UploadedByAgency;
+	sequential_id?: number;
+	recruiter_response?: RecruiterResponse;
+}
+
+export interface RecruiterResponse {
+	status: number;
+	reason: string;
+	by: string;
+	at: Date;
+}
 export interface UploadedByAgency {
 	at: string;
 	from: string;
@@ -224,6 +236,19 @@ export interface UploadedBy {
 
 export interface Applicants {
 	docs: Applicant[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter?: number;
+	hasPrevPage?: boolean;
+	hasNextPage?: boolean;
+	prevPage?: any;
+	nextPage?: any;
+}
+
+export interface AgencyCandidates {
+	docs: AgencyCandidate[];
 	totalDocs: number;
 	limit: number;
 	totalPages: number;

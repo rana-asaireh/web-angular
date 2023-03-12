@@ -104,6 +104,11 @@ import { UpdateJoiningDateComponent } from './components/update-joining-date/upd
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
+import { AgencyCandidateModalComponent } from '../modules/agency/agency-candidate-modal/agency-candidate-modal.component';
+import { AgencyCandidateInfoComponent } from '../modules/agency/agency-candidates-list/agency-candidate-info/agency-candidate-info.component';
+import { AgencyCandidatesListItemComponent } from '../modules/agency/agency-candidates-list/agency-candidates-list-item/agency-candidates-list-item.component';
+import { AgencyCandidatesComponent } from '../modules/agency/agency-candidates/agency-candidates.component';
+import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-buttons/agency-shared-buttons.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -193,6 +198,11 @@ const components = [
 	DashboardModalComponent,
 	UpdateJoiningDateComponent,
 	FocusRemoverDirective,
+	AgencyCandidatesComponent,
+	AgencyCandidateInfoComponent,
+	AgencyCandidatesListItemComponent,
+	AgencySharedButtonsComponent,
+	AgencyCandidateModalComponent,
 ];
 
 @NgModule({

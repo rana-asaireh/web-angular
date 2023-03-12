@@ -17,6 +17,8 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { Params } from '@angular/router';
+import { AgencyCandidate, AgencyCandidates } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -182,12 +184,14 @@ export class AgencyService {
 			);
 	}
 
-	applyToJob(candidateData: CandidateData): Observable<any> {
-		return this.http.post(apiPaths.agency.applyToJob, candidateData).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	applyToJob(candidateData: CandidateData, agencyNewFlow = false): Observable<any> {
+		return this.http
+			.post(!agencyNewFlow ? apiPaths.agency.applyToJob : apiPaths.agency.addCandidate, candidateData)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	getUploadedApplicationsToJobPost(params: {}): Observable<ElasticResponse> {
@@ -342,5 +346,29 @@ export class AgencyService {
 		return this.http.delete(
 			apiPaths.agency.documents.delete.replace('{id}', id).replace('{agency_id}', agencyId),
 		) as Observable<AgencyDocument>;
+	}
+
+	agencyCandidateAction(candidateId: string, accept: boolean, reason?: string): Observable<AgencyCandidate> {
+		return this.http.put<AgencyCandidate>(
+			apiPaths.agency.agencyCandidateAction
+				.replace('{id}', candidateId)
+				.replace('{action}', accept ? 'accept' : 'reject'),
+			{ reason },
+		);
+	}
+
+	deleteAgencyCandidate(candidateId: string): Observable<AgencyCandidates> {
+		return this.http.delete<AgencyCandidates>(apiPaths.agency.deleteCandidate.replace('{id}', candidateId));
+	}
+
+	getAgencyCandidates(jobId: string, params: object): Observable<AgencyCandidates> {
+		return this.http.get<AgencyCandidates>(apiPaths.agency.getAgencyCandidates.replace('{id}', jobId), params);
+	}
+
+	getParams(params: Params): { jobId: string; jobTitle: string } | undefined {
+		if (params.jobId && params.jobTitle) {
+			return { jobId: params.jobId, jobTitle: params.jobTitle };
+		}
+		return undefined;
 	}
 }

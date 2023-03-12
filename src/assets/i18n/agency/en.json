@@ -1,5 +1,6 @@
 {
     "agency": {
+        "agency_candidates" : "Agency Candidates",
         "no_of_jobs_active": "No. of Jobs Active",
         "no_of_jobs_assigned": "No. Of Jobs Assigned",
         "no_of_profiles_uploaded": "No. Of Profiles Uploaded",

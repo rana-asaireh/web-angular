@@ -1,5 +1,6 @@
 {
     "agency": {
+		"agency_candidates" : "المتقدمين من قبل الوكالة",
 		"no_of_jobs_active": "عدد الوظائف الفعالة",
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
 		"no_of_profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",

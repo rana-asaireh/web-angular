@@ -248,6 +248,14 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				};
 			}
 		});
+		if (this.websiteSettings.apply_new_agency_work_flow && this.isAgency) {
+			const emailSchema = this.schemas?.find(schema => {
+				return schema.key === 'email';
+			});
+			if (emailSchema) {
+				emailSchema.validation = { ...emailSchema?.validation, required: false };
+			}
+		}
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
