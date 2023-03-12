@@ -570,23 +570,9 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	fillTranslations(): void {
-		this.form
-			.get('title')
-			?.patchValue(
-				this.translations[this.selectedLanguage]?.title || this.translations[this.currentUserLanguage]?.title,
-			);
-		this.form
-			.get('jobDescription')
-			?.patchValue(
-				this.translations[this.selectedLanguage]?.job_description ||
-					this.translations[this.currentUserLanguage]?.job_description,
-			);
-		this.form
-			.get('jobRequirements')
-			?.patchValue(
-				this.translations[this.selectedLanguage]?.job_requirements ||
-					this.translations[this.currentUserLanguage]?.job_requirements,
-			);
+		this.form.get('title')?.patchValue(this.translations[this.selectedLanguage]?.title);
+		this.form.get('jobDescription')?.patchValue(this.translations[this.selectedLanguage]?.job_description);
+		this.form.get('jobRequirements')?.patchValue(this.translations[this.selectedLanguage]?.job_requirements);
 	}
 
 	changeLanguage(language: string): void {

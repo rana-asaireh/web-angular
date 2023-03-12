@@ -986,24 +986,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	fillTranslations(): void {
-		this.formGroup
-			.get('job_title')
-			?.patchValue(
-				this.translations[this.selectedLanguage]?.job_title ||
-					this.translations[this.currentUserLanguage]?.job_title,
-			);
-		this.formGroup
-			.get('job_description')
-			?.patchValue(
-				this.translations[this.selectedLanguage]?.job_description ||
-					this.translations[this.currentUserLanguage]?.job_description,
-			);
-		this.formGroup
-			.get('job_requirements')
-			?.patchValue(
-				this.translations[this.selectedLanguage]?.job_requirements ||
-					this.translations[this.currentUserLanguage]?.job_requirements,
-			);
+		this.formGroup.get('job_title')?.patchValue(this.translations[this.selectedLanguage]?.job_title);
+		this.formGroup.get('job_description')?.patchValue(this.translations[this.selectedLanguage]?.job_description);
+		this.formGroup.get('job_requirements')?.patchValue(this.translations[this.selectedLanguage]?.job_requirements);
 	}
 
 	changeLanguage(language: string): void {
