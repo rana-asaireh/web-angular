@@ -591,7 +591,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		modalReference.componentInstance.body = this.translateService.instant(
 			'settings.form_builder.are_you_sure_you_want_to_delete',
 			{
-				label: field.label,
+				label: this.translateService.instant(`fields_list.${field.label}`),
 			},
 		);
 		modalReference.result.then(
