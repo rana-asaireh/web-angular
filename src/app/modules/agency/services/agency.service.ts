@@ -262,7 +262,7 @@ export class AgencyService {
 					const sheet = workbook.getWorksheet(
 						!agencyNewFlow ? BULK_UPLOAD_SHEET_NAME : BULK_CANDIDATE_UPLOAD_SHEET_NAME,
 					);
-					const firstRow = sheet.getRow(1);
+					const firstRow = sheet?.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							rows.push(this.parseRow(agencyNewFlow, firstRow, row, jobPostId));
@@ -281,9 +281,14 @@ export class AgencyService {
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);
-								subject.next(true);
+								subject.next(false);
 							},
 						);
+					}
+					if (!sheet) {
+						this.toastService.show(this.translateService.instant('man_power_plan.wrong_cv_template'), {
+							classname: 'bg-danger text-light',
+						});
 					}
 				});
 			}
