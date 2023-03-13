@@ -12,6 +12,7 @@ import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.compo
 import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -48,6 +49,7 @@ export class OrgUnitsListComponent implements OnInit {
 		this.loadOrgStructureLevels();
 		this.initRoles();
 		this.getAvailableSystemLanguages();
+		scrollTo();
 	}
 
 	initRoles(): void {

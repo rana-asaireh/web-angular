@@ -76,7 +76,6 @@ export class RolesListComponent implements OnInit {
 						};
 					});
 					this.paginationService.setPagination(roles.page, roles.totalDocs, roles.limit);
-					this.sort();
 					this.isLoading = false;
 				},
 				() => {
@@ -143,12 +142,5 @@ export class RolesListComponent implements OnInit {
 		this.formGroup.reset();
 		this.router.navigate([], { queryParams: {} });
 		this.formGroup.patchValue({ status: FilterStatusOptions.ACTIVE });
-	}
-
-	sort(): void {
-		this.roles.docs = [
-			...this.roles.docs.filter(role => role.fixed),
-			...this.roles.docs.filter(role => !role.fixed),
-		];
 	}
 }

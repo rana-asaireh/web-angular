@@ -14,7 +14,7 @@ export class RolesService {
 		return this.http.get(
 			`${apiPaths.admin.roles}${options?.id ? '/' + options.id : ''}?page=${options?.page || '1'}&status=${
 				options?.status || FilterStatusOptions.ACTIVE
-			}&name=${options.name || ''}`,
+			}&name=${options.name || ''}&sort=fixed:-1`,
 		);
 	}
 	delete(role: Role): Observable<any> {
