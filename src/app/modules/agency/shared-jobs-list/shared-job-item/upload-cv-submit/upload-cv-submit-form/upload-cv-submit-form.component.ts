@@ -262,20 +262,20 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			}
 		}
 		if (changes.currentOptions?.currentValue) {
-			this.schemas.forEach(schema => {
+			this.schemas.forEach((schema, index) => {
 				if (schema.config?.currentOption) {
 					schema.config.currentOption = this.currentOptions[schema.key];
-					schema = { ...schema };
+					this.schemas[index] = { ...schema };
 				}
 			});
-
-			this.form.patchValue(this.formValue);
-			this.fileUploadInputs.forEach(fileUploadInput => {
+			this.fileUploadInputs.forEach((fileUploadInput, index) => {
 				if (fileUploadInput.key === 'cv' && this.formValue) {
 					fileUploadInput.value = this.formValue.cv;
-					fileUploadInput = { ...fileUploadInput };
+					this.fileUploadInputs[index] = { ...fileUploadInput };
 				}
 			});
+			this.ref.detectChanges();
+			this.form.patchValue(this.formValue);
 		}
 	}
 

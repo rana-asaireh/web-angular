@@ -71,7 +71,6 @@ export class AgencyService {
 		job_title: 'Job Title',
 		gender: 'Gender',
 		cv_link: 'Cv',
-		date_of_birth: 'Date of Birth',
 		nationality: 'Nationality',
 		highest_education: 'Highest Education',
 		years_of_experience: 'Years of Experience',
@@ -268,7 +267,6 @@ export class AgencyService {
 							rows.push(this.parseRow(agencyNewFlow, firstRow, row, jobPostId));
 						}
 					});
-					console.log(rows);
 					if (rows.length) {
 						this.validateBulkCvs(agencyNewFlow, rows).subscribe(
 							() => {
@@ -294,15 +292,16 @@ export class AgencyService {
 
 	parseRow(agencyNewFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		const newRow = {};
-		Object.keys(!agencyNewFlow ? this.fieldsMap : this.agencyNewFlowFieldsMap).map(key => {
-			const text = this.getCellValue(firstRow, row, key)?.text || undefined;
+		const fields = !agencyNewFlow ? this.fieldsMap : this.agencyNewFlowFieldsMap;
+		Object.keys(fields).map(key => {
+			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			newRow[key] = text;
 			if (key === 'job_post') {
 				newRow[key] = jobPostId;
 			} else if (key === 'cvs' || key === 'certificates') {
 				newRow[key] = newRow[key]?.split(',');
 			} else if (key === 'date_of_birth' || key === 'availability' || key === 'visa_expiry_date') {
-				const value = this.getCellValue(firstRow, row, key)?.value || undefined;
+				const value = this.getCellValue(firstRow, row, fields[key])?.value || undefined;
 				newRow[key] = value ? yearMonthDay(generateDateObject(value)) : undefined;
 			}
 		});
@@ -318,7 +317,7 @@ export class AgencyService {
 	getColumnIndex(key: string, firstRow: Excel.Row): number {
 		let columnIndex = -1;
 		firstRow.eachCell((cell, columnNumber) => {
-			if (cell.value === this.fieldsMap[key]) {
+			if (cell.value === key) {
 				columnIndex = columnNumber;
 			}
 		});
