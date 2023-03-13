@@ -1683,7 +1683,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				job_template: this.formInitialValue?.job_template?._id,
 			});
 			this.selectedOrgStructure?.levels.forEach((level: Level, index: number) => {
-				this.onOrgStructureLevelUnitSelected(level, true);
+				this.onOrgStructureLevelUnitSelected(level, true); // must be true to show data in job form after importing
 				this.orgStructureLevelApproverSchemas[index] = {
 					...this.orgStructureLevelApproverSchemas[index],
 					config: {
@@ -1730,7 +1730,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.get('orgStructureLevels')?.enable();
 			}
 			this.selectedOrgStructure?.levels.forEach((level, index) => {
-				this.onOrgStructureLevelUnitSelected(level, true); // must be true to show data in job form after importing
+				this.onOrgStructureLevelUnitSelected(level, true);
 				this.orgStructureLevelControlLevelApprover
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
 					?.setValue((template?.approvers || [])[index]?.admins?.map((approver: Admin) => approver._id));
