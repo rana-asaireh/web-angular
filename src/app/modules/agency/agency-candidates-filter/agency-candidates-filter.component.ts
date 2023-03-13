@@ -40,22 +40,22 @@ export class AgencyCandidatesFilterComponent implements OnInit {
 	agencyNameList(event?: { data: { term: string; items: [string] } }): void {
 		this.agencyService
 			.getAgenciesList({ term: event?.data?.term || '' })
-			.subscribe((data: { docs: { _id: string; name: string }[] }) => {
+			.subscribe((data: { docs: { _id: string; full_name: string }[] }) => {
 				console.log(data);
 				this.initAgencyNames(data);
 			});
 	}
 
-	initAgencyNames(data: { docs: { _id: string; name: string }[] }): void {
+	initAgencyNames(data: { docs: { _id: string; full_name: string }[] }): void {
 		if (data.docs.length) {
 			this.agencyNames = {
 				key: 'name',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				label: 'talent_acquisition.agency',
-				options: data.docs.map((option: { _id: string; name: string }) => {
+				options: data.docs.map((option: { _id: string; full_name: string }) => {
 					return {
-						_id: option.name,
-						option: option.name,
+						_id: option._id,
+						option: option.full_name,
 					};
 				}),
 			};
