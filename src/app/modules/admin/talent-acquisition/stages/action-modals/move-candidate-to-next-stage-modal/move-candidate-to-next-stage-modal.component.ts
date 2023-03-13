@@ -14,7 +14,7 @@ import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { STAGE_ACTIONS, STAGE_EMAIL } from '@shared/constants/stages';
+import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
@@ -74,7 +74,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getStageName(nextStage: any): string {
 		return nextStage.actions.length
 			? STAGE_EMAIL[nextStage.actions[0].name]
-			: [999, 1000].includes(nextStage.order)
+			: [STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(nextStage.order)
 			? STAGE_EMAIL[nextStage.order]
 			: STAGE_EMAIL.default;
 	}
@@ -96,15 +96,18 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	hideNotifyCandidate(): boolean {
 		if (this.nextStage.actions?.length) {
-			if (this.nextStage.name === STAGE_ACTIONS.JUNK) {
-				return false;
-			} else if (
+			if (
+				this.nextStage.name === STAGE_ACTIONS.JUNK ||
 				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notifyCandidateOnceMoved) ||
 				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notifyCandidateOnceMoved)
 			) {
 				return false;
 			}
-		} else if (!this.notifyCandidateOnceMoved && !this.nextStage.actions?.length) {
+		} else if (
+			!this.notifyCandidateOnceMoved &&
+			!this.nextStage.actions?.length &&
+			![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(this.nextStage.order)
+		) {
 			return false;
 		}
 		return true;
