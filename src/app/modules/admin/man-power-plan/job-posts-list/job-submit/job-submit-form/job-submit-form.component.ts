@@ -959,6 +959,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	});
+
 	certificates: DynamicInput = {
 		key: 'certificates',
 		placeholder: '',
@@ -1021,6 +1022,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
+
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);

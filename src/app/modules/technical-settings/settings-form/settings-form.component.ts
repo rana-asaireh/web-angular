@@ -37,7 +37,6 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
-
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -467,6 +466,7 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+
 	allowMoveToPreviousStage: DynamicInput = {
 		key: 'allow_move_to_previous_stage',
 		label: 'technical_settings.allow_move_to_previous_stage',
@@ -478,6 +478,7 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
@@ -486,6 +487,7 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+
 	targetedOrgStructureEnabled: DynamicInput = {
 		key: 'targeted_org_structure_enabled',
 		label: 'technical_settings.targeted_org_structure_enabled',
@@ -500,6 +502,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
 	stageTemplatesEnabled: DynamicInput = {
 		key: 'stage_templates_enabled',
 		label: 'technical_settings.stage_templates_enabled',
