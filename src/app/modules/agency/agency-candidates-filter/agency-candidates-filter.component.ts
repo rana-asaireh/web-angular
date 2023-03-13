@@ -41,7 +41,6 @@ export class AgencyCandidatesFilterComponent implements OnInit {
 		this.agencyService
 			.getAgenciesList({ term: event?.data?.term || '' })
 			.subscribe((data: { docs: { _id: string; full_name: string }[] }) => {
-				console.log(data);
 				this.initAgencyNames(data);
 			});
 	}
