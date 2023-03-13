@@ -19,12 +19,12 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	activeComponent = 'applications';
 	routing = [
 		{
-			route: 'applications',
-			label: 'applications',
-		},
-		{
 			route: 'agency-candidates',
 			label: 'agency_candidates',
+		},
+		{
+			route: 'applications',
+			label: 'applications',
 		},
 	];
 	websiteSettings!: WebsiteSettings;

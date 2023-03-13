@@ -26,7 +26,7 @@ export class AgencyCandidatesListItemComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
 			exists: true,
-			min: 8,
+			min: 10,
 		},
 	};
 	constructor(

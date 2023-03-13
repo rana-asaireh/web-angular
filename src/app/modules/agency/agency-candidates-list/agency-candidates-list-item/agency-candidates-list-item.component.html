@@ -11,7 +11,12 @@
 			</hyr-button>
 		</ng-container>
 		<ng-container *ngIf="user.recruiter_response?.status === 2">
-			<hyr-button type="button" classes="btn-primary mx-1" label="settings.delete" (clicked)="deleteCandidate()">
+			<hyr-button
+				type="button"
+				classes="btn-outline-danger btn-sm mx-1 w-100"
+				label="settings.delete"
+				(clicked)="deleteCandidate()"
+			>
 			</hyr-button>
 		</ng-container>
 	</div>
@@ -19,9 +24,19 @@
 		*ngIf="!isAgencyUser && user.recruiter_response?.status === 2"
 		class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center"
 	>
-		<hyr-button type="button" classes="btn-primary mx-1" label="settings.accept" (clicked)="acceptCandidate()">
+		<hyr-button
+			type="button"
+			classes="btn-outline-success btn-sm mx-1 w-100"
+			label="settings.accept"
+			(clicked)="acceptCandidate()"
+		>
 		</hyr-button>
-		<hyr-button type="button" classes="btn-primary mx-1" label="settings.reject" (clicked)="rejectCandidate()">
+		<hyr-button
+			type="button"
+			classes="btn-outline-danger btn-sm mx-1 w-100"
+			label="settings.reject"
+			(clicked)="rejectCandidate()"
+		>
 		</hyr-button>
 	</div>
 </div>
