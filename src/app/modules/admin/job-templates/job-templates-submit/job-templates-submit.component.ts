@@ -7,6 +7,9 @@ import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FormGroup } from '@angular/forms';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobTemplate } from '@shared/models/job-template.model';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -14,10 +17,14 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/gene
 	styleUrls: ['./job-templates-submit.component.scss'],
 })
 export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
+	formGroup: FormGroup = new FormGroup({});
 	id = '';
 	loaded = false;
 	data: any;
 	websiteSettings: WebsiteSettings | undefined;
+	translations = {};
+	selectedLanguage = '';
+	currentUserLanguage = '';
 
 	constructor(
 		private templateService: JobTemplateService,
@@ -27,6 +34,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		private route: ActivatedRoute,
 		private location: Location,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngAfterViewInit(): void {
@@ -34,6 +42,9 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	ngOnInit(): void {
+		this.selectedLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+
 		this.id = this.route.snapshot.params.id;
 		if (!this.id) {
 			this.getWebsiteSettings();
@@ -42,9 +53,10 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	loadTemplateData(): void {
 		if (this.id) {
-			this.templateService.getTemplate(this.id).subscribe((data: any) => {
+			this.templateService.getTemplate(this.id).subscribe((data: JobTemplate) => {
 				this.loaded = true;
 				this.data = data;
+				this.translations = data.translations;
 			});
 		}
 	}
@@ -79,7 +91,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 				};
 			}),
 			recruiters: event.recruiters,
-			translations: event.translations,
+			translations: this.translations,
 		};
 		if (!event.years_of_experience_from) {
 			// if event.years_of_experience_from is empty set it to null so that BE can detect it as null
@@ -120,5 +132,26 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
+	}
+
+	generateTranslations(): void {
+		const formData = this.formGroup.getRawValue();
+		this.translations[this.selectedLanguage] = {
+			job_title: formData.job_title,
+			job_description: formData.job_description,
+			job_requirements: formData.job_requirements,
+		};
+	}
+
+	fillTranslations(): void {
+		this.formGroup.get('job_title')?.patchValue(this.translations[this.selectedLanguage]?.job_title);
+		this.formGroup.get('job_description')?.patchValue(this.translations[this.selectedLanguage]?.job_description);
+		this.formGroup.get('job_requirements')?.patchValue(this.translations[this.selectedLanguage]?.job_requirements);
+	}
+
+	changeLanguage(language: string): void {
+		this.generateTranslations();
+		this.selectedLanguage = language?.toUpperCase();
+		this.fillTranslations();
 	}
 }

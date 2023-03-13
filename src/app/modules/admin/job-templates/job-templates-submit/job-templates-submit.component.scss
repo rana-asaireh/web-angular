@@ -1,0 +1,8 @@
+.tabs-container {
+	background-color: #fbfcfe;
+	::ng-deep {
+		.nav-tabs {
+			border-bottom: 0 !important;
+		}
+	}
+}

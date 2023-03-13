@@ -39,19 +39,18 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 	styleUrls: ['./job-templates-form.component.scss'],
 })
 export class JobTemplatesFormComponent implements OnInit, OnChanges {
-	@Output() formSubmitted = new EventEmitter();
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
+	@Input() selectedLanguage = '';
+	@Input() currentUserLanguage = '';
+	@Output() formSubmitted = new EventEmitter();
 	hiringManagers: Option[] = [];
 	label = 'settings.admin.forms.create';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsSchemas: Dropdown[] = [];
-	selectedLanguage = '';
-	currentUserLanguage = '';
-	translations = {};
 
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -268,9 +267,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.languages,
 				);
 			}
-			if (changes.formValue.currentValue.translations) {
-				this.translations = changes.formValue.currentValue.translations;
-			}
+
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 				this.orgStructureList = currentUserOrgStructures?.docs;
 				const optionExists = this.orgStructureList.some(
@@ -297,21 +294,26 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsService.generateFormGroup([
-			this.code,
-			this.sector,
-			this.functionalArea,
-			this.jobRequirements,
-			this.jobDescription,
-			this.jobTitle,
-			this.title,
-			this.orgStructure,
-			this.education,
-			this.languages,
-			this.skills,
-			this.yearsOfExperienceFrom,
-			this.yearsOfExperienceTo,
-		]);
+		this.formGroup.addControl('job_code', this.inputsService.generateFormControl(this.code));
+		this.formGroup.addControl('sector', this.inputsService.generateFormControl(this.sector));
+		this.formGroup.addControl('functional_area', this.inputsService.generateFormControl(this.functionalArea));
+		this.formGroup.addControl('job_requirements', this.inputsService.generateFormControl(this.jobRequirements));
+		this.formGroup.addControl('job_description', this.inputsService.generateFormControl(this.jobDescription));
+		this.formGroup.addControl('job_title', this.inputsService.generateFormControl(this.jobTitle));
+		this.formGroup.addControl('title', this.inputsService.generateFormControl(this.title));
+		this.formGroup.addControl('org_structure', this.inputsService.generateFormControl(this.orgStructure));
+		this.formGroup.addControl('minimum_education', this.inputsService.generateFormControl(this.education));
+		this.formGroup.addControl('languages', this.inputsService.generateFormControl(this.languages));
+		this.formGroup.addControl('skills', this.inputsService.generateFormControl(this.skills));
+		this.formGroup.addControl(
+			'years_of_experience_from',
+			this.inputsService.generateFormControl(this.yearsOfExperienceFrom),
+		);
+		this.formGroup.addControl(
+			'years_of_experience_to',
+			this.inputsService.generateFormControl(this.yearsOfExperienceTo),
+		);
+
 		this.formGroup.addControl('approvers', this.approversFormGroup);
 		this.formGroup.addControl('hiring_managers', this.hiringManagersFormGroup);
 		this.getFunctionalAreasList();
@@ -328,8 +330,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.filterByOrg = websiteSettings?.filter_by_org;
 			this.disableHiringManagersAndApprovers = websiteSettings?.connect_org_structure_with_job_template;
 		});
-
-		this.selectedLanguage = this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {
@@ -339,9 +339,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		this.generateTranslations();
 		if (this.formGroup.valid) {
-			this.formSubmitted.emit({ ...this.formGroup.value, translations: this.translations });
+			this.formSubmitted.emit({ ...this.formGroup.value });
 		}
 	}
 
@@ -350,6 +349,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }).subscribe(() => {
 			this.ref.detectChanges();
 			const orgStructureLevels = {};
+
 			changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
 				if (this.selectedOrgStructure) {
 					orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
@@ -974,26 +974,5 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				value: admin.full_name,
 			};
 		});
-	}
-
-	generateTranslations(): void {
-		const formData = this.formGroup.getRawValue();
-		this.translations[this.selectedLanguage] = {
-			job_title: formData.job_title,
-			job_description: formData.job_description,
-			job_requirements: formData.job_requirements,
-		};
-	}
-
-	fillTranslations(): void {
-		this.formGroup.get('job_title')?.patchValue(this.translations[this.selectedLanguage]?.job_title);
-		this.formGroup.get('job_description')?.patchValue(this.translations[this.selectedLanguage]?.job_description);
-		this.formGroup.get('job_requirements')?.patchValue(this.translations[this.selectedLanguage]?.job_requirements);
-	}
-
-	changeLanguage(language: string): void {
-		this.generateTranslations();
-		this.selectedLanguage = language?.toUpperCase();
-		this.fillTranslations();
 	}
 }

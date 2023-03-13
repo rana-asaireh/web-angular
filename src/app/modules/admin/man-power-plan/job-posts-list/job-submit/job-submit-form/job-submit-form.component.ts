@@ -1363,7 +1363,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-				this.templateChanged.emit(template);
 
 				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
 					sector?.options?.unshift({
@@ -1460,6 +1459,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.assignTemplateOrgStructure(template);
 					});
 				}
+				this.templateChanged.emit(template);
 			});
 		}
 	}

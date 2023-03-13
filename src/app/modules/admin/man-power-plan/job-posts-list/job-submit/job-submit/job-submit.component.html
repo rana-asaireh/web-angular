@@ -19,7 +19,7 @@
 </div>
 
 <hyr-job-submit-form
-	*ngIf="currentUserLanguage === selectedLanguage"
+	[ngClass]="{ 'd-none': currentUserLanguage !== selectedLanguage }"
 	[form]="form"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
@@ -47,7 +47,7 @@
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields
-	*ngIf="currentUserLanguage !== selectedLanguage"
+	[ngClass]="{ 'd-none': currentUserLanguage === selectedLanguage }"
 	[form]="form"
 	[isFullDetails]="isFullDetails"
 	[isDisabled]="isDisabled"
