@@ -75,6 +75,7 @@ export class AgencyService {
 		highest_education: 'Highest Education',
 		years_of_experience: 'Years of Experience',
 		job_post: 'Job Post',
+		profile_picture: 'Profile Picture / Optional',
 	};
 
 	getAgenciesList(params: { [key: string]: any }): Observable<any> {

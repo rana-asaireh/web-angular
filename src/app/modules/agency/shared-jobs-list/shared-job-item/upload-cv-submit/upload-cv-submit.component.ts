@@ -77,6 +77,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				highest_education: data.highest_education?._id,
 				years_of_experience: data.years_of_experience,
 				mobile_number: data.mobile_number,
+				profile_picture: data.profile_picture,
 				cv: data.cv_link,
 			};
 

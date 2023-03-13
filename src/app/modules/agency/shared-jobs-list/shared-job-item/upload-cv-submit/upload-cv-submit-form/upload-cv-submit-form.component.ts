@@ -208,7 +208,6 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
 				showPreviewContainer: true,
-				hideField: true,
 			},
 		}),
 		new FileUpload({
@@ -269,10 +268,14 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				}
 			});
 			this.fileUploadInputs.forEach((fileUploadInput, index) => {
-				if (fileUploadInput.key === 'cv' && this.formValue) {
+				if (fileUploadInput.key === 'cv' && this.formValue?.cv) {
 					fileUploadInput.value = this.formValue.cv;
-					this.fileUploadInputs[index] = { ...fileUploadInput };
+					this.filesUploaded.cvUploaded = true;
+				} else if (fileUploadInput.key === 'profile_picture' && this.formValue?.profile_picture) {
+					fileUploadInput.value = this.formValue.profile_picture;
+					this.filesUploaded.profilePictureUploaded = true;
 				}
+				this.fileUploadInputs[index] = { ...fileUploadInput };
 			});
 			this.ref.detectChanges();
 			this.form.patchValue(this.formValue);
@@ -339,10 +342,6 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				fileUploadInput.value = this.formValue.cv;
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
-		});
-		this.form.get('profile_picture')?.valueChanges.subscribe(() => {
-			// profile_picture is not required, if uploaded make sure the upload is completed before submission
-			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
 		this.ref.detectChanges();
 		if (this.formValue) {
