@@ -15,6 +15,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class AgencyApplicationsListV2Component implements OnInit {
 	jobInfo: { jobId: string; jobTitle: string } | undefined;
+	agencyNewFlow = false;
 	activeComponent = 'applications';
 	routing = [
 		{
@@ -58,6 +59,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	loadWebsiteSettings() {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
 			this.websiteSettings = website;
+			this.agencyNewFlow = website.apply_new_agency_work_flow;
 		});
 	}
 
