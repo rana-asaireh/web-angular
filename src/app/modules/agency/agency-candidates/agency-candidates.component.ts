@@ -30,25 +30,33 @@ export class AgencyCandidatesComponent implements OnInit {
 		if (!this.jobInfo) {
 			this.jobInfo = this.agencyService.getParams(this.activatedRoute?.snapshot?.params);
 		}
-		this.loadCandidates();
-
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
+		if (this.isAgencyUser) {
+			this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+				this.paginationService.pagination.page = +(params.get('page') || '1');
+				this.params.page = this.paginationService.pagination.page;
+				this.loadCandidates();
+			});
+		} else {
 			this.loadCandidates();
-		});
+		}
 	}
 
 	loadCandidates(): void {
 		this.agencyService.getAgencyCandidates(this.jobInfo?.jobId || '', this.params).subscribe(data => {
 			this.agencyCandidates = data;
+			this.paginationService.setPagination(this.paginationService.pagination?.page, data.totalDocs, data.limit);
 		});
 	}
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.params.page = event;
-		scrollTo();
-		this.paginationService.updateURL();
+		if (this.isAgencyUser) {
+			scrollTo();
+			this.paginationService.updateURL();
+		} else {
+			this.loadCandidates();
+		}
 	}
 
 	reset(): void {
@@ -62,6 +70,8 @@ export class AgencyCandidatesComponent implements OnInit {
 		} else {
 			this.params = { ...this.params, [event.input.key]: event?.event?.id || yearMonthDay(event?.event?.date) };
 		}
+		this.params.page = 1;
+		this.paginationService.pagination.page = 1;
 		this.loadCandidates();
 	}
 }
