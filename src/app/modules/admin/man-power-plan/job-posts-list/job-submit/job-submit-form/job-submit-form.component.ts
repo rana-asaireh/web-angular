@@ -1730,7 +1730,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.get('orgStructureLevels')?.enable();
 			}
 			this.selectedOrgStructure?.levels.forEach((level, index) => {
-				this.onOrgStructureLevelUnitSelected(level, true);
+				this.onOrgStructureLevelUnitSelected(level, true); // must be true
 				this.orgStructureLevelControlLevelApprover
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
 					?.setValue((template?.approvers || [])[index]?.admins?.map((approver: Admin) => approver._id));
