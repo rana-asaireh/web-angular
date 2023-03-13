@@ -66,7 +66,7 @@ export class AgencyCandidatesListItemComponent implements OnInit {
 	}
 
 	convertCandidate(): void {
-		this.router.navigate(['agency/upload-cv', { candidate: this.user._id }]);
+		this.router.navigate(['agency/upload-cv', { jobPost: this.user.job_post, candidate: this.user._id }]);
 	}
 
 	acceptCandidate(): void {
