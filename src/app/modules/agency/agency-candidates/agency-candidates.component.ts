@@ -15,7 +15,7 @@ import { AgencyService } from '../services/agency.service';
 export class AgencyCandidatesComponent implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
 	isAgencyUser = false;
-	params = { page: 1 };
+	params = { page: 1, sort: 'created_at:-1' };
 	agencyCandidates!: AgencyCandidates;
 
 	constructor(
@@ -60,7 +60,7 @@ export class AgencyCandidatesComponent implements OnInit {
 	}
 
 	reset(): void {
-		this.params = { page: 1 };
+		this.params = { page: 1, sort: 'created_at:-1' };
 		this.loadCandidates();
 	}
 

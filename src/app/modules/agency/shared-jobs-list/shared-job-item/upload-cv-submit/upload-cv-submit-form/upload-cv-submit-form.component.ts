@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -258,6 +258,10 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			});
 			if (emailSchema) {
 				emailSchema.validation = { ...emailSchema?.validation, required: this.isEmailRequired };
+				this.form
+					.get('email')
+					?.setValidators(this.isEmailRequired ? [Validators.required, Validators.email] : Validators.email);
+				this.form.get('email')?.updateValueAndValidity();
 			}
 		}
 		if (changes.currentOptions?.currentValue) {
