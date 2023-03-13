@@ -5,7 +5,7 @@
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
-						'/agency/uploaded-job-applications/applications',
+						'/agency/uploaded-job-applications/' + (agencyNewFlow ? 'agency-candidates' : 'applications'),
 						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
 				  ]
 		"
