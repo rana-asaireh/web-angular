@@ -63,7 +63,7 @@ export class AgencyService {
 		visa_expiry_date: 'Visa Expiry Date / Optional',
 		job_post: 'Job Post',
 	};
-	agencyNewFlowFieldsMap: any = {
+	agencyCandidateFieldsMap = {
 		first_name: 'First Name',
 		last_name: 'Last Name',
 		email: 'Email',
@@ -298,7 +298,7 @@ export class AgencyService {
 
 	parseRow(agencyNewFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		const newRow = {};
-		const fields = !agencyNewFlow ? this.fieldsMap : this.agencyNewFlowFieldsMap;
+		const fields = !agencyNewFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
 		Object.keys(fields).map(key => {
 			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			newRow[key] = text;

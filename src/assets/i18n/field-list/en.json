@@ -1,6 +1,6 @@
 {
     "fields_list": {
-        "applications" : "Applications",
+        "agency_applications" : "Applications",
         "agency_candidates" : "Agency Candidates",
         "same_field_already_added":"Same Field Already Added",
         "contract_periods":"Contract Periods",

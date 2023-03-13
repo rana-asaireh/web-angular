@@ -15,7 +15,7 @@ import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency
 import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
 import { AgencyApplicationsListItemsComponent } from '@v2/agency-v2/components/agency-applications-list-items/agency-applications-list-items.component';
 import { AgencyCandidatesComponent } from './agency-candidates/agency-candidates.component';
-import { AgencyNewFlow } from './guards/agencyNewFlow.guard';
+import { AgencyCandidateGuard } from './guards/agencyCandidate.guard';
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
 	{
@@ -56,7 +56,7 @@ const routes: Routes = [
 		canActivate: [IsAgencyGuard],
 		children: [
 			{ path: 'applications', component: AgencyApplicationsListItemsComponent },
-			{ path: 'agency-candidates', component: AgencyCandidatesComponent, canActivate: [AgencyNewFlow] },
+			{ path: 'agency-candidates', component: AgencyCandidatesComponent, canActivate: [AgencyCandidateGuard] },
 		],
 	},
 	{ path: 'upload-cv', component: UploadCvSubmitComponent, canActivate: [IsAgencyGuard] },

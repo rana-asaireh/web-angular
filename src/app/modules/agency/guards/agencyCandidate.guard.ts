@@ -7,7 +7,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Injectable({
 	providedIn: 'root',
 })
-export class AgencyNewFlow implements CanActivate {
+export class AgencyCandidateGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return new Observable<boolean>(subject => {

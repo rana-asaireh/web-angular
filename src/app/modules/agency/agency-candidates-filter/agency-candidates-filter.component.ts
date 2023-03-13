@@ -34,31 +34,31 @@ export class AgencyCandidatesFilterComponent implements OnInit {
 	constructor(private agencyService: AgencyService) {}
 
 	ngOnInit(): void {
-		this.agencyNameList();
+		this.getAgenciesList();
 	}
 
-	agencyNameList(event?: { data: { term: string; items: [string] } }): void {
+	getAgenciesList(event?: { data: { term: string; items: [string] } }): void {
 		this.agencyService
 			.getAgenciesList({ term: event?.data?.term || '' })
 			.subscribe((data: { docs: { _id: string; full_name: string }[] }) => {
-				this.initAgencyNames(data);
+				if (data?.docs?.length) {
+					this.initAgencyNames(data);
+				}
 			});
 	}
 
 	initAgencyNames(data: { docs: { _id: string; full_name: string }[] }): void {
-		if (data.docs.length) {
-			this.agencyNames = {
-				key: 'name',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				label: 'talent_acquisition.agency',
-				options: data.docs.map((option: { _id: string; full_name: string }) => {
-					return {
-						_id: option._id,
-						option: option.full_name,
-					};
-				}),
-			};
-		}
+		this.agencyNames = {
+			key: 'name',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			label: 'talent_acquisition.agency',
+			options: data.docs.map((option: { _id: string; full_name: string }) => {
+				return {
+					_id: option._id,
+					option: option.full_name,
+				};
+			}),
+		};
 	}
 
 	resetForm(): void {

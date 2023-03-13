@@ -1,9 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AgencyCandidate } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -16,10 +16,11 @@ import { AgencyService } from '../../services/agency.service';
 	templateUrl: './agency-candidates-list-item.component.html',
 	styleUrls: ['./agency-candidates-list-item.component.scss'],
 })
-export class AgencyCandidatesListItemComponent implements OnInit {
+export class AgencyCandidatesListItemComponent {
 	@Input() user!: AgencyCandidate;
 	@Output() refreshApplicants = new EventEmitter();
 	@Input() isAgencyUser!: boolean;
+	STATUS = STATUS;
 	reason: DynamicInput = {
 		key: 'reject_reason',
 		label: 'talent_acquisition.reject_reason',
@@ -37,8 +38,6 @@ export class AgencyCandidatesListItemComponent implements OnInit {
 		private router: Router,
 		private toastService: ToastService,
 	) {}
-
-	ngOnInit(): void {}
 
 	deleteCandidate(): void {
 		const modalReference = this.modalService.open(ModalComponent);
@@ -65,7 +64,7 @@ export class AgencyCandidatesListItemComponent implements OnInit {
 		);
 	}
 
-	convertCandidate(): void {
+	convertCandidateToApplication(): void {
 		this.router.navigate(['agency/upload-cv', { jobPost: this.user.job_post, candidate: this.user._id }]);
 	}
 

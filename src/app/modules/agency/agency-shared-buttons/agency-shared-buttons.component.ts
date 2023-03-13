@@ -62,7 +62,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 
 	loadWebSiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.agencyNewFlow = !!data.apply_new_agency_work_flow;
+			this.agencyNewFlow = data.apply_new_agency_work_flow;
 		});
 	}
 

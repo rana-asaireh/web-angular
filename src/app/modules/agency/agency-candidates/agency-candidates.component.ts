@@ -13,7 +13,7 @@ import { AgencyService } from '../services/agency.service';
 	styleUrls: ['./agency-candidates.component.scss'],
 })
 export class AgencyCandidatesComponent implements OnInit {
-	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
+	@Input() jobInfo: { jobId: string; jobTitle?: string } | undefined;
 	isAgencyUser = false;
 	params = { page: 1, sort: 'created_at:-1' };
 	agencyCandidates!: AgencyCandidates;

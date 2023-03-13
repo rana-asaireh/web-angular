@@ -133,6 +133,11 @@ export const SHARED_ITEM_STATUS = {
 	PENDING: 2,
 	WAITING: 3,
 };
+export const STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+};
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',

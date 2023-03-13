@@ -1,0 +1,9 @@
+<div>
+	<img *ngIf="profileImage" [src]="profileImage" class="profile-image rounded" alt="profile image" />
+	<div
+		*ngIf="!profileImage"
+		class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar py-3"
+	>
+		<span class="rounded-circle text-primary fs-55 opacity-2 material-icons">{{ DEFAULT_USER_LOGO_CLASS }}</span>
+	</div>
+</div>

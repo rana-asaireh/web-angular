@@ -1,13 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
 	selector: 'hyr-agency-candidate-modal',
 	templateUrl: './agency-candidate-modal.component.html',
 	styleUrls: ['./agency-candidate-modal.component.scss'],
 })
-export class AgencyCandidateModalComponent implements OnInit {
+export class AgencyCandidateModalComponent {
 	@Input() jobId!: string;
-	constructor() {}
 
-	ngOnInit(): void {}
+	constructor() {}
 }

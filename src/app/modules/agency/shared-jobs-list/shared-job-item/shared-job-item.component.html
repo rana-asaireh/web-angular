@@ -5,7 +5,8 @@
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
-						'/agency/uploaded-job-applications/' + (agencyNewFlow ? 'agency-candidates' : 'applications'),
+						'/agency/uploaded-job-applications/' +
+							(isAgencyCandidateEnabled ? 'agency-candidates' : 'applications'),
 						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
 				  ]
 		"
@@ -48,7 +49,9 @@
 				[form]="formGroup"
 				[input]="bulkCvs"
 				class="d-flex w-100"
-				(fileUpdated)="agenciesService.validateCvsFile(this.agencyNewFlow, $event, sharedJob.job_post._id)"
+				(fileUpdated)="
+					agenciesService.validateCvsFile(isAgencyCandidateEnabled, $event, sharedJob.job_post._id)
+				"
 			></hyr-form-input>
 		</div>
 	</div>

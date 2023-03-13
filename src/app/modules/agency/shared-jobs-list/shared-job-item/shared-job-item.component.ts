@@ -31,7 +31,7 @@ export class SharedJobItemComponent implements OnInit {
 	isAdmin = false;
 	websiteSettings: WebsiteSettings | undefined;
 	USER_TYPES = USER_TYPES;
-	agencyNewFlow = false;
+	isAgencyCandidateEnabled = false;
 
 	constructor(
 		private router: Router,
@@ -60,7 +60,11 @@ export class SharedJobItemComponent implements OnInit {
 				showPreviewContainer: false,
 				showValidationMsg: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.agenciesService.validateCvsFile(this.agencyNewFlow, file, this.sharedJob.job_post._id);
+					return this.agenciesService.validateCvsFile(
+						this.isAgencyCandidateEnabled,
+						file,
+						this.sharedJob.job_post._id,
+					);
 				},
 				classes: 'w-100',
 			},
@@ -82,7 +86,7 @@ export class SharedJobItemComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
-			this.agencyNewFlow = !!settings.apply_new_agency_work_flow;
+			this.isAgencyCandidateEnabled = !!settings.apply_new_agency_work_flow;
 		});
 	}
 

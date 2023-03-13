@@ -1,16 +1,17 @@
 <div class="bg-white light-shadow p-3 mb-2 d-md-flex justify-content-md-between align-items-md-center">
-	<hyr-agency-candidate-info [user]="user"> </hyr-agency-candidate-info>
+	<hyr-agency-candidate-info [candidate]="user"> </hyr-agency-candidate-info>
+	<!-- actions for agency user to do-->
 	<div *ngIf="isAgencyUser" class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center">
-		<ng-container *ngIf="user.recruiter_response?.status === 1">
+		<ng-container *ngIf="user.recruiter_response?.status === STATUS.ACCEPTED">
 			<hyr-button
 				type="button"
 				classes="btn-primary mx-1"
 				label="settings.convert_candidate"
-				(clicked)="convertCandidate()"
+				(clicked)="convertCandidateToApplication()"
 			>
 			</hyr-button>
 		</ng-container>
-		<ng-container *ngIf="user.recruiter_response?.status === 2">
+		<ng-container *ngIf="user.recruiter_response?.status === STATUS.PENDING">
 			<hyr-button
 				type="button"
 				classes="btn-outline-danger btn-sm mx-1 w-100"
@@ -20,8 +21,9 @@
 			</hyr-button>
 		</ng-container>
 	</div>
+	<!-- actions for recruiter or admin to do -->
 	<div
-		*ngIf="!isAgencyUser && user.recruiter_response?.status === 2"
+		*ngIf="!isAgencyUser && user.recruiter_response?.status === STATUS.PENDING"
 		class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center"
 	>
 		<hyr-button

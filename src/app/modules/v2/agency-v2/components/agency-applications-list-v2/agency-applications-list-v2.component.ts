@@ -24,7 +24,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 		},
 		{
 			route: 'applications',
-			label: 'applications',
+			label: 'agency_applications',
 		},
 	];
 	websiteSettings!: WebsiteSettings;
