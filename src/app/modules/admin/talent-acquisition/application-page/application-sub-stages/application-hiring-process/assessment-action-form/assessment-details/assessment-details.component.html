@@ -8,9 +8,18 @@
 				{{ assessment.assessment?.name }}
 			</h5>
 		</div>
-		<div *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED" class="d-flex flex-column align-items-end">
-			<span class="font-weight-bold fs-12"> {{ 'talent_acquisition.assessments.result' | translate }} </span>
-			<h5 [ngClass]="getResultClass()">
+		<div class="d-flex flex-column align-items-end">
+			<hyr-button
+				label="talent_acquisition.assessment_history"
+				classes="btn-outline-primary btn-sm"
+				icon="history"
+				*ngIf="assessmentSubmissionHistory?.length"
+				(clicked)="viewAssessmentHistory()"
+			></hyr-button>
+			<span class="font-weight-bold fs-12" *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED">
+				{{ 'talent_acquisition.assessments.result' | translate }}
+			</span>
+			<h5 [ngClass]="getResultClass()" *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED">
 				{{ assessment.total_score }} / {{ assessment.assessment?.score }}
 				<span *ngIf="(assessment.total_score || 0) >= (assessment.assessment?.pass_score || 0)">
 					{{ 'talent_acquisition.assessments.passed' | translate }}

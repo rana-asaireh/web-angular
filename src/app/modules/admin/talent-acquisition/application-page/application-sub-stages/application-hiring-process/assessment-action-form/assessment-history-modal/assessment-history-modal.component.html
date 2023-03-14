@@ -1,0 +1,13 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'talent_acquisition.assessment_history' | translate }}
+	</h6>
+	<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
+</div>
+<div class="modal-body">
+	<hyr-assessment-details
+		class="border-bottom pb-1 mb-1"
+		*ngFor="let assessment of assessmentSubmissionHistory"
+		[assessment]="assessment"
+	></hyr-assessment-details>
+</div>

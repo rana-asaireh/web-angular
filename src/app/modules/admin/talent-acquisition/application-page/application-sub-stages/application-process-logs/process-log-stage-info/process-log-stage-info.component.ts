@@ -20,10 +20,10 @@ export class ProcessLogStageInfoComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.hasStageInfo =
-			!!this.processLog?.interview ||
-			!!this.processLog.offer ||
-			!!this.processLog.assessment_submission ||
-			!!this.processLog.checklist?.length;
+			!!this.processLog?.interviews?.length ||
+			!!this.processLog?.offers?.length ||
+			!!this.processLog?.assessment_submissions?.length ||
+			!!this.processLog?.checklist?.length;
 		this.assignCurrentAction();
 	}
 

@@ -609,6 +609,7 @@
         "offer_accept": "Offer has been accepted",
         "offer_reject": "Offer has been rejected",
         "view_more": "View More",
-        "profile_shared":"profile shared"
+        "profile_shared":"profile shared",
+        "assessment_history": "Assessment History"
     }
 }

@@ -17,7 +17,7 @@ export class OffersListHistoryComponent implements OnInit {
 	@Input() currentStageId = '';
 	@Input() withRoutingDoc = false;
 	@Input() withDeleted = false;
-	offersList!: HiringOfferModel[];
+	@Input() offersList!: HiringOfferModel[];
 
 	constructor(
 		public modalService: NgbModal,
@@ -27,7 +27,9 @@ export class OffersListHistoryComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getOffersList();
+		if (!this.offersList.length) {
+			this.getOffersList();
+		}
 	}
 
 	getOffersList(): void {

@@ -40,14 +40,14 @@ export interface ProcessLog {
 	stage: Stage;
 	moved_back: boolean;
 	comments: Comment[];
-	interview: InterviewGETModel;
+	interviews: InterviewGETModel[];
 	checklist: ChecklistResponse[];
-	offer: HireOfferModel;
+	offers: HireOfferModel[];
 	shared: {
 		shared: any[];
 		shared_status: any[];
 	};
-	assessment_submission: AssessmentSubmission;
+	assessment_submissions: AssessmentSubmission[];
 	created_by: By;
 	updated_by: By;
 	created_at: Date;

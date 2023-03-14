@@ -102,6 +102,8 @@ import { OfferProcessLogComponent } from './application-page/application-sub-sta
 import { ChecklistProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/checklist-process-log/checklist-process-log.component';
 import { ChecklistItemProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/checklist-process-log/checklist-item-process-log/checklist-item-process-log.component';
 import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
+import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
+import { AssessmentHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-history-modal/assessment-history-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -204,6 +206,8 @@ const declarations = [
 		ApplicationDocumentsModalComponent,
 		ApplicationDocumentsListComponent,
 		SharedOfferActionItemComponent,
+		AssessmentProcessLogComponent,
+		AssessmentHistoryModalComponent,
 	],
 	imports: [
 		CommonModule,

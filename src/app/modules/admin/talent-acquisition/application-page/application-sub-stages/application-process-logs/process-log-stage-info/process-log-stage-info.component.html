@@ -18,11 +18,8 @@
 		*ngIf="currentAction === STAGE_ACTIONS.OFFER_CYCLE"
 		[processLog]="processLog"
 	></hyr-offer-process-log>
-	<hyr-assessment-details
-		*ngIf="currentAction === STAGE_ACTIONS.ASSESSMENT"
-		class="pb-4"
-		[assessment]="processLog.assessment_submission"
-	></hyr-assessment-details>
+	<hyr-assessment-process-log *ngIf="currentAction === STAGE_ACTIONS.ASSESSMENT" [processLog]="processLog">
+	</hyr-assessment-process-log>
 </div>
 <hyr-profile-approval-process-log
 	*ngIf="currentAction === STAGE_ACTIONS.PROFILE_APPROVAL"
