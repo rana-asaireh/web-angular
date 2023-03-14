@@ -127,6 +127,8 @@
         "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
         "matching_score_enabled": "تفعيل نتيجة المطابقة",
         "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة",
+        "career_fair_settings": "إعدادات معرض الوظائف",
+        "career_fair_enabled": "تفعيل معرض الوظائف",
         "microsoft": {
             "title": "مايكروسوفت",
             "enabled": "مفعل",

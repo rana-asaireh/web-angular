@@ -786,6 +786,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	careerFairEnabled: DynamicInput = {
+		key: 'career_fair_enabled',
+		label: 'technical_settings.career_fair_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -993,6 +1005,7 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
@@ -1237,6 +1250,7 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				career_fair_enabled: this.formGroup.value.career_fair_enabled,
 				password_history: this.formGroup.value.numberOfPasswords,
 				microsoft_enabled: this.formGroup.value.microsoft_enabled,
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,

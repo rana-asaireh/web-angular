@@ -103,6 +103,7 @@ import { ConvertScorePipe } from './pipes/convert-score.pipe';
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
+import { RegistrationFormSectionFormComponent } from '../modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
 const components = [
@@ -193,6 +194,7 @@ const components = [
 	InfoCardComponent,
 	DashboardModalComponent,
 	UpdateJoiningDateComponent,
+	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,
 	SignatureFormComponent,
 ];
