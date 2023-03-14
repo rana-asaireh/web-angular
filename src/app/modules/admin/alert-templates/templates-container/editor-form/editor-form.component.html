@@ -13,6 +13,18 @@
 				></hyr-languages-tabs>
 			</div>
 
+			<div class="d-flex align-items-start flex-column mb-4" *ngIf="isDelayShown">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="delayEnabledToggle"
+					(change)="onCheckboxIsDelayChange()"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="delayEnabledToggle.value"
+					[inputData]="delay"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 			<p class="fs-14">
 				{{
 					(alertType === ALERT_TYPE.NOTIFICATION

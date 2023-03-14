@@ -179,6 +179,7 @@ export class JobPostSubmitService {
 				applicants_names: formData.applicants_names,
 			},
 			extra_details: {
+				targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
 				job_type: formData.jobType,
 				contract_period: formData.contractPeriod,
 				similar_job_titles: formData.similar_job_titles || [],
@@ -253,7 +254,7 @@ export class JobPostSubmitService {
 				sector: !!formData.criteriaSector,
 				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
 				return {
 					first_name: candidate.first_name,
 					last_name: candidate.last_name,
@@ -325,6 +326,7 @@ export class JobPostSubmitService {
 		}
 		const extraDetails = jobPost.extra_details
 			? {
+					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
 					jobType: jobPost.extra_details.job_type?._id,
 					contractPeriod: jobPost.extra_details.contract_period?._id,
 					similar_job_titles: jobPost.extra_details.similar_job_titles || [],

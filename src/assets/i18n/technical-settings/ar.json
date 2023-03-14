@@ -12,6 +12,7 @@
         "is_default_language": "تعيين لغة افتراضية؟",
         "dictionary_language_added_successfully": "تم إضافة اللغة بنجاح",
         "dictionary_language_updated_successfully": "تم تحديث اللغة بنجاح",
+        "show_nomination":"اظهار قسم الترشيح عند انشاء وظيفة",
         "limited_sessions":"جلسات محدودة",
         "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time":"العمر الافتراضي لكلمة السر",

@@ -20,6 +20,7 @@
 
 <hyr-job-submit-form
 	[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
+	[isCopy]="isCopy"
 	[form]="form"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
