@@ -515,7 +515,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	abilityToShowExEmployee: DynamicInput = {
 		key: 'ability_to_show_is_ex_employee',
-		label: 'technical_settings.ability_to_show_ex_employee',
+		label: 'technical_settings.ability_to_show_is_ex_employee',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold',

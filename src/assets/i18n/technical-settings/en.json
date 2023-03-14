@@ -1,6 +1,6 @@
 {
     "technical_settings": {
-        "ability_to_show_ex_employee": "Show is ex employee question",
+        "ability_to_show_is_ex_employee": "Hide is ex employee question",
         "languages": "Languages",
         "language_name": "Language name",
         "language_native_name": "Language native name",
