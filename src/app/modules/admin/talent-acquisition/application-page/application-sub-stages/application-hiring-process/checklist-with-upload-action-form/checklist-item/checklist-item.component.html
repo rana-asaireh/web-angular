@@ -166,12 +166,16 @@
 		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
 		*ngIf="
-			lastAction?.created_by?.name &&
+			(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 			(!isVisaDropdown || needsVisa) &&
-			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
+			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
+			lastAction?.created_by?._id !== currentUserObject?._id
 		"
 	>
-		{{ 'talent_acquisition.handled_by' | translate: { handledBy: lastAction?.created_by?.name } }}
+		{{
+			'talent_acquisition.handled_by'
+				| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
+		}}
 	</label>
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
@@ -188,10 +192,7 @@
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="
-			(item.document && item.can_confirm?.length && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
-			getFieldStatus() === CHECKLIST_STATUS.CONFIRMED
-		"
+		*ngIf="isConfirmedStatusVisible()"
 	>
 		{{
 			'talent_acquisition.confirmed_by'
