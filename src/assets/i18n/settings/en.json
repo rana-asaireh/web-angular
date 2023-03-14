@@ -1159,6 +1159,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "officer" : "Officer",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
         "offer_cycle": "Offer cycle",
