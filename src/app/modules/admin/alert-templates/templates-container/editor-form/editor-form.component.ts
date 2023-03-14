@@ -14,7 +14,8 @@ import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
-
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -36,6 +37,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	formGroup: FormGroup = new FormGroup({});
+	isDelayShown?: Boolean;
 	editorContent = '';
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
@@ -52,8 +54,34 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
+			switchSize: 'sm',
 		},
 	});
+
+	delayEnabledToggle: DynamicInput = {
+		key: 'delay_enabled_toggle',
+		label: 'settings.days.is_delay',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	delay: DynamicInput = {
+		key: 'delay',
+		label: 'settings.days.send_after',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [
+			{ _id: '1', option: 'settings.days.one_day' },
+			{ _id: '2', option: 'settings.days.two_days' },
+			{ _id: '3', option: 'settings.days.three_days' },
+			{ _id: '4', option: 'settings.days.four_days' },
+			{ _id: '5', option: 'settings.days.five_days' },
+			{ _id: '6', option: 'settings.days.six_days' },
+			{ _id: '7', option: 'settings.days.seven_days' },
+		],
+	};
 	ALERT_TYPE = ALERT_TYPE;
 
 	constructor(
@@ -84,6 +112,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			this.formGroup.removeControl('email_enabled');
 			this.formGroup.removeControl('notification_enabled');
 			this.formGroup.removeControl('notification_title');
+			this.formGroup.removeControl('delay');
 			this.alertType === ALERT_TYPE.NOTIFICATION ? this.initNotificationForm() : this.initEmailForm();
 		}
 	}
@@ -131,6 +160,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
+		this.isDelayShown = this.templateData.is_delay;
+		this.formGroup.controls.delay_enabled_toggle?.patchValue(!!this.templateData.delay);
+		this.delayEnabledToggle.value = !!this.templateData.delay;
+		this.delay.answer = !!this.templateData.delay ? [`${this.templateData.delay}`] : [];
 	}
 
 	preview(): void {
@@ -171,6 +204,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 						notification_enabled: res.notification_enabled,
 						notification_title: res.notification_title,
 						notification_content: res.notification_content,
+						delay: res.delay,
 					});
 				});
 			})
@@ -193,7 +227,12 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			updateData.content = this.editorContent;
 			updateData.email_enabled = this.formGroup.controls.email_enabled?.value;
 			updateData.subject = this.formGroup.controls.subject?.value;
+			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}
 		this.formSubmitted.emit(updateData);
+	}
+
+	onCheckboxIsDelayChange() {
+		this.delayEnabledToggle.value = !this.delayEnabledToggle.value;
 	}
 }

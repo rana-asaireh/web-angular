@@ -7,7 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./boxes-info.component.scss'],
 })
 export class BoxesInfoComponent implements OnInit {
-	@Input() list: any[] = [];
+	@Input() list: any[] | undefined = [];
 	currentUserLanguage = '';
 
 	constructor(private currentUserService: CurrentUserService) {}
