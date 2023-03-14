@@ -72,6 +72,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	enabledChecklistItem = false;
 	currentUserObject: User | undefined;
 	lastAction: ChecklistAction | undefined;
+	USER_TYPES = USER_TYPES;
 	inChargePriorityRankMatrix = {
 		[IN_CHARGE.OFFICER]: 4,
 		[IN_CHARGE.RECRUITER]: 3,
@@ -665,6 +666,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isFieldStatusVisible(): boolean {
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
+		const whoDidTheLastAction = this.lastAction?.created_by;
+		// don't show the status if the user who did the action and approved the action
+		if (whoDidTheLastAction?._id === this.lastAction?.response?.by?._id) {
+			return false;
+		}
 		if (this.item.incharge?.length && this.item.can_confirm?.length) {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 				return (
@@ -687,7 +693,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				);
 			}
 		}
-		const whoDidTheLastAction = this.lastAction?.created_by;
 		if (
 			whoDidTheLastAction?.type === USER_TYPES.ADMIN &&
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
@@ -707,6 +712,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS))
 		);
+	}
+
+	isConfirmedStatusVisible(): boolean {
+		if (
+			((this.item.document &&
+				this.item.can_confirm?.length &&
+				this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
+				this.getFieldStatus() === CHECKLIST_STATUS.CONFIRMED) &&
+			this.lastAction?.created_by?._id !== this.lastAction?.response?.by?._id
+		) {
+			return true;
+		}
+		return false;
 	}
 
 	onSaveClicked(): void {
