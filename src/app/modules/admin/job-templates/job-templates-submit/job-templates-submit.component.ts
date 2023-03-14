@@ -145,6 +145,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		});
 	}
 
+	// TODO:unify the code with job post and handle duplicates
 	generateTranslations(): void {
 		const formData = this.formGroup.getRawValue();
 		this.translations[this.selectedLanguage] = {

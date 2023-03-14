@@ -585,6 +585,7 @@ export class JobSubmitComponent implements OnInit {
 		});
 	}
 
+	// TODO:unify the code with job template and handle duplicates
 	generateTranslations(): void {
 		const formData = this.form.getRawValue();
 		this.translations[this.selectedLanguage] = {
