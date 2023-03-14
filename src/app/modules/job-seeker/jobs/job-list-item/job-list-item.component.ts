@@ -76,7 +76,9 @@ export class JobListItemComponent implements OnInit {
 
 	navigateToJobDetails(): void {
 		this.router.navigateByUrl(
-			this.isPublic ? 'details/' + this.jobPost._id : '/job-seeker/jobs/details/' + this.jobPost._id,
+			!this.currentUserService.getUserData()
+				? '/jobs/details/' + this.jobPost._id
+				: '/job-seeker/jobs/details/' + this.jobPost._id,
 		);
 	}
 }
