@@ -16,7 +16,7 @@
 	</div>
 	<div class="my-2">
 		<hyr-application-details
-			[analytics]="analytics"
+			[stagesCount]="analytics?.stage_count"
 			[dashboardFormGroup]="formGroup"
 			[websiteSettings]="websiteSettings"
 		></hyr-application-details>
@@ -24,7 +24,9 @@
 	<div class="row px-2">
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="analytics.total_number_of_views === undefined"></hyr-skeleton-loader>
 				<hyr-simple-info-card
+					*ngIf="analytics.total_number_of_views !== undefined"
 					label="dashboard.total_to_of_job_views"
 					[value]="analytics.total_number_of_views"
 				></hyr-simple-info-card>
@@ -32,7 +34,10 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="analytics.total_job_applications === undefined"></hyr-skeleton-loader>
+
 				<hyr-simple-info-card
+					*ngIf="analytics.total_job_applications !== undefined"
 					label="dashboard.total_to_of_job_applications"
 					[value]="analytics.total_job_applications"
 				></hyr-simple-info-card>
@@ -40,14 +45,26 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="analytics.average_application_ratio === undefined"></hyr-skeleton-loader>
+
 				<hyr-simple-info-card
+					*ngIf="analytics.average_application_ratio !== undefined"
 					label="dashboard.average_application_ratio"
 					[value]="averageApplicationRatio"
 				></hyr-simple-info-card>
 			</div>
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
-			<div class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden">
+			<div
+				*ngIf="analytics.percentages?.applications?.applicants_by_locations === undefined"
+				class="p-4 bg-white primary-radius light-shadow h-100"
+			>
+				<hyr-skeleton-loader></hyr-skeleton-loader>
+			</div>
+			<div
+				*ngIf="analytics.percentages?.applications?.applicants_by_locations !== undefined"
+				class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden"
+			>
 				<hyr-geo-map [countriesData]="countriesData" (mapClicked)="mapClicked($event)"></hyr-geo-map>
 			</div>
 		</div>
@@ -55,17 +72,35 @@
 	<div class="row px-2">
 		<div class="col-lg-4 p-2">
 			<div class="p-3 bg-white primary-radius light-shadow h-100">
-				<hyr-info-card-list [info]="requisitionStatistics"></hyr-info-card-list>
+				<hyr-skeleton-loader
+					*ngIf="
+						!(analytics.total_number_of_requisitions !== undefined && analytics.job_analysis !== undefined)
+					"
+				></hyr-skeleton-loader>
+				<hyr-info-card-list
+					*ngIf="analytics.total_number_of_requisitions !== undefined && analytics.job_analysis !== undefined"
+					[info]="requisitionStatistics"
+				></hyr-info-card-list>
 			</div>
 		</div>
 		<div class="col-lg-4 p-2">
 			<div class="p-3 bg-white primary-radius light-shadow h-100">
-				<hyr-info-card-list [info]="publishJobsStatistics"></hyr-info-card-list>
+				<hyr-skeleton-loader
+					*ngIf="!(analytics.total_published_jobs !== undefined && analytics.job_analysis !== undefined)"
+				></hyr-skeleton-loader>
+				<hyr-info-card-list
+					*ngIf="analytics.total_published_jobs !== undefined && analytics.job_analysis !== undefined"
+					[info]="publishJobsStatistics"
+				></hyr-info-card-list>
 			</div>
 		</div>
 		<div class="col-lg-4 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-top-words-search [keywordsList]="analytics.search.common_keywords"></hyr-top-words-search>
+				<hyr-skeleton-loader *ngIf="!analytics?.search"></hyr-skeleton-loader>
+				<hyr-top-words-search
+					*ngIf="analytics?.search"
+					[keywordsList]="analytics.search?.common_keywords"
+				></hyr-top-words-search>
 			</div>
 		</div>
 	</div>
@@ -73,7 +108,9 @@
 	<div class="row px-2">
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.search"></hyr-skeleton-loader>
 				<hyr-simple-info-card
+					*ngIf="analytics.search"
 					label="dashboard.candidate_searches_run"
 					[value]="analytics.search.total_searches"
 				></hyr-simple-info-card>
@@ -81,12 +118,17 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-box-info [list]="analytics.delayed_vacancies"></hyr-box-info>
+				<hyr-skeleton-loader *ngIf="!analytics?.delayed_vacancies"></hyr-skeleton-loader>
+				<hyr-box-info *ngIf="analytics?.delayed_vacancies" [list]="analytics?.delayed_vacancies"></hyr-box-info>
 			</div>
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader
+					*ngIf="analytics?.average_applicants_per_job_post === undefined"
+				></hyr-skeleton-loader>
 				<hyr-simple-info-card
+					*ngIf="analytics?.average_applicants_per_job_post !== undefined"
 					label="dashboard.average_applicants_job_post"
 					[value]="averageApplicantsPerJobPost"
 				></hyr-simple-info-card>
@@ -94,7 +136,9 @@
 		</div>
 		<div class="col-lg-3 col-md-6 p-2">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="analytics?.avg_views_per_job_post === undefined"></hyr-skeleton-loader>
 				<hyr-simple-info-card
+					*ngIf="analytics?.avg_views_per_job_post !== undefined"
 					label="dashboard.average_views_job_post"
 					[value]="averageViewsPerJobPost"
 				></hyr-simple-info-card>
@@ -104,12 +148,37 @@
 	<div class="row px-2">
 		<div class="col-lg-6 p-2">
 			<div class="bg-white primary-border light-shadow">
-				<hyr-vertical-bars [analysisItem]="jobPosting" title="dashboard.job_postings"></hyr-vertical-bars>
+				<div
+					*ngIf="!(analytics.job_posting_stats !== undefined && analytics.total_published_jobs !== undefined)"
+					class="p-4 bg-white primary-radius light-shadow h-100"
+				>
+					<hyr-skeleton-loader></hyr-skeleton-loader>
+				</div>
+
+				<hyr-vertical-bars
+					*ngIf="analytics.job_posting_stats !== undefined && analytics.total_published_jobs !== undefined"
+					[analysisItem]="jobPosting"
+					title="dashboard.job_postings"
+				></hyr-vertical-bars>
 			</div>
 		</div>
 		<div class="col-lg-6 p-2">
 			<div class="bg-white primary-border light-shadow">
+				<div
+					*ngIf="
+						!(
+							analytics.job_applications_stats !== undefined &&
+							analytics.total_job_applications !== undefined
+						)
+					"
+					class="p-4 bg-white primary-radius light-shadow h-100"
+				>
+					<hyr-skeleton-loader></hyr-skeleton-loader>
+				</div>
 				<hyr-vertical-bars
+					*ngIf="
+						analytics.job_applications_stats !== undefined && analytics.total_job_applications !== undefined
+					"
 					[analysisItem]="jobApplications"
 					title="dashboard.jobs_applications"
 				></hyr-vertical-bars>
@@ -119,17 +188,23 @@
 	<div class="d-md-flex flex-md-wrap row-cols-lg-3 mx-n2">
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.applications?.country"></hyr-skeleton-loader>
 				<hyr-analysis-bars
-					[analysisItem]="analytics.percentages[0]"
+					*ngIf="analytics?.percentages?.applications?.country"
+					[analysisItem]="analytics.percentages?.applications?.country"
 					title="dashboard.application_received_by_country"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.applications?.sector"></hyr-skeleton-loader>
 				<hyr-analysis-bars
-					[analysisItem]="analytics.percentages[1]"
+					*ngIf="analytics.percentages?.applications?.sector"
+					[analysisItem]="analytics.percentages?.applications?.sector"
 					title="dashboard.application_received_by_sector"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -138,9 +213,12 @@
 			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.NATIONALITY)"
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.applications?.nationality"></hyr-skeleton-loader>
 				<hyr-analysis-bars
-					[analysisItem]="analytics.percentages[2]"
+					*ngIf="analytics.percentages?.applications?.nationality"
+					[analysisItem]="analytics.percentages?.applications?.nationality"
 					title="dashboard.application_received_by_nationality"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -149,17 +227,23 @@
 			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.AGE)"
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.applications?.age_group"></hyr-skeleton-loader>
 				<hyr-analysis-bars
-					[analysisItem]="analytics.percentages[3]"
+					*ngIf="analytics.percentages?.applications?.age_group"
+					[analysisItem]="analytics.percentages?.applications?.age_group"
 					title="dashboard.application_received_by_age_group"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.applications?.education"></hyr-skeleton-loader>
 				<hyr-analysis-bars
-					[analysisItem]="analytics.percentages[4]"
+					*ngIf="analytics.percentages?.applications?.education"
+					[analysisItem]="analytics.percentages?.applications?.education"
 					title="dashboard.application_received_by_education"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -168,9 +252,12 @@
 			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.GENDER)"
 		>
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.percentages?.applications?.gender"></hyr-skeleton-loader>
 				<hyr-analysis-bars
-					[analysisItem]="analytics.percentages[5]"
+					*ngIf="analytics.percentages?.applications?.gender"
+					[analysisItem]="analytics.percentages?.applications?.gender"
 					title="dashboard.application_received_by_gender"
+					[total]="analytics?.percentages?.total || 0"
 				></hyr-analysis-bars>
 			</div>
 		</div>
@@ -178,29 +265,46 @@
 	<div class="d-md-flex row-cols-md-2 mx-n2">
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader *ngIf="!analytics?.funnelAnalyticsStages"></hyr-skeleton-loader>
 				<hyr-funnel-analytics
+					*ngIf="analytics.funnelAnalyticsStages"
 					[formGroup]="formGroup"
-					[analysisItem]="analytics.percentages[6]"
+					[analysisItem]="analytics.funnelAnalyticsStages"
 					title="dashboard.funnel_analytics"
 				></hyr-funnel-analytics>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="p-3 mb-3 bg-white primary-radius light-shadow h-100">
-				<hyr-simple-info-card label="dashboard.average_cost_hire" [value]="averageCostPerHire">
+				<hyr-skeleton-loader *ngIf="analytics?.avg_cost_per_hire === undefined"></hyr-skeleton-loader>
+
+				<hyr-simple-info-card
+					*ngIf="analytics?.avg_cost_per_hire !== undefined"
+					label="dashboard.average_cost_hire"
+					[value]="averageCostPerHire"
+				>
 					></hyr-simple-info-card
 				>
 			</div>
 			<div class="p-3 bg-white primary-radius light-shadow h-100 mt-2">
-				<hyr-simple-info-card label="dashboard.days_to_hire" [value]="daysToHire"></hyr-simple-info-card>
+				<hyr-skeleton-loader *ngIf="!analytics?.days_to_hire"></hyr-skeleton-loader>
+				<hyr-simple-info-card
+					*ngIf="analytics.days_to_hire"
+					label="dashboard.days_to_hire"
+					[value]="analytics.days_to_hire"
+				></hyr-simple-info-card>
 			</div>
 		</div>
 	</div>
 	<div class="d-md-flex row-cols-md-2 mx-n2">
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader
+					*ngIf="!analytics?.percentages?.applications?.hiring_sources_percentage"
+				></hyr-skeleton-loader>
 				<hyr-funnel-analytics
-					[analysisItem]="analytics.percentages[7]"
+					*ngIf="analytics?.percentages?.applications?.hiring_sources_percentage"
+					[analysisItem]="analytics?.percentages?.applications?.hiring_sources_percentage"
 					title="dashboard.hiring_source"
 					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringSourceDetails')"
 				></hyr-funnel-analytics>
@@ -208,8 +312,12 @@
 		</div>
 		<div class="d-flex flex-column justify-content-between w-100 p-2">
 			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-skeleton-loader
+					*ngIf="!analytics?.percentages?.applications?.hiring_types_percentage"
+				></hyr-skeleton-loader>
 				<hyr-funnel-analytics
-					[analysisItem]="analytics.percentages[8]"
+					*ngIf="analytics?.percentages?.applications?.hiring_types_percentage"
+					[analysisItem]="analytics?.percentages?.applications?.hiring_types_percentage"
 					title="dashboard.hiring_type"
 					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringTypesDetails')"
 				></hyr-funnel-analytics>

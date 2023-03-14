@@ -579,15 +579,23 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.enableDisableControl(this.officerApprovers.key, !formValue[this.recruiterCanConfirm.key]);
 		} else if (document || dynamicDocument) {
 			// 1- anyone can be incharge together
-			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.recruiterCanConfirm.key]);
+			this.enableDisableControl(
+				this.recruiterCanConfirm.key,
+				(!formValue[this.uploadFromRecruiter.key] && !formValue[this.officerCanConfirm.key]) ||
+					(formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]),
+			);
+			formValue[this.recruiterCanConfirm.key] = this.form?.get(this.recruiterCanConfirm.key)?.value;
 			this.enableDisableControl(this.uploadFromAgency.key, !formValue[this.agencyCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromCandidate.key, !formValue[this.candidateCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromOfficer.key, true);
 			this.form?.get(this.officerCanConfirm.key)?.enable();
 
 			this.enableDisableControl(
-				this.recruiterCanConfirm.key,
-				!formValue[this.uploadFromRecruiter.key] && !formValue[this.officerCanConfirm.key],
+				this.uploadFromRecruiter.key,
+				!!(
+					!formValue[this.recruiterCanConfirm.key] ||
+					(formValue[this.recruiterCanConfirm.key] && formValue[this.uploadFromCandidate.key])
+				),
 			);
 
 			this.enableDisableControl(this.agencyCanConfirm.key, !formValue[this.uploadFromAgency.key]);
@@ -625,12 +633,23 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.enableDisableControl(this.candidateCanConfirm.key, true);
 			}
 		} else {
-			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.recruiterCanConfirm.key]);
+			this.enableDisableControl(
+				this.recruiterCanConfirm.key,
+				!formValue[this.uploadFromRecruiter.key] ||
+					!!(formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]),
+			);
+			formValue[this.recruiterCanConfirm.key] = this.form?.get(this.recruiterCanConfirm.key)?.value;
 			this.enableDisableControl(this.uploadFromAgency.key, !formValue[this.agencyCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromCandidate.key, !formValue[this.candidateCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromOfficer.key, true);
 
-			this.enableDisableControl(this.recruiterCanConfirm.key, !formValue[this.uploadFromRecruiter.key]);
+			this.enableDisableControl(
+				this.uploadFromRecruiter.key,
+				!!(
+					!formValue[this.recruiterCanConfirm.key] ||
+					(formValue[this.recruiterCanConfirm.key] && formValue[this.uploadFromCandidate.key])
+				),
+			);
 			this.enableDisableControl(this.agencyCanConfirm.key, !formValue[this.uploadFromAgency.key]);
 			this.enableDisableControl(this.candidateCanConfirm.key, !formValue[this.uploadFromCandidate.key]);
 			this.enableDisableControl(this.officerCanConfirm.key, true);

@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "show_nomination":"اظهار قسم الترشيح عند انشاء وظيفة",
         "limited_sessions":"جلسات محدودة",
         "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time":"العمر الافتراضي لكلمة السر",
