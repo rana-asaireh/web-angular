@@ -25,6 +25,7 @@
 				</div>
 				<div class="m-3">
 					<hyr-registration-form-steps-generator
+						*ngIf="!registrationFormData?.career_fair"
 						[numberOfSteps]="formSteps.length"
 						[activeStepNumber]="activeStepNumber"
 						[isClickable]="true"

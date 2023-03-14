@@ -1,0 +1,63 @@
+<div class="d-flex justify-content-between mb-2">
+	<p class="fs-16">{{ (id ? 'career_fair_events.update' : 'career_fair_events.new') | translate }}</p>
+	<hyr-back></hyr-back>
+</div>
+<div class="w-100 bg-white">
+	<div class="d-flex flex-wrap border-bottom p-3">
+		<div class="col-12 border-bottom mb-2 d-flex align-items-center">
+			<hyr-dynamic-input-painter [inputData]="imageInput" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+			<div>{{ 'career_fair_events.job_image' | translate }}</div>
+		</div>
+		<hyr-dynamic-input-painter
+			[inputData]="jobTitleInput"
+			[formGroup]="formGroup"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="countryInput"
+			[formGroup]="formGroup"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="cityInput"
+			[formGroup]="formGroup"
+			[renderCountryWithCity]="false"
+			[selectedCountry]="formGroup.value.country"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="genderInput"
+			[formGroup]="formGroup"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="startDateInput"
+			[formGroup]="formGroup"
+			(dateChanged)="assignEndDateValidation()"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="endDateInput"
+			[formGroup]="formGroup"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="addressInput"
+			[formGroup]="formGroup"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="activeInput"
+			[formGroup]="formGroup"
+			class="col-md-4 mb-2"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="p-3">
+		<hyr-button
+			[label]="id ? 'career_fair_events.update' : 'career_fair_events.create'"
+			classes="btn-primary"
+			(clicked)="saveEvent()"
+			type="button"
+		></hyr-button>
+	</div>
+</div>
