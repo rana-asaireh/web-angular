@@ -78,6 +78,7 @@ export interface WebsiteSettings {
 	notify_candidate: boolean;
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
+	notify_candidate_once_moved: boolean;
 	enable_contract_type: boolean;
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;

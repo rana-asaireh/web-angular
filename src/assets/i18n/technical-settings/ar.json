@@ -134,6 +134,7 @@
         "zoom_enabled":"مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
+        "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
         "enable_visibility_of_contract_type": "تفعيل نوع العقد",
         "stage_templates_enabled": "تفعيل قوالب المراحل",
         "hiring_manager_settings":"اعدادات مدير التوظيف",

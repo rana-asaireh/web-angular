@@ -141,6 +141,7 @@
         "comment_on_request_job":"Enable Comment On Job Request",
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
+        "notify_candidate_once_moved": "ability to notify the candidate",
         "enable_visibility_of_contract_type": "Enable Contract Type",
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",

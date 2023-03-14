@@ -202,6 +202,8 @@ const components = [
 	HelpPanelComponent,
 	SignatureFormComponent,
 	FilesViewerComponent,
+	HelpPanelComponent,
+	FilesViewerComponent,
 ];
 
 @NgModule({

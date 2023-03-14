@@ -79,6 +79,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./job-submit-form.component.scss'],
 })
 export class VacancySubmitFormComponent implements OnInit, OnChanges {
+	@Input() isCopy = false;
 	@Input() isFullDetails = false;
 	@Input() jobPostId = '';
 	@Input() jobPost!: JobPostGETModel;
@@ -95,7 +96,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
-	@Input() isCopy = false;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
