@@ -261,9 +261,20 @@ export class ApplicationDetailService {
 		);
 	}
 
-	onSiteCandidateSign(id: string, body: { signature_image: string; pad_signature: string }): Observable<JobOffer> {
+	onSiteCandidateSign(
+		id: string,
+		body: {
+			signature_image: string;
+			pad_signature: string;
+			initial_signature_image?: string;
+			initial_pad_signature?: string;
+		},
+	): Observable<JobOffer> {
 		if (body.signature_image) {
 			body.pad_signature = '';
+		}
+		if (body.initial_signature_image) {
+			body.initial_pad_signature = '';
 		}
 		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}

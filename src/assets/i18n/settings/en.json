@@ -1159,6 +1159,7 @@
     },
     "stages_builder": {
         "optional": "Optional",
+        "initial_candidate_signature" : "Initial Candidate Signiture",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
         "offer_cycle": "Offer cycle",
@@ -1616,6 +1617,17 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
+    },
+    "days":{
+        "one_day":"1 day",
+        "two_days":"2 days",
+        "three_days":"3 days",
+        "four_days":"4 days",
+        "five_days":"5 days",
+        "six_days":"6 days",
+        "seven_days":"7 days",
+        "send_after":"Send After",
+        "is_delay":"Is delay"
     },
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
     "restore_value_success": "{{value}} was restored successfully",
