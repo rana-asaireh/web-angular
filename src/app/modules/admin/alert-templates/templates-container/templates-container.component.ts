@@ -66,9 +66,8 @@ export class TemplatesContainerComponent implements OnInit {
 		});
 	}
 
-	preview(emailTemplateData: AlertTemplate): void {
+	preview(): void {
 		this.mode = 'preview';
-		this.selectedAlertTemplate = emailTemplateData;
 	}
 
 	exitPreview(): void {
