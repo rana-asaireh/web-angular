@@ -58,10 +58,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer && this.activeOffer.offer_file) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)),
-				this.activeOffer.offer_file,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)));
 		}
 	}
 
@@ -126,6 +123,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			.subscribe(data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				if (data.joining_date) {

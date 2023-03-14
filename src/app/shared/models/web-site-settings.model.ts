@@ -3,6 +3,7 @@ import { ActiveService } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
+import { UserEmail } from './system-users.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -56,6 +57,9 @@ export interface WebsiteSettings {
 	default_language: string;
 	add_job: boolean;
 	multi_factor_authentication: boolean;
+	limited_sessions: boolean;
+	password_life_time: number;
+	password_history: number;
 	social_media: SocialMediaSettings;
 	targeted_org_structure_enabled: boolean;
 	performance_measurement_enabled: boolean;
@@ -87,6 +91,10 @@ export interface WebsiteSettings {
 	job_seeker_can_update_joining_date: boolean;
 	show_applications_by_hiring_manager: boolean;
 	career_fair_enabled: boolean;
+	password_life_time_excluded_users: { user: UserEmail }[];
+	session_excluded_users: { user: UserEmail }[];
+	microsoft_settings: ActiveService;
+	show_nominee_section?: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

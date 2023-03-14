@@ -17,10 +17,7 @@ export class ApplicationDocumentsListComponent implements OnInit {
 	ngOnInit(): void {}
 
 	downloadFile(document: ApplicantDocument): void {
-		downloadFileUsingUrl(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)),
-			document.file,
-		);
+		downloadFileUsingUrl(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)));
 	}
 
 	renderLabel(document: ApplicantDocument): string {

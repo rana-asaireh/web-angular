@@ -5,8 +5,6 @@ import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { Stage } from '@shared/models/stages.model';
 import { apiPaths } from '@shared/api-paths';
-import { FilesService } from '@shared/services/files.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -43,7 +41,6 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	constructor(
 		public modalService: NgbModal,
-		private filesService: FilesService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
@@ -75,10 +72,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)),
-				this.activeOffer.offer_file,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)));
 		}
 	}
 
@@ -93,11 +87,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	// TODO:: hide when routing doc disabled
 	previewRoutingDoc(): void {
 		if (this.activeOffer.routing_doc_file) {
-			this.filesService.getFile(this.activeOffer.routing_doc_file).subscribe(res => {
-				if (this.activeOffer.routing_doc_file) {
-					downloadFileUsingBlob(this.activeOffer.routing_doc_file, res);
-				}
-			});
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.routing_doc_file)),
+			);
 		}
 	}
 
@@ -179,6 +171,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;
+			modal.componentInstance.initialSignatureRequired =
+				this.application?.current_stage?.stage?.initial_candidate_signature || false;
 			modal.result.then(
 				() => {
 					this.offerUpdated.emit();

@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DownloadProcessLogs, ProcessLogs } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
@@ -12,6 +12,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -25,6 +26,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	lang = '';
+	enLanguage = LANGUAGE.EN.toUpperCase();
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -40,8 +42,30 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	getProcessLogs(applicationId: string): void {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
+			this.translateCommentStageName();
 			this.logs.stages.reverse();
 		});
+	}
+
+	// to translate the stages name back with stage comments in proccess logs
+	translateCommentStageName(): void {
+		this.logs.stages = this.logs.stages.map((stage: StageObj) => {
+			return {
+				...stage,
+				comments: stage.comments.map(stageComment => {
+					return {
+						...stageComment,
+						comment: stageComment.comment.map(commentItem => {
+							return this.getStage(commentItem)?.translations?.[this.lang].name || commentItem;
+						}),
+					};
+				}),
+			};
+		});
+	}
+
+	getStage(stageName: string): Stage | undefined {
+		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
 	downloadProcessLogs(): void {

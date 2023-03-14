@@ -1128,6 +1128,9 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "optional": "اختياري",
+            "initial_candidate_signature" : "توقيع المرشح الأولي",
+            "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
             "officers": "اخصائيو التهيئة",
@@ -1148,7 +1151,7 @@
             "normal_stage": "المرحلة العادية",
             "final_stage": "المرحلة الأخيرة",
             "with_routing_doc": "مع وثيقة التوجيه",
-            "drag_tip": "قم بإجراء الطلب باستخدام انقر فوق Hold And Move",
+            "drag_hint": "قم بإجراء الطلب باستخدام انقر فوق (اضغط وحرك)",
             "add_new_category": "إضافة فئة جديدة",
             "Project location": "موقع المشروع",
             "project_locations": "موقع المشروع",
@@ -1579,6 +1582,18 @@
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
             "dynamic_document": "مستند ديناميكي"
+        },
+        "days":{
+            "one_day":"بعد يوم",
+            "two_days":"بعد يومان",
+            "three_days":"بعد ثلاثة أيام",
+            "four_days":"بعد أربعة أيام",
+            "five_days":"بعد خمسة أيام",
+            "six_days":"بعد ستة أيام",
+            "seven_days":"بعد سبعة أيام",
+            "send_after":"ارسال بعد",
+            "is_delay":"قابل لتاخير"
+
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",

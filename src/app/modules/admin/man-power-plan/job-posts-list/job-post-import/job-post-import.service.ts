@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ExcelOrgStructureAdminsUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { isNotNullable } from '@shared/utilities/object';
 import * as Excel from 'exceljs';
 
 @Injectable({
@@ -66,6 +67,7 @@ export class JobPostImportService {
 			expectedMonthlySalaryTo,
 			salaryCurrency,
 			internalHiring,
+			targetedDateInternalHiring,
 			jobDescription,
 			jobRequirements,
 			preferableApplicantCountry,
@@ -83,6 +85,8 @@ export class JobPostImportService {
 			selectionCriteriaApplicantNationality,
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
+			selectionCriteriaSector,
+			selectionCriteriaFunctionalArea,
 			selectionCriteriaApplicantLanguage,
 		] = values;
 		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
@@ -91,10 +95,10 @@ export class JobPostImportService {
 		let stageTemplate!: string;
 		let extraValues!: string[];
 		if (websiteSettings.stage_templates_enabled) {
-			stageTemplate = values[selectionCriteriaApplicantLanguageIndex + 1];
-			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 2, values.length);
-		} else {
+			stageTemplate = values[selectionCriteriaApplicantLanguageIndex];
 			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 1, values.length);
+		} else {
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex, values.length);
 		}
 
 		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
@@ -156,6 +160,9 @@ export class JobPostImportService {
 				expected_monthly_salary_to: expectedMonthlySalaryTo,
 				salary_currency: salaryCurrency,
 				internal_hiring: internalHiring,
+				...(isNotNullable(targetedDateInternalHiring) && {
+					targeted_date_internal_hiring: new Date(targetedDateInternalHiring).toISOString(),
+				}),
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
 				joining_date: new Date(joiningDate).toISOString(),
@@ -189,6 +196,8 @@ export class JobPostImportService {
 				experience_level: selectionCriteriaApplicantExperienceLevel || false,
 				gender: selectionCriteriaApplicantGender || false,
 				language: selectionCriteriaApplicantLanguage || false,
+				sector: selectionCriteriaSector || false,
+				functional_area: selectionCriteriaFunctionalArea,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,

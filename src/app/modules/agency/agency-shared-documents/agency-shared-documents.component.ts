@@ -90,8 +90,10 @@ export class AgencySharedDocumentsComponent implements OnInit {
 
 	downloadFile(document: AgencyDocument): void {
 		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file_key)),
-			document.file_key,
+			apiPaths.files.getFile.replace(
+				'{file_key}',
+				encodeURIComponent(document.file_key) + `&file_name=${document.file_name}`,
+			),
 		);
 	}
 }
