@@ -16,7 +16,7 @@
 			></hyr-button>
 		</div>
 	</div>
-	<ng-container *ngIf="jobInfo && agencyNewFlow">
+	<ng-container *ngIf="jobInfo && agencyCandidateProtectedWorkFlow">
 		<ul ngbNav class="nav-tabs my-4 border-bottom" [activeId]="activeId">
 			<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
 				<a ngbNavLink [routerLink]="['./' + route.route, jobInfo]">{{

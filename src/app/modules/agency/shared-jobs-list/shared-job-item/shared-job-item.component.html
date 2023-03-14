@@ -6,7 +6,7 @@
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
 						'/agency/uploaded-job-applications/' +
-							(isAgencyCandidateEnabled ? 'agency-candidates' : 'applications'),
+							(agencyCandidateProtectedWorkFlow ? 'agency-candidates' : 'applications'),
 						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
 				  ]
 		"
@@ -50,7 +50,7 @@
 				[input]="bulkCvs"
 				class="d-flex w-100"
 				(fileUpdated)="
-					agenciesService.validateCvsFile(isAgencyCandidateEnabled, $event, sharedJob.job_post._id)
+					agenciesService.validateCvsFile(agencyCandidateProtectedWorkFlow, $event, sharedJob.job_post._id)
 				"
 			></hyr-form-input>
 		</div>

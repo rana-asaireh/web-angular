@@ -772,7 +772,7 @@ export class SettingsFormComponent implements OnInit {
 			max: 50,
 		},
 	};
-	AgencyNewFlow: DynamicInput = {
+	agencyCandidateProtectedWorkFlow: DynamicInput = {
 		key: 'apply_new_agency_work_flow',
 		label: 'technical_settings.apply_new_agency_work_flow',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,

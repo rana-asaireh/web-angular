@@ -1,6 +1,7 @@
 {
     "technical_settings": {
-        "apply_new_agency_work_flow" : "تفعيل تطبيق الأسلوب الجديد للوكالة",
+        "agency" : "الوكالة",
+        "apply_new_agency_work_flow" : "تفعيل  تغيير آلية عمل الوكيل",
         "limited_sessions":"جلسات محدودة",
         "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time":"العمر الافتراضي لكلمة السر",

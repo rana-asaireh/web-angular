@@ -203,9 +203,12 @@ export class AgencyService {
 			);
 	}
 
-	applyToJob(candidateData: CandidateData, agencyNewFlow = false): Observable<any> {
+	applyToJob(candidateData: CandidateData, agencyCandidateProtectedWorkFlow = false): Observable<any> {
 		return this.http
-			.post(!agencyNewFlow ? apiPaths.agency.applyToJob : apiPaths.agency.addCandidate, candidateData)
+			.post(
+				!agencyCandidateProtectedWorkFlow ? apiPaths.agency.applyToJob : apiPaths.agency.addCandidate,
+				candidateData,
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -229,9 +232,13 @@ export class AgencyService {
 		);
 	}
 
-	getBulkCvTemplate(agencyNewFlow = false): Observable<any> {
+	getBulkCvTemplate(agencyCandidateProtectedWorkFlow = false): Observable<any> {
 		return this.http
-			.get(!agencyNewFlow ? apiPaths.agency.bulkCvsTemplate : apiPaths.agency.bulkCandidateTemplate)
+			.get(
+				!agencyCandidateProtectedWorkFlow
+					? apiPaths.agency.bulkCvsTemplate
+					: apiPaths.agency.bulkCandidateTemplate,
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -239,9 +246,9 @@ export class AgencyService {
 			);
 	}
 
-	validateBulkCvs(agencyNewFlow = false, cvs: any): Observable<any> {
+	validateBulkCvs(agencyCandidateProtectedWorkFlow = false, cvs: any): Observable<any> {
 		return this.http.patch(
-			!agencyNewFlow ? apiPaths.agency.validateBulkCvs : apiPaths.agency.validateBulkCandidate,
+			!agencyCandidateProtectedWorkFlow ? apiPaths.agency.validateBulkCvs : apiPaths.agency.validateBulkCandidate,
 			cvs,
 			{
 				params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
@@ -249,7 +256,7 @@ export class AgencyService {
 		);
 	}
 
-	validateCvsFile(agencyNewFlow = false, file: File, jobPostId: string): Observable<boolean> {
+	validateCvsFile(agencyCandidateProtectedWorkFlow = false, file: File, jobPostId: string): Observable<boolean> {
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
@@ -260,16 +267,16 @@ export class AgencyService {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(
-						!agencyNewFlow ? BULK_UPLOAD_SHEET_NAME : BULK_CANDIDATE_UPLOAD_SHEET_NAME,
+						!agencyCandidateProtectedWorkFlow ? BULK_UPLOAD_SHEET_NAME : BULK_CANDIDATE_UPLOAD_SHEET_NAME,
 					);
 					const firstRow = sheet?.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							rows.push(this.parseRow(agencyNewFlow, firstRow, row, jobPostId));
+							rows.push(this.parseRow(agencyCandidateProtectedWorkFlow, firstRow, row, jobPostId));
 						}
 					});
 					if (rows.length) {
-						this.validateBulkCvs(agencyNewFlow, rows).subscribe(
+						this.validateBulkCvs(agencyCandidateProtectedWorkFlow, rows).subscribe(
 							() => {
 								subject.next(false);
 								this.toastService.show(
@@ -296,9 +303,9 @@ export class AgencyService {
 		return subject.asObservable();
 	}
 
-	parseRow(agencyNewFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
+	parseRow(agencyCandidateProtectedWorkFlow = false, firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		const newRow = {};
-		const fields = !agencyNewFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
+		const fields = !agencyCandidateProtectedWorkFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
 		Object.keys(fields).map(key => {
 			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			newRow[key] = text;

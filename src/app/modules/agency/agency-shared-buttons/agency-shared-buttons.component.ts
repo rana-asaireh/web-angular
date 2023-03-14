@@ -22,7 +22,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 	@Output() uploadedFile = new EventEmitter();
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
-	agencyNewFlow = false;
+	agencyCandidateProtectedWorkFlow = false;
 
 	constructor(
 		private agencyService: AgencyService,
@@ -44,14 +44,16 @@ export class AgencySharedButtonsComponent implements OnInit {
 				showPreviewContainer: false,
 				showValidationMsg: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.agencyService.validateCvsFile(this.agencyNewFlow, file, this.jobId || '').pipe(
-						map((result: any) => {
-							if (!result) {
-								this.uploadedFile.emit();
-							}
-							return false;
-						}),
-					);
+					return this.agencyService
+						.validateCvsFile(this.agencyCandidateProtectedWorkFlow, file, this.jobId || '')
+						.pipe(
+							map((result: any) => {
+								if (!result) {
+									this.uploadedFile.emit();
+								}
+								return false;
+							}),
+						);
 				},
 				classes: 'w-100',
 			},
@@ -62,17 +64,19 @@ export class AgencySharedButtonsComponent implements OnInit {
 
 	loadWebSiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.agencyNewFlow = data.apply_new_agency_work_flow;
+			this.agencyCandidateProtectedWorkFlow = data.apply_new_agency_work_flow;
 		});
 	}
 
 	downloadBulkCvTemplate(): void {
-		this.agencyService.getBulkCvTemplate(this.agencyNewFlow).subscribe((fileData: { file_key: string }) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
-				fileData.file_key,
-			);
-		});
+		this.agencyService
+			.getBulkCvTemplate(this.agencyCandidateProtectedWorkFlow)
+			.subscribe((fileData: { file_key: string }) => {
+				downloadFile(
+					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+					fileData.file_key,
+				);
+			});
 	}
 
 	redirectToUploadCV(): void {
