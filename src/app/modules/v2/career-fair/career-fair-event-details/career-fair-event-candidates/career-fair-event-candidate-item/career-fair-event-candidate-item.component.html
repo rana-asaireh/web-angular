@@ -1,0 +1,25 @@
+<div class="bg-white p-3 mb-2 d-flex justify-content-between">
+	<div>
+		<p class="text-primary font-weight-bold fs-16 p-0">
+			{{ jobseeker.full_name }}
+		</p>
+		<p *ngFor="let field of fieldsValues" class="mb-0 fs-14">
+			<span class="font-weight-bold">{{ 'fields_list.' + field.label | translate }}: </span>
+			<span>{{ field.value }}</span>
+		</p>
+		<p class="mb-0 fs-14">
+			<span class="font-weight-bold">{{ 'career_fair_events.registered_date' | translate }}: </span>
+			<span>{{ jobseeker.created_at | date: 'd MMM, y' }}</span>
+		</p>
+	</div>
+	<div class="text-center">
+		<p [ngClass]="{ 'text-success': jobseeker.completed, 'text-danger': !jobseeker.completed }" class="mb-1 fs-14">
+			{{ 'career_fair_events.' + (jobseeker.completed ? 'completed' : 'not_completed') | translate }}
+		</p>
+		<hyr-button
+			label="career_fair_events.view_profile"
+			classes="btn-sm text-success"
+			(clicked)="viewCandidateProfile()"
+		></hyr-button>
+	</div>
+</div>

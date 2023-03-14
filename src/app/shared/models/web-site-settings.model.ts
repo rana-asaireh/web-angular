@@ -90,9 +90,11 @@ export interface WebsiteSettings {
 	connect_org_structure_with_job_template: boolean;
 	job_seeker_can_update_joining_date: boolean;
 	show_applications_by_hiring_manager: boolean;
+	career_fair_enabled: boolean;
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 }
 

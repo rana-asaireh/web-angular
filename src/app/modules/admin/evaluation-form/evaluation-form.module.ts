@@ -12,7 +12,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { StandardEvaluationFormHeadComponent } from './standard-evaluation/standard-evaluation-form-head/standard-evaluation-form-head.component';
 import { StandardEvaluationFormCategoryComponent } from './standard-evaluation/standard-evaluation-form-category/standard-evaluation-form-category.component';
 import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/standard-evaluation-form-criteria/standard-evaluation-form-criteria.component';
-import { NgbButtonsModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbButtonsModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { InterviewerInformationFormComponent } from './standard-evaluation/interviewer-information-form/interviewer-information-form.component';
 import { EvaluationFormWrapperComponent } from './evaluation-form-wrapper.component';
 import { EvaluationFormLayoutListComponent } from './evaluation-form-layout-list/evaluation-form-layout-list.component';
@@ -48,6 +48,7 @@ import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/eval
 		ReactiveFormsModule,
 		NgbButtonsModule,
 		NgbNavModule,
+		NgbTooltipModule,
 	],
 	exports: [StandardEvaluationFormComponent],
 })

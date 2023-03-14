@@ -12,6 +12,7 @@ import { SharedApproveOfferInfoComponent } from './quick-shared-approve/componen
 import { SharedActionDataComponent } from './quick-shared-approve/components/shared-action-data/shared-action-data.component';
 import { SharedApprverApproverInfoComponent } from './quick-shared-approve/components/shared-approve-approver-info/shared-approve-approver-info.component';
 import { JobsV2Module } from '@v2/jobs-v2/jobs-v2.module';
+import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
 
 @NgModule({
 	declarations: [
@@ -22,6 +23,7 @@ import { JobsV2Module } from '@v2/jobs-v2/jobs-v2.module';
 		SharedApproveOfferInfoComponent,
 		SharedActionDataComponent,
 		SharedApprverApproverInfoComponent,
+		CareerFairEventRegistrationComponent,
 	],
 	imports: [CommonModule, PublicPagesRoutingModule, JobsV2Module, SharedModule, JobsModule, SurveyBuilderModule],
 })

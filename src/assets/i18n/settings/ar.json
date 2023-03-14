@@ -700,7 +700,13 @@
         "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
         "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
         "auditLog_list": "عرض سجل التعديلات",
-        "auditLog": "سجل التعديلات"
+        "auditLog": "سجل التعديلات",
+        "careerFairEvent": "معرض الوظائف",
+        "careerFairEvent_list": "قائمة معرض الوظائف",
+        "careerFairEvent_create": "انشاء معرض الوظائف",
+        "careerFairEvent_update": "تعديل معرض الوظائف",
+        "careerFairEvent_delete": "حذف معرض الوظائف",
+        "careerFairEvent_details": "تفاصيل معرض الوظائف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1122,6 +1128,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "optional": "اختياري",
             "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
@@ -1513,7 +1520,8 @@
             "Sectors": "الأقسام",
             "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
-            "Visastatuses": "حالة التأشيرة"
+            "Visastatuses": "حالة التأشيرة",
+            "Career fair events": "معارض الوظائف"
         },
         "job_templates": {
             "job_templates": "قوالب الوظائف",
