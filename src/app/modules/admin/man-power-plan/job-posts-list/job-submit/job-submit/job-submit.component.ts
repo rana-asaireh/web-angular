@@ -112,10 +112,11 @@ export class JobSubmitComponent implements OnInit {
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;
 			if (this.id) {
-				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
 					this.jobPost = response;
+					this.isFullDetails =
+						!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 					this.orgStructureService
 						.getItem(response.basic_details.org_structure._id, true)
 						.subscribe((orgStructure: OrgStructure) => {
@@ -135,13 +136,15 @@ export class JobSubmitComponent implements OnInit {
 									this.jobHiringManagers = response.basic_details.hiring_managers;
 									this.jobApprovers = response.basic_details.approvers;
 									this.numberOfApplications = response.applicants_count;
-									if (response?.job_extra_fields?.length) {
-										this.fillExtraFieldsValuesFromResponse(
-											jobExtraFieldsGroup?.job_extra_fields,
-											response?.job_extra_fields,
-										);
-									} else {
-										this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+									if (this.isFullDetails) {
+										if (response?.job_extra_fields?.length) {
+											this.fillExtraFieldsValuesFromResponse(
+												jobExtraFieldsGroup?.job_extra_fields,
+												response?.job_extra_fields,
+											);
+										} else {
+											this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+										}
 									}
 								},
 							);
@@ -220,9 +223,9 @@ export class JobSubmitComponent implements OnInit {
 					}
 				});
 
-				if (this.isFullDetails) {
+				if (this.id) {
 					this.fillExtraFieldsValuesFromForm();
-					if (this.id && !this.isCopy) {
+					if (!this.isCopy) {
 						if (this.isPublish) {
 							this.openConfirmationModal('man_power_plan.publish_job_post_confirmation').subscribe(() => {
 								this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
@@ -234,7 +237,12 @@ export class JobSubmitComponent implements OnInit {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
 				} else {
-					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+					if (this.isFullDetails) {
+						this.fillExtraFieldsValuesFromForm();
+						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+					} else {
+						this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+					}
 				}
 			}
 		}
@@ -330,35 +338,34 @@ export class JobSubmitComponent implements OnInit {
 		hiringManagers: any[],
 		jobExtraFields: JobExtraFieldInput[],
 	): void {
-		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
+		formData.stages = formData.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
-		this.jobPostListService
-			.update(
-				this.id,
-				this.jobPostSubmitService.fromFormModelToAPIModel(
-					formData,
-					levelsApprovers,
-					hiringManagers,
-					jobExtraFields,
-				) as JobPost,
-			)
-			.subscribe(
-				() => {
-					this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.doExtraActions({ comment: formData.comment }).then(() => {
-						this.activeModal.close();
-					});
-				},
-				_ => {
-					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
-			);
+		const updateFunction = this.isFullDetails ? 'update' : 'updateBasicDetails';
+		this.jobPostListService[updateFunction](
+			this.id,
+			this.jobPostSubmitService.fromFormModelToAPIModel(
+				formData,
+				levelsApprovers,
+				hiringManagers,
+				jobExtraFields,
+			) as JobPost,
+		).subscribe(
+			() => {
+				this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.doExtraActions({ comment: formData.comment }).then(() => {
+					this.activeModal.close();
+				});
+			},
+			_ => {
+				this.loading = false;
+			},
+			() => {
+				this.loading = false;
+			},
+		);
 	}
 
 	seeFullDetails(): void {

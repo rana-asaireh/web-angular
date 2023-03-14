@@ -3,6 +3,8 @@
         "update": "Update",
         "nominee_updated": "Nominee updated",
         "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
+        "converting_to_external_note": "Expiry date must be at least 2 days more than start date to set this field",
+        "convert_to_be_public_date": "Convert to be public on",
         "no_of_openings": "No of openings",
         "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",

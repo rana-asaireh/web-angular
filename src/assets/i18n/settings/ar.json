@@ -701,7 +701,13 @@
         "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
         "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
         "auditLog_list": "عرض سجل التعديلات",
-        "auditLog": "سجل التعديلات"
+        "auditLog": "سجل التعديلات",
+        "careerFairEvent": "معرض الوظائف",
+        "careerFairEvent_list": "قائمة معرض الوظائف",
+        "careerFairEvent_create": "انشاء معرض الوظائف",
+        "careerFairEvent_update": "تعديل معرض الوظائف",
+        "careerFairEvent_delete": "حذف معرض الوظائف",
+        "careerFairEvent_details": "تفاصيل معرض الوظائف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1123,6 +1129,8 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "optional": "اختياري",
+            "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
@@ -1513,7 +1521,8 @@
             "Sectors": "الأقسام",
             "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
-            "Visastatuses": "حالة التأشيرة"
+            "Visastatuses": "حالة التأشيرة",
+            "Career fair events": "معارض الوظائف"
         },
         "job_templates": {
             "job_templates": "قوالب الوظائف",
@@ -1574,6 +1583,18 @@
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
             "dynamic_document": "مستند ديناميكي"
+        },
+        "days":{
+            "one_day":"بعد يوم",
+            "two_days":"بعد يومان",
+            "three_days":"بعد ثلاثة أيام",
+            "four_days":"بعد أربعة أيام",
+            "five_days":"بعد خمسة أيام",
+            "six_days":"بعد ستة أيام",
+            "seven_days":"بعد سبعة أيام",
+            "send_after":"ارسال بعد",
+            "is_delay":"قابل لتاخير"
+
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",

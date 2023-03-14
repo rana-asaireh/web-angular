@@ -316,6 +316,19 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	showNominationSection: DynamicInput = {
+		key: 'show_nominee_section',
+		label: 'technical_settings.show_nomination',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	hideSalaryScale: DynamicInput = {
 		key: 'hide_salary_scale',
 		label: 'technical_settings.hide_salary_scale',
@@ -495,6 +508,17 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+	abilityToShowExEmployee: DynamicInput = {
+		key: 'ability_to_show_is_ex_employee',
+		label: 'technical_settings.ability_to_show_ex_employee',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
 			isSwitch: true,
 			switchSize: 'sm',
 			hideTopLabel: true,
@@ -808,6 +832,18 @@ export class SettingsFormComponent implements OnInit {
 	};
 	isPasswordLifeTimeEnabled = false;
 
+	careerFairEnabled: DynamicInput = {
+		key: 'career_fair_enabled',
+		label: 'technical_settings.career_fair_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -980,9 +1016,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
+			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
@@ -1025,6 +1063,7 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
@@ -1231,9 +1270,11 @@ export class SettingsFormComponent implements OnInit {
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
+				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
+				show_nominee_section: this.formGroup.value.show_nominee_section,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				limited_sessions: this.formGroup.value.limited_sessions,
 				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
@@ -1277,6 +1318,7 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				career_fair_enabled: this.formGroup.value.career_fair_enabled,
 				password_history: this.formGroup.value.numberOfPasswords,
 				microsoft_enabled: this.formGroup.value.microsoft_enabled,
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,

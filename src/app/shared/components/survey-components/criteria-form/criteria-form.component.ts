@@ -14,8 +14,9 @@ import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
+import { EVALUATION_FORM_QUESTION_TYPES, EVALUATION_TYPE } from '@shared/constants/general';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-criteria-form',
@@ -29,10 +30,12 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Input() evaluationFormDetails: any;
 	@Input() action = 'create';
 	@Input() evaluationFormScore!: number;
+	@Input() type = EVALUATION_TYPE.SURVEY_FORM;
 	showWeightShouldBe100 = false;
 	showWeightShouldBeLessThan100 = false;
 	showCategoryWeightShouldBeZero = false;
 	questionTypes = EVALUATION_FORM_QUESTION_TYPES;
+	evaluationTypes = EVALUATION_TYPE;
 	totalCriteriaWeight!: InputBase<string>;
 	criteriaCount = new Counter({
 		key: 'criteriaCount',
@@ -83,6 +86,14 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		],
 		validation: {
 			required: true,
+		},
+	});
+	optional: InputBase<boolean> = new Checkbox({
+		key: 'optional',
+		label: 'settings.stages_builder.optional',
+		value: false,
+		config: {
+			hideTopLabel: true,
 		},
 	});
 
@@ -276,6 +287,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 								weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 							}),
 							type: this.inputsGenerator.generateFormControl(this.criterionType),
+							optional: this.inputsGenerator.generateFormControl(this.optional),
 						});
 					}),
 				),
@@ -289,6 +301,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 					name: item.display_name,
 					weight: item.weight,
 					type: item.type,
+					optional: !!item.optional,
 				};
 			}),
 		);
@@ -302,6 +315,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				name: this.inputsGenerator.generateFormControl(this.criteriaName),
 				weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 				type: this.inputsGenerator.generateFormControl(this.criterionType),
+				optional: this.inputsGenerator.generateFormControl(this.optional),
 			}),
 		);
 	}

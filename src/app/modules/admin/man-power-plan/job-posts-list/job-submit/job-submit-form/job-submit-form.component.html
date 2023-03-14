@@ -321,7 +321,7 @@
 						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
-				<div class="d-flex row px-2 pt-3">
+				<div class="d-flex flex-column px-2 pt-3">
 					<hyr-job-post-field
 						*ngFor="let field of internalHiringFields"
 						[formGroup]="form"
@@ -332,14 +332,35 @@
 						(dropDownSearch)="dropDownSearch($event, field)"
 					>
 					</hyr-job-post-field>
-					<hyr-dynamic-input-painter
-						*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
-						class="col-md"
-						[inputData]="targetedOrgStructures"
-						[formGroup]="form"
-						(dropDownSearch)="targetedOrgStructureSearch($event)"
-						(dropDownCleared)="targetedOrgStructureClear($event)"
-					></hyr-dynamic-input-painter>
+					<div class="internal-added-fields d-flex col-md py-2">
+						<div class="w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
+								class="col-md"
+								[inputData]="targetedOrgStructures"
+								[formGroup]="form"
+								(dropDownSearch)="targetedOrgStructureSearch($event)"
+								(dropDownCleared)="targetedOrgStructureClear($event)"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="convertToBePublicDate && form.getRawValue()?.internalHiring === 'yes'"
+								class="col-md"
+								[inputData]="convertToBePublicDate"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+							<div
+								class="text-warning fs-11 text-lowercase"
+								*ngIf="
+									form.getRawValue()?.internalHiring === 'yes' &&
+									convertToBePublicDate?.config?.isReadOnly
+								"
+							>
+								{{ 'man_power_plan.converting_to_external_note' | translate }}
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -351,6 +372,7 @@
 			[stageList]="stageList"
 			[stageTemplate]="formInitialValue?.stage_template"
 			[numberOfApplications]="numberOfApplications"
+			[canEditOnPublish]="canEditOnPublish"
 		></hyr-job-stage-list>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
@@ -507,7 +529,7 @@
 			</ng-container>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails && isNomineeShown">
 		<hyr-job-post-nomination-form
 			[formGroup]="form"
 			[jobPostId]="jobPostId"

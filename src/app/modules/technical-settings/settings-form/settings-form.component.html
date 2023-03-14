@@ -149,16 +149,26 @@
 				</div>
 			</div>
 		</div>
-		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.sign_up' | translate }}:</h6>
-			<div class="d-flex flex-column">
-				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
-				<hyr-dynamic-input-painter
-					*ngIf="formGroup.value.show_national_id"
-					[inputData]="NationalIdLength"
-					[formGroup]="formGroup"
-					class="w-25 h-25"
-				></hyr-dynamic-input-painter>
+		<div class="row my-3">
+			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
+			<div class="col-md-12">
+				<div class="my-2 d-flex">
+					<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value.show_national_id"
+						[inputData]="NationalIdLength"
+						[formGroup]="formGroup"
+						class="w-25 h-25"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="abilityToShowExEmployee"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
@@ -196,6 +206,12 @@
 			<hyr-dynamic-input-painter
 				[inputData]="canAssignRecruiter"
 				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex w-100">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="showNominationSection"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="d-flex w-100">
@@ -464,6 +480,19 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="defaultLanguage"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+
+		<hr />
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.career_fair_settings' | translate }}
+			</h6>
+			<div class="d-flex flex-column align-items-baseline">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="careerFairEnabled"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
