@@ -28,7 +28,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
-		criteria: { id: string; weight: number; value: number; type: string; not_calculated?: boolean }[];
+		criteria: {
+			id: string;
+			weight: number;
+			value: number;
+			type: string;
+			not_calculated?: boolean;
+			optional?: boolean;
+		}[];
 		comments: string;
 	} = {
 		categoryId: '',
@@ -91,18 +98,21 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			.filter(
 				criterion =>
 					criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-					(criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criterion.weight),
+					criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			)
 			.map(criterion => {
 				return {
 					id: criterion._id,
 					weight:
-						this.categoryFreeQuestions.length && this.weightedQuestionsWeightSum
-							? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
+						this.categoryFreeQuestions.length &&
+						this.weightedQuestionsWeightSum &&
+						criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
+							? (100 - this.weightedQuestionsWeightSum) / this.categoryFreeQuestions.length
 							: criterion.weight,
 					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
 					not_calculated: criterion.not_calculated,
+					optional: criterion.optional,
 				};
 			});
 		this.calculateCategoryScore();
@@ -167,12 +177,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
 		const totalCriteriaWeight = this.categoryInformation.criteria
-			.filter(
-				criteria =>
+			.filter(criteria => {
+				return (
 					!criteria?.not_calculated &&
 					(criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-						(criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criteria.weight)),
-			)
+						criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) &&
+					!(!criteria.value && criteria.optional)
+				);
+			})
 			.map(criteria => criteria.weight)
 			.reduce((totalScore: number, currentScore: number) => totalScore + currentScore, 0);
 		totalCriteriaWeight

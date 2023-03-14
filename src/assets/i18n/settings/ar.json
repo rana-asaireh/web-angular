@@ -1122,6 +1122,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "optional": "اختياري",
             "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",

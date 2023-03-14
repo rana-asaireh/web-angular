@@ -1158,6 +1158,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "optional": "Optional",
         "initial_candidate_signature" : "Initial Candidate Signiture",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
