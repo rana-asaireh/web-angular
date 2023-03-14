@@ -14,6 +14,7 @@ import { AlertTemplatesService } from '../../service/alert-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 @Component({
@@ -34,8 +35,11 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		email_enabled: true,
 	};
 	@Input() alertType = ALERT_TYPE.EMAIL;
+	@Input() dictionaryLanguages: DictionaryLanguage[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
+	@Input() selectedLanguage!: string;
+	@Output() selectedLanguageChange = new EventEmitter<string>();
 	formGroup: FormGroup = new FormGroup({});
 	isDelayShown?: Boolean;
 	editorContent = '';
@@ -106,6 +110,12 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_UPDATE);
 	}
 
+	changeLanguage(language: string): void {
+		this.selectedLanguage = language?.toUpperCase();
+		this.selectedLanguageChange.emit(this.selectedLanguage);
+		this.fillFormData();
+	}
+
 	initForm(): void {
 		if (this.formGroup) {
 			this.formGroup.removeControl('subject');
@@ -146,17 +156,20 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		this.fillFormData();
+		console.log(this.templateData);
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.subject?.patchValue(this.templateData.subject);
+		this.formGroup.controls.subject?.patchValue(
+			this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+		);
 		this.formGroup.controls.email_enabled?.patchValue(!!this.templateData.email_enabled);
 		this.formGroup.controls.notification_title?.patchValue(this.templateData.notification_title);
 		this.formGroup.controls.notification_enabled?.patchValue(!!this.templateData.notification_enabled);
 		this.editorContent =
 			(this.alertType === ALERT_TYPE.NOTIFICATION
 				? this.templateData.notification_content
-				: (this.editorContent = this.templateData.content)) || '';
+				: (this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '')) || '';
 		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
@@ -172,8 +185,15 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			name: this.templateData.name,
 			email_variables: [...this.templateData.email_variables],
 			lang: this.templateData.lang,
-			subject: this.formGroup.value.subject,
-			content: this.editorContent,
+			subject: this.templateData.subject || '',
+			content: this.templateData.content || '',
+			translations: {
+				...this.templateData.translations,
+				[this.selectedLanguage]: {
+					content: this.editorContent,
+					subject: this.formGroup.controls.subject?.value,
+				},
+			},
 		});
 	}
 
@@ -193,19 +213,22 @@ export class EditorFormComponent implements OnInit, OnChanges {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.templateData.content = '';
-					this.formSubmitted.emit({
-						_id: res._id,
-						name: res.name,
-						variables: [...res.email_variables],
-						lang: res.lang,
-						subject: res.subject,
-						content: res.content,
-						email_enabled: res.email_enabled,
-						notification_enabled: res.notification_enabled,
-						notification_title: res.notification_title,
-						notification_content: res.notification_content,
-						delay: res.delay,
-					});
+					this.templateData._id = res._id;
+					this.templateData.name = res.name;
+					this.templateData.email_variables = [...res.email_variables];
+					this.templateData.lang = res.lang;
+					this.templateData.subject = res.subject;
+					this.templateData.content = res.content;
+					this.templateData.email_enabled = res.email_enabled;
+					this.templateData.notification_enabled = res.notification_enabled;
+					this.templateData.notification_title = res.notification_title;
+					this.templateData.notification_content = res.notification_content;
+					this.templateData.translations = res.translations;
+					this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '';
+					this.formGroup.controls.subject?.patchValue(
+						this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
+					);
+					this.templateData.delay = res.delay;
 				});
 			})
 			.catch(() => {});
@@ -224,9 +247,15 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			updateData.notification_enabled = this.formGroup.controls.notification_enabled?.value;
 			updateData.notification_title = this.formGroup.controls.notification_title?.value;
 		} else {
-			updateData.content = this.editorContent;
 			updateData.email_enabled = this.formGroup.controls.email_enabled?.value;
-			updateData.subject = this.formGroup.controls.subject?.value;
+			if (!updateData.translations) {
+				updateData.translations = {};
+			}
+			updateData.translations[this.selectedLanguage] = {
+				...updateData.translations[this.selectedLanguage],
+				content: this.editorContent,
+				subject: this.formGroup.controls.subject?.value,
+			};
 			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}
 		this.formSubmitted.emit(updateData);

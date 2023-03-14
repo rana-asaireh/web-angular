@@ -1,6 +1,13 @@
 import { environment } from '../../environments/environment';
 
 export const apiPaths = {
+	dictionaryLanguages: {
+		dictionaryLanguagesList: `${environment.apiPath}/dictionary-languages/filter`,
+		createDictionaryLanguage: `${environment.apiPath}/dictionary-languages`,
+		deleteDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		updateDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		setPreferredLanguage: `${environment.apiPath}/users/preferred-lang`,
+	},
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},

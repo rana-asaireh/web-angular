@@ -679,6 +679,16 @@ export class LeftNavService {
 					},
 				],
 			},
+			{
+				section: 'languages',
+				title: 'technical_settings.languages',
+				id: '16',
+				icon: '<span class="material-icons-outlined">language</span>',
+				children: [],
+				link: '/system-admin/languages',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
 		];
 	}
 

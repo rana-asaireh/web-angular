@@ -5,6 +5,17 @@
 				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
 				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 			</div>
+			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom" [activeId]="selectedLanguage">
+				<li
+					ngbNavItem
+					*ngFor="let dictionaryLanguage of dictionaryLanguages"
+					[ngbNavItem]="dictionaryLanguage.abbreviation"
+				>
+					<a ngbNavLink (click)="changeLanguage(dictionaryLanguage.abbreviation)">
+						{{ dictionaryLanguage?.native_name || dictionaryLanguage?.name }}
+					</a>
+				</li>
+			</ul>
 			<div class="d-flex align-items-start flex-column mb-4" *ngIf="isDelayShown">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
