@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "ability_to_show_ex_employee": "Show is ex employee question",
         "languages": "Languages",
         "language_name": "Language name",
         "language_native_name": "Language native name",
@@ -15,6 +16,7 @@
         "phone_field_settings": "Phone field settings",
         "phone_default_country": "Phone default country",
         "password_life_time_enabled": "Enable password life time",
+        "show_nomination":"Show the nominee section in job post",
         "password_life_time":"Password Life Time",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions":"Limited Sessions",
@@ -145,6 +147,8 @@
         "must_view_profile_before_action": "Must view profile before action",
         "matching_score_enabled": "Matching Score Enabled",
         "connect_org_structure_with_job_template": "Connect org structure with job template",
+        "career_fair_settings": "Career Fair Settings",
+        "career_fair_enabled": "Career Fair Enabled",
         "microsoft": {
             "title": "Microsoft Integration",
             "enabled": "Enabled",

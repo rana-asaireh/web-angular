@@ -1,5 +1,8 @@
 {
     "man_power_plan": {
+        "converting_to_external_note": "يجب أن يكون تاريخ الانتهاء اكبر بيومين على الأقل من تاريخ البدء للتمكن من تعبئة هذا المدخل",
+        "targeted_org_structures": "الهيكل التنظيمي المستهدف",
+        "convert_to_be_public_date": "تحويل الوظيفة لتصبح عامة بتاريخ",
         "update": "تحديث",
         "nominee_updated": "تم تحديث المرشح",
         "wrong_template": "هذا القالب غير مقبول، الرجاء تحميل قالب اخر من القوالب المتاحة للوظائف ثم استخدمها",
@@ -105,7 +108,7 @@
         "date_requested": "تاريخ الطلب",
         "date_published": "تاريخ النشر",
         "published_by" :"نشر من قبل",
-        "closed_by" :"أغلق من قبل",    
+        "closed_by" :"أغلق من قبل",
         "date_closed": "التاريخ الاغلاق",
         "approver": "الموافق",
         "current_requisition_status": "حالة الطلب الحالية",

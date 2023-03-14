@@ -497,6 +497,7 @@ export const apiPaths = {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
 			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
 			update: `${environment.apiPath}/job-post/{job_post_id}`,
+			updateBasicDetails: `${environment.apiPath}/job-post/{job_post_id}/basic-details`,
 			assignRecruiter: `${environment.apiPath}/job-post/{job_post_id}/assign-recruiter`,
 			bulkAssignRecruiter: `${environment.apiPath}/job-post/bulk-assign-recruiter`,
 			getOrgStructuresRecruiters: `${environment.apiPath}/job-post/org-structures-recruiters`,
@@ -682,6 +683,7 @@ export const apiPaths = {
 		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
+		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -784,5 +786,14 @@ export const apiPaths = {
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
+	},
+	careerFairEvents: {
+		getAll: `${environment.apiPath}/career-fair-events`,
+		getById: `${environment.apiPath}/career-fair-events/{id}`,
+		create: `${environment.apiPath}/career-fair-events`,
+		update: `${environment.apiPath}/career-fair-events/{id}`,
+		delete: `${environment.apiPath}/career-fair-events/{id}`,
+		getForm: `${environment.apiPath}/career-fair-events/form/{id}`,
+		downloadReport: `${environment.apiPath}/career-fair-events/report`,
 	},
 };

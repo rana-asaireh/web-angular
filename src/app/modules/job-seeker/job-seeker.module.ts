@@ -67,7 +67,6 @@ import { RegistrationFormComponent } from './registration-form/registration-form
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
 import { InternalDatabasePersonalInformationFormComponent } from './profile/profile-components/personal-information/profile-personal-information-form/internal-database-personal-information-form/internal-database-personal-information-form.component';
 import { InternalDatabaseWorkExperienceFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/internal-database-work-experience-form/internal-database-work-experience-form.component';
-import { RegistrationFormSectionFormComponent } from './registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { ProfileCustomFieldsComponent } from './profile/profile-components/profile-custom-fields/profile-custom-fields.component';
 import { EditCustomProfileSectionModalComponent } from './profile/profile-components/profile-custom-fields/edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { ExtendedFieldsItemsComponent } from './profile/profile-components/extended-fields-items/extended-fields-items.component';
@@ -131,7 +130,6 @@ const components = [
 	InternalDatabasePersonalInformationFormComponent,
 	InternalDatabaseWorkExperienceFormComponent,
 	RegistrationFormComponent,
-	RegistrationFormSectionFormComponent,
 	ProfileCustomFieldsComponent,
 	EditCustomProfileSectionModalComponent,
 	CustomFieldValuePipe,

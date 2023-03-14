@@ -267,6 +267,7 @@ export interface ExtraDetailsPopulated {
 	job_description: string;
 	job_requirements: string;
 	joining_date: string;
+	targeted_date_internal_hiring: string;
 	immediately: boolean;
 	salary_scale_units: any;
 	age_group?: DropdownItem;
@@ -350,6 +351,7 @@ export interface JobPostGETModel {
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
 	comment?: string;
+	show_nominee_section: boolean;
 }
 
 export interface JobPosts {

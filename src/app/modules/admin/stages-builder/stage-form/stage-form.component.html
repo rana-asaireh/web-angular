@@ -65,6 +65,11 @@
 							"
 							[form]="form"
 						></hyr-form-input>
+						<hyr-form-input
+							[input]="initialCandidateSigniture"
+							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+							[form]="form"
+						></hyr-form-input>
 					</div>
 					<div class="col-md-3">
 						<hyr-form-input

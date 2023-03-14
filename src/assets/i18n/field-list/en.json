@@ -245,6 +245,10 @@
         "Country of issue": "Country of issue",
         "default": "Default",
         "remark": "Remark",
-        "job": "Job"
+        "job": "Job",
+        "registration_date_to": "Registration Date To",
+        "registration_date_from": "Registration Date From",
+        "sign_up_date": "Sign Up Date",
+        "basic information": "Basic Information"
     }
 }
