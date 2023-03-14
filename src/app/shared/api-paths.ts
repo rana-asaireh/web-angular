@@ -495,6 +495,7 @@ export const apiPaths = {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
 			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
 			update: `${environment.apiPath}/job-post/{job_post_id}`,
+			updateBasicDetails: `${environment.apiPath}/job-post/{job_post_id}/basic-details`,
 			assignRecruiter: `${environment.apiPath}/job-post/{job_post_id}/assign-recruiter`,
 			bulkAssignRecruiter: `${environment.apiPath}/job-post/bulk-assign-recruiter`,
 			getOrgStructuresRecruiters: `${environment.apiPath}/job-post/org-structures-recruiters`,
