@@ -1,5 +1,8 @@
 {
     "man_power_plan": {
+        "update": "Update",
+        "nominee_updated": "Nominee updated",
+        "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
         "converting_to_external_note": "Expiry date must be at least 2 days more than start date to set this field",
         "convert_to_be_public_date": "Convert to be public on",
         "no_of_openings": "No of openings",
@@ -317,6 +320,7 @@
         "save_and_publish_job": "Save and publish job",
         "job_post_published_successfully": "Job post was published successfully!",
         "contract_type":"Contract Type",
-        "stage_template": "Stage Template"
+        "stage_template": "Stage Template",
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
     }
 }

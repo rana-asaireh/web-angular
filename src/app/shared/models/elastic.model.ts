@@ -5,7 +5,7 @@ export interface ElasticResponse {
 }
 
 export interface ValueBucket {
-	buckets: { key: string; doc_count: number }[];
+	buckets: { key: string; doc_count: number; deleted?: any }[];
 }
 export interface AggregationBucket {
 	doc_count: number;

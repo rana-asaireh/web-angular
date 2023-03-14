@@ -88,6 +88,7 @@ export class JobPostImportModalComponent implements OnInit {
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateJobPostsFile(file);
 				},
+				disabled: false,
 			},
 		});
 	}
@@ -120,6 +121,8 @@ export class JobPostImportModalComponent implements OnInit {
 		reader.onload = () => {
 			const buffer = reader.result;
 			if (buffer) {
+				// to prevent user from upload a file when the first still uploading
+				this.bulkJobPosts = { ...this.bulkJobPosts, config: { ...this.bulkJobPosts?.config, disabled: true } };
 				const rows: any[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
@@ -143,14 +146,24 @@ export class JobPostImportModalComponent implements OnInit {
 						} else {
 							header = row;
 						}
+						this.bulkJobPosts = {
+							...this.bulkJobPosts,
+							config: { ...this.bulkJobPosts?.config, disabled: false },
+						};
 					});
 					if (rows.length) {
 						this.jobsList = rows;
 					}
-					if (this.progress === sheet.rowCount) {
+					if (this.progress === sheet?.rowCount) {
 						setTimeout(() => {
 							this.loading = false;
 						}, 1000);
+					}
+					if (!sheet) {
+						this.toastService.show(this.translateService.instant('man_power_plan.wrong_template'), {
+							classname: 'bg-danger text-light',
+						});
+						this.loading = false;
 					}
 				});
 			}

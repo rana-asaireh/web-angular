@@ -1,0 +1,20 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto" id="update-nominee-modal-title">
+		{{ 'man_power_plan.update_nomination' | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<hyr-nomination-form [formGroup]="formGroup" [nominatedCandidate]="nominatedCandidate"></hyr-nomination-form>
+</div>
+
+<div class="modal-footer justify-content-center border-0 py-3">
+	<hyr-button
+		type="button"
+		label="others.cancel"
+		classes="btn btn-outline-primary"
+		(clicked)="activeModal.dismiss(false)"
+	>
+	</hyr-button>
+	<hyr-button type="button" label="others.update" ngbAutofocus classes="btn btn-primary" (clicked)="onSubmit()">
+	</hyr-button>
+</div>

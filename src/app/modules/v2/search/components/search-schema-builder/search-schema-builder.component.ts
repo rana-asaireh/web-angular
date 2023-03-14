@@ -82,6 +82,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				// to hide deleted items on reset
+				if (
+					filterInput?.filterConfig?.abilityToShowDeletedItems &&
+					!Object.keys(this.route.snapshot.queryParams).length
+				) {
+					filterInput.isShowDeleted = false;
+				}
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData.aggregations && !filterInput.dataSource) {
@@ -142,32 +149,69 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
+		if (bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true') {
+			filter?.filterConfig?.deletedOptions?.push(bucket.key);
+		}
 		return {
-			label: bucket.value.buckets[0]?.key,
+			label:
+				bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true'
+					? bucket.value.buckets[0]?.key + ' - Deleted'
+					: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
+			filterConfig: {
+				isCheckBoxShown: !filter?.filterConfig?.abilityToShowDeletedItems
+					? true
+					: bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true' && !filter.isShowDeleted
+					? this.filtersV2Service.isOptionIsSelctedAndDeleted(bucket, filter)
+					: true,
+			},
 		};
 	}
 
-	showMoreHandler(section: DynamicInput, filter: FiltersSchema): void {
-		section.isShowMore = !section.isShowMore;
+	showMoreHandler(section: DynamicInput, filter: FiltersSchema, isShowMoreClicked?: boolean): void {
+		if (isShowMoreClicked) {
+			section.isShowMore = !section.isShowMore;
+		}
 		this.searchSchema.forEach(schemaFilter => {
 			if (schemaFilter.key === filter.key) {
 				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
-						if (section.isShowMore) {
+						if (
+							!isShowMoreClicked &&
+							section?.filterConfig?.abilityToShowDeletedItems &&
+							!section.isShowDeleted
+						) {
+							this.filtersV2Service.resetSelectedDeletedOptions(
+								filterSection?.filterConfig?.deletedOptions || [],
+								filterSection,
+								this.searchSchema,
+							);
+						}
+						if (section.isShowMore && !section.isShowDeleted) {
 							filterSection.options = filterSection.config?.cachedOptions;
+						} else if (section.isShowMore && section.isShowDeleted) {
+							this.handleCachedOptionsWhenHaveDeleted(filterSection);
 						} else {
 							filterSection.options = filterSection.options?.slice(
 								0,
 								this.filtersV2Service.OPTIONS_LIMIT,
 							);
 						}
+						if (!section.isShowDeleted && !section.isShowMore) {
+							this.formatFilter();
+						}
 						filterSection.keyReference = Math.random();
 					}
 				});
 			}
+		});
+	}
+
+	handleCachedOptionsWhenHaveDeleted(section: DynamicInput): void {
+		section.options = section?.config?.cachedOptions?.map((option: Option) => {
+			return { ...option, filterConfig: { ...option?.filterConfig, isCheckBoxShown: true } };
 		});
 	}
 
@@ -274,5 +318,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (filterAnswer) {
 			this.defaultGradingSystem = filterAnswer[0];
 		}
+	}
+
+	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		section.isShowDeleted = !section.isShowDeleted;
+		this.showMoreHandler(section, filter, false);
 	}
 }

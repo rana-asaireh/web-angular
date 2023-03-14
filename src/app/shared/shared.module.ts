@@ -104,6 +104,7 @@ import { UpdateJoiningDateComponent } from './components/update-joining-date/upd
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
 import { RegistrationFormSectionFormComponent } from '../modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
+import { HelpPanelComponent } from './components/help-panel/help-panel.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
@@ -199,10 +200,12 @@ const components = [
 	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,
 	SignatureFormComponent,
+	HelpPanelComponent,
+	FilesViewerComponent,
 ];
 
 @NgModule({
-	declarations: [components, FilesViewerComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

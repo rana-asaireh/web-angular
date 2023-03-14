@@ -490,6 +490,7 @@ export const apiPaths = {
 			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 			exportApplications: `${environment.apiPath}/job-applications/export`,
 			getApplicantData: `${environment.apiPath}/job-applications/{id}/applicant-data`,
+			updateNominee: `${environment.apiPath}/job-post/{jobPostId}/nominated-candidate/{nominateId}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

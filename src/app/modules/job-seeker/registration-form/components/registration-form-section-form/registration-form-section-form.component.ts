@@ -773,7 +773,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 						case INPUT_DEPENDENCY_ACTIONS.DISABLE:
 						case INPUT_DEPENDENCY_ACTIONS.ENABLE:
-							if (canApplyAction) {
+							if (canApplyAction && !isOnFirstLoad) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.forEach((fieldControl: any, index: number) => {
 										// for composite fields
@@ -804,7 +804,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									};
 									registrationFormField.keyReference = Math.random();
 								}
-							} else if (canNotApplyAction) {
+							} else if (canNotApplyAction && !isOnFirstLoad) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.forEach((fieldControl: any, index: number) => {
 										// for composite fields

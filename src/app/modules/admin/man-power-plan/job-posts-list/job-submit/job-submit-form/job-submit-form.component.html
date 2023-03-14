@@ -232,6 +232,7 @@
 					<div
 						[ngClass]="{ 'bg-body': selectedOrgStructure, 'px-0': !selectedOrgStructure }"
 						class="d-flex flex-wrap w-100 pt-3"
+						*ngIf="extraDetailsFields"
 					>
 						<ng-container *ngFor="let field of extraDetailsFields">
 							<div
@@ -244,6 +245,7 @@
 								<hyr-job-post-field
 									[formGroup]="form"
 									[field]="field"
+									*ngIf="field"
 									class="w-100"
 									(dropdownChanged)="dropdownChanged($event, field)"
 									(dropDownSearch)="dropDownSearch($event, field)"
@@ -530,10 +532,13 @@
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails && isNomineeShown">
 		<hyr-job-post-nomination-form
 			[formGroup]="form"
+			[jobPostId]="jobPostId"
+			[isCopy]="isCopy"
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
 			[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+			(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		></hyr-job-post-nomination-form>
 	</div>
 	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">
@@ -546,6 +551,9 @@
 					[formGroup]="form"
 					[inputData]="field"
 					[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+					(uploadStarted)="extraFieldUploadStarted.emit()"
+					(uploadEnded)="extraFieldUploadEnded.emit()"
+					(uploadFailed)="extraFieldUploadEnded.emit()"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

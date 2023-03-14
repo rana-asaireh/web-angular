@@ -1,23 +1,12 @@
 <div *ngIf="showCandidateCard; else elseBlock">
 	<hyr-nominated-candidate-item
 		[showActions]="false"
+		[jobPostId]="jobPostId"
 		[formInitialValue]="formInitialValue"
 		[nominatedCandidateFormGroup]="nominatedCandidateFormGroup"
+		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 	></hyr-nominated-candidate-item>
 </div>
 <ng-template #elseBlock>
-	<div class="row">
-		<div class="col-md-3 my-2" [ngClass]="{ 'col-md-6': schema.key === 'cv' }" *ngFor="let schema of schemas">
-			<hyr-form-input
-				[input]="schema"
-				[form]="nominatedCandidateFormGroup"
-				(fileUpdated)="fileUploaded.emit($event)"
-				(fileRemoved)="fileRemoved.emit($event)"
-				(textBoxUpdated)="textBoxUpdated($event, schema.key)"
-			></hyr-form-input>
-			<div *ngIf="schema.key === 'email' && !isEmailUnique" class="my-1 fs-11 text-danger">
-				{{ 'validation.email_unique_validation' | translate }}
-			</div>
-		</div>
-	</div>
+	<hyr-nomination-form [formGroup]="nominatedCandidateFormGroup"></hyr-nomination-form>
 </ng-template>

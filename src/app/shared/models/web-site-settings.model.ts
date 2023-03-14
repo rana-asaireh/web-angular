@@ -78,6 +78,7 @@ export interface WebsiteSettings {
 	notify_candidate: boolean;
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
+	notify_candidate_once_moved: boolean;
 	enable_contract_type: boolean;
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;
@@ -94,6 +95,8 @@ export interface WebsiteSettings {
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	phone_default_country: DropdownListItem;
+	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 }
