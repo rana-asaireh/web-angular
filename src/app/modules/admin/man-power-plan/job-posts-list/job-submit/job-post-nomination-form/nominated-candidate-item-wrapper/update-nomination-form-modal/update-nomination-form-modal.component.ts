@@ -14,6 +14,7 @@ export class UpdateNominationFormModalComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	formGroup: FormGroup = new FormGroup({});
 	schemas = this.inputsGeneratorService.nominationInputs();
+	isUpdateButtonDisabled = false;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, public activeModal: NgbActiveModal) {}
 
@@ -37,5 +38,13 @@ export class UpdateNominationFormModalComponent implements OnInit {
 		if (this.formGroup.value) {
 			this.activeModal.close(this.formGroup.value);
 		}
+	}
+
+	uploadStarted(): void {
+		this.isUpdateButtonDisabled = true;
+	}
+
+	fileUpdated(): void {
+		this.isUpdateButtonDisabled = false;
 	}
 }

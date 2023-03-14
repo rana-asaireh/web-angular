@@ -4,7 +4,12 @@
 	</h5>
 </div>
 <div class="modal-body">
-	<hyr-nomination-form [formGroup]="formGroup" [nominatedCandidate]="nominatedCandidate"></hyr-nomination-form>
+	<hyr-nomination-form
+		(uploadStarted)="uploadStarted()"
+		(fileUpdated)="fileUpdated()"
+		[formGroup]="formGroup"
+		[nominatedCandidate]="nominatedCandidate"
+	></hyr-nomination-form>
 </div>
 
 <div class="modal-footer justify-content-center border-0 py-3">
@@ -15,6 +20,13 @@
 		(clicked)="activeModal.dismiss(false)"
 	>
 	</hyr-button>
-	<hyr-button type="button" label="others.update" ngbAutofocus classes="btn btn-primary" (clicked)="onSubmit()">
+	<hyr-button
+		type="button"
+		label="others.update"
+		ngbAutofocus
+		classes="btn btn-primary"
+		(clicked)="onSubmit()"
+		[disabled]="isUpdateButtonDisabled"
+	>
 	</hyr-button>
 </div>
