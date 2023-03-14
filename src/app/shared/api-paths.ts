@@ -77,6 +77,7 @@ export const apiPaths = {
 			copyRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}/copy`,
 		},
 		roles: `${environment.apiPath}/roles`,
+		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',

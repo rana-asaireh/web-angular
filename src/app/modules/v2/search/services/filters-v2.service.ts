@@ -305,7 +305,7 @@ export class FiltersV2Service {
 		});
 	}
 
-	addSearchBarValuesToUrl(searchQuery: { key: string; value?: string }[]): void {
+	addSearchBarValuesToUrl(searchQuery: { key: string; value?: string | string[] }[]): void {
 		const queryArray = {};
 		searchQuery.forEach(query => {
 			queryArray[query.key] = query.value;
