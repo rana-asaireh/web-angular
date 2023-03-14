@@ -84,8 +84,9 @@ export class JobDetailsComponent implements OnInit {
 		];
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadJobsDetails(status);
-		this.modal.componentInstance.pageChanged.subscribe((page: number) => {
-			this.loadJobsDetails(status, { page });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			const [page, name] = event;
+			this.loadJobsDetails(status, { page, name });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadJobsDetails(status, { page: 1, name: search });
