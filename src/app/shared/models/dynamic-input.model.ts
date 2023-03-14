@@ -36,6 +36,7 @@ export interface DynamicInput {
 	custom_field_path?: string;
 	is_hospital?: boolean;
 	isShowMore?: boolean;
+	isShowDeleted?: boolean;
 	filterConfig?: FilterConfig;
 }
 
@@ -141,6 +142,9 @@ export interface FilterConfig {
 	*/
 	fieldVisibiltyDependsOn?: string;
 	affectedFiltersToReset?: string[];
+	deletedOptions?: string[];
+	abilityToShowDeletedItems?: boolean;
+	isCheckBoxShown?: boolean;
 	min?: number;
 	max?: number;
 }

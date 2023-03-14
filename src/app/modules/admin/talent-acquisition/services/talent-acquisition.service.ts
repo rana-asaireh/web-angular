@@ -31,6 +31,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
+import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
@@ -388,6 +389,21 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	updateJobNominee(jobPostId: string, nominateId: string, params: UpdateNominatedCandidate): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.admin.talentAcquisition.updateNominee
+					.replace('{jobPostId}', jobPostId)
+					.replace('{nominateId}', nominateId),
+				params,
+			)
+			.pipe(
+				map((res: any) => {
+					return res;
+				}),
+			);
+	}
+
 	/**
 	 * move candidate to interview
 	 * @return Observable
@@ -587,7 +603,9 @@ export class TalentAcquisitionService {
 							if (value.name === 'Unknown') {
 								value.name = this.translateService.instant('others.unknown');
 							} else if (!value.translations) {
-								value.name = this.translateService.instant(`others.${value.name}`);
+								if (item.name !== 'Applications Received By Age Group') {
+									value.name = this.translateService.instant(`others.${value.name}`);
+								}
 							} else {
 								value.name = this.translateFieldService.translateField(value);
 							}
@@ -604,11 +622,10 @@ export class TalentAcquisitionService {
 					if (100 - Math.ceil(value.total)) {
 						value.values.push({
 							name: this.translateService.instant('others.other'),
-							percentage: 100 - Math.ceil(value.total),
+							percentage: 100 - value.total,
 						});
 					}
 				});
-
 				return { mainBarsData, otherBarsData };
 			}),
 		);

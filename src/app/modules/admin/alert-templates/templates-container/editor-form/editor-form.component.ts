@@ -134,14 +134,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
-		this.previewEmailClicked.emit({
-			_id: this.templateData._id,
-			name: this.templateData.name,
-			email_variables: [...this.templateData.email_variables],
-			lang: this.templateData.lang,
-			subject: this.formGroup.value.subject,
-			content: this.editorContent,
-		});
+		this.previewEmailClicked.emit();
 	}
 
 	resetEmailTemplate(): void {

@@ -35,6 +35,8 @@ import { JobPostSelectionComponent } from './job-posts-list/job-post-item-wrappe
 import { JobRequisitionFormComponent } from './job-posts-list/job-actions/job-requisition-form/job-requisition-form.component';
 import { AddRecruiterModalComponent } from './job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
+import { NominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nomination-form/nomination-form.component';
 
 const components = [
 	JobPostFieldComponent,
@@ -67,6 +69,8 @@ const components = [
 	JobRequisitionFormComponent,
 	AddRecruiterModalComponent,
 	AcceptProfileModalComponent,
+	UpdateNominationFormModalComponent,
+	NominationFormComponent,
 ];
 
 @NgModule({

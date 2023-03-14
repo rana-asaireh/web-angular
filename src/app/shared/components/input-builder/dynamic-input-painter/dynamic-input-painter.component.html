@@ -7,11 +7,13 @@
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
 	(dropdownCleared)="dropDownItemCleared($event, inputData)"
+	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 	(textBoxChange)="textBoxUpdated($event, inputData)"
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
 	(fileUpdated)="uploadEnded.emit()"
+	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
@@ -37,5 +39,6 @@
 	[keyReference]="keyReference"
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
+	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>

@@ -115,6 +115,7 @@
 			class="btn-group form-check form-switch d-flex flex-wrap"
 			[ngClass]="input.config?.checkboxListClasses"
 			[formGroup]="form"
+			*ngIf="checkBox?.isCheckBoxShown"
 		>
 			<label class="container-checkbox mb-0 filter-style">
 				<input

@@ -7,17 +7,17 @@
 			<label
 				class="d-flex align-items-center justify-content-center fs-24 primary-radius primary-border text-primary font-weight-bold bg-body value-label"
 			>
-				{{ item.count }}
+				{{ item.doc_count }}
 			</label>
 			<label class="mx-3 fs-14 text-primary">
-				{{ item._id[currentUserLanguage] }}
+				{{ item.key }}
 			</label>
 		</div>
 		<hyr-no-results-found
 			label="dashboard.no_statistics_available"
 			labelClasses="fs-18"
 			[icon]="{ size: 'fs-35', name: 'show_chart' }"
-			[noResultsFound]="!list.length"
+			[noResultsFound]="!list?.length"
 		></hyr-no-results-found>
 	</div>
 </div>

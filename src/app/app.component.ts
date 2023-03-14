@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment';
 import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-root',
@@ -12,6 +13,8 @@ import { PhoneInputService } from '@shared/components/form-inputs/components/pho
 	styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -23,7 +26,6 @@ export class AppComponent implements OnInit {
 		this.readLanguageFromUrl();
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
-		this.checkCountryCodeFromCookies();
 	}
 
 	readLanguageFromUrl(): void {
@@ -36,6 +38,7 @@ export class AppComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			this.websiteSettings = settings;
 			this.currentUserService.defaultLanguage = settings.default_language;
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
@@ -45,6 +48,10 @@ export class AppComponent implements OnInit {
 			if (settings.body_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.body_scripts);
 				document.getElementsByTagName('body')[0].prepend(fragment);
+			}
+			const cachedCountryCode = localStorage.getItem('countryCode');
+			if (!cachedCountryCode) {
+				this.checkCountryCodeFromCookies();
 			}
 		});
 	}
@@ -58,11 +65,18 @@ export class AppComponent implements OnInit {
 	}
 
 	checkCountryCodeFromCookies(): void {
-		const value = localStorage.getItem('countryCode');
-		if (!value) {
-			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
+		this.phoneInputService.lookupCurrentCountry().subscribe(
+			(result: { country: string }) => {
 				localStorage.setItem('countryCode', result.country);
-			});
-		}
+			},
+			error => {
+				if (
+					error?.error?.error?.title === 'Rate limit exceeded' &&
+					this.websiteSettings?.phone_default_country
+				) {
+					localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
+				}
+			},
+		);
 	}
 }
