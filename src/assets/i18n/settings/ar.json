@@ -1122,6 +1122,8 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "optional": "اختياري",
+            "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
@@ -1573,6 +1575,18 @@
             "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة؟",
             "list_of_variables": "قائمةالمتغيرات",
             "dynamic_document": "مستند ديناميكي"
+        },
+        "days":{
+            "one_day":"بعد يوم",
+            "two_days":"بعد يومان",
+            "three_days":"بعد ثلاثة أيام",
+            "four_days":"بعد أربعة أيام",
+            "five_days":"بعد خمسة أيام",
+            "six_days":"بعد ستة أيام",
+            "seven_days":"بعد سبعة أيام",
+            "send_after":"ارسال بعد",
+            "is_delay":"قابل لتاخير"
+
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",

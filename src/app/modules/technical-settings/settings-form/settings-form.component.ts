@@ -306,6 +306,19 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	showNominationSection: DynamicInput = {
+		key: 'show_nominee_section',
+		label: 'technical_settings.show_nomination',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	hideSalaryScale: DynamicInput = {
 		key: 'hide_salary_scale',
 		label: 'technical_settings.hide_salary_scale',
@@ -954,6 +967,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
@@ -1194,6 +1208,7 @@ export class SettingsFormComponent implements OnInit {
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
+				show_nominee_section: this.formGroup.value.show_nominee_section,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				limited_sessions: this.formGroup.value.limited_sessions,
 				social_media: this.socialMediaFormGroupValue,
