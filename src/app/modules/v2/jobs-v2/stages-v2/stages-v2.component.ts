@@ -176,7 +176,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			totalCount += stage.applications_count;
 		});
 		stages?.unshift({
-			name: 'man_power_plan.applications',
+			name: 'man_power_plan.all_applications',
 			applications_count: totalCount,
 			fixed_name: APPLICATION_STAGES.APPLICATION,
 		});

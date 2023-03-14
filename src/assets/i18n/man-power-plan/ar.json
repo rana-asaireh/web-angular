@@ -11,6 +11,7 @@
         "job_name" : "اسم الوظيفة",
         "job_org_str_name" : "اسم الهيكل التنظيمي للوظيفة",
         "applications": "التطبيقات",
+        "all_applications": "جميع الطلبات",
         "no_job_selected": "لا يوجد وظائف مختارة",
         "add_recruiters_to_this_job": "إضافة مسؤولين توظيف لهذه الوظيفة",
         "generate_report": "اصدار تقرير",
