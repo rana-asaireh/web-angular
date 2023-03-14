@@ -21,7 +21,6 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 })
 export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
-	@Input() currency!: string;
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
@@ -30,6 +29,7 @@ export class CandidateCardComponent implements OnInit {
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
@@ -128,6 +128,7 @@ export class CandidateCardComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canShowInternalDatabaseFields =
 				this.router.url.includes('candidate-search') && !!settings.internal_database;
+			this.currency = this.profile?.preferred_currency?.abbreviation || settings?.default_currency;
 		});
 	}
 }
