@@ -1,6 +1,6 @@
 import { Approver } from '@shared/models/approver.model';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
@@ -316,7 +316,6 @@ export class JobSubmitComponent implements OnInit {
 			hiringManagers,
 			jobExtraFields,
 			translations,
-			false,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -399,7 +398,6 @@ export class JobSubmitComponent implements OnInit {
 					hiringManagers,
 					jobExtraFields,
 					translations,
-					false,
 				) as JobPost,
 			)
 			.subscribe(
@@ -603,6 +601,12 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	changeLanguage(language: string): void {
+		if (language !== this.defaultLanguage) {
+			this.form.get('title')?.clearValidators();
+		} else {
+			this.form.get('title')?.setValidators(Validators.required);
+		}
+		this.form.get('title')?.updateValueAndValidity();
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();

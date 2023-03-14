@@ -969,7 +969,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
-				value: this.jobPost.translations[this.LANGUAGE]?.title || this.jobPost.basic_details.title,
+				value: this.jobPost?.translations[this.LANGUAGE]?.title || this.jobPost.basic_details.title,
 			},
 			{
 				name: '${Job_Unit}',

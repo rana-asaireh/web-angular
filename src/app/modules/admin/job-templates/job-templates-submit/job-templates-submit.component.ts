@@ -7,7 +7,7 @@ import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { SystemLanguage } from '@shared/models/system-languages.model';
@@ -161,6 +161,12 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	changeLanguage(language: string): void {
+		if (language !== this.defaultLanguage) {
+			this.formGroup.get('job_title')?.clearValidators();
+		} else {
+			this.formGroup.get('job_title')?.setValidators(Validators.required);
+		}
+		this.formGroup.get('job_title')?.updateValueAndValidity();
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();

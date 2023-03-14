@@ -23,10 +23,7 @@
 		class="text-primary mr-1"
 		target="blank"
 	>
-		{{
-			application.job_post.translations[currentUserLanguage]?.title || application.job_post.basic_details.title
-				| translate
-		}}
+		{{ application.job_post.translations[currentUserLanguage]?.title || application.job_post.basic_details.title }}
 	</a>
 	<span class="mr-1">{{ 'talent_acquisition.position' | translate }}</span>
 

@@ -21,7 +21,6 @@ export class JobPostTranslationFieldsComponent {
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
-			hideValidations: true,
 		},
 	});
 

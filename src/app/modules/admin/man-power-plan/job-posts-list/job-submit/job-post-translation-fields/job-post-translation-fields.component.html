@@ -9,17 +9,13 @@
 				{{ 'man_power_plan.job_description' | translate }}
 			</h2>
 		</div>
-		<div class="w-100">
-			<div class="d-flex">
-				<div class="col-12 p-3">
-					<hyr-editor
-						[editorConfig]="editorConfig"
-						[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
-						[editorData]="(jobDescription && jobDescription.value) || ''"
-						(changed)="jobDescriptionChanged($event)"
-					></hyr-editor>
-				</div>
-			</div>
+		<div class="col-12 p-3">
+			<hyr-editor
+				[editorConfig]="editorConfig"
+				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				[editorData]="(jobDescription && jobDescription.value) || ''"
+				(changed)="jobDescriptionChanged($event)"
+			></hyr-editor>
 		</div>
 	</div>
 
@@ -29,17 +25,13 @@
 				{{ 'man_power_plan.job_requirements' | translate }}
 			</h2>
 		</div>
-		<div class="w-100">
-			<div class="d-flex">
-				<div class="col-12 p-3">
-					<hyr-editor
-						[editorConfig]="editorConfig"
-						[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
-						[editorData]="(jobRequirements && jobRequirements.value) || ''"
-						(changed)="jobRequirementsChanged($event)"
-					></hyr-editor>
-				</div>
-			</div>
+		<div class="col-12 p-3">
+			<hyr-editor
+				[editorConfig]="editorConfig"
+				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				[editorData]="(jobRequirements && jobRequirements.value) || ''"
+				(changed)="jobRequirementsChanged($event)"
+			></hyr-editor>
 		</div>
 	</div>
 </div>

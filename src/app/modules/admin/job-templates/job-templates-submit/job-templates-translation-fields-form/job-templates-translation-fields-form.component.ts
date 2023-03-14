@@ -16,9 +16,6 @@ export class JobTemplatesTranslationFieldsFormComponent {
 		key: 'job_title',
 		type: 'text',
 		label: 'settings.job_templates.job_title',
-		config: {
-			hideValidations: true,
-		},
 	});
 
 	jobRequirements: InputBase<string> = new TextArea({

@@ -56,7 +56,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		type: 'text',
 		label: 'settings.job_templates.title',
-		validation: { required: true },
 	});
 	code: InputBase<string> = new TextBox({
 		key: 'job_code',
@@ -340,7 +339,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
-			this.formSubmitted.emit({ ...this.formGroup.value });
+			this.formSubmitted.emit(this.formGroup.value);
 		}
 	}
 

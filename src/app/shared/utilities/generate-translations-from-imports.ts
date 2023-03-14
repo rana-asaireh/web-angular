@@ -26,6 +26,7 @@ export function generateTranslationsFromImports({
 			.filter(header => translationKeywordItem.some(Keyword => header.toLowerCase().includes(Keyword)))
 			.forEach(header => {
 				const headerValueIndex = headers.findIndex(item => item === header) - 1;
+				// we folllow a custom template for the file to get language
 				const langIndex = header.lastIndexOf('-') + 2;
 				const lang = header.slice(langIndex).trim();
 				translations[lang] = {
