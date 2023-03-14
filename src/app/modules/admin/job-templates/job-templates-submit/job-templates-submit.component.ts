@@ -10,6 +10,8 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/gene
 import { FormGroup } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
+import { SystemLanguage } from '@shared/models/system-languages.model';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -25,6 +27,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	translations = {};
 	selectedLanguage = '';
 	currentUserLanguage = '';
+	defaultLanguage = '';
 
 	constructor(
 		private templateService: JobTemplateService,
@@ -35,6 +38,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		private location: Location,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
 	ngAfterViewInit(): void {
@@ -42,13 +46,19 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	ngOnInit(): void {
-		this.selectedLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-
+		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
 		if (!this.id) {
 			this.getWebsiteSettings();
 		}
+	}
+
+	getDictionaryDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toUpperCase();
+			this.selectedLanguage = lang.abbreviation.toUpperCase();
+		});
 	}
 
 	loadTemplateData(): void {
@@ -62,6 +72,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	formSubmitted(event: any): void {
+		this.generateTranslations();
 		event = {
 			job_code: event.job_code || undefined,
 			sector: event.sector || undefined,
@@ -137,9 +148,9 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	generateTranslations(): void {
 		const formData = this.formGroup.getRawValue();
 		this.translations[this.selectedLanguage] = {
-			job_title: formData.job_title,
-			job_description: formData.job_description,
-			job_requirements: formData.job_requirements,
+			...(formData.job_title && { job_title: formData.job_title }),
+			...(formData.job_description && { job_description: formData.job_description }),
+			...(formData.job_requirements && { job_requirements: formData.job_requirements }),
 		};
 	}
 

@@ -21,9 +21,7 @@ export class JobPostTranslationFieldsComponent {
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
-		},
-		validation: {
-			required: false,
+			hideValidations: true,
 		},
 	});
 
@@ -48,6 +46,5 @@ export class JobPostTranslationFieldsComponent {
 	}
 	jobDescriptionChanged(event: string): void {
 		this.jobDescription.setValue(event);
-		console.log(event);
 	}
 }

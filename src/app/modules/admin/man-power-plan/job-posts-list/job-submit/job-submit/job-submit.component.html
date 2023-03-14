@@ -19,7 +19,7 @@
 </div>
 
 <hyr-job-submit-form
-	[ngClass]="{ 'd-none': currentUserLanguage !== selectedLanguage }"
+	[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
 	[form]="form"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
@@ -47,7 +47,7 @@
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields
-	[ngClass]="{ 'd-none': currentUserLanguage === selectedLanguage }"
+	[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
 	[form]="form"
 	[isFullDetails]="isFullDetails"
 	[isDisabled]="isDisabled"
@@ -57,7 +57,7 @@
 
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"
-	*ngIf="!hideSaveButton && currentUserLanguage === selectedLanguage"
+	*ngIf="!hideSaveButton && defaultLanguage === selectedLanguage"
 >
 	<hyr-button
 		*ngIf="!isFullDetails"

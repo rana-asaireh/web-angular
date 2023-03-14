@@ -19,7 +19,7 @@
 </div>
 
 <hyr-job-templates-form
-	[ngClass]="{ 'd-none': currentUserLanguage !== selectedLanguage }"
+	[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
 	(formSubmitted)="formSubmitted($event)"
 	[formValue]="data"
 	[formGroup]="formGroup"
@@ -30,6 +30,6 @@
 
 <hyr-job-templates-translation-fields-form
 	[formGroup]="formGroup"
-	[ngClass]="{ 'd-none': currentUserLanguage === selectedLanguage }"
+	[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
 >
 </hyr-job-templates-translation-fields-form>

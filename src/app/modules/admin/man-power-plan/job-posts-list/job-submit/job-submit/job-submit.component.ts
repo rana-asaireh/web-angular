@@ -37,6 +37,8 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { SystemLanguage } from '@shared/models/system-languages.model';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -72,6 +74,7 @@ export class JobSubmitComponent implements OnInit {
 	jobPost!: JobPostGETModel;
 	selectedLanguage = '';
 	currentUserLanguage = '';
+	defaultLanguage = '';
 	translations: FieldsTranslations = {};
 	isDisabled = false;
 
@@ -92,11 +95,13 @@ export class JobSubmitComponent implements OnInit {
 		private modalService: NgbModal,
 		private paginationService: PaginationService,
 		private currentUserService: CurrentUserService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {
 		this.jobExtraFields = [];
 	}
 
 	ngOnInit(): void {
+		this.getDictionaryDefaultLanguage();
 		this.isPublish = !!this.activatedRoute?.snapshot?.queryParams?.publish;
 		this.isDisabled =
 			this.currentUserService.isHiringManager() &&
@@ -119,8 +124,14 @@ export class JobSubmitComponent implements OnInit {
 			}
 		});
 		this.loadData();
-		this.selectedLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	getDictionaryDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toUpperCase();
+			this.selectedLanguage = lang.abbreviation.toUpperCase();
+		});
 	}
 
 	loadData(): void {
@@ -579,9 +590,9 @@ export class JobSubmitComponent implements OnInit {
 	generateTranslations(): void {
 		const formData = this.form.getRawValue();
 		this.translations[this.selectedLanguage] = {
-			title: formData.title,
-			job_description: formData.jobDescription,
-			job_requirements: formData.jobRequirements,
+			...(formData.title && { title: formData.title }),
+			...(formData.jobDescription && { job_description: formData.jobDescription }),
+			...(formData.jobRequirements && { job_requirements: formData.jobRequirements }),
 		};
 	}
 
