@@ -1,36 +1,81 @@
 <div class="d-flex">
 	<div class="d-flex flex-column justify-content-center align-items-center">
-		<hyr-profile-image [profileLink]="applicant.jobseeker?.profile_picture"></hyr-profile-image>
-
-		<hyr-rating class="w-100" [rate]="applicant.jobseeker.total_rating"></hyr-rating>
+		<hyr-profile-image [profileLink]="applicant?.profile_picture"></hyr-profile-image>
+		<ng-container *ngIf="!hideRating">
+			<hyr-rating class="w-100" [rate]="applicant.total_rating"></hyr-rating>
+		</ng-container>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-16 mb-0">{{ applicant.jobseeker | fullName }}</h6>
-		<span class="fs-14">
-			{{ applicant.jobseeker.current_city_of_residence?.job_post
-			}}<span *ngIf="applicant.jobseeker.current_country_of_residence?.job_post">,</span>
-			{{ applicant.jobseeker.current_country_of_residence?.job_post }}
+		<h6 class="fs-16 mb-0">{{ applicant | fullName }}</h6>
+		<span
+			class="fs-14"
+			*ngIf="applicant.current_city_of_residence?.job_post || applicant.current_country_of_residence?.job_post"
+		>
+			{{ applicant.current_city_of_residence?.job_post
+			}}<span *ngIf="applicant.current_country_of_residence?.job_post">,</span>
+			{{ applicant.current_country_of_residence?.job_post }}
 		</span>
-		<span class="fs-14" *ngIf="applicant.uploaded_by">
+		<span class="fs-14" *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.at">
 			{{ 'talent_acquisition.upload_date' | translate }}:
-			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y' }}
+			<ng-container *ngIf="applicant.uploaded_by">
+				{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y' }}
+			</ng-container>
+			<ng-container *ngIf="applicant.uploaded_by_agency?.at">
+				{{ applicant.uploaded_by_agency?.at | localizedDate: 'd MMM, y' }}
+			</ng-container>
 		</span>
 		<span class="fs-14">
-			<span *ngIf="applicant.uploaded_by">
+			<span *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.name">
 				{{ 'talent_acquisition.uploaded_by' | translate }}:
-				<span class="text-primary">{{ applicant.uploaded_by.name }}</span>
+				<span class="text-primary" *ngIf="applicant.uploaded_by">{{ applicant.uploaded_by.name }}</span>
+
+				<span class="text-primary" *ngIf="applicant.uploaded_by_agency?.name">{{
+					applicant.uploaded_by_agency?.name
+				}}</span>
+				<ng-container *ngIf="!applicant?.completed"> - </ng-container>
 			</span>
-			<span class="text-danger" *ngIf="!applicant.jobseeker?.completed">
-				- {{ 'talent_acquisition.incomplete_profile' | translate }}
+			<span class="text-danger" *ngIf="!applicant?.completed">
+				{{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>
-		<span class="fs-14 primary-radius text-primary text-capitalize">
-			{{ 'talent_acquisition.reference_id' | translate }}: {{ applicant.jobseeker?.job_seeker_sequential_id }}
+		<ng-container
+			*ngIf="applicant.recruiter_response?.status || applicant.recruiter_response?.status === STATUS.REJECTED"
+		>
+			<span class="fs-14 primary-radius text-capitalize">
+				{{ 'talent_acquisition.current_status' | translate }}:
+				<ng-container *ngIf="applicant.recruiter_response?.status === STATUS.ACCEPTED">
+					<span class="text-success"> {{ 'talent_acquisition.accepted' | translate }}</span>
+				</ng-container>
+				<ng-container *ngIf="applicant.recruiter_response?.status === STATUS.PENDING">
+					<span class="text-warning"> {{ 'talent_acquisition.pending' | translate }}</span>
+				</ng-container>
+
+				<ng-container *ngIf="applicant.recruiter_response?.status === STATUS.REJECTED">
+					<span class="text-danger"> {{ 'talent_acquisition.rejected' | translate }}</span>
+				</ng-container>
+			</span>
+		</ng-container>
+
+		<span class="fs-14 primary-radius" *ngIf="applicant.recruiter_response?.reason">
+			{{ 'talent_acquisition.reason' | translate }}: {{ applicant.recruiter_response?.reason }}
 		</span>
-		<span class="fs-14">
-			{{ applicant?.jobseeker?.registration_form?.name }}
+		<span
+			class="fs-14 primary-radius text-primary text-capitalize"
+			*ngIf="applicant.job_seeker_sequential_id || applicant?.sequential_id"
+		>
+			{{ 'talent_acquisition.reference_id' | translate }}:
+			<ng-container *ngIf="applicant.job_seeker_sequential_id">
+				{{ applicant.job_seeker_sequential_id }}
+			</ng-container>
+			<ng-container *ngIf="applicant?.sequential_id">
+				{{ applicant?.sequential_id }}
+			</ng-container>
 		</span>
-		<span class="fs-13">
+
+		<span class="fs-14" *ngIf="applicant?.registration_form?.name">
+			{{ applicant?.registration_form?.name }}
+		</span>
+		<span class="fs-13" *ngIf="currentStageName">
 			{{ 'talent_acquisition.current_stage' | translate }}:
 			<span class="text-primary font-weight-bold">{{ currentStageName }}</span>
 		</span>

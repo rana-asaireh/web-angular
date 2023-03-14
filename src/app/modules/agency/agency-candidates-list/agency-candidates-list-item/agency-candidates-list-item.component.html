@@ -1,5 +1,5 @@
 <div class="bg-white light-shadow p-3 mb-2 d-md-flex justify-content-md-between align-items-md-center">
-	<hyr-agency-candidate-info [candidate]="user"> </hyr-agency-candidate-info>
+	<hyr-agency-applicant-info [applicant]="user" [hideRating]="true"> </hyr-agency-applicant-info>
 	<!-- actions for agency user to do-->
 	<div *ngIf="isAgencyUser" class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center">
 		<ng-container *ngIf="user.recruiter_response?.status === STATUS.ACCEPTED">
