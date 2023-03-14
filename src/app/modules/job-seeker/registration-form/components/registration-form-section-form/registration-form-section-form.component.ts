@@ -32,7 +32,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() registrationFormStep: RegistrationFormStep | undefined;
 	@Input() sectionIndex!: number;
 	@Input() activeFieldIndex = -1; // will be used in case just we need to show one field in the section like profile case
-	@Input() profileData!: Profile;
+	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
 	@Input() showCompositeWrapper = true;
@@ -773,7 +773,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 						case INPUT_DEPENDENCY_ACTIONS.DISABLE:
 						case INPUT_DEPENDENCY_ACTIONS.ENABLE:
-							if (canApplyAction) {
+							if (canApplyAction && !isOnFirstLoad) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.forEach((fieldControl: any, index: number) => {
 										// for composite fields
@@ -804,7 +804,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									};
 									registrationFormField.keyReference = Math.random();
 								}
-							} else if (canNotApplyAction) {
+							} else if (canNotApplyAction && !isOnFirstLoad) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.forEach((fieldControl: any, index: number) => {
 										// for composite fields

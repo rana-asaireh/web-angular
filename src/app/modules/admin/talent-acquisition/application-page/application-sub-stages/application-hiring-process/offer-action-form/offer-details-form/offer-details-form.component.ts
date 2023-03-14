@@ -410,6 +410,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// to reset form on change salary after replacement
+				if (this.isOfferEditModeActive) {
+					this.isOfferEditModeActive = false;
+					this.isGenerateNewOfferDisabled = true;
+					this.isThereBenefits = false;
+					this.offerLetterChanged({ id: this.currentOfferLetter._id });
+					this.routingDocChanged({ id: this.currentRoutingDoc._id });
+				}
 				// and to make replacement button disabled before benefit modal is open
 				this.isGenerateNewOfferDisabled = !event.control.valid;
 				this.generatedCurrency =

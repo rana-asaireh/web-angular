@@ -453,11 +453,15 @@ export class JobPostSubmitService {
 			// nominated candidates
 			nominated_candidates: jobPost.nominated_candidates.map(nominatedCandidate => {
 				return {
+					_id: nominatedCandidate._id,
+					invited: nominatedCandidate.invited,
+					applied: nominatedCandidate.applied,
 					first_name: nominatedCandidate.first_name,
 					last_name: nominatedCandidate.last_name,
 					email: nominatedCandidate.email,
 					phone_number: nominatedCandidate.phone_number,
 					cv: nominatedCandidate.cv,
+					jobseeker: nominatedCandidate?.jobseeker,
 				};
 			}),
 			...(jobPost.job_extra_fields && { jobExtraFields: jobPost.job_extra_fields }),

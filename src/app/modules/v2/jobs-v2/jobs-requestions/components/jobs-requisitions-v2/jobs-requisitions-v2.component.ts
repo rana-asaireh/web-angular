@@ -11,7 +11,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
-
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
@@ -232,6 +231,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				if (this.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
 			});
 	}
 

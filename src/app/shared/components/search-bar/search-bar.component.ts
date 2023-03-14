@@ -69,6 +69,7 @@ export class SearchBarComponent implements OnInit {
 	rangeFrom: InputBase<string> = new TextBox({
 		key: 'rangeFrom',
 		label: 'others.range_from',
+		type: 'number',
 		config: {
 			hideTopLabel: true,
 			classes: 'form-control-md',
@@ -78,6 +79,7 @@ export class SearchBarComponent implements OnInit {
 	rangeTo: InputBase<string> = new TextBox({
 		key: 'rangeTo',
 		label: 'others.range_to',
+		type: 'number',
 		config: {
 			hideTopLabel: true,
 			classes: 'form-control-md',

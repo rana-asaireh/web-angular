@@ -97,7 +97,8 @@
 			[nominatedCandidate]="nominatedCandidate"
 			[jobPostId]="jobPost._id"
 			[websiteSettings]="websiteSettings"
-			(nominatedCandidateUpdate)="reloadJobPost.emit()"
+			(nominatedCandidateUpdated)="loadJobPost()"
+			(nominatedCandidateInvited)="loadJobPost()"
 		></hyr-nominated-candidate-item>
 	</div>
 	<div class="d-md-flex p-3 mx-n1">

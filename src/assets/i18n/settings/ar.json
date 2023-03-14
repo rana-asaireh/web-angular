@@ -1,4 +1,5 @@
 {    "settings": {
+    "help": "المساعدة",
     "sorting_criteria": {
         "sorting_criteria": "معيار الترتيب",
         "select_criteria": "اختر معيار",
@@ -181,7 +182,7 @@
         "experience_level": "مستوى الخبرة",
         "from_value_should_be_less_than_to_value": "القيمة العليا يجب أن تكون أقل من الحد الأعلى",
         "min_should_be_less_than_max": "القيمة الصغرى يجب أن تكون أقل من الحد الأعلى",
-        "drag_tip": "قم بإجراء الطلب باستخدام Dragag and Hold",
+        "draged_tip": "قم بإجراء الطلب باستخدام (اضغط وحرّك)",
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",
@@ -700,7 +701,13 @@
         "jobOffer_view_evaluation_forms": "عروض العمل - عرض التقييات",
         "jobOffer_view_uploaded_documents": "عروض العمل - عرض الوثائق المرفوعة",
         "auditLog_list": "عرض سجل التعديلات",
-        "auditLog": "سجل التعديلات"
+        "auditLog": "سجل التعديلات",
+        "careerFairEvent": "معرض الوظائف",
+        "careerFairEvent_list": "قائمة معرض الوظائف",
+        "careerFairEvent_create": "انشاء معرض الوظائف",
+        "careerFairEvent_update": "تعديل معرض الوظائف",
+        "careerFairEvent_delete": "حذف معرض الوظائف",
+        "careerFairEvent_details": "تفاصيل معرض الوظائف"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1018,8 +1025,8 @@
             "benefits_list": "قائمة المزايا والخصومات",
             "add_new_benefit": "أضف مزايا/ خصومات",
             "name_of_benefit": "اسم المزايا/ الخصومات",
-            "name_of_benefit_in_AR": "اسم المزايا/ الخصومات ",
-            "name_of_benefit_in_EN": "Name Of Benefit/Deduction",
+            "names_of_benefit_in_AR": "اسم المنفعة/الخصم بالعربية",
+            "names_of_benefit_in_EN": "اسم المنفعة/الخصم بالانجليزية",
             "percentage_100": "النسبة المئوية (٪)",
             "percentage": "النسبة المئوية",
             "amount": "مقدار",
@@ -1108,7 +1115,7 @@
             "allowances_filter": "البدلات",
             "gross_filter": "مرشح اجمالي",
             "action": "عمل",
-            "range": "النطاق (USD)",
+            "range1": "النطاق ({{currency}})",
             "delete": "حذف",
             "failed_to_load_data": "فشل تحميل البيانات",
             "failed_to_delete": "فشل الحذف",
@@ -1122,6 +1129,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "optional": "اختياري",
             "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
@@ -1513,7 +1521,8 @@
             "Sectors": "الأقسام",
             "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
-            "Visastatuses": "حالة التأشيرة"
+            "Visastatuses": "حالة التأشيرة",
+            "Career fair events": "معارض الوظائف"
         },
         "job_templates": {
             "job_templates": "قوالب الوظائف",

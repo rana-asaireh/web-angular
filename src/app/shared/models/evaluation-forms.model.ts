@@ -20,6 +20,7 @@ export interface Criterion {
 	value?: number;
 	not_calculated?: boolean;
 	question_number?: number;
+	optional?: number;
 }
 
 export interface Category {

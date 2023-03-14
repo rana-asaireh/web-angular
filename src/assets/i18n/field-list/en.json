@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "show_deleted": "Show deleted",
+        "hide_deleted": "Hide deleted",
         "same_field_already_added":"Same Field Already Added",
         "contract_periods":"Contract Periods",
         "education_grading_system_range": "Grading System Range",
@@ -243,6 +245,10 @@
         "Country of issue": "Country of issue",
         "default": "Default",
         "remark": "Remark",
-        "job": "Job"
+        "job": "Job",
+        "registration_date_to": "Registration Date To",
+        "registration_date_from": "Registration Date From",
+        "sign_up_date": "Sign Up Date",
+        "basic information": "Basic Information"
     }
 }

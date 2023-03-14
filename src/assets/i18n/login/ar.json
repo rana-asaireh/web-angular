@@ -1,10 +1,12 @@
 {
     "login": {
+        "send_reset_link": "إرسال رابط تغيير كلمة المرور",
+        "reset_link_sent_success_message": "تم إرسال رابط تغيير كلمة المرور إلى إيميلك بنجاح",
         "email": "بريد إلكتروني",
         "password": "كلمة المرور",
         "enter_your_email": "أدخل بريدك الإلكتروني",
         "enter_your_password": "أدخل كلمة المرور",
-        "remember_me": "تذكرنى",
+        "remember_me": "تذكرني",
         "forget_password": "نسيت كلمة المرور؟",
         "sign_in": "تسجيل الدخول",
         "cancel": "إلغاء",

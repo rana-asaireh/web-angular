@@ -1,0 +1,56 @@
+<div class="bg-white p-2 mb-2">
+	<div class="d-flex justify-content-end mb-1">
+		<hyr-button
+			*ngIf="!event.deleted && canUpdate"
+			icon="edit"
+			classes="primary-border px-1 fs-16 btn-sm text-primary mr-2"
+			(clicked)="updateEvent()"
+		></hyr-button>
+		<hyr-button
+			*ngIf="!event.deleted && canViewDetails"
+			icon="visibility"
+			classes="primary-border px-1 fs-16 btn-sm text-primary mr-2"
+			(clicked)="openDetails()"
+		>
+		</hyr-button>
+		<hyr-button
+			*ngIf="canDelete"
+			[icon]="event.deleted ? 'history' : 'delete'"
+			classes="primary-border px-1 fs-16 btn-sm text-danger"
+			(clicked)="deleteEvent()"
+		></hyr-button>
+	</div>
+	<div class="d-flex justify-content-between">
+		<div class="d-flex">
+			<div class="event-image mr-2" *ngIf="event.image_link">
+				<img [src]="event.image_link" />
+			</div>
+			<div
+				*ngIf="!event.image_link"
+				class="event-image d-flex align-items-center justify-content-center bg-body primary-radius primary-border py-2 px-4 mr-2"
+			>
+				<span class="material-icons fs-35"> business </span>
+			</div>
+			<div>
+				<div class="fs-20 font-weight-bold">
+					{{ event.job_title }}
+				</div>
+				<div>
+					{{ 'career_fair_events.location' | translate }}: {{ event.country?.job_post }} -
+					{{ event.city?.job_post }}
+				</div>
+				<div>{{ 'career_fair_events.address' | translate }}: {{ event.address }}</div>
+				<div>{{ 'career_fair_events.gender' | translate }}: {{ event.gender?.job_post }}</div>
+				<div>{{ 'career_fair_events.start_date' | translate }}: {{ event.start_date | date }}</div>
+				<div>{{ 'career_fair_events.end_date' | translate }}: {{ event.end_date | date }}</div>
+				<span *ngIf="showQRCode"
+					>{{ 'career_fair_events.link' | translate }}:
+					<a [href]="event.link" target="_blank">{{ event.link }}</a></span
+				>
+			</div>
+		</div>
+		<div *ngIf="showQRCode">
+			<qrcode [qrdata]="event.link || ''" [width]="180" [errorCorrectionLevel]="'M'" [scale]="30"></qrcode>
+		</div>
+	</div>
+</div>
