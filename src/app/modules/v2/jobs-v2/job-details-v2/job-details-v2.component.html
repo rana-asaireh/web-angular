@@ -9,7 +9,10 @@
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
 				<div class="mb-3 mb-md-0">
 					<div class="p-2 rounded border d-flex justify-content-center align-items-center logo-container">
-						<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
+						<hyr-logo
+							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo"
+							[loadDefaultLogo]="true"
+						></hyr-logo>
 					</div>
 					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
 						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
