@@ -729,6 +729,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				return !!this.activeInterview && this.isAllEvaluationsFilled();
 			}
 		}
+
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.ASSESSMENT)) {
+			return this.activeAssessment?.status === SUBMISSION_STATUS.COMPLETED;
+		}
 		return false;
 	}
 
