@@ -505,7 +505,7 @@
 			</ng-container>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails && isNomineeShown">
 		<hyr-job-post-nomination-form
 			[formGroup]="form"
 			[formInitialValue]="formInitialValue"
