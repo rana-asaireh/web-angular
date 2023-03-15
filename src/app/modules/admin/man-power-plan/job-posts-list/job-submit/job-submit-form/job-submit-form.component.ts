@@ -3042,6 +3042,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.formatConvertToPublicDate();
 	}
 
+	internalHiringTypeChanged(): void {
+		if (this.form.getRawValue()?.internalHiring !== 'yes' && !this.jobPost) {
+			this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
+			this.form.patchValue({
+				...this.formInitialValue,
+			});
+		}
+	}
+
 	formatConvertToPublicDate(): void {
 		const startDate = this.form.get('jobStartDate')?.value;
 		const endDate = this.form.get('jobExpiryDate')?.value;
