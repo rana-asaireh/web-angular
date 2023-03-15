@@ -169,6 +169,7 @@ export class JobSubmitComponent implements OnInit {
 										response,
 										websiteSettings,
 										this.activatedRoute?.snapshot?.queryParams,
+										this.defaultLanguage,
 									);
 									this.jobHiringManagers = response.basic_details.hiring_managers;
 									this.jobApprovers = response.basic_details.approvers;

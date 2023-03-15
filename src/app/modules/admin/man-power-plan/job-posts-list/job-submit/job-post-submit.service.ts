@@ -35,7 +35,6 @@ export class JobPostSubmitService {
 	canEditJobRequestTimeFrame = false;
 	isCreate = false;
 	isEditOnBudgetedVacancies = false;
-	currentUserLanguage = '';
 
 	constructor(
 		private http: HttpClient,
@@ -55,7 +54,6 @@ export class JobPostSubmitService {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getJobPost(id: string): Observable<JobPostGETModel> {
@@ -272,7 +270,12 @@ export class JobPostSubmitService {
 		} as JobPost;
 	}
 
-	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings, queryParams: Params): any {
+	fromAPIModelToFormModel(
+		jobPost: JobPostGETModel,
+		websiteSettings: WebsiteSettings,
+		queryParams: Params,
+		defaultLanguage: string,
+	): any {
 		// create level units from group
 		const orgStructureLevels = {};
 		const orgStructureVisibilityLevels = {};
@@ -363,10 +366,9 @@ export class JobPostSubmitService {
 						orgStructure => orgStructure?._id,
 					),
 					jobDescription:
-						jobPost.translations[this.currentUserLanguage]?.job_description ||
-						jobPost.extra_details.job_description,
+						jobPost.translations[defaultLanguage]?.job_description || jobPost.extra_details.job_description,
 					jobRequirements:
-						jobPost.translations[this.currentUserLanguage]?.job_requirements ||
+						jobPost.translations[defaultLanguage]?.job_requirements ||
 						jobPost.extra_details.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
 						? generateDateObject(jobPost.extra_details.start_date)
@@ -423,7 +425,7 @@ export class JobPostSubmitService {
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,
-			title: jobPost.translations[this.currentUserLanguage]?.title || jobPost.basic_details.title,
+			title: jobPost.translations[defaultLanguage]?.title || jobPost.basic_details.title,
 			orgStructure: jobPost.basic_details.org_structure?._id,
 			recruiters: jobPost.basic_details.recruiters?.map((unit: any) => unit._id),
 			recruitersItem: jobPost.basic_details.recruiters,

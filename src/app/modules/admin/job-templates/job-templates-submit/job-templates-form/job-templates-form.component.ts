@@ -42,8 +42,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
-	@Input() selectedLanguage = '';
-	@Input() currentUserLanguage = '';
+	@Input() defaultLanguage = '';
 	@Output() formSubmitted = new EventEmitter();
 	hiringManagers: Option[] = [];
 	label = 'settings.admin.forms.create';
@@ -379,14 +378,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				}),
 				recruiters: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => admin._id),
 				job_title:
-					changes.formValue.currentValue.translations[this.selectedLanguage]?.job_title ||
-					changes.formValue.currentValue.translations[this.currentUserLanguage]?.job_title,
+					changes.formValue.currentValue.translations[this.defaultLanguage]?.job_title ||
+					changes.formValue.currentValue?.job_title,
 				job_description:
-					changes.formValue.currentValue.translations[this.selectedLanguage]?.job_description ||
-					changes.formValue.currentValue.translations[this.currentUserLanguage]?.job_description,
+					changes.formValue.currentValue.translations[this.defaultLanguage]?.job_description ||
+					changes.formValue.currentValue?.job_description,
 				job_requirements:
-					changes.formValue.currentValue.translations[this.selectedLanguage]?.job_requirements ||
-					changes.formValue.currentValue.translations[this.currentUserLanguage]?.job_requirements,
+					changes.formValue.currentValue.translations[this.defaultLanguage]?.job_requirements ||
+					changes.formValue.currentValue?.job_requirements,
 			});
 
 			this.recruiters = {
