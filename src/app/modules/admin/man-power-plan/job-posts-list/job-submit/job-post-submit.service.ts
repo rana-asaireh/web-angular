@@ -174,7 +174,9 @@ export class JobPostSubmitService {
 				applicants_names: formData.applicants_names,
 			},
 			extra_details: {
-				targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
+				...(isNotNullable(formData.convertToBePublicDate) && {
+					targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
+				}),
 				job_type: formData.jobType,
 				contract_period: formData.contractPeriod,
 				similar_job_titles: formData.similar_job_titles || [],
