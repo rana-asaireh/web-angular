@@ -182,7 +182,6 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
 			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id, page: 1 },
-			replaceUrl: true,
 		});
 	}
 }
