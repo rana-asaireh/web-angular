@@ -330,6 +330,7 @@
 						[ngClass]="field.classes || field.groupClasses || ''"
 						(dropdownChanged)="dropdownChanged($event, field)"
 						(dropDownSearch)="dropDownSearch($event, field)"
+						(radioUpdated)="internalHiringTypeChanged()"
 					>
 					</hyr-job-post-field>
 					<div class="internal-added-fields d-flex col-md py-2">
