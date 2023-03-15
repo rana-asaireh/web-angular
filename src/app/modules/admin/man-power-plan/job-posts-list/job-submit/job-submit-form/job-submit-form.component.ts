@@ -3050,7 +3050,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form?.controls?.convertToBePublicDate &&
 			this.checkIfDateIsBiggerThanOtherInOneDay(yearMonthDay(startDate), yearMonthDay(endDate))
 		) {
-			this.form?.controls?.convertToBePublicDate.patchValue('');
+			this.form?.controls?.convertToBePublicDate.patchValue(null);
 		}
 
 		let maxDate = new Date();
