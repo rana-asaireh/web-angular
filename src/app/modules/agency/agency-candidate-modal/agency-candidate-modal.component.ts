@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-agency-candidate-modal',
@@ -7,6 +8,7 @@ import { Component, Input } from '@angular/core';
 })
 export class AgencyCandidateModalComponent {
 	@Input() jobId!: string;
+	@Output() closeModal = new EventEmitter();
 
-	constructor() {}
+	constructor(public modal: NgbActiveModal) {}
 }
