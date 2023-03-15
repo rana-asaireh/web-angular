@@ -93,10 +93,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
 		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
-		this.translateService.stream(['others.crop', 'others.cancel']).subscribe((text: any) => {
-			this.captions.cropper.crop = text?.['others.crop'];
-			this.captions.cropper.cancel = text?.['others.cancel'];
-		});
+		this.translateService
+			.stream(['others.crop', 'others.cancel'])
+			.subscribe((text: { ['others.crop']: string; ['others.cancel']: string }) => {
+				this.captions.cropper.crop = text?.['others.crop'];
+				this.captions.cropper.cancel = text?.['others.cancel'];
+			});
 	}
 
 	truncate(str: string, num: number): string {
