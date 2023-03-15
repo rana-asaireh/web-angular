@@ -105,7 +105,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
 	@Output() templateChanged: EventEmitter<any> = new EventEmitter();
 	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
-
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	registrationFormsData: RegistrationForm[] = [];

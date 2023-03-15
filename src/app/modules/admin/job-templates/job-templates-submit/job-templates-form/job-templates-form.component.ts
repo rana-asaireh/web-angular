@@ -56,6 +56,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		type: 'text',
 		label: 'settings.job_templates.title',
+		validation: { required: true },
 	});
 	code: InputBase<string> = new TextBox({
 		key: 'job_code',
