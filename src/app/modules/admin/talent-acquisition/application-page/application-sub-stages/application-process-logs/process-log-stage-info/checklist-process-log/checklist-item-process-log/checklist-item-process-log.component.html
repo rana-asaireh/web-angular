@@ -35,9 +35,22 @@
 				>
 					{{ checklistValue }}
 				</a>
-				<p *ngIf="!checklist.document && checklist.input_definition?.type !== DYNAMIC_DOCUMENT">
+				<p
+					*ngIf="
+						!checklist.document &&
+						checklist.input_definition?.type !== DYNAMIC_DOCUMENT &&
+						checklist.input_definition?.type !== VISA_MANAGEMENT
+					"
+				>
 					{{ checklistValue }}
 				</p>
+				<a
+					*ngIf="checklist.input_definition?.type === VISA_MANAGEMENT"
+					class="cursor-pointer"
+					(click)="openVisaDetailsModal()"
+				>
+					{{ checklistValue }}
+				</a>
 				{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
 				<span class="font-italic">{{ lastAction?.created_by?.at | localizedDate: 'd MMM, y h:mm a' }}</span>
 			</span>

@@ -1,22 +1,26 @@
 import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ProcessLog } from '@shared/models/process-logs.model';
 import { CheckListItem } from '@shared/models/stages.model';
+import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { downloadFile } from '@shared/utilities/download-file';
 import { combineLatest } from 'rxjs';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
+import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
+import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 
 @Component({
 	selector: 'hyr-checklist-item-process-log',
@@ -32,8 +36,15 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 	beforeLastAction?: ChecklistAction;
 	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	VISA_MANAGEMENT = VISA_MANAGEMENT;
+	visa?: VisaManagementItemGetModel;
 
-	constructor(private datePipe: DatePipe, private listService: ListService) {}
+	constructor(
+		private datePipe: DatePipe,
+		private listService: ListService,
+		private modalService: NgbModal,
+		private visaManagementService: VisaManagementService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadChecklistValue();
@@ -98,6 +109,14 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 								});
 						}
 					}
+				} else if (this.checklist.input_definition?.type === VISA_MANAGEMENT) {
+					const visaId = lastAction.input_definition.answer[0];
+					if (visaId) {
+						this.visaManagementService.getVisa(visaId, true).subscribe(visa => {
+							this.visa = visa;
+							this.checklistValue = this.visa.visa_number.toString();
+						});
+					}
 				} else {
 					this.checklistValue = lastAction.input_definition.answer.join(', ');
 				}
@@ -117,5 +136,17 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 		if (fileKey) {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey));
 		}
+	}
+
+	openVisaDetailsModal(): void {
+		const modal = this.modalService.open(VisaDetailsComponent);
+		modal.componentInstance.visa = this.visa;
+		modal.result
+			.then(
+				() => {},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 }

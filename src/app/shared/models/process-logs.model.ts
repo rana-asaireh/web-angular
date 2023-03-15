@@ -44,14 +44,31 @@ export interface ProcessLog {
 	checklist: ChecklistResponse[];
 	offers: HireOfferModel[];
 	shared: {
-		shared: any[];
-		shared_status: any[];
+		shared: Shared[];
+		shared_status: Shared[];
+		interview_suggested_dates: InterviewSuggestedDate[];
 	};
 	assessment_submissions: AssessmentSubmission[];
 	created_by: By;
 	updated_by: By;
 	created_at: Date;
 	updated_at: Date;
+}
+
+export interface Shared {
+	reason: string;
+	accepted?: boolean;
+	by: By;
+	at: Date;
+	stage: string;
+	shared_at: Date;
+}
+
+export interface InterviewSuggestedDate {
+	timezone: string;
+	dates: string[];
+	by: By;
+	stage: string;
 }
 
 export interface DownloadProcessLogs {

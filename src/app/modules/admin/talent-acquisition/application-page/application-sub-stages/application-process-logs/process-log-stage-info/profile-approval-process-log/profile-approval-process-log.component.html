@@ -6,11 +6,23 @@
 			"{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}"</span
 		>
 		<span *ngIf="shared.accepted" class="font-italic opacity-4"
-			>"{{ 'talent_acquisition.accepted' | translate }} "</span
+			>"{{ 'talent_acquisition.accepted' | translate }}
+			<span *ngIf="shared.reason">{{ 'talent_acquisition.reason' | translate }}: {{ shared.reason }}</span>
+			"</span
 		>
 		<span *ngIf="shared.accepted === false" class="font-italic opacity-4"
 			>"{{ 'talent_acquisition.rejected' | translate }}, {{ 'talent_acquisition.reason' | translate }}:
-			{{ shared.reason }}""
+			{{ shared.reason }}"
 		</span>
 	</div>
+</div>
+<div class="d-flex flex-column mt-2 ml-3" *ngIf="processLog.shared.interview_suggested_dates?.length">
+	<span class="text-capitalize font-weight-bold">{{
+		'talent_acquisition.interview_suggested_date' | translate
+	}}</span>
+	<span *ngFor="let interview_suggested_date of processLog.shared.interview_suggested_dates">
+		<span *ngFor="let date of interview_suggested_date.dates" class="font-italic opacity-4 d-block">
+			{{ date | localizedDate: 'd MMM, y h:mm a' }}
+		</span>
+	</span>
 </div>
