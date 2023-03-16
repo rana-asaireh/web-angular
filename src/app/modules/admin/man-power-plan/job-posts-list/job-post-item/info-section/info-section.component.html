@@ -12,9 +12,9 @@
 		</h6>
 		<h6
 			class="text-headings fs-16 text-truncate"
-			[ngbTooltip]="jobPost.translations[currentUserLanguage]?.title || jobPost.basic_details.title"
+			[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 		>
-			{{ jobPost.translations[currentUserLanguage]?.title || jobPost.basic_details.title }}
+			{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}
 		</h6>
 		<div class="text-headings fs-14">
 			{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}

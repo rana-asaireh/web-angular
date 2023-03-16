@@ -7,18 +7,20 @@
 			></hyr-applicant-main-info>
 		</div>
 		<div class="grey-border pl-4 col-12 col-md-3">
-			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application?.job_post?.basic_details?.title">
+			<div
+				class="d-flex flex-md-column pt-2 pt-md-0"
+				*ngIf="application?.job_post?.basic_details?.title || application?.job_post?.translations?.[language]?.title"
+			>
 				<span class="text-headings">{{ 'talent_acquisition.job_title' | translate }}</span>
-				<span class="ml-2 ml-md-0">{{
-					application.job_post.translations[language]?.title || application.job_post.basic_details.title
-				}}</span>
+				<span class="ml-2 ml-md-0">
+					{{ application?.job_post?.translations?.[language]?.title || application?.job_post?.basic_details?.title }}
+				</span>
 			</div>
 			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application.shared_status?.stage?.[0]?.name">
 				<span class="text-headings">{{ 'talent_acquisition.stage_name' | translate }}</span>
-				<span
-					class="ml-2 ml-md-0"
-					>{{application.shared_status?.stage?.[0]?.translations?.[language]?.name  || application.shared_status?.stage?.[0]?.name }}</span
-				>
+				<span class="ml-2 ml-md-0">
+					{{application.shared_status?.stage?.[0]?.translations?.[language]?.name  || application.shared_status?.stage?.[0]?.name }}
+				</span>
 			</div>
 			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application.org_structure">
 				<span class="text-headings">{{ 'talent_acquisition.org_structure' | translate }}</span>

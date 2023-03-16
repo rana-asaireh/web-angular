@@ -1442,11 +1442,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
-					title: template.translations[this.selectedLanguage]?.job_title || template.job_title,
+					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
 					jobDescription:
-						template.translations[this.selectedLanguage]?.job_description || template.job_description,
+						template?.translations?.[this.selectedLanguage]?.job_description || template.job_description,
 					jobRequirements:
-						template.translations[this.selectedLanguage]?.job_requirements || template.job_requirements,
+						template?.translations?.[this.selectedLanguage]?.job_requirements || template?.job_requirements,
 					sector: template.sector?._id,
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,

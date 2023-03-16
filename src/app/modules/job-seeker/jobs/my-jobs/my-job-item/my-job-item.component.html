@@ -3,7 +3,7 @@
 		<div class="d-flex flex-column">
 			<a href="/jobs/details/{{ jobItem.job_post._id }}"
 				><h6 class="font-weight-bold fs-16 text-capitalize">
-					{{ jobItem.job_post.translations[language]?.title || jobItem.job_post.basic_details.title }}
+					{{ jobItem?.job_post?.translations?.[language]?.title || jobItem?.job_post?.basic_details?.title }}
 				</h6></a
 			>
 

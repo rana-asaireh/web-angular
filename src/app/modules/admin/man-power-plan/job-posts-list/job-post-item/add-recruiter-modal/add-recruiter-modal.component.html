@@ -15,7 +15,7 @@
 			</div>
 			<div class="font-weight-bold mt-2">{{ 'man_power_plan.jobs' | translate }}:</div>
 			<div *ngFor="let jobPost of orgStructure.jobs" class="ml-5 mt-1">
-				{{ jobPost.translations[currentUserLanguage]?.title || jobPost.basic_details.title }}
+				{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
 			</div>
 			<div class="font-weight-bold mt-2">{{ 'man_power_plan.recruiters' | translate }}</div>
 			<div class="mt-1">

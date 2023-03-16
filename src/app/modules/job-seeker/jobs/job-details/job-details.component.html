@@ -8,7 +8,7 @@
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-15">
-				{{ jobDetails.translations[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
+				{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
 			</h6>
 			<span class="font-weight-bold">
 				{{ jobDetails?.basic_details?.org_structure?.name }}
@@ -88,7 +88,7 @@
 	<div
 		class="bg-white mt-4 primary-radius"
 		*ngIf="
-			jobDetails.translations[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
+			jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
 		"
 	>
 		<div class="page-head">
@@ -97,7 +97,7 @@
 		<div
 			class="bg-white p-4"
 			[innerHTML]="
-				jobDetails.translations[currentUserLanguage]?.job_description ||
+				jobDetails?.translations?.[currentUserLanguage]?.job_description ||
 				jobDetails?.extra_details?.job_description
 			"
 		></div>
@@ -106,7 +106,7 @@
 	<div
 		class="bg-white mt-4 primary-radius"
 		*ngIf="
-			jobDetails.translations[currentUserLanguage]?.job_requirements ||
+			jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||
 			jobDetails?.extra_details?.job_requirements
 		"
 	>
@@ -116,7 +116,7 @@
 		<div
 			class="bg-white p-4"
 			[innerHTML]="
-				jobDetails.translations[currentUserLanguage]?.job_requirements ||
+				jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||
 				jobDetails?.extra_details?.job_requirements
 			"
 		></div>

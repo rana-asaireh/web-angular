@@ -3,7 +3,7 @@
 		<div class="d-flex justify-content-between border-bottom py-2">
 			<div class="d-flex flex-column">
 				<h2 class="fs-18 mb-0 text-headings">
-					{{ jobDetails.translations[lang]?.title || jobDetails?.basic_details?.title }}
+					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
 				</h2>
 				<span class="fs-14 text-body mt-3"
 					>{{ 'man_power_plan.org_structure' | translate }}:

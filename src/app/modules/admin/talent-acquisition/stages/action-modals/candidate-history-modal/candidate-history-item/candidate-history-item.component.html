@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between w-100 pb-4 mx-2">
 	<div class="d-flex flex-column">
 		<span class="fs-15 gray-text">{{
-			historyItem.job_post.translations[currentLanguage]?.title || historyItem.job_post?.basic_details?.title
+			historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title
 		}}</span>
 		<span class="fs-14">
 			{{ historyItem.job_post?.extra_details?.job_city | joinArray }}

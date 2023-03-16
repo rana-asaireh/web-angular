@@ -366,10 +366,11 @@ export class JobPostSubmitService {
 						orgStructure => orgStructure?._id,
 					),
 					jobDescription:
-						jobPost.translations[defaultLanguage]?.job_description || jobPost.extra_details.job_description,
+						jobPost?.translations?.[defaultLanguage]?.job_description ||
+						jobPost.extra_details.job_description,
 					jobRequirements:
-						jobPost.translations[defaultLanguage]?.job_requirements ||
-						jobPost.extra_details.job_requirements,
+						jobPost?.translations?.[defaultLanguage]?.job_requirements ||
+						jobPost?.extra_details?.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
 						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),

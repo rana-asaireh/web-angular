@@ -107,8 +107,8 @@
 			<div class="d-flex mx-n1">
 				<div class="px-1 text-headings">{{ 'talent_acquisition.job' | translate }}:</div>
 				<span>{{
-					interview.job_application.job_post.translations[currentUserLanguage]?.title ||
-						interview.job_application.job_post?.basic_details?.title
+					interview?.job_application?.job_post?.translations?.[currentUserLanguage]?.title ||
+						interview?.job_application?.job_post?.basic_details?.title
 				}}</span>
 			</div>
 		</div>
