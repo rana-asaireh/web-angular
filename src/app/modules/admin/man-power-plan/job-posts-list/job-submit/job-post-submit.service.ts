@@ -22,7 +22,7 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 @Injectable({
@@ -150,7 +150,7 @@ export class JobPostSubmitService {
 						? this.convertVisibilityObjectToIDArray(formData)
 						: [],
 				},
-				translations,
+				translations: objectWithoutNullableDataV2(translations),
 			};
 		}
 		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);

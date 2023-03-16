@@ -12,6 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobTemplate } from '@shared/models/job-template.model';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -102,7 +103,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 				};
 			}),
 			recruiters: event.recruiters,
-			translations: this.translations,
+			translations: objectWithoutNullableDataV2(this.translations),
 		};
 		if (!event.years_of_experience_from) {
 			// if event.years_of_experience_from is empty set it to null so that BE can detect it as null

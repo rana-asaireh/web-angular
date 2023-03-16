@@ -57,3 +57,21 @@ export function compareObject(object1: any, object2: any): boolean {
 	}
 	return true;
 }
+
+export function objectWithoutNullableDataV2(object: any): any {
+	const objectWithoutEmptyData = {};
+	Object.keys(object)
+		.filter((key: string) => {
+			return (
+				(typeof object[key] !== 'object' &&
+					object[key] !== '' &&
+					object[key] !== null &&
+					object[key] !== undefined) ||
+				(typeof object[key] === 'object' && Object.keys(object[key]).length > 0)
+			);
+		})
+		.forEach((itemKey: string) => {
+			objectWithoutEmptyData[itemKey] = object[itemKey];
+		});
+	return objectWithoutEmptyData;
+}
