@@ -64,17 +64,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
-		options: Object.values(DROPDOWN_VALUES)
-			.filter(key => {
-				return ![DROPDOWN_VALUES.COUNTRY, DROPDOWN_VALUES.COUNTRY_OF_THE_JOB].includes(key);
-			})
-			.map((value: string, index: number) => {
-				return {
-					id: index,
-					key: value,
-					value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
-				};
-			}),
+		options: Object.values(DROPDOWN_VALUES).map((value: string, index: number) => {
+			return {
+				id: index,
+				key: value,
+				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
+			};
+		}),
 		validation: {
 			required: true,
 		},
