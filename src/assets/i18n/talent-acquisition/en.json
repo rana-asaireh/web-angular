@@ -641,6 +641,8 @@
         "uploaded_by":"Uploaded By",
         "offer_accepted_by_candidate_on":"Offer Accepted by Applicant on",
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
-        "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on"
+        "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
+        "registration_date": "Registration date",
+        "onboarding_form":"OnBoarding Form"
     }
 }

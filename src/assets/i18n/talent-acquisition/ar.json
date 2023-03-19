@@ -622,6 +622,8 @@
         "approver_status":"حالة المعتمد",
         "offer_accepted_by_candidate_on":"تم قبول العرض من قبل المرشح في",
         "pending_candidate_acceptance":"بانتظار الموافقة من قبل المرشح",
-        "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في"
+        "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في",
+        "registration_date": "تاريخ التسجيل",
+        "onboarding_form":"نموذج تهيئة الموظف"
     }
 }

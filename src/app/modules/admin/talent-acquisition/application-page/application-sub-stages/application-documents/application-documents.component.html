@@ -1,14 +1,22 @@
-<div class="h-100 d-flex flex-column">
-	<div class="border-bottom justify-content-between align-items-center mb-1 p-3 d-flex">
-		<div>{{ 'others.all_documents' | translate }}</div>
-		<hyr-button
-			*ngIf="documents.length > 0"
-			label="others.download_all"
-			(clicked)="downloadAllFiles()"
-		></hyr-button>
-	</div>
-	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div class="mx-n1" *ngIf="documents?.length">
-		<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
-	</div>
-</div>
+<hyr-modal-wrapper [modalSchema]="schema" (closeButtonClicked)="closeButtonClicked.emit()">
+	<ng-template #itemTemplate>
+		<div class="h-100 d-flex flex-column">
+			<hyr-no-results-found
+				[noResultsFound]="!documents?.length && !isLoading"
+				wraperClasses="min-vh-100"
+			></hyr-no-results-found>
+			<div class="mx-n1" *ngIf="documents?.length && !isLoading">
+				<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
+			</div>
+			<ng-template #buttonsTemplate>
+				<hyr-button
+					*ngIf="documents.length > 0"
+					label="others.download_all"
+					class="mr-auto"
+					type="btn-secondary"
+					(clicked)="downloadAllFiles()"
+				></hyr-button>
+			</ng-template>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

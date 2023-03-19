@@ -2,6 +2,7 @@ import { SkillsLanguagesFormModalComponent } from './skills-languages-form-modal
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Profile } from '@shared/models/profile.model';
+import { JobSeeker } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-skills-languages-form',
@@ -9,7 +10,7 @@ import { Profile } from '@shared/models/profile.model';
 	styleUrls: ['./skills-languages-form.component.scss'],
 })
 export class SkillsLanguagesFormComponent {
-	@Input() profile!: Profile;
+	@Input() profile!: Profile | JobSeeker;
 	@Input() canEdit = false;
 	@Output() profileUpdated = new EventEmitter();
 

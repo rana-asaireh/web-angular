@@ -24,11 +24,10 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 		const context = canvas.getContext('2d');
 		const posX = canvas.width / 2;
 		const posY = canvas.height / 2;
-		const radius = this.size === 'md' ? 40 : 80;
+		const radius = this.size === 'md' ? 50 : 80;
 		const color = this.color
 			? this.color
 			: getComputedStyle(document.documentElement).getPropertyValue('--primary');
-		context.lineCap = 'round';
 		context.clearRect(0, 0, canvas.width, canvas.height);
 
 		// draw main canvas circle

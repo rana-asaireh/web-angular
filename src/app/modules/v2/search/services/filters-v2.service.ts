@@ -190,7 +190,7 @@ export class FiltersV2Service {
 	}
 
 	getElasticFieldOptions(data: { elasticData: ElasticResponse; field: DynamicInput }): any {
-		if (!data.elasticData.aggregations?.[data.field.key]?.buckets) {
+		if (!data?.elasticData?.aggregations?.[data?.field?.key]?.buckets) {
 			return [];
 		}
 		return data.elasticData.aggregations[data.field.key]?.buckets.map((bucket: AggregationBucket) => {

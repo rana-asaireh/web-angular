@@ -1,0 +1,223 @@
+<ng-container *ngIf="applicantsList">
+	<hyr-page-header-wrapper
+		[canShowFilter]="true"
+		[canShowSearch]="true"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+	>
+	</hyr-page-header-wrapper>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="sharedApplicantsSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+	<div class="d-flex justify-content-between align-items-end mb-3">
+		<p class="m-0 fs-16">
+			<span class="font-weight-bold mr-2">{{ numberOfSharedOffer }} </span
+			><span class="text-color">{{ 'talent_acquisition.shared_applicants' | translate }}</span>
+		</p>
+		<hyr-dynamic-input-painter [inputData]="sortInput" (checkboxUpdated)="addSortToUrl($event)">
+		</hyr-dynamic-input-painter>
+	</div>
+	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
+		<hyr-primary-card-wrapper [withPadding]="false">
+			<ng-template #headerTemplate>
+				<div class="text-left">
+					<p class="mb-2 font-weight-bold">
+						{{ applicantData.job_post.basic_details?.title }}
+						<span
+							class="cursor-pointer mb-2 text-primary text-decoration-underline"
+							(click)="viewJobDetails(applicantData)"
+						>
+							{{ 'man_power_plan.view_details' | translate }}
+						</span>
+					</p>
+					<p class="mb-2 text-color">
+						{{ 'talent_acquisition.posted_on' | translate }} :
+						<span> {{ applicantData.job_post.publishing_date | localizedDate: 'd MMM, y' }}</span>
+					</p>
+					<p class="mb-2 mb-sm-0 text-color">
+						{{ 'talent_acquisition.rank' | translate }} :
+						<span>{{ applicantData.rank ? applicantData.rank : ('others.not_found' | translate) }}</span>
+					</p>
+				</div>
+				<ng-container
+					*ngTemplateOutlet="
+						header;
+						context: { $implicit: applicantData, currentStage: getCurrentStage(applicantData) }
+					"
+				></ng-container>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div class="text-left">
+					<div class="d-flex flex-wrap py-3">
+						<div class="col-12 col-xxl-4">
+							<div class="mb-3">
+								<hyr-profile-mini-card
+									[applicantData]="applicantData.jobseeker"
+								></hyr-profile-mini-card>
+							</div>
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">
+									{{ 'talent_acquisition.application_date' | translate }}
+								</p>
+								<p *ngIf="applicantData?.created_at; else empty" class="text-color">
+									{{ applicantData?.created_at | localizedDate: 'd MMM, y' }}
+								</p>
+							</div>
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">
+									{{ 'talent_acquisition.registration_date' | translate }}
+								</p>
+								<p *ngIf="applicantData?.jobseeker?.created_at; else empty" class="text-color">
+									{{ applicantData?.jobseeker?.created_at | localizedDate: 'd MMM, y' }}
+								</p>
+							</div>
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">{{ 'talent_acquisition.last_seen' | translate }}</p>
+								<p *ngIf="applicantData?.jobseeker?.last_login_date; else empty" class="text-color">
+									{{ applicantData?.jobseeker?.last_login_date | localizedDate: 'd MMM, y' }}
+								</p>
+							</div>
+							<hyr-user-tag [profile]="applicantData?.jobseeker"></hyr-user-tag>
+						</div>
+						<div class="col-12 col-xxl-4 job-card-border py-3 my-3 py-xxl-0 my-xxl-0">
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">
+									{{ 'talent_acquisition.highest_education' | translate }}
+								</p>
+								<p
+									*ngIf="applicantData?.jobseeker?.highest_education?.job_post; else empty"
+									class="text-color"
+								>
+									{{applicantData?.jobseeker?.highest_education?.translations?.[currentLanguage]?.job_post}}
+								</p>
+							</div>
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">
+									{{ 'talent_acquisition.years_of_experience' | translate }}
+								</p>
+								<p *ngIf="applicantData?.jobseeker?.years_of_experience; else empty" class="text-color">
+									{{ applicantData?.jobseeker?.years_of_experience }}
+								</p>
+							</div>
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">
+									{{ 'talent_acquisition.salary_expectations' | translate }}
+								</p>
+								<p
+									*ngIf="applicantData?.jobseeker?.expected_monthly_salary; else empty"
+									class="text-color"
+								>
+									{{ applicantData?.jobseeker?.expected_monthly_salary }}
+									<span>{{ applicantData?.jobseeker?.preferred_currency?.abbreviation }}</span>
+								</p>
+							</div>
+							<div class="mb-3">
+								<p class="mb-2 font-weight-bold">{{ 'talent_acquisition.nationality' | translate }}</p>
+								<p *ngIf="applicantData?.jobseeker?.nationality; else empty" class="text-color">
+									{{applicantData?.jobseeker?.nationality?.translations?.[currentLanguage]?.job_post}}
+								</p>
+							</div>
+						</div>
+						<div class="col-12 col-xxl-4">
+							<div class="d-flex h-100 justify-content-center align-items-center">
+								<div class="px-md-3 fs-12 text-center">
+									<hyr-circle-progress-bar
+										[value]="
+											applicantData.scoring_criteria_percentage
+												? +applicantData.scoring_criteria_percentage.toFixed(2)
+												: 0 || 0
+										"
+										size="md"
+									></hyr-circle-progress-bar>
+									<span class="text-headings font-weight-bold fs-12">{{
+										'talent_acquisition.special_matching_percentage' | translate
+									}}</span>
+								</div>
+								<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
+									<hyr-circle-progress-bar
+										[value]="applicantData?.jobseeker?.score || 0"
+										size="md"
+									></hyr-circle-progress-bar>
+									<span class="text-headings font-weight-bold fs-12 w-50">{{
+										'talent_acquisition.matching_score' | translate
+									}}</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="border-top py-3">
+						<h6 class="px-3 pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
+						<div
+							class="d-flex flex-wrap align-items-end row-gap-3"
+							*ngIf="applicantData?.jobseeker?.skills?.length"
+						>
+							<div class="col-12 col-xxl-4 px-3" *ngFor="let field of applicantData?.jobseeker?.skills">
+								<hyr-skills-languages-form-item
+									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+								></hyr-skills-languages-form-item>
+							</div>
+						</div>
+						<p *ngIf="!applicantData?.jobseeker?.skills?.length" class="text-color px-3">
+							{{ 'others.not_found' | translate }}
+						</p>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+
+	<hyr-no-results-found
+		[noResultsFound]="!applicantsList?.totalDocs"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="applicantsList && applicantsList.totalPages > 1"
+		class="d-flex align-items-end justify-content-end flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+
+	<ng-template #empty>
+		<p class="text-color">{{ 'others.not_found' | translate }}</p>
+	</ng-template>
+
+	<ng-template #header let-applicantData let-currentStage="currentStage">
+		<div class="d-flex flex-column flex-wrap align-items-end">
+			<div class="d-flex gap-1">
+				<hyr-button
+					label="talent_acquisition.onboarding_form"
+					type="btn-outline-dark"
+					(clicked)="openModal(applicantData, currentStage)"
+				></hyr-button>
+				<hyr-applicant-actions-list
+					[actions]="actions"
+					[applicantData]="applicantData"
+					[jobDetails]="applicantData.job_post"
+					(applicationRated)="getApplicantsList(paginationService.pagination.page)"
+					(applicationRanked)="getApplicantsList(paginationService.pagination.page)"
+					size="btn-md"
+				></hyr-applicant-actions-list>
+			</div>
+			<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-end align-items-end flex-wrap">
+				{{ 'talent_acquisition.current_stage' | translate }} :
+				<span class="text-primary">{{
+					currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span>
+			</div>
+		</div>
+	</ng-template>
+</ng-container>

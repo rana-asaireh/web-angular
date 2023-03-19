@@ -5,9 +5,10 @@
 	*ngIf="!input.config?.isNgbRadio"
 >
 	<div
-		class="custom-control custom-radio mr-4"
+		class="custom-control custom-radio"
+		[ngClass]="{ 'mr-4': !last }"
 		[class.custom-control-filter]="input.config?.filterStyle"
-		*ngFor="let radio of input?.config?.values; index as i"
+		*ngFor="let radio of input?.config?.values; index as i; let last = last"
 	>
 		<ngb-progressbar
 			height="10px"
