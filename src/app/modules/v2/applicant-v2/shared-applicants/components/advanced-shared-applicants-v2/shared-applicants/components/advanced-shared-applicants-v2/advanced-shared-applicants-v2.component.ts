@@ -30,7 +30,7 @@ import { Stage } from '@shared/models/stages.model';
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
 	defaultCurrency = '';
-	currentLanguage = 'EN';
+	currentLanguage = LANGUAGE.EN;
 	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [

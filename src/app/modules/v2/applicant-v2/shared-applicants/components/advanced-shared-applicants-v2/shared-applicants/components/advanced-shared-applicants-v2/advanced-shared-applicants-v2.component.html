@@ -29,7 +29,7 @@
 		<hyr-dynamic-input-painter [inputData]="sortInput" (checkboxUpdated)="addSortToUrl($event)">
 		</hyr-dynamic-input-painter>
 	</div>
-	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs; let applicantIndex = index">
+	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
 				<div class="text-left">
@@ -61,7 +61,7 @@
 			<ng-template #itemTemplate>
 				<div class="text-left">
 					<div class="d-flex flex-wrap py-3">
-						<div class="col-12 col-xl-4">
+						<div class="col-12 col-xxl-4">
 							<div class="mb-3">
 								<hyr-profile-mini-card
 									[applicantData]="applicantData.jobseeker"
@@ -91,7 +91,7 @@
 							</div>
 							<hyr-user-tag [profile]="applicantData?.jobseeker"></hyr-user-tag>
 						</div>
-						<div class="col-12 col-xl-4 job-card-border py-3 my-3 py-xl-0 my-xl-0">
+						<div class="col-12 col-xxl-4 job-card-border py-3 my-3 py-xxl-0 my-xxl-0">
 							<div class="mb-3">
 								<p class="mb-2 font-weight-bold">
 									{{ 'talent_acquisition.highest_education' | translate }}
@@ -130,7 +130,7 @@
 								</p>
 							</div>
 						</div>
-						<div class="col-12 col-xl-4">
+						<div class="col-12 col-xxl-4">
 							<div class="d-flex h-100 justify-content-center align-items-center">
 								<div class="px-md-3 fs-12 text-center">
 									<hyr-circle-progress-bar
@@ -163,7 +163,7 @@
 							class="d-flex flex-wrap align-items-end row-gap-3"
 							*ngIf="applicantData?.jobseeker?.skills?.length"
 						>
-							<div class="col-12 col-xl-4 px-3" *ngFor="let field of applicantData?.jobseeker?.skills">
+							<div class="col-12 col-xxl-4 px-3" *ngFor="let field of applicantData?.jobseeker?.skills">
 								<hyr-skills-languages-form-item
 									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 								></hyr-skills-languages-form-item>

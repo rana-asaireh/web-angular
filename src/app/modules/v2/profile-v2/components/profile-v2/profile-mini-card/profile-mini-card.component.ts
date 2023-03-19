@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { JobSeeker } from '@shared/models/applicant';
@@ -9,12 +9,11 @@ import { FilesService } from '@shared/services/files.service';
 	templateUrl: './profile-mini-card.component.html',
 	styleUrls: ['./profile-mini-card.component.scss'],
 })
-export class ProfileMiniCardComponent implements OnInit {
+export class ProfileMiniCardComponent {
 	@Input() applicantData!: JobSeeker;
 	applicantAvatar?: SafeUrl;
-	constructor(private filesService: FilesService, private sanitizer: DomSanitizer, private router: Router) {}
 
-	ngOnInit(): void {}
+	constructor(private filesService: FilesService, private sanitizer: DomSanitizer, private router: Router) {}
 
 	getProfileImage(): void {
 		if (this.applicantData?.profile_picture) {
