@@ -63,11 +63,8 @@ export function objectWithoutNullableDataV2(object: any): any {
 	Object.keys(object)
 		.filter((key: string) => {
 			return (
-				(typeof object[key] !== 'object' &&
-					object[key] !== '' &&
-					object[key] !== null &&
-					object[key] !== undefined) ||
-				(typeof object[key] === 'object' && Object.keys(object[key]).length > 0)
+				(typeof object[key] !== 'object' && !!object[key]) ||
+				(typeof object[key] === 'object' && Object.keys(object[key]).length)
 			);
 		})
 		.forEach((itemKey: string) => {
