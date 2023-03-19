@@ -13,12 +13,14 @@ import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructure } from '@shared/models/org-structure';
-
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { Role } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -55,6 +57,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	INTERVIEWS = 'interviews';
 	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
+	userLanguage = '';
 
 	constructor(
 		public paginationService: PaginationService,
@@ -62,12 +65,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private orgStructureService: OrgStructureService,
 		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
+		private usersService: UsersService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(): void {
 		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
 		this.expandedPanelsIds = [];
 		this.formatFilter();
+		this.userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	ngOnDestroy(): void {
@@ -80,6 +86,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				// to hide deleted items on reset
+				if (
+					filterInput?.schemaConfig?.abilityToShowDeletedItems &&
+					!Object.keys(this.route.snapshot.queryParams).length
+				) {
+					filterInput.isShowDeleted = false;
+				}
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData?.aggregations && !filterInput.dataSource) {
@@ -140,32 +153,69 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilterOption(bucket: AggregationBucket, filter: DynamicInput): Option {
+		if (bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true') {
+			filter?.schemaConfig?.deletedOptions?.push(bucket.key);
+		}
 		return {
-			label: bucket.value.buckets[0]?.key,
+			label:
+				bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true'
+					? bucket.value.buckets[0]?.key + ' - Deleted'
+					: bucket.value.buckets[0]?.key,
 			_id: bucket.key,
 			secondary_label: bucket.doc_count,
 			option: filter.type === this.INPUTS_TYPES.DROPDOWN_LIST ? bucket.value.buckets[0].key : bucket.key,
+			schemaConfig: {
+				isCheckBoxShown: !filter?.schemaConfig?.abilityToShowDeletedItems
+					? true
+					: bucket.value.buckets[0]?.deleted?.buckets[0]?.key_as_string === 'true' && !filter.isShowDeleted
+					? this.filtersV2Service.isOptionIsSelctedAndDeleted(bucket, filter)
+					: true,
+			},
 		};
 	}
 
-	showMoreHandler(section: DynamicInput, filter: FiltersSchema): void {
-		section.isShowMore = !section.isShowMore;
+	showMoreHandler(section: DynamicInput, filter: FiltersSchema, isShowMoreClicked?: boolean): void {
+		if (isShowMoreClicked) {
+			section.isShowMore = !section.isShowMore;
+		}
 		this.searchSchema.forEach(schemaFilter => {
 			if (schemaFilter.key === filter.key) {
 				schemaFilter.filter_inputs.forEach(filterSection => {
 					if (filterSection.key === section.key) {
-						if (section.isShowMore) {
+						if (
+							!isShowMoreClicked &&
+							section?.schemaConfig?.abilityToShowDeletedItems &&
+							!section.isShowDeleted
+						) {
+							this.filtersV2Service.resetSelectedDeletedOptions(
+								filterSection?.schemaConfig?.deletedOptions || [],
+								filterSection,
+								this.searchSchema,
+							);
+						}
+						if (section.isShowMore && !section.isShowDeleted) {
 							filterSection.options = filterSection.config?.cachedOptions;
+						} else if (section.isShowMore && section.isShowDeleted) {
+							this.handleCachedOptionsWhenHaveDeleted(filterSection);
 						} else {
 							filterSection.options = filterSection.options?.slice(
 								0,
 								this.filtersV2Service.OPTIONS_LIMIT,
 							);
 						}
+						if (!section.isShowDeleted && !section.isShowMore) {
+							this.formatFilter();
+						}
 						filterSection.keyReference = Math.random();
 					}
 				});
 			}
+		});
+	}
+
+	handleCachedOptionsWhenHaveDeleted(section: DynamicInput): void {
+		section.options = section?.config?.cachedOptions?.map((option: Option) => {
+			return { ...option, schemaConfig: { ...option?.schemaConfig, isCheckBoxShown: true } };
 		});
 	}
 
@@ -253,6 +303,30 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						filterInput.keyReference = Math.random();
 					});
 			},
+			userRole: () => {
+				return this.usersService.getRolesList().subscribe((data: { docs: Role[] }) => {
+					(filterInput.options = data.docs?.map((role: Role) => {
+						return {
+							_id: role._id,
+							option: role.translations?.[this.userLanguage]?.name,
+							label: role.translations?.[this.userLanguage]?.name,
+						};
+					})),
+						(filterInput.keyReference = Math.random());
+				});
+			},
+			userOrganizationStructure: () => {
+				return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
+					(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
+						return {
+							_id: orgStructure._id,
+							option: orgStructure.name,
+							label: orgStructure.name,
+						};
+					})),
+						(filterInput.keyReference = Math.random());
+				});
+			},
 		};
 
 		return loadData[filterName]();
@@ -304,5 +378,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	dropdownScrolledToEnd(filterInput: DynamicInput): void {
 		this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
+	}
+
+	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {
+		this.filtersV2Service.latestActiveFilter = '';
+		section.isShowDeleted = !section.isShowDeleted;
+		this.showMoreHandler(section, filter, false);
 	}
 }

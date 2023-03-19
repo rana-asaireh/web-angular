@@ -1,25 +1,22 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { buttonSize } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-back',
 	templateUrl: './back.component.html',
 	styleUrls: ['./back.component.scss'],
 })
-export class BackComponent implements OnInit {
-	constructor(private location: Location, private router: Router, private currentUserService: CurrentUserService) {}
+export class BackComponent {
+	constructor(private location: Location, private router: Router) {}
 	@Input() url: { link?: string; id?: string; query?: any } = {
 		link: '',
 		id: '',
 		query: '',
 	};
 	currentLang = '';
-
-	ngOnInit(): void {
-		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
-	}
+	@Input() size: buttonSize = 'btn-md';
 
 	goBack(): void {
 		if (this.url.link) {

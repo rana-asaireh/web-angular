@@ -1,4 +1,5 @@
 {    "settings": {
+    "help": "Help",
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",
@@ -126,8 +127,8 @@
         "users.restored_user_success_body": "{{user}} was restored successfully",
         "users.all_users": "all users",
         "users.create_new": "Create New",
-        "users.user_details.create": "create new",
-        "users.user_details.edit": "user details",
+        "users.user_details.create": "Create New User",
+        "users.user_details.edit": "Update User Details",
         "roles.super_admin": "super admin",
         "roles.restore_text": "are you sure you want to restore {{role}} ?",
         "roles.restored_success_body": "{{role}} was restored successfully",
@@ -189,7 +190,7 @@
         "experience_level": "Experience Level",
         "from_value_should_be_less_than_to_value": "From value should be less than To value",
         "min_should_be_less_than_max": "Min should be less than Max",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "draged_tip": "Make Order Using Click Hold And Move",
         "gender": "Gender",
         "genders": "Genders",
         "visa_status": "Visa Status",
@@ -1044,8 +1045,8 @@
         "benefits_list": "Benefits/Deductions List",
         "add_new_benefit": "Add New Benefit",
         "name_of_benefit": "Name of benefit",
-        "name_of_benefit_in_AR": "Name of benefit in Arabic",
-        "name_of_benefit_in_EN": "Name of benefit in English",
+        "names_of_benefit_in_AR": "Name of benefit in Arabic",
+        "names_of_benefit_in_EN": "Name of benefit in English",
         "percentage_100": "Percentage (%)",
         "percentage": "Percentage",
         "amount": "Amount",
@@ -1102,9 +1103,12 @@
         "invalid_variables": "Formula contains invalid variable",
         "edit_salary_range": "Edit Salary Range",
         "generate_in_job_currency":"Generate in job currency",
-         "add_new":"Add New"
-
-
+         "add_new":"Add New",
+         "number_of_levels":"Number of Levels",
+         "add_units":"Add Units",
+         "list_of_levels":"List Of Levels",
+         "name_units":"{{index}} Units",
+         "approvers_list":"Approvers List"
     },
     "email_templates": {
         "checklist_item": "Checklist Item",
@@ -1167,7 +1171,7 @@
         "internal_benchmarking_download_template": "Download Template",
         "upload_csv_file": "Upload csv file",
         "close": "Close",
-        "range": "Range ({{currency}})",
+        "range1": "Range ({{currency}})",
         "deleted_successfully": "Deleted Successfully",
         "are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
         "import_successful": "Import Completed Successfully",
@@ -1637,6 +1641,13 @@
     "restore_value_success": "{{value}} was restored successfully",
     "delete_value_modal_text": "are you sure you want to delete {{value}}?",
     "delete_value_success": "{{value}} was deleted successfully",
-     "created_on":"Created On"
-
+    "created_on":"Created On",
+    "job_title":"Job Title",
+    "email":"Email",
+    "phone_number":"Phone Number",
+    "no_organization_structure_assigned":"No organization structure assigned.",
+    "no_roles_assigned":"No Roles Assigned.",
+    "role_description":"Role Description",
+    "create_new_user": "Create New User",
+    "update_user_details": "Update User Details"
 }}

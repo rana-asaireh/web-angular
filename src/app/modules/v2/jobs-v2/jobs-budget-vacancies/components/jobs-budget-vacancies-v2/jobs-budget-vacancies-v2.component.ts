@@ -188,6 +188,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				if (this.activatedRoute.snapshot.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
 			});
 	}
 

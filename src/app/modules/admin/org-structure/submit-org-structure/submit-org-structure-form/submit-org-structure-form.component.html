@@ -5,7 +5,7 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="d-flex flex-column row-gap-1 flex-wrap pb-4">
-				<div class="w-50 pl-3">
+				<div class="w-50 p-3">
 					<hyr-dynamic-input-painter
 						[inputData]="logoUpload"
 						[formGroup]="formGroup"
@@ -49,9 +49,7 @@
 
 				<div class="d-flex col-12">
 					<hyr-button
-						[label]="
-							action === 'create' ? 'settings.org_structure.create' : 'settings.org_structure.update'
-						"
+						[label]="action === 'create' ? 'others.create' : 'others.update'"
 						buttonType="submit"
 						[loading]="isLoading"
 						[disabled]="isLoading || isUploading"

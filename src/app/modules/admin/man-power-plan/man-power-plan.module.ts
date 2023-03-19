@@ -42,6 +42,9 @@ import { JobApproversModalComponent } from './job-posts-list/job-post-item/job-a
 import { MainJobPostActionComponent } from './main-job-post-action/main-job-post-action.component';
 import { InterviewReminderFormFormComponent } from './job-posts-list/scheduled-interviews/interview-item/interview-reminder-form/interview-reminder-form.component';
 import { NominatedCandidateItemActionsComponent } from './job-posts-list/published-post-wrapper/published-post-item/nominated-candidate-item/nominated-candidate-item-actions/nominated-candidate-item-actions.component';
+import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
+import { NominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nomination-form/nomination-form.component';
+
 const components = [
 	JobApproversModalComponent,
 	JobApproversSectionComponent,
@@ -80,6 +83,8 @@ const components = [
 	OrgStructureInfoComponent,
 	MainJobPostActionComponent,
 	InterviewReminderFormFormComponent,
+	UpdateNominationFormModalComponent,
+	NominationFormComponent,
 ];
 
 @NgModule({

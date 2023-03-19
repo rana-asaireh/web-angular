@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "show_deleted": "Show deleted",
+        "hide_deleted": "Hide deleted",
         "same_field_already_added":"Same Field Already Added",
         "contract_periods":"Contract Periods",
         "education_grading_system_range": "Grading System Range",
@@ -263,6 +265,9 @@
         "base_salary_from":"Base Salary From",
         "base_salary_to":"Base Salary to",
         "language":"Language",
-        "level":"Level"
+        "level":"Level",
+        "role":"Role",
+        "organization_structure":"Organization Structure",
+        "salary_range": "Salary Range"
     }
 }

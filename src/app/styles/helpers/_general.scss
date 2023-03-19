@@ -69,3 +69,19 @@
 .svg-fill-to-primary-color {
 	fill: var(--primary);
 }
+
+@each $breakPoint, $value in $break-points {
+	.w-#{$breakPoint}-auto {
+		@media (min-width: $value) {
+			width: auto !important;
+		}
+	}
+}
+
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.w-#{$name}-100 {
+			width: 100%;
+		}
+	}
+}

@@ -1,6 +1,11 @@
 <div class="w-100 h-100">
 	<div class="page-head mb-2">
-		<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
+		<hyr-page-header-wrapper
+			[canShowFilter]="false"
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			[searchInputValue]="searchInputValue"
+		>
 			<ng-template #item>
 				<hyr-shared-filters [filter]="selectedFilter"></hyr-shared-filters>
 				<hyr-button

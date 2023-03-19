@@ -34,6 +34,8 @@ import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { ProfileSubmitModalComponent } from './profile-submit-modal/profile-submit-modal.component';
 import { Translation } from '@shared/models/translations.model';
+import { isObject } from '@shared/scripts/ng-select/value-utils';
+import { USER_TYPES } from '@shared/constants/users';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -51,6 +53,8 @@ export class ProfileV2Component implements OnInit {
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number = undefined;
 	allFieldsArray: any[] = [];
+	clonedApiResponse!: Profile;
+	isCandidate?: boolean;
 	schemaUtils = {
 		apiCalls: {
 			professionalInformation: (data: { [key: string]: string }, index: number) =>
@@ -65,8 +69,16 @@ export class ProfileV2Component implements OnInit {
 				this.apiCallFunctionTemplate('submitCertificates', 'certificates', data, index),
 			tags: (data: { tags: any }, index: number) => {
 				const formattedTags: { tags: { name: string }[] } = { tags: [] };
-				formattedTags.tags = data.tags?.map((tag: Tag) => {
-					return { name: tag?.name || tag };
+				data.tags = [...data.tags, ...(this.profile.tags.filter(item => item.created_by_employer) || [])];
+				formattedTags.tags = data.tags?.map((tag: Tag | { label: string }) => {
+					if (isObject(tag) && 'label' in tag) {
+						tag = tag as { label: string };
+						return { name: tag.label };
+					}
+					if (isObject(tag) && 'name' in tag) {
+						return { name: tag.name };
+					}
+					return { name: tag };
 				});
 				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
 			},
@@ -109,6 +121,8 @@ export class ProfileV2Component implements OnInit {
 				if (rolesAndResponsibilities.length === 1) {
 					rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
 					return rolesAndResponsibilities[0].split('\n');
+				} else if (rolesAndResponsibilities.length) {
+					return rolesAndResponsibilities;
 				}
 				return 'others.not_found';
 			},
@@ -129,6 +143,17 @@ export class ProfileV2Component implements OnInit {
 		actions: {
 			downloadFile: (fileKey: string) =>
 				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))),
+		},
+		changeApiValue: {
+			tags: (value: Tag[]) => {
+				if (value && value?.[0]?.hasOwnProperty('created_by_employer') && this.isCandidate !== undefined) {
+					if (this.isCandidate) {
+						return value.filter((item: Tag) => !item?.created_by_employer).map((item: any) => item.name);
+					}
+					return value.filter((item: Tag) => item?.created_by_employer).map((item: any) => item.name);
+				}
+				return value;
+			},
 		},
 	};
 
@@ -154,6 +179,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		const id = this.route.snapshot.params.id;
 		this.applicationId = this.route.snapshot.queryParams.application;
 		this.action = this.route.snapshot.queryParams.action;
@@ -184,6 +210,7 @@ export class ProfileV2Component implements OnInit {
 				}
 			});
 			this.profile = { ...JSON.parse(JSON.stringify(data)) };
+			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (data.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(data.registration_form._id);
@@ -209,6 +236,7 @@ export class ProfileV2Component implements OnInit {
 	loadCandidateData(id: string): void {
 		this.candidateSearchService.profile(id, this.action).subscribe(result => {
 			this.profile = result;
+			this.clonedApiResponse = JSON.parse(JSON.stringify(this.profile));
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (result.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(result.registration_form._id);
@@ -344,7 +372,7 @@ export class ProfileV2Component implements OnInit {
 	openEditModal($event: { schema: Schema; index: number }): void {
 		this.editModal = this.modalService.open(ProfileSubmitModalComponent, { size: 'xl' });
 		this.editModal.componentInstance.schema = $event.schema;
-		this.editModal.componentInstance.fields = JSON.parse(JSON.stringify(this.profile));
+		this.editModal.componentInstance.fields = JSON.parse(JSON.stringify(this.clonedApiResponse));
 		this.editModal.componentInstance.websiteSettings = this.websiteSettings;
 		this.editModal.componentInstance.schemaUtils = this.schemaUtils.apiCalls;
 		this.editModal.componentInstance.isLoading = this.isLoading;
@@ -381,5 +409,9 @@ export class ProfileV2Component implements OnInit {
 
 	actionLookup($event: { actionKey?: string; fileKey?: string }): void {
 		this.schemaUtils?.actions?.[$event?.actionKey ?? '']?.($event?.fileKey);
+	}
+
+	profileUpdated(): void {
+		this.isCandidate ? this.loadProfileData() : this.loadCandidateData(this.route.snapshot.params.id);
 	}
 }

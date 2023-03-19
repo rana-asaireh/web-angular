@@ -5,15 +5,16 @@
 	(hidden)="toastService.remove(toast)"
 	[autohide]="toast.autohide"
 >
-	<div class="toast-content d-flex justify-content-center align-items-center">
-		<div class="d-flex justify-content-center align-items-center fs-16">{{ toast.toastMessage | translate }}</div>
-		<hyr-button
-			class="ml-3"
-			[curve]="true"
-			size="btn-sm"
-			(clicked)="toastService.remove(toast)"
-			type="btn-light"
-			icon="ri-close-line"
-		></hyr-button>
+	<div class="toast-content d-flex align-items-center text-left">
+		<div class="d-flex p-0 align-items-center col-10 fs-15">{{ toast.toastMessage | translate }}</div>
+		<div class="col-2">
+			<hyr-button
+				[curve]="true"
+				size="btn-sm"
+				(clicked)="toastService.remove(toast)"
+				type="btn-darkness"
+				icon="ri-close-line"
+			></hyr-button>
+		</div>
 	</div>
 </ngb-toast>

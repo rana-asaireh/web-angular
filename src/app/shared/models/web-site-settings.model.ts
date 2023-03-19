@@ -93,6 +93,8 @@ export interface WebsiteSettings {
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	phone_default_country: DropdownListItem;
+	password_life_time_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

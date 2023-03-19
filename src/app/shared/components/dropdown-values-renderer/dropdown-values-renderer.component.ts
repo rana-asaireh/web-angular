@@ -51,6 +51,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropdownScrolledToEnd = new EventEmitter();
+	@Output() dropdownValueAssignedOnLoad: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
 	formattedResponseData: any;
 	hasTranslations = true;

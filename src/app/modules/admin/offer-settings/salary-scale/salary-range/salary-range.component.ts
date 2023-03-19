@@ -12,6 +12,12 @@ import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { FormGroup } from '@angular/forms';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { salaryRangeSchema } from '@v2/search/schemas/salary-range-schema';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -19,6 +25,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./salary-range.component.scss'],
 })
 export class SalaryRangeComponent implements OnInit {
+	websiteSettings!: WebsiteSettings;
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
 	salaryRangesList: SalaryRangesList | null = null;
@@ -31,6 +38,11 @@ export class SalaryRangeComponent implements OnInit {
 	};
 	noResultsFound = false;
 	defaultCurrency = '';
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter_new' };
+	searchInputValue = '';
+	salaryRangeSchema = salaryRangeSchema;
+	currentLang = '';
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -42,25 +54,53 @@ export class SalaryRangeComponent implements OnInit {
 		private translateFieldService: TranslateFieldService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		public filtersV2Service: FiltersV2Service,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.defaultCurrency = settings?.default_currency;
+			this.refreshTranslations();
+			this.websiteSettings = settings;
+		});
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+	}
+
+	refreshTranslations(): void {
+		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
+		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
+			// set the translations after reload to trigger onTranslationChange
+			this.translateService.setTranslation(this.translateService.currentLang, res);
 			this.getSalaryScaleLevels();
+		});
+
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 		});
 	}
 
 	getSalaryScaleLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result;
+			this.levels = result.map(level => {
+				return {
+					...level,
+					units: level.units.map(uint => {
+						return {
+							...uint,
+							name: uint?.translations[this.currentLang]?.name || uint.name,
+						};
+					}),
+				};
+			});
 			this.columns = result.map(level => {
 				return {
 					label: level.name,
 				};
 			});
 			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.range', {
+				label: this.translateService.instant('settings.internal_benchmarking.range1', {
 					currency: this.defaultCurrency,
 				}),
 			});
@@ -72,8 +112,8 @@ export class SalaryRangeComponent implements OnInit {
 				const queryParams = this.route.snapshot.queryParams;
 				this.searchQuery = {
 					name: queryParams?.term || '',
-					rangeFrom: queryParams?.rangeFrom,
-					rangeTo: queryParams?.rangeTo,
+					rangeFrom: queryParams?.range_from,
+					rangeTo: queryParams?.range_to,
 				};
 
 				this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -136,10 +176,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	openAddRangePopup(): void {
-		const modalReference = this.modalService.open(SubmitSalaryRangeComponent, {
-			size: 'lg',
-			centered: true,
-		});
+		const modalReference = this.modalService.open(SubmitSalaryRangeComponent);
 		modalReference.componentInstance.title = 'settings.offer_settings.add_salary_range';
 		modalReference.result.then(
 			() => {
@@ -153,7 +190,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	onEdit({ row }: { row: TableRow; index: number }): void {
-		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl', centered: true });
+		const modal = this.modalService.open(SubmitSalaryRangeComponent);
 		modal.componentInstance.title = 'settings.offer_settings.edit_salary_range';
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
@@ -173,6 +210,7 @@ export class SalaryRangeComponent implements OnInit {
 			return range._id === row.find(cell => cell.value === range._id)?.value;
 		});
 	}
+
 	onDelete({ row, index }: { row: TableRow; index: number }): void {
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
@@ -201,5 +239,12 @@ export class SalaryRangeComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+	}
+
+	reset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.getSalaryScaleLevels();
+		}
 	}
 }

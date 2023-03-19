@@ -5,6 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { removeSpaces } from '@shared/utilities/string';
 
 @Component({
@@ -13,7 +14,6 @@ import { removeSpaces } from '@shared/utilities/string';
 	styleUrls: ['./submit-salary-range-form.component.scss'],
 })
 export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
-	constructor(private inputsGenerator: InputsGeneratorService) {}
 	@Output() formSubmitted: EventEmitter<any> = new EventEmitter();
 	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
@@ -49,10 +49,15 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	});
 
 	levelSchemas: Dropdown<{}>[] = [];
+	currentLang = '';
+
+	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.buildForm();
+		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.levels.currentValue) {
 			this.buildForm();
@@ -82,6 +87,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				return new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
+					placeholder: 'others.select',
 					config: {
 						isDisabled: !!index,
 						isSearchable: true,
@@ -90,7 +96,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 						return {
 							id: unitIndex,
 							key: unit._id,
-							value: unit.name,
+							value: unit.translations[this.currentLang].name || unit.name,
 						};
 					}),
 					validation: {

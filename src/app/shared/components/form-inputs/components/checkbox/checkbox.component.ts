@@ -62,7 +62,6 @@ export class CheckboxComponent implements OnChanges {
 
 	// in case set of related checkboxes , we need to handle Form Array
 	onCheckboxChange(e: any): void {
-		console.log(e);
 		const checkBoxesArray: FormArray = this.form.get(this.input.key) as FormArray;
 
 		if (e.target.checked) {

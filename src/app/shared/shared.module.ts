@@ -76,7 +76,7 @@ import { SocialButtonsContentComponent } from './components/social-buttons/socia
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
-import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
+import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/components/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
@@ -118,7 +118,9 @@ import { DashboardModalComponent } from './components/dashboard-modal/dashboard-
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
+import { HelpPanelComponent } from './components/help-panel/help-panel.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
+import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -225,6 +227,8 @@ const components = [
 	CopyComponent,
 	UpdateDeleteRestoreComponent,
 	FocusRemoverDirective,
+	ChipsTagsListModalComponent,
+	HelpPanelComponent,
 ];
 
 @NgModule({

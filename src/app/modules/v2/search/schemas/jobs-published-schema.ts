@@ -88,6 +88,8 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				answer: [],
 				schemaConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
+					abilityToShowDeletedItems: true,
+					deletedOptions: [],
 				},
 			},
 			{
@@ -98,6 +100,7 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				},
 				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					deletedOptions: [],
 				},
 				key: 'org_structure_levels',
 				label: 'org_structure_levels',

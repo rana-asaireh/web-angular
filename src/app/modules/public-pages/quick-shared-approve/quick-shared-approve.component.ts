@@ -20,6 +20,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -62,6 +63,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 	invalidStage = false;
 	websiteSettings!: WebsiteSettings;
+	isAcceptButtondisabled = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -140,15 +142,20 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 		this.applicationDetailService
 			.offerActionForApprovers({ status: 1, offerId, ...approveData, approverId: this.approver._id })
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.showPublicAction = false;
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.showPublicAction = false;
+				},
+				_ => {
+					this.isAcceptButtondisabled = false;
+				},
+			);
 	}
 
 	rejectOffer(offerId: string, reason: string): void {
@@ -227,16 +234,23 @@ export class QuickSharedApproveComponent implements OnInit {
 				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
 				.subscribe(data => {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					modal.componentInstance.isSignatureRequired = data.signature;
+					// to make signature not required till the final approver
+					const offerApprovers = this.offer.approvers;
+					if (this.offer.approvers[offerApprovers.length - 1].approved === CHECKLIST_STATUS_CODE.PENDING) {
+						modal.componentInstance.isSignatureRequired = data.signature;
+					}
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(
 						result => {
+							this.isAcceptButtondisabled = true;
 							if (result) {
 								this.acceptOffer(offerActionData.offerId, result);
 							}
 						},
-						() => {},
+						() => {
+							this.isAcceptButtondisabled = false;
+						},
 					);
 				});
 		} else {
@@ -323,15 +337,20 @@ export class QuickSharedApproveComponent implements OnInit {
 				...(acceptOfferData && { ...acceptOfferData }),
 				candidateId: this.approver._id,
 			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.setupPageData(this.actionToken);
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.setupPageData(this.actionToken);
+				},
+				_ => {
+					this.isAcceptButtondisabled = false;
+				},
+			);
 	}
 
 	rejectOfferForJobSeeker(reason: any): void {
@@ -398,18 +417,20 @@ export class QuickSharedApproveComponent implements OnInit {
 
 				modal.result.then(
 					result => {
+						this.isAcceptButtondisabled = true;
 						if (result) {
 							this.acceptOfferForJobSeeker(result);
 						}
 					},
-					() => {},
+					() => {
+						this.isAcceptButtondisabled = false;
+					},
 				);
 			});
 	}
 
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
-
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.openProfileActionModal(action).subscribe(() => {});

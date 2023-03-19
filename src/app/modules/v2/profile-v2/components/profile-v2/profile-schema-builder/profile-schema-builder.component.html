@@ -1,6 +1,6 @@
 <ng-container *ngFor="let schema of schemas; let index = index">
 	<div class="d-flex justify-content-between mt-2 mb-3 align-items-baseline">
-		<h5 *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
+		<h5 class="fs-18" *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
 		<hyr-button
 			*ngIf="canEdit"
 			icon="ri-pencil-fill"
@@ -13,7 +13,7 @@
 			<div class="d-flex flex-wrap row-gap-2" [ngClass]="schema.fullWidth ? 'mx-n3' : ' mx-n2'">
 				<ng-container *ngFor="let field of schema?.fields">
 					<div
-						[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-md-6 col-lg-4 px-2'"
+						[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-lg-6 col-xl-4 px-2'"
 						*ngIf="!checkIfHiddenField(field.key)"
 					>
 						<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
@@ -29,7 +29,7 @@
 										class="d-flex flex-column px-3 pt-3 text-left text-wrap"
 										*ngIf="!Array?.isArray(fieldValue) || !schema.fullWidth; else multiple"
 									>
-										<h5>
+										<h5 class="fs-16">
 											{{
 												(field?.config?.translationsPrefix
 													? field?.config?.translationsPrefix + '.'
@@ -40,6 +40,7 @@
 											[ngClass]="
 												field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'
 											"
+											class="line-break-auto"
 											(click)="
 												field.type === 'upload' &&
 													actionButtonClicked('downloadFile', fieldValue)
@@ -88,7 +89,7 @@
 						<ng-container *ngIf="fieldValue?.length; else empty">
 							<div *ngFor="let section of fieldValue" class="border-bottom mb-3 custom-view-container">
 								<div class="d-flex w-100 justify-content-between">
-									<h5>
+									<h5 class="fs-16">
 										{{schemaUtils.pipe[schema.customView.mainTitle.formatterKey || 'text'](section?.[schema.customView.mainTitle.title]) | translate}}
 									</h5>
 									<hyr-button
@@ -111,7 +112,7 @@
 										>
 										<ng-container *ngFor="let field of fields?.fields; let last = last">
 											<div *ngIf="fields.isList && !checkIfHiddenField(field)">
-												<h5>{{ 'job_seeker.' + field | translate }}</h5>
+												<h5 class="fs-16">{{ 'job_seeker.' + field | translate }}</h5>
 												<ul
 													class="m-0 px-3 list-style mb-3"
 													*ngIf="Array.isArray(schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])) else empty"

@@ -8,7 +8,7 @@ import { OfferLetters, OfferLettersType } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -44,6 +44,7 @@ export class OfferLettersListComponent implements OnInit {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
+	searchInputValue = '';
 
 	constructor(
 		private offerLetterService: OfferLetterService,
@@ -67,6 +68,8 @@ export class OfferLettersListComponent implements OnInit {
 				name: queryParams?.term || '',
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+
 			// get offer list list
 			this.getAllList();
 		});

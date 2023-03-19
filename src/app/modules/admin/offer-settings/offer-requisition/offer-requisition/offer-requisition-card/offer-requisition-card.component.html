@@ -1,0 +1,16 @@
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div
+			class="d-flex justify-content-between pl-4 pr-3 py-4 cursor-pointer align-items-center offer-requisition-card"
+			(click)="itemClicked.emit()"
+		>
+			<div class="d-flex align-items-center">
+				<i [ngClass]="[icon]" class="mr-3 text-primary fs-20"></i>
+				<p class="m-0 font-weight-bold text-color">
+					{{ label | translate }}
+				</p>
+			</div>
+			<hyr-form-input [controlName]="controlName" [input]="input" [form]="formGroup"> </hyr-form-input>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

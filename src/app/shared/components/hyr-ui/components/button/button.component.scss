@@ -1,5 +1,5 @@
 @use "sass:map";
-@import 'src/app/styles/variables';
+@import 'variables.scss';
 ::ng-deep {
 	.input-group-append {
 		button {
@@ -77,6 +77,22 @@ $types: primary, success, danger, warning, dark, 'gold';
 
 .btn-outline-dark {
 	border-color: $gray-300 !important ;
+}
+
+.btn-darkness {
+	background: rgba(0, 0, 0, 0.2);
+	color: white;
+	border: 0 !important;
+}
+
+.btn-light2 {
+	color: $black;
+	background-color: $gray-100;
+	border-color: $gray-100;
+	&:hover {
+		background-color: $bg-light2-background-color;
+		border-color: $bg-light2-border-color;
+	}
 }
 
 .btn-outline-gold {
@@ -216,18 +232,5 @@ $types: primary, success, danger, warning, dark, 'gold';
 .xxl-xxxl-d-none {
 	@media (min-width: $xxl) and (max-width: $xxxl) {
 		display: none;
-	}
-}
-
-$break-points: (
-	sm: $sm,
-	md: $md,
-	lg: $lg,
-);
-@each $name, $value in $break-points {
-	@media (max-width: $value) {
-		.w-#{$name}-100 {
-			width: 100%;
-		}
 	}
 }

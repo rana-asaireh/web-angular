@@ -21,6 +21,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 	levelsInput: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.offer_settings.modal_level_label',
+		placeholder: 'others.select',
 		validation: {
 			required: true,
 		},
@@ -75,7 +76,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		return new TextBox({
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			placeholder: `others.enter`,
 		});
 	}
 }

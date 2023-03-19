@@ -1,45 +1,48 @@
-<section class="bg-white p-4 border-top h-100">
-	<div class="d-flex justify-content-end">
-		<hyr-back></hyr-back>
-	</div>
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<div class="row flex-column no-gutters">
-			<div class="col-md-6 col-lg-3 my-4">
-				<hyr-form-input
-					[input]="approversLevelsCounter"
-					(decrement)="removeLastLevel()"
-					(increment)="addLevel()"
-					[form]="formGroup"
-				></hyr-form-input>
-			</div>
+<form [formGroup]="formGroup">
+	<div class="text-left no-gutters">
+		<hyr-fade-card-wrapper class="my-4 no-gutters" [withPadding]="true">
+			<ng-template #bodyTemplate>
+				<div class="col-12 col-md-5">
+					<hyr-form-input
+						[input]="approversLevelsCounter"
+						(decrement)="removeLastLevel()"
+						(increment)="addLevel()"
+						[form]="formGroup"
+					>
+					</hyr-form-input></div
+			></ng-template>
+		</hyr-fade-card-wrapper>
 
-			<div class="col-md-6 col-lg-3">
-				<div *ngFor="let level of levels.controls; let index = index">
-					<div class="form-group">
-						<label class="col-12 px-0 text-capitalize">
-							{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
-						</label>
-						<hyr-form-input
-							(dropdownChanged)="updateSelectedUsers()"
-							(dropdownRemove)="updateSelectedUsers()"
-							[controlName]="'approvers'"
-							[input]="approvers"
-							(dropdownOpened)="loadUsers()"
-							(dropDownSearch)="loadUsers($event)"
-							[form]="levelGroup(index)"
-						></hyr-form-input>
-					</div>
+		<div *ngIf="levels.controls.length" class="text-color font-weight-bold mt-4 mb-3">
+			{{ 'settings.offer_settings.approvers_list' | translate }}
+		</div>
+		<div class="d-flex flex-wrap row-cols-xl-2 mx-n2">
+			<div class="w-100 w-xl-auto p-2" *ngFor="let level of levels.controls; let index = index">
+				<div class="light-bg p-4 rounded-lg h-100">
+					<label class="text-heading text-capitalize">
+						{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
+					</label>
+					<hyr-form-input
+						(dropdownChanged)="updateSelectedUsers()"
+						(dropdownRemove)="updateSelectedUsers()"
+						[controlName]="'approvers'"
+						[input]="approvers"
+						(dropdownOpened)="loadUsers()"
+						(dropDownSearch)="loadUsers($event)"
+						[form]="levelGroup(index)"
+					></hyr-form-input>
 				</div>
 			</div>
-
-			<div class="border-top mt-4 d-flex justify-content-end">
-				<hyr-button
-					label="settings.offer_settings.update"
-					[disabled]="!formGroup.valid || loading"
-					[loading]="loading"
-				>
-				</hyr-button>
-			</div>
 		</div>
-	</form>
-</section>
+
+		<div class="mt-5 d-flex justify-content-end">
+			<hyr-button
+				label="settings.offer_settings.update"
+				[disabled]="!formGroup.valid || loading"
+				[loading]="loading"
+				(clicked)="onSubmit()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+</form>

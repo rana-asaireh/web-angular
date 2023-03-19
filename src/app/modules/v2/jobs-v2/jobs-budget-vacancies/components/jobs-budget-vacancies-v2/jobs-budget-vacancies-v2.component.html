@@ -51,35 +51,30 @@
 		</div>
 	</ng-template>
 </hyr-offcanvas-wrapper>
-<div class="col-md-12 p-0">
-	<div class="d-flex align-items-center flex-wrap mb-4 row-gap-1">
-		<div class="col-12 col-lg-5 p-0">
-			<hyr-search-input
-				[canShowFilter]="true"
-				[canShowSearch]="true"
-				(filterClicked)="isFilterShown = true"
-				(resetSearch)="reset($event)"
-			></hyr-search-input>
-		</div>
-		<div
-			class="d-flex flex-column flex-lg-row col-12 col-lg-7 justify-content-lg-end align-self-end align-items-lg-end flex-wrap gap-1 p-0"
-		>
+
+<hyr-page-header-wrapper
+	[canShowFilter]="false"
+	[canShowSearch]="true"
+	(filterClicked)="isFilterShown = true"
+	(resetSearch)="reset($event)"
+	class="w-100"
+>
+	<ng-template #item>
+		<div class="d-flex flex-wrap align-items-center gap-1">
 			<div>
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
 			</div>
-			<div>
-				<hyr-button
-					*ngIf="canCreate"
-					icon="ri-add-circle-fill"
-					label="man_power_plan.add_new_job"
-					(clicked)="addBudgetedVacancies()"
-					size="btn-lg"
-					blockOn="md"
-				></hyr-button>
-			</div>
+			<hyr-button
+				*ngIf="canCreate"
+				icon="ri-add-circle-fill"
+				label="man_power_plan.add_new_job"
+				(clicked)="addBudgetedVacancies()"
+				size="btn-lg"
+				blockOn="md"
+			></hyr-button>
 		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-page-header-wrapper>
 
 <hyr-job-post-selection
 	*ngIf="received && jobPostList.docs?.length"
@@ -92,7 +87,7 @@
 	(resetFormData)="resetFormData()"
 >
 </hyr-job-post-selection>
-<div class="w-100">
+<div class="w-100 mt-4">
 	<hyr-no-results-found
 		[noResultsFound]="jobPostList?.docs?.length === 0"
 		wraperClasses="min-vh-100"
@@ -100,7 +95,7 @@
 		label="man_power_plan.no_budgeted_vacancies_found"
 	>
 	</hyr-no-results-found>
-	<div *ngFor="let jobPost of jobPostList.docs" class="my-2">
+	<div *ngFor="let jobPost of jobPostList.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
 				<div class="d-flex">

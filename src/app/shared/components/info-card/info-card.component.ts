@@ -8,6 +8,6 @@ import { Component, Input } from '@angular/core';
 export class InfoCardComponent {
 	@Input() icon = '';
 	@Input() title = '';
-	@Input() count = 0;
+	@Input() count: number | undefined = 0;
 	@Input() classes = '';
 }

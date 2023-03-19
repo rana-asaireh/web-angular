@@ -1,138 +1,65 @@
-<div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
-	<div *ngIf="usersList && usersList.page" class="page-head mb-2 align-items-start">
-		<h2 class="fs-20 text-capitalize text-nowrap mr-md-2">{{ 'settings.admin.users.all_users' | translate }}</h2>
-		<div
-			class="d-flex flex-wrap form-control-md flex-column flex-md-row align-content-start justify-content-end align-items-md-center"
-		>
-			<hyr-shared-filters
-				class="mr-0 mr-sm-1"
-				(formSubmitted)="submitSearch($event)"
-				[isLoading]="searchLoading"
-				[form]="form"
-				[filter]="searchQuery?.status || 'Active'"
-				[extraFilters]="extraFilters"
-				(extraFilterSearch)="orgStructureSearch($event)"
-			></hyr-shared-filters>
-			<hyr-button label="settings.admin.users.create_new" routerLink="./create" *ngIf="canCreate"> </hyr-button>
-		</div>
-	</div>
+<div class="d-flex flex-column text-capitalize text-wrap text-left">
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[withDynamicFilter]="false"
+				[searchSchema]="usersSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
 
-	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage" class=""></hyr-alert>
-	<div *ngIf="!usersList || !usersList.docs" class="d-flex align-items-center justify-content-center h-100 bg-white">
-		<div class="create-user align-middle text-center">
-			<div class="create-user-section">
-				<div class="material-icons fs-65 text-primary">people</div>
-				<div class="create-user-label text-capitalize fs-20 mb-3">
-					{{ 'settings.admin.users.create_label' | translate }}
-				</div>
-			</div>
-			<div class="create-user-action">
-				<hyr-button label="settings.admin.users.create_button" routerLink="./create" *ngIf="canCreate">
-				</hyr-button>
-			</div>
-		</div>
-	</div>
-
-	<div class="d-flex flex-wrap row-cols-md-2 mx-n1">
-		<div *ngFor="let user of usersList.docs" class="w-100 p-1">
-			<div class="card user-card p-3">
-				<div class="card-body p-0">
-					<div class="d-flex justify-content-between user-info">
-						<div class="d-flex flex-column user-info-content align-items-start">
-							<div class="card-title text-capitalize mb-0">
-								{{ user | fullName }}
-							</div>
-							<div class="card-text mb-0 text-body">{{ user.email }}</div>
-							<div class="card-text mb-0 text-body">{{ user.phone_number }}</div>
-							<div *ngIf="user.last_login_date" class="card-text text-body">
-								{{ 'settings.admin.users.last_active_on' | translate }}
-								{{ user.last_login_date | localizedDate: 'long' }}
-							</div>
-						</div>
-						<div
-							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
-						>
-							<hyr-button
-								*ngIf="canEdit && !user.deleted"
-								class="btn-mr"
-								[routerLink]="'edit/' + user._id"
-								classes="btn-sm btn-edit p-0 primary-border"
-								icon="create"
-								font="p-2 fs-16 text-primary"
-							>
-							</hyr-button>
-							<hyr-button
-								*ngIf="canDelete && !user.deleted"
-								(clicked)="deleteModal(user, false)"
-								classes="btn-sm btn-delete p-0 primary-border"
-								icon="delete"
-								font="p-2 fs-16 text-danger"
-							>
-							</hyr-button>
-							<hyr-button
-								*ngIf="canDelete && user.deleted"
-								(clicked)="deleteModal(user, true)"
-								classes="btn-sm btn-delete p-0 primary-border"
-								icon="restore"
-								font="p-2 fs-16"
-							>
-							</hyr-button>
-						</div>
-					</div>
-					<div class="row user-roles">
-						<div class="col-12 user-roles-title">
-							{{ 'settings.admin.users.user_roles_title' | translate }}
-						</div>
-						<div class="col-12 d-flex align-items-center">
-							<span
-								*ngFor="let role of user.roles; let i = index"
-								class="user-roles-text text-capitalize text-primary d-flex align-items-center"
-							>
-								<span
-									class="cursor-pointer btn-link"
-									*ngIf="!role.fixed"
-									[routerLink]="'/admin/roles/view/' + role._id"
-									>{{ role.name }}</span
-								>
-								<span *ngIf="role.fixed">{{ role.name }}</span>
-								<hyr-button
-									type="btn-outline-primary"
-									*ngIf="role.fixed && role.translations?.[currentLang]?.description"
-									icon="info"
-									[ngbTooltip]="'settings.roles.description' | translate"
-									placement="top"
-									(clicked)="showFixedRoleDescription(role)"
-								></hyr-button>
-								<span class="mx-1" *ngIf="i < user.roles.length - 1">|</span>
-							</span>
-						</div>
-					</div>
-					<div class="row user-roles" *ngIf="user.admin_org_structures && user.admin_org_structures.length">
-						<div class="col-12 user-roles-title">
-							{{ 'settings.admin.users.org_structures_title' | translate }}
-						</div>
-						<div class="col-12 d-flex flex-wrap align-items-center">
-							<span
-								*ngFor="let orgStructure of user.admin_org_structures; let i = index"
-								class="user-roles-text text-capitalize text-primary d-flex align-items-center"
-							>
-								<span>{{ orgStructure.name }}</span>
-								<span class="mx-1" *ngIf="i + 1 !== user.admin_org_structures?.length">|</span>
-							</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
+	>
+		<ng-template #item>
+			<hyr-button
+				label="settings.admin.users.create_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				blockOn="sm"
+				(clicked)="openUserModal()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
 
 	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<hyr-pagination
-		*ngIf="usersList && usersList.page"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-	></hyr-pagination>
+
+	<div class="mt-3" *ngIf="!isLoading && usersList?.docs">
+		<div class="d-flex flex-wrap row-cols-xl-2 mx-n2">
+			<hyr-users-item
+				[user]="user"
+				[canCreate]="canCreate"
+				[canEdit]="canEdit"
+				[canDelete]="canDelete"
+				[currentLang]="currentLang"
+				(deleteModal)="deleteModal(user)"
+				(openUserModal)="openUserModal(user)"
+				*ngFor="let user of usersList.docs"
+				class="w-100 w-xl-auto p-2"
+			>
+			</hyr-users-item>
+		</div>
+
+		<hyr-pagination
+			*ngIf="usersList && usersList.page"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
 </div>

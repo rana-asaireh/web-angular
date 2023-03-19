@@ -1,21 +1,23 @@
 <div class="page-head mb-1">
-	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchInputValue">
 		<ng-template #item>
-			<hyr-shared-filters [filter]="searchQuery.status"> </hyr-shared-filters>
-			<hyr-button
-				label="talent_acquisition.create_new"
-				icon="ri-add-circle-fill"
-				size="btn-lg"
-				blockOn="lg"
-				(clicked)="createUpdateFolder()"
-				*ngIf="canCreate"
-			>
-			</hyr-button>
+			<div class="d-flex align-items-center">
+				<hyr-shared-filters [filter]="searchQuery.status" class="mr-2 flex-grow-1"> </hyr-shared-filters>
+				<hyr-button
+					label="talent_acquisition.create_new"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					blockOn="lg"
+					(clicked)="createUpdateFolder()"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
 <hyr-spinner *ngIf="!folderList"></hyr-spinner>
-<div *ngIf="folderList" class="row no-gutters mx-n2">
+<div *ngIf="folderList" class="row no-gutters mt-3 mx-n2">
 	<div class="p-2 col-md-6 col-lg-4 col-xl-3" *ngFor="let folder of folderList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
@@ -26,7 +28,8 @@
 							<div class="folder rounded-right rounded-bottom bg-primary"></div>
 						</div>
 						<a
-							class="mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							class="folder-name text-truncate mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							[title]="folder.name"
 							[routerLink]="'./folder/' + folder._id"
 						>
 							{{ folder.name }}

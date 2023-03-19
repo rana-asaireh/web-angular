@@ -1,0 +1,56 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<form *ngIf="roles?.options?.length" class="text-capitalize text-headings" [formGroup]="form">
+			<div>
+				<div class="d-flex my-3">
+					<hyr-form-input class="w-50 pr-2" [input]="firstName" [form]="form"></hyr-form-input>
+					<hyr-form-input class="w-50 pl-2" [input]="lastName" [form]="form"></hyr-form-input>
+				</div>
+
+				<div class="mb-3">
+					<hyr-form-input class="w-100" [input]="email" [form]="form"></hyr-form-input>
+				</div>
+
+				<div class="mb-3">
+					<hyr-form-input class="w-100" [input]="mobileNumber" [form]="form"></hyr-form-input>
+				</div>
+
+				<div class="mb-3">
+					<hyr-dynamic-input-painter [inputData]="jobTitle" [formGroup]="form" class="w-100">
+					</hyr-dynamic-input-painter>
+				</div>
+
+				<div class="mb-3">
+					<hyr-form-input class="w-100" [input]="roles" [form]="form" (dropDownSearch)="rolesSearch($event)">
+					</hyr-form-input>
+				</div>
+
+				<div class="d-flex mb-3" *ngIf="this.form.value.roles?.includes(hiringManagerId)">
+					<hyr-dynamic-input-painter
+						[inputData]="canRequestJob"
+						[formGroup]="form"
+						(checkboxUpdated)="canRequestJobUpdated()"
+					>
+					</hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="canReceiveApplicant"
+						[formGroup]="form"
+						(checkboxUpdated)="canReceiveApplicantUpdated()"
+						class="mx-4"
+					>
+					</hyr-dynamic-input-painter>
+				</div>
+
+				<div>
+					<hyr-form-input
+						class="w-100"
+						[input]="orgStructures"
+						[form]="form"
+						(dropDownSearch)="orgStructuresSearch($event)"
+					>
+					</hyr-form-input>
+				</div>
+			</div>
+		</form>
+	</ng-template>
+</hyr-modal-wrapper>

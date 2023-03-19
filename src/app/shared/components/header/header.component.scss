@@ -1,22 +1,13 @@
 @import 'src/app/styles/variables';
+
 .notification-count {
 	min-width: 8px;
 	height: 8px;
 	right: 9px;
 	top: 8px;
 }
+
 .logo-container > hyr-logo > * {
 	width: 300px;
 	height: 31px;
-}
-::ng-deep {
-	.notification-button {
-		.rounded-circle {
-			width: 37px !important;
-			height: 37px !important;
-			background-color: $light-bg;
-			color: $black;
-			font-size: 24px;
-		}
-	}
 }

@@ -1,19 +1,21 @@
-@import 'src/app/styles/variables.scss';
+@import 'variables.scss';
 
 .form-control {
 	//TODO:: to be updated to var*/
 	color: rgba($text-color, 0.4);
 	&:disabled {
-		background: transparent !important;
+		background: $white !important;
 	}
 	border-radius: 0 !important;
 }
 
 .input-group-prepend .input-group-text {
 	border-radius: $border-radius-md 0 0 $border-radius-md !important;
+	background: $white !important;
 }
 .input-group-append .input-group-text {
 	border-radius: 0 $border-radius-md $border-radius-md 0 !important;
+	background: $white !important;
 }
 
 :host-context([dir='rtl']) {

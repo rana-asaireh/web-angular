@@ -48,7 +48,7 @@ export class LoginComponent implements OnInit {
 		label: 'login.password',
 		type: 'password',
 		placeholder: 'login.enter_your_password',
-		validation: { required: true, min: 5 },
+		validation: { required: true, min: 8 },
 		config: { hideTopLabel: true },
 	});
 	rememberMe: InputBase<boolean> = new Checkbox({
@@ -65,6 +65,8 @@ export class LoginComponent implements OnInit {
 	websiteSettings: any = {};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	sessionInterruptedError = false;
+	isPasswordExpired = false;
+	RESET_PASSWORD = 'resetPassword';
 
 	constructor(
 		private authService: AuthService,
@@ -184,10 +186,7 @@ export class LoginComponent implements OnInit {
 				this.errorMsg = error?.error?.message;
 				// to navigate to forget password page if the password lifetime expired
 				if (this.errorMsg === 'please_reset_your_password') {
-					this.router.navigate(['forget-password'], {
-						relativeTo: this.activatedRoute,
-						queryParams: { ['isPasswordExpired']: true },
-					});
+					this.isPasswordExpired = true;
 				}
 			},
 		);
@@ -357,5 +356,25 @@ export class LoginComponent implements OnInit {
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
 			this.authService.loginToSSO();
 		}
+	}
+
+	onResetLinkClicked(event: string): void {
+		const data = {
+			email: event,
+			token: '',
+			emailType: this.RESET_PASSWORD,
+		};
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise
+				.execute(environment.recaptchaSiteKey, { action: 'FORGET_PASSWORD' })
+				.then((token: any) => {
+					data.token = token;
+					this.authService.forgetPassword(data).subscribe(() => {
+						this.toastService.show('login.reset_link_sent_success_message', {
+							classname: 'bg-success text-light',
+						});
+					});
+				});
+		});
 	}
 }

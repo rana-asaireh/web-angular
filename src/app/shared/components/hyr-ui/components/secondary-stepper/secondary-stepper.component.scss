@@ -3,7 +3,8 @@
 .steps {
 	width: 172px;
 	height: 63px;
-	outline: 1px solid #e5e5e5;
+	outline: 1px solid $gray-light;
+	background-color: $light-bg3;
 }
 
 .triangle {
@@ -15,7 +16,7 @@
 	transform: rotate(-45deg);
 	border-radius: 0;
 	z-index: 10;
-	border-width: 0px 1px 1px 0px;
+	border-width: 0 1px 1px 0;
 	border-style: solid;
 	border-color: #e5e5e5;
 }
@@ -25,13 +26,35 @@
 		display: none;
 	}
 }
+
 .step-name-container {
 	width: 100px;
 }
+
 :host-context([dir='rtl']) {
 	.triangle {
 		right: inherit;
 		left: -5%;
 		transform: rotate(135deg);
+	}
+
+	@media (max-width: $md) {
+		.triangle {
+			right: 45%;
+			bottom: -9px;
+			border-width: 1px 1px 0 0;
+		}
+	}
+}
+
+@media (max-width: $md) {
+	.steps {
+		width: 100%;
+	}
+
+	.triangle {
+		right: 45%;
+		bottom: -9px;
+		border-width: 0 0 1px 1px;
 	}
 }

@@ -37,15 +37,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		content: '',
 		deleted: false,
 	};
-	name: InputBase<string> = new TextBox({
-		key: 'name',
-		label: 'settings.offer_settings.name_offer_letter',
-		placeholder: 'settings.offer_settings.name_offer_letter',
-		validation: {
-			required: true,
-		},
-	});
-
+	name: InputBase<string> | undefined;
 	templateType = new Radio({
 		key: 'is_document',
 		label: 'settings.offer_settings.offer_type',
@@ -64,7 +56,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		},
 		validation: { required: true },
 	});
-
 	upload: InputBase = new FileUpload({
 		key: 'document',
 		label: 'settings.offer_settings.offer_letter_document',
@@ -81,7 +72,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 			showPreviewFile: true,
 		},
 	});
-
 	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
 	offerLetterTypeService = {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
@@ -97,9 +87,25 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	) {}
 
 	ngOnChanges(): void {
+		this.generateFormControls();
+
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
+	}
+
+	generateFormControls(): void {
+		this.name = new TextBox({
+			key: 'name',
+			label: `settings.offer_settings.${
+				this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER ? 'name_offer_letter' : 'name_routing_doc'
+			}`,
+			placeholder: 'others.enter',
+			validation: {
+				required: true,
+			},
+		});
+
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 
 		if (this.offerType === this.OFFER_LETTER_TYPES.OFFER_LETTER) {

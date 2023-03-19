@@ -1,37 +1,31 @@
-<table class="w-100">
-	<thead class="w-100 border-bottom border-primary">
-		<tr>
+<table class="w-100 text-left">
+	<thead class="w-100">
+		<tr class="bg-primary-300">
 			<th
-				*ngFor="let column of columns; index as i"
-				class="column-header py-3 px-2 page-heading-bg-color text-headings"
+				*ngFor="let column of columns; index as i; let last = last"
+				class="p-2 p-lg-3 text-heading table-header-item"
+				[ngClass]="{ 'text-right': last }"
 			>
-				{{ column.label }}
+				<span>{{ column.label | translate }} </span>
 			</th>
 		</tr>
 	</thead>
 	<tbody>
-		<tr *ngFor="let row of rows; index as i">
+		<tr *ngFor="let row of rows; index as i" class="table-row">
 			<ng-container *ngFor="let cell of row">
-				<td class="row-cell py-3 px-2" *ngIf="!cell.HIDDEN && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
+				<td *ngIf="!cell.HIDDEN && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
 					{{ cell.value }}
 				</td>
 				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.HIDDEN"></td>
 				<td *ngIf="cell.EDIT || cell.DELETE">
 					<div class="d-flex align-items-center justify-content-end">
-						<hyr-button
-							type="btn-outline-primary"
-							(clicked)="edit.emit({ row: row, index: i })"
-							*ngIf="cell.EDIT"
-							icon="create"
+						<hyr-update-delete-restore
+							[canDelete]="true"
+							[canUpdate]="true"
+							(deleteButtonClicked)="delete.emit({ row: row, index: i })"
+							(updateButtonClicked)="edit.emit({ row: row, index: i })"
 						>
-						</hyr-button>
-						<hyr-button
-							type="btn-outline-primary"
-							(clicked)="delete.emit({ row: row, index: i })"
-							*ngIf="cell.DELETE"
-							icon="delete"
-						>
-						</hyr-button>
+						</hyr-update-delete-restore>
 					</div>
 				</td>
 			</ng-container>

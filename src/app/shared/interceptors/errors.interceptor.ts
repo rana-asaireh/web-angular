@@ -28,6 +28,21 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		const translation = this.translateService?.instant(key);
 		return translation !== key && translation !== '';
 	}
+
+	sendToastMessage(errorMessage: string) {
+		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
+		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
+		if (!translatedErrorMessage.includes('validation.')) {
+			errorMessage = translatedErrorMessage;
+		}
+		errorMessage = errorMessage || this.translateService?.instant('others.api_error');
+		this.toastService.show(errorMessage, {
+			classname: 'bg-danger text-light',
+
+			html: true,
+		});
+	}
+
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		let suppressErrors = false;
 		// do not send suppressErrors param to backend, we need to use it here only
@@ -49,25 +64,17 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						error?.error?.errors.forEach((er: any, index: number) => {
 							// limit mat errors to 3 at once
 							if (index <= 1) {
-								errorMessage += this.translateService?.instant(
+								errorMessage = this.translateService?.instant(
 									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
 									{ value: er?.value },
 								);
+								this.sendToastMessage(errorMessage);
 							}
 							return;
 						});
+					} else {
+						this.sendToastMessage(errorMessage);
 					}
-					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
-					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
-					if (!translatedErrorMessage.includes('validation.')) {
-						errorMessage = translatedErrorMessage;
-					}
-					errorMessage = errorMessage || this.translateService?.instant('others.api_error');
-					this.toastService.show(errorMessage, {
-						classname: 'bg-danger text-light',
-
-						html: true,
-					});
 				}
 				return throwError(error);
 			}),

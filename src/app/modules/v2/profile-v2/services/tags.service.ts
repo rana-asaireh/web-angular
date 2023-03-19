@@ -21,13 +21,13 @@ export class TagsService {
 	concatenateTags($event: any, jobseeker: any): Tag[] {
 		const tags = $event?.tags?.map((tag: any) => {
 			return {
-				name: tag.label,
+				name: tag.label || tag,
 			};
 		});
 
 		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
 			return {
-				name: tag.name,
+				name: tag.name || tag,
 			};
 		});
 

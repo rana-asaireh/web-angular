@@ -12,6 +12,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../../job-post-list.service';
+import { UpdateNominationFormModalComponent } from '../../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 
 @Component({
 	selector: 'hyr-nominated-candidate-actions',
@@ -22,13 +23,15 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	@Input() jobPostId = '';
 	@Input() websiteSettings!: WebsiteSettings;
-	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
+	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
+	@Output() nominatedCandidateInvited = new EventEmitter<any>();
 	actions!: SheetModalActionsList;
 	// TODO: handel Update action
 	nominatedCandidateActions = {
 		[NOMINATED_CANDIDATE_ACTIONS.Apply]: () => this.openApplyToJobModal(),
 		[NOMINATED_CANDIDATE_ACTIONS.INVITE]: () => this.inviteNominatedCandidate(),
 		[NOMINATED_CANDIDATE_ACTIONS.VIEW_CV]: () => this.downloadCandidateCV(),
+		[NOMINATED_CANDIDATE_ACTIONS.UPDATE]: () => this.updateNominationModal(),
 	};
 
 	constructor(
@@ -53,7 +56,11 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 							label: 'man_power_plan.apply',
 							icon: 'ri-file-list-line',
 						},
-						{ key: NOMINATED_CANDIDATE_ACTIONS.UPDATE, label: 'others.update', icon: 'ri-pencil-line' },
+						{
+							key: NOMINATED_CANDIDATE_ACTIONS.UPDATE,
+							label: 'man_power_plan.update',
+							icon: 'ri-pencil-line',
+						},
 				  ]
 				: []),
 
@@ -90,7 +97,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 							classname: 'bg-success text-light',
 						},
 					);
-					this.nominatedCandidateUpdate.emit();
+					this.nominatedCandidateUpdated.emit();
 				});
 			},
 			() => {},
@@ -121,6 +128,27 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	updateNominationModal(): void {
+		const modalReference = this.modalService.open(UpdateNominationFormModalComponent, {
+			ariaLabelledBy: 'update-nominee-modal-title',
+			centered: true,
+		});
+		modalReference.componentInstance.nominatedCandidate = this.nominatedCandidate;
+		modalReference.result
+			.then(formValues => {
+				const param = { ...formValues, applied: this.nominatedCandidate.applied || false };
+				this.talentAcquisitionService
+					.updateJobNominee(this.jobPostId, this.nominatedCandidate._id, param)
+					.subscribe(_ => {
+						this.toastService.show('man_power_plan.nominee_updated', {
+							classname: 'bg-success text-light',
+						});
+						this.nominatedCandidateUpdated.emit();
+					});
+			})
+			.catch(() => {});
 	}
 
 	performAction(action: { key: string }): void {

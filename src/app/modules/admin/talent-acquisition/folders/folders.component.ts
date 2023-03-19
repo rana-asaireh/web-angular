@@ -15,6 +15,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FolderModalComponent } from '../candidate-search/folder-modal/folder-modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-folders',
@@ -42,6 +43,7 @@ export class FoldersComponent implements OnInit {
 		isCloseButtonShown: false,
 	};
 	searchQuery = { status: FilterStatusOptions.ACTIVE, term: '' };
+	searchInputValue = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -64,6 +66,7 @@ export class FoldersComponent implements OnInit {
 				term: queryParams?.query || '',
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getFolders();
 		});
 		this.initRoles();
@@ -134,7 +137,7 @@ export class FoldersComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	createUpdateFolder(folder?: Folder) {
+	createUpdateFolder(folder?: Folder): void {
 		const modalReference = this.modalService.open(FolderModalComponent);
 		if (!folder) {
 			modalReference.result.then(

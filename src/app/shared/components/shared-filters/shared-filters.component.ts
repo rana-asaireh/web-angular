@@ -59,6 +59,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	rangeFrom: InputBase<string> = new TextBox({
 		key: 'rangeFrom',
 		label: 'others.range_from',
+		type: 'number',
 		config: {
 			hideTopLabel: true,
 		},
@@ -67,6 +68,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	rangeTo: InputBase<string> = new TextBox({
 		key: 'rangeTo',
 		label: 'others.range_to',
+		type: 'number',
 		config: {
 			hideTopLabel: true,
 		},
@@ -179,8 +181,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		}
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
-			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id },
-			replaceUrl: true,
+			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id, page: 1 },
 		});
 	}
 }

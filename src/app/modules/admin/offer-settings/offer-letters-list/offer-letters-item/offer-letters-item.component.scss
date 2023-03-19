@@ -2,5 +2,7 @@
 
 .offer-image-container {
 	border-bottom: 1px solid $white-smoke;
-	background-color: $Whiteout;
+	background-color: $whiteout;
+	border-top-left-radius: inherit;
+	border-top-right-radius: inherit;
 }

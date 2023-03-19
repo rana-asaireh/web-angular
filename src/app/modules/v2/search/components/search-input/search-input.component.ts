@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -34,22 +35,29 @@ export class SearchInputComponent implements OnChanges {
 	@Input() value = '';
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
-	@Output() TermUpdated = new EventEmitter();
+	@Output() termUpdated = new EventEmitter();
 
-	constructor(private filtersV2Service: FiltersV2Service) {}
+	constructor(private filtersV2Service: FiltersV2Service, private paginationService: PaginationService) {}
 
 	ngOnChanges(): void {
 		this.searchInputFormGroup
 			.get(JOB_POST_GENERAL.TERM)
 			?.patchValue(this.value ? this.value : this.filtersV2Service.setSearchInputValue());
 	}
+
 	searchSubmit(event: FormGroup): void {
+		const value = event?.value?.term.trim();
 		if (this.functionProvided) {
-			return this.TermUpdated.emit({ term: event?.value?.term });
+			return this.termUpdated.emit({ term: value });
 		}
 		if (!this.searchInputValue || this.searchInputValue === '') {
 			this.filtersV2Service.submitSearch({ key: 'q', value: 1 });
 		}
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value });
+	}
+
+	resetSearchClicked(): void {
+		this.resetSearch.emit(this.searchInputFormGroup);
+		this.paginationService.resetPage();
 	}
 }

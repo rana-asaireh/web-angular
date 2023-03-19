@@ -1,7 +1,8 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
+		<div class="text-color">{{ 'settings.offer_settings.offer_requisition_modal' | translate }}</div>
 		<ng-template #buttonsTemplate>
-			<hyr-button label="others.no" (clicked)="modal.close(false)"> </hyr-button>
+			<hyr-button label="others.no" type="btn-secondary" (clicked)="modal.close(false)"> </hyr-button>
 			<hyr-button label="others.yes" (clicked)="modal.close(true)" ngbAutofocus> </hyr-button>
 		</ng-template>
 	</ng-template>

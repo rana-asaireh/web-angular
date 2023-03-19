@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "show_deleted": "اظهار المحذوف",
+        "hide_deleted": "اخفاء المحذوف",
         "contract_periods":"مدة العقود",
         "same_field_already_added": "الحقل مضاف مسبقا",
         "education_grading_system_range": "مستوى العلامات",
@@ -263,6 +265,10 @@
         "base_salary_from":"الراتب الأساسي من",
         "base_salary_to":"الراتب الأساسي إلى",
         "language":"لغة",
-        "level":"مستوى"
+        "level":"مستوى",
+        "role":"دور المستخدم",
+        "organization_structure":"الهيكل التنظيمي للمستخدم",
+        "salary_range": "نطاق الراتب"
+
 }
 }

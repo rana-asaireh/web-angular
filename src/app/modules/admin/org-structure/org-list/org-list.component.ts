@@ -7,7 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -28,6 +28,7 @@ export class OrgListComponent implements OnInit {
 	canUpdateUnit = false;
 	canDelete = false;
 	noResultsFound = false;
+	searchInputValue = '';
 
 	constructor(
 		private orgStructureService: OrgStructureService,
@@ -48,7 +49,7 @@ export class OrgListComponent implements OnInit {
 				filter: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				query: queryParams?.term || '',
 			};
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			// get org list
 			this.getAllList();

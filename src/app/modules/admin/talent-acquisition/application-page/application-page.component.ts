@@ -14,6 +14,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -54,6 +55,7 @@ export class ApplicationPageComponent implements OnInit {
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
+	agencyBackLink: { link: string } = { link: '' };
 
 	constructor(
 		private route: ActivatedRoute,
@@ -62,6 +64,7 @@ export class ApplicationPageComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		private paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -75,6 +78,17 @@ export class ApplicationPageComponent implements OnInit {
 			}
 		});
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+
+		// for agency back button url
+		if (this.isAgency) {
+			this.agencyBackLink = {
+				link:
+					'/agency/agency-details/' +
+					this.currentUserService.getUserData()?.user?._id +
+					'/shared-applications?page=' +
+					(this.paginationService.getSelectedPage() || 1),
+			};
+		}
 	}
 
 	loadProfile(id: string): void {

@@ -5,19 +5,20 @@
 	background-color: var(--primary);
 }
 .custom-switch {
+	padding-left: 2.75rem !important;
 	.custom-control-input:checked ~ .custom-control-label::after {
 		background-color: var(--primary);
 	}
 	.custom-control-label {
 		&::before {
-			left: -2.25rem;
+			left: -2.75rem;
 			width: 2rem;
 			top: 0.11rem;
 		}
 		&::after {
 			width: calc(1rem - 5px);
 			height: calc(1rem - 5px);
-			left: -2.1rem;
+			left: -2.6rem;
 		}
 	}
 	.switch {
@@ -29,7 +30,7 @@
 			background-color: $white;
 		}
 		&.custom-control-input:checked ~ .switch.custom-control-label::after {
-			left: -1.9rem !important;
+			left: -2.4rem !important;
 		}
 	}
 }
@@ -48,7 +49,7 @@
 }
 :host-context([dir='rtl']) {
 	.custom-switch {
-		padding-right: 2.25rem !important;
+		padding-right: 2.75rem !important;
 		.custom-control-input:checked ~ .custom-control-label::after {
 			background-color: var(--primary);
 			transform: translateX(-0.75rem);
@@ -69,15 +70,15 @@
 			&.custom-control-input ~ .switch.custom-control-label::before {
 				background-color: $white;
 				left: inherit !important;
-				right: -2.1rem;
+				right: -2.6rem;
 			}
 			&.custom-control-input ~ .switch.custom-control-label::after {
 				left: inherit !important;
-				right: -1.9rem;
+				right: -2.4rem;
 			}
 			&.custom-control-input:checked ~ .switch.custom-control-label::after {
 				left: inherit !important;
-				right: -1.7rem;
+				right: -2.2rem;
 			}
 		}
 	}

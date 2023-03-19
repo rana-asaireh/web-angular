@@ -13,11 +13,12 @@
 			<hyr-nominated-candidate-item-wrapper
 				[nominatedCandidateFormGroup]="$any(nominatedCandidateFormGroup)"
 				[formInitialValue]="formInitialValue"
-				[schemas]="schemas"
 				[form]="formGroup"
+				[jobPostId]="jobPostId"
 				(fileUploaded)="fileUploaded(i)"
 				(fileRemoved)="fileRemoved(i)"
 				(emailUpdated)="emailUpdated($event, i)"
+				(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 			></hyr-nominated-candidate-item-wrapper>
 		</div>
 		<div class="d-flex justify-content-end">

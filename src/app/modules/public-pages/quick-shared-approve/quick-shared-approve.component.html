@@ -71,6 +71,11 @@
 		"
 	>
 		<hyr-button label="others.reject" (clicked)="openActionModal(actionType, false)"> </hyr-button>
-		<hyr-button label="others.accept" (clicked)="openActionModal(actionType, true)"> </hyr-button>
+		<hyr-button
+			label="others.accept"
+			[disabled]="isAcceptButtondisabled"
+			(clicked)="openActionModal(actionType, true)"
+		>
+		</hyr-button>
 	</div>
 </div>

@@ -1,6 +1,9 @@
 {
     "man_power_plan": {
         "approval_cycle": "Approval Cycle",
+        "update": "Update",
+        "nominee_updated": "Nominee updated",
+        "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
         "no_of_openings": "No of openings",
         "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",
@@ -341,6 +344,7 @@
         "vacancies_stats":"Vacancies Stats",
         "jobs_Stats":"Jobs Stats",
         "date_closed_new":"Date Closed"
-
+,
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
     }
 }

@@ -35,7 +35,11 @@
 		<div class="d-flex flex-column align-items-end">
 			<hyr-back
 				class="mb-1 mr-1"
-				[url]="{ link: '/admin/talent-acquisition/application/', id: jobPost?._id || '', query: query }"
+				[url]="
+					!isAgency
+						? { link: '/admin/talent-acquisition/application/', id: jobPost?._id || '', query: query }
+						: agencyBackLink
+				"
 			></hyr-back>
 			<hyr-applicant-actions-list
 				[applicantData]="application"

@@ -4,9 +4,9 @@
 <div class="d-flex flex-wrap">
 	<div
 		[ngClass]="{
-			'col-md-6 ': !field.children?.length,
+			'col-md-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
 			'd-contents': field.flat_field,
-			'col-12': field.children?.length && !field.flat_field,
+			'col-12': (field.children?.length && !field.flat_field) || field?.schemaConfig?.fullWidth,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
 				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
@@ -30,6 +30,7 @@
 				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 				[disabled]="field?.config?.isReadOnly ? field!.config!.isReadOnly! : false"
+				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
 
@@ -80,19 +81,19 @@
 		</ng-container>
 
 		<!-- composite fields input -->
-		<ng-container *ngIf="!field.isCard; else fieldCard">
+		<ng-container *ngIf="!field.is_card; else fieldCard">
 			<div
 				*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
 				[ngClass]="{
 					'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
 					'col-12 mt-md-3': field.flat_field,
-					'd-flex flex-column': field.isCard
+					'd-flex flex-column': field.is_card
 				}"
 				class="text-left"
 			>
 				<h5
 					[ngClass]="{
-						'mb-3': !field.isCard
+						'mb-3': !field.is_card
 					}"
 					class="text-capitalize fs-16 text-left"
 					*ngIf="showMainTitles && !field.flat_field"
@@ -100,12 +101,12 @@
 					{{ 'fields_list.' + field.label | translate }}
 				</h5>
 				<!-- composite fields groups -->
-				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
+				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }">
 					<div
 						class="composite-section"
 						[ngClass]="{
-							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
-							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.isCard
+							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.is_card,
+							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.is_card
 						}"
 						*ngFor="
 							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
@@ -115,8 +116,8 @@
 					>
 						<div
 							[ngClass]="{
-								'd-flex w-100 align-items-center justify-content-end': !field.isCard,
-								'position-absolute delete-btn-position': field.isCard
+								'd-flex w-100 align-items-center justify-content-end': !field.is_card,
+								'position-absolute delete-btn-position': field.is_card
 							}"
 							class="delete-btn px-3"
 						>
@@ -144,22 +145,22 @@
 						<div
 							class="d-flex flex-wrap w-100"
 							[ngClass]="{
-								'py-3': showCompositeWrapper && !field.flat_field && !field.isCard
+								'py-3': showCompositeWrapper && !field.flat_field && !field.is_card
 							}"
 						>
 							<div
 								class="d-flex align-items-center"
 								[ngClass]="{
-									'flex-wrap': !field.isCard,
+									'flex-wrap': !field.is_card,
 									'px-0': showCompositeWrapper && !field.flat_field,
-									'col-md-12': !field.flat_field && !field.isCard,
+									'col-md-12': !field.flat_field && !field.is_card,
 									'flex-grow-1': field.flat_field,
 									'card-inputs-body':
-										field.isCard &&
+										field.is_card &&
 										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
 										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1,
 									'w-100':
-										field.isCard &&
+										field.is_card &&
 										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
 										subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length < 2
 								}"
@@ -168,7 +169,7 @@
 									[ngClass]="{
 										'w-100': field.flat_field,
 										'col-md-6': !field.flat_field,
-										'mb-3': !field.isCard,
+										'mb-3': !field.is_card,
 										'd-none':
 											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
 											subField.isHidden
@@ -237,7 +238,7 @@
 				</div>
 				<a
 					class="text-primary cursor-pointer fit-width-content"
-					[class.mt-3]="field.isCard"
+					[class.mt-3]="field.is_card"
 					(click)="addMoreFields(sectionIndex, fieldIndex, field.key)"
 					*ngIf="field.multiple"
 				>
@@ -255,13 +256,13 @@
 				[ngClass]="{
 					'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
 					'col-12 mt-md-3': field.flat_field,
-					'd-flex flex-column': field.isCard
+					'd-flex flex-column': field.is_card
 				}"
 				class="text-left"
 			>
 				<h5
 					[ngClass]="{
-						'mb-3': !field.isCard
+						'mb-3': !field.is_card
 					}"
 					class="text-capitalize fs-16 text-left"
 					*ngIf="showMainTitles && !field.flat_field"
@@ -269,31 +270,35 @@
 					{{ 'fields_list.' + field.label | translate }}
 				</h5>
 				<!-- composite fields groups -->
-				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.isCard }">
+				<div
+					[ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }"
+					*ngFor="
+						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
+						let mainCompositeFieldIndex = index
+					"
+				>
+					<span class="my-1"
+						>{{ 'fields_list.' + field.label | translate }} {{ mainCompositeFieldIndex + 1 }}
+					</span>
 					<div
 						class="composite-section"
 						[ngClass]="{
-							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.isCard,
-							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.isCard
+							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.is_card,
+							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.is_card
 						}"
-						*ngFor="
-							let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
-								?.controls;
-							let mainCompositeFieldIndex = index
-						"
 					>
 						<div
 							class="d-flex flex-wrap w-100"
 							[ngClass]="{
-								'py-3': showCompositeWrapper && !field.flat_field && !field.isCard
+								'py-3': showCompositeWrapper && !field.flat_field && !field.is_card
 							}"
 						>
 							<div
 								class="d-flex flex-column flex-md-row align-items-center w-100"
 								[ngClass]="{
-									'flex-wrap': !field.isCard,
+									'flex-wrap': !field.is_card,
 									'px-0': showCompositeWrapper && !field.flat_field,
-									'col-md-12': !field.flat_field && !field.isCard,
+									'col-md-12': !field.flat_field && !field.is_card,
 									'flex-grow-1': field.flat_field
 								}"
 							>
@@ -301,7 +306,7 @@
 									[ngClass]="{
 										'w-100': field.flat_field || subIndexCard === 0,
 										'd-flex align-items-center dropdown-delete-container': subIndexCard === 1,
-										'mb-3': !field.isCard,
+										'mb-3': !field.is_card,
 										'd-none':
 											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
 											subField.isHidden
@@ -361,7 +366,17 @@
 											"
 											(uploadStarted)="uploadStarted.emit()"
 											(uploadEnded)="uploadEnded.emit()"
-											[ngClass]="{ 'col-11 col-md-10 px-0 px-md-2': subIndexCard === 1 }"
+											[ngClass]="[
+												subIndexCard === 1
+													? field.multiple &&
+													  subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)
+															.controls &&
+													  subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls
+															.length > 1
+														? 'col-11 col-md-10 px-0 px-md-2'
+														: 'col-12 px-0 px-md-2'
+													: ''
+											]"
 										></hyr-dynamic-input-painter>
 									</ng-container>
 									<div class="delete-btn col-1 col-md-2 p-0" *ngIf="subIndexCard === 1">
@@ -394,7 +409,7 @@
 				</div>
 				<a
 					class="text-primary cursor-pointer fit-width-content"
-					[class.mt-3]="field.isCard"
+					[class.mt-3]="field.is_card"
 					(click)="addMoreFields(sectionIndex, fieldIndex, field.key)"
 					*ngIf="field.multiple"
 				>

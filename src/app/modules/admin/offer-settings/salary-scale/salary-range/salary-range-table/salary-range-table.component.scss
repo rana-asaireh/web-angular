@@ -1,13 +1,38 @@
-// @import '../../../../../../styles/variables.scss';
-// .table-row {
-// 	&:nth-child(odd) {
-// 		background-color: $body-bg;
-// 	}
-// 	&:nth-child(even) {
-// 		background-color: $white;
-// 	}
-// }
+@import 'variables.scss';
 
-// tr th:last-child {
-// 	text-align: right;
-// }
+.table-row {
+	&:nth-child(odd) {
+		background-color: $white;
+	}
+
+	&:nth-child(even) {
+		background-color: $body;
+	}
+
+	td {
+		padding: 8px;
+		@media (min-width: $lg) {
+			padding: 16px;
+		}
+	}
+}
+
+.table-header-item {
+	&:first-child {
+		border-radius: $border-radius-md 0 0 0;
+	}
+	&:last-child {
+		border-radius: 0 $border-radius-md 0 0;
+	}
+}
+
+:host-context([dir='rtl']) {
+	.table-header-item {
+		&:first-child {
+			border-radius: 0 $border-radius-md 0 0;
+		}
+		&:last-child {
+			border-radius: $border-radius-md 0 0 0;
+		}
+	}
+}

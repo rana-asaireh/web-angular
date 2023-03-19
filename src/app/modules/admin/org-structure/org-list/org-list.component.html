@@ -1,22 +1,32 @@
 <hyr-spinner *ngIf="!organizationList"></hyr-spinner>
 <div class="h-100" *ngIf="organizationList">
 	<div class="h-100 d-flex flex-column">
-		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<hyr-page-header-wrapper
+			[canShowSearch]="true"
+			(resetSearch)="reset($event)"
+			[searchInputValue]="searchInputValue"
+		>
 			<ng-template #item>
-				<hyr-shared-filters [filter]="searchFilter.filter" [isLoading]="false"></hyr-shared-filters>
-				<hyr-button
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					label="settings.admin.users.create_new"
-					routerLink="./create"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
+				<div class="d-flex align-items-center">
+					<hyr-shared-filters
+						[filter]="searchFilter.filter"
+						[isLoading]="false"
+						class="mr-2 flex-grow-1"
+					></hyr-shared-filters>
+					<hyr-button
+						icon="ri-add-circle-fill"
+						size="btn-lg"
+						label="settings.admin.users.create_new"
+						routerLink="./create"
+						*ngIf="canCreate"
+					>
+					</hyr-button>
+				</div>
 			</ng-template>
 		</hyr-page-header-wrapper>
 		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 
-		<div class="row mx-0">
+		<div class="row mx-0 mt-3">
 			<div class="col-12 px-0 py-2" *ngFor="let orgItem of organizationList.docs; let index = index">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true">
 					<ng-template #itemTemplate>

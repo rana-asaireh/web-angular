@@ -1,16 +1,17 @@
 <div class="row align-items-center row-gap-1 no-gutters">
-	<div class="col-12 col-xl-6">
+	<div class="col-12 col-lg-6">
 		<hyr-search-input
 			[canShowFilter]="canShowFilter"
 			[canShowSearch]="canShowSearch"
 			(resetSearch)="resetSearch.emit($event)"
 			(filterClicked)="filterClicked.emit()"
 			[functionProvided]="functionProvided"
-			(TermUpdated)="TermUpdated.emit($event)"
+			(termUpdated)="TermUpdated.emit($event)"
+			[value]="searchInputValue"
 		></hyr-search-input>
 	</div>
 	<div
-		class="d-flex flex-column flex-xl-row col-12 col-xl-6 justify-content-lg-end align-self-end align-items-lg-end flex-wrap gap-1"
+		class="d-flex flex-column flex-lg-row col-12 col-lg-6 justify-content-lg-end align-self-end align-items-lg-end flex-wrap gap-1"
 	>
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>

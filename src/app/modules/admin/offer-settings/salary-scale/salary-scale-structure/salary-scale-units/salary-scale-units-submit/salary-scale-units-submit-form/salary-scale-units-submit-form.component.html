@@ -1,9 +1,7 @@
 <form [formGroup]="formGroup">
-	<div class="py-3 px-5 text-left text-capitalize fs-14">
-		<div class="">
-			<hyr-form-input [input]="levelsInput" [form]="formGroup"></hyr-form-input>
-		</div>
-		<div class="my-2" *ngFor="let language of availableLanguages; let index = index">
+	<div class="text-left text-capitalize fs-14">
+		<hyr-form-input [input]="levelsInput" [form]="formGroup"></hyr-form-input>
+		<div class="my-3" *ngFor="let language of availableLanguages; let index = index">
 			<hyr-form-input [input]="getDynamicNameInput(index)" [form]="nameGroup(index)"></hyr-form-input>
 		</div>
 	</div>

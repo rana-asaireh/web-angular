@@ -1,103 +1,61 @@
-<div class="h-100 bg-white py-5">
-	<div class="mt-5 d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize">
-		<div class="fs-20 mb-5 text-headings">
-			{{ 'settings.offer_settings.in_range_offer_requisition' | translate }}
-		</div>
-		<div class="d-flex flex-column flex-md-row justify-content-center mt-2 text-primary w-100">
-			<div class="col-md-3 card px-4 py-3 mx-2 light-shadow">
-				<a class="text-decoration-none position-relative" (click)="orgStructureModal(true)">
-					<div class="card-body">
-						<span class="icomoon-offer-letter fs-40"></span>
-						<p class="card-text mt-3">
-							{{ 'settings.offer_settings.org_structure' | translate }}
-						</p>
-					</div>
-					<div class="checked-structure position-absolute">
-						<hyr-form-input
-							[controlName]="'in_range_org_check'"
-							[input]="inRangeOrgCheckBox"
-							[form]="formGroup"
-						>
-						</hyr-form-input>
-					</div>
-				</a>
-			</div>
-			<div class="col-md-3 card px-4 py-3 mx-2 light-shadow">
-				<a
-					class="text-decoration-none position-relative"
-					routerLink="./fixed"
-					[queryParams]="{ approvers_first: formGroup.controls.approvers_first.value, in_range: true }"
-				>
-					<div class="card-body">
-						<span class="material-icons fs-40"> list </span>
-						<p class="card-text mt-3">
-							{{ 'settings.offer_settings.fixed_structure' | translate }}
-						</p>
-					</div>
-					<div class="checked-structure position-absolute">
-						<hyr-form-input
-							[controlName]="'in_range_fixed_check'"
-							[input]="inRangeFixedCheckBox"
-							[form]="formGroup"
-						>
-						</hyr-form-input>
-					</div>
-				</a>
-			</div>
-		</div>
-		<div class="fs-20 my-3 text-headings">
-			{{ 'settings.offer_settings.above_range_offer_requisition' | translate }}
-		</div>
-		<div class="d-flex flex-column flex-md-row justify-content-center mt-2 text-primary w-100">
-			<div class="col-md-3 card px-4 py-3 mx-2 light-shadow">
-				<a class="text-decoration-none position-relative" (click)="orgStructureModal(false)">
-					<div class="card-body">
-						<span class="icomoon-offer-letter fs-40"></span>
-						<p class="card-text mt-3">
-							{{ 'settings.offer_settings.org_structure' | translate }}
-						</p>
-					</div>
-					<div class="checked-structure position-absolute">
-						<hyr-form-input
-							[controlName]="'above_range_org_check'"
-							[input]="aboveRangeOrgCheckBox"
-							[form]="formGroup"
-						>
-						</hyr-form-input>
-					</div>
-				</a>
-			</div>
-			<div class="col-md-3 card px-4 py-3 mx-2 light-shadow">
-				<a
-					class="text-decoration-none position-relative"
-					routerLink="./fixed"
-					[queryParams]="{ approvers_first: formGroup.controls.approvers_first.value, in_range: false }"
-				>
-					<div class="card-body">
-						<span class="material-icons fs-40"> list </span>
-						<p class="card-text mt-3">
-							{{ 'settings.offer_settings.fixed_structure' | translate }}
-						</p>
-					</div>
-					<div class="checked-structure position-absolute">
-						<hyr-form-input
-							[controlName]="'above_range_fixed_check'"
-							[input]="aboveRangeFixedCheckBox"
-							[form]="formGroup"
-						>
-						</hyr-form-input>
-					</div>
-				</a>
-			</div>
-		</div>
-		<div class="mt-5">
-			<hyr-form-input
-				(radioUpdated)="setApproversFirst()"
-				controlName="approvers_first"
-				[input]="isApproverFirst"
-				[form]="formGroup"
-			>
-			</hyr-form-input>
-		</div>
+<div class="text-capitalize text-left">
+	<div class="font-weight-bold mb-2">
+		{{ 'settings.offer_settings.in_range_offer_requisition' | translate }}
+	</div>
+	<div class="d-flex flex-wrap row-cols-md-2 mx-n2 mb-4">
+		<hyr-offer-requisition-card
+			label="settings.offer_settings.org_structure"
+			icon="ri-flow-chart"
+			[formGroup]="formGroup"
+			[input]="inRangeOrgCheckBox"
+			controlName="in_range_org_check"
+			(itemClicked)="orgStructureModal(true)"
+			class="w-100 w-md-auto p-2"
+		></hyr-offer-requisition-card>
+
+		<hyr-offer-requisition-card
+			label="settings.offer_settings.fixed_structure"
+			icon="ri-list-settings-line"
+			[formGroup]="formGroup"
+			[input]="inRangeFixedCheckBox"
+			controlName="in_range_fixed_check"
+			(itemClicked)="viewFixed({ inRange: true })"
+			class="w-100 w-md-auto p-2"
+		></hyr-offer-requisition-card>
+	</div>
+
+	<div class="font-weight-bold mb-2">
+		{{ 'settings.offer_settings.above_range_offer_requisition' | translate }}
+	</div>
+	<div class="d-flex flex-wrap row-cols-md-2 mx-n2 mb-3">
+		<hyr-offer-requisition-card
+			label="settings.offer_settings.org_structure"
+			icon="ri-flow-chart"
+			[formGroup]="formGroup"
+			[input]="aboveRangeOrgCheckBox"
+			controlName="above_range_org_check"
+			(itemClicked)="orgStructureModal(false)"
+			class="w-100 w-md-auto p-2"
+		></hyr-offer-requisition-card>
+
+		<hyr-offer-requisition-card
+			label="settings.offer_settings.fixed_structure"
+			icon="ri-list-settings-line"
+			[formGroup]="formGroup"
+			[input]="aboveRangeFixedCheckBox"
+			controlName="above_range_fixed_check"
+			(itemClicked)="viewFixed({ inRange: false })"
+			class="w-100 w-md-auto p-2"
+		></hyr-offer-requisition-card>
+	</div>
+
+	<div>
+		<hyr-form-input
+			(radioUpdated)="setApproversFirst()"
+			controlName="approvers_first"
+			[input]="isApproverFirst"
+			[form]="formGroup"
+		>
+		</hyr-form-input>
 	</div>
 </div>

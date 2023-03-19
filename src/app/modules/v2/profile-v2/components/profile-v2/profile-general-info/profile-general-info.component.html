@@ -61,11 +61,13 @@
 			<h5>{{ 'job_seeker.contact_information' | translate }}</h5>
 			<p class="d-flex mb-2">
 				<i class="ri-mail-line mr-2 text-primary text-wrap"></i>
-				<span class="text-color text-wrap">{{ profile?.email }}</span>
+				<span *ngIf="profile?.email; else empty" class="text-color text-wrap">{{ profile?.email }}</span>
 			</p>
 			<p class="d-flex m-0">
 				<i class="ri-smartphone-line mr-2 text-primary"></i>
-				<span class="text-color text-wrap mobile-no-container">{{ profile?.mobile_number }}</span>
+				<span *ngIf="profile?.mobile_number; else empty" class="text-color text-wrap mobile-no-container">{{
+					profile?.mobile_number
+				}}</span>
 			</p>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -107,3 +109,6 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 </div>
+<ng-template #empty>
+	<span>{{ 'others.not_found' | translate }}</span>
+</ng-template>

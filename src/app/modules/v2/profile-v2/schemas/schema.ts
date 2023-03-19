@@ -136,6 +136,9 @@ export const schema: Schema[] = [
 				label: 'job_seeker.preferred_currency',
 				dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 				formatterKey: 'text',
+				validations: {
+					exists: true,
+				},
 			},
 		],
 		apiCallKey: 'professionalInformation',
@@ -222,9 +225,6 @@ export const schema: Schema[] = [
 				value: '',
 				label: 'job_seeker.home_address',
 				placeholder: 'job_seeker.home_address',
-				validations: {
-					exists: true,
-				},
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				formatterKey: 'text',
 			},
@@ -257,7 +257,7 @@ export const schema: Schema[] = [
 			{
 				key: 'languages',
 				label: 'languages',
-				isCard: true,
+				is_card: true,
 				multiple: true,
 				type: 'composite',
 				config: {
@@ -591,6 +591,9 @@ export const schema: Schema[] = [
 				label: 'job_seeker.summary',
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
 				formatterKey: 'text',
+				schemaConfig: {
+					fullWidth: true,
+				},
 			},
 		],
 		fullWidth: true,
@@ -767,7 +770,7 @@ export const schema: Schema[] = [
 
 					{
 						key: 'document',
-						label: '',
+						label: 'fields_list.document',
 						value: '',
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						config: {
@@ -821,6 +824,9 @@ export const schema: Schema[] = [
 				},
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				formatterKey: 'text',
+				schemaConfig: {
+					fullWidth: true,
+				},
 			},
 		],
 		apiCallKey: 'tags',

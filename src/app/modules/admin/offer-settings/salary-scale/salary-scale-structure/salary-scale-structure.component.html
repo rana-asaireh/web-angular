@@ -1,15 +1,19 @@
-<div class="h-100 light-shadow bg-white">
-	<header class="page-head">
-		{{ 'settings.offer_settings.update_salary_scale' | translate }}
-		<hyr-button label="settings.offer_settings.units" routerLink="/admin/offer-settings/salary-scale/units">
-		</hyr-button>
-	</header>
+<div>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div>
+				<h5 class="d-flex justify-content-between pb-4 py-2">
+					{{ 'settings.offer_settings.update_salary_scale' | translate }}
+				</h5>
 
-	<hyr-submit-salary-structure-form
-		(formSubmitted)="updateSalaryScaleStructureForm($event)"
-		[alertType]="alertType"
-		[isLoading]="isLoading"
-		[salaryScaleLevels]="salaryScaleLevels"
-	>
-	</hyr-submit-salary-structure-form>
+				<hyr-submit-salary-structure-form
+					(formSubmitted)="updateSalaryScaleStructureForm($event)"
+					[alertType]="alertType"
+					[isLoading]="isLoading"
+					[salaryScaleLevels]="salaryScaleLevels"
+				>
+				</hyr-submit-salary-structure-form>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

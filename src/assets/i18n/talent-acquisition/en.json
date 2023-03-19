@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "free_questions_name_unique" : "Free questions names should be unique for each category",
+        "uploaded_by": "Uploaded by",
         "interview_suggested_date":"Interview Suggested Date",
         "joining_date_changed": "Joining date changed from",
         "is_set": "has been set",

@@ -1,11 +1,11 @@
-<div class="d-flex align-items-center flex-wrap row-gap-1">
+<div class="d-flex align-items-center flex-wrap">
 	<div
 		[ngClass]="{
 			'last-step': steps && index === steps.length - 1,
 			'bg-primary text-white': index === highlightedStep,
 			'cursor-pointer': clickable && index <= clickableUpToIndex
 		}"
-		class="steps d-flex align-items-center justify-content-start position-relative bg-body"
+		class="steps d-flex align-items-center justify-content-start position-relative"
 		*ngFor="let step of steps; let index = index"
 		(click)="clickable && index <= clickableUpToIndex && setActiveStep(step, index)"
 	>

@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center auth-page-wrapper no-gutters">
-	<div class="col-md-6 py-2 pr-2">
+	<div class="col-md-6 py-2 pr-2 text-left">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<h1 class="font-weight-bolder fs-48">{{ 'login.hi' | translate }}</h1>
@@ -19,10 +19,17 @@
 	<div class="col-md-4 px-0">
 		<form class="w-100" (ngSubmit)="onSubmit()" [formGroup]="form">
 			<span
-				class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+				class="badge badge-danger text-wrap w-100 fs-14 mb-3 mt-2 p-3 text-white font-weight-normal d-flex align-items-center text-left"
 				*ngIf="sessionInterruptedError"
-				>{{ 'validation.session_interrupted' | translate }}</span
+				><i class="ri-error-warning-fill text-white px-2"></i>
+				{{ 'validation.session_interrupted' | translate }}</span
 			>
+			<span
+				class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+				*ngIf="isPasswordExpired"
+				>{{ 'forget_password.password_expired_message' | translate }}</span
+			>
+
 			<div class="mb-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
 			</div>
@@ -42,7 +49,9 @@
 					<span class="fs-16 text-primary">{{ 'login.reset_multi_factor_code' | translate }}</span>
 				</a>
 			</div>
-			<span class="text-danger fs-11" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+			<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{
+				'validation.' + errorMsg | translate
+			}}</span>
 			<hyr-button
 				buttonType="submit"
 				label="login.sign_in"
@@ -52,6 +61,12 @@
 				[block]="true"
 				[loading]="isLoading"
 				[disabled]="!form.valid || isLoading"
+			></hyr-button>
+			<hyr-button
+				*ngIf="isPasswordExpired"
+				label="login.send_reset_link"
+				type="btn-primary"
+				(clicked)="onResetLinkClicked(form?.value?.email)"
 			></hyr-button>
 
 			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">

@@ -14,7 +14,7 @@
 			<div class="mb-4 text-heading">
 				{{ 'settings.form_builder.input_validation' | translate }}
 			</div>
-			<div class="d-flex justify-content-between">
+			<div class="d-flex flex-wrap gap-2">
 				<div>
 					<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
 				</div>
@@ -40,62 +40,67 @@
 						></hyr-form-input>
 					</div>
 				</ng-container>
-			</div>
-			<div
-				*ngIf="
-					formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT && formGroup.value?.inputLength
-				"
-			>
-				<hyr-slider-range
-					[fromValue]="min.value"
-					[toValue]="max.value"
-					[min]="textInputMinMax.min"
-					[max]="textInputMinMax.max"
+
+				<div
 					class="w-100"
-					(changed)="lengthSliderRangeChanged($event)"
-				></hyr-slider-range>
-				<div class="d-flex justify-content-between mt-4">
-					<hyr-form-input
-						[form]="formGroup"
-						(textBoxChange)="minValueChanges($event)"
-						[input]="min"
-					></hyr-form-input>
-					<hyr-form-input
-						[form]="formGroup"
-						(textBoxChange)="maxValueChanges($event)"
-						[input]="max"
-					></hyr-form-input>
+					*ngIf="
+						formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT &&
+						formGroup.value?.inputLength
+					"
+				>
+					<hyr-slider-range
+						[fromValue]="min.value"
+						[toValue]="max.value"
+						[min]="textInputMinMax.min"
+						[max]="textInputMinMax.max"
+						(changed)="lengthSliderRangeChanged($event)"
+					></hyr-slider-range>
+					<div class="d-flex justify-content-between mt-4">
+						<hyr-form-input
+							[form]="formGroup"
+							(textBoxChange)="minValueChanges($event)"
+							[input]="min"
+						></hyr-form-input>
+						<hyr-form-input
+							[form]="formGroup"
+							(textBoxChange)="maxValueChanges($event)"
+							[input]="max"
+						></hyr-form-input>
+					</div>
 				</div>
-			</div>
-			<div *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.DATE">
-				<div *ngIf="!formGroup.value.is_birth_date">
-					<hyr-dynamic-input-painter
-						[formGroup]="formGroup"
-						[inputData]="minDate"
-						(checkboxUpdated)="updateMinDate($event)"
-					></hyr-dynamic-input-painter>
-					<hyr-dynamic-input-painter
-						[formGroup]="formGroup"
-						[inputData]="maxDate"
-						(checkboxUpdated)="updateMaxDate($event)"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div>
-					<hyr-dynamic-input-painter
-						[formGroup]="formGroup"
-						[inputData]="isBirthDate"
-						(checkboxUpdated)="changeMinMaxDate($event)"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div>
-					<hyr-dynamic-input-painter
-						*ngIf="formGroup.value.is_birth_date"
-						[formGroup]="formGroup"
-						[inputData]="minAge"
-					></hyr-dynamic-input-painter>
-				</div>
+
+				<ng-container *ngIf="formGroup.getRawValue().inputTypes === inputBuilderInputs.DATE">
+					<ng-container *ngIf="!formGroup.value.is_birth_date">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="minDate"
+							(checkboxUpdated)="updateMinDate($event)"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="maxDate"
+							(checkboxUpdated)="updateMaxDate($event)"
+						></hyr-dynamic-input-painter>
+					</ng-container>
+
+					<div>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="isBirthDate"
+							(checkboxUpdated)="changeMinMaxDate($event)"
+						></hyr-dynamic-input-painter>
+					</div>
+
+					<div class="w-100" *ngIf="formGroup.value.is_birth_date">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="minAge"
+						></hyr-dynamic-input-painter>
+					</div>
+				</ng-container>
 			</div>
 		</div>
+
 		<div
 			class="w-100 d-flex flex-column align-items-start border-left"
 			[ngClass]="[

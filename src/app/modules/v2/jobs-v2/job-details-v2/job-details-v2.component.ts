@@ -220,7 +220,9 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
-		this.activeStatus = data?.status_history?.find(({ status }) => status?.name === JOB_STATUS.PUBLISHED_ACTIVE);
+		this.activeStatus = data?.status_history?.find(
+			({ status }) => status?.name ?? '' === JOB_STATUS.PUBLISHED_ACTIVE,
+		);
 	}
 
 	initRoles(): void {

@@ -1,0 +1,79 @@
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="p-4">
+			<div class="d-flex justify-content-between">
+				<div class="d-flex flex-column flex-md-row">
+					<div
+						class="mr-md-3 user-image-container d-flex justify-content-center align-items-center overflow-hidden"
+					>
+						<img
+							*ngIf="!profileImageError && profileImage"
+							[src]="profileImage"
+							(error)="profileImageError = true"
+							alt="user-photo"
+							class="rounded-lg w-100 h-100"
+						/>
+						<div
+							class="d-flex align-items-center justify-content-center w-100 h-100 light-bg rounded-lg"
+							*ngIf="profileImageError || !profileImage"
+						>
+							<i class="ri-user-3-line text-heading fs-25"></i>
+						</div>
+					</div>
+					<hyr-users-item-details [user]="user" class="d-none d-md-block"></hyr-users-item-details>
+				</div>
+
+				<hyr-update-delete-restore
+					[canUpdate]="canEdit && !user.deleted"
+					[canDelete]="canDelete && !user.deleted"
+					[canRestore]="canDelete && user.deleted"
+					(updateButtonClicked)="openUserModal.emit()"
+					(deleteButtonClicked)="deleteModal.emit()"
+					(restoreButtonClicked)="deleteModal.emit()"
+				>
+				</hyr-update-delete-restore>
+			</div>
+
+			<hyr-users-item-details [user]="user" class="d-block d-md-none mt-2"></hyr-users-item-details>
+
+			<div class="my-3 fs-14">
+				<div class="text-heading font-weight-bold mb-2">
+					{{ 'settings.admin.users.user_roles_title' | translate }}
+				</div>
+				<hyr-chips-tags-list-modal
+					title="settings.admin.users.user_roles_title"
+					[items]="formattedRoles"
+					(itemClicked)="viewRole($event)"
+					(iconClicked)="showFixedRoleDescription($event)"
+				>
+				</hyr-chips-tags-list-modal>
+
+				<div
+					*ngIf="!(user.roles && user.roles.length)"
+					class="text-warning p-2 rounded bg-gold-100 fit-width-content"
+				>
+					{{ 'settings.no_roles_assigned' | translate }}
+				</div>
+			</div>
+
+			<div class="fs-14">
+				<div class="text-heading font-weight-bold mb-2">
+					{{ 'settings.admin.users.org_structures_title' | translate }}
+				</div>
+
+				<hyr-chips-tags-list-modal
+					title="settings.admin.users.org_structures_title"
+					[items]="formattedOrgStructures"
+				>
+				</hyr-chips-tags-list-modal>
+
+				<div
+					*ngIf="!(user.admin_org_structures && user.admin_org_structures.length)"
+					class="text-warning p-2 rounded bg-gold-100 fit-width-content"
+				>
+					{{ 'settings.no_organization_structure_assigned' | translate }}
+				</div>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

@@ -30,6 +30,7 @@ export class MultiFactorAuthComponent implements OnInit {
 		},
 	};
 	qrCode!: string;
+	MFA_NUMBER_OF_INPUTS = 6;
 	constructor(
 		private fb: FormBuilder,
 		private authService: AuthService,
@@ -80,7 +81,7 @@ export class MultiFactorAuthComponent implements OnInit {
 		for (let i = 0; i < mfaInputs.length; i++) {
 			if (mfaInputs[i].mfaNum !== confirmMfaInputs[i].mfaNum) {
 				isCodeNotMatched = true;
-				this.toastService.show('reset_multi_factor_authentication.mfa_not_matched', {
+				this.toastService.show('reset_multi_factor_authentication.mfa_not_matched_key', {
 					classname: 'bg-danger text-light',
 				});
 				return;
@@ -101,6 +102,21 @@ export class MultiFactorAuthComponent implements OnInit {
 						this.isLoading = false;
 					},
 				);
+		}
+	}
+
+	mfaInputUpdated($event: any, index: number): void {
+		const regex = new RegExp('^[0-9]{1}$');
+		if (regex.test($event?.event?.control?.value)) {
+			this.focusNext(index);
+		}
+	}
+
+	focusNext(index: number): void {
+		const nextElementSiblingId = 'mfa' + (index + 1);
+		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
+		if (nextInputToFocusOn) {
+			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
 	}
 }

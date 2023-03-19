@@ -216,6 +216,8 @@
 				[websiteSettings]="websiteSettings"
 				(nominatedCandidateUpdate)="reloadJobPost.emit()"
 				[isLast]="isLast"
+				(nominatedCandidateUpdated)="loadJobPost()"
+				(nominatedCandidateInvited)="loadJobPost()"
 			></hyr-nominated-candidate-item>
 		</div>
 	</ng-template>
