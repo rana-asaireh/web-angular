@@ -1,6 +1,14 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
+import {
+	ActivatedRoute,
+	NavigationEnd,
+	PRIMARY_OUTLET,
+	Router,
+	UrlSegment,
+	UrlSegmentGroup,
+	UrlTree,
+} from '@angular/router';
 
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
@@ -40,12 +48,12 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getParams();
+		this.getParams(this.router.url);
 		this.loadWebsiteSettings();
 	}
 
-	getParams(): void {
-		const tree: UrlTree = this.router.parseUrl(this.router.url);
+	getParams(url: string): void {
+		const tree: UrlTree = this.router.parseUrl(url);
 		const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
 		const segments: UrlSegment[] = segmentsGroup.segments;
 		const lastSegment = segments.slice(-1)[0];
@@ -65,6 +73,11 @@ export class AgencyApplicationsListV2Component implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+		this.router.events.subscribe(event => {
+			if (event instanceof NavigationEnd) {
+				this.getParams(event.url);
+			}
+		});
 	}
 
 	redirectToJobDetails(): void {
