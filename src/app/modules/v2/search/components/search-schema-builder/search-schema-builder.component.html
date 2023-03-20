@@ -38,7 +38,11 @@
 							<hyr-filters-v2
 								[searchData]="section"
 								[formGroup]="formGroup"
-								(dropdownScrolledToEnd)="dropdownScrolledToEnd(section)"
+								(dropdownScrolledToEnd)="
+									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
+										? dropdownScrolledToEnd(section)
+										: ''
+								"
 							></hyr-filters-v2>
 							<div class="d-flex gap-1 mb-3">
 								<p
