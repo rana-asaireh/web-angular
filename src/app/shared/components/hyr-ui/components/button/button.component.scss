@@ -229,8 +229,15 @@ $types: primary, success, danger, warning, dark, 'gold';
 		display: none;
 	}
 }
+
 .xxl-xxxl-d-none {
 	@media (min-width: $xxl) and (max-width: $xxxl) {
+		display: none;
+	}
+}
+
+.min-lg-d-none {
+	@media (min-width: $lg) {
 		display: none;
 	}
 }

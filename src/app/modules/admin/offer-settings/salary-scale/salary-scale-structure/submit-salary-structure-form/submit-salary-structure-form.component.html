@@ -1,13 +1,13 @@
 <hyr-secondary-stepper title="settings.offer_settings.level" [steps]="levels.value"></hyr-secondary-stepper>
 
-<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="row flex-column no-gutters my-2">
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="row flex-column no-gutters">
+	<span
+		class="badge badge-warning text-wrap w-100 fs-14 p-3 text-white font-weight-normal d-flex align-items-center text-left line-break-auto"
+		*ngIf="!levels.controls.length"
+	>
+		{{ 'validation.one_level_is_required_at_least' | translate }}</span
+	>
 	<div class="d-flex flex-wrap justify-content-between bg-fade px-2 py-4 rounded-lg my-3 row-gap-2">
-		<span
-			class="badge badge-warning text-wrap w-100 fs-14 p-3 mx-3 text-white font-weight-normal d-flex align-items-center text-left line-break-auto justify-content-center"
-			*ngIf="!levels.controls.length"
-		>
-			{{ 'validation.one_level_is_required_at_least' | translate }}</span
-		>
 		<div class="d-flex flex-column col-12 col-sm-5">
 			<label class="text-left"
 				>{{ 'settings.offer_settings.number_of_levels' | translate }}
@@ -43,8 +43,8 @@
 	<h6 class="text-color mb-3 text-left" *ngIf="levels.controls.length">
 		{{ 'settings.offer_settings.list_of_levels' | translate }}
 	</h6>
-	<div class="d-flex flex-wrap text-left" [ngClass]="levels.controls.length ? 'mx-n2' : ''">
-		<div *ngFor="let level of levels.controls; let index = index" class="col-12 col-md-6 px-1">
+	<div class="d-flex flex-wrap text-left" [ngClass]="levels.controls.length ? 'mx-md-n2' : ''">
+		<div *ngFor="let level of levels.controls; let index = index" class="col-12 col-md-6 px-0 px-md-1">
 			<div class="form-group light-bg p-4 rounded-lg">
 				<label class="col-12 px-0"> {{ 'settings.offer_settings.level' | translate }} {{ index + 1 }} </label>
 				<hyr-form-input controlName="name" [input]="levelName" [form]="levelGroup(index)"></hyr-form-input>
