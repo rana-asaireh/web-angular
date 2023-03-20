@@ -39,7 +39,7 @@ export class AgencyCandidatesFilterComponent implements OnInit {
 
 	getAgenciesList(event?: { data: { term: string; items: [string] } }): void {
 		this.agencyService
-			.getAgenciesList({ term: event?.data?.term || '' })
+			.getAgenciesList({ term: encodeURIComponent(event?.data?.term || '') })
 			.subscribe((data: { docs: { _id: string; full_name: string }[] }) => {
 				if (data?.docs?.length) {
 					this.initAgencyNames(data);

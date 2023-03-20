@@ -8,7 +8,7 @@
         "reject_candidate_header": "رفض المرشح",
         "current_status" : "الحالة الحالية",
         "delete_candidate_header" : "حذف المرشح",
-        "delete_candidate_body" : "هل أنت متأكد أنك تريد حذق المرشح ؟",
+        "delete_candidate_body" : "هل أنت متأكد أنك تريد حذف المرشح ؟",
         "candidate_deleted_successfully" : "تم حذف المرشح بنجاح",
         "approval_status": "حالة القبول",
         "interview_suggested_date":"الموعد المقترح للمقابلة",
