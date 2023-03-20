@@ -35,7 +35,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.org_structure.name_of_org_structure',
+		label: 'settings.org_structure.name_of_organization_structure',
 		placeholder: 'settings.org_structure.enter_org_name',
 		validation: {
 			required: true,
