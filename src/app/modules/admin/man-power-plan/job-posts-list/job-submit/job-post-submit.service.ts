@@ -266,7 +266,7 @@ export class JobPostSubmitService {
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
-			translations,
+			translations: objectWithoutNullableDataV2(translations),
 		} as JobPost;
 	}
 

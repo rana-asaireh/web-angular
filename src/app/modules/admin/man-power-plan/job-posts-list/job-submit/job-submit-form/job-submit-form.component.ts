@@ -3256,7 +3256,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCountryValueIsOther(): void {
-		if (this.form.controls.countryOfTheJob.value === this.otherId) {
+		if (this.form?.controls?.countryOfTheJob?.value === this.otherId) {
 			this.changeCityValidation(false);
 		} else {
 			this.changeCityValidation(true);
