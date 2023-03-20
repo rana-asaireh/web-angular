@@ -256,6 +256,7 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
+	DASHBOARD_SHOW_MY_JOBS: 'dashboard_show_my_jobs',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',

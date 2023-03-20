@@ -720,7 +720,8 @@
         "careerFairEvent_create": "Career Fair Events - Create",
         "careerFairEvent_update": "Career Fair Events - Update",
         "careerFairEvent_delete": "Career Fair Events - Delete",
-        "careerFairEvent_details": "Career Fair Events - Details"
+        "careerFairEvent_details": "Career Fair Events - Details",
+        "dashboard_show_my_jobs" : "Show My Jobs Dashboard"
     },
     "evaluation_form": {
         "skip" : "Skip",

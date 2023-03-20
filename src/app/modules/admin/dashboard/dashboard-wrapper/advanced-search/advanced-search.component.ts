@@ -100,6 +100,7 @@ export class AdvancedSearchComponent implements OnInit {
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	queryString!: URLSearchParams;
+	showMyJobsPermission = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -118,13 +119,15 @@ export class AdvancedSearchComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
 		this.getCountriesList();
 		if (
 			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
+			this.showMyJobsPermission
 		) {
 			this.loadAdmins();
 			this.getOrgStructureList();
@@ -145,7 +148,7 @@ export class AdvancedSearchComponent implements OnInit {
 		this.formGroup.addControl(this.orgStructure.key, this.inputsGenerator.generateFormControl(this.orgStructure));
 		if (this.byUser.config) {
 			this.byUser.config.isReadOnly =
-				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+				(this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) || this.showMyJobsPermission) &&
 				!this.currentUserService.isSuperAdmin() &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL);
 		}
@@ -167,11 +170,13 @@ export class AdvancedSearchComponent implements OnInit {
 
 	loadAdmins($event: any = ''): void {
 		if (
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) || this.showMyJobsPermission) &&
 			!this.currentUserService.isSuperAdmin()
 		) {
 			const currentUser = this.currentUserService.getUserData().user;
-			this.formGroup.get('by_user')?.setValue(currentUser._id);
+			if (!this.showMyJobsPermission) {
+				this.formGroup.get('by_user')?.setValue(currentUser._id);
+			}
 			this.byUser.options = populateDropDownItems([currentUser]);
 			this.onSubmit();
 		} else {
