@@ -373,6 +373,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.applicantData = this.application;
 		modalReference.result.then(
 			() => {
+				this.isLoading = true;
 				// Check if this stage has any dynamic document
 				const hasSomeDynamicDocument = this.currentStage.categories?.some(category =>
 					category.check_list?.some(checkList => checkList?.input_definition?.type === DYNAMIC_DOCUMENT),
@@ -414,6 +415,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	submitMoveToStage(): void {
 		this.refreshApplicant.emit({});
+		this.isLoading = false;
 	}
 
 	updateCheckListItem(response: ChecklistResponse): Observable<any> {
