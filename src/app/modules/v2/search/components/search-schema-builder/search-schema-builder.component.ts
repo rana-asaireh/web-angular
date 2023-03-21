@@ -254,12 +254,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 
-	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = ''): any {
+	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
 		const loadData = {
 			orgStructure: () => {
 				const param = { name, page: 1 };
 				if (filterInput.schemaConfig?.scrollToEndEnabled) {
-					param.page = filterInput.schemaConfig?.currentPage || 1;
+					param.page =
+						filterInput.schemaConfig?.currentPage && loadMoreContent
+							? filterInput.schemaConfig?.currentPage + 1
+							: 1;
 				}
 				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
 					const filterOptions = filterInput.options;
@@ -270,8 +273,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							option: orgStructure.name,
 						};
 					});
-					if (data.hasNextPage && filterInput?.schemaConfig?.scrollToEndEnabled) {
-						filterInput.schemaConfig.currentPage = data.nextPage;
+					if (filterInput?.schemaConfig?.scrollToEndEnabled) {
+						filterInput.schemaConfig.currentPage = param.page;
+						filterInput.schemaConfig.isLastPage = !!data.nextPage;
+					}
+					if (filterInput?.schemaConfig?.scrollToEndEnabled && loadMoreContent) {
 						if (filterOptions?.length) {
 							filterInput.options.push(...filterOptions);
 						}
@@ -377,7 +383,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	dropdownScrolledToEnd(filterInput: DynamicInput): void {
-		this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
+		this.loadingUnElasticData('', filterInput, filterInput?.dataSource, true);
 	}
 
 	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {
