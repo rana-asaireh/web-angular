@@ -209,6 +209,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				};
 		  }
 		| undefined;
+	salaryScaleUnits: string[] = [];
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -333,18 +334,27 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getOfferLetters(name = ''): void {
-		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
-			const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
-			this.offerLettersList = data.docs;
-			this.offerLettersInput.options = dropDownList;
+		this.applicationDetailService
+			.getOfferLetters({ name, salary_scale_units: this.salaryScaleUnits })
+			.subscribe((data: any) => {
+				const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
+				this.offerLettersList = data.docs;
+				this.offerLettersInput = {
+					...this.offerLettersInput,
+					options: dropDownList,
+					config: {
+						...this.offerLettersInput.config,
+						isReadOnly: dropDownList.length === 1 && !name,
+					},
+				};
 
-			// preselect first offer
-			if (data.docs && data.docs[0]) {
-				this.selectedOfferId = data.docs[0]._id;
-				this.offerLetters.patchValue(data.docs[0]._id);
-				this.offerLetterChanged({ id: this.selectedOfferId });
-			}
-		});
+				// preselect first offer
+				if (data.docs && data.docs[0]) {
+					this.selectedOfferId = data.docs[0]._id;
+					this.offerLetters.patchValue(data.docs[0]._id);
+					this.offerLetterChanged({ id: this.selectedOfferId });
+				}
+			});
 	}
 
 	getRoutingDocs(name = ''): void {
@@ -884,6 +894,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (this.formGroup.value.salaryToBeOffer) {
 			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		}
+
+		this.salaryScaleUnits = this.formGroup.value.salaryScaleLevels
+			.map((item: any) => {
+				return item.name;
+			})
+			.filter((item: string | null) => !!item);
+		this.getOfferLetters();
 	}
 
 	generatedCurrencyChanged($event: any): void {
@@ -968,9 +985,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				document: this.currentOfferLetter?.document,
 				offer_letter: this.formGroup.value.offerLetters,
 				routing_doc: this.formGroup.value.routingDocs,
-				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
-					return item.name;
-				}),
+				salary_scale_units: this.salaryScaleUnits,
 				offer_letter_content: this.offerEditorContent,
 				routing_doc_content: this.routingDocEditorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
