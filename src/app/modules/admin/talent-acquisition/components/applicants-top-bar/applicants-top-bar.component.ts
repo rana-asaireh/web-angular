@@ -108,14 +108,13 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		});
 	}
 	sortParams(params: ParamMap): void {
-		const sort = params.get('sort') || '';
-		const sort_params = sort.split(':');
+		const sort_params = (params.get('sort') || '').split(':');
 		const sortBy = sort_params[0] ? sort_params[0] : '';
 
 		this.sortApplicantsByList.answer = [sortBy];
 		this.sortBy = sortBy;
 		this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
-		if (sortBy !== '') {
+		if (sortBy) {
 			const sortType = sort_params[1] ? sort_params[1] : this.sortType;
 			this.sortTypeInput.answer = [sortType];
 			this.sortType = sortType;
