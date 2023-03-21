@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import {
 	ActivatedRoute,
 	NavigationEnd,
@@ -52,6 +52,16 @@ export class AgencyApplicationsListV2Component implements OnInit {
 		this.loadWebsiteSettings();
 	}
 
+	//to detect URL changes when pressing on back button either from browser or button
+	@HostListener('window:popstate', ['$event'])
+	onPopState() {
+		this.router.events.subscribe(event => {
+			if (event instanceof NavigationEnd) {
+				this.getParams(event.url);
+			}
+		});
+	}
+
 	getParams(url: string): void {
 		const tree: UrlTree = this.router.parseUrl(url);
 		const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
@@ -73,11 +83,6 @@ export class AgencyApplicationsListV2Component implements OnInit {
 
 	goBack(): void {
 		this.location.back();
-		this.router.events.subscribe(event => {
-			if (event instanceof NavigationEnd) {
-				this.getParams(event.url);
-			}
-		});
 	}
 
 	redirectToJobDetails(): void {
