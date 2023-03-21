@@ -1581,7 +1581,7 @@
         "agency_candidates" : "المرشحون من الوكالة",
         "delete": "حذف",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
-        "accept" : "Accept",
-        "reject": "Reject"
+        "accept_candidate" : "قبول",
+        "reject_candidate": "رفض"
 }
 }

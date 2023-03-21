@@ -1623,6 +1623,6 @@
     "agency_candidates" : "Agency Candidates",
     "delete": "Delete",
     "convert_candidate": "Convert Candidate To Application",
-    "accept" : "Accept",
-    "reject": "Reject"
+    "accept_candidate" : "Accept",
+    "reject_candidate": "Reject"
 }}
