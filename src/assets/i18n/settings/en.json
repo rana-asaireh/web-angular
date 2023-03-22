@@ -720,7 +720,11 @@
         "careerFairEvent_create": "Career Fair Events - Create",
         "careerFairEvent_update": "Career Fair Events - Update",
         "careerFairEvent_delete": "Career Fair Events - Delete",
-        "careerFairEvent_details": "Career Fair Events - Details"
+        "careerFairEvent_details": "Career Fair Events - Details",
+        "contractPeriod":"Contract period",
+        "contractPeriod_create":"Contract period - Create",
+        "contractPeriod_update":"Contract period - Update",
+        "contractPeriod_delete":"Contract period - Delete"
     },
     "evaluation_form": {
         "skip" : "Skip",

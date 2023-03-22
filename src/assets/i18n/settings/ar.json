@@ -707,7 +707,11 @@
         "careerFairEvent_create": "انشاء معرض الوظائف",
         "careerFairEvent_update": "تعديل معرض الوظائف",
         "careerFairEvent_delete": "حذف معرض الوظائف",
-        "careerFairEvent_details": "تفاصيل معرض الوظائف"
+        "careerFairEvent_details": "تفاصيل معرض الوظائف",
+        "contractPeriod":"مدة العقد",
+        "contractPeriod_create":"انشاء مدة العقد",
+        "contractPeriod_update":"تعديل مدة العقد",
+        "contractPeriod_delete":"حذف مدة العقد"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
