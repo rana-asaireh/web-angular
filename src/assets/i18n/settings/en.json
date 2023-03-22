@@ -130,7 +130,7 @@
         "roles.role_name": "Role Name",
         "roles.created_success_message": "Role created successfully",
         "roles.edited_success_message": "Role edited successfully",
-        "status": "status",
+        "user_status": "Status",
         "status.active": "Active",
         "status.deleted": "Deleted",
         "status.all": "All",
