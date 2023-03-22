@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
 	ActivatedRoute,
 	NavigationEnd,
@@ -15,13 +15,14 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-agency-applications-list-v2',
 	templateUrl: './agency-applications-list-v2.component.html',
 	styleUrls: ['./agency-applications-list-v2.component.scss'],
 })
-export class AgencyApplicationsListV2Component implements OnInit {
+export class AgencyApplicationsListV2Component implements OnInit, OnDestroy {
 	jobInfo: { jobId: string; jobTitle: string } | undefined;
 	agencyCandidateProtectedWorkFlow = false;
 	activeComponent = 'applications';
@@ -37,6 +38,7 @@ export class AgencyApplicationsListV2Component implements OnInit {
 	];
 	websiteSettings!: WebsiteSettings;
 	activeId!: string;
+	routerEvent!: Subscription;
 	constructor(
 		private location: Location,
 		public agencyService: AgencyService,
@@ -49,17 +51,12 @@ export class AgencyApplicationsListV2Component implements OnInit {
 
 	ngOnInit(): void {
 		this.getParams(this.router.url);
-		this.loadWebsiteSettings();
-	}
-
-	//to detect URL changes when pressing on back button either from browser or button
-	@HostListener('window:popstate', ['$event'])
-	onPopState() {
-		this.router.events.subscribe(event => {
+		this.routerEvent = this.router.events.subscribe(event => {
 			if (event instanceof NavigationEnd) {
 				this.getParams(event.url);
 			}
 		});
+		this.loadWebsiteSettings();
 	}
 
 	getParams(url: string): void {
@@ -67,7 +64,6 @@ export class AgencyApplicationsListV2Component implements OnInit {
 		const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
 		const segments: UrlSegment[] = segmentsGroup.segments;
 		const lastSegment = segments.slice(-1)[0];
-
 		this.activeId = lastSegment.path;
 		if (lastSegment?.parameters.jobId && lastSegment?.parameters?.jobTitle) {
 			this.jobInfo = { jobId: lastSegment?.parameters.jobId, jobTitle: lastSegment.parameters.jobTitle };
@@ -87,5 +83,9 @@ export class AgencyApplicationsListV2Component implements OnInit {
 
 	redirectToJobDetails(): void {
 		this.router.navigate(['agency/job-details/' + this.jobInfo?.jobId]);
+	}
+
+	ngOnDestroy(): void {
+		this.routerEvent.unsubscribe();
 	}
 }
