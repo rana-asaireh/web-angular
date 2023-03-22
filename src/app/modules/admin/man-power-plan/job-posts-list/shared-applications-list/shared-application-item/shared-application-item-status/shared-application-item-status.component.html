@@ -64,7 +64,7 @@
 		target="blank"
 	>
 		{{
-			application.job_post.translations[currentUserLanguage]?.title || application.job_post.basic_details.title
+			application?.job_post?.translations?.[currentUserLanguage]?.title || application.job_post.basic_details.title
 				| translate
 		}}
 	</a>
