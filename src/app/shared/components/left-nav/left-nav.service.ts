@@ -141,7 +141,7 @@ export class LeftNavService {
 				hasPermission: true,
 				children: [
 					{
-						title: 'settings.admin.users.user_roles_title',
+						title: 'settings.admin.users.user_roles',
 						link: '/admin/roles',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 					},

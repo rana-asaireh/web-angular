@@ -101,7 +101,7 @@
         "users.create_label": "إنشاء علامة المستخدمين ",
         "users.create_button": "إنشاء زر المستخدمين",
         "users.last_active_on": "آخر نشاط في",
-        "users.user_roles_title": "أدوار المستخدمين",
+        "users.user_roles": "أدوار المستخدمين",
         "users.org_structures_title": "لقب الهيكل التنظيمي ",
         "users.delete_user_label": "حذف المستخدم",
         "users.delete_user_text": "هل أنت متأكد أنك تريد حذف {{user}}؟",

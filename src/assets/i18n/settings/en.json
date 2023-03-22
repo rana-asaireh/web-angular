@@ -109,7 +109,7 @@
         "users.create_label": "Create Users",
         "users.create_button": "create now",
         "users.last_active_on": "Last active on",
-        "users.user_roles_title": "User roles",
+        "users.user_roles": "User Roles",
         "users.org_structures_title": "Organization Structures",
         "users.delete_user_label": "delete user",
         "users.delete_user_text": "are you sure you want to delete {{user}} ?",
