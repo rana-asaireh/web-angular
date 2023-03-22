@@ -120,6 +120,7 @@ export class AdvancedSearchComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
+		console.log(this.showMyJobsPermission);
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
@@ -148,9 +149,10 @@ export class AdvancedSearchComponent implements OnInit {
 		this.formGroup.addControl(this.orgStructure.key, this.inputsGenerator.generateFormControl(this.orgStructure));
 		if (this.byUser.config) {
 			this.byUser.config.isReadOnly =
-				(this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) || this.showMyJobsPermission) &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
 				!this.currentUserService.isSuperAdmin() &&
-				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL);
+				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) &&
+				!this.showMyJobsPermission;
 		}
 	}
 
@@ -170,13 +172,12 @@ export class AdvancedSearchComponent implements OnInit {
 
 	loadAdmins($event: any = ''): void {
 		if (
-			(this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) || this.showMyJobsPermission) &&
-			!this.currentUserService.isSuperAdmin()
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.showMyJobsPermission
 		) {
 			const currentUser = this.currentUserService.getUserData().user;
-			if (!this.showMyJobsPermission) {
-				this.formGroup.get('by_user')?.setValue(currentUser._id);
-			}
+			this.formGroup.get('by_user')?.setValue(currentUser._id);
 			this.byUser.options = populateDropDownItems([currentUser]);
 			this.onSubmit();
 		} else {
