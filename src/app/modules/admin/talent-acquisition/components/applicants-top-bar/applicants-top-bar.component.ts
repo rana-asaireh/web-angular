@@ -103,21 +103,18 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.initRoles();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.sortParams(params);
+			this.splitAndSortApplicantsParams(params);
 			this.initCriteriasFormList();
 		});
 	}
-	sortParams(params: ParamMap): void {
+	splitAndSortApplicantsParams(params: ParamMap): void {
 		const sort_params = (params.get('sort') || '').split(':');
-		const sortBy = sort_params[0] ? sort_params[0] : '';
-
-		this.sortApplicantsByList.answer = [sortBy];
-		this.sortBy = sortBy;
+		this.sortBy = sort_params[0] ? sort_params[0] : '';
+		this.sortApplicantsByList.answer = [this.sortBy];
 		this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
-		if (sortBy) {
-			const sortType = sort_params[1] ? sort_params[1] : this.sortType;
-			this.sortTypeInput.answer = [sortType];
-			this.sortType = sortType;
+		if (this.sortBy) {
+			this.sortType = sort_params[1] ? sort_params[1] : this.sortType;
+			this.sortTypeInput.answer = [this.sortType];
 			this.formGroup.patchValue({ sort_type: this.sortType });
 		}
 	}
