@@ -86,6 +86,6 @@ export class AgencyApplicationsListV2Component implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.routerEvent.unsubscribe();
+		this.routerEvent?.unsubscribe();
 	}
 }
