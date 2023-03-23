@@ -1318,6 +1318,7 @@
             "single_field_added_successfully": "تم تحديث الحقل بنجاح",
             "multiple": "متعدد",
             "are_you_sure_you_want_to_delete": "هل انت متأكد انك تريد حذف {{label}} ؟",
+            "are_you_sure_you_want_to_delete_this": "هل أنت متأكد أنك تريد الحذف؟",
             "are_you_sure_you_want_to_delete_this_field": "هل أنت متأكد انك تريد حذف هذا الحقل؟",
             "registration_form_settings": "اعدادات نموذج التسجيل",
             "cant_add_city_university_without_country": "لا يمكن اضافة مدينة أو جامعة بدون دولة",
