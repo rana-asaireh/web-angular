@@ -13,7 +13,14 @@
 	-webkit-font-smoothing: antialiased;
 	max-width: 100%;
 }
-
+.stage {
+	border-left: 0px;
+	border-right: 2px;
+}
+.stage-head {
+	margin-left: -1px !important;
+	transform: skewX(30deg) !important;
+}
 [class^="icomoon-"],
 [class*=" icomoon-"] {
 	/* use !important to prevent issues with browser extensions that change fonts */
