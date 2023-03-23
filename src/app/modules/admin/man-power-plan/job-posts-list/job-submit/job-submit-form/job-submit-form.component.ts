@@ -113,6 +113,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	filterByOrg = false;
 	hideSalaryScale = false;
 	otherId = '';
+	citizenResidencyStatusId = '';
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -2641,6 +2642,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			)
 			.subscribe(response => {
 				this.visaInfo = { visaList: response, term: term || '' };
+				response.docs.forEach(visaStatus => {
+					if (['Citizen', 'مواطن'].includes(visaStatus.job_post)) {
+						this.citizenResidencyStatusId = visaStatus._id;
+					}
+				});
+				if (
+					this.websiteSettings?.default_values?.job_post_nationality?._id ===
+						this.websiteSettings?.default_values?.job_post_country_of_residence?._id &&
+					!this.websiteSettings?.default_values?.job_post_visa_status?._id &&
+					this.citizenResidencyStatusId
+				) {
+					this.form.get('visaStatus')?.patchValue(this.citizenResidencyStatusId);
+				}
+
 				this.populateDropdownValues(response, 'visaStatus', keepOldValues);
 			});
 	}
@@ -2895,6 +2910,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (typeof field.dropdownChanged === 'function') {
 			field.dropdownChanged(event);
+		}
+		if (field.key === 'country' || field.key === 'nationalities') {
+			const formData = this.form.getRawValue();
+			if (
+				formData.nationalities.length === 1 &&
+				formData.country === formData.nationalities[0] &&
+				((field.key === 'country' && event.id !== this.otherId) ||
+					(field.key === 'nationalities' && event.id[0] !== this.otherId))
+			) {
+				this.form.get('visaStatus')?.patchValue(this.citizenResidencyStatusId);
+			} else {
+				if (formData.visaStatus === this.citizenResidencyStatusId) {
+					this.form.get('visaStatus')?.reset();
+				}
+			}
 		}
 	}
 
