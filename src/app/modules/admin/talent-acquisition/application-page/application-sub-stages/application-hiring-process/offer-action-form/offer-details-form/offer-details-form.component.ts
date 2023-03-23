@@ -353,6 +353,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.selectedOfferId = data.docs[0]._id;
 					this.offerLetters.patchValue(data.docs[0]._id);
 					this.offerLetterChanged({ id: this.selectedOfferId });
+				} else {
+					this.selectedOfferId = '';
+					this.offerLetters.reset();
+					this.offerLetterChanged({ id: this.selectedOfferId });
 				}
 			});
 	}

@@ -66,13 +66,19 @@ export class SalaryRangeService {
 		formGroup: FormGroup;
 		index: number;
 	}): Dropdown<{}>[] {
-		if (levels[index + 1]) {
-			if (formGroup.controls[this.getLevelControlName(levels[index])]?.value && levelSchemas[index + 1].config) {
-				(levelSchemas[index + 1].config || {}).isReadOnly = false;
-			} else if (levelSchemas[index + 1].config) {
-				(levelSchemas[index + 1].config || {}).isReadOnly = true;
+		for (let i = index; i < levels.length; i++) {
+			if (!formGroup.controls[this.getLevelControlName(levels[i])]?.value) {
+				formGroup.controls[this.getLevelControlName(levels[i + 1])]?.reset();
 			}
+			levelSchemas[i + 1] = {
+				...levelSchemas[i + 1],
+				config: {
+					...levelSchemas[i + 1].config,
+					isReadOnly: !formGroup.controls[this.getLevelControlName(levels[i])]?.value,
+				},
+			};
 		}
+
 		return levelSchemas;
 	}
 
