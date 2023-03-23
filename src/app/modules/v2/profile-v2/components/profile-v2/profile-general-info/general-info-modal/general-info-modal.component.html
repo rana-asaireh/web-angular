@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap row-gap-2">
+		<div class="d-flex flex-wrap row-gap-2 mx-n2">
 			<hyr-dynamic-input-painter
 				class="col-12 col-lg-6 px-1"
 				[inputData]="profile_picture"
@@ -13,7 +13,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<h5 class="mt-3 mb-4">{{ 'job_seeker.contact_information' | translate }}</h5>
-		<div class="d-flex flex-wrap no-wrap mx-n3 row-gap-3 border-bottom pb-4">
+		<div class="d-flex flex-wrap no-wrap mx-n3 row-gap-3">
 			<hyr-dynamic-input-painter
 				class="col-12 col-lg-6"
 				[inputData]="first_name"
@@ -47,7 +47,7 @@
 		</div>
 		<!-- TODO:: implement social media form  -->
 		<!-- <hyr-social-media-form [formGroup]="formGroup"></hyr-social-media-form> -->
-		<h5 class="mt-3 mb-4 text-capitalize">{{ 'job_seeker.address' | translate }}</h5>
+		<h5 class="mt-3 mb-4 text-capitalize pt-4 border-top">{{ 'job_seeker.address' | translate }}</h5>
 		<div class="d-flex flex-wrap mb-4 mx-n3 row-gap-2">
 			<hyr-dynamic-input-painter
 				class="col-12 col-lg-6"
