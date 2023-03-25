@@ -41,6 +41,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						relativeTo: this.activatedRoute,
 						queryParams: { ['isSessionInterrupted']: true },
 					});
+					window.location = window.location;
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {

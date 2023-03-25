@@ -58,6 +58,7 @@ export class AuthInterceptor implements HttpInterceptor {
 		if (this.currentUserService) {
 			this.currentUserService.removeUserData();
 			this.router?.navigateByUrl('/auth');
+			window.location = window.location;
 		}
 		return throwError(err);
 	}
