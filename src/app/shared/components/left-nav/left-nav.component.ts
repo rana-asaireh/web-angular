@@ -89,7 +89,9 @@ export class LeftNavComponent implements OnInit {
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
 		return leftNav.find((section: LeftNavItem) => {
-			if (section.link && currentRout.includes(section?.link)) {
+			if (section.link && section?.link.includes('agency') && currentRout.includes('/agency')) {
+				return true;
+			} else if (section.link && currentRout.includes(section?.link)) {
 				return true;
 			} else if (section.children && section.children.length) {
 				return !!this.getSelectedChild(section, currentRout);
