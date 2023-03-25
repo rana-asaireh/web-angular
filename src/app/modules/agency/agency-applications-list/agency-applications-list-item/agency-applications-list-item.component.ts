@@ -30,7 +30,7 @@ export class AgencyApplicationsListItemComponent implements OnInit {
 
 	moveToApplication(): void {
 		if (this.isSharedApplication && this.isInOnboardingStage) {
-			this.router.navigateByUrl('/agency/application-details/admin/agency/list/' + this.applicant._id);
+			this.router.navigateByUrl('/agency/application-details/' + this.applicant._id);
 		}
 	}
 }
