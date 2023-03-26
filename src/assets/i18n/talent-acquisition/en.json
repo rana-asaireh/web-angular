@@ -611,6 +611,7 @@
         "offer_accept": "Offer has been accepted",
         "offer_reject": "Offer has been rejected",
         "view_more": "View More",
-        "profile_shared":"profile shared"
+        "profile_shared":"profile shared",
+        "following_interviewers_are_unavailable": "The following interviewers are unavailable"
     }
 }

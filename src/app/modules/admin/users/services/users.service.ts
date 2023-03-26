@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterStatusOptions, Role, User } from '@shared/models/user.model';
+import { FilterStatusOptions, Role, User, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -77,5 +77,9 @@ export class UsersService {
 		data: { access_token?: string; refresh_token?: string },
 	): Observable<void> {
 		return this.http.put<void>(apiPaths.admin.users.updateMicrosoftAuth.replace('{action}', action), data);
+	}
+
+	getSchedule(body: UserSchedule): Observable<UserScheduleStatus[]> {
+		return this.http.post<UserScheduleStatus[]>(apiPaths.admin.users.getSchedule, body);
 	}
 }

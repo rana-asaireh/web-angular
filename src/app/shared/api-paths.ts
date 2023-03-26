@@ -44,6 +44,7 @@ export const apiPaths = {
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
+			getSchedule: `${environment.apiPath}/users/schedule`,
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
