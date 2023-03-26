@@ -336,7 +336,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	getOfferLetters(name = ''): void {
 		this.applicationDetailService
 			.getOfferLetters({ name, salary_scale_units: this.salaryScaleUnits })
-			.subscribe((data: any) => {
+			.subscribe(data => {
 				const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
 				this.offerLettersList = data.docs;
 				this.offerLettersInput = {
@@ -344,6 +344,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					options: dropDownList,
 					config: {
 						...this.offerLettersInput.config,
+						// if the list that back depending just on the scale units flag and it is one item it will be selected and disabled
 						isReadOnly: dropDownList.length === 1 && !name,
 					},
 				};
@@ -900,7 +901,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 
 		this.salaryScaleUnits = this.formGroup.value.salaryScaleLevels
-			.map((item: any) => {
+			.map((item: { name: string }) => {
 				return item.name;
 			})
 			.filter((item: string | null) => !!item);

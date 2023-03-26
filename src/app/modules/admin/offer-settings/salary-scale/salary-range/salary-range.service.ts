@@ -95,8 +95,7 @@ export class SalaryRangeService {
 	}): { [key in string]: string } {
 		const formData = {};
 		levels.forEach((level, index) => {
-			const levelUnitId = selectedUnits?.find(unit => unit.level === level._id)?._id;
-			formData[this.getLevelControlName(level)] = levelUnitId;
+			formData[this.getLevelControlName(level)] = selectedUnits?.find(unit => unit.level === level._id)?._id;
 			if (
 				formData[this.getLevelControlName(level)] &&
 				levels[index + 1] &&
