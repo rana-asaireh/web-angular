@@ -253,7 +253,6 @@ export class StageFormComponent implements OnInit {
 				};
 			}),
 		);
-		console.log(this.associatedAction);
 	}
 
 	translateField(item: StageAction): string {

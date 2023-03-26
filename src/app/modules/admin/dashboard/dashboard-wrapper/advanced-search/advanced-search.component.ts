@@ -120,7 +120,6 @@ export class AdvancedSearchComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
-		console.log(this.showMyJobsPermission);
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
