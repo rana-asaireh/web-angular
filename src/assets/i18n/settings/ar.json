@@ -693,6 +693,7 @@
         "exportableFields_list": "قائمة الحقول قابلة للتصدير",
         "exportableFields_create": "انشاء الحقول قابلة للتصدير",
         "exportableFields_update": "تحديث الحقول قابلة للتصدير",
+        "jobApplication_share_with_agency":"طلبات التوظيف - شارك مع الوكالة",
         "contractType": "نوع العقود",
         "contractType_create": "انشاء نوع العقود",
         "contractType_update": "تحديث نوع العقود",
