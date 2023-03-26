@@ -18,7 +18,7 @@
 	border-right: 2px;
 }
 .stage-head {
-	margin-left: -1px !important;
+	margin-left: -2px !important;
 	transform: skewX(30deg) !important;
 }
 [class^="icomoon-"],
