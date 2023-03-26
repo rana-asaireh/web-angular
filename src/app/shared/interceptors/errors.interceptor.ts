@@ -37,17 +37,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
 				// to handle when user session is interrupted
-				if (error?.error?.message === 'session_interrupted') {
+				if (error?.error?.message === 'session_interrupted' || error?.error?.message === 'Invalid token') {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.router.navigate(['auth'], {
 						relativeTo: this.activatedRoute,
 						queryParams: { ['isSessionInterrupted']: true },
 					});
-					this.modalService.dismissAll();
-				}
-				if (error?.error?.message === 'Invalid token') {
-					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
-					this.router.navigate(['auth']);
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
