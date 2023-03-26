@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "hiring_manager_suggesting_job" : "Enable hiring manager suggested jobs workflow",
         "ability_to_show_is_ex_employee": "Hide is ex employee question",
         "languages": "Languages",
         "language_name": "Language name",

@@ -59,7 +59,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { ALL_OPTIONS_ID } from '@shared/constants/general';
+import { ALL_OPTIONS_ID, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -96,6 +96,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
+	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -113,6 +114,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	filterByOrg = false;
 	hideSalaryScale = false;
 	otherId = '';
+	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',

@@ -45,6 +45,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	canSuggest = false;
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -79,12 +80,12 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.loadPosts();
 		});
 		this.getWebsiteSettings();
-		this.initRoles();
 	}
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
+			this.initRoles();
 		});
 	}
 
@@ -129,6 +130,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canSuggest =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin();
 	}
 
@@ -215,6 +220,12 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	addBudgetedVacancies(): void {
 		this.router.navigate(['admin/man-power-plan/add-vacancy']);
+	}
+
+	suggestJob(): void {
+		this.router.navigate(['admin/man-power-plan/suggest-vacancy'], {
+			queryParams: { suggestedJob: true },
+		});
 	}
 
 	openJobPostSubmit(id: string, requestJob: boolean = false): void {

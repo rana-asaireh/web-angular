@@ -22,7 +22,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_SUGGESTION_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -37,6 +37,7 @@ export class JobSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
+	suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	requestJob = false;
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -59,6 +60,7 @@ export class JobSubmitComponent implements OnInit {
 	hideSaveButton = false;
 	isPublish = false;
 	jobPost!: JobPostGETModel;
+	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 
 	// This will store the number of in progress uploads (for extra fields)
 	inProgressFileUploads = 0;
@@ -85,6 +87,13 @@ export class JobSubmitComponent implements OnInit {
 	ngOnInit(): void {
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
+		this.suggestedJob =
+			this.activatedRoute?.snapshot?.url[0]?.path === 'suggest-vacancy'
+				? this.activatedRoute?.snapshot?.queryParams?.convertJob === 'true'
+					? JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
+					: JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				: JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
+
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -230,12 +239,26 @@ export class JobSubmitComponent implements OnInit {
 							this.openConfirmationModal('man_power_plan.publish_job_post_confirmation').subscribe(() => {
 								this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 							});
+						} else if (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
+							formData.id = this.id;
+							!this.isFullDetails
+								? this.createWithBasicDetails(formData, levelsApprovers, hiringManagers)
+								: (this.fillExtraFieldsValuesFromForm(),
+								  this.createWithFullDetails(
+										formData,
+										levelsApprovers,
+										hiringManagers,
+										this.jobExtraFields,
+								  ));
 						} else {
 							this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 						}
 					} else {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
+				}
+				if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
+					this.createSuggestedJob(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 				} else {
 					if (this.isFullDetails) {
 						this.fillExtraFieldsValuesFromForm();
@@ -246,6 +269,39 @@ export class JobSubmitComponent implements OnInit {
 				}
 			}
 		}
+	}
+
+	createSuggestedJob(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
+	): void {
+		let jobCreation = 'suggestJobWithFullDetails';
+		let jobExtraFieldsData = jobExtraFields;
+		!this.isFullDetails
+			? ((jobExtraFieldsData = []), (jobCreation = 'suggestJobWithBasicDetails'))
+			: (formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1));
+		const data = this.jobPostSubmitService.fromFormModelToAPIModel(
+			formData,
+			levelsApprovers,
+			hiringManagers,
+			jobExtraFieldsData,
+			!!!this.isFullDetails,
+		) as JobPost;
+		this.loading = true;
+		this.jobPostListService[jobCreation](data).subscribe(
+			() => {
+				this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.doExtraActions().then(() => {});
+			},
+			() => {
+				this.loading = false;
+			},
+		);
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {

@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "hiring_manager_suggesting_job" : "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
         "ability_to_show_is_ex_employee" : "اخفاء سؤال هل أنت موظف سابق",
         "languages": "اللغات",
         "language_name": "اسم اللغة",

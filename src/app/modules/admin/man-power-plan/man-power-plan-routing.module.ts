@@ -14,6 +14,7 @@ import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/compon
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
 import { ScheduledInterviewsV2Component } from '@v2/jobs-v2/interviews/components/scheduled-interviews-v2/scheduled-interviews-v2.component';
 import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
+import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.guard';
 
 const routes: Routes = [
 	{
@@ -32,6 +33,7 @@ const routes: Routes = [
 		],
 	},
 	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
+	{ path: 'suggest-vacancy', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
 	{ path: 'details', component: JobPostDetailsPageComponent },
 	{ path: 'job-details/:id', component: JobDetailsComponent },

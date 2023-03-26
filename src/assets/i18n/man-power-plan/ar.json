@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "suggest_job" : "اقترح وظيفة",
+        "convert_suggested_job" : "تحويل الى وظيفة منشأة",
         "update": "تحديث",
         "nominee_updated": "تم تحديث المرشح",
         "wrong_template": "هذا القالب غير مقبول، الرجاء تحميل قالب اخر من القوالب المتاحة للوظائف ثم استخدمها",

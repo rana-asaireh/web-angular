@@ -182,6 +182,14 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.updateBasicDetails.replace('{job_post_id}', id)}`, data);
 	}
 
+	suggestJobWithBasicDetails(data: JobPost): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.suggestJobWithBasicDetails}`, data);
+	}
+
+	suggestJobWithFullDetails(data: JobPost): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.suggestJobWithFullDetails}`, data);
+	}
+
 	assignRecruiter(id: string, data: []): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
 	}

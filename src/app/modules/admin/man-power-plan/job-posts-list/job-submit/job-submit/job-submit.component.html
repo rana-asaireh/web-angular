@@ -15,6 +15,7 @@
 	[form]="form"
 	[isCopy]="isCopy"
 	[jobPostId]="id"
+	[suggestedJob]="suggestedJob"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
 	[isFullDetails]="isFullDetails"
@@ -49,7 +50,7 @@
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
-		*ngIf="!isCopy && !hideSaveButton"
+		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 		type="button"
 		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="checkForCommentAndSubmitJobForm()"
@@ -70,6 +71,18 @@
 		label="man_power_plan.copy_job_button"
 		icon="content_copy"
 		(clicked)="submitJobForm()"
+		[disabled]="loading"
+	></hyr-button>
+	<hyr-button
+		*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
+		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
+		[label]="
+			suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
+				? 'man_power_plan.suggest_job'
+				: 'man_power_plan.convert_suggested_job'
+		"
+		(clicked)="submitJobForm()"
+		icon="add"
 		[disabled]="loading"
 	></hyr-button>
 </div>

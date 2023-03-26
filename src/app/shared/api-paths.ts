@@ -523,6 +523,8 @@ export const apiPaths = {
 			exportApplications: `${environment.apiPath}/job-post/export`,
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
+			suggestJobWithFullDetails: `${environment.apiPath}/job-post/suggest-full-details`,
+			suggestJobWithBasicDetails: `${environment.apiPath}/job-post/suggest-basic-details`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths

@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "suggest_job" : "Suggest job",
+        "convert_suggested_job" : "Convert to created job",
         "update": "Update",
         "nominee_updated": "Nominee updated",
         "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
