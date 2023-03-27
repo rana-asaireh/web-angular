@@ -206,7 +206,10 @@
 				</div>
 			</div>
 			<div class="row px-3" *ngIf="isFullDetails">
-				<div class="col-12 mt-2" *ngIf="salaryScaleLevels.length && suggestedJob === 1">
+				<div
+					class="col-12 mt-2"
+					*ngIf="salaryScaleLevels.length && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+				>
 					<div
 						[ngClass]="{ 'bg-body px-3': !selectedOrgStructure, 'px-0': selectedOrgStructure }"
 						class="py-3"
