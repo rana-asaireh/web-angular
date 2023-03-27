@@ -53,7 +53,9 @@ export class RolesSubmitFormComponent implements OnInit {
 		});
 		if (this.roleId) {
 			this.rolesService.get({ id: this.roleId }).subscribe((role: any) => {
-				this.formGroup.controls.name.patchValue(role.name);
+				this.formGroup.controls.name.patchValue(
+					role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || role.name,
+				);
 				this.permissionsList = role.permissions;
 				if (role.fixed && this.name.config) {
 					this.name.config.isReadOnly = true;
