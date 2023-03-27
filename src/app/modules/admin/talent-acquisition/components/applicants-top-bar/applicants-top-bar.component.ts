@@ -241,8 +241,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	sortApplicantsBy($event: any): void {
 		this.sortBy = $event.event.id;
-		this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
-		this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		if (this.sortBy) {
+			this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
+			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		}
 	}
 
 	sortTypeChanged($event: any): void {
