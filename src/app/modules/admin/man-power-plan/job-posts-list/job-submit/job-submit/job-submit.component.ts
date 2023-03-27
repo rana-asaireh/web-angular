@@ -240,7 +240,6 @@ export class JobSubmitComponent implements OnInit {
 							});
 						} else if (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
 							formData.id = this.id;
-							formData.suggested = true;
 							!this.isFullDetails
 								? this.createWithBasicDetails(formData, levelsApprovers, hiringManagers)
 								: (this.fillExtraFieldsValuesFromForm(),
@@ -256,9 +255,10 @@ export class JobSubmitComponent implements OnInit {
 					} else {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
-				} else if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
-					this.createSuggestedJob(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 				} else {
+					if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
+						formData.suggested = true;
+					}
 					if (this.isFullDetails) {
 						this.fillExtraFieldsValuesFromForm();
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
@@ -268,39 +268,6 @@ export class JobSubmitComponent implements OnInit {
 				}
 			}
 		}
-	}
-
-	createSuggestedJob(
-		formData: any,
-		levelsApprovers: UnitApprover[],
-		hiringManagers: any[],
-		jobExtraFields: JobExtraFieldInput[],
-	): void {
-		let jobCreation = 'suggestJobWithFullDetails';
-		let jobExtraFieldsData = jobExtraFields;
-		!this.isFullDetails
-			? ((jobExtraFieldsData = []), (jobCreation = 'suggestJobWithBasicDetails'))
-			: (formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1));
-		const data = this.jobPostSubmitService.fromFormModelToAPIModel(
-			formData,
-			levelsApprovers,
-			hiringManagers,
-			jobExtraFieldsData,
-			!!!this.isFullDetails,
-		) as JobPost;
-		this.loading = true;
-		this.jobPostListService[jobCreation](data).subscribe(
-			() => {
-				this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.doExtraActions().then(() => {});
-			},
-			() => {
-				this.loading = false;
-			},
-		);
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {

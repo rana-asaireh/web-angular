@@ -121,6 +121,7 @@ export class JobPostSubmitService {
 		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
 			return {
+				suggested: formData?.suggested,
 				job_code: formData.job_code,
 				job_template: formData.job_template,
 				basic_details: {
@@ -152,6 +153,7 @@ export class JobPostSubmitService {
 		}
 		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
 		return {
+			suggested: formData?.suggested,
 			job_code: formData.job_code,
 			job_template: formData.job_template,
 			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,

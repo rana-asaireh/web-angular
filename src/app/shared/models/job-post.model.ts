@@ -121,6 +121,7 @@ export interface JobPost {
 	selection_criteria?: SelectionCriteria;
 	hidden_fields?: HiddenFields;
 	job_extra_fields?: JobExtraFieldInput[];
+	suggested?: boolean;
 }
 
 export interface JobPostField {
