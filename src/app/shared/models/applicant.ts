@@ -165,6 +165,8 @@ export interface ApprovedByJobSeeker {
 	joining_date: Date;
 	pad_signature: string;
 	signature_image: string;
+	initial_pad_signature: string;
+	initial_signature_image: string;
 }
 
 export interface JobOffer {
