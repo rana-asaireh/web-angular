@@ -1220,7 +1220,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.isSuperAdmin() &&
 				!this.websiteSettings?.edit_job_on_request &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish);
+				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish) &&
+				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 		});
 	}
 
@@ -1721,7 +1722,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			!this.currentUserService.isSuperAdmin() &&
 			this.isPublish &&
 			!this.websiteSettings.edit_job_on_publish &&
-			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION
 		);
 	}
 
