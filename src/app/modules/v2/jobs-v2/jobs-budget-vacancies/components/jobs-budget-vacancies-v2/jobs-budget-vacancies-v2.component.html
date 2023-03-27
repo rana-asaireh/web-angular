@@ -21,6 +21,12 @@
 						(dropdownChanged)="orgStructureChange($event)"
 					>
 					</hyr-form-input>
+					<hyr-dynamic-input-painter
+						*ngIf="canSuggest"
+						[inputData]="jobType"
+						(dropDownChanged)="jobTypeChanged($event)"
+						class="ml-2"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">

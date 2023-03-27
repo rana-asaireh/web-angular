@@ -24,6 +24,8 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -39,7 +41,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
 	received = false;
-	params = {};
+	params: any = {};
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
 	canCreate = false;
@@ -53,6 +55,19 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
+	jobType: DynamicInput = {
+		key: 'jobType',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		answer: ['planned'],
+		label: 'job_type',
+		options: [
+			{ _id: 'planned', option: 'planned' },
+			{ _id: 'suggested', option: 'suggested' },
+		],
+		config: {
+			translationsPrefix: 'man_power_plan',
+		},
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -66,6 +81,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		public filtersV2Service: FiltersV2Service,
 		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
+		private route: ActivatedRoute,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
@@ -75,6 +91,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.loadOrganizationStructures();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
+			if (this.activatedRoute.snapshot.queryParams?.suggested) {
+				this.jobType.answer = ['suggested'];
+			}
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadPosts();
@@ -109,6 +128,19 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		}
 	}
 
+	jobTypeChanged(event: any): void {
+		const queryParams = { ...this.route.snapshot.queryParams };
+		event.event.id === 'suggested'
+			? (delete queryParams?.planned, (queryParams.suggested = true))
+			: (delete queryParams?.suggested, (queryParams.planned = true));
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams,
+			skipLocationChange: false,
+			replaceUrl: false,
+		});
+	}
+
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
@@ -133,8 +165,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.currentUserService.isSuperAdmin();
 
 		this.canSuggest =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.websiteSettings.hiring_manager_suggesting_job &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+				this.currentUserService.isSuperAdmin());
 	}
 
 	initUserOrgStructuresDropdown(): void {
@@ -164,6 +197,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			...this.activatedRoute?.snapshot?.queryParams,
 			planned: true,
 		};
+		if (this.params?.suggested) {
+			delete this.params?.planned;
+		}
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
@@ -223,9 +259,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	suggestJob(): void {
-		this.router.navigate(['admin/man-power-plan/suggest-vacancy'], {
-			queryParams: { suggestedJob: true },
-		});
+		this.router.navigate(['admin/man-power-plan/suggest-vacancy']);
 	}
 
 	openJobPostSubmit(id: string, requestJob: boolean = false): void {

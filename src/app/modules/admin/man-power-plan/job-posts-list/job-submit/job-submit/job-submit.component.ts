@@ -231,7 +231,6 @@ export class JobSubmitComponent implements OnInit {
 						}
 					}
 				});
-
 				if (this.id) {
 					this.fillExtraFieldsValuesFromForm();
 					if (!this.isCopy) {
@@ -241,6 +240,7 @@ export class JobSubmitComponent implements OnInit {
 							});
 						} else if (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
 							formData.id = this.id;
+							formData.suggested = true;
 							!this.isFullDetails
 								? this.createWithBasicDetails(formData, levelsApprovers, hiringManagers)
 								: (this.fillExtraFieldsValuesFromForm(),
@@ -256,8 +256,7 @@ export class JobSubmitComponent implements OnInit {
 					} else {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
-				}
-				if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
+				} else if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 					this.createSuggestedJob(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 				} else {
 					if (this.isFullDetails) {
@@ -376,6 +375,7 @@ export class JobSubmitComponent implements OnInit {
 						this.router.navigate(['/admin/man-power-plan'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
+								convertJob: undefined,
 								page: '1',
 								scrollTop: true,
 							},
@@ -486,6 +486,7 @@ export class JobSubmitComponent implements OnInit {
 					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
+							convertJob: undefined,
 							page: '1',
 							scrollTop: true,
 						},

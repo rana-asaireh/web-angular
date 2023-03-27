@@ -34,6 +34,7 @@ const routes: Routes = [
 	},
 	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
 	{ path: 'suggest-vacancy', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
+	{ path: 'suggest-vacancy/:id', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
 	{ path: 'details', component: JobPostDetailsPageComponent },
 	{ path: 'job-details/:id', component: JobDetailsComponent },

@@ -1,8 +1,10 @@
 {
     "man_power_plan": {
         "suggest_job" : "Suggest job",
-        "convert_suggested_job" : "Convert to created job",
+        "convert_suggested_job" : "Convert to planned job",
         "update": "Update",
+        "planned" : "Planned",
+        "suggested" : "Suggested",
         "nominee_updated": "Nominee updated",
         "wrong_template": "This is a wrong template to use, please download another from jobs templates then use it",
         "converting_to_external_note": "Expiry date must be at least 2 days more than start date to set this field",
