@@ -9,7 +9,15 @@
 				{{ 'job_seeker.no_shared_offers' | translate }}
 			</span>
 		</div>
-		<div *ngIf="activeOffer.shared_with_candidate">
+		<div
+			*ngIf="
+				activeOffer.shared_with_candidate &&
+				(activeOffer.approved_by_jobseeker?.approved !== 1 ||
+					(activeOffer.approved_by_jobseeker?.approved === 1 &&
+						(activeOffer.approved_by_jobseeker?.pad_signature ||
+							activeOffer.approved_by_jobseeker?.signature_image)))
+			"
+		>
 			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
 			<div class="mt-4">
 				<div class="d-flex flex-row p-3 mt-3 bg-body">

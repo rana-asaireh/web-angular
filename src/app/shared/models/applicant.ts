@@ -163,6 +163,8 @@ export interface ApprovedByJobSeeker {
 	approved: number;
 	shared_at: Date;
 	joining_date: Date;
+	pad_signature: string;
+	signature_image: string;
 }
 
 export interface JobOffer {
