@@ -1,6 +1,11 @@
 <div class="page-head py-2 mb-2">
 	<h2 class="fs-18 mb-0">
-		{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		<ng-container *ngIf="suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
+			{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		</ng-container>
+		<ng-container *ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
+			{{ id ? ('man_power_plan.convert_suggested_job' | translate) : ('man_power_plan.suggest_job' | translate) }}
+		</ng-container>
 	</h2>
 	<hyr-button
 		type="button"
