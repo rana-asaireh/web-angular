@@ -260,9 +260,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				this.openConfirmation(action);
 			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB) {
-			this.router.navigate([`/admin/man-power-plan/suggest-vacancy/${this.jobPost._id}`], {
-				queryParams: { convertJob: true },
-			});
+			this.router.navigate([`/admin/man-power-plan/suggest-vacancy/${this.jobPost._id}`]);
 		} else {
 			this.openConfirmation(action);
 		}

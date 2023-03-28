@@ -89,7 +89,7 @@ export class JobSubmitComponent implements OnInit {
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.suggestedJob =
 			this.activatedRoute?.snapshot?.url[0]?.path === 'suggest-vacancy'
-				? this.activatedRoute?.snapshot?.queryParams?.convertJob === 'true'
+				? this.activatedRoute?.snapshot?.params.id
 					? JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
 					: JOB_SUGGESTION_ACTION.SUGGEST_JOB
 				: JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
@@ -342,7 +342,6 @@ export class JobSubmitComponent implements OnInit {
 						this.router.navigate(['/admin/man-power-plan'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
-								convertJob: undefined,
 								page: '1',
 								scrollTop: true,
 							},
@@ -453,7 +452,6 @@ export class JobSubmitComponent implements OnInit {
 					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
 						queryParams: {
 							...this.activatedRoute.snapshot.queryParams,
-							convertJob: undefined,
 							page: '1',
 							scrollTop: true,
 						},
