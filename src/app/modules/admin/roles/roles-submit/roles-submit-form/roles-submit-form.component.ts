@@ -12,6 +12,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Role } from '@shared/models/user.model';
+
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -52,9 +54,11 @@ export class RolesSubmitFormComponent implements OnInit {
 			...this.formGroup.controls,
 		});
 		if (this.roleId) {
-			this.rolesService.get({ id: this.roleId }).subscribe((role: any) => {
+			this.rolesService.get({ id: this.roleId }).subscribe((role: Role) => {
 				this.formGroup.controls.name.patchValue(
-					role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || role.name,
+					((role.is_super || role.fixed) &&
+						role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name) ||
+						role.name,
 				);
 				this.permissionsList = role.permissions;
 				if (role.fixed && this.name.config) {

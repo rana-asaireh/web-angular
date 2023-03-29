@@ -60,6 +60,7 @@ export interface Role {
 	fixed: boolean;
 	key?: string;
 	translations: Translation;
+	is_super?: boolean;
 }
 
 export interface FilterOptions {
