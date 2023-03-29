@@ -131,7 +131,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 				{ fields_list: { [data.label]: data.label } },
 				true,
 			);
-			this.getJobSeekerFieldsList();
+			this.refreshTranslations();
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.new_custom_field_added_successfully'),
 				{
@@ -149,7 +149,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 				{ fields_list: { [data.label]: data.label } },
 				true,
 			);
-			this.getJobSeekerFieldsList();
+			this.refreshTranslations();
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),
 				{
@@ -188,6 +188,15 @@ export class JobSeekerFieldsListComponent implements OnInit {
 				});
 			})
 			.catch(() => {});
+	}
+
+	refreshTranslations(): void {
+		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
+		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
+			// set the translations after reload to trigger onTranslationChange
+			this.translateService.setTranslation(this.translateService.currentLang, res);
+			this.getJobSeekerFieldsList();
+		});
 	}
 
 	changePage(event: any): void {
