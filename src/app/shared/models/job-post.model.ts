@@ -113,6 +113,7 @@ export interface SelectionCriteria {
 }
 
 export interface JobPost {
+	id: string;
 	basic_details: BasicDetails;
 	extra_details?: ExtraDetails;
 	job_code: string;
