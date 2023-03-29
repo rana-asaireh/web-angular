@@ -101,8 +101,8 @@ export class JobDetailsComponent implements OnInit {
 		this.modal = this.dashboardService.openJobApplicationsModal('dashboard.transfer_applications');
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ internal: true });
-		this.modal.componentInstance.pageChanged.subscribe((page: number) => {
-			this.loadApplications({ page, internal: true });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			this.loadApplications({ page: event[0], internal: true });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({ page: 1, email: search, internal: true });
