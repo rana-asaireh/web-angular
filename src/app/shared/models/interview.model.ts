@@ -3,6 +3,7 @@ import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
 import { LocationGetModel } from './locations.model';
+import { Reminder } from './reminders.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -112,6 +113,7 @@ export interface InterviewGETModel {
 	stage: string;
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
+	reminder?: Reminder;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

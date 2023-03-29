@@ -1,6 +1,13 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitReminder()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitReminder()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup" class="d-flex flex-column py-1 bg-white w-100 text-left">
+			<div class="mb-4" *ngIf="!this.reminderCategory">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="action"
+					(dropDownChanged)="actionChanged($event)"
+				></hyr-dynamic-input-painter>
+			</div>
 			<div>
 				<p class="border-bottom pb-3 font-weight-bold">
 					{{ 'settings.reminders.will_start_after' | translate }}

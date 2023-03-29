@@ -62,10 +62,14 @@
 					</div>
 					<div class="header-btn">
 						<hyr-button
-							label="talent_acquisition.set_reminder"
+							[label]="
+								interview.reminder
+									? 'talent_acquisition.edit_reminder'
+									: 'talent_acquisition.set_reminder'
+							"
 							icon="ri-notification-3-line"
 							type="btn-outline-dark"
-							(clicked)="openReminderFormModal()"
+							(clicked)="openReminderFormModal(interview._id, interview.reminder)"
 							[block]="true"
 						></hyr-button>
 					</div>

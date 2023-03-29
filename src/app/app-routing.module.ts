@@ -104,7 +104,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'reminders',
-				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
+				loadChildren: () => import('./modules/v2/reminder-v2/reminder-v2.module').then(m => m.RemindersModule),
 			},
 			{
 				path: 'job-extra-fields',

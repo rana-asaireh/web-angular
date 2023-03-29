@@ -1,13 +1,14 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RemindersRoutingModule } from './reminders-routing.module';
-import { RemindersComponent } from './reminders/reminders.component';
+
 import { SharedModule } from '@shared/shared.module';
-import { ReminderSubmitFormComponent } from './reminders/reminder-submit-form/reminder-submit-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RemindersRoutingModule } from './reminders-routing.module';
+import { RemindersComponent } from './components/reminders/reminders.component';
+import { ReminderFormModalComponent } from './components/reminder-form-modal/reminder-form-modal.component';
 
 @NgModule({
-	declarations: [RemindersComponent, ReminderSubmitFormComponent],
+	declarations: [RemindersComponent, ReminderFormModalComponent],
 	imports: [CommonModule, RemindersRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class RemindersModule {}
