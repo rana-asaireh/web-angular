@@ -1,5 +1,5 @@
 <div class="pb-3">
-	<hyr-page-header-wrapper [canShowSearch]="true">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
 			<hyr-button
 				label="settings.reminders.add_new"
@@ -49,29 +49,6 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
-	<!-- <div class="p-1 col-md-6" >
-		<div class="d-flex justify-content-between align-items-center p-3 bg-white">
-			<div class="d-flex align-items-center p-1">
-				<label class="card-title text-capitalize mb-0">
-				
-				</label>
-			</div>
-			<div class="d-flex">
-				<hyr-button
-					type="btn-outline-primary"
-					icon="delete"
-					(clicked)="deleteReminder(reminder._id)"
-					*ngIf="canDelete"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					icon="edit"
-					[routerLink]="'./update/' + reminder._id"
-					*ngIf="canUpdate"
-				></hyr-button>
-			</div>
-		</div>
-	</div> -->
 	<div class="col-12">
 		<hyr-pagination
 			*ngIf="remindersList && remindersList.totalPages > 1"

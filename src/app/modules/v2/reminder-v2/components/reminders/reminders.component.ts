@@ -10,6 +10,8 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ReminderFormModalComponent } from '../reminder-form-modal/reminder-form-modal.component';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-reminders',
@@ -30,6 +32,7 @@ export class RemindersComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -101,5 +104,10 @@ export class RemindersComponent implements OnInit {
 		const modal = this.modalService.open(ReminderFormModalComponent);
 		modal.componentInstance.reminderId = reminderId;
 		modal.result.then(() => this.loadReminderData());
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filtersV2Service.resetFilters($event);
 	}
 }
