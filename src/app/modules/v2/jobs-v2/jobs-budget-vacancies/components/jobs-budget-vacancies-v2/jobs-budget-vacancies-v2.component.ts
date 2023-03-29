@@ -48,6 +48,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	canUpdate = false;
 	canDelete = false;
 	canSuggest = false;
+	canSeeVacancyDropDown = false;
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -168,6 +169,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.websiteSettings.hiring_manager_suggesting_job &&
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 				this.currentUserService.isSuperAdmin());
+
+		this.canSeeVacancyDropDown =
+			this.websiteSettings.hiring_manager_suggesting_job &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	initUserOrgStructuresDropdown(): void {

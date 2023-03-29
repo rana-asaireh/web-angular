@@ -22,7 +22,7 @@
 					>
 					</hyr-form-input>
 					<hyr-dynamic-input-painter
-						*ngIf="canSuggest"
+						*ngIf="canSuggest || canSeeVacancyDropDown"
 						[inputData]="jobType"
 						(dropDownChanged)="jobTypeChanged($event)"
 						class="ml-2"
