@@ -22,14 +22,14 @@
 						type="button"
 						classes="btn-primary mt-2 btn-sm mx-1"
 						label="job_seeker.preview_offer"
-						(clicked)="previewOffer()"
+						(clicked)="previewOffer('offer_file')"
 					></hyr-button>
 					<hyr-button
 						*ngIf="withRoutingDoc && activeOffer.routing_doc_file"
 						type="button"
 						classes="btn-primary mt-2 btn-sm mx-1"
 						label="job_seeker.preview_routing_doc"
-						(clicked)="previewRoutingDoc()"
+						(clicked)="previewOffer('routing_doc_file')"
 					></hyr-button>
 				</div>
 				<div *ngIf="canShareOfferToApprovers() || canShareOfferToCandidate()">
