@@ -141,6 +141,7 @@
         "no_of_days_open": "No. Of Days Open",
         "vacancies": "Vacancies",
         "vacancy_details": "Vacancy Details",
+        "vacancy_type" : "Vacancy Type",
         "status": "Status",
         "reset": "Reset",
         "submit": "Submit",

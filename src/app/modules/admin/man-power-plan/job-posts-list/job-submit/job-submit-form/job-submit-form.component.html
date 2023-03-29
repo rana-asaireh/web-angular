@@ -385,10 +385,7 @@
 			[canEditOnPublish]="canEditOnPublish"
 		></hyr-job-stage-list>
 	</div>
-	<div
-		class="bg-white primary-border primary-radius light-shadow mt-3"
-		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
-	>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
 				{{ 'settings.sorting_criteria.sorting_criteria' | translate }}
@@ -519,7 +516,10 @@
 			</div>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div
+		class="bg-white primary-border primary-radius light-shadow mt-3"
+		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+	>
 		<div class="page-head py-3">
 			<h2 class="fs-16 text-capitalize m-0">
 				{{ 'man_power_plan.selection_criteria' | translate }}

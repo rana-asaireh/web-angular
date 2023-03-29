@@ -60,7 +60,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		key: 'jobType',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		answer: ['planned'],
-		label: 'job_type',
+		label: 'vacancy_type',
 		options: [
 			{ _id: 'planned', option: 'planned' },
 			{ _id: 'suggested', option: 'suggested' },
