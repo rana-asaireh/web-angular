@@ -142,7 +142,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				});
 			}
 		} else {
-			if (!this.status && this.jobPost.suggested_by && !this.jobPost.created_by?.type) {
+			if (
+				!this.status &&
+				this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?.type &&
+				this.websiteSettings?.hiring_manager_suggesting_job
+			) {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
 			} else {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
