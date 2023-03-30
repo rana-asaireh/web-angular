@@ -102,7 +102,7 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ internal: true });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ page: event[0], internal: true });
+			this.loadApplications({ page: event?.[0] || 1, internal: true });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({ page: 1, email: search, internal: true });

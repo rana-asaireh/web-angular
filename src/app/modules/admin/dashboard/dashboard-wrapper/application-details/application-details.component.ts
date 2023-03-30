@@ -76,7 +76,7 @@ export class ApplicationDetailsComponent implements OnChanges {
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ stage: stage._id as string });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ stage: stage._id as string, page: event[0] });
+			this.loadApplications({ stage: stage._id as string, page: event?.[0] || 1 });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({ stage: stage._id as string, page: 1, email: search });
