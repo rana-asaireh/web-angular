@@ -33,7 +33,7 @@ export class JobPostImportModalComponent implements OnInit {
 			values: [
 				{
 					value: '',
-					label: 'none_on_import',
+					label: 'none_on_import_new',
 				},
 				{
 					value: BULK_JOB_POST_IMPORT_TYPE.REQUESTED,
@@ -41,7 +41,7 @@ export class JobPostImportModalComponent implements OnInit {
 				},
 				{
 					value: BULK_JOB_POST_IMPORT_TYPE.APPROVED,
-					label: 'approved_on_import',
+					label: 'approved_on_import_new',
 				},
 			],
 		},
