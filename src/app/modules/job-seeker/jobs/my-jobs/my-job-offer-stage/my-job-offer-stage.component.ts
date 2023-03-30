@@ -89,6 +89,7 @@ export class MyJobOfferStageComponent implements OnInit {
 	}
 
 	rejectOffer(reason: any): void {
+		this.isAcceptOfferButtonDisabled = true;
 		this.applicationDetailService
 			.offerActionForSeeker({
 				status: 0,
