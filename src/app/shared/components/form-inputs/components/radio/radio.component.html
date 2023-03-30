@@ -2,8 +2,11 @@
 	<div class="d-flex flex-wrap custom-radio-container" [ngClass]="input.config?.radioListClasses">
 		<div
 			*ngFor="let radio of input?.config?.values; index as i"
-			[ngClass]="radio.classes"
-			class="custom-control custom-radio mx-1 flex-grow-1"
+			[ngClass]="[
+				document.dir === 'ltr'
+					? 'custom-control custom-radio  mx-2 ' + radio.classes
+					: 'custom-control custom-radio ' + radio.classes
+			]"
 		>
 			<ngb-progressbar
 				height="10px"

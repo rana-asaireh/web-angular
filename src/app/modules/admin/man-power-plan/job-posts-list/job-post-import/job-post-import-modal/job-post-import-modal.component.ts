@@ -23,6 +23,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	styleUrls: ['./job-post-import-modal.component.scss'],
 })
 export class JobPostImportModalComponent implements OnInit {
+	document = document;
 	formGroup: FormGroup = new FormGroup({});
 	importType = new Radio({
 		key: 'import_type',
@@ -37,7 +38,7 @@ export class JobPostImportModalComponent implements OnInit {
 				},
 				{
 					value: BULK_JOB_POST_IMPORT_TYPE.REQUESTED,
-					label: 'requested_on_import',
+					label: 'requested_on_import_new',
 				},
 				{
 					value: BULK_JOB_POST_IMPORT_TYPE.APPROVED,
@@ -64,6 +65,7 @@ export class JobPostImportModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		console.log(this.document.dir);
 		this.setBulkJobPostsInput();
 		this.loadWebsiteSettings();
 		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkJobPosts]);

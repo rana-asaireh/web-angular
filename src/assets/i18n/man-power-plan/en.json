@@ -217,6 +217,7 @@
         "import_jobs_modal_title": "Import Job Posts",
         "download_template": "Download Bulk Jobs Template",
         "requested_on_import": "Requested on import",
+        "requested_on_import_new": "Requested on import",
         "approved_on_import": "Approved on import",
         "approved_on_import_new": "Approved on import",
         "none_on_import": "None",
