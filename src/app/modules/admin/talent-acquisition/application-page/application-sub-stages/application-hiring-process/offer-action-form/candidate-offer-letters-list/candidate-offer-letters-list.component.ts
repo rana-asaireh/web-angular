@@ -40,6 +40,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	selectedOfferId = '';
 	websiteSettings!: WebsiteSettings;
 	withRoutingDoc = false;
+	OFFER_TYPE = {
+		OFFER_LETTER: 'offer_file',
+		ROUTING_DOC: 'routing_doc_file',
+	};
 
 	constructor(
 		public modalService: NgbModal,
