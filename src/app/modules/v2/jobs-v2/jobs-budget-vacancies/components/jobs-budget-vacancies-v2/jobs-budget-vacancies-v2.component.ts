@@ -90,6 +90,23 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.loadOrganizationStructures();
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		let subscribtionGotData = false;
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+			this.initRoles();
+			// To not call listener twice.
+			if (data && !subscribtionGotData) {
+				subscribtionGotData = true;
+				this.queryParamsListener();
+			}
+		});
+	}
+
+	queryParamsListener(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
 			if (this.activatedRoute.snapshot.queryParams?.suggested) {
@@ -98,14 +115,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadPosts();
-		});
-		this.getWebsiteSettings();
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-			this.initRoles();
 		});
 	}
 
@@ -202,8 +211,14 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			...this.activatedRoute?.snapshot?.queryParams,
 			planned: true,
 		};
-		if (this.params?.suggested) {
+		if (
+			this.params?.suggested &&
+			this.websiteSettings?.hiring_manager_suggesting_job &&
+			this.activatedRoute.snapshot.url[0].path === 'budget-vacancies'
+		) {
 			delete this.params?.planned;
+		} else {
+			delete this.params?.suggested;
 		}
 		this.jobSeekerJobsService
 			.getPublicJobsList({
