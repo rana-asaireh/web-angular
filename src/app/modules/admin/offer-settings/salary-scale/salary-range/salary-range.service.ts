@@ -66,7 +66,7 @@ export class SalaryRangeService {
 		formGroup: FormGroup;
 		index: number;
 	}): Dropdown<{}>[] {
-		for (let i = index; i < levels.length; i++) {
+		for (let i = index; i < levels.length - 1; i++) {
 			if (!formGroup.controls[this.getLevelControlName(levels[i])]?.value) {
 				formGroup.controls[this.getLevelControlName(levels[i + 1])]?.reset();
 			}
