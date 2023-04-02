@@ -49,7 +49,7 @@ export class RemindersComponent implements OnInit {
 	loadReminderData(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			const term = params.get('term') || '';
+			const term = encodeURI(params.get('term') || '');
 			this.getRemindersList(this.paginationService.pagination.page, term);
 		});
 	}
