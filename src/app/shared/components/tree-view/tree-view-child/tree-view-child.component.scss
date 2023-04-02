@@ -22,8 +22,6 @@
 		--spacing: 2rem;
 		--radius: 10px;
 		li {
-			display: block;
-			position: relative;
 			padding-left: calc(2 * var(--spacing) - var(--radius) + 3px);
 		}
 		ul {
@@ -37,7 +35,7 @@
 					display: block;
 					position: absolute;
 					top: calc(var(--spacing) / -30s);
-					left: -1.5px;
+					left: -1.6px;
 					width: calc(var(--spacing) + 13px);
 					height: calc(var(--spacing) - 6px);
 					border: solid var(--primary);
@@ -49,7 +47,7 @@
 					display: block;
 					position: absolute;
 					top: 21px;
-					left: 42px;
+					left: 40px;
 					background-color: var(--primary);
 					width: 8px;
 					height: 8px;

@@ -7,7 +7,7 @@
 	</div>
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex justify-content-between gap-1">
+			<div class="d-flex flex-wrap justify-content-between gap-1">
 				<hyr-org-profile-info
 					[orgItem]="orgStructure"
 					[steps]="orgStructure?.levels"
@@ -15,17 +15,20 @@
 					[highlightedStep]="selectedLevelIndex"
 					[clickableUpToIndex]="0"
 					(stepSelected)="orgLevelSelected($event)"
+					class="w-xl-100"
 				></hyr-org-profile-info>
-				<div class="d-flex mx-1">
-					<hyr-button
-						type="btn-outline-dark"
-						size="btn-sm"
-						[routerLink]="'/admin/org-structure/update/' + orgStructureId"
-						icon="ri-pencil-fill"
-						*ngIf="canUpdate"
-					>
-					</hyr-button>
-				</div>
+				<hyr-button
+					type="btn-outline-dark"
+					size="btn-sm"
+					[routerLink]="'/admin/org-structure/update/' + orgStructureId"
+					icon="ri-pencil-fill"
+					blockOn="xl"
+					class="w-xl-100"
+					hideLabelOn="min-lg-d-none "
+					label="others.edit"
+					*ngIf="canUpdate"
+				>
+				</hyr-button>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>

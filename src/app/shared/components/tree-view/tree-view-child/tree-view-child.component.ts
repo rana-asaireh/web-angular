@@ -24,6 +24,7 @@ export class TreeViewChildComponent {
 
 				nameContainers.forEach(nameContainer => {
 					nameContainer.style.setProperty('background-color', 'var(--primary-100)', 'important');
+					nameContainer.style.setProperty('color', 'var(--primary', 'important');
 				});
 			}
 		}
@@ -40,6 +41,7 @@ export class TreeViewChildComponent {
 
 				nameContainers.forEach(nameContainer => {
 					nameContainer.style.removeProperty('background-color');
+					nameContainer.style.removeProperty('color');
 				});
 			}
 		}
