@@ -179,11 +179,15 @@
 					>
 					<div class="d-flex mt-2">
 						<hyr-button
-							label="others.change_key"
+							label="others.change_key_new"
 							type="btn-link"
 							(clicked)="showUploadFileDialog()"
 						></hyr-button>
-						<hyr-button label="others.remove" type="btn-link-danger" (clicked)="removeFiles()"></hyr-button>
+						<hyr-button
+							label="others.remove_new"
+							type="btn-link-danger"
+							(clicked)="removeFiles()"
+						></hyr-button>
 					</div>
 				</div>
 			</div>
@@ -263,11 +267,11 @@
 					<hyr-button
 						(clicked)="showUploadFileDialog()"
 						type="btn-secondary"
-						[label]="'others.change_key' | translate"
+						[label]="'others.change_key_new' | translate"
 					>
 					</hyr-button>
 					<span class="remove-photo mt-2 fs-14" (click)="removeFiles()">
-						{{ 'others.remove' | translate }}
+						{{ 'others.remove_new' | translate }}
 					</span>
 				</div>
 			</div>
