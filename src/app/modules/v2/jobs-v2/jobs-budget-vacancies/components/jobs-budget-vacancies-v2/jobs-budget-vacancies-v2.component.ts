@@ -99,7 +99,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.websiteSettings = data;
 			this.initRoles();
 			// To not call listener twice.
-			if (data && !subscribtionGotData) {
+			if (Object.keys(data).length && !subscribtionGotData) {
 				subscribtionGotData = true;
 				this.queryParamsListener();
 			}
@@ -214,7 +214,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		if (
 			this.params?.suggested &&
 			this.websiteSettings?.hiring_manager_suggesting_job &&
-			this.activatedRoute.snapshot.url[0].path === 'budget-vacancies'
+			(this.activatedRoute.snapshot.url?.[0]?.path === 'budget-vacancies' ||
+				!this.activatedRoute.snapshot?.url?.[0]?.path)
 		) {
 			delete this.params?.planned;
 		} else {

@@ -1488,7 +1488,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			this.loadJobTypes(1, false, this.contratJobTypeId);
 		}
-		if (this.isDisabled) {
+		if (this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
 			this.form?.disable();
 			this.isFormDisabled.emit({ value: true });
 		}
