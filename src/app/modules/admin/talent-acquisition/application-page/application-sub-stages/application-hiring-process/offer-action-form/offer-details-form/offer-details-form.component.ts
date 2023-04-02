@@ -979,6 +979,30 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	formatYears(yearsOfExperience: number): string {
+		let translationKey = 'years';
+		if (this.LANGUAGE === LANGUAGE.AR.toUpperCase()) {
+			translationKey =
+				yearsOfExperience === 1 || yearsOfExperience > 10
+					? 'year'
+					: yearsOfExperience === 2
+					? 'two_years'
+					: 'years';
+			return (
+				(yearsOfExperience > 2 ? yearsOfExperience : '') +
+				' ' +
+				this.translateService.instant('settings.offer_settings.' + translationKey)
+			);
+		}
+		translationKey = yearsOfExperience === 1 ? 'year' : 'years';
+
+		return (
+			this.application?.jobseeker?.years_of_experience +
+			' ' +
+			this.translateService.instant('settings.offer_settings.' + translationKey)
+		);
+	}
+
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
@@ -993,7 +1017,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Total_Experience}',
-				value: this.application?.jobseeker?.years_of_experience + ' years',
+				value: this.application?.jobseeker?.years_of_experience
+					? this.formatYears(this.application?.jobseeker?.years_of_experience)
+					: '',
 			},
 			{
 				name: '${Candidate_Highest_Education}',
@@ -1011,17 +1037,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value:
 					this.jobPost.extra_details?.job_city && this.jobPost.extra_details?.job_country
 						? `${this.jobPost.extra_details?.job_city
-								?.map((jobCity: City) => jobCity.job_post)
-								?.join(', ')} - ${this.jobPost.extra_details?.job_country?.job_post}`
+								?.map(
+									(jobCity: City) =>
+										jobCity.translations?.[this.LANGUAGE]?.job_post || jobCity.job_post,
+								)
+								?.join(', ')} - ${
+								this.jobPost.extra_details?.job_country?.translations?.[this.LANGUAGE]?.job_post ||
+								this.jobPost.extra_details?.job_country?.job_post
+						  }`
 						: '',
 			},
 			{
 				name: '${Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, LANGUAGE.EN),
+				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, this.LANGUAGE),
 			},
 			{
 				name: '${Long_Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, LANGUAGE.EN),
+				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
 			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
@@ -1052,18 +1084,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Yearly_Salary_English_Word}',
 				value: this.formatBenefitNumber(this.totalBenefitsValue * 12, true, LANGUAGE.EN),
 			},
-			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
+			{
+				name: '${Candidate_Nationality}',
+				value:
+					this.application?.jobseeker?.nationality?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.nationality?.job_seeker ||
+					'',
+			},
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
 				value: `${
-					this.application?.jobseeker?.current_city_of_residence?.job_seeker
-						? this.application?.jobseeker?.current_city_of_residence?.job_seeker
-						: ''
+					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+					''
 				}, ${
-					this.application?.jobseeker?.current_country_of_residence?.job_seeker
-						? this.application?.jobseeker?.current_country_of_residence?.job_seeker
-						: ''
+					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
+						?.job_seeker ||
+					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+					''
 				}`,
 			},
 			{
@@ -1078,7 +1117,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'EE, MMM d, y',
 							undefined,
-							LANGUAGE.EN,
+							this.LANGUAGE,
 					  ),
 			},
 			{
@@ -1089,13 +1128,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'MMMM-d-y',
 							undefined,
-							LANGUAGE.EN,
+							this.LANGUAGE,
 					  ),
 			},
 			{
 				name: '${The_City_Of_Work}',
 				value: this.application.job_post?.extra_details?.job_city
-					?.map((jobCity: City) => jobCity.job_post)
+					?.map((jobCity: City) => jobCity.translations?.[this.LANGUAGE]?.job_post || jobCity.job_post)
 					?.join(', '),
 			},
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
@@ -1126,21 +1165,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Gender}',
-				value: this.application.jobseeker?.gender?.job_seeker
-					? this.application.jobseeker?.gender?.job_seeker
-					: '',
+				value:
+					this.application.jobseeker?.gender?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application.jobseeker?.gender?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Candidate_Country_Of_Residence}',
-				value: this.application?.jobseeker?.current_country_of_residence?.job_seeker
-					? this.application?.jobseeker?.current_country_of_residence?.job_seeker
-					: '',
+				value:
+					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
+						?.job_seeker ||
+					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Candidate_City_Of_Residence}',
-				value: this.application?.jobseeker?.current_city_of_residence?.job_seeker
-					? this.application?.jobseeker?.current_city_of_residence?.job_seeker
-					: '',
+				value:
+					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Candidate_Date_Of_Birth}',
@@ -1155,15 +1198,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 							yearMonthDay(new Date(this.application?.jobseeker?.date_of_birth)),
 							'MMMM-d-y',
 							undefined,
-							LANGUAGE.EN,
+							this.LANGUAGE,
 					  )
 					: '',
 			},
 			{
 				name: '${Candidate_Marital_Status}',
-				value: this.application?.jobseeker?.marital_status?.job_seeker
-					? this.application?.jobseeker?.marital_status?.job_seeker
-					: '',
+				value:
+					this.application?.jobseeker?.marital_status?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.marital_status?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Org_Structure_Units}',

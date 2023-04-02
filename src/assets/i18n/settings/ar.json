@@ -919,6 +919,9 @@
             "at_least_one_level_required": "مطلوب مستوى واحد على الأقل"
         },
         "offer_settings": {
+            "year"  : "سنة",
+            "years" : "سنوات",
+            "two_years" : "سنتان",
             "only_ar" : " فقط لا غير",
             "only_en" : " only and nothing else",
             "monthly_en": "Monthly",
