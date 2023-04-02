@@ -343,8 +343,8 @@
         "application_ratio":"Application Ratio",
         "vacancies_stats":"Vacancies Stats",
         "jobs_Stats":"Jobs Stats",
-        "date_closed_new":"Date Closed"
-,
-        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
+        "date_closed_new":"Date Closed",
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes",
+        "approver_can_assign_recruiter":"Approver can assign recruiter"
     }
 }
