@@ -128,15 +128,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		}
 	}
 
-	onLevelChanged(index: number): void {
-		this.levelSchemas = this.salaryRangeService.onLevelChanged({
-			index,
-			formGroup: this.formGroup,
-			levels: this.levels,
-			levelSchemas: this.levelSchemas,
-		});
-	}
-
 	getVariables(): void {
 		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
 			this.offerLetterVariables = data.map((item: any) => {

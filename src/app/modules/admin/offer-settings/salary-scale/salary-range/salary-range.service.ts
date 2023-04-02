@@ -31,7 +31,15 @@ export class SalaryRangeService {
 		return removeSpaces(level.name) + level.order;
 	}
 
-	buildForm({ levels, formGroup }: { levels: SalaryScaleLevel[]; formGroup: FormGroup }): Dropdown<{}>[] {
+	buildForm({
+		levels,
+		formGroup,
+		isDependent = false,
+	}: {
+		levels: SalaryScaleLevel[];
+		formGroup: FormGroup;
+		isDependent?: boolean;
+	}): Dropdown<{}>[] {
 		levels.forEach(level => {
 			formGroup.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 		});
@@ -41,7 +49,7 @@ export class SalaryRangeService {
 				label: level.name,
 				config: {
 					classes: 'w-100',
-					isReadOnly: !!index,
+					isReadOnly: isDependent ? !!index : false,
 					isSearchable: true,
 				},
 				options: level.units.map((unit, unitIndex) => {
