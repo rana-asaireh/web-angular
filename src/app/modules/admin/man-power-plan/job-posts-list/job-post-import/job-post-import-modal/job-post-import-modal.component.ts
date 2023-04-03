@@ -65,7 +65,6 @@ export class JobPostImportModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		console.log(this.document.dir);
 		this.setBulkJobPostsInput();
 		this.loadWebsiteSettings();
 		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkJobPosts]);

@@ -6028,7 +6028,7 @@ input[type=button].btn-block {
 	position: relative;
 	display: block;
 	min-height: 1.5rem;
-	padding-right: 1.5rem;
+	padding-right: .1rem;
 }
 
 .custom-control-inline {
