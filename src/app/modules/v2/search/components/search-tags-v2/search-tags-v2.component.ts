@@ -27,4 +27,23 @@ export class SearchTagsV2Component implements OnChanges {
 	onCancel(tag: { key: string; id: string }): void {
 		this.filtersV2Service.cancelSelectedFilterTags(tag);
 	}
+
+	//if the value has number don't translate
+	//else translate
+	isNumber(num: any): boolean {
+		return (typeof num === 'number' || (typeof num === 'string' && num.trim() !== '')) && !isNaN(num as number);
+	}
+
+	//if the value is arabic don't translate,
+	//else translate
+	hasArabicCodepoints(str: any): boolean {
+		return /[\u0600-\u06FF]/.test(str);
+	}
+
+	//same value return empty result
+	//so the value is arabic don't translate,
+	//else translate
+	hasNullValue(value: any): boolean {
+		return value === undefined || value === null || value === '';
+	}
 }

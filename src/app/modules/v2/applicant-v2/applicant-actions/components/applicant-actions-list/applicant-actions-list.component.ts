@@ -408,7 +408,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
 		modal.componentInstance.modalSchema = {
-			title: 'Move',
+			title: this.translateService.instant('talent_acquisition.move'),
 			submitLabel: 'others.yes',
 			closeLabel: 'others.no',
 		};

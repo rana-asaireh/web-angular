@@ -58,6 +58,7 @@ export class CandidateCardComponent implements OnInit {
 	jobseekerSkills: ProfileSkill[] = [];
 	canShowInternalDatabaseFields = false;
 	public internalDatabaseSectionCollapsed = true;
+	currentLang!: string;
 
 	constructor(
 		private filesService: FilesService,
@@ -68,6 +69,7 @@ export class CandidateCardComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.currentExperience =
 			this.profile?.work_experiences?.find((item: any) => item.default) ??
 			this.profile?.work_experiences?.find((item: any) => item.currently_working);
