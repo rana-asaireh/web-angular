@@ -43,6 +43,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() isLoading = false;
 	@Input() benefitId = '';
+	activeTab = '';
 	salaryScaleLevels: ScaleLevel[] = [];
 	benefitDetails!: BenefitItem;
 	canCreate = false;

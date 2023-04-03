@@ -641,6 +641,12 @@
         "uploaded_by":"Uploaded By",
         "offer_accepted_by_candidate_on":"Offer Accepted by Applicant on",
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
-        "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on"
+        "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
+        "levels":"Levels",
+        "benefits_and_deductions":"Benefits and Deductions",
+        "add_free_text":"Add Free Text",
+        "add_percentage":"Add Percentage",
+        "add_amount":"Add Amount",
+        "add_combined":"Add Combined"
     }
 }

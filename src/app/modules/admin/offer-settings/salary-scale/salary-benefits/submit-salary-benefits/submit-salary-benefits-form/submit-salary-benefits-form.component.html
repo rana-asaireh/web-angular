@@ -1,38 +1,39 @@
-<section class="bg-white p-4">
-	<form [formGroup]="formGroup">
-		<div class="row">
-			<div class="col-12 mb-4">
-				<hyr-benefits-main-inputs
-					*ngIf="action === 'create' || (action === 'update' && benefitDetails)"
-					[action]="action"
-					[benefitDetails]="benefitDetails"
-					[formGroup]="formGroup"
-					[atLeastOneUnitRequired]="atLeastOneUnitRequired"
-					[websiteSettings]="websiteSettings"
-					[salaryScaleLevels]="salaryScaleLevels"
-				></hyr-benefits-main-inputs>
-				<hyr-main-benefit-items-form
-					*ngIf="mainBenefits && availableLanguages.length"
-					[formGroup]="formGroup"
-					[amount]="amount"
-					[percentage]="percentage"
-					[formula]="formula"
-					[availableLanguages]="availableLanguages"
-				></hyr-main-benefit-items-form>
-			</div>
-			<div class="d-flex col-12 justify-content-end mt-5">
-				<hyr-button
-					[label]="
-						action === 'create'
-							? 'settings.offer_settings.create_new_benefits'
-							: 'settings.offer_settings.update_benefits'
-					"
-					(clicked)="onSubmit()"
-					[disabled]="isLoading"
-					*ngIf="(canCreate || canUpdate) && formGroup.get('mainBenefits')?.value?.length"
-				>
-				</hyr-button>
-			</div>
+<form [formGroup]="formGroup">
+	<div class="row mx-n2">
+		<div class="col-12 col-lg-4 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<hyr-benefits-main-inputs
+						*ngIf="action === 'create' || (action === 'update' && benefitDetails)"
+						[action]="action"
+						[benefitDetails]="benefitDetails"
+						[formGroup]="formGroup"
+						[atLeastOneUnitRequired]="atLeastOneUnitRequired"
+						[websiteSettings]="websiteSettings"
+						[salaryScaleLevels]="salaryScaleLevels"
+					></hyr-benefits-main-inputs>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
-	</form>
-</section>
+		<div class="col-12 col-lg-8 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<div class="p-4 h-100">
+						<hyr-main-benefit-items-form
+							*ngIf="mainBenefits && availableLanguages.length"
+							[formGroup]="formGroup"
+							[amount]="amount"
+							[percentage]="percentage"
+							[formula]="formula"
+							[availableLanguages]="availableLanguages"
+							[isLoading]="isLoading"
+							[action]="action"
+							(submitButtonClicked)="onSubmit()"
+						></hyr-main-benefit-items-form>
+					</div>
+					<!-- </div> -->
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+</form>

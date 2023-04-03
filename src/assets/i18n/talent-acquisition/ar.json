@@ -622,6 +622,13 @@
         "approver_status":"حالة المعتمد",
         "offer_accepted_by_candidate_on":"تم قبول العرض من قبل المرشح في",
         "pending_candidate_acceptance":"بانتظار الموافقة من قبل المرشح",
-        "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في"
+        "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في",
+        "levels":"مستويات",
+        "benefits_and_deductions":"مزايا و وخصومات",
+        "add_free_text":"اضف نص حر",
+        "add_percentage":"اضف نسبة مئوية",
+        "add_amount":"اضف مقدار",
+        "add_combined":"اضف "
+
     }
 }

@@ -54,6 +54,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	country = new Dropdown({
 		key: 'country',
 		label: 'settings.offer_settings.country',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -63,6 +64,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	city = new Dropdown({
 		key: 'city',
 		label: 'settings.offer_settings.city',
+		placeholder: 'others.select',
 		options: [],
 		value: '',
 		config: {
@@ -72,6 +74,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	nationality = new Dropdown({
 		key: 'nationality',
 		label: 'settings.offer_settings.candidate_nationality',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -170,7 +173,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			);
 			const schema = new Dropdown({
 				key: level._id,
-				label: '',
+				label: 'others.select',
 				value: currentOption?.length && currentOption[0]._id,
 				options: level.units?.map((unit, unitIndex) => {
 					return {

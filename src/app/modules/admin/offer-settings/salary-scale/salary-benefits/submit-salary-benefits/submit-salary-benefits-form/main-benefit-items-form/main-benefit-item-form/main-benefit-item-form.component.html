@@ -1,6 +1,6 @@
 <div
 	class="mb-2"
-	[ngClass]="{ 'col-md-4': !mainBenefitFormGroup.get('formula'), 'col-md-8': mainBenefitFormGroup.get('formula') }"
+	[ngClass]="{ 'col-6': !mainBenefitFormGroup.get('formula'), 'col-md-8': mainBenefitFormGroup.get('formula') }"
 >
 	<div class="mb-2" *ngFor="let benefitName of namesList.controls; let index = index">
 		<hyr-form-input
@@ -10,27 +10,19 @@
 			(textBoxUpdated)="nameUpdated.emit()"
 		></hyr-form-input>
 	</div>
+	<div *ngIf="mainBenefitFormGroup.get('percentage')">
+		<hyr-form-input
+			[controlName]="'percentage'"
+			[input]="percentage"
+			[form]="mainBenefitFormGroup"
+			(textBoxUpdated)="percentageUpdated.emit()"
+		></hyr-form-input>
+	</div>
+	<div *ngIf="mainBenefitFormGroup.get('amount')">
+		<hyr-form-input [controlName]="'amount'" [input]="amount" [form]="mainBenefitFormGroup"></hyr-form-input>
+	</div>
 </div>
-<div class="col-lg-4" *ngIf="mainBenefitFormGroup.get('percentage')">
-	<hyr-form-input
-		[controlName]="'percentage'"
-		[input]="percentage"
-		[form]="mainBenefitFormGroup"
-		(textBoxUpdated)="percentageUpdated.emit()"
-	></hyr-form-input>
-</div>
-<div class="col-md-2" *ngIf="mainBenefitFormGroup.get('amount')">
-	<hyr-form-input [controlName]="'amount'" [input]="amount" [form]="mainBenefitFormGroup"></hyr-form-input>
-</div>
-<div class="mt-4 pt-2">
-	<hyr-button
-		type="btn-outline-primary"
-		icon="delete_outline"
-		*ngIf="mainBenefits.controls.length > 1"
-		(clicked)="removeMainBenefit.emit()"
-	>
-	</hyr-button>
-</div>
+
 <div class="col-md-8" *ngIf="mainBenefitFormGroup.get('formula')">
 	<hyr-form-input
 		[input]="formula"
