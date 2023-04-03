@@ -34,10 +34,9 @@ export class SearchTagsV2Component implements OnChanges {
 		return (typeof num === 'number' || (typeof num === 'string' && num.trim() !== '')) && !isNaN(num as number);
 	}
 
-	//if the value is arabic don't translate,
-	//else translate
-	hasArabicCodepoints(str: any): boolean {
-		return /[\u0600-\u06FF]/.test(str);
+	//check if the value have translate
+	isTranslate(str: any): boolean {
+		return str.indexOf('_') === -1;
 	}
 
 	//same value return empty result

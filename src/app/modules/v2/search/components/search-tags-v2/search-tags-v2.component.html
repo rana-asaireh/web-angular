@@ -3,13 +3,13 @@
 		<span class="text-primary fs-14 text-capitalize">{{ 'fields_list.' + tag.key | translate }}</span>
 		<span
 			class="mr-2 text-primary fs-14 text-capitalize"
-			*ngIf="isNumber(tag.label) || hasArabicCodepoints(tag.label) || hasNullValue(tag.label)"
+			*ngIf="isNumber(tag.label) || isTranslate(tag.label) || hasNullValue(tag.label)"
 		>
 			: {{ tag.label }}
 		</span>
 		<span
 			class="mr-2 text-primary fs-14 text-capitalize"
-			*ngIf="!isNumber(tag.label) && !hasArabicCodepoints(tag.label) && !hasNullValue(tag.label)"
+			*ngIf="!isNumber(tag.label) && !isTranslate(tag.label) && !hasNullValue(tag.label)"
 		>
 			: {{ 'fields_list.' + tag.label | translate }}
 		</span>
