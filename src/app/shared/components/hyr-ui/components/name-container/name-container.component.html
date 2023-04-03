@@ -2,7 +2,7 @@
 	<span class="d-flex flex-wrap row-gap-1">
 		<span
 			class="name-container text-capitalize py-1 px-2 mr-2 text-center"
-			[ngClass]="[background, size, applyRoundness, textColor]"
+			[ngClass]="[background, size, curveType, textColor]"
 			*ngFor="let name of names"
 		>
 			{{ name?.full_name || name }}
