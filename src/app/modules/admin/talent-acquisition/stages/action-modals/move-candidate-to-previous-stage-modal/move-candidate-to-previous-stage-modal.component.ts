@@ -5,9 +5,6 @@ import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -24,13 +21,10 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	modalHeader = '';
 	modalBody = '';
 	warningMessage = '';
-	isLoading = false;
 	cuurentLanguage = '';
 
 	constructor(
 		private translateService: TranslateService,
-		private toastService: ToastService,
-		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 	) {}
@@ -63,22 +57,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.isLoading = true;
-		this.talentAcquisitionService.backToStage(this.applicantData._id, this.previousStage._id).subscribe(
-			() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				this.closeModal.emit();
-				this.modal.close(true);
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		this.closeModal.emit();
+		this.modal.close(true);
 	}
 }

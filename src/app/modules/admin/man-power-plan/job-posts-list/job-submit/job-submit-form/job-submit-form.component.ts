@@ -1070,13 +1070,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.NATIONALITIES]: () => {
 			this.loadCountries(1, false, DROPDOWN_VALUES.NATIONALITIES);
 		},
-		[DROPDOWN_VALUES.COUNTRY_OF_THE_JOB]: () => {
-			this.loadCountries(1, false, DROPDOWN_VALUES.COUNTRY_OF_THE_JOB);
+		countryOfTheJob: () => {
+			this.loadCountries(1, false, 'countryOfTheJob');
 		},
-		[DROPDOWN_VALUES.COUNTRY]: () => {
-			this.loadCountries(1, false, DROPDOWN_VALUES.COUNTRY);
+		country: () => {
+			this.loadCountries(1, false, 'country');
 		},
-
 		[DROPDOWN_VALUES.GENDER]: () => {
 			this.loadGender(1, false);
 		},

@@ -572,6 +572,9 @@
         "interview_created_successfully": "تمّ إنشاء المقابلة بنجاح",
         "updated_approvers":"تمّ تحديث المعتمدين",
         "moved_from":"تمّ النّقل من",
+        "moved_back_from": "تم الإعادة من",
+        "moved_back_to": "تم الإعادة إلى",
+        "view_stage_details": "عرض تفاصيل المرحلة",
         "candidate_accepted":"تمّ قبول المرشح",
         "candidate_rejected":"تمّ رفض المرشح",
         "uploaded_document":"الملف المرفوع",
@@ -595,6 +598,9 @@
         "approver_offer_rejected" : "تمّ رفض العرض الوظيفي، سبب الرّفض: ",
         "offer_signed" : "تمّ توقيع العرض الوظيفي بدلًا عن المتقدّم للوظيفة بواسطة المستخدم الرّئيسي/ مسؤول التّوظيف",
         "offer_accept":"تمّ الموافقة على العرض الوظيفي",
-        "offer_reject":"تمّ رفض العرض الوظيفي"
+        "offer_reject":"تمّ رفض العرض الوظيفي",
+        "assessment_history": "تاريخ التقييم",
+        "update_approvers" :"تحديث المعتمدين",
+        "update_and_share_approvers" : "تحديث و مشاركة المعتمدين"
     }
 }

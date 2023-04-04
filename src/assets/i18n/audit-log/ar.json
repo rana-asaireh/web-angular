@@ -1,6 +1,7 @@
 {
     "audit_log": {
         "audit_log": "سجل التعديلات",
+        "audit_log_settings": "سجل التعديلات",
         "date_and_time": "التاريخ والوقت",
         "user_type": "نوع المستخدم",
         "user_name": "اسم المستخدم",

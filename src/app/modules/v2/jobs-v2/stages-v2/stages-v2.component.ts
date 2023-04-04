@@ -232,8 +232,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...(this.questionnaireFilters?.filters.length && {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
 			}),
-			...params,
 			...this.route.snapshot.queryParams,
+			...params,
 		};
 		if (stageId) {
 			this.searchQuery = {

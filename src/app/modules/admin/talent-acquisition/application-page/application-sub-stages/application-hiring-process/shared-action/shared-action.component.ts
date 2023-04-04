@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -50,7 +50,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	};
 	hiringManagersList: string[] = [];
 	activeInterview: InterviewGETModel | undefined;
-	evaluationResults: EvaluationResult[] = [];
+	evaluationResults: Evaluation[] = [];
 	sharedWithHiringManager: any[] = [];
 	currentLang = '';
 	evaluationFormLayoutContent = '';

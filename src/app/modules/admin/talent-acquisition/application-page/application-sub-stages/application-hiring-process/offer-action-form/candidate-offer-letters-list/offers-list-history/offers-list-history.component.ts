@@ -15,7 +15,8 @@ export class OffersListHistoryComponent implements OnInit {
 	@Input() applicationId!: string;
 	@Input() currentStageId = '';
 	@Input() withRoutingDoc = false;
-	offersList!: HiringOfferModel[];
+	@Input() withDeleted = false;
+	@Input() offersList!: HiringOfferModel[];
 
 	constructor(
 		public modalService: NgbModal,
@@ -24,13 +25,15 @@ export class OffersListHistoryComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getOffersList();
+		if (!this.offersList.length) {
+			this.getOffersList();
+		}
 	}
 
 	getOffersList(): void {
 		if (this.applicationId) {
 			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, this.currentStageId, false)
+				.getApplicationOffersHistory(this.applicationId, this.currentStageId, false, this.withDeleted)
 				.subscribe((data: HiringOfferModel[]) => {
 					this.offersList = data;
 				});
