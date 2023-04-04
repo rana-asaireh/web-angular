@@ -896,7 +896,7 @@
         "project_based_structure": "Org Structure List",
         "create_new_org_structure": "Create New Organization Structure",
         "update_org_structure": "Update Organization Structure",
-        "name_of_org_structure": "Name Of Organization",
+        "name_of_organization_structure": "Name of Organization",
         "enter_org_name": "Enter Organization Name",
         "level": "Level",
         "num_of_levels": "Number Of Levels",
