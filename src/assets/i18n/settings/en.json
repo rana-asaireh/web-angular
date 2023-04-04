@@ -135,6 +135,7 @@
         "status.deleted": "Deleted",
         "status.all": "All",
         "forms.create": "Create",
+        "forms.create_to": "Create",
         "forms.edit": "Update",
         "users.create.user_created_success": "User created successfully",
         "users.create.user_updated_success": "User updated successfully",

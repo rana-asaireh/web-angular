@@ -125,6 +125,7 @@
         "status.deleted": "تم الحذف",
         "status.all": "الجميع",
         "forms.create": "إنشاء",
+        "forms.create_to": "إنشاء",
         "forms.edit": "تحديث",
         "users.create.user_created_success": "تم إنشاء المستخدم بنجاح",
         "users.create.user_updated_success": "تم تحديث المستخدم بنجاح",
