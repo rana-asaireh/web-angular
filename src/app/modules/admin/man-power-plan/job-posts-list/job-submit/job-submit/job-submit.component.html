@@ -1,6 +1,11 @@
 <div class="page-head py-2 mb-2">
 	<h2 class="fs-18 mb-0">
-		{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		<ng-container *ngIf="suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
+			{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		</ng-container>
+		<ng-container *ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
+			{{ id ? ('man_power_plan.convert_suggested_job' | translate) : ('man_power_plan.suggest_job' | translate) }}
+		</ng-container>
 	</h2>
 	<hyr-button
 		type="button"
@@ -13,8 +18,8 @@
 <hyr-job-submit-form
 	[isCopy]="isCopy"
 	[form]="form"
-	[isCopy]="isCopy"
 	[jobPostId]="id"
+	[suggestedJob]="suggestedJob"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
 	[isFullDetails]="isFullDetails"
@@ -49,7 +54,7 @@
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
-		*ngIf="!isCopy && !hideSaveButton"
+		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 		type="button"
 		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="checkForCommentAndSubmitJobForm()"
@@ -70,6 +75,18 @@
 		label="man_power_plan.copy_job_button"
 		icon="content_copy"
 		(clicked)="submitJobForm()"
+		[disabled]="loading"
+	></hyr-button>
+	<hyr-button
+		*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
+		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
+		[label]="
+			suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
+				? 'man_power_plan.suggest_job'
+				: 'man_power_plan.convert_suggested_job'
+		"
+		(clicked)="submitJobForm()"
+		icon="add"
 		[disabled]="loading"
 	></hyr-button>
 </div>

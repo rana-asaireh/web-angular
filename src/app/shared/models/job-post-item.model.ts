@@ -121,6 +121,17 @@ export interface JobPost {
 		body: string;
 		at: Date;
 	};
+	suggested_by?: SuggestedBy;
+}
+
+export interface SuggestedBy {
+	at: Date;
+	first_name?: string;
+	full_name?: string;
+	last_name?: string;
+	middle_name?: string;
+	type?: string;
+	_id: string;
 }
 
 export interface EditJobPostEvent {

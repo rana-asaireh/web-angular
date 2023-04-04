@@ -99,6 +99,7 @@ export interface WebsiteSettings {
 	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
+	hiring_manager_suggesting_job: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
