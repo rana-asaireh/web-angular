@@ -1,3 +1,5 @@
+import { SalaryRangeUnit } from './salary-scale.model';
+
 export interface OfferLetterVariables {
 	_id: string;
 	name: string;
@@ -11,6 +13,7 @@ export interface OfferLetter {
 	content?: string;
 	is_document?: boolean;
 	document?: string;
+	salary_scale_units?: SalaryRangeUnit[];
 }
 export interface OfferLetters {
 	_id: string;
