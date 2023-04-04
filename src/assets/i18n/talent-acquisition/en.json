@@ -647,6 +647,8 @@
         "add_free_text":"Add Free Text",
         "add_percentage":"Add Percentage",
         "add_amount":"Add Amount",
-        "add_combined":"Add Combined"
+        "add_combined":"Add Combined",
+        "registration_date": "Registration date",
+        "onboarding_form":"OnBoarding Form"
     }
 }

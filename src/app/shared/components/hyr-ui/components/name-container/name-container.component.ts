@@ -7,7 +7,9 @@ import { Component, Input } from '@angular/core';
 })
 export class NameContainerComponent {
 	@Input() names?: any[];
+	@Input() textColor = '';
 	@Input() background = '';
+	@Input() curveType: 'rounded' | 'rounded-md' = 'rounded-md';
 	@Input() size = 'fs-16';
 	constructor() {}
 }

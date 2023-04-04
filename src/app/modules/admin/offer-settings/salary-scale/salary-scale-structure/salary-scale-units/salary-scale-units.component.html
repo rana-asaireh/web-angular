@@ -7,7 +7,7 @@
 					[form]="form"
 					[filter]="selectedFilter"
 				></hyr-shared-filters>
-				<hyr-back size="btn-lg"></hyr-back>
+				<hyr-back size="btn-lg" class="w-lg-100"></hyr-back>
 			</ng-template>
 		</hyr-page-header-wrapper>
 	</div>
@@ -15,7 +15,7 @@
 	<div class="mb-4">
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
-				<div class="d-flex justify-content-between align-items-md-center mb-2 gap-1">
+				<div class="d-flex flex-wrap justify-content-between align-items-md-center gap-1">
 					<hyr-secondary-stepper
 						[clickable]="true"
 						[highlightedStep]="selectedLevelIndex"
@@ -23,6 +23,7 @@
 						title="talent_acquisition.level"
 						[clickableUpToIndex]="levels?.length ?? -1"
 						(stepSelected)="salaryLevelSelected($event)"
+						class="w-lg-100"
 					></hyr-secondary-stepper>
 
 					<hyr-button
@@ -30,6 +31,10 @@
 						type="btn-outline-dark"
 						[isIconBold]="true"
 						routerLink="/admin/offer-settings/salary-scale/structure"
+						label="others.edit"
+						hideLabelOn="min-lg-d-none"
+						class="w-lg-100"
+						blockOn="lg"
 					>
 					</hyr-button>
 				</div>

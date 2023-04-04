@@ -6,9 +6,22 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
 import { AdvancedSharedApplicantsV2Component } from './components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
 import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisition/talent-acquisition.module';
+import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
+import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
+import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 
 @NgModule({
 	declarations: [AdvancedSharedApplicantsV2Component],
-	imports: [CommonModule, SearchV2Module, ManPowerPlanModule, SharedModule, NgbModule, TalentAcquisitionModule],
+	imports: [
+		CommonModule,
+		ApplicantActionsModule,
+		SearchV2Module,
+		ManPowerPlanModule,
+		SharedModule,
+		NgbModule,
+		TalentAcquisitionModule,
+		ProfileV2Module,
+		AnalyticsModule,
+	],
 })
 export class SharedApplicantsV2Module {}

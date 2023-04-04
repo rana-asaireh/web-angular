@@ -2,7 +2,7 @@
 	<ng-container *ngIf="showProfile">
 		<div class="d-flex gap-2 pt-2 pb-3 text-left align-items-center">
 			<div class="d-flex flex-column border p-2 rounded logo-container justify-content-center align-items-center">
-				<hyr-logo [logoUrl]="orgItem?.logo" [clickable]="false"></hyr-logo>
+				<hyr-logo [logoUrl]="orgItem?.logo" [loadDefaultLogo]="true" [clickable]="false"></hyr-logo>
 			</div>
 			<div class="w-100">
 				<h5 class="w-100 fs-16 text-headings m-0 mb-1">{{ orgItem?.name }}</h5>
@@ -19,5 +19,6 @@
 		[clickable]="clickable"
 		(stepSelected)="stepSelected.emit($event)"
 		[clickableUpToIndex]="clickableUpToIndex"
+		class="w-lg-100"
 	></hyr-secondary-stepper>
 </div>

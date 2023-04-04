@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { InterviewsV2Module } from './interviews/interviews-v2.module';
 import { JobsBudgetVacanciesV2Module } from './jobs-budget-vacancies/jobs-budget-vacancies-v2.module';
-import { SharedApplicantsV2Module } from './shared-applicants/shared-applicants-v2.module';
 import { ManPowerPlanModule } from '../../admin/man-power-plan/man-power-plan.module';
 import { JobsRoutingListComponent } from './jobs-routing-list/jobs-routing-list.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -29,7 +28,6 @@ import { JobsSharedOffersV2Module } from './jobs-shared-offers/jobs-shared-offer
 		JobsBudgetVacanciesV2Module,
 		JobsRequestionsV2Module,
 		PublishedJobsV2Module,
-		SharedApplicantsV2Module,
 		ManPowerPlanModule,
 		JobsModule,
 		TranslateModule,

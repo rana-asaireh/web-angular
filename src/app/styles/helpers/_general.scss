@@ -81,7 +81,7 @@
 @each $name, $value in $break-points {
 	@media (max-width: $value) {
 		.w-#{$name}-100 {
-			width: 100%;
+			width: 100% !important;
 		}
 	}
 }

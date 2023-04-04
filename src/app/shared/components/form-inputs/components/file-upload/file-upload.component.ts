@@ -12,7 +12,7 @@ import {
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { FilePickerComponent, ValidationError } from 'ngx-awesome-uploader';
+import { FilePickerComponent, UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
@@ -46,6 +46,21 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	uploadedFile: any;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
 	cropperOptions = { minCropBoxWidth: 55, minCropBoxHeight: 55 };
+	captions: UploaderCaptions = {
+		dropzone: {
+			title: 'title',
+			or: 'or',
+			browse: 'browse',
+		},
+		cropper: {
+			crop: 'crop',
+			cancel: 'cancel',
+		},
+		previewCard: {
+			remove: 'remove',
+			uploadError: 'uploadError',
+		},
+	};
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
@@ -78,6 +93,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		};
 		this.adapter.persist = this.input?.config?.persist || false;
 		this.adapter.publicActionId = this.input?.config?.publicActionId || '';
+		this.translateService
+			.stream(['others.crop', 'others.cancel'])
+			.subscribe((text: { ['others.crop']: string; ['others.cancel']: string }) => {
+				this.captions.cropper.crop = text?.['others.crop'];
+				this.captions.cropper.cancel = text?.['others.cancel'];
+			});
 	}
 
 	truncate(str: string, num: number): string {
@@ -140,12 +161,17 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	validationFailed(validationError: ValidationError): void {
 		if (this.input.config?.showValidationMsg !== false) {
-			this.toastService.show(
-				this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
-					size: this.input?.config?.fileMaxSize || this.maxFileSize,
-				}),
-				{ classname: 'bg-danger text-light' },
-			);
+			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
+				this.removeFiles();
+				this.uploader?.handleInputFile(validationError.file, 0);
+			} else {
+				this.toastService.show(
+					this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
+						size: this.input?.config?.fileMaxSize || this.maxFileSize,
+					}),
+					{ classname: 'bg-danger text-light' },
+				);
+			}
 		}
 	}
 

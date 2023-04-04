@@ -5,6 +5,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-application-documents',
@@ -14,7 +15,12 @@ import { USER_TYPES } from '@shared/constants/users';
 export class ApplicationDocumentsComponent implements OnInit {
 	@Input() applicationId?: string;
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() closeButtonClicked = new EventEmitter();
 	documents: ApplicantDocument[] = [];
+	isLoading = false;
+	schema: ModalWrapper = {
+		title: 'others.all_documents',
+	};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -27,13 +33,18 @@ export class ApplicationDocumentsComponent implements OnInit {
 
 	loadDocuments(): void {
 		if (this.applicationId) {
-			this.talentAcquisitionService
-				.getApplicationDocuments(this.applicationId)
-				.subscribe((data: ApplicantDocument[]) => {
+			this.isLoading = true;
+			this.talentAcquisitionService.getApplicationDocuments(this.applicationId).subscribe(
+				(data: ApplicantDocument[]) => {
+					this.isLoading = false;
 					this.translateRoles(data);
 					this.documents = data;
 					this.documentUpdated.emit({ count: data.length, type: 'updateCounterFromDataBase' });
-				});
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		}
 	}
 

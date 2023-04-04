@@ -6,7 +6,7 @@
         "reset_mfa_submit_label": "Reset Multi-factor Code",
         "create_a_new": "Create a new",
         "multi_factor_code": "multi-factor code.",
-        "mfa_code_note_key": "Your code must be different from previous used codes.",
+        "mfa_code_note_key_new": "Your code must be different from previous used codes.",
         "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
     }
 }

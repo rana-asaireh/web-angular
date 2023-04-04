@@ -1,7 +1,7 @@
 <div>
-	<hyr-primary-card-wrapper [showHeader]="false">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
-			<div>
+			<div class="p-4">
 				<h5 class="d-flex justify-content-between pb-4 py-2">
 					{{ 'settings.offer_settings.update_salary_scale' | translate }}
 				</h5>

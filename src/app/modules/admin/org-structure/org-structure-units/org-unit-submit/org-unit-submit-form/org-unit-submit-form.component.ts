@@ -79,7 +79,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	});
 	canAssignRecruiter: InputBase<string | boolean> = new Checkbox({
 		key: 'can_assign_recruiter',
-		label: 'man_power_plan.assign_recruiter',
+		label: 'man_power_plan.approver_can_assign_recruiter',
 		value: false,
 		config: {
 			hideTopLabel: true,

@@ -628,7 +628,8 @@
         "add_free_text":"اضف نص حر",
         "add_percentage":"اضف نسبة مئوية",
         "add_amount":"اضف مقدار",
-        "add_combined":"اضف "
-
+        "add_combined":"اضف ",
+        "registration_date": "تاريخ التسجيل",
+        "onboarding_form":"نموذج تهيئة الموظف"
     }
 }

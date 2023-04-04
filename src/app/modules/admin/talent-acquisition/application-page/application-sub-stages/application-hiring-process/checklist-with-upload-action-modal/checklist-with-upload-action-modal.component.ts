@@ -24,7 +24,6 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
 		isSubmitButtonShown: false,
-		type: 'info',
 	};
 
 	constructor(

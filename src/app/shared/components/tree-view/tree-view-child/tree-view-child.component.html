@@ -12,13 +12,20 @@
 	>
 		<div
 			class="d-lg-flex position-relative py-2"
-			[ngClass]="listItem.number_of_children && listItem.children?.length ? 'has-children ' : ''"
+			[ngClass]="[listItem.number_of_children && listItem.children?.length ? 'has-children' : '']"
 		>
-			<div class="position-relative pr-4" *ngIf="listItem.number_of_children">
+			<div
+				class="position-relative"
+				*ngIf="listItem.number_of_children"
+				[ngClass]="listItem.children?.length ? 'pr-4' : ''"
+			>
 				<hyr-button
 					[icon]="listItem.children?.length ? 'ri-subtract-line' : 'ri-add-line'"
 					(click)="toggleItem($event, listItem)"
-					[ngClass]="listItem.number_of_children ? 'visible mr-2 collapse-button' : 'invisible d-none'"
+					[ngClass]="[
+						listItem.number_of_children ? 'visible mr-2 collapse-button' : 'invisible d-none',
+						!listItem.children?.length ? 'ml-n4' : ''
+					]"
 					[type]="listItem.children?.length ? 'btn-outline-primary' : 'btn-primary'"
 				>
 				</hyr-button>
@@ -43,14 +50,16 @@
 						></hyr-button>
 					</div>
 				</div>
-				<label class="d-flex flex-wrap align-items-center fs-14 gap-1 row-gap-1 m-0">
+				<label class="d-flex flex-wrap align-items-center fs-14 gap-1 row-gap-1">
 					<span class="text-capitalize text-headings">{{
 						'settings.org_structure.hiring_managers' | translate
 					}}</span>
 					<ng-container *ngIf="listItem.hiring_managers.length">
 						<hyr-name-container
 							[names]="listItem.hiring_managers"
-							background="bg-light"
+							curveType="rounded"
+							textColor="text-color"
+							background="bg-gray-700-light"
 							size="fs-14"
 						></hyr-name-container>
 					</ng-container>
@@ -65,7 +74,9 @@
 					<ng-container *ngIf="listItem.approvers.length">
 						<hyr-name-container
 							[names]="listItem.approvers"
-							background="bg-light"
+							curveType="rounded"
+							background="bg-gray-700-light"
+							textColor="text-color"
 							size="fs-14"
 						></hyr-name-container>
 					</ng-container>
