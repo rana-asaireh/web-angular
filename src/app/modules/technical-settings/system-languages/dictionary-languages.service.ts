@@ -1,0 +1,43 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { FilterOptions } from '@shared/models/dropdown-values.model';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { AddUpdateSystemLanguage, SystemLanguage, SystemLanguages } from '@shared/models/system-languages.model';
+import { apiPaths } from '@shared/api-paths';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class DictionaryLanguagesService {
+	constructor(private http: HttpClient) {}
+
+	getDictionaryLanguagesList(apiPath: string, params: FilterOptions): Observable<SystemLanguages> {
+		return this.http
+			.get<SystemLanguages>(apiPath, { params: params as any })
+			.pipe(
+				map((data: SystemLanguages) => {
+					return data;
+				}),
+			);
+	}
+
+	createDictionaryLanguage(apiPath: string, body: AddUpdateSystemLanguage): Observable<SystemLanguage> {
+		return this.http.post<SystemLanguage>(apiPath, {
+			...body,
+		});
+	}
+	updateDictionaryLanguage(apiPath: string, id: string, body: AddUpdateSystemLanguage): Observable<SystemLanguage> {
+		return this.http.put<SystemLanguage>(`${apiPath.replace('{id}', id)}`, body);
+	}
+
+	deleteDictionaryLanguage(apiPath: string, id: string, restore?: boolean): Observable<SystemLanguage> {
+		return this.http.delete<SystemLanguage>(`${apiPath.replace('{id}', id)}?_restore=${restore}`);
+	}
+
+	setPreferredDictionaryLanguage(language: string): Observable<SystemLanguage> {
+		return this.http.put<SystemLanguage>(`${apiPaths.dictionaryLanguages.setPreferredLanguage}`, {
+			lang: language,
+		});
+	}
+}

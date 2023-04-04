@@ -140,6 +140,7 @@ export const STATUS = {
 };
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE: 'your job application has been moved to next stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
@@ -152,6 +153,12 @@ export enum EVALUATION_APPROVAL_STATUS {
 	REJECTED = 0,
 }
 
+export enum JOB_SUGGESTION_ACTION {
+	DEFAULT_JOB_ACTION = 0,
+	SUGGEST_JOB = 1,
+	CONVERT_SUGGESTED_JOB = 2,
+}
+
 export enum JOB_OFFER_LINK_TYPES {
 	SHARE_WITH_APPROVERS = 'Share With Approvers',
 	SHARE_WITH_CANDIDATE = 'Share With Candidate',
@@ -161,3 +168,7 @@ export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
 export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
+export const EVALUATION_TYPE = {
+	EVALUATION_FORM: 'evaluation_form',
+	SURVEY_FORM: 'survey_form',
+};

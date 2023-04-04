@@ -37,7 +37,8 @@
 						"scripts": [
 							"node_modules/intl-tel-input/build/js/utils.js",
 							"src/app/shared/scripts/ResizeSensor.js",
-							"node_modules/sticky-sidebar/dist/sticky-sidebar.min.js"
+							"node_modules/sticky-sidebar/dist/sticky-sidebar.min.js",
+							"node_modules/mammoth/mammoth.browser.min.js"
 						],
 						"vendorChunk": true,
 						"extractLicenses": false,
@@ -69,7 +70,7 @@
 								{
 									"type": "initial",
 									"maximumWarning": "4mb",
-									"maximumError": "6mb"
+									"maximumError": "7mb"
 								},
 								{
 									"type": "anyComponentStyle",

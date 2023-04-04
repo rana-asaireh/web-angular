@@ -1,0 +1,10 @@
+<form class="row justify-content-center" [formGroup]="formGroup">
+	<hyr-form-input
+		*ngFor="let schema of schemas"
+		class="col-md-6 my-2"
+		[input]="schema"
+		[form]="formGroup"
+		(uploadStarted)="uploadStarted.emit()"
+		(fileUpdated)="fileUpdated.emit()"
+	></hyr-form-input>
+</form>

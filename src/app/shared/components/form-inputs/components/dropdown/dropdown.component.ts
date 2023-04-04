@@ -23,6 +23,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
 	@Output() dropdownScrolled = new EventEmitter<any>();
+	@Output() dropdownValueAssignedOnLoad = new EventEmitter<any>();
 	@Output() addTag = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
@@ -158,6 +159,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		// init the value
 		if (this.input.value) {
 			this.menuModel = this.input.value;
+			this.dropdownValueAssignedOnLoad.emit({ id: this.input.value, input: this.input });
 		}
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {

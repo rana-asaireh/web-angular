@@ -72,6 +72,7 @@
 	<ng-template #applyToJobModal>
 		<hyr-apply-to-job-modal
 			[currentJobPost]="applicantData?.job_post?._id"
+			[userId]="applicantData.jobseeker._id"
 			(closeModal)="closeModal()"
 			(appliedToJob)="applyToJob($event)"
 			[isLoading]="isLoading"

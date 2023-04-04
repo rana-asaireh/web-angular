@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -14,11 +14,11 @@ import { CandidateSearchService } from '../../../candidate-search/services/candi
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFile, viewCv } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../services/download-profile.service';
@@ -36,7 +36,7 @@ import { InterviewService } from '../../../services/interview.service';
 	templateUrl: './applicant-actions-list.component.html',
 	styleUrls: ['./applicant-actions-list.component.scss'],
 })
-export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
+export class ApplicantActionsListComponent implements AfterViewInit {
 	constructor(
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
@@ -52,6 +52,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private talentAcquistionService: TalentAcquisitionService,
 		private proccessFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
+		private route: ActivatedRoute,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -87,7 +88,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	folderList: any = {};
 	candidateRating!: Rating[];
 	isLoading = false;
-	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
@@ -607,6 +607,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	downloadApplicantCV(): void {
 		let fileKey = '';
+		let fileUrl = '';
 
 		if (this.applicantData.jobseeker.cvs.find(cv => cv.default)) {
 			fileKey = this.applicantData.jobseeker.cvs.find(cv => cv.default).file;
@@ -616,14 +617,17 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			fileKey = this.applicantData.job_seeker_cv;
 		}
 
+		fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
+		} else {
+			viewCv(fileUrl, fileKey, this.route, this.router);
 		}
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {

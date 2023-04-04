@@ -5,9 +5,9 @@ import { DashboardModalComponent } from '@shared/components/dashboard-modal/dash
 import { getPaginationInitials } from '@shared/constants/general';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { ApplicationDetailsList, DashboardDataModel } from '@shared/models/dashboard-data.model';
+import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
@@ -84,8 +84,9 @@ export class JobDetailsComponent implements OnInit {
 		];
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadJobsDetails(status);
-		this.modal.componentInstance.pageChanged.subscribe((page: number) => {
-			this.loadJobsDetails(status, { page });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			const [page, name] = event;
+			this.loadJobsDetails(status, { page, name });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadJobsDetails(status, { page: 1, name: search });
@@ -113,15 +114,13 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
-			.subscribe((data: ApplicationDetailsList) => {
+			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
-						data.docs,
-					);
+					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);
 					this.modal.componentInstance.loading = false;
-					this.pagination.page = data.page;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = data.limit;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
 				}
 			});
 	}
@@ -131,37 +130,39 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getJobsDetails(status, params, dashboardFilterQueryString.toString())
-			.subscribe((data: JobPostList) => {
+			.subscribe((elastic: ElasticResponse) => {
 				if (this.modal) {
-					this.modal.componentInstance.rows = data.docs.map((jobPost: JobPost) => {
+					this.modal.componentInstance.rows = elastic.hits.hits.map((data: Hit) => {
 						return {
-							job_number: jobPost.job_post_number,
-							job_title: jobPost.basic_details.title,
-							country: jobPost.extra_details?.job_country?.translations?.[this.currentLang]?.job_post,
-							city: jobPost.extra_details?.job_city
+							job_number: data._source.job_post_number,
+							job_title: data._source.basic_details.title,
+							country:
+								data._source.extra_details?.job_country?.translations?.[this.currentLang]?.job_post,
+							city: data._source.extra_details?.job_city
 								?.map((city: DropdownItem) => city.translations?.[this.currentLang]?.job_post)
 								?.join(','),
-							org_structure: jobPost.basic_details.org_structure?.name,
-							number_of_vacancies: jobPost.basic_details.number_of_vacancies,
+							org_structure: data._source.basic_details.org_structure?.name,
+							number_of_vacancies: data._source.basic_details.number_of_vacancies,
 							salary_range:
-								jobPost.extra_details?.expected_monthly_salary_from !== undefined
-									? jobPost.extra_details?.expected_monthly_salary_from +
+								data._source.extra_details?.expected_monthly_salary_from !== undefined
+									? data._source.extra_details?.expected_monthly_salary_from +
 									  ' - ' +
-									  jobPost.extra_details?.expected_monthly_salary_to
+									  data._source.extra_details?.expected_monthly_salary_to
 									: '',
 							job_details: {
 								isButton: true,
 								icon: 'visibility',
 								clicked: () => {
-									window.open(`/jobs/details/${jobPost._id}`);
+									window.open(`/jobs/details/${data._id}`);
 								},
 							},
 						};
 					});
 					this.modal.componentInstance.loading = false;
-					this.pagination.page = data.page;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = data.limit;
+
+					this.pagination.page = params?.page || 1;
+					this.pagination.collectionSize = elastic?.hits?.total?.value;
+					this.pagination.pageSize = 10;
 				}
 			});
 	}

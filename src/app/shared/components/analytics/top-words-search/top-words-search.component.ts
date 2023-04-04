@@ -7,7 +7,7 @@ import { CommonKeyword } from '@shared/models/dashboard-data.model';
 	styleUrls: ['./top-words-search.component.scss'],
 })
 export class TopWordsSearchComponent implements OnInit {
-	@Input() keywordsList: CommonKeyword[] = [];
+	@Input() keywordsList: CommonKeyword[] | undefined = [];
 
 	constructor() {}
 

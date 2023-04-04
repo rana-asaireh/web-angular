@@ -1,4 +1,5 @@
 {    "settings": {
+    "help": "Help",
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",
         "similar_job_titles": "Similar Job Title",
@@ -180,7 +181,7 @@
         "experience_level": "Experience Level",
         "from_value_should_be_less_than_to_value": "From value should be less than To value",
         "min_should_be_less_than_max": "Min should be less than Max",
-        "drag_tip": "Make Order Using Click Hold And Move",
+        "draged_tip": "Make Order Using Click Hold And Move",
         "gender": "Gender",
         "genders": "Genders",
         "visa_status": "Visa Status",
@@ -713,7 +714,13 @@
         "jobOffer_view_evaluation_forms": "Job Offer - View Evaluation Forms",
         "jobOffer_view_uploaded_documents": "Job Offer - View Uploaded Documents",
         "auditLog_list": "Audit Log - List",
-        "auditLog": "Audit Log"
+        "auditLog": "Audit Log",
+        "careerFairEvent": "Career Fair Events",
+        "careerFairEvent_list": "Career Fair Events - List",
+        "careerFairEvent_create": "Career Fair Events - Create",
+        "careerFairEvent_update": "Career Fair Events - Update",
+        "careerFairEvent_delete": "Career Fair Events - Delete",
+        "careerFairEvent_details": "Career Fair Events - Details"
     },
     "evaluation_form": {
         "skip" : "Skip",
@@ -1030,8 +1037,8 @@
         "benefits_list": "Benefits/Deductions List",
         "add_new_benefit": "Add New Benefit",
         "name_of_benefit": "Name of benefit",
-        "name_of_benefit_in_AR": "Name of benefit in Arabic",
-        "name_of_benefit_in_EN": "Name of benefit in English",
+        "names_of_benefit_in_AR": "Name of benefit in Arabic",
+        "names_of_benefit_in_EN": "Name of benefit in English",
         "percentage_100": "Percentage (%)",
         "percentage": "Percentage",
         "amount": "Amount",
@@ -1151,13 +1158,16 @@
         "internal_benchmarking_download_template": "Download Template",
         "upload_csv_file": "Upload csv file",
         "close": "Close",
-        "range": "Range ({{currency}})",
+        "range1": "Range ({{currency}})",
         "deleted_successfully": "Deleted Successfully",
         "are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
         "import_successful": "Import Completed Successfully",
         "submit": "Submit"
     },
     "stages_builder": {
+        "officer" : "Officer",
+        "optional": "Optional",
+        "initial_candidate_signature" : "Initial Candidate Signiture",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
         "offer_cycle": "Offer cycle",
@@ -1551,7 +1561,8 @@
         "Studymajors": "Studymajors",
         "Universities": "Universities",
         "Visastatuses": "Visastatuses",
-        "Default":"Default"
+        "Default":"Default",
+        "Career fair events": "Career Fair Events"
     },
     "job_templates": {
         "download_job_templates": "Download Job Templates",
@@ -1615,6 +1626,17 @@
         "dynamic_document_restore_confirmation": "Are you sure you want to restore this Dynamic document?",
         "list_of_variables": "List of Variables",
         "dynamic_document": "Dynamic Document"
+    },
+    "days":{
+        "one_day":"1 day",
+        "two_days":"2 days",
+        "three_days":"3 days",
+        "four_days":"4 days",
+        "five_days":"5 days",
+        "six_days":"6 days",
+        "seven_days":"7 days",
+        "send_after":"Send After",
+        "is_delay":"Is delay"
     },
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
     "restore_value_success": "{{value}} was restored successfully",

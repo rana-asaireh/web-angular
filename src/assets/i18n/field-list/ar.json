@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "show_deleted": "اظهار المحذوف",
+        "hide_deleted": "اخفاء المحذوف",
         "agency_applications" : "تطبيقات الوكالة",
         "agency_candidates" : "مرشحون الوكالة",
         "contract_periods":"مدة العقود",
@@ -245,6 +247,10 @@
         "Country of issue": "بلد الاصدار",
         "default": "الوضع الإفتراضي",
         "remark": "ملاحظة",
-        "job": "الوظيفة"
+        "job": "الوظيفة",
+        "registration_date_to": "تاريخ التسجيل إلى",
+        "registration_date_from": "تاريخ التسجيل من",
+        "sign_up_date": "تاريخ التسجيل",
+        "basic information": "المعلومات الأساسية"
     }
 }

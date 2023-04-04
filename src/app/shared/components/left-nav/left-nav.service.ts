@@ -119,6 +119,18 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 			{
+				section: 'career-fair-events',
+				title: 'career_fair_events.career_fair_events',
+				id: '9',
+				icon: '<span class="material-icons">school</span>',
+				link: '/admin/career-fair-events',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
+					websiteSettings?.career_fair_enabled,
+				children: [],
+			},
+			{
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
@@ -666,6 +678,16 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 					},
 				],
+			},
+			{
+				section: 'languages',
+				title: 'technical_settings.languages',
+				id: '16',
+				icon: '<span class="material-icons-outlined">language</span>',
+				children: [],
+				link: '/system-admin/languages',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 		];
 	}

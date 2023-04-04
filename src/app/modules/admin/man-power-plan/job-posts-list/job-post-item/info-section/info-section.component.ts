@@ -30,6 +30,7 @@ import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -42,7 +43,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
 	@Input() isSelected = false;
-	@Input() websiteSettings: any = null;
+	@Input() websiteSettings: WebsiteSettings | null = null;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
@@ -141,13 +142,22 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				});
 			}
 		} else {
-			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+			if (
+				!this.status &&
+				this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?.type &&
+				this.websiteSettings?.hiring_manager_suggesting_job
+			) {
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
+			} else {
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+			}
 			this.canPublishJob();
 		}
 		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
-		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
+		this.canAssignRecruiter = !!this.websiteSettings?.can_assign_recruiter;
 	}
 
 	formatRecruiterStr(): void {
@@ -246,7 +256,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			if (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },
@@ -254,6 +264,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			} else {
 				this.openConfirmation(action);
 			}
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB) {
+			this.router.navigate([`/admin/man-power-plan/suggest-vacancy/${this.jobPost._id}`]);
 		} else {
 			this.openConfirmation(action);
 		}
@@ -443,7 +455,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	canShareJob(): void {
-		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
+		const allShareOptionsOff = Object.values((this.websiteSettings as WebsiteSettings).social_media).every(
 			shareOption => shareOption === false,
 		);
 		if (allShareOptionsOff) {

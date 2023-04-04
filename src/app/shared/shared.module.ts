@@ -103,6 +103,8 @@ import { ConvertScorePipe } from './pipes/convert-score.pipe';
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
+import { RegistrationFormSectionFormComponent } from '../modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
+import { HelpPanelComponent } from './components/help-panel/help-panel.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { AgencyCandidateModalComponent } from '../modules/agency/agency-candidate-modal/agency-candidate-modal.component';
 import { AgencyCandidatesListItemComponent } from '../modules/agency/agency-candidates-list/agency-candidates-list-item/agency-candidates-list-item.component';
@@ -111,6 +113,9 @@ import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-bu
 import { AgencyCandidatesFilterComponent } from '../modules/agency/agency-candidates-filter/agency-candidates-filter.component';
 import { ProfileImageComponent } from './profile-image/profile-image.component';
 import { AgencyApplicantInfoComponent } from '../modules/agency/agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
+import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -199,6 +204,7 @@ const components = [
 	InfoCardComponent,
 	DashboardModalComponent,
 	UpdateJoiningDateComponent,
+	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,
 	AgencyCandidatesComponent,
 	AgencyCandidatesListItemComponent,
@@ -207,6 +213,11 @@ const components = [
 	AgencyCandidatesFilterComponent,
 	ProfileImageComponent,
 	AgencyApplicantInfoComponent,
+	HelpPanelComponent,
+	SignatureFormComponent,
+	FilesViewerComponent,
+	HelpPanelComponent,
+	FilesViewerComponent,
 ];
 
 @NgModule({
@@ -227,6 +238,7 @@ const components = [
 		NgbNavModule,
 		NgbCollapseModule,
 		AngularSignaturePadModule,
+		NgxDocViewerModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

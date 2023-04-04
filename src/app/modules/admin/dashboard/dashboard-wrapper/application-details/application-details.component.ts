@@ -1,10 +1,11 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { ApplicationDetailsList, DashboardDataModel, StageCount } from '@shared/models/dashboard-data.model';
+import { FunnelAnalytics } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
@@ -15,15 +16,15 @@ import { DashboardService } from '../../service/dashboard.service';
 	templateUrl: './application-details.component.html',
 	styleUrls: ['./application-details.component.scss'],
 })
-export class ApplicationDetailsComponent implements OnInit, OnChanges {
-	@Input() analytics!: DashboardDataModel;
+export class ApplicationDetailsComponent implements OnChanges {
+	@Input() stagesCount!: FunnelAnalytics[] | undefined;
 	@Input() dashboardFormGroup!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
 	formGroup: FormGroup = new FormGroup({});
 	stageTemplateInput: DynamicInput = {
-		key: 'stage_template',
+		key: 'application_stage_template',
 		label: 'man_power_plan.stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
@@ -31,25 +32,11 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	};
-	stagesCount: StageCount[] = [];
 
 	constructor(private dashboardService: DashboardService, private stagesBuilderService: StagesBuilderService) {}
-
-	ngOnInit(): void {
-		this.loadData();
-	}
-
-	loadData(): void {
+	ngOnChanges(): void {
 		if (this.websiteSettings.stage_templates_enabled) {
 			this.loadStageTemplates();
-		} else {
-			this.loadStagesCount();
-		}
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.analytics.currentValue) {
-			this.loadStagesCount();
 		}
 	}
 
@@ -76,26 +63,23 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 	}
 
 	loadStagesCount(): void {
-		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
-		this.dashboardService
-			.getStagesCount(
-				{ stage_template: this.formGroup.value.stage_template || '' },
-				dashboardFilterQueryString.toString(),
-			)
-			.subscribe((data: StageCount[]) => {
-				this.stagesCount = data;
-			});
+		const urlParameters = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		urlParameters.set('stage_template', this.dashboardFormGroup.value.application_stage_template || '');
+		this.dashboardService.getFunnelAnalytics(urlParameters.toString()).subscribe(data => {
+			data.shift();
+			this.stagesCount = data;
+		});
 	}
 
-	openApplicationsModal(stage: StageCount): void {
-		this.modal = this.dashboardService.openJobApplicationsModal(stage.name);
+	openApplicationsModal(stage: FunnelAnalytics): void {
+		this.modal = this.dashboardService.openJobApplicationsModal(stage.name as string);
 		this.modal.componentInstance.pagination = this.pagination;
-		this.loadApplications({ stage: stage._id });
+		this.loadApplications({ stage: stage._id as string });
 		this.modal.componentInstance.pageChanged.subscribe((page: number) => {
-			this.loadApplications({ stage: stage._id, page });
+			this.loadApplications({ stage: stage._id as string, page });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
-			this.loadApplications({ stage: stage._id, page: 1, email: search });
+			this.loadApplications({ stage: stage._id as string, page: 1, email: search });
 		});
 	}
 
@@ -104,15 +88,13 @@ export class ApplicationDetailsComponent implements OnInit, OnChanges {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
 			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
-			.subscribe((data: ApplicationDetailsList) => {
+			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(
-						data.docs,
-					);
+					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);
 					this.modal.componentInstance.loading = false;
-					this.pagination.page = data.page;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = data.limit;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
 				}
 			});
 	}
