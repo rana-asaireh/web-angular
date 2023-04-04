@@ -182,13 +182,7 @@
 							type="button"
 							icon="delete"
 							(clicked)="
-								deleteCompositeField(
-									field,
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex,
-									field.key
-								)
+								deleteCompositeField(sectionIndex, fieldIndex, mainCompositeFieldIndex, field.key)
 							"
 							*ngIf="
 								field.multiple &&
