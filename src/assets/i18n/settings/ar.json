@@ -709,6 +709,7 @@
         "careerFairEvent_create": "انشاء معرض الوظائف",
         "careerFairEvent_update": "تعديل معرض الوظائف",
         "careerFairEvent_delete": "حذف معرض الوظائف",
+        "dashboard_show_my_jobs" : " أظهر وظائفي في صفحة المعلومات",
         "careerFairEvent_details": "تفاصيل معرض الوظائف",
         "contractPeriod":"مدة العقد",
         "contractPeriod_create":"انشاء مدة العقد",

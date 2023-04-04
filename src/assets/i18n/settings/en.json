@@ -721,6 +721,7 @@
         "careerFairEvent_create": "Career Fair Events - Create",
         "careerFairEvent_update": "Career Fair Events - Update",
         "careerFairEvent_delete": "Career Fair Events - Delete",
+        "dashboard_show_my_jobs" : "Show My Jobs Dashboard",
         "careerFairEvent_details": "Career Fair Events - Details",
         "contractPeriod":"Contract period",
         "contractPeriod_create":"Contract period - Create",
