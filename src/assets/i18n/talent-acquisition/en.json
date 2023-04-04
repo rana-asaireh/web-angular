@@ -3,7 +3,6 @@
         "free_questions_name_unique" : "Free questions names should be unique for each category",
         "uploaded_by": "Uploaded by",
         "agency": "Agency",
-        "uploaded_by": "Uploaded By",
         "uploaded_by_agency" : "Uploaded By Agency",
         "accept_candidate_header" :"Accpet Candidate",
         "accept_candidate_body" :"Are you sure you want to accept this candidate ?",
