@@ -263,7 +263,11 @@ export class CurrentUserService {
 				if (this.isSuperAdmin() || this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)) {
 					return '/admin/dashboard';
 				} else if (
-					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
+				) {
+					return '/admin/man-power-plan/shared-profiles';
+				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||
