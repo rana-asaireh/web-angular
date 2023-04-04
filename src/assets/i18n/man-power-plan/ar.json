@@ -13,6 +13,7 @@
         "no_of_openings": "عدد الوظائف المتاحة",
         "contract_periods":"مدة العقود",
         "criteriaSector": "معيار القطاع",
+        "wrong_cv_template": "هذا ملف إكسل خاطئ للاستخدام ، يرجى تحميل نموذج السيرة الذاتية ثم استخدامه",
         "criteriaFunctionArea": "معيار المجال الوظيفي",
         "org_structure_unit" : "وحدة الهيكل التنظيمي",
         "job_name" : "اسم الوظيفة",

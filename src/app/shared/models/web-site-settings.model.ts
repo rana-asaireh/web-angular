@@ -95,6 +95,7 @@ export interface WebsiteSettings {
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	apply_new_agency_work_flow: boolean;
 	phone_default_country: DropdownListItem;
 	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;

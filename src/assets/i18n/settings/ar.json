@@ -1608,6 +1608,11 @@
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
         "delete_value_success": "تم حذف {{value}} بنجاح",
-        "restore_value_success": "تمت استعادة {{value}} بنجاح"
+        "restore_value_success": "تمت استعادة {{value}} بنجاح",
+        "agency_candidates" : "المرشحون من الوكالة",
+        "delete": "حذف",
+        "convert_candidate": "تحويل المرشح الى تطبيق ",
+        "accept_candidate" : "قبول",
+        "reject_candidate": "رفض"
 }
 }

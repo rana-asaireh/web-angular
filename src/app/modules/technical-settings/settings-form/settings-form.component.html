@@ -493,6 +493,18 @@
 			</div>
 		</div>
 
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.agency' | translate }}
+			</h6>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="agencyCandidateProtectedWorkFlow"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+
 		<hyr-button label="others.submit" classes="btn-primary mt-3" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

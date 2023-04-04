@@ -13,6 +13,7 @@
         "contract_periods":"Contract Periods",
         "criteriaSector": "Criteria Sector",
         "criteriaFunctionArea": "Criteria Function Area",
+        "wrong_cv_template": "This is a wrong excel to use, please download cv template then use it",
         "applications": "Applications",
         "all_applications": "Applications",
         "job_name":"Job Name",

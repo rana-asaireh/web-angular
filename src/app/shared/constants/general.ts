@@ -103,6 +103,8 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILTER_BY: 'filter_by',
 };
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
+
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
@@ -130,6 +132,11 @@ export const SHARED_ITEM_STATUS = {
 	ACCEPTED: 1,
 	PENDING: 2,
 	WAITING: 3,
+};
+export const STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
 };
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',

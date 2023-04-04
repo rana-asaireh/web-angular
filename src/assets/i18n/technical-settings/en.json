@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "agency" : "Agency",
+        "apply_new_agency_work_flow" : "Apply Agency Candidate Protected Work Flow",
         "hiring_manager_suggesting_job" : "Enable hiring manager suggested jobs workflow",
         "ability_to_show_is_ex_employee": "Hide is ex employee question",
         "languages": "Languages",
