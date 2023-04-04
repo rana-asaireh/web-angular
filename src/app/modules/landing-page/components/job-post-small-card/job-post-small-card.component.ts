@@ -15,6 +15,7 @@ export class JobPostSmallCardComponent implements OnInit {
 	@Input() title = '';
 	@Input() limit = '3';
 	@Input() isFlatCard: string | boolean = false;
+	@Input() showViewAllJobsButton: string | boolean = false;
 	// expecting sectors to be passed as string of ids comma separated
 	@Input() sectors = '';
 	jobPosts!: JobPosts;
@@ -26,6 +27,7 @@ export class JobPostSmallCardComponent implements OnInit {
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
 		this.isFlatCard = this.isFlatCard === 'true';
+		this.showViewAllJobsButton = this.showViewAllJobsButton === 'true';
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 

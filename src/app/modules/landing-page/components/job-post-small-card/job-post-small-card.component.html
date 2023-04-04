@@ -86,3 +86,12 @@
 		</div>
 	</div>
 </div>
+
+<div *ngIf="showViewAllJobsButton" class="view-all-jobs-container">
+	<a *ngIf="jobPosts?.docs?.length" href="/jobs" class="text-primary view-all-jobs">{{
+		'landing_page.view_all_jobs' | translate
+	}}</a>
+	<span *ngIf="!jobPosts?.docs?.length" class="no-jobs-available">{{
+		'landing_page.no_jobs_available' | translate
+	}}</span>
+</div>
