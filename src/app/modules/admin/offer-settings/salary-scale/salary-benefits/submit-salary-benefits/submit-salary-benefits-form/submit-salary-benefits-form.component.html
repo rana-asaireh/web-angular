@@ -1,6 +1,6 @@
 <form [formGroup]="formGroup">
-	<div class="row mx-n2">
-		<div class="col-12 col-lg-4 px-2">
+	<div class="row mx-n2 row-gap-1">
+		<div class="col-12 col-xl-4 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<hyr-benefits-main-inputs
@@ -15,10 +15,10 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-lg-8 px-2">
-			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<div class="col-12 col-xl-8 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [fullHeight]="false">
 				<ng-template #itemTemplate>
-					<div class="p-4 h-100">
+					<div class="p-4">
 						<hyr-main-benefit-items-form
 							*ngIf="mainBenefits && availableLanguages.length"
 							[formGroup]="formGroup"
@@ -31,7 +31,6 @@
 							(submitButtonClicked)="onSubmit()"
 						></hyr-main-benefit-items-form>
 					</div>
-					<!-- </div> -->
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>

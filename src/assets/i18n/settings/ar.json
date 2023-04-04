@@ -1026,9 +1026,9 @@
             "to_should_be_grater_than_from": "القيمة الكبرى يجب ان تكون اكبر من القيمة الصغرى",
             "approvers_first": "المعتمدين أولاً",
             "candidate_first": "المرشح أولا",
-            "add_new_benefits": "أضف مزايا/ خصومات جديدة",
-            "create_new_benefits": "إنشاء مزايا/ خصومات جديدة",
-            "update_benefits": "تحديث المزايا/ الخصومات",
+            "add_new_benefits_key": "أضف مزايا",
+            "create_new_benefits_key": "إنشاء مزايا",
+            "update_benefits_key": "تحديث المزايا",
             "country": "دولة",
             "city": "مدينة",
             "candidate_nationality": "جنسية المرشح",
@@ -1087,7 +1087,8 @@
             "add_units":"إضافة وحدات",
             "list_of_levels":"قائمة المستويات",
             "name_units":"وحدات {{index}}"   ,
-             "approvers_list":"قائمة المعتمدين"
+             "approvers_list":"قائمة المعتمدين",
+             "add_variable":"أضف {{variable}}"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",

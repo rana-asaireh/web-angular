@@ -1034,9 +1034,9 @@
         "to_should_be_grater_than_from": "To should be grater than from",
         "approvers_first": "Approvers First",
         "candidate_first": "Candidate First",
-        "add_new_benefits": "Add New Benefits/Deductions",
-        "create_new_benefits": "Create New Benefits/Deductions",
-        "update_benefits": "Update Benefits/Deductions",
+        "add_new_benefits_key": "Add New Benefits",
+        "create_new_benefits_key": "Create New Benefits",
+        "update_benefits_key": "Update Benefits",
         "country": "Country",
         "city": "City",
         "candidate_nationality": "Candidate Nationality",
@@ -1108,7 +1108,8 @@
          "add_units":"Add Units",
          "list_of_levels":"List Of Levels",
          "name_units":"{{index}} Units",
-         "approvers_list":"Approvers List"
+         "approvers_list":"Approvers List",
+         "add_variable":"Add {{variable}} "
     },
     "email_templates": {
         "checklist_item": "Checklist Item",

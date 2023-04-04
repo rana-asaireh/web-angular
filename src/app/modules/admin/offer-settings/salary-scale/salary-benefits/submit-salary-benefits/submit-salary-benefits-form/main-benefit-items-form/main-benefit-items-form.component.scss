@@ -4,18 +4,8 @@
 	color: $primary !important;
 }
 
-.footer-buttons {
-	bottom: 24px;
-	right: 24px;
-}
-
 ::ng-deep {
 	.add-new-benefit {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, 0);
-
 		button {
 			width: 116px !important;
 			height: 116px !important;

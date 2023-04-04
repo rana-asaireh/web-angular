@@ -644,10 +644,6 @@
         "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
         "levels":"Levels",
         "benefits_and_deductions":"Benefits and Deductions",
-        "add_free_text":"Add Free Text",
-        "add_percentage":"Add Percentage",
-        "add_amount":"Add Amount",
-        "add_combined":"Add Combined",
         "registration_date": "Registration date",
         "onboarding_form":"OnBoarding Form"
     }

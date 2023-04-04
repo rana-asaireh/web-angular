@@ -1,6 +1,9 @@
 <div
 	class="mb-2"
-	[ngClass]="{ 'col-6': !mainBenefitFormGroup.get('formula'), 'col-md-8': mainBenefitFormGroup.get('formula') }"
+	[ngClass]="{
+		'col-12 col-lg-6': !mainBenefitFormGroup.get('formula'),
+		'col-md-8': mainBenefitFormGroup.get('formula')
+	}"
 >
 	<div class="mb-2" *ngFor="let benefitName of namesList.controls; let index = index">
 		<hyr-form-input
