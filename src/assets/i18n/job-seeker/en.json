@@ -269,6 +269,7 @@
         "question_submitted_successfully": "Question submitted successfully!",
         "assessment_completed_successfully": "Assessment completed successfully!",
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
-        "view_documents":"View Documents"
+        "view_documents":"View Documents",
+        "years_from_to": "{{years_of_experience_from}} - {{years_of_experience_to}} years"
     }
 }

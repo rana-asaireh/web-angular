@@ -11,6 +11,7 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,7 +20,11 @@ export class JobSeekerJobsService {
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
 
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+	) {}
 
 	/**
 	 * get all jobs items
@@ -109,7 +114,10 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: `${extraDetails?.years_of_experience_from} - ${extraDetails?.years_of_experience_to} Years`,
+				value: this.translateService.instant('job_seeker.years_from_to', {
+					years_of_experience_to: extraDetails?.years_of_experience_to,
+					years_of_experience_from: extraDetails?.years_of_experience_from,
+				}),
 			});
 		} else if (
 			name === 'monthly_salary_range' &&
