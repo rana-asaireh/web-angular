@@ -25,7 +25,7 @@ export class OffersListHistoryComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		if (!this.offersList.length) {
+		if (!this.offersList?.length) {
 			this.getOffersList();
 		}
 	}
