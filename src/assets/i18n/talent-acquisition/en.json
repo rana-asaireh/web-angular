@@ -611,6 +611,8 @@
         "offer_accept": "Offer has been accepted",
         "offer_reject": "Offer has been rejected",
         "view_more": "View More",
-        "profile_shared":"profile shared"
+        "profile_shared":"profile shared",
+        "update_approvers" :"Update Approvers",
+        "update_and_share_approvers" : "Update and share with approvers"
     }
 }
