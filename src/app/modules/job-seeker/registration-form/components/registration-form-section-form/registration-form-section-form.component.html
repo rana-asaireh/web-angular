@@ -30,6 +30,7 @@
 				[keyReference]="field.keyReference"
 				translationsPrefix="fields_list"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
+				(dropdownValueAssignedOnLoad)="dropDownChanged($event, sectionIndex, fieldIndex)"
 			></hyr-dynamic-input-painter>
 		</div>
 
@@ -181,13 +182,7 @@
 							type="button"
 							icon="delete"
 							(clicked)="
-								deleteCompositeField(
-									field,
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex,
-									field.key
-								)
+								deleteCompositeField(sectionIndex, fieldIndex, mainCompositeFieldIndex, field.key)
 							"
 							*ngIf="
 								field.multiple &&

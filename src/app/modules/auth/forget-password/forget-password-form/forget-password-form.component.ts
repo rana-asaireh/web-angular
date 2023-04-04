@@ -15,7 +15,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 export class ForgetPasswordFormComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
-	@Input() isPasswordExpired = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
@@ -38,7 +37,10 @@ export class ForgetPasswordFormComponent implements OnInit {
 			hideTopLabel: true,
 			isNgbRadio: false,
 			vertical: true,
-			values: [{ value: 'resetPassword', label: 'reset_password.reset_password' }],
+			values: [
+				{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
+				{ value: 'resetPassword', label: 'reset_password.reset_password' },
+			],
 		},
 
 		validations: { exists: true },
@@ -49,9 +51,6 @@ export class ForgetPasswordFormComponent implements OnInit {
 	ngOnInit(): void {
 		// generate the password form
 		this.form = this.inputsGenerator.generateFormGroup([this.email]);
-		if (!this.isPasswordExpired) {
-			this.emailType.config?.values?.push({ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' });
-		}
 	}
 
 	// on submit forget password form will send the data to forget password page

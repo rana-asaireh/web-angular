@@ -12,7 +12,6 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
-
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -178,6 +177,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				if (this.activatedRoute.snapshot.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
 			});
 	}
 

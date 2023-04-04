@@ -101,6 +101,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		});
 		modal.componentInstance.approversUpdated = this.activeOffer.approvers_updated;
 		modal.componentInstance.isApproversFirst = isApproversFirst;
+		modal.componentInstance.isApproversFirstFromActiveOffer = this.activeOffer.approvers_first;
 		modal.result
 			.then((data: any) => {
 				this.offerApproversUpdated.emit({
@@ -171,6 +172,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;
+			modal.componentInstance.initialSignatureRequired =
+				this.application?.current_stage?.stage?.initial_candidate_signature || false;
 			modal.result.then(
 				() => {
 					this.offerUpdated.emit();

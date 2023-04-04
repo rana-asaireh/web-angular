@@ -14,6 +14,7 @@ export interface Country {
 	_id: string;
 	deleted?: boolean;
 	translations?: Translation;
+	is_other?: boolean;
 }
 export interface City {
 	name?: string;

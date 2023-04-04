@@ -380,11 +380,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					);
 					this.salaryScale.showSalaryOutOfRangeWarning = isSalaryOutOfRange;
 					isSalaryOutOfRange
-						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
+						? ((this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation),
+						  (this.isGenerateNewOfferDisabled = isSalaryOutOfRange))
 						: this.calculateBenefits(filterQuery);
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
+					} else {
+						this.isGenerateNewOfferDisabled = !filterControlValidation;
 					}
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
@@ -410,8 +413,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// to reset form on change salary after replacement
+				if (this.isOfferEditModeActive) {
+					this.isOfferEditModeActive = false;
+					this.isGenerateNewOfferDisabled = true;
+					this.isThereBenefits = false;
+					this.offerLetterChanged({ id: this.currentOfferLetter._id });
+					if (this.currentRoutingDoc) {
+						this.routingDocChanged({ id: this.currentRoutingDoc._id });
+					}
+				}
 				// and to make replacement button disabled before benefit modal is open
-				this.isGenerateNewOfferDisabled = !event.control.valid;
+				this.isGenerateNewOfferDisabled = !event.control?.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -826,7 +839,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.formGroup.get('salaryToBeOffer')?.setValue('');
 			this.isThereBenefits = false;
 			this.offerLetterChanged({ id: this.currentOfferLetter._id });
-			this.routingDocChanged({ id: this.currentRoutingDoc._id });
+			if (this.currentRoutingDoc) {
+				this.routingDocChanged({ id: this.currentRoutingDoc._id });
+			}
 		}
 	}
 
@@ -867,7 +882,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.generateSalaryScale();
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		}
 	}
 
@@ -879,7 +894,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.preferredCurrency = JOB_CURRENCY.SYSTEM_CURRENCY;
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		}
 	}
 

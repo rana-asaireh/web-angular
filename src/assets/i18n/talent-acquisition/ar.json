@@ -1,9 +1,11 @@
 {
     "talent_acquisition": {
+        "free_questions_name_unique" : "يجب أن تكون أسماء الأسئلة الحرة غير متكررة لكل مجموعة ",
         "approval_status": "حالة القبول",
         "interview_suggested_date":"الموعد المقترح للمقابلة",
         "joining_date_changed": "تاريخ الانضمام تغير من",
         "is_set": "تم تعيينه",
+        "waiting_confirmation": "بانتظار التأكيد",
         "candidate_information": "معلومات المرشح",
         "job_information" : "معلومات الوظيفة",
         "view_candidate_details" : "عرض تفاصيل المرشح",
@@ -35,6 +37,7 @@
         "number_of_applications": "عدد طلبات التوظيف",
         "number_of_candidates": "عدد المرشحين",
         "handled_by": "تمت من خلال {{handledBy}}",
+        "confirmed_by": "تم التأكيد من {{confirmedBy}}",
         "or": "او",
         "with_roles": "لديه صلاحيات",
         "shared_applicants": "مشاركة المتقدمين",
@@ -356,8 +359,11 @@
         "approve_comment": "التعليق على الموافقة",
         "joining_date": "تاريخ الانضمام",
         "use_mouse_to_draw_signature": "الرجاء استخدام الفأره لرسم توقعيك في الصندوق الاسفل ",
+        "use_mouse_to_draw_initial_signature": "الرجاء استخدام الفأره لرسم توقعيك الأولي في الصندوق الاسفل ",
         "or_import_your_signature_image": "أو قم باستيراد صورة توقيعك",
+        "or_import_your_initial_signature_image": "أو قم باستيراد صورة توقيعك الأولية",
         "signature_image": "صورة التوقيع",
+        "initial_signature_image": "صورة التوقيع الأولية",
         "please_add_your_signature": "الرجاء اضافة توقيعك",
         "please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
         "offer_shared_with_approver": "عرض مشترك مع المعتمد",
@@ -593,6 +599,8 @@
         "offer_signed" : "تمّ توقيع العرض الوظيفي بدلًا عن المتقدّم للوظيفة بواسطة المستخدم الرّئيسي/ مسؤول التّوظيف",
         "offer_accept":"تمّ الموافقة على العرض الوظيفي",
         "offer_reject":"تمّ رفض العرض الوظيفي",
-        "assessment_history": "تاريخ التقييم"
+        "assessment_history": "تاريخ التقييم",
+        "update_approvers" :"تحديث المعتمدين",
+        "update_and_share_approvers" : "تحديث و مشاركة المعتمدين"
     }
 }

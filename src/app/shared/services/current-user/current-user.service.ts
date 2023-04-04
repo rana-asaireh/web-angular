@@ -12,6 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,12 +37,20 @@ export class CurrentUserService {
 		private router: Router,
 		private injector: Injector,
 		private http: HttpClient,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {
 		setTimeout(() => {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
 			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 				this.defaultLanguage = settings.default_language;
 			});
+		});
+	}
+
+	switchPreferredLanguage(lang: string): void {
+		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
+			this.localStorageService.setLocalStorageItem('language', lang);
+			location.reload();
 		});
 	}
 
@@ -52,8 +61,7 @@ export class CurrentUserService {
 	switchLanguage(lang: string): void {
 		// i think here we need to reload the page
 		if (lang !== this.getCurrentLanguage()) {
-			this.localStorageService.setLocalStorageItem('language', lang);
-			location.reload();
+			this.switchPreferredLanguage(lang);
 			return;
 		}
 		this.localStorageService.setLocalStorageItem('language', lang);

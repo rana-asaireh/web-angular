@@ -1,5 +1,7 @@
 {
     "talent_acquisition": {
+        "free_questions_name_unique" : "Free questions names should be unique for each category",
+        "uploaded_by": "Uploaded by",
         "interview_suggested_date":"Interview Suggested Date",
         "joining_date_changed": "Joining date changed from",
         "is_set": "has been set",
@@ -353,7 +355,10 @@
         "joining_date": "Joining Date",
         "use_mouse_to_draw_signature": "Please use the mouse to draw your signature inside the below box",
         "or_import_your_signature_image": "Or import your signature image",
+        "use_mouse_to_draw_initial_signature": "Please use the mouse to draw your initial signature inside the below box",
+        "or_import_your_initial_signature_image": "Or import your initial signature image",
         "signature_image": "Signature Image",
+        "initial_signature_image": "Initial Signature Image",
         "please_add_your_signature": "Please Add Your Signature",
         "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
@@ -610,6 +615,8 @@
         "offer_reject": "Offer has been rejected",
         "view_more": "View More",
         "profile_shared":"profile shared",
-        "assessment_history": "Assessment History"
+        "assessment_history": "Assessment History",
+        "update_approvers" :"Update Approvers",
+        "update_and_share_approvers" : "Update and share with approvers"
     }
 }

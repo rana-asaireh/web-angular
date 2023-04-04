@@ -133,6 +133,7 @@ export const SHARED_ITEM_STATUS = {
 };
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE: 'your job application has been moved to next stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
@@ -154,3 +155,7 @@ export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
 export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
+export const EVALUATION_TYPE = {
+	EVALUATION_FORM: 'evaluation_form',
+	SURVEY_FORM: 'survey_form',
+};

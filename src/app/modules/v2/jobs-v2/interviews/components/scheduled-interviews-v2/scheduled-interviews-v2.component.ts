@@ -11,6 +11,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -81,5 +82,12 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
 		scrollTo();
+	}
+
+	reset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
+		if (!this.filtersV2Service.checkEmptyRoutes()) {
+			this.loadInterviews();
+		}
 	}
 }
