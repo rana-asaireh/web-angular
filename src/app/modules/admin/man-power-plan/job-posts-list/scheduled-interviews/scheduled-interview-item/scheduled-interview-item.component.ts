@@ -54,6 +54,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	allSubmitted = false;
 	websiteSettings!: WebsiteSettings;
 	timeZoneOffset?: string;
+	currentUserLanguage = '';
 
 	constructor(
 		private datePipe: DatePipe,
@@ -75,6 +76,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.loadWebsiteSettings();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadWebsiteSettings(): void {

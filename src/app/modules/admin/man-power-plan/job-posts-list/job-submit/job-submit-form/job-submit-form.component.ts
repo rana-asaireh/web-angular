@@ -69,7 +69,6 @@ import {
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { ActivatedRoute } from '@angular/router';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 
@@ -96,16 +95,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
+	@Input() selectedLanguage = '';
+	@Input() isDisabled = false;
+	@Input() canEditOnPublish = true;
+	@Input() isPublish = false;
 	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
 	@Output() isFormDisabled: EventEmitter<{ value: boolean }> = new EventEmitter();
+	@Output() templateChanged: EventEmitter<any> = new EventEmitter();
+	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	registrationFormsData: RegistrationForm[] = [];
-	isPublish = false;
-	canEditOnPublish = true;
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
@@ -230,7 +233,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
-	isDisabled = false;
 	// fields that will have visibility option on job seeker side
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
@@ -1100,7 +1102,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	isNomineeShown = true;
 
 	constructor(
-		private route: ActivatedRoute,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
@@ -1128,7 +1129,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.isPublish = !!this.route?.snapshot?.queryParams?.publish;
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -1381,6 +1381,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
+
 				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
 					sector?.options?.unshift({
 						id: -1,
@@ -1445,9 +1446,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
-					title: template.job_title,
-					jobDescription: template.job_description,
-					jobRequirements: template.job_requirements,
+					title: template?.translations?.[this.selectedLanguage]?.job_title || template.job_title,
+					jobDescription:
+						template?.translations?.[this.selectedLanguage]?.job_description || template.job_description,
+					jobRequirements:
+						template?.translations?.[this.selectedLanguage]?.job_requirements || template?.job_requirements,
 					sector: template.sector?._id,
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,
@@ -1474,6 +1477,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						this.assignTemplateOrgStructure(template);
 					});
 				}
+				this.templateChanged.emit(template);
 			});
 		}
 	}
@@ -1505,7 +1509,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// If jobExpiryDate Exists(because its required to be filled) ,then full details is filled before.
 			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
 				this.form?.disable();
-				this.canEditOnPublish = false;
+				this.canEditOnPublishChanged.emit(false);
 			} else {
 				// Basic will be disabled if  full details is not filled
 				this.form?.get('job_code')?.disable();
@@ -1514,7 +1518,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form?.get('recruiters')?.disable();
 				this.form?.get('numberOfVacancies')?.disable();
 				this.form?.get('budgeted')?.disable();
-				this.canEditOnPublish = true;
+				this.canEditOnPublishChanged.emit(true);
 			}
 		}
 
@@ -3295,7 +3299,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCountryValueIsOther(): void {
-		if (this.form.controls.countryOfTheJob.value === this.otherId) {
+		if (this.form?.controls?.countryOfTheJob?.value === this.otherId) {
 			this.changeCityValidation(false);
 		} else {
 			this.changeCityValidation(true);

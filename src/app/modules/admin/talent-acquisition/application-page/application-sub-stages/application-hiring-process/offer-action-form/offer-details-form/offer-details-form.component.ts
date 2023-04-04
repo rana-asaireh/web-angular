@@ -1002,7 +1002,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
-			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
+			{
+				name: '${Job_Title}',
+				value: this.jobPost?.translations?.[this.LANGUAGE]?.title || this.jobPost.basic_details.title,
+			},
 			{
 				name: '${Job_Unit}',
 				value: this.getOrgStructureUnit(),

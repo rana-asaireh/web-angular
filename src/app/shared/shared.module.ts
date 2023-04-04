@@ -113,6 +113,7 @@ import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-bu
 import { AgencyCandidatesFilterComponent } from '../modules/agency/agency-candidates-filter/agency-candidates-filter.component';
 import { ProfileImageComponent } from './profile-image/profile-image.component';
 import { AgencyApplicantInfoComponent } from '../modules/agency/agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
+import { LanguagesTabsComponent } from './components/languages-tabs/languages-tabs.component';
 import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
@@ -214,6 +215,7 @@ const components = [
 	ProfileImageComponent,
 	AgencyApplicantInfoComponent,
 	HelpPanelComponent,
+	LanguagesTabsComponent,
 	SignatureFormComponent,
 	FilesViewerComponent,
 	HelpPanelComponent,

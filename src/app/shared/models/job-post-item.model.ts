@@ -1,6 +1,6 @@
 import { Admin } from './admin.model';
 import { Unit } from './org-structure';
-import { ExternalShare, ExtraDetails } from './job-post.model';
+import { ExternalShare, ExtraDetails, FieldsTranslations } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
@@ -121,6 +121,8 @@ export interface JobPost {
 		body: string;
 		at: Date;
 	};
+
+	translations: FieldsTranslations;
 	suggested_by?: SuggestedBy;
 }
 

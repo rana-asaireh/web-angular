@@ -31,6 +31,7 @@ export class SharedJobItemComponent implements OnInit {
 	isAdmin = false;
 	websiteSettings: WebsiteSettings | undefined;
 	USER_TYPES = USER_TYPES;
+	currentUserLanguage = '';
 	agencyCandidateProtectedWorkFlow = false;
 
 	constructor(

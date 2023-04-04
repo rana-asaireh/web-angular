@@ -111,7 +111,9 @@ export interface SelectionCriteria {
 	gender: boolean;
 	language: boolean;
 }
-
+export type FieldsTranslations = {
+	[key in string]: { job_description: string; job_requirements: string; title: string };
+};
 export interface JobPost {
 	id: string;
 	basic_details: BasicDetails;
@@ -123,6 +125,7 @@ export interface JobPost {
 	hidden_fields?: HiddenFields;
 	job_extra_fields?: JobExtraFieldInput[];
 	suggested?: boolean;
+	translations: FieldsTranslations;
 }
 
 export interface JobPostField {
@@ -353,6 +356,9 @@ export interface JobPostGETModel {
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
 	comment?: string;
+	translations: {
+		[key in string]: { job_description: string; job_requirements: string; title: string };
+	};
 	show_nominee_section: boolean;
 }
 
