@@ -48,7 +48,10 @@ export class CurrentUserService {
 	}
 
 	switchPreferredLanguage(lang: string): void {
-		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe();
+		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
+			this.localStorageService.setLocalStorageItem('language', lang);
+			location.reload();
+		});
 	}
 
 	isCurrentUserLoggedIn(): boolean {
@@ -59,8 +62,6 @@ export class CurrentUserService {
 		// i think here we need to reload the page
 		if (lang !== this.getCurrentLanguage()) {
 			this.switchPreferredLanguage(lang);
-			this.localStorageService.setLocalStorageItem('language', lang);
-			location.reload();
 			return;
 		}
 		this.localStorageService.setLocalStorageItem('language', lang);
