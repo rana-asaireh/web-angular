@@ -144,7 +144,7 @@ export class JobPostImportService {
 					?.map((city: string) => city.split(':')[1]?.trim())
 					?.filter(item => item),
 				sector,
-				functional_area: functionalArea,
+				...(functionalArea && { functional_area: functionalArea }),
 				minimum_education: minimumEducation,
 				experience_level: applicantExperienceLevel,
 				benefits: benefits
