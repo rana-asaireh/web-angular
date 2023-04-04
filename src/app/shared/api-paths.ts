@@ -6,6 +6,7 @@ export const apiPaths = {
 		createDictionaryLanguage: `${environment.apiPath}/dictionary-languages`,
 		deleteDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
 		updateDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		defaultLanguage: `${environment.apiPath}/dictionary-languages/default`,
 		setPreferredLanguage: `${environment.apiPath}/users/preferred-lang`,
 	},
 	translation: {
@@ -735,6 +736,14 @@ export const apiPaths = {
 			update: `${environment.apiPath}/agencies/documents/{id}`,
 			delete: `${environment.apiPath}/agencies/{agency_id}/documents/{id}`,
 		},
+		addCandidate: `${environment.apiPath}/agencies/add-candidate`,
+		deleteCandidate: `${environment.apiPath}/agencies/remove-agency-candidate/{id}`,
+		getAgencyCandidates: `${environment.apiPath}/agencies/agency-candidates/{id}`,
+		convertAgencyCandidate: `${environment.apiPath}/agencies/convert-agency-candidate/{id}`,
+		getAgencyCandidate: `${environment.apiPath}/agencies/candidate/{id}`,
+		bulkCandidateTemplate: `${environment.apiPath}/agencies/bulk-candidate-template`,
+		agencyCandidateAction: `${environment.apiPath}/agencies/agency-candidate-action/{action}/{id}`,
+		validateBulkCandidate: `${environment.apiPath}/agencies/bulk-candidate-upload`,
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,

@@ -228,6 +228,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		);
 	}
 
+	canViewUploadedByAgency(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+		);
+	}
+
 	canViewAnalytics(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||

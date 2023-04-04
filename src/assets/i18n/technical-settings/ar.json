@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "agency" : "الوكالة",
+        "apply_new_agency_work_flow" : "تفعيل  تغيير آلية عمل الوكيل",
+        "hiring_manager_suggesting_job" : "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
         "ability_to_show_is_ex_employee" : "اخفاء سؤال هل أنت موظف سابق",
         "languages": "اللغات",
         "language_name": "اسم اللغة",

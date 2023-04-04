@@ -39,12 +39,12 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 	styleUrls: ['./job-templates-form.component.scss'],
 })
 export class JobTemplatesFormComponent implements OnInit, OnChanges {
-	@Output() formSubmitted = new EventEmitter();
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
+	@Input() defaultLanguage = '';
+	@Output() formSubmitted = new EventEmitter();
 	hiringManagers: Option[] = [];
-
 	label = 'settings.admin.forms.create_to';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
@@ -266,6 +266,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.languages,
 				);
 			}
+
 			this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 				this.orgStructureList = currentUserOrgStructures?.docs;
 				const optionExists = this.orgStructureList.some(
@@ -292,21 +293,26 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsService.generateFormGroup([
-			this.code,
-			this.sector,
-			this.functionalArea,
-			this.jobRequirements,
-			this.jobDescription,
-			this.jobTitle,
-			this.title,
-			this.orgStructure,
-			this.education,
-			this.languages,
-			this.skills,
-			this.yearsOfExperienceFrom,
-			this.yearsOfExperienceTo,
-		]);
+		this.formGroup.addControl('job_code', this.inputsService.generateFormControl(this.code));
+		this.formGroup.addControl('sector', this.inputsService.generateFormControl(this.sector));
+		this.formGroup.addControl('functional_area', this.inputsService.generateFormControl(this.functionalArea));
+		this.formGroup.addControl('job_requirements', this.inputsService.generateFormControl(this.jobRequirements));
+		this.formGroup.addControl('job_description', this.inputsService.generateFormControl(this.jobDescription));
+		this.formGroup.addControl('job_title', this.inputsService.generateFormControl(this.jobTitle));
+		this.formGroup.addControl('title', this.inputsService.generateFormControl(this.title));
+		this.formGroup.addControl('org_structure', this.inputsService.generateFormControl(this.orgStructure));
+		this.formGroup.addControl('minimum_education', this.inputsService.generateFormControl(this.education));
+		this.formGroup.addControl('languages', this.inputsService.generateFormControl(this.languages));
+		this.formGroup.addControl('skills', this.inputsService.generateFormControl(this.skills));
+		this.formGroup.addControl(
+			'years_of_experience_from',
+			this.inputsService.generateFormControl(this.yearsOfExperienceFrom),
+		);
+		this.formGroup.addControl(
+			'years_of_experience_to',
+			this.inputsService.generateFormControl(this.yearsOfExperienceTo),
+		);
+
 		this.formGroup.addControl('approvers', this.approversFormGroup);
 		this.formGroup.addControl('hiring_managers', this.hiringManagersFormGroup);
 		this.getFunctionalAreasList();
@@ -342,9 +348,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.onOrgStructureChangeObservable({ id: changes.formValue.currentValue.org_structure }).subscribe(() => {
 			this.ref.detectChanges();
 			const orgStructureLevels = {};
+
 			changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
 				if (this.selectedOrgStructure) {
-					orgStructureLevels[this.selectedOrgStructure.levels[index]._id] = unit;
+					orgStructureLevels[this.selectedOrgStructure.levels[index]?._id] = unit;
 				}
 			});
 			const salaryScaleUnits = {};
@@ -370,7 +377,17 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
 				}),
 				recruiters: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => admin._id),
+				job_title:
+					changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_title ||
+					changes.formValue.currentValue?.job_title,
+				job_description:
+					changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_description ||
+					changes.formValue.currentValue?.job_description,
+				job_requirements:
+					changes.formValue.currentValue?.translations?.[this.defaultLanguage]?.job_requirements ||
+					changes.formValue.currentValue?.job_requirements,
 			});
+
 			this.recruiters = {
 				...this.recruiters,
 				config: {
@@ -388,15 +405,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			const approvers = {};
 			this.selectedOrgStructure?.levels.forEach((level, index) => {
 				this.onOrgStructureLevelUnitSelected(level, true);
-				hiringManagers[level._id] = this.formValue.hiring_managers[index].admins.map(
+				hiringManagers[level._id] = this.formValue.hiring_managers[index]?.admins.map(
 					(admin: Admin) => admin._id,
 				);
-				approvers[level._id] = this.formValue.approvers[index].admins.map((admin: Admin) => admin._id);
+				approvers[level._id] = this.formValue.approvers[index]?.admins.map((admin: Admin) => admin._id);
 				this.approverInputs[index] = {
 					...this.approverInputs[index],
 					config: {
 						...this.approverInputs[index].config,
-						currentOption: this.formValue.approvers[index].admins.map((admin: Admin) => {
+						currentOption: this.formValue.approvers[index]?.admins.map((admin: Admin) => {
 							return {
 								id: 0,
 								key: admin._id,
@@ -409,7 +426,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					...this.hiringManagerInputs[index],
 					config: {
 						...this.hiringManagerInputs[index].config,
-						currentOption: this.formValue.hiring_managers[index].admins.map((admin: Admin) => {
+						currentOption: this.formValue.hiring_managers[index]?.admins.map((admin: Admin) => {
 							return {
 								id: 0,
 								key: admin._id,

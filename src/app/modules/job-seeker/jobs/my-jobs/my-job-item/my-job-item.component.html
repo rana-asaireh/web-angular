@@ -2,8 +2,11 @@
 	<div class="d-lg-flex justify-content-lg-between mb-2">
 		<div class="d-flex flex-column">
 			<a href="/jobs/details/{{ jobItem.job_post._id }}"
-				><h6 class="font-weight-bold fs-16 text-capitalize">{{ jobItem.job_post.basic_details.title }}</h6></a
+				><h6 class="font-weight-bold fs-16 text-capitalize">
+					{{ jobItem?.job_post?.translations?.[language]?.title || jobItem?.job_post?.basic_details?.title }}
+				</h6></a
 			>
+
 			<span class="fs-14">
 				{{ jobItem.job_post.extra_details.job_city | joinArray
 				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">,</span>

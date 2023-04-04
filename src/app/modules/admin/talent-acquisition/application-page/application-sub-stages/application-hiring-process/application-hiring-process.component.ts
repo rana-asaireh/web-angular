@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
-import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -11,7 +11,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -68,7 +68,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	hasActiveInterview = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
-	evaluationResults: EvaluationResult[] = [];
+	evaluationResults: Evaluation[] = [];
 	unsuccessfulStage: Stage | undefined;
 	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
@@ -471,6 +471,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	submitMoveToStage(): void {
 		this.refreshApplicant.emit({});
+		this.isLoading = false;
 	}
 
 	updateCheckListItem(response: ChecklistResponse): Observable<any> {

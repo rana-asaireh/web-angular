@@ -41,7 +41,7 @@
 			(click)="openApplication()"
 		>
 			<div *ngIf="showJobTitle">
-				{{ jobDetails?.basic_details?.title }}
+				{{ jobDetails?.translations?.[currentLanguage]?.title || jobDetails?.basic_details?.title }}
 			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"

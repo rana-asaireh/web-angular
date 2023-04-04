@@ -1,6 +1,16 @@
 {
     "talent_acquisition": {
         "free_questions_name_unique" : "يجب أن تكون أسماء الأسئلة الحرة غير متكررة لكل مجموعة ",
+        "agency" : "الوكالة",
+        "uploaded_by_agency" : "تم الرفع من قبل الوكالة",
+        "accept_candidate_header" :"قبول المرشح",
+        "accept_candidate_body" :"هل أنت متأكد أنك تريد قبول المرشح ؟",
+        "candidate_accepted_successfully" : "تم قبول المرشح بنجاح",
+        "reject_candidate_header": "رفض المرشح",
+        "current_status" : "الحالة الحالية",
+        "delete_candidate_header" : "حذف المرشح",
+        "delete_candidate_body" : "هل أنت متأكد أنك تريد حذف المرشح ؟",
+        "candidate_deleted_successfully" : "تم حذف المرشح بنجاح",
         "approval_status": "حالة القبول",
         "interview_suggested_date":"الموعد المقترح للمقابلة",
         "joining_date_changed": "تاريخ الانضمام تغير من",
@@ -572,6 +582,9 @@
         "interview_created_successfully": "تمّ إنشاء المقابلة بنجاح",
         "updated_approvers":"تمّ تحديث المعتمدين",
         "moved_from":"تمّ النّقل من",
+        "moved_back_from": "تم الإعادة من",
+        "moved_back_to": "تم الإعادة إلى",
+        "view_stage_details": "عرض تفاصيل المرحلة",
         "candidate_accepted":"تمّ قبول المرشح",
         "candidate_rejected":"تمّ رفض المرشح",
         "uploaded_document":"الملف المرفوع",
@@ -596,6 +609,7 @@
         "offer_signed" : "تمّ توقيع العرض الوظيفي بدلًا عن المتقدّم للوظيفة بواسطة المستخدم الرّئيسي/ مسؤول التّوظيف",
         "offer_accept":"تمّ الموافقة على العرض الوظيفي",
         "offer_reject":"تمّ رفض العرض الوظيفي",
+        "assessment_history": "تاريخ التقييم",
         "update_approvers" :"تحديث المعتمدين",
         "update_and_share_approvers" : "تحديث و مشاركة المعتمدين"
     }
