@@ -269,6 +269,9 @@
         "role":"Role",
         "organization_structure":"Organization Structure",
         "salary_range": "Salary Range",
-        "from_internal_database":"From Internal Database"
+        "from_internal_database":"From Internal Database",
+        "performance_result":"Performance Result",
+        "education":"Education",
+        "fields_of_study":"Fields Of Study"
     }
 }

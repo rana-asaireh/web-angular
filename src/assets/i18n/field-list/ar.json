@@ -269,7 +269,10 @@
         "role":"دور المستخدم",
         "organization_structure":"الهيكل التنظيمي للمستخدم",
         "salary_range": "نطاق الراتب",
-        "from_internal_database":"من قاعدة البيانات الداخلية"
+        "from_internal_database":"من قاعدة البيانات الداخلية",
+        "performance_result":"نتيجة الأداء",
+        "education":"مجال الدراسة",
+        "fields_of_study":"أعلى مستوى تعليمي"
 
 }
 }

@@ -27,22 +27,4 @@ export class SearchTagsV2Component implements OnChanges {
 	onCancel(tag: { key: string; id: string }): void {
 		this.filtersV2Service.cancelSelectedFilterTags(tag);
 	}
-
-	//if the value has number don't translate
-	//else translate
-	isNumber(num: any): boolean {
-		return (typeof num === 'number' || (typeof num === 'string' && num.trim() !== '')) && !isNaN(num as number);
-	}
-
-	//check if the value have translate
-	isTranslate(str: any): boolean {
-		return str.indexOf('_') === -1;
-	}
-
-	//same value return empty result
-	//so the value is arabic don't translate,
-	//else translate
-	hasNullValue(value: any): boolean {
-		return value === undefined || value === null || value === '';
-	}
 }

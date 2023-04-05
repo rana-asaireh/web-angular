@@ -14,6 +14,8 @@ import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { SelectedFilterTag } from '@shared/models/tag.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
+import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,12 +32,14 @@ export class FiltersV2Service {
 		RANGE: 'range',
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
+	candidateSearchSchema = [...candidateSearchSchema];
 
 	constructor(
 		private http: HttpClient,
 		private router: Router,
 		private route: ActivatedRoute,
 		private paginationService: PaginationService,
+		private translateService: TranslateService,
 	) {}
 
 	generateSelectedTags({ params, searchData }: { params: any; searchData: ElasticResponse }): void {
@@ -96,6 +100,20 @@ export class FiltersV2Service {
 					});
 				}
 			}
+		});
+		formattedTags.forEach(formattedTag => {
+			this.candidateSearchSchema.forEach(filter => {
+				filter.filter_inputs.forEach(section => {
+					const field = this.translateService.instant('fields_list.' + formattedTag.label);
+					if (
+						(section.type === 'multiple_choices' || section.type === 'single_choices') &&
+						section.key === formattedTag.key &&
+						field !== 'fields_list.' + formattedTag.label
+					) {
+						formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
+					}
+				});
+			});
 		});
 		this.generatedSelectedFilterTags = [...formattedTags];
 	}
