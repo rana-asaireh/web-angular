@@ -255,66 +255,6 @@ export const schema: Schema[] = [
 				formatterKey: 'text',
 			},
 			{
-				key: 'languages',
-				label: 'languages',
-				is_card: true,
-				multiple: true,
-				type: 'composite',
-				config: {
-					translationsPrefix: 'fields_list',
-				},
-				formatterKey: 'language',
-				children: [
-					{
-						type: 'dropdown_values',
-						key: 'language',
-						label: 'language',
-						placeholder: '',
-						options: [],
-						validations: {
-							exists: true,
-						},
-						dropdown_values_key: 'languages',
-						dependency: [],
-						config: {
-							translationsPrefix: 'fields_list',
-							isFlat: true,
-							hideTopLabel: true,
-						},
-					},
-					{
-						type: 'dropdown_list',
-						key: 'level',
-						label: 'level',
-						placeholder: '',
-						options: [
-							{
-								_id: 'beginner',
-								option: 'beginner',
-							},
-							{
-								_id: 'intermediate',
-								option: 'intermediate',
-							},
-							{
-								_id: 'expert',
-								option: 'expert',
-							},
-						],
-						validations: {
-							exists: true,
-						},
-						config: {
-							hideTopLabel: true,
-							enum: true,
-							isFlat: true,
-							translationsPrefix: 'fields_list',
-						},
-						dependency: [],
-					},
-				],
-			},
-			{
 				key: 'employee_email',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				label: 'job_seeker.second_email',
@@ -383,6 +323,66 @@ export const schema: Schema[] = [
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
+			},
+			{
+				key: 'languages',
+				label: 'languages',
+				is_card: true,
+				multiple: true,
+				type: 'composite',
+				config: {
+					translationsPrefix: 'fields_list',
+				},
+				formatterKey: 'language',
+				children: [
+					{
+						type: 'dropdown_values',
+						key: 'language',
+						label: 'language',
+						placeholder: '',
+						options: [],
+						validations: {
+							exists: true,
+						},
+						dropdown_values_key: 'languages',
+						dependency: [],
+						config: {
+							translationsPrefix: 'fields_list',
+							isFlat: true,
+							hideTopLabel: true,
+						},
+					},
+					{
+						type: 'dropdown_list',
+						key: 'level',
+						label: 'level',
+						placeholder: '',
+						options: [
+							{
+								_id: 'beginner',
+								option: 'beginner',
+							},
+							{
+								_id: 'intermediate',
+								option: 'intermediate',
+							},
+							{
+								_id: 'expert',
+								option: 'expert',
+							},
+						],
+						validations: {
+							exists: true,
+						},
+						config: {
+							hideTopLabel: true,
+							enum: true,
+							isFlat: true,
+							translationsPrefix: 'fields_list',
+						},
+						dependency: [],
+					},
+				],
 			},
 		],
 		apiCallKey: 'personalInformation',
