@@ -643,6 +643,7 @@
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
         "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
         "registration_date": "Registration date",
-        "onboarding_form":"OnBoarding Form"
+        "onboarding_form":"OnBoarding Form",
+        "edit_folder":"Edit Folder"
     }
 }

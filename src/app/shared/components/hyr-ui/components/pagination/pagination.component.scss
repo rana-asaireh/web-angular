@@ -1,4 +1,5 @@
 @import 'src/app/styles/variables';
+
 ::ng-deep {
 	.hyr-pagination {
 		.page-link {
@@ -6,9 +7,11 @@
 			border-radius: 0.25rem;
 			margin: 0.1rem;
 			color: var(--text-color);
+
 			&:hover {
 				color: var(--primary);
 			}
+
 			&:focus {
 				box-shadow: none;
 			}
@@ -23,6 +26,10 @@
 		.page-item.active .page-link {
 			background-color: var(--primary);
 			color: #ffffff;
+		}
+
+		.page-item .page-link {
+			background-color: transparent;
 		}
 
 		.pagination {

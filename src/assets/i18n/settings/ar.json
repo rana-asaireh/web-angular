@@ -130,7 +130,7 @@
         "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
         "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
         "roles.role_name": "اسم الدور",
-        "status": "الحالة",
+        "status_key": "الحالة",
         "status.active": "مفعل",
         "status.deleted": "تم الحذف",
         "status.all": "الجميع",

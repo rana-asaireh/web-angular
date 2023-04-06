@@ -22,7 +22,7 @@
 .btn {
 	font-size: inherit;
 	min-width: max-content !important;
-
+	line-height: 1;
 	&:hover:not(.disabled) {
 		box-shadow: 0 0 12px 1.5px rgb(0 0 0 / 7%);
 	}
@@ -180,6 +180,7 @@ $types: primary, success, danger, warning, dark, 'gold';
 
 .btn-md {
 	height: $input-md;
+	font-size: 16px;
 	border-radius: $border-radius-md;
 	&.icon-button {
 		width: $input-md;

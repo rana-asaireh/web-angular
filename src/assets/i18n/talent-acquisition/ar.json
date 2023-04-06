@@ -624,6 +624,7 @@
         "pending_candidate_acceptance":"بانتظار الموافقة من قبل المرشح",
         "offer_rejected_by_candidate_on":"تم رفض العرض من قبل المرشح في",
         "registration_date": "تاريخ التسجيل",
-        "onboarding_form":"نموذج تهيئة الموظف"
+        "onboarding_form":"نموذج تهيئة الموظف",
+        "edit_folder":"تعديل الملف"
     }
 }
