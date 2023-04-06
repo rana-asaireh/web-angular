@@ -34,6 +34,7 @@
 					*ngFor="let criteriaForm of criteriaFormsList.categories"
 					[criteriaFormItem]="criteriaForm"
 					[evaluationFormScore]="evaluationFormScore"
+					[type]="type"
 				></hyr-criteria-form>
 				<hyr-evaluation-recommendation
 					[formGroup]="formGroup"

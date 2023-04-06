@@ -4,8 +4,25 @@
 	</h2>
 	<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
 </div>
+
+<div class="languages-tabs-container p-2 mb-2">
+	<hyr-languages-tabs
+		(changeLanguage)="changeLanguage($event)"
+		[selectedLanguage]="selectedLanguage"
+	></hyr-languages-tabs>
+</div>
+
 <hyr-job-templates-form
+	[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
 	(formSubmitted)="formSubmitted($event)"
 	[formValue]="data"
+	[formGroup]="formGroup"
 	[websiteSettings]="websiteSettings"
+	[defaultLanguage]="defaultLanguage"
 ></hyr-job-templates-form>
+
+<hyr-job-templates-translation-fields-form
+	[formGroup]="formGroup"
+	[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
+>
+</hyr-job-templates-translation-fields-form>

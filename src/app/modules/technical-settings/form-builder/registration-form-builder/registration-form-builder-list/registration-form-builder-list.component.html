@@ -29,7 +29,7 @@
 				<div dndPlaceholderRef class="dnd-placeholder"></div>
 				<div
 					*ngFor="let item of form; let index = index"
-					[dndDisableDragIf]="item?.deleted ? true : false"
+					[dndDisableDragIf]="item?.deleted || item?.career_fair ? true : false"
 					[dndDraggable]="item"
 					dndEffectAllowed="move"
 					(dndMoved)="
@@ -43,10 +43,11 @@
 					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mb-2 p-2 w-100 bg-white registration-form-card"
 				>
 					<div
-						class="d-flex text-black-50 col-md-9 col-lg-9 px-0"
+						class="d-flex text-black-50 col-md-9 col-lg-9 px-0 align-items-center"
 						[ngClass]="{ 'cursor-move': !item?.deleted }"
 					>
 						<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item?.name }}</h6>
+						<span class="fs-12 mb-3" *ngIf="item?.career_fair">* Career Fair</span>
 					</div>
 					<div class="d-flex justify-content-end w-100">
 						<hyr-button
@@ -60,7 +61,7 @@
 							font="fs-15"
 							classes="btn-sm primary-border p-1 mx-1"
 							(clicked)="copyRegistrationForm(item._id)"
-							*ngIf="canCreate && !item?.deleted"
+							*ngIf="canCreate && !item?.deleted && !item?.career_fair"
 						></hyr-button>
 						<hyr-button
 							[icon]="item?.deleted ? 'replay' : 'delete'"

@@ -4,7 +4,7 @@ import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstra
 import { apiPaths } from '@shared/api-paths';
 import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
-import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { Admin } from '@shared/models/job-post.model';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -25,7 +25,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/expiry-date-modal.component';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { JobAction } from '@shared/models/job-post-item.model';
+import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -34,7 +34,7 @@ import { JobAction } from '@shared/models/job-post-item.model';
 export class JobActionsComponent implements OnInit {
 	@Input() actions: any[] = [];
 	@Input() type = '';
-	@Input() jobPost!: JobPostGETModel;
+	@Input() jobPost!: JobPost;
 	@Input() received = '';
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
@@ -74,11 +74,20 @@ export class JobActionsComponent implements OnInit {
 				});
 			}
 		} else {
-			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
-			this.canPublishJob();
+			if (
+				!this.status &&
+				this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?.type &&
+				this.websiteSettings?.hiring_manager_suggesting_job
+			) {
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
+			} else {
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+			}
 		}
 		this.canShareJob();
 		this.canCopyJob();
+		this.canAssignRecruiter = !!this.websiteSettings?.can_assign_recruiter;
 	}
 
 	ngOnInit(): void {
@@ -86,13 +95,11 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	canShareJob(): void {
-		if (this.websiteSettings) {
-			const allShareOptionsOff = Object.values(this.websiteSettings?.social_media).every(
-				shareOption => shareOption === false,
-			);
-			if (allShareOptionsOff) {
-				this.actions = this.jobPostListService.canShareJob(this.actions);
-			}
+		const allShareOptionsOff = Object.values((this.websiteSettings as WebsiteSettings).social_media).every(
+			shareOption => shareOption === false,
+		);
+		if (allShareOptionsOff) {
+			this.actions = this.jobPostListService.canShareJob(this.actions);
 		}
 	}
 	getStatus(): void {
@@ -305,7 +312,7 @@ export class JobActionsComponent implements OnInit {
 			if (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },
@@ -313,6 +320,8 @@ export class JobActionsComponent implements OnInit {
 			} else {
 				this.openConfirmation(action);
 			}
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB) {
+			this.router.navigate([`/admin/man-power-plan/suggest-vacancy/${this.jobPost._id}`]);
 		} else {
 			this.openConfirmation(action);
 		}

@@ -3,7 +3,7 @@
 		<p *ngIf="isApproversFirst && !canUpdateApprovers">
 			{{ 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers' | translate }}
 		</p>
-		<p *ngIf="!isApproversFirst">
+		<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)">
 			{{ 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_candidate' | translate }}
 		</p>
 		<form [formGroup]="formGroup" *ngIf="canUpdateApprovers && !approversUpdated">

@@ -1,0 +1,34 @@
+<div class="row">
+	<div class="col-md-3">
+		<hyr-search-schema-builder
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="agencySharedApplicationsSchema"
+			(resetSearch)="reset($event)"
+			[websiteSettings]="websiteSettings"
+		></hyr-search-schema-builder>
+	</div>
+	<div class="col-md-9">
+		<hyr-agency-shared-buttons [jobId]="jobInfo?.jobId"></hyr-agency-shared-buttons>
+		<div *ngIf="applicationList">
+			<hyr-agency-applications-list-item
+				[applicant]="applicant"
+				[isSharedApplication]="!jobInfo"
+				*ngFor="let applicant of applicationList.docs"
+			></hyr-agency-applications-list-item>
+		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!applicationList || !applicationList.docs.length"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
+		<hyr-pagination
+			*ngIf="applicationList && applicationList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
+			[maxSize]="2"
+		></hyr-pagination>
+	</div>
+</div>

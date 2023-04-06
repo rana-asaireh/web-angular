@@ -4,11 +4,9 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobOffer } from '@shared/models/applicant';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -18,6 +16,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class OnSiteCandidateSignatureComponent {
 	@Input() jobOffer?: JobOffer;
+	@Input() initialSignatureRequired = false;
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.on_site_candidate_signature',
@@ -31,20 +30,13 @@ export class OnSiteCandidateSignatureComponent {
 		private applicationDetailService: ApplicationDetailService,
 	) {}
 
-	signatureImage: DynamicInput = {
-		key: 'signature_image',
-		placeholder: 'talent_acquisition.signature_image',
-		label: 'talent_acquisition.signature_image',
-		config: {
-			hideTopLabel: true,
-			accept: 'image/*',
-			showPreviewContainer: true,
-		},
-		type: INPUT_BUILDER_TYPES.UPLOAD,
-	};
-
 	submit(): void {
-		if (!this.formGroup.value.pad_signature && !this.formGroup.value.signature_image) {
+		if (
+			(!this.formGroup.value.pad_signature && !this.formGroup.value.signature_image) ||
+			(this.initialSignatureRequired &&
+				!this.formGroup.value.initial_pad_signature &&
+				!this.formGroup.value.initial_signature_image)
+		) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
 			});

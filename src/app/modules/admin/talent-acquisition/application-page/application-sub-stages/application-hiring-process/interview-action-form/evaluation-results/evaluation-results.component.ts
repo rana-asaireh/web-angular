@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -20,13 +20,13 @@ import { Router } from '@angular/router';
 	styleUrls: ['./evaluation-results.component.scss'],
 })
 export class EvaluationResultsComponent implements OnInit {
-	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() evaluationResults: Evaluation[] = [];
 	@Input() interviewsHistory: InterviewGETModel[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
 	canViewEvaluation = false;
-	allEvaluationResults: EvaluationResult[] = [];
+	allEvaluationResults: Evaluation[] = [];
 	averageScore = 0;
 	scoreFullMark = 5;
 	evaluationFormLayoutContent = '';

@@ -11,7 +11,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
-
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
@@ -69,6 +68,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
+	currentUserLanguage = '';
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -105,6 +105,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.getWebsiteSettings();
 		this.loadOrganizationStructures();
 		this.initRoles();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	checkPermissions(): void {

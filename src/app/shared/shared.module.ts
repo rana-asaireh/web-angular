@@ -118,9 +118,21 @@ import { DashboardModalComponent } from './components/dashboard-modal/dashboard-
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
+import { RegistrationFormSectionFormComponent } from '../modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { HelpPanelComponent } from './components/help-panel/help-panel.component';
 import { FocusRemoverDirective } from './directives/focus-remover.directive';
 import { ChipsTagsListModalComponent } from './components/hyr-ui/components/chips-tags-list-modal/chips-tags-list-modal.component';
+import { AgencyCandidateModalComponent } from '../modules/agency/agency-candidate-modal/agency-candidate-modal.component';
+import { AgencyCandidatesListItemComponent } from '../modules/agency/agency-candidates-list/agency-candidates-list-item/agency-candidates-list-item.component';
+import { AgencyCandidatesComponent } from '../modules/agency/agency-candidates/agency-candidates.component';
+import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-buttons/agency-shared-buttons.component';
+import { AgencyCandidatesFilterComponent } from '../modules/agency/agency-candidates-filter/agency-candidates-filter.component';
+import { ProfileImageComponent } from './profile-image/profile-image.component';
+import { AgencyApplicantInfoComponent } from '../modules/agency/agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
+import { LanguagesTabsComponent } from './components/languages-tabs/languages-tabs.component';
+import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -226,9 +238,22 @@ const components = [
 	UpdateDeleteRestoreComponent,
 	CopyComponent,
 	UpdateDeleteRestoreComponent,
+	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,
 	ChipsTagsListModalComponent,
+	AgencyCandidatesComponent,
+	AgencyCandidatesListItemComponent,
+	AgencySharedButtonsComponent,
+	AgencyCandidateModalComponent,
+	AgencyCandidatesFilterComponent,
+	ProfileImageComponent,
+	AgencyApplicantInfoComponent,
 	HelpPanelComponent,
+	LanguagesTabsComponent,
+	SignatureFormComponent,
+	FilesViewerComponent,
+	HelpPanelComponent,
+	FilesViewerComponent,
 ];
 
 @NgModule({
@@ -249,6 +274,7 @@ const components = [
 		NgbNavModule,
 		NgbCollapseModule,
 		AngularSignaturePadModule,
+		NgxDocViewerModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

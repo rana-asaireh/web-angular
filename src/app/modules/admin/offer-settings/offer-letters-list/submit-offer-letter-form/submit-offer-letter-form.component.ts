@@ -14,6 +14,9 @@ import { DOC_EXTENSIONS } from '@shared/constants/inputs';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
 import { Location } from '@angular/common';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { SalaryRangeService } from '../../salary-scale/salary-range/salary-range.service';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -23,6 +26,7 @@ import { Location } from '@angular/common';
 export class SubmitOfferLetterFormComponent implements OnChanges {
 	@Input() offerType!: OfferLettersType;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() levels: SalaryScaleLevel[] = [];
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
@@ -38,6 +42,8 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		deleted: false,
 	};
 	name: InputBase<string> | undefined;
+	levelSchemas: Dropdown<{}>[] = [];
+
 	templateType = new Radio({
 		key: 'is_document',
 		label: 'settings.offer_settings.offer_type',
@@ -84,11 +90,14 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		private routingDocService: RoutingDocService,
 		public editorService: EditorService,
 		private location: Location,
+		private salaryRangeService: SalaryRangeService,
 	) {}
 
 	ngOnChanges(): void {
 		this.generateFormControls();
-
+		if (this.levels?.length) {
+			this.levelSchemas = this.salaryRangeService.buildForm({ levels: this.levels, formGroup: this.formGroup });
+		}
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
@@ -125,6 +134,21 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		// fill data in update case
 		if (this.offerLetterItemDetails.content) {
 			this.editorContent = this.offerLetterItemDetails.content;
+		}
+
+		if (!this.offerLetterItemDetails.is_document) {
+			this.formGroup.get('is_document')?.patchValue(false);
+		}
+		if (this.offerLetterItemDetails?.salary_scale_units && this.levels?.length) {
+			setTimeout(() => {
+				const formData = this.salaryRangeService.generateSalaryScaleUnitsFromData({
+					levels: this.levels,
+					levelSchemas: this.levelSchemas,
+					formGroup: this.formGroup,
+					selectedUnits: this.offerLetterItemDetails.salary_scale_units || [],
+				});
+				this.formGroup.patchValue(formData);
+			});
 		}
 	}
 
@@ -168,7 +192,12 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		} else if (this.type?.value) {
 			delete this.formGroup.value.content;
 		}
-		this.formSubmitted.emit(this.formGroup.value);
+		const units = this.levels
+			.map(level => {
+				return this.formGroup.value[this.salaryRangeService.getLevelControlName(level)];
+			})
+			.filter((unit: string) => unit);
+		this.formSubmitted.emit({ ...this.formGroup.value, ...(units.length && { salary_scale_units: units }) });
 	}
 
 	get type(): FormControl {

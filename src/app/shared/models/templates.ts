@@ -1,3 +1,5 @@
+import { TranslationDropdownValue } from './translations.model';
+
 export interface AlertTemplate {
 	email_variables: string[];
 	_id: string;
@@ -7,15 +9,22 @@ export interface AlertTemplate {
 	updated_at?: Date;
 	subject: string;
 	content: string;
+	translations?: Translation;
 	email_enabled?: boolean;
 	notification_enabled?: boolean;
 	notification_title?: string;
 	notification_content?: string;
 	category?: string;
+	is_delay?: boolean;
+	delay?: string;
 }
 export interface SmsTemplate extends AlertTemplate {
 	sms_content?: string;
 	sms_enabled?: boolean;
+}
+
+export interface Translation {
+	[key: string]: TranslationDropdownValue;
 }
 
 export interface AlertTemplateGroup {

@@ -3,6 +3,7 @@ import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
 import { LocationGetModel } from './locations.model';
+import { Evaluation } from './evaluation.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -65,24 +66,9 @@ export interface By {
 	last_name: string[];
 }
 
-export interface Evaluation {
-	_id: string;
-	evaluation_form: EvaluationFormGetModel;
-	score: number;
-	by: Evaluator;
-	submitted: boolean;
-}
-
 export interface Interviewer {
 	evaluation_form: EvaluationFormGetModel;
 	interviewer: Admin;
-}
-
-export interface Evaluator {
-	_id: string;
-	first_name: string;
-	last_name: string;
-	middle_name: string;
 }
 
 export interface InterviewApprover {

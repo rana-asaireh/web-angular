@@ -1,0 +1,11 @@
+<div *ngIf="jobId" class="d-flex justify-content-between align-items-center mb-3">
+	<hyr-button
+		label="agency.download_cv_template"
+		fontIcon="icomoon-export-to-excel fs-20"
+		(clicked)="downloadBulkCvTemplate()"
+	></hyr-button>
+	<div class="d-flex align-items-baseline">
+		<hyr-button label="agency.upload_a_cv" (clicked)="redirectToUploadCV()"></hyr-button>
+		<hyr-form-input [form]="bulkCVFormGroup" [input]="bulkCvs" class="d-flex pt-2"></hyr-form-input>
+	</div>
+</div>

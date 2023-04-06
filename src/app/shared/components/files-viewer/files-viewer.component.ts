@@ -1,0 +1,32 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { FilesService } from '@shared/services/files.service';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+
+@Component({
+	selector: 'hyr-files-viewer',
+	templateUrl: './files-viewer.component.html',
+	styleUrls: ['./files-viewer.component.scss'],
+})
+export class FilesViewerComponent implements OnInit {
+	fileUrl = '';
+	fileKey = '';
+	documentLoaded = false;
+
+	constructor(private route: ActivatedRoute, private filesService: FilesService) {}
+
+	ngOnInit(): void {
+		this.fileUrl = this.route.snapshot.queryParams?.fileUrl || '';
+		this.fileKey = this.route.snapshot.queryParams?.fileKey || '';
+	}
+
+	downloadFile(): void {
+		this.filesService.getFile(this.fileKey).subscribe(res => {
+			downloadFileUsingBlob(this.fileKey, res);
+		});
+	}
+
+	onDocumentLoaded(): void {
+		this.documentLoaded = true;
+	}
+}

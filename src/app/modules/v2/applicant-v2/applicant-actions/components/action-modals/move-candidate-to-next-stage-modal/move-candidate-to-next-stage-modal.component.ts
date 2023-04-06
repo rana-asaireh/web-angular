@@ -3,8 +3,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Applicant } from '@shared/models/applicant';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
@@ -12,9 +10,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
-import { EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
+import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -31,22 +28,20 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Output() candidateMovedToNextStage = new EventEmitter<any>();
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
-	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
 	modalSchema: ModalWrapper = {
 		title: this.modalHeader,
 		submitLabel: 'others.yes',
-		isSubmitButtonDisabled: this.isLoading,
 		isCloseButtonShown: false,
 	};
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
+	notifyCandidateOnceMoved!: boolean;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
-		private toastService: ToastService,
-		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
 		private alertTemplatesService: AlertTemplatesService,
 		private downloadProfileService: DownloadProfileService,
@@ -68,30 +63,20 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getEmailTemplate(): void {
-		this.alertTemplatesService.getItemByName(this.getStageName()).subscribe((data: AlertTemplate[]) => {
-			this.alertTemplate = data[0];
-		});
+		this.alertTemplatesService
+			.getItemByName(this.getStageName(this.nextStage))
+			.subscribe((data: AlertTemplate[]) => {
+				this.alertTemplate = data[0];
+			});
 	}
 
 	// This functions is used to get email template name as stored in Database so backend can return the email template settings
-	getStageName(): string {
-		if (this.nextStage.actions?.length) {
-			switch (this.nextStage.actions[0].name) {
-				case STAGE_ACTIONS.OFFER_CYCLE:
-					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE;
-				case STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD:
-					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE;
-			}
-		}
-		switch (this.nextStage.order) {
-			// Successful stage
-			case STAGE_ORDER.SUCCESSFUL:
-				return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE;
-			// UnSuccessful stage
-			case STAGE_ORDER.UNSUCCESSFUL:
-				return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE;
-		}
-		return '';
+	getStageName(nextStage: any): string {
+		return nextStage.actions.length
+			? STAGE_EMAIL[nextStage.actions[0].name]
+			: [STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(nextStage.order)
+			? STAGE_EMAIL[nextStage.order]
+			: STAGE_EMAIL.default;
 	}
 
 	getModalData(): void {
@@ -111,12 +96,19 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	hideNotifyCandidate(): boolean {
 		if (this.nextStage.actions?.length) {
-			if (this.nextStage.actions[0].name === STAGE_ACTIONS.INTERVIEW) {
+			if (
+				this.nextStage.name === STAGE_ACTIONS.JUNK ||
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.OFFER_CYCLE && !this.notifyCandidateOnceMoved) ||
+				(this.nextStage.actions[0]?.name === STAGE_ACTIONS.INTERVIEW && !this.notifyCandidateOnceMoved)
+			) {
 				return false;
 			}
-			if (this.nextStage.name === STAGE_ACTIONS.JUNK) {
-				return false;
-			}
+		} else if (
+			!this.notifyCandidateOnceMoved &&
+			!this.nextStage.actions?.length &&
+			![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL].includes(this.nextStage.order)
+		) {
+			return false;
 		}
 		return true;
 	}
@@ -130,31 +122,17 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				});
 			}
 		}
-		this.isLoading = true;
-		this.talentAcquisitionService
-			.moveToStage(
-				this.applicantData._id,
-				this.nextStage._id,
-				!!this.formGroup.value.notify_candidate,
-				htmlProfile !== '' ? htmlProfile : '',
-			)
-			.subscribe(
-				() => {
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.closeModal.emit();
-					this.modal.close(true);
-					this.candidateMovedToNextStage.emit();
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+		const result = {
+			applicantDataId: this.applicantData._id,
+			nextStageId: this.nextStage._id,
+			notifyCandidate: !!this.formGroup.value.notify_candidate,
+			htmlProfile,
+		};
+		this.modal.close(result);
+		this.candidateMovedToNextStage.emit(result);
+		this.closeModal.emit();
 	}
+
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
 		this.notifyCandidate = {
 			key: 'notify_candidate',
@@ -170,6 +148,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
+			this.notifyCandidateOnceMoved = data?.notify_candidate_once_moved;
 		});
 	}
 }

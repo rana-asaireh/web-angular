@@ -57,6 +57,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		title: 'man_power_plan.add_recruiters_to_this_job',
 		submitLabel: 'man_power_plan.approve_job_and_assign_recruiter',
 	};
+	currentUserLanguage = '';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -78,6 +79,8 @@ export class AddRecruiterModalComponent implements OnInit {
 			}
 			this.form.addControl('orgStructureRecruiters', new FormArray([]));
 		}
+
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	checkIfJobsExcluded(): void {

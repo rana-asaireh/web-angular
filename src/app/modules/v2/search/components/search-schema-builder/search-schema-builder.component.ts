@@ -177,6 +177,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	showMoreHandler(section: DynamicInput, filter: FiltersSchema, isShowMoreClicked?: boolean): void {
 		if (isShowMoreClicked) {
 			section.isShowMore = !section.isShowMore;
+		} else if (!isShowMoreClicked && section.isShowDeleted) {
+			section.isShowMore = true;
 		}
 		this.searchSchema.forEach(schemaFilter => {
 			if (schemaFilter.key === filter.key) {

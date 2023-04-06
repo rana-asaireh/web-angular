@@ -49,7 +49,6 @@ export class CandidatesListV2Component implements OnInit {
 		},
 	};
 	searchBarForm: FormGroup = new FormGroup({});
-	currency = '';
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
 	numberOfSelectedCards = LIMIT_10;
@@ -74,7 +73,6 @@ export class CandidatesListV2Component implements OnInit {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.currency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 		this.isCandidateSearch = this.router.url.includes('candidate-search');

@@ -68,7 +68,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
 			},
-			validation: { required: !this.criterion?.not_calculated },
+			validation: { required: !this.criterion?.not_calculated && !this.criterion.optional },
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criterionValue));
 	}
@@ -78,9 +78,10 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			key: 'display_name',
 			label: '',
 			validation: {
-				required: !this.criterion?.not_calculated,
+				required: !this.criterion?.not_calculated && !this.criterion.optional,
 			},
 			config: {
+				isReadOnly: this.isPreview,
 				hideTopLabel: true,
 			},
 		});
@@ -137,7 +138,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	skipCheckboxUpdated(event: any): void {
 		const displayNameForm = this.form.get('display_name_' + this.criterion._id);
 		const valueForm = this.form.get(this.criterion._id);
-		!event.event?.control?.value
+		!event.event?.control?.value && !this.criterion.optional
 			? (displayNameForm?.setValidators(Validators.required), valueForm?.setValidators(Validators.required))
 			: (displayNameForm?.clearValidators(), valueForm?.clearValidators());
 

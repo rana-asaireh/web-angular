@@ -9,11 +9,12 @@ import { Profile } from '@shared/models/profile.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewCv } from '@shared/utilities/download-file';
 import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/profile-video-modal/profile-video-modal.component';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -36,6 +37,8 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		private translateService: TranslateService,
 		private candidateSearchService: CandidateSearchService,
 		private tagsService: TagsService,
+		private router: Router,
+		private route: ActivatedRoute,
 	) {}
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
@@ -87,17 +90,19 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	}
 	getCv(): void {
 		let fileKey = '';
+		let file = '';
 		if (this.profile && this.profile.cvs && this.profile.cvs.find(item => item.default)) {
-			fileKey = this.profile.cvs.find(item => item.default).file;
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
+			fileKey = this.profile.cvs.find(item => item.default)?.file;
 		} else if (this.profile?.cvs?.[0]) {
 			fileKey = this.profile.cvs[0]?.file;
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
 		}
+		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
 			});
+		} else {
+			viewCv(file, fileKey, this.route, this.router);
 		}
 	}
 

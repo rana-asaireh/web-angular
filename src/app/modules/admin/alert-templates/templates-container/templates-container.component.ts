@@ -11,6 +11,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ALERT_TYPE } from '@shared/constants/alert';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -26,7 +30,9 @@ export class TemplatesContainerComponent implements OnInit {
 	smsEnabled = false;
 	canResetAllEmailsTemplate = false;
 	ALERT_TYPE = ALERT_TYPE;
-
+	websiteSettings!: WebsiteSettings;
+	dictionaryLanguages: DictionaryLanguage[] = [];
+	selectedLanguage = '';
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -35,16 +41,27 @@ export class TemplatesContainerComponent implements OnInit {
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
 	ngOnInit(): void {
 		this.getAlertTemplatesList();
 		this.getWebsiteSettings();
 		this.initRoles();
+		this.getDictionaryLanguages();
 	}
 
 	initRoles(): void {
 		this.canResetAllEmailsTemplate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_RESET);
+	}
+
+	getDictionaryLanguages(): void {
+		this.dictionaryLanguagesService
+			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList, { limit: 1000 })
+			.subscribe(languages => {
+				this.dictionaryLanguages = languages.docs;
+				this.selectedLanguage = languages.docs[0]?.abbreviation?.toUpperCase();
+			});
 	}
 
 	getAlertTemplatesList(): void {
@@ -56,6 +73,7 @@ export class TemplatesContainerComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.smsEnabled = settings.sms_settings?.enabled;
+			this.websiteSettings = settings;
 		});
 	}
 
@@ -65,9 +83,8 @@ export class TemplatesContainerComponent implements OnInit {
 		});
 	}
 
-	preview(emailTemplateData: AlertTemplate): void {
+	preview(): void {
 		this.mode = 'preview';
-		this.selectedAlertTemplate = emailTemplateData;
 	}
 
 	exitPreview(): void {

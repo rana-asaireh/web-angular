@@ -101,7 +101,10 @@
 				<div class="d-flex">
 					<span>#</span>
 					<span>{{ jobPost.job_post_number }}:</span>
-					<span class="ml-1 fs-17 font-weight-bolder">{{ jobPost.basic_details.title }}</span>
+					<span
+						class="ml-1 fs-17 font-weight-bolder"
+						>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+					>
 				</div>
 				<div class="d-flex gap-1 flex-row-reverse align-items-center flex-wrap">
 					<hyr-button

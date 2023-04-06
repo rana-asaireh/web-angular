@@ -30,7 +30,7 @@
 				<h4
 					class="text-truncate text-capitalize max-w-90 fs-19 mt-3 text-primary text-left line-h-1-5 font-weight-600"
 				>
-					{{ jobPost.basic_details.title }}
+					{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
 				</h4>
 				<div
 					class="text-left text-truncate"
@@ -75,4 +75,13 @@
 			<hyr-button label="job_seeker.view_and_apply" [routerLink]="['/jobs/details', jobPost._id]"></hyr-button>
 		</div>
 	</div>
+</div>
+
+<div *ngIf="showViewAllJobsButton" class="view-all-jobs-container">
+	<a *ngIf="jobPosts?.docs?.length" href="/jobs" class="text-primary view-all-jobs">{{
+		'landing_page.view_all_jobs' | translate
+	}}</a>
+	<span *ngIf="!jobPosts?.docs?.length" class="no-jobs-available">{{
+		'landing_page.no_jobs_available' | translate
+	}}</span>
 </div>

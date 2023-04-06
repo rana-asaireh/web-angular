@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -15,7 +15,7 @@ import { EvaluationResultsModalComponent } from '../evaluation-results/evaluatio
 })
 export class InterviewListHistoryModalComponent {
 	@Input() interviewsHistory: InterviewGETModel[] | undefined;
-	@Input() evaluationResults!: EvaluationResult[];
+	@Input() evaluationResults!: Evaluation[];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;

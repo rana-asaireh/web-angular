@@ -4,3 +4,25 @@
 		max-width: 200px;
 	}
 }
+hyr-job-submit,
+hyr-job-templates-submit {
+	.languages-tabs-container {
+		background-color: #fbfcfe;
+		.nav-tabs {
+			border-bottom: 0 !important;
+		}
+	}
+}
+
+.form-control::placeholder {
+	color: var(--placeholder-color);
+	opacity: 1; /* Firefox */
+}
+
+.form-control:-ms-input-placeholder {
+	color: var(--placeholder-color);
+}
+
+.form-control::-ms-input-placeholder {
+	color: var(--placeholder-color);
+}

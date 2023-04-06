@@ -1,7 +1,7 @@
 // here we define default values that not defined in bootstrap reboot, check this link for more info https://getbootstrap.com/docs/4.0/content/reboot
 html,
 body {
-	width: 100%;
+	width: 100% !important;
 	height: 100%;
 }
 

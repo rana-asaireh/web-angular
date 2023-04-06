@@ -1,0 +1,22 @@
+<div class="d-flex flex-wrap p-1 mb-1">
+	<hyr-dynamic-input-painter
+		[inputData]="dateFrom"
+		[formGroup]="formGroup"
+		(dateChanged)="changeQuery($event)"
+		class="col-12 col-lg-auto p-lg-0"
+	></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		[inputData]="dateTo"
+		[formGroup]="formGroup"
+		class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0"
+		(dateChanged)="changeQuery($event)"
+	></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		[inputData]="agencyNames"
+		[formGroup]="formGroup"
+		class="mr-2 col-12 col-lg-auto p-lg-0"
+		(dropDownChanged)="changeQuery($event)"
+		(dropDownSearch)="getAgenciesList($event)"
+	></hyr-dynamic-input-painter>
+	<hyr-button icon="restart_alt" (clicked)="resetForm()" [ngbTooltip]="'others.reset' | translate"> </hyr-button>
+</div>

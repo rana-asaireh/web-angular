@@ -39,6 +39,29 @@ export class AgencyWrapperComponent implements OnInit {
 	SHARED_JOBS = 'shared-jobs';
 	activeId = this.SHARED_JOBS;
 
+	routing = [
+		{
+			route: 'shared-jobs',
+			name: 'sharedJobs',
+			label: 'shared_jobs',
+		},
+		{
+			route: 'shared-applications/applications',
+			name: 'sharedApplications',
+			label: 'shared_applications',
+		},
+		{
+			route: 'employees',
+			name: 'employees',
+			label: 'employees',
+		},
+		{
+			route: 'shared-documents',
+			name: 'sharedDocuments',
+			label: 'shared_documents',
+		},
+	];
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private agencyService: AgencyService,

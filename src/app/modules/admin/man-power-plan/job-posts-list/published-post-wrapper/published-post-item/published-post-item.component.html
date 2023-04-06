@@ -26,6 +26,9 @@
 						class="text-color"
 						>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
 					>
+					<div class="text-headings font-weight-bold fs-16">
+						{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+					</div>
 				</div>
 			</div>
 		</div>

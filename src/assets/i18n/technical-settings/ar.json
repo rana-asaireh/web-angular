@@ -1,5 +1,9 @@
 {
     "technical_settings": {
+        "agency" : "الوكالة",
+        "apply_new_agency_work_flow" : "تفعيل  تغيير آلية عمل الوكيل",
+        "hiring_manager_suggesting_job" : "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
+        "ability_to_show_is_ex_employee" : "اخفاء سؤال هل أنت موظف سابق",
         "languages": "اللغات",
         "language_name": "اسم اللغة",
         "language_native_name": "اسم اللغة المحلي",
@@ -15,6 +19,7 @@
         "phone_field_settings": "اعدادات حقل رقم الهاتف",
         "phone_default_country": "الدولة الافتراضية لرقم الهاتف",
         "password_life_time_enabled": "تفعيل كلمة السر المحدودة",
+        "show_nomination":"اظهار قسم الترشيح عند انشاء وظيفة",
         "limited_sessions":"جلسات محدودة",
         "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time":"العمر الافتراضي لكلمة السر",
@@ -132,6 +137,7 @@
         "zoom_enabled":"مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
+        "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
         "enable_visibility_of_contract_type": "تفعيل نوع العقد",
         "stage_templates_enabled": "تفعيل قوالب المراحل",
         "hiring_manager_settings":"اعدادات مدير التوظيف",
@@ -141,6 +147,8 @@
         "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
         "matching_score_enabled": "تفعيل نتيجة المطابقة",
         "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة",
+        "career_fair_settings": "إعدادات معرض الوظائف",
+        "career_fair_enabled": "تفعيل معرض الوظائف",
         "microsoft": {
             "title": "مايكروسوفت",
             "enabled": "مفعل",

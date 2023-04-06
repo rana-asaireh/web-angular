@@ -58,7 +58,9 @@
 							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3 mt-2 mb-3 mb-lg-0"
 						>
 							<label class="fs-14">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
-							<span class="fs-24 font-weight-bold gray-text">{{ analysisItem.values }}</span>
+							<span class="fs-24 font-weight-bold gray-text">{{
+								analysisItem?.values | number: NUMBER_ROUND_2_DIGITS
+							}}</span>
 						</div>
 					</div>
 				</ng-container>

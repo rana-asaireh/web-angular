@@ -67,6 +67,7 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	activeStatus: any = {};
 	canShowDetails = false;
 	encodeURIComponent = encodeURIComponent;
+	currentUserLanguage = '';
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobDetails?.currentValue) {
@@ -153,6 +154,7 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
 			this.getJobDetails(this.jobId);
 		}
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	formatExtraFields(): void {

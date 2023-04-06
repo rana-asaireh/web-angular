@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Admin } from '@shared/models/admin.model';
 import { Approver } from '@shared/models/approver.model';
-import { HiringManager, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { FieldsTranslations, HiringManager, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -22,7 +22,7 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 @Injectable({
@@ -35,6 +35,7 @@ export class JobPostSubmitService {
 	canEditJobRequestTimeFrame = false;
 	isCreate = false;
 	isEditOnBudgetedVacancies = false;
+
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -116,11 +117,14 @@ export class JobPostSubmitService {
 		levelsApprovers: any[],
 		hiringManagers: any[],
 		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
 			return {
+				id: formData?.id,
+				suggested: formData?.suggested,
 				job_code: formData.job_code,
 				job_template: formData.job_template,
 				basic_details: {
@@ -148,10 +152,13 @@ export class JobPostSubmitService {
 						? this.convertVisibilityObjectToIDArray(formData)
 						: [],
 				},
+				translations: objectWithoutNullableDataV2(translations),
 			};
 		}
 		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
 		return {
+			id: formData?.id,
+			suggested: formData?.suggested,
 			job_code: formData.job_code,
 			job_template: formData.job_template,
 			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
@@ -174,6 +181,9 @@ export class JobPostSubmitService {
 				applicants_names: formData.applicants_names,
 			},
 			extra_details: {
+				...(isNotNullable(formData.convertToBePublicDate) && {
+					targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
+				}),
 				job_type: formData.jobType,
 				contract_period: formData.contractPeriod,
 				similar_job_titles: formData.similar_job_titles || [],
@@ -195,7 +205,7 @@ export class JobPostSubmitService {
 				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
 					? formData.expectedMonthlySalaryTo
 					: undefined,
-				salary_currency: formData.salaryCurrency,
+				...(isNotNullable(formData.salaryCurrency) && { salary_currency: formData.salaryCurrency }),
 				internal_hiring: formData.internalHiring,
 				targeted_org_structures: formData.targetedOrgStructures,
 				job_description: formData.jobDescription,
@@ -248,7 +258,7 @@ export class JobPostSubmitService {
 				sector: !!formData.criteriaSector,
 				functional_area: !!formData.criteriaFunctionArea,
 			},
-			nominated_candidates: formData.nominated_candidates.map((candidate: NominatedCandidate) => {
+			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
 				return {
 					first_name: candidate.first_name,
 					last_name: candidate.last_name,
@@ -262,10 +272,16 @@ export class JobPostSubmitService {
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
+			translations: objectWithoutNullableDataV2(translations),
 		} as JobPost;
 	}
 
-	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings, queryParams: Params): any {
+	fromAPIModelToFormModel(
+		jobPost: JobPostGETModel,
+		websiteSettings: WebsiteSettings,
+		queryParams: Params,
+		defaultLanguage: string,
+	): any {
 		// create level units from group
 		const orgStructureLevels = {};
 		const orgStructureVisibilityLevels = {};
@@ -319,6 +335,7 @@ export class JobPostSubmitService {
 		}
 		const extraDetails = jobPost.extra_details
 			? {
+					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
 					jobType: jobPost.extra_details.job_type?._id,
 					contractPeriod: jobPost.extra_details.contract_period?._id,
 					similar_job_titles: jobPost.extra_details.similar_job_titles || [],
@@ -354,8 +371,12 @@ export class JobPostSubmitService {
 					targetedOrgStructures: jobPost.extra_details.targeted_org_structures?.map(
 						orgStructure => orgStructure?._id,
 					),
-					jobDescription: jobPost.extra_details.job_description,
-					jobRequirements: jobPost.extra_details.job_requirements,
+					jobDescription:
+						jobPost?.translations?.[defaultLanguage]?.job_description ||
+						jobPost.extra_details.job_description,
+					jobRequirements:
+						jobPost?.translations?.[defaultLanguage]?.job_requirements ||
+						jobPost?.extra_details?.job_requirements,
 					joiningDate: jobPost.extra_details.immediately
 						? generateDateObject(jobPost.extra_details.start_date)
 						: generateDateObject(jobPost.extra_details.joining_date),
@@ -411,7 +432,7 @@ export class JobPostSubmitService {
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,
-			title: jobPost.basic_details.title,
+			title: jobPost.translations?.[defaultLanguage]?.title || jobPost.basic_details.title,
 			orgStructure: jobPost.basic_details.org_structure?._id,
 			recruiters: jobPost.basic_details.recruiters?.map((unit: any) => unit._id),
 			recruitersItem: jobPost.basic_details.recruiters,

@@ -134,6 +134,11 @@ export class JobPostListService {
 			icon: 'ri-file-copy-line',
 			permission: ADMIN_ROLES.JOB_POST_COPY,
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.CONVERT_JOB,
+			label: 'man_power_plan.convert_suggested_job',
+			roles: [FIXED_ROLES.recruiter.key],
+		},
 	];
 
 	receivedJobActionsArr = [
@@ -185,6 +190,10 @@ export class JobPostListService {
 
 	update(id: string, data: JobPost): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.update.replace('{job_post_id}', id)}`, data);
+	}
+
+	updateBasicDetails(id: string, data: JobPost): Observable<any> {
+		return this.http.put(`${apiPaths.admin.jobPosting.updateBasicDetails.replace('{job_post_id}', id)}`, data);
 	}
 
 	assignRecruiter(id: string, data: []): Observable<any> {
@@ -414,6 +423,10 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
+			});
+		} else if (status === JOB_STATUS.SUGGESTED_JOB) {
+			return actionsBasedOnRole.filter(action => {
+				return action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB;
 			});
 		} else {
 			// request

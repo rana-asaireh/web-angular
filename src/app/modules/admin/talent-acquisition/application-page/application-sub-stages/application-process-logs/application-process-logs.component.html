@@ -1,4 +1,4 @@
-<div class="text-headings bg-white fs-14">
+<div class="text-headings fs-14">
 	<div class="d-flex page-head fs-16 text-headings">
 		{{ 'talent_acquisition.logs' | translate }}
 		<hyr-button
@@ -10,15 +10,13 @@
 		></hyr-button>
 	</div>
 
-	<div *ngIf="logs" class="p-3 scroll custom-scroll-bar">
-		<div
-			class="pb-3 border-bottom d-flex flex-column"
-			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
-			*ngFor="let log of logs.stages; last as isLast"
-		>
-			<span class="fs-13 opacity-2">{{ log.at | localizedDate: 'd MMM, y - h:mm a' }}</span>
-			<div *ngIf="log.by; else elseBlock" class="font-weight-bold">
-				<span class="font-weight-bold">{{ 'talent_acquisition.moved_to' | translate }}</span>
+	<div *ngIf="logs" class="scroll custom-scroll-bar">
+		<div class="p-3 border-bottom d-flex flex-column bg-white mb-2" *ngFor="let log of logs; last as isLast">
+			<span class="fs-13 opacity-2">{{ log.created_at | localizedDate: 'd MMM, y - h:mm a' }}</span>
+			<div *ngIf="log.created_by?._id; else elseBlock" class="font-weight-bold">
+				<span class="font-weight-bold">{{
+					(log.moved_back ? 'talent_acquisition.moved_back_to' : 'talent_acquisition.moved_to') | translate
+				}}</span>
 				<span class="font-weight-bold text-primary">
 					{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}
 				</span>
@@ -26,7 +24,7 @@
 					'talent_acquisition.by' | translate
 				}}</span>
 				<span class="font-weight-bold text-capitalize mr-1">{{
-					log.by.first_name + ' ' + log.by.last_name
+					log.created_by.first_name + ' ' + log.created_by.last_name
 				}}</span>
 			</div>
 			<ng-template #elseBlock>
@@ -115,6 +113,7 @@
 					</ng-template>
 				</div>
 			</div>
+			<hyr-process-log-stage-info [processLog]="log"></hyr-process-log-stage-info>
 		</div>
 	</div>
 </div>

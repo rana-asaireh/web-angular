@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -20,7 +21,6 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 })
 export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
-	@Input() currency!: string;
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
@@ -29,6 +29,7 @@ export class CandidateCardComponent implements OnInit {
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
@@ -65,6 +66,7 @@ export class CandidateCardComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
 		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -125,5 +127,13 @@ export class CandidateCardComponent implements OnInit {
 		this.router.navigateByUrl(
 			`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
 		);
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.canShowInternalDatabaseFields =
+				this.router.url.includes('candidate-search') && !!settings.internal_database;
+			this.currency = this.profile?.preferred_currency?.abbreviation || settings?.default_currency;
+		});
 	}
 }
