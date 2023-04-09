@@ -12,7 +12,7 @@ import {
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { FilePickerComponent, UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
+import { UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
@@ -37,7 +37,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() uploadStarted = new EventEmitter<any>();
 	@Output() uploadFailed = new EventEmitter<void>();
-	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
+	// TODO:: add type instead of any
+	@ViewChild('uploader') uploader: any;
 	maxFileSize = FILE_MAX_SIZE;
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
@@ -162,8 +163,14 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	validationFailed(validationError: ValidationError): void {
 		if (this.input.config?.showValidationMsg !== false) {
 			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
+				const previousFile = this.getFiles();
 				this.removeFiles();
 				this.uploader?.handleInputFile(validationError.file, 0);
+				this.uploader._cropClosed$.subscribe(() => {
+					if (this.getFiles()?.length === 0) {
+						this.uploader.setFiles(previousFile);
+					}
+				});
 			} else {
 				this.toastService.show(
 					this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
