@@ -11,11 +11,11 @@ import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
-import { SelectedFilterTag } from '@shared/models/tag.model';
+import { SelectedFilterTag, SchemaFilterTag } from '@shared/models/tag.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
 import { TranslateService } from '@ngx-translate/core';
+import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,7 +32,7 @@ export class FiltersV2Service {
 		RANGE: 'range',
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
-	candidateSearchSchema = [...candidateSearchSchema];
+	schemaFilterTag: SchemaFilterTag = {};
 
 	constructor(
 		private http: HttpClient,
@@ -41,8 +41,23 @@ export class FiltersV2Service {
 		private paginationService: PaginationService,
 		private translateService: TranslateService,
 	) {}
+	generateSchemaFilterTag({ schemaCandidateSearch }: { schemaCandidateSearch: typeof candidateSearchSchema }): void {
+		schemaCandidateSearch.forEach((filter: { filter_inputs: any[] }) => {
+			filter.filter_inputs.forEach((section: { key: string | number; type: any }) => {
+				this.schemaFilterTag[section.key] = section.type;
+			});
+		});
+	}
 
-	generateSelectedTags({ params, searchData }: { params: any; searchData: ElasticResponse }): void {
+	generateSelectedTags({
+		params,
+		searchData,
+		schemaFilterTag,
+	}: {
+		params: any;
+		searchData: ElasticResponse;
+		schemaFilterTag: SchemaFilterTag;
+	}): void {
 		const paramsKeys = Object.keys(params);
 		const aggregation = searchData?.aggregations;
 		let formattedTags: SelectedFilterTag[] = [];
@@ -102,18 +117,15 @@ export class FiltersV2Service {
 			}
 		});
 		formattedTags.forEach(formattedTag => {
-			this.candidateSearchSchema.forEach(filter => {
-				filter.filter_inputs.forEach(section => {
-					const field = this.translateService.instant('fields_list.' + formattedTag.label);
-					if (
-						(section.type === 'multiple_choices' || section.type === 'single_choices') &&
-						section.key === formattedTag.key &&
-						field !== 'fields_list.' + formattedTag.label
-					) {
-						formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
-					}
-				});
-			});
+			const field = this.translateService.instant('fields_list.' + formattedTag.label);
+			if (
+				[INPUT_BUILDER_TYPES.MULTIPLE_CHOICES, INPUT_BUILDER_TYPES.SINGLE_CHOICES].includes(
+					schemaFilterTag[formattedTag.key],
+				) &&
+				field !== 'fields_list.' + formattedTag.label
+			) {
+				formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
+			}
 		});
 		this.generatedSelectedFilterTags = [...formattedTags];
 	}
