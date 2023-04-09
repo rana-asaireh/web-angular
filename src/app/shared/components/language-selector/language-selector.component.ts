@@ -8,7 +8,8 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	styleUrls: ['./language-selector.component.scss'],
 })
 export class LanguageSelectorComponent implements OnInit {
-	@Input() selectorType = 'dropdown';
+	@Input() selectorType: 'dropdown' | 'button' = 'dropdown';
+	@Input() showTwoButtons = true;
 	isMenuActive = false;
 	languages = LANGUAGE;
 
