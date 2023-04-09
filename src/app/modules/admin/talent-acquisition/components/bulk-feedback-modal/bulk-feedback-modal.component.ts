@@ -39,6 +39,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	showNotifyCandidateInput = true;
 	nextStage!: Stage;
+	previousStage!: Stage;
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	sliderRangeMax = 100;
@@ -161,7 +162,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 		//hide or show Notify Candidate checkbox depending of the chosen stage
 		this.showNotifyCandidateInput = !!(
 			(this.nextStage && event.id === this.nextStage._id && !this.hideNotifyCandidate()) ||
-			event.id !== this.nextStage._id
+			(event.id !== this.nextStage._id && event.id !== this.previousStage._id)
 		);
 	}
 
@@ -176,6 +177,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 			// add next stage as an option
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 			this.nextStage = this.stagesList[currentStageIndex + 1];
+			this.previousStage = this.stagesList?.[currentStageIndex - 1];
+			if (!this.previousStage?.fixed_name && this.previousStage.order !== STAGE_ORDER.APPLIED) {
+				options.push(this.previousStage);
+			}
 			if (this.nextStage) {
 				options.push(this.nextStage);
 			}
@@ -189,7 +194,8 @@ export class BulkFeedbackModalComponent implements OnInit {
 			return {
 				id: index,
 				key: item._id,
-				value: item.name,
+				value:
+					item._id === this.previousStage._id ? `<span class="text-danger">${item.name}</span>` : item.name,
 				html: item.name,
 			};
 		});
@@ -232,6 +238,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 			range: this.sliderRange,
 			selectionCriteria: this.formGroup.value.selectionCriteria,
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
+			back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
 			...rejectionReason,
 		});
 	}
