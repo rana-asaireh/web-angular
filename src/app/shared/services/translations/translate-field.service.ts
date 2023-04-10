@@ -34,7 +34,22 @@ export class TranslateFieldService {
 		return this.translateService.instant(word);
 	}
 
-	format({ from, to, word, words }: { from?: number; to: number; word: string; words: string }): any {
+	format({
+		from,
+		to,
+		word,
+		words,
+		showCount = true,
+	}: {
+		from?: number;
+		to: number;
+		word: string;
+		words: string;
+		showCount?: boolean;
+	}): any {
+		if (!showCount) {
+			return `${this.translateFormat(to, word, words)} `;
+		}
 		if (from) {
 			return `${from} - ${to} ${this.translateFormat(to, word, words)} `;
 		}
