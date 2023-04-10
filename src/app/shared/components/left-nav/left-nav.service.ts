@@ -690,6 +690,16 @@ export class LeftNavService {
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
+			{
+				section: 'multi_employer',
+				title: 'multi_employer.multi_employer',
+				id: '17',
+				icon: '<span class="material-icons-outlined">group</span>',
+				children: [],
+				link: '/admin/multi-employer',
+				userType: USER_TYPES.ADMIN,
+				hasPermission: this.currentUserService.isSuperAdmin(),
+			},
 		];
 	}
 

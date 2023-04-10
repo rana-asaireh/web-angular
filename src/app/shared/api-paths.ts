@@ -23,6 +23,7 @@ export const apiPaths = {
 		refreshToken: environment.apiPath + '/auth/refresh-token',
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
+		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
 		linkedin: environment.apiPath + '/auth/linkedin',
 		facebook: environment.apiPath + '/auth/facebook',

@@ -176,6 +176,11 @@ const routes: Routes = [
 				path: 'career-fair-events',
 				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
 			},
+			{
+				path: 'multi-employer',
+				loadChildren: () =>
+					import('./modules/admin/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
+			},
 		],
 	},
 	{

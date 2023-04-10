@@ -252,6 +252,27 @@
         "registration_date_from": "تاريخ التسجيل من",
         "sign_up_date": "تاريخ التسجيل",
         "basic information": "المعلومات الأساسية",
-        "Enter Your Employment Number": "أدخل رقمك الوظيفي"
+        "Enter Your Employment Number": "أدخل رقمك الوظيفي",
+        "company_information":"معلومات الشركة",
+        "establishment_date":"تاريخ التأسيس",
+        "company_type":"نوع الشركة",
+        "classification":"التصنيف",
+         "number_of_employees":"عدد الموظفين",
+         "company_website_url":"عنوان موقع الشركة الإلكتروني",
+         "mother_company_location":"موقع الشركة الأم",
+        "cr_number":"رقم السجل التجاري",
+        "login_information":"معلومات تسجيل الدخول",
+        "first_name_of_contact_person":"الاسم الأول للمسؤول عن الاتصال",
+        "last_name_of_contact_person":"الاسم الاخير للشخص المسؤول",
+        "phone_number":"رقم الهاتف",
+        "address_line_1":"العنوان الأول",
+       "address_line_2":"العنوان الثاني",
+       "company_email":"البريد الإلكتروني للشركة",
+       "login_email":"البريد الإلكتروني لتسجيل الدخول",
+       "password":"كلمة المرور",
+        "confirm_password":"تأكيد كلمة المرور",
+        "branding_image":"صورة العلامة التجارية",
+       "po_box":"صندوق البريد",
+        "jobs":"الوظائف"
     }
 }

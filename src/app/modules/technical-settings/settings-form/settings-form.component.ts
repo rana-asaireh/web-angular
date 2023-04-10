@@ -848,6 +848,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableMultiEmployer: DynamicInput = {
+		key: 'multi_employer_enabled',
+		label: 'technical_settings.multi_employer_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1063,6 +1074,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
+			formValue.multi_employer_enabled = !!websiteSettings.multi_employer_enabled;
 
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
 			formValue.notify_candidate = websiteSettings.notify_candidate;
@@ -1343,6 +1355,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
+				multi_employer_enabled: !!this.formGroup.value.multi_employer_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -1508,5 +1521,18 @@ export class SettingsFormComponent implements OnInit {
 
 	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
 		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
+	}
+
+	enableMultiEmployerChange($event: any) {
+		if ($event.event.control.value) {
+			this.formGroup.get('stage_templates_enabled')?.patchValue(false);
+		}
+		this.stageTemplatesEnabled = {
+			...this.stageTemplatesEnabled,
+			config: {
+				...this.stageTemplatesEnabled.config,
+				isReadOnly: $event.event.control.value,
+			},
+		};
 	}
 }

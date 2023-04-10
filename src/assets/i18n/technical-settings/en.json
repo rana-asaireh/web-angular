@@ -159,6 +159,7 @@
             "api_link": "API Link",
             "scope": "Scope",
             "client_id": "Client id"
-        }
+        },
+       "multi_employer_enabled":"multi employer enabled"
     }
 }

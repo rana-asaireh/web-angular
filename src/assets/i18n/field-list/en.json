@@ -252,6 +252,27 @@
         "registration_date_from": "Registration Date From",
         "sign_up_date": "Sign Up Date",
         "basic information": "Basic Information",
-        "Enter Your Employment Number": "Enter Your Employment Number "
+        "Enter Your Employment Number": "Enter Your Employment Number ",
+        "company_information":"Company Information",
+         "establishment_date":"Establishment Date",
+         "company_type":"Company Type",
+         "classification":"Classification",
+         "number_of_employees":"Number Of Employees",
+         "company_website_url":"Company Website Url",
+         "mother_company_location":"Mother Company Location",
+         "cr_number":"CR Number",
+        "login_information":"login information",
+        "first_name_of_contact_person":"First Nname Of Contact Person",
+        "last_name_of_contact_person":"Last Name Of Contact Person",
+        "phone_number":"Phone Number",
+        "address_line_1":"Address Line 1",
+        "address_line_2":"Address Line 2",
+        "company_email":"Company Email",
+        "login_email":"Login Email",
+        "password":"Password",
+        "confirm_password":"Confirm Password",
+        "branding_image":"Branding Image",
+        "po_box":"P.O Box",
+        "jobs":"Jobs"
     }
 }

@@ -169,6 +169,13 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="enableMultiEmployer"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="enableMultiEmployerChange($event)"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>

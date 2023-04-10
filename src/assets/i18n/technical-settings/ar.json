@@ -155,6 +155,7 @@
             "api_link": "لنك الAPI",
             "scope": "المجال",
             "client_id": "رقم العميل"
-        }
+        },
+        "multi_employer_enabled":"تفعيل متعدد اصحاب العمل"
     }
 }
