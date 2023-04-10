@@ -23,9 +23,9 @@ export class SearchTagsV2Component implements OnChanges, OnInit {
 		this.generateSchemaFilterTag();
 	}
 	generateSchemaFilterTag(): void {
-		this.filtersV2Service.generateSchemaFilterTag({ schemaCandidateSearch: this.candidateSearchSchema });
-		this.schemaFilterTag = this.filtersV2Service.schemaFilterTag;
-
+		this.schemaFilterTag = this.filtersV2Service.generateSchemaFilterTag({
+			schemaCandidateSearch: this.candidateSearchSchema,
+		});
 		this.filtersV2Service.generateSelectedTags({
 			params: this.params,
 			searchData: this.searchData,

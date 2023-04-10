@@ -41,12 +41,17 @@ export class FiltersV2Service {
 		private paginationService: PaginationService,
 		private translateService: TranslateService,
 	) {}
-	generateSchemaFilterTag({ schemaCandidateSearch }: { schemaCandidateSearch: typeof candidateSearchSchema }): void {
+	generateSchemaFilterTag({
+		schemaCandidateSearch,
+	}: {
+		schemaCandidateSearch: typeof candidateSearchSchema;
+	}): SchemaFilterTag {
 		schemaCandidateSearch.forEach((filter: { filter_inputs: any[] }) => {
-			filter.filter_inputs.forEach((section: { key: string | number; type: any }) => {
+			filter.filter_inputs.forEach((section: { key: string | number; type: string }) => {
 				this.schemaFilterTag[section.key] = section.type;
 			});
 		});
+		return this.schemaFilterTag;
 	}
 
 	generateSelectedTags({
