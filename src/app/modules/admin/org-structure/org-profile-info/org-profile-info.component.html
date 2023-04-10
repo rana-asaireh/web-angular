@@ -14,7 +14,7 @@
 	</ng-container>
 	<hyr-secondary-stepper
 		[steps]="steps"
-		title="talent_acquisition.level"
+		[title]="'talent_acquisition.level' | translate"
 		[highlightedStep]="highlightedStep"
 		[clickable]="clickable"
 		(stepSelected)="stepSelected.emit($event)"
