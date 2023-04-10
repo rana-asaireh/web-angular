@@ -85,7 +85,7 @@ export class ApplicationPageComponent implements OnInit {
 				link:
 					'/agency/agency-details/' +
 					this.currentUserService.getUserData()?.user?._id +
-					'/shared-applications?page=' +
+					'/shared-applications/applications?page=' +
 					(this.paginationService.getSelectedPage() || 1),
 			};
 		}
