@@ -101,6 +101,7 @@ export interface WebsiteSettings {
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 	hiring_manager_suggesting_job: boolean;
+	inviews_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {

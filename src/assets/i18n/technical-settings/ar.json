@@ -155,6 +155,12 @@
             "api_link": "لنك الAPI",
             "scope": "المجال",
             "client_id": "رقم العميل"
+        },
+        "inviews": {
+            "title": "Inviews Integration",
+            "enabled": "Enabled",
+            "api_link": "API Link",
+            "secret_key": "Secret Key"
         }
     }
 }

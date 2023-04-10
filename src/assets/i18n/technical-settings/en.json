@@ -159,6 +159,12 @@
             "api_link": "API Link",
             "scope": "Scope",
             "client_id": "Client id"
+        },
+        "inviews": {
+            "title": "Inviews Integration",
+            "enabled": "Enabled",
+            "api_link": "API Link",
+            "secret_key": "Secret Key"
         }
     }
 }

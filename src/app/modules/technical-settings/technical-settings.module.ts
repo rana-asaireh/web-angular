@@ -15,6 +15,7 @@ import { MsTeamsSettingsComponent } from './settings-form/ms-teams-settings/ms-t
 import { MicrosoftSettingsComponent } from './settings-form/microsoft-settings/microsoft-settings.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
+import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
 
 @NgModule({
 	declarations: [
@@ -29,6 +30,7 @@ import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-l
 		MicrosoftSettingsComponent,
 		SystemLanguagesComponent,
 		AddUpdateSettingsLanguageModalComponent,
+		InviewsSettingsComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })

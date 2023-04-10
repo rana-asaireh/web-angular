@@ -787,6 +787,15 @@ export const apiPaths = {
 	},
 	integrations: {
 		bayanati: `${environment.apiPath}/integrations/bayanati`,
+		inviews: {
+			getCountry: `{api}/api/lookups/country`,
+			createInviewsJob: `${environment.apiPath}/integrations/inviews/job`,
+			inviteCandidate: `${environment.apiPath}/integrations/inviews/invite-candidate`,
+			reInviteCandidate: `${environment.apiPath}/integrations/inviews/invitation/{id}/reinvite`,
+			getJobs: `${environment.apiPath}/integrations/inviews/jobs`,
+			getSubscriptions: `${environment.apiPath}/integrations/inviews/subscriptions`,
+			getInterviewsStatus: `${environment.apiPath}/integrations/inviews/invitation/{id}/status`,
+		},
 	},
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,

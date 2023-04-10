@@ -71,6 +71,7 @@ import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -383,7 +384,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadCountryCities(1, false);
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
-				if (field.lastRequestedPage === this.countryOfTheJobJInfo.countryOfTheJobList.nextPage) {
+				console.log(field);
+				console.log(this.countryOfTheJobJInfo);
+				if (field.lastRequestedPage === this.countryOfTheJobJInfo.countryOfTheJobList.totalPages) {
 					return;
 				}
 				if (this.countryOfTheJobJInfo.countryOfTheJobList.hasNextPage) {
@@ -1126,6 +1129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private translateFieldService: TranslateFieldService,
 		private orgStructureService: OrgStructureService,
 		private changeDetectorRef: ChangeDetectorRef,
+		private inviewsService: InviewsService,
 	) {}
 
 	ngOnInit(): void {
@@ -1177,7 +1181,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.loadLookups();
 		this.loadWebsiteSettings();
 	}
-
 	loadWebsiteSettings(): any {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.hideSalaryScale = websiteSettings.hide_salary_scale;
@@ -1214,6 +1217,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						lastScroll: 0,
 				  })
 				: '';
+			websiteSettings?.inviews_settings?.enabled
+				? this.extraDetailsFields.push({
+						classes: 'col-md-3 mb-3',
+						key: 'inviews_jobs',
+						label: 'inviews_jobs',
+						// its important to define options here so the field take it when you edit on it
+						options: [],
+						dropDownSearch: () => {
+							this.loadInviewsJobs();
+						},
+						lastRequestedPage: 0,
+						lastScroll: 0,
+				  })
+				: '';
+
 			this.websiteSettings = websiteSettings;
 			this.isDisabled =
 				this.currentUserService.isHiringManager() &&
@@ -2787,6 +2805,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadInviewsJobs(): void {
+		this.inviewsService.getJobs().subscribe(inviewsJobs => {
+			this.populateDropdownValues(inviewsJobs, 'inviews_jobs', false);
+		});
+	}
+
 	get benefitsFormGroup(): FormGroup {
 		return this.form.controls.benefitsFormGroup as FormGroup;
 	}
@@ -2799,7 +2823,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					field.options?.push({
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.job_post || fieldObject.name,
+						value: fieldObject.job_post || fieldObject.name || fieldObject.title,
 					});
 				});
 			} else {
@@ -2811,7 +2835,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						return {
 							id: index,
 							key: fieldObject._id,
-							value: fieldObject.job_post || fieldObject.name,
+							value: fieldObject.job_post || fieldObject.name || fieldObject.title,
 						};
 					}) || []),
 				);

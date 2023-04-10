@@ -140,6 +140,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	scrolledToEnd(): void {
+		console.log(this.input);
 		this.dropdownScrolledToEnd.emit({ input: this.input });
 	}
 
