@@ -1093,6 +1093,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
 			this.loadContractTypes(1, false);
 		},
+		[DROPDOWN_VALUES.INVIEWS_JOBS]: () => {
+			this.loadInviewsJobs();
+		},
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
