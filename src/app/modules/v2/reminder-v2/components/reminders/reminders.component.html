@@ -14,6 +14,8 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
+<hyr-no-results-found [noResultsFound]="!remindersList?.docs?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
+
 <div class="row mx-n1">
 	<div class="p-1 col-md-6" *ngFor="let reminder of remindersList?.docs">
 		<hyr-primary-card-wrapper [showHeader]="false">

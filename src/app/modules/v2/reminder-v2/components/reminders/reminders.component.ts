@@ -23,7 +23,6 @@ export class RemindersComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	remindersList!: Reminders;
-
 	constructor(
 		private remindersService: RemindersService,
 		private modalService: NgbModal,

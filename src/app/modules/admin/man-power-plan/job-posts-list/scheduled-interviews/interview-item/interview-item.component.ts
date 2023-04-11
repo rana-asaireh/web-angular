@@ -428,7 +428,7 @@ export class InterviewItemComponent implements OnInit {
 		const modal = this.modalService.open(ReminderFormModalComponent);
 		modal.componentInstance.reminderCategory = REMINDERS_CATEGORY.INTERVIEW;
 		modal.componentInstance.categoryReminderItemObjectId = interviewId;
-		modal.componentInstance.reminderId = reminderInfo?._id;
+		modal.componentInstance.reminderId = reminderInfo;
 		modal.result.then(() => this.refreshInterviewItem.emit());
 	}
 
