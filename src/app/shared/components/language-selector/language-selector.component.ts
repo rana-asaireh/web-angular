@@ -9,13 +9,15 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 })
 export class LanguageSelectorComponent implements OnInit {
 	@Input() selectorType: 'dropdown' | 'button' = 'dropdown';
-	@Input() showTwoButtons: 'true' | 'false' = 'true';
+	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
 	isMenuActive = false;
 	languages = LANGUAGE;
 
 	constructor(public currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.showTwoButtons = this.showTwoButtons === 'true';
+	}
 
 	getNotSelectedLanguage(): string {
 		// TODO: change this to support more than 2 languages

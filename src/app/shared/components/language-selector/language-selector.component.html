@@ -37,12 +37,12 @@
 		<div
 			class="language-btn-container d-flex justify-content-end align-items-center"
 			*ngIf="selectorType === 'button'"
-			[ngClass]="[showTwoButtons === 'true' ? 'mr-2 mr-md-5' : '']"
+			[ngClass]="[showTwoButtons ? 'mr-2 mr-md-5' : '']"
 		>
 			<hyr-button
 				label="EN"
 				[disabled]="getNotSelectedLanguage() === languages.AR"
-				*ngIf="showTwoButtons === 'true' || getNotSelectedLanguage() === languages.EN"
+				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
 			>
@@ -50,7 +50,7 @@
 			<hyr-button
 				label="عربي"
 				[disabled]="getNotSelectedLanguage() === languages.EN"
-				*ngIf="showTwoButtons === 'true' || getNotSelectedLanguage() === languages.AR"
+				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
 			>
