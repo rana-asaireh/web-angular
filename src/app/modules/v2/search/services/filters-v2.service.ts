@@ -32,7 +32,6 @@ export class FiltersV2Service {
 		RANGE: 'range',
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
-	schemaFilterTag: SchemaFilterTag = {};
 
 	constructor(
 		private http: HttpClient,
@@ -46,12 +45,14 @@ export class FiltersV2Service {
 	}: {
 		schemaCandidateSearch: typeof candidateSearchSchema;
 	}): SchemaFilterTag {
+		const schemaFilterTag: SchemaFilterTag = {};
+
 		schemaCandidateSearch.forEach((filter: { filter_inputs: any[] }) => {
 			filter.filter_inputs.forEach((section: { key: string | number; type: string }) => {
-				this.schemaFilterTag[section.key] = section.type;
+				schemaFilterTag[section.key] = section.type;
 			});
 		});
-		return this.schemaFilterTag;
+		return schemaFilterTag;
 	}
 
 	generateSelectedTags({
