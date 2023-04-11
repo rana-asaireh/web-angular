@@ -9,7 +9,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 })
 export class LanguageSelectorComponent implements OnInit {
 	@Input() selectorType: 'dropdown' | 'button' = 'dropdown';
-	@Input() showTwoButtons = true;
+	@Input() showTwoButtons: 'true' | 'false' = 'true';
 	isMenuActive = false;
 	languages = LANGUAGE;
 
