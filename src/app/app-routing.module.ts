@@ -179,7 +179,7 @@ const routes: Routes = [
 			{
 				path: 'multi-employer',
 				loadChildren: () =>
-					import('./modules/admin/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
+					import('./modules/v2/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
 			},
 		],
 	},
