@@ -178,9 +178,6 @@ export class BulkFeedbackModalComponent implements OnInit {
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 			this.nextStage = this.stagesList[currentStageIndex + 1];
 			this.previousStage = this.stagesList?.[currentStageIndex - 1];
-			if (!this.previousStage?.fixed_name && this.previousStage.order !== STAGE_ORDER.APPLIED) {
-				options.push(this.previousStage);
-			}
 			if (this.nextStage) {
 				options.push(this.nextStage);
 			}
@@ -189,6 +186,9 @@ export class BulkFeedbackModalComponent implements OnInit {
 		const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 		if (unsuccessfulStage) {
 			options.push(unsuccessfulStage);
+		}
+		if (!this.previousStage?.fixed_name && this.previousStage.order !== STAGE_ORDER.APPLIED) {
+			options.push(this.previousStage);
 		}
 		this.stage.options = options.map((item, index) => {
 			return {
