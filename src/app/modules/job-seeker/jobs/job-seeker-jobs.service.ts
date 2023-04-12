@@ -114,7 +114,7 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: this.translateFieldService.format({
+				value: this.translateFieldService.singularOrPluralFormat({
 					from: extraDetails?.years_of_experience_from,
 					to: extraDetails?.years_of_experience_to,
 					word: 'job_seeker.year',

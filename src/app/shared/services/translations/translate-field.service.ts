@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CurrentUserService } from '../current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,29 +13,22 @@ export class TranslateFieldService {
 		return key ? item.translations?.[language]?.[key] || item?.[key] : item.translations?.[language] || item;
 	}
 
-	translateFormat(count: number, word: string, words: string): any {
-		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+	translateFormat(count: number, word: string, words: string): string {
+		const language = this.currentUserService.getCurrentLanguage();
 
-		if (language === 'EN') {
-			if (count === 1) {
-				return this.translateService.instant(word);
+		if (language === LANGUAGE.AR) {
+			if (count > 2 && count < 11) {
+				return this.translateService.instant(words);
 			}
-			return this.translateService.instant(words);
-		}
-		if (count <= 2 && count >= 0) {
-			//0-2
-			return this.translateService.instant(word);
-		} else if (count > 2 && count < 11) {
-			//3-10
-			return this.translateService.instant(words);
-		} else if (count > 11) {
-			//11 -..
 			return this.translateService.instant(word);
 		}
-		return this.translateService.instant(word);
+		if (count === 1) {
+			return this.translateService.instant(word);
+		}
+		return this.translateService.instant(words);
 	}
 
-	format({
+	singularOrPluralFormat({
 		from,
 		to,
 		word,
@@ -46,7 +40,7 @@ export class TranslateFieldService {
 		word: string;
 		words: string;
 		showCount?: boolean;
-	}): any {
+	}): string {
 		if (!showCount) {
 			return `${this.translateFormat(to, word, words)} `;
 		}

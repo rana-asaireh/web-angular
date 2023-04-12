@@ -247,7 +247,6 @@
         "remark": "ملاحظة",
         "agency": "الوكالة",
         "agencies": "الوكالات",
-        "preferred_currency": "العملة المفضلة",
-        "years_from_to": "{{years_of_experience_from}} - {{years_of_experience_to}} سنوات"
+        "preferred_currency": "العملة المفضلة"
     }
 }
