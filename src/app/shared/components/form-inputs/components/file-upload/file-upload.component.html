@@ -267,11 +267,27 @@
 					<hyr-button
 						(clicked)="showUploadFileDialog()"
 						type="btn-secondary"
-						[label]="'others.change_key_new' | translate"
+						[label]="
+							'others.change_upload_key'
+								| translate
+									: {
+											label: input?.config?.translationsPrefix
+												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+												: (input['label'] | translate)
+									  }
+						"
 					>
 					</hyr-button>
 					<span class="remove-photo mt-2 fs-14" (click)="removeFiles()">
-						{{ 'others.remove_new' | translate }}
+						{{
+							'others.remove_upload_key'
+								| translate
+									: {
+											label: input?.config?.translationsPrefix
+												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+												: (input['label'] | translate)
+									  }
+						}}
 					</span>
 				</div>
 			</div>
