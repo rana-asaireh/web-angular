@@ -102,6 +102,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	};
 
 	notifyCandidate: DynamicInput | undefined;
+	language = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -113,6 +114,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getDestinationStages();
 		this.ref.detectChanges();
 		this.selectionCriteriaChanged();
@@ -191,11 +193,14 @@ export class BulkFeedbackModalComponent implements OnInit {
 			options.push(this.previousStage);
 		}
 		this.stage.options = options.map((item, index) => {
+			const translation = item.translations?.[this.language]?.name || item.name;
 			return {
 				id: index,
 				key: item._id,
 				value:
-					item._id === this.previousStage._id ? `<span class="text-danger">${item.name}</span>` : item.name,
+					item._id === this.previousStage._id
+						? `<span class="text-danger">${translation}</span>`
+						: translation,
 				html: item.name,
 			};
 		});
