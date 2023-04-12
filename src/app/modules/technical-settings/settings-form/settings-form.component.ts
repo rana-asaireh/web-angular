@@ -848,16 +848,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	enableMultiEmployer: DynamicInput = {
-		key: 'multi_employer_enabled',
-		label: 'technical_settings.multi_employer_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
+	enableMultiEmployer: DynamicInput | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -977,6 +968,18 @@ export class SettingsFormComponent implements OnInit {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
+				this.enableMultiEmployer = {
+					key: 'multi_employer_enabled',
+					label: 'technical_settings.multi_employer_enabled',
+					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					config: {
+						hideTopLabel: true,
+						isSwitch: true,
+						switchSize: 'sm',
+						isReadOnly: !!websiteSettings.multi_employer_enabled,
+					},
+				};
+
 				formValue = {
 					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence?._id,
 					job_post_nationality: websiteSettings.default_values.job_post_nationality?._id,

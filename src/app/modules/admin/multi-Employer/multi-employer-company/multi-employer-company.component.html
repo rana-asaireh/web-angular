@@ -1,1 +1,35 @@
-<p>multi-employer-company works!</p>
+<div class="d-flex no-gutters mx-n2">
+	<hyr-info-card
+		class="col-3 p-2"
+		[title]="'multi_employer.total_number_registered_companies'"
+		[count]="55"
+		backGroundColor="bg-white"
+	></hyr-info-card>
+	<hyr-info-card
+		class="col-3 p-2"
+		[title]="'multi_employer.total_number_active_companies'"
+		[count]="55"
+		backGroundColor="bg-white"
+	></hyr-info-card>
+	<hyr-info-card
+		class="col-3 p-2"
+		[title]="'multi_employer.total_number_inactive_companies'"
+		[count]="55"
+		backGroundColor="bg-white"
+	></hyr-info-card>
+</div>
+<div class="d-flex no-gutters mt-3">
+	<div class="col-2">fiter</div>
+	<div class="col-10">
+		<div class="mb-2 d-flex">
+			<span class="text-dark mr-2 font-weight-bold">52525</span>
+			<span class="font-weight-bold">Companis</span>
+		</div>
+		<div *ngFor="let item of data?.docs" class="mb-2">
+			<hyr-multi-employer-company-item
+				[employerData]="item"
+				(takeAction)="takeAction($event)"
+			></hyr-multi-employer-company-item>
+		</div>
+	</div>
+</div>

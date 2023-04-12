@@ -160,6 +160,6 @@
             "scope": "Scope",
             "client_id": "Client id"
         },
-       "multi_employer_enabled":"multi employer enabled"
+       "multi_employer_enabled":"Multi employer enabled"
     }
 }

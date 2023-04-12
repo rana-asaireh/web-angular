@@ -806,4 +806,12 @@ export const apiPaths = {
 		getForm: `${environment.apiPath}/career-fair-events/form/{id}`,
 		downloadReport: `${environment.apiPath}/career-fair-events/report`,
 	},
+	multiEmployer: {
+		company: {
+			getAll: `${environment.apiPath}/employers`,
+			getById: `${environment.apiPath}/employers/{id}`,
+			update: `${environment.apiPath}/employers/{id}`,
+			delete: `${environment.apiPath}/employers/{id}`,
+		},
+	},
 };

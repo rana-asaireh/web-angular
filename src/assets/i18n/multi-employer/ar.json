@@ -1,5 +1,20 @@
 {
-    "multi_employer": {
-		"multi_employer":"صاحب عمل متعدد"
+    "multi_employer": {"multi_employer":"Multi Employer",
+		"deactivate_employer":"إلغاء تنشيط صاحب العمل",
+		"grant_ability_to_publish":"Grant Ability To Publish",
+		"revoke_ability_to_publish":"Revoke Ability To Publish",
+		"activate_employer":"تنشيط صاحب العمل",
+		"total_number_jobs":"العدد الكلي للوظائف",
+	    "total_number_approval_jobs":"العدد الكلي للوظائف الموافق عليها",
+		"total_number_pending_approval_jobs":"العدد الكلي للوظائف بانتظار الموافقة عليها",
+		"total_number_active_jobs":"العدد الكلي للوظائف الفعالة",
+		"total_number_expired_jobs":"العدد الكلي للوظائف المنتهية",
+		"total_number_applications":"العدد الكلي للتطبيقات",
+		"copmany_name":"اسم الشركة",
+		"contact_person":"الشخص الذي يمكن الاتصال به",
+		"status":"الحالة",
+		"total_number_registered_companies":"العدد الكلي للشركات المسجلة",
+		"total_number_active_companies":"العدد الكلي للشركات الفعالة",
+		"total_number_inactive_companies":"العدد الكلي للشركات المنتهية"
 	}
 }

@@ -9,6 +9,7 @@ import { COMPOSITE } from '@shared/constants/general';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from '../auth.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-employer-signup',
@@ -34,7 +35,11 @@ export class EmployerSignupComponent implements OnInit {
 	steps = steps;
 	filledData = {};
 
-	constructor(public websiteSettingsService: WebsiteSettingsService, private authService: AuthService) {}
+	constructor(
+		public websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
+		private router: Router,
+	) {}
 
 	ngOnInit(): void {
 		this.registrationFormStep = this.steps[0];
@@ -53,6 +58,10 @@ export class EmployerSignupComponent implements OnInit {
 	}
 
 	back(): void {
+		if (this.activeStepNumber === 0) {
+			this.router.navigateByUrl(`/auth`);
+			return;
+		}
 		this.activeStepNumber = this.activeStepNumber - 1;
 		this.registrationFormStep = steps[this.activeStepNumber];
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
@@ -80,7 +89,7 @@ export class EmployerSignupComponent implements OnInit {
 		this.isSubmitDisabled = true;
 		this.sectionsFormArray.markAllAsTouched();
 		const formValues = this.registrationStepFormGroup.getRawValue();
-		const data = {};
+		const stepData = {};
 		formValues.sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: any) => {
 				if (field.type === COMPOSITE) {
@@ -88,43 +97,41 @@ export class EmployerSignupComponent implements OnInit {
 						if (subField) {
 							Object.keys(subField).forEach((subFieldKey: string) => {
 								if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
-									data[subFieldKey] = yearMonthDay(subField[subFieldKey][subFieldKey]);
+									stepData[subFieldKey] = yearMonthDay(subField[subFieldKey][subFieldKey]);
 								} else {
-									data[subFieldKey] = subField[subFieldKey][subFieldKey];
+									stepData[subFieldKey] = subField[subFieldKey][subFieldKey];
 								}
 							});
 						}
 					});
 				}
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
-					data[field.key] = yearMonthDay(field[field.key]);
+					stepData[field.key] = yearMonthDay(field[field.key]);
 				} else {
-					data[field.key] = field[field.key];
+					stepData[field.key] = field[field.key];
 				}
 			});
 		});
 
 		this.filledData = {
 			...this.filledData,
-			...data,
-			profile_picture: '63d7e7ea82',
-			cover_picture: '37a6efe',
-			company_size: '642e75328cc72cb909182efb',
+			...stepData,
 		};
-
 		this.authService
 			.signupEmployer({
 				step: this.activeStepNumber + 1,
 				...this.filledData,
 			})
 			.subscribe(
-				(resp: any) => {
+				() => {
+					if (this.activeStepNumber === 2) {
+						this.router.navigateByUrl(`/auth`);
+						return;
+					}
 					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 					this.activeStepNumber = this.activeStepNumber + 1;
 					this.registrationFormStep = steps[this.activeStepNumber];
 					this.formSections = this.steps[this.activeStepNumber].sections;
-
-					console.log(resp, 'ssucccc');
 					this.isSubmitDisabled = false;
 				},
 				() => {

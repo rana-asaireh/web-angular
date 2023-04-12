@@ -8,9 +8,17 @@ import { RouterModule } from '@angular/router';
 import { MultiEmployerRoutingModule } from './multi-employer-routing.module';
 import { MultiEmployerJobsComponent } from './multi-employer-jobs/multi-employer-jobs.component';
 import { MultiEmployerCompanyComponent } from './multi-employer-company/multi-employer-company.component';
+import { MultiEmployerCompanyItemComponent } from './multi-employer-company/multi-employer-company-item/multi-employer-company-item.component';
+import { MultiEmployerJobsItemComponent } from './multi-employer-jobs/multi-employer-jobs-item/multi-employer-jobs-item.component';
 
 @NgModule({
-	declarations: [MultiEmployerRoutingListComponent, MultiEmployerJobsComponent, MultiEmployerCompanyComponent],
+	declarations: [
+		MultiEmployerRoutingListComponent,
+		MultiEmployerJobsComponent,
+		MultiEmployerCompanyComponent,
+		MultiEmployerCompanyItemComponent,
+		MultiEmployerJobsItemComponent,
+	],
 	imports: [CommonModule, RouterModule, MultiEmployerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule],
 })
 export class MultiEmployerModule {}

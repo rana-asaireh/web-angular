@@ -7,18 +7,16 @@ import { Router } from '@angular/router';
 	styleUrls: ['./signup-type.component.scss'],
 })
 export class SignupTypeComponent implements OnInit {
-	types = ['jobseeker', 'employer'];
-	selectedType = 'jobseeker';
+	types = [
+		{ label: 'jobseeker', image: '/assets/images/employer/employer.svg' },
+		{ label: 'employer', image: '/assets/images/employer/jobs-seeker.svg' },
+	];
 
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
 
-	onTypeChange(type: string) {
-		this.selectedType = type;
-	}
-
-	onContinue() {
-		this.router.navigateByUrl(`/auth/${this.selectedType}/signup`);
+	onClick(type: string) {
+		this.router.navigateByUrl(`/auth/${type}/signup`);
 	}
 }

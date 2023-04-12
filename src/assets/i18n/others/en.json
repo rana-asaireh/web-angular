@@ -139,6 +139,7 @@
         "rejected": "Rejected",
         "accepted": "Accepted",
         "waiting": "Waiting",
-        "pending": "Pending"
+        "pending": "Pending",
+        "continue":"Continue"
     }
 }

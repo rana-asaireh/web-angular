@@ -1,5 +1,21 @@
 {
     "multi_employer": {
-		"multi_employer":"Multi Employer"
+		"multi_employer":"Multi Employer",
+		"deactivate_employer":"Deactivate Employer",
+		"grant_ability_to_publish":"Grant Ability To Publish",
+		"revoke_ability_to_publish":"Revoke Ability To Publish",
+		"activate_employer":"Activate Employer",
+		"total_number_jobs":"Total NO. Jobs",
+	    "total_number_approval_jobs":"Total NO. Approval",
+		"total_number_pending_approval_jobs":"Total NO. pending Approval Jobs",
+		"total_number_active_jobs":"Total NO. Active Jobs",
+		"total_number_expired_jobs":"Total NO. Expired Jobs",
+		"total_number_applications":"Total NO. Applications",
+         "copmany_name":"Copmany Name",
+		 "contact_person":"Contact Person",
+		 "status":"Status",
+		"total_number_registered_companies":"Total NO. Expired Companies",
+		"total_number_active_companies":"Total NO. Expired Companies",
+		"total_number_inactive_companies":"Total NO. Expired Companies"
 	}
 }

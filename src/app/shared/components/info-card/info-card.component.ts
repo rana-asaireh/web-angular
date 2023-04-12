@@ -10,4 +10,5 @@ export class InfoCardComponent {
 	@Input() title = '';
 	@Input() count: number | undefined = 0;
 	@Input() classes = '';
+	@Input() backGroundColor = 'bg-light-grey';
 }

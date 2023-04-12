@@ -1,14 +1,17 @@
-<ul ngbNav #nav="ngbNav" class="nav-tabs" [activeId]="selectedType">
-	<li ngbNavItem *ngFor="let type of types" [ngbNavItem]="type">
-		<a ngbNavLink (click)="onTypeChange(type)">
-			{{ type }}
-		</a>
-	</li>
-</ul>
-
-<div class="cursor-pointer" (click)="onContinue()">continue</div>
-
-<div class="text-center my-4 font-weight-bold text-capitalize">
-	<span>{{ 'signup.already_have_account' | translate }}</span>
-	<a routerLink="/auth" id="sing_in"> {{ 'login.sign_in' | translate }}</a>
+<div class="d-flex align-items-center flex-column mt-5 fit-width-content mx-auto container">
+	<div class="d-flex">
+		<div
+			*ngFor="let type of types; let last = last"
+			class="d-flex flex-column bg-white py-2 px-5 rounded-lg cursor-pointer"
+			[ngClass]="[last ? 'ml-2' : 'mr-2']"
+			(click)="onClick(type.label)"
+		>
+			<img [src]="type.image" [alt]="type.label" />
+			<span class="mb-2 text-dark fs-18">{{ type.label }}</span>
+		</div>
+	</div>
+	<div class="text-center my-4 font-weight-bold text-capitalize">
+		<span>{{ 'signup.already_have_account' | translate }}</span>
+		<a routerLink="/auth" id="sing_in"> {{ 'login.sign_in' | translate }}</a>
+	</div>
 </div>
