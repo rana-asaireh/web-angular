@@ -17,5 +17,9 @@
     "national_id": "National ID",
     "national_id_placeholder": "Enter National ID",
     "editor_ltr": "LTR",
-    "show_more": "Show More"
+    "show_more": "Show More",
+    "jobseeker":"Jobseeker",
+    "employer":"Employer",
+    "join_us":"Join Us"
+
 }}

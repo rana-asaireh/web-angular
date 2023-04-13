@@ -108,6 +108,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	fileUploaded(data: any): void {
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
+		console.log('file upladed');
 	}
 
 	validationFailed(validationError: ValidationError): void {

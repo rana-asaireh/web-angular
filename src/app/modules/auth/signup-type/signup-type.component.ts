@@ -8,8 +8,8 @@ import { Router } from '@angular/router';
 })
 export class SignupTypeComponent implements OnInit {
 	types = [
-		{ label: 'jobseeker', image: '/assets/images/employer/employer.svg' },
-		{ label: 'employer', image: '/assets/images/employer/jobs-seeker.svg' },
+		{ key: 'jobseeker', image: '/assets/images/employer/employer.svg' },
+		{ key: 'employer', image: '/assets/images/employer/jobs-seeker.svg' },
 	];
 
 	constructor(private router: Router) {}

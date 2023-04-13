@@ -258,7 +258,7 @@
         "company_type":"نوع الشركة",
         "classification":"التصنيف",
          "number_of_employees":"عدد الموظفين",
-         "company_website_url":"عنوان موقع الشركة الإلكتروني",
+         "website_url":"عنوان موقع الشركة الإلكتروني",
          "mother_company_location":"موقع الشركة الأم",
         "cr_number":"رقم السجل التجاري",
         "login_information":"معلومات تسجيل الدخول",

@@ -258,7 +258,7 @@
          "company_type":"Company Type",
          "classification":"Classification",
          "number_of_employees":"Number Of Employees",
-         "company_website_url":"Company Website Url",
+         "website_url":"Company Website Url",
          "mother_company_location":"Mother Company Location",
          "cr_number":"CR Number",
         "login_information":"login information",

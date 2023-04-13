@@ -1,48 +1,57 @@
 <div class="d-flex flex-wrap no-gutters mx-n2">
 	<hyr-info-card
-		class="col-3 p-2"
+		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_jobs'"
 		[count]="55"
 		backGroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
-		class="col-3 p-2"
+		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_approval_jobs'"
 		[count]="55"
 		backGroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
-		class="col-3 p-2"
+		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_pending_approval_jobs'"
 		[count]="55"
 		backGroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
-		class="col-3 p-2"
+		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_active_jobs'"
 		[count]="55"
 		backGroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
-		class="col-3 p-2"
+		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_expired_jobs'"
 		[count]="55"
 		backGroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
-		class="col-3 p-2"
+		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_applications'"
 		[count]="55"
 		backGroundColor="bg-white"
 	></hyr-info-card>
 </div>
 
-<div class="d-flex no-gutters mt-3">
-	<div class="col-2">fiter</div>
-	<div class="col-10">
+<div class="d-flex flex-wrap no-gutters mt-3">
+	<div class="col-12 col-md-3 pr-md-3 mb-3 mb-md-0">
+		<hyr-search-schema-builder
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="employerJobsSchema"
+			[isSearchInputVisible]="true"
+			(resetSearch)="reset($event)"
+			[websiteSettings]="websiteSettings"
+		></hyr-search-schema-builder>
+	</div>
+	<div class="col-12 col-md-9">
 		<div class="mb-2 d-flex">
 			<span class="text-dark mr-2 font-weight-bold">52525</span>
-			<span class="font-weight-bold">jobs</span>
+			<span class="font-weight-bold">{{ 'multi_employer.jobs' | translate }}</span>
 		</div>
 		<div *ngFor="let item of data?.docs" class="mb-2">
 			<hyr-multi-employer-jobs-item

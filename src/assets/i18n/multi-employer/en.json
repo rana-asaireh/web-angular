@@ -16,6 +16,20 @@
 		 "status":"Status",
 		"total_number_registered_companies":"Total NO. Expired Companies",
 		"total_number_active_companies":"Total NO. Expired Companies",
-		"total_number_inactive_companies":"Total NO. Expired Companies"
+		"total_number_inactive_companies":"Total NO. Expired Companies",
+		"copmany_name_details":"copmany Name Details",
+		 "number_vacancies":" NO. Of Vacancies",
+		 "number_applications":" NO. Of Applications",
+		 "number_reviewed":" NO. Of Reviewed",
+		 "number_interviewed":" NO. Of interviewed",
+		 "number_selected":" NO. Of Selected",
+		 "number_hired":" NO. Of Hired",
+		 "posted_date":"Posted Date",
+		 "days_to_close":"Days To Close",
+		 "created_on":"Created On",
+		 "companies":"Companies",
+		"jobs":"jobs",
+		"upload_company_profile_pic":"Upload Company Profile Pic",
+		"upload_cover_profile_pic":"Upload Cover Profile Pic"
 	}
 }

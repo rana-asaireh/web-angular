@@ -1,3 +1,4 @@
+import { Item } from './dropdown-values.model';
 import { Role } from './user.model';
 
 export interface Employer {
@@ -56,9 +57,9 @@ export interface Employer {
 		_id: string;
 		name: string;
 		email: string;
-		country: string;
-		city: string;
-		sector: string;
+		country: Item;
+		city: Item;
+		sector: Item;
 		establishment_date: Date;
 		type: string;
 		classification: string;

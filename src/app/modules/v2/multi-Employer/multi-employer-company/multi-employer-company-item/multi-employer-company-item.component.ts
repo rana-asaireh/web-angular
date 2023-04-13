@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { Employer } from '@shared/models/employer.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-multi-employer-company-item',
@@ -12,8 +13,11 @@ export class MultiEmployerCompanyItemComponent implements OnInit {
 	@Output() takeAction = new EventEmitter<any>();
 	actions: { key: string; buttonType: string }[] = [];
 	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
+	city = '';
+	country = '';
+	currentUserLanguage = '';
 
-	constructor() {}
+	constructor(public currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.actions = [
@@ -33,5 +37,13 @@ export class MultiEmployerCompanyItemComponent implements OnInit {
 						buttonType: 'btn-primary',
 				  },
 		];
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+
+		this.city =
+			this.employerData?.employer_info?.employer_company?.city?.translations[this.currentUserLanguage]
+				?.job_post || this.employerData?.employer_info?.employer_company?.city?.job_post;
+		this.country =
+			this.employerData?.employer_info?.employer_company?.country?.translations[this.currentUserLanguage]
+				?.job_post || this.employerData?.employer_info?.employer_company?.country?.job_post;
 	}
 }

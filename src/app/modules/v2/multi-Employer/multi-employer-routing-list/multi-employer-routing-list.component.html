@@ -1,4 +1,4 @@
-<ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="activeId">
+<ul ngbNav class="nav-tabs mb-2 border-bottom" [activeId]="activeId">
 	<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
 		<a ngbNavLink [routerLink]="route.route">{{ 'fields_list.' + route.label | translate }}</a>
 	</li>

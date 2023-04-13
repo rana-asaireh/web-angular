@@ -15,6 +15,20 @@
 		"status":"الحالة",
 		"total_number_registered_companies":"العدد الكلي للشركات المسجلة",
 		"total_number_active_companies":"العدد الكلي للشركات الفعالة",
-		"total_number_inactive_companies":"العدد الكلي للشركات المنتهية"
+		"total_number_inactive_companies":"العدد الكلي للشركات المنتهية",
+		"copmany_name_details":"تفاصيل اسم الشركة",
+		 "number_vacancies":"عدد الشواغر",
+		 "number_applications":"عدد الطلبات",
+		 "number_reviewed":"عدد المراجعين",
+		 "number_interviewed":"عدد المقابلات",
+		 "number_selected":"عدد المختارين",
+	     "number_hired":"عدد المعينين",
+	     "posted_date":"تاريخ النشر",
+		"days_to_close":"أيام على الإغلاق",
+		"created_on":"تم إنشاؤه بتاريخ",
+		 "companies":"شركة",
+		 "jobs":"وظيفة",
+		"upload_company_profile_pic":"تحميل صورة ملف الشركة",
+		"upload_cover_profile_pic":"تحميل صورة غلاف الشركة"
 	}
 }
