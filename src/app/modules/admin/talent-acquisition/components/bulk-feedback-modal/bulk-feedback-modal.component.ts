@@ -193,14 +193,12 @@ export class BulkFeedbackModalComponent implements OnInit {
 			options.push(this.previousStage);
 		}
 		this.stage.options = options.map((item, index) => {
-			const translation = item.translations?.[this.language]?.name || item.name;
+			const stageName = item.translations?.[this.language]?.name || item.name;
 			return {
 				id: index,
 				key: item._id,
 				value:
-					item._id === this.previousStage._id
-						? `<span class="text-danger">${translation}</span>`
-						: translation,
+					item._id === this.previousStage._id ? `<span class="text-danger">${stageName}</span>` : stageName,
 				html: item.name,
 			};
 		});
