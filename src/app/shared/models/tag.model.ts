@@ -12,3 +12,7 @@ export interface SelectedFilterTag {
 	label: string;
 	id: string;
 }
+
+export interface SchemaFilterTag {
+	[key: string]: string;
+}

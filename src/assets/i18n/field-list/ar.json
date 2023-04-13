@@ -275,6 +275,11 @@
         "registration_date_from": "تاريخ التسجيل من",
         "sign_up_date": "تاريخ التسجيل",
         "basic information": "المعلومات الأساسية",
-        "Enter Your Employment Number": "أدخل رقمك الوظيفي"
+        "Enter Your Employment Number": "أدخل رقمك الوظيفي",
+        "from_internal_database":"من قاعدة البيانات الداخلية",
+        "performance_result":"نتيجة الأداء",
+        "education":"مجال الدراسة",
+        "fields_of_study":"أعلى مستوى تعليمي"
+
 }
 }
