@@ -1,47 +1,52 @@
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { RemindersService } from '../reminders.service';
+import { RemindersService } from '@v2/reminder-v2/services/reminders.service';
 import { ReminderActionModel } from '@shared/models/reminder-action.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { Reminder } from '@shared/models/reminders.model';
-import { Location } from '@angular/common';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { combineLatest } from 'rxjs';
-import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
-
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
-	selector: 'hyr-reminder-submit-form',
-	templateUrl: './reminder-submit-form.component.html',
-	styleUrls: ['./reminder-submit-form.component.scss'],
+	selector: 'hyr-reminder-form-modal',
+	templateUrl: './reminder-form-modal.component.html',
+	styleUrls: ['./reminder-form-modal.component.scss'],
 })
-export class ReminderSubmitFormComponent implements OnInit {
-	formGroup: FormGroup = new FormGroup({});
+export class ReminderFormModalComponent implements OnInit {
+	@Input() reminderId = '';
+	@Input() reminderCategory = '';
+	@Input() categoryReminderItemObjectId = '';
 	reminder!: Reminder;
+	formGroup: FormGroup = new FormGroup({});
 	selectedAction: ReminderActionModel | undefined = { when: 'After' } as ReminderActionModel;
 	description = '';
 	actionsList: ReminderActionModel[] = [];
-	reminderId = '';
-	language = 'EN';
+	language = LANGUAGE.EN;
+	isLoading = false;
+	modalSchema: ModalWrapper = { title: 'settings.reminders.set_interview_reminder' };
+
 	action: DynamicInput = {
-		placeholder: 'settings.reminders.action',
 		key: 'action',
 		label: 'settings.reminders.action',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
 		},
+		config: {
+			isReadOnly: !!this.reminderCategory,
+		},
 		options: [] as Option[],
 	};
 
 	frequencyValue: DynamicInput = {
 		key: 'frequency_value',
-		placeholder: 'settings.reminders.time_value',
 		label: 'settings.reminders.time_value',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
@@ -57,8 +62,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	frequencyUnit: DynamicInput = {
 		key: 'frequency_unit',
-		placeholder: 'settings.reminders.time_unit',
-		label: 'settings.reminders.time_unit',
+		label: 'settings.reminders.hour_day_month',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
@@ -68,7 +72,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	startFromValue: DynamicInput = {
 		key: 'start_from_value',
-		placeholder: 'settings.reminders.start_from_value',
 		label: 'settings.reminders.start_from_value',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
@@ -84,8 +87,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	startFromUnit: DynamicInput = {
 		key: 'start_from_unit',
-		placeholder: 'settings.reminders.time_unit',
-		label: 'settings.reminders.time_unit',
+		label: 'settings.reminders.hour_day_month',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
@@ -95,7 +97,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	limit: DynamicInput = {
 		key: 'limit',
-		placeholder: 'settings.reminders.limit',
 		label: 'settings.reminders.limit',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
@@ -128,21 +129,16 @@ export class ReminderSubmitFormComponent implements OnInit {
 	constructor(
 		public modal: NgbActiveModal,
 		private remindersService: RemindersService,
-		private location: Location,
-		private router: Router,
-		private activatedRoute: ActivatedRoute,
 		public translateService: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
+		private activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			this.reminderId = params.get('id') as string;
-			this.fillFormData();
-		});
+		this.fillFormData();
 	}
 
 	fillFormData(): void {
@@ -151,8 +147,9 @@ export class ReminderSubmitFormComponent implements OnInit {
 			...(this.reminderId ? [this.remindersService.getReminder(this?.reminderId)] : []),
 		]).subscribe(([actionsList, reminder]) => {
 			this.actionsList = actionsList as ReminderActionModel[];
-			this.reminder = reminder as Reminder;
-
+			if (this.reminderId) {
+				this.reminder = reminder as Reminder;
+			}
 			if (this.actionsList) {
 				this.setActionsValues();
 				if (this.reminder) {
@@ -160,18 +157,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 				}
 			}
 		});
-	}
-
-	setActionsValues(): void {
-		this.action = {
-			...this.action,
-			options: this.actionsList.map((action: ReminderActionModel) => {
-				return {
-					_id: action._id,
-					option: this.translateField(action, 'action'),
-				};
-			}),
-		};
 	}
 
 	actionChanged(event: any): void {
@@ -195,68 +180,9 @@ export class ReminderSubmitFormComponent implements OnInit {
 		});
 	}
 
-	addNewReminder(): void {
-		this.remindersService
-			.addNewReminder({
-				action: this.formGroup.value.action,
-				limit: this.formGroup.value.limit,
-				enabled: this.formGroup.value.enabled,
-				frequency: {
-					value: this.formGroup.value.frequency_value,
-					unit: this.formGroup.value.frequency_unit,
-				},
-				start_from: {
-					value: this.formGroup.value.start_from_value,
-					unit: this.formGroup.value.start_from_unit,
-				},
-			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('settings.reminders.new_reminder_added_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-
-				setTimeout(() => {
-					this.router.navigate(['/admin/reminders']);
-				}, REDIRECT_AFTER_TIME);
-			});
-	}
-
-	updateReminder(): void {
-		this.remindersService
-			.updateReminder({
-				id: this.reminderId,
-				action: this.formGroup.value.action,
-				limit: this.formGroup.value.limit,
-				enabled: this.formGroup.value.enabled,
-				frequency: {
-					value: this.formGroup.value.frequency_value,
-					unit: this.formGroup.value.frequency_unit,
-				},
-				start_from: {
-					value: this.formGroup.value.start_from_value,
-					unit: this.formGroup.value.start_from_unit,
-				},
-			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('settings.reminders.reminder_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-
-				setTimeout(() => {
-					this.router.navigate(['/admin/reminders']);
-				}, REDIRECT_AFTER_TIME);
-			});
-	}
-
 	// TODO:: to be implemented later
 	showEmailTemplate(): void {
-		const modal = this.modalService.open(ModalComponent, { size: 'lg', centered: true });
+		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
 		modal.componentInstance.body = '';
 		modal.result
 			.then(
@@ -267,15 +193,89 @@ export class ReminderSubmitFormComponent implements OnInit {
 			.finally();
 	}
 
-	goBack(): void {
-		this.location.back();
-	}
-
 	setSelectedAction(actionId: string): void {
 		this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
 			return action._id === actionId;
 		});
 		this.description =
 			this.selectedAction?.translations?.[this.language]?.description || this.selectedAction?.description || '';
+	}
+
+	submitReminder(): void {
+		this.isLoading = true;
+		if (this.reminderId) {
+			this.remindersService
+				.updateReminder({
+					id: this.reminderId,
+					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action, // this.actionsList?.[0]._id represents the first action in the options, it's always selected when using action category like interview page, the backend ignores the action but has a validator that requires it.
+					limit: this.formGroup.value.limit,
+					enabled: this.formGroup.value.enabled,
+					frequency: {
+						value: this.formGroup.value.frequency_value,
+						unit: this.formGroup.value.frequency_unit,
+					},
+					start_from: {
+						value: this.formGroup.value.start_from_value,
+						unit: this.formGroup.value.start_from_unit,
+					},
+				})
+				.subscribe(
+					(result: Reminder) => {
+						this.toastService.show(
+							this.translateService.instant('settings.reminders.reminder_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.isLoading = false;
+						this.activeModal.close(result);
+					},
+					_ => (this.isLoading = false),
+				);
+		} else {
+			this.remindersService
+				.addNewReminder({
+					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action,
+					limit: this.formGroup.value.limit,
+					enabled: this.formGroup.value.enabled,
+					frequency: {
+						value: this.formGroup.value.frequency_value,
+						unit: this.formGroup.value.frequency_unit,
+					},
+					start_from: {
+						value: this.formGroup.value.start_from_value,
+						unit: this.formGroup.value.start_from_unit,
+					},
+					...(isNotNullable(this.reminderCategory) && { category: this.reminderCategory }),
+					...(isNotNullable(this.categoryReminderItemObjectId) && {
+						object_id: this.categoryReminderItemObjectId,
+					}),
+				})
+				.subscribe(
+					(result: Reminder) => {
+						this.toastService.show(
+							this.translateService.instant('settings.reminders.new_reminder_added_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.isLoading = false;
+						this.activeModal.close(result);
+					},
+					_ => (this.isLoading = false),
+				);
+		}
+	}
+
+	setActionsValues(): void {
+		this.action = {
+			...this.action,
+			options: this.actionsList.map((action: ReminderActionModel) => {
+				return {
+					_id: action._id,
+					option: this.translateField(action, 'action'),
+				};
+			}),
+		};
 	}
 }

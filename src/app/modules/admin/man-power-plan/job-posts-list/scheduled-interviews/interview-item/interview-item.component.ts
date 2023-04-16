@@ -28,9 +28,11 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LocationsService } from '../../../../dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
-import { InterviewReminderFormFormComponent } from './interview-reminder-form/interview-reminder-form.component';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
+import { ReminderFormModalComponent } from '@v2/reminder-v2/components/reminder-form-modal/reminder-form-modal.component';
+import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
+import { Reminder } from '@shared/models/reminders.model';
 import { Evaluation } from '@shared/models/evaluation.model';
 
 @Component({
@@ -419,8 +421,12 @@ export class InterviewItemComponent implements OnInit {
 		return undefined;
 	}
 
-	openReminderFormModal(): void {
-		this.modalService.open(InterviewReminderFormFormComponent);
+	openReminderFormModal(interview: InterviewGETModel, reminderInfo?: string): void {
+		const modal = this.modalService.open(ReminderFormModalComponent);
+		modal.componentInstance.reminderCategory = REMINDERS_CATEGORY.INTERVIEW;
+		modal.componentInstance.categoryReminderItemObjectId = interview._id;
+		modal.componentInstance.reminderId = reminderInfo;
+		modal.result.then((result: Reminder) => (this.interview.reminder = result._id));
 	}
 
 	redirectToProfile(): void {

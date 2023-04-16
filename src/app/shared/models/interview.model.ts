@@ -98,6 +98,7 @@ export interface InterviewGETModel {
 	stage: string;
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
+	reminder?: string;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

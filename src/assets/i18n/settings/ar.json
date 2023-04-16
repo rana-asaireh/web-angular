@@ -67,6 +67,7 @@
     "reminders": {
         "reminders": "المنبهات",
         "create_new_reminder": "أضف منبه جديد",
+        "add_new":"أضف جديد",
         "update_reminder": "تحديث المنبه",
         "time": "الوقت",
         "action": "الحدث",
