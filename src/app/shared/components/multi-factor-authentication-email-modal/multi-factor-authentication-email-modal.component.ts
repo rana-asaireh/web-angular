@@ -12,6 +12,7 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 })
 export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 	@Input() userId = '';
+	@Input() email = '';
 	formGroup = new FormGroup({});
 	mfa_input: DynamicInput = {
 		key: 'mfa_input',
@@ -20,12 +21,16 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 	};
 	disableResendCode = true;
 	currentDate = new Date();
+	formattedEmail = '';
 	constructor(private fb: FormBuilder, public modal: NgbActiveModal, private authService: AuthService) {}
 
 	ngOnInit(): void {
-		console.log(this.userId);
 		this.setupMFAFormArray();
 	}
+
+	// formatEmail():void{
+	// 	this.formattedEmail = this.email.slice()
+	// }
 
 	setupMFAFormArray(): void {
 		this.formGroup = this.fb.group({
@@ -48,7 +53,7 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 	ResendMFACode(): void {
 		this.disableResendCode = true;
 		this.currentDate = new Date();
-		this.authService.resendMultiFactorAuthentication({ user_id: 'test@gmail.com' }).subscribe((data: any) => {
+		this.authService.resendMultiFactorAuthentication({ user_id: this.userId }).subscribe((data: any) => {
 			console.log(data);
 		});
 	}
@@ -60,7 +65,7 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 				return value.mfa_input;
 			})
 			.join('');
-		this.authService.verifyMFAEmailCode({ id: 'test@gmail.com', code: allValues }).subscribe((data: any) => {
+		this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues }).subscribe((data: any) => {
 			console.log(data);
 		});
 	}

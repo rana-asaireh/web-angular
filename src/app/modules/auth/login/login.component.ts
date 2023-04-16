@@ -14,9 +14,14 @@ import { ActiveService } from '@shared/models/service-provider.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { actions } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+import {
+	MultiFactorAuthenticationModalComponent,
+	actions,
+} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -30,7 +35,7 @@ export class LoginComponent implements OnInit {
 	sessionInterruptedError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
-
+	websiteSettings!: WebsiteSettings;
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -44,6 +49,7 @@ export class LoginComponent implements OnInit {
 		private localStorageService: LocalStorageService,
 		private currentUser: CurrentUserService,
 		private notificationService: NotificationsService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,6 +78,9 @@ export class LoginComponent implements OnInit {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
 		this.loadLoginProviders();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
+			this.websiteSettings = result;
+		});
 	}
 
 	loadLoginProviders(): void {
@@ -269,31 +278,52 @@ export class LoginComponent implements OnInit {
 	}
 
 	checkMFA(data: { userData: any; rememberMe: boolean }): boolean {
-		console.log(data);
-		// if (data.userData.qr_code || data.userData.user.multi_factor_authentication_enabled) {
-		this.openMfaModal(data);
-		// 	return true;
-		// }
-		return true;
+		if (
+			data.userData.qr_code ||
+			data.userData.user.multi_factor_authentication_enabled ||
+			(this.websiteSettings.enable_multi_factor_authentication_through_email &&
+				this.websiteSettings.multi_factor_authentication_excluded_users.findIndex(
+					(item: any) => item.user.email === data.userData.user.email,
+				) === -1)
+		) {
+			this.openMfaModal(data);
+			return true;
+		}
+		return false;
 	}
 	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
-		const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent);
-		modal.componentInstance.userId = data?.userData?.user._id;
-		modal.componentInstance.qrCode = data?.userData?.qr_code;
-		modal.componentInstance.user = data?.userData?.user;
-		modal.componentInstance.action = actions.verifyMultiFactorAuthentication;
-		this.isLoading = false;
-		modal.result.then(result => {
-			if (result) {
-				this.setUserData(data.userData, data.rememberMe);
-				if (!data.userData.user.multi_factor_authentication_enabled) {
-					this.currentUser.setMultiFactorAuthentication(true);
+		if (this.websiteSettings.enable_multi_factor_authentication_through_email) {
+			const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent);
+			modal.componentInstance.userId = data?.userData?.user?._id;
+			modal.componentInstance.email = data?.userData?.user?.email;
+			this.isLoading = false;
+			modal.result.then(result => {
+				if (result) {
+					this.setUserData(data.userData, data.rememberMe);
 				}
-			}
 
+				return false;
+			});
 			return false;
-		});
-		return false;
+		} else {
+			const modal = this.modalService.open(MultiFactorAuthenticationModalComponent);
+			modal.componentInstance.userId = data?.userData?.user._id;
+			modal.componentInstance.qrCode = data?.userData?.qr_code;
+			modal.componentInstance.user = data?.userData?.user;
+			modal.componentInstance.action = actions.verifyMultiFactorAuthentication;
+			this.isLoading = false;
+			modal.result.then(result => {
+				if (result) {
+					this.setUserData(data.userData, data.rememberMe);
+					if (!data.userData.user.multi_factor_authentication_enabled) {
+						this.currentUser.setMultiFactorAuthentication(true);
+					}
+				}
+
+				return false;
+			});
+			return false;
+		}
 	}
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUser.setUserData(data, rememberMe);

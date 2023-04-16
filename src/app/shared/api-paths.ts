@@ -35,7 +35,7 @@ export const apiPaths = {
 			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
-		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code',
+		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 	},
 	admin: {
 		users: {

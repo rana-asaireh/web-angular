@@ -102,6 +102,7 @@ export interface WebsiteSettings {
 	show_nominee_section?: boolean;
 	hiring_manager_suggesting_job: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
+	multi_factor_authentication_excluded_users: string[];
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -374,7 +374,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 	multiFactorAuthenticationExcludedUsers = new Dropdown({
 		key: 'multi_factor_authentication_excluded_users',
-		label: 'technical_settings.password_life_time_excepted_users',
+		label: 'technical_settings.multi_factor_authentication_through_email_excluded_users',
 		config: {
 			isSearchable: true,
 			multiple: true,
@@ -921,6 +921,7 @@ export class SettingsFormComponent implements OnInit {
 			this.passwordLifeTimeExceptedUsers,
 			this.sessionsLimitationExceptedUsers,
 			this.phoneDefaultCountry,
+			this.multiFactorAuthenticationExcludedUsers,
 		]);
 
 		combineLatest([
@@ -977,8 +978,6 @@ export class SettingsFormComponent implements OnInit {
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
-				console.log(this.multiFactorAuthenticationExcludedUsers);
-				this.multiFactorAuthenticationExcludedUsers = { ...this.multiFactorAuthenticationExcludedUsers };
 			},
 		);
 	}
@@ -1027,6 +1026,22 @@ export class SettingsFormComponent implements OnInit {
 				...this.websiteSettings.session_excluded_users.map((user: { user: User }) => {
 					if (!this.sessionsLimitationExceptedUsers.options?.some(option => option.key === user.user._id)) {
 						this.sessionsLimitationExceptedUsers.options?.push({
+							id: -1,
+							key: user?.user?._id,
+							value: user?.user?.email,
+						});
+					}
+					return user?.user?._id;
+				}),
+			];
+			formValue.multi_factor_authentication_excluded_users = [
+				...this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+					if (
+						!this.multiFactorAuthenticationExcludedUsers.options?.some(
+							option => option.key === user.user._id,
+						)
+					) {
+						this.multiFactorAuthenticationExcludedUsers.options?.push({
 							id: -1,
 							key: user?.user?._id,
 							value: user?.user?.email,
@@ -1252,6 +1267,7 @@ export class SettingsFormComponent implements OnInit {
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		console.log(this.formGroup);
 		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
 				default_values: {
@@ -1367,6 +1383,8 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
+				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
+					.multi_factor_authentication_excluded_users,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
@@ -1381,6 +1399,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 			};
+			console.log(this.formGroup.getRawValue());
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
 				this.websiteSettingsService.getWebsiteSettings().subscribe();

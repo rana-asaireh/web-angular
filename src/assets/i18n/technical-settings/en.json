@@ -160,6 +160,7 @@
             "scope": "Scope",
             "client_id": "Client id"
         },
-        "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email"
+        "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email",
+        "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users"
     }
 }

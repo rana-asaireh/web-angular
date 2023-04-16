@@ -472,7 +472,7 @@ export class AuthService {
 	resendMultiFactorAuthentication(data: { user_id: string }): Observable<any> {
 		if (data.user_id) {
 			return this.http
-				.put(
+				.get(
 					apiPaths.auth.resendMultiFactorAuthenticationEmailCode.replace('{user_id}', data.user_id),
 					this.httpOptions,
 				)
