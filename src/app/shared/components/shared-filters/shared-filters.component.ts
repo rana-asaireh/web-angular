@@ -53,7 +53,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		},
 		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
-		placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
+		placeholder: this.filterPlaceHolder || 'settings.admin.status_key',
 		value: this.filter || '',
 	});
 	rangeFrom: InputBase<string> = new TextBox({

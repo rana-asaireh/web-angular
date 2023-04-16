@@ -63,7 +63,7 @@ export class FoldersComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
-				term: queryParams?.query || '',
+				term: queryParams?.term || '',
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';

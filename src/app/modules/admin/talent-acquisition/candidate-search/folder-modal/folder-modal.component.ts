@@ -17,7 +17,7 @@ export class FolderModalComponent implements OnInit {
 	folderName: DynamicInput = {
 		key: 'folderName',
 		value: '',
-		placeholder: '',
+		placeholder: 'others.enter',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: 'talent_acquisition.folder_name',
 		validations: {
@@ -26,7 +26,7 @@ export class FolderModalComponent implements OnInit {
 	};
 
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.folder',
+		title: 'talent_acquisition.edit_folder',
 		type: 'submit',
 	};
 	constructor(public modal: NgbActiveModal) {}
@@ -36,6 +36,7 @@ export class FolderModalComponent implements OnInit {
 			this.folderName.answer = [this.folder?.name];
 		} else {
 			this.modalSchema.submitLabel = 'talent_acquisition.create_new';
+			this.modalSchema.title = 'talent_acquisition.create_new_folder';
 		}
 	}
 
