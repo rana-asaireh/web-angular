@@ -1097,6 +1097,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadInviewsJobs();
 		},
 	};
+
+	delayEnabledToggle: DynamicInput = {
+		key: 'tesxrst',
+		label: 'settings.days.is_delay',
+		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
@@ -1106,6 +1117,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
 	isNomineeShown = true;
+	inviewsDropdowns: DynamicInput[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1244,6 +1256,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish) &&
 				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 		});
+	}
+
+	inviewsStagesChanged(currentStages: Stage[]): void {
+		this.inviewsDropdowns = currentStages.map(stage => {
+			return {
+				key: `inviews${stage._id}`,
+				label: stage.translations?.[this.language].name || stage.name,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+			} as DynamicInput;
+		});
+		console.log('test', this.inviewsDropdowns);
 	}
 
 	fillOrgStructValues(selected: string = ''): void {

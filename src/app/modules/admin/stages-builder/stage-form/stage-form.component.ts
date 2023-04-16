@@ -213,6 +213,9 @@ export class StageFormComponent implements OnInit {
 			this.form?.get('action')?.disable();
 			this.form?.get('skippable')?.disable();
 			this.form?.get('inform_candidate_to_resign')?.disable();
+		} else if (this.stageDetails?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS) {
+			this.form?.get('skippable')?.patchValue(true);
+			this.form?.get('skippable')?.disable();
 		}
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
@@ -396,6 +399,12 @@ export class StageFormComponent implements OnInit {
 
 	associatedActionDropdownChanged(event: any): void {
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
+		if (this.selectedAction?.name === STAGE_ACTIONS.INVIEWS) {
+			this.form?.get('skippable')?.patchValue(true);
+			this.form?.get('skippable')?.disable();
+		} else {
+			this.form?.get('skippable')?.enable();
+		}
 	}
 
 	openAddNewCategoryPopup(): void {

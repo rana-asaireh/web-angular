@@ -22,6 +22,7 @@ import {
 	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
+import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -385,6 +386,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 				});
 				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.WILD_SLIDER:
+				this.inputSchema = new WildSlider({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '50',
+				});
 				break;
 		}
 		this.ref.detectChanges();

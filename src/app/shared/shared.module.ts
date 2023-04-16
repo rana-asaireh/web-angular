@@ -117,6 +117,7 @@ import { LanguagesTabsComponent } from './components/languages-tabs/languages-ta
 import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
+import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -223,7 +224,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, WildSliderComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

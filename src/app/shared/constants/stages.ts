@@ -39,7 +39,7 @@ export const STAGE_ACTIONS = {
 	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
 	UNSUCCESSFUL: 'unsuccessful',
 	SUCCESSFUL: 'successful',
-	INVIEWS: 'inviews',
+	INVIEWS: 'Inviews',
 	JUNK: 'junk',
 	PROFILE_APPROVAL: 'profile_approval',
 	BOARDING_LIST: 'boarding_list',

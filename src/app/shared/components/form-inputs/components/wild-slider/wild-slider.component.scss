@@ -1,0 +1,19 @@
+.circle {
+	margin-top: -10px;
+	margin-left: -15px;
+}
+
+.parent {
+	height: 10px;
+	position: relative;
+	display: flex;
+}
+.range {
+	height: inherit;
+	background-color: aqua;
+}
+@for $i from 0 to 100 {
+	.div-width-#{$i} {
+		width: $i * 1%;
+	}
+}

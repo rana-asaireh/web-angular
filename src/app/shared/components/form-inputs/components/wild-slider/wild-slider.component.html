@@ -1,0 +1,10 @@
+<div class="w-100 bg-primary parent" [id]="input.key" (mouseup)="changeWidth($event)">
+	<div class="range" [ngClass]="'div-width-' + input.value" style="height: inherit; background-color: aqua"></div>
+	<svg class="circle" height="35" width="35">
+		<circle cx="14" cy="14" r="12" stroke="var(--primary)" stroke-width="3" fill="white" />
+	</svg>
+</div>
+<div class="d-flex justify-content-between">
+	<span>0%</span>
+	<span>100%</span>
+</div>

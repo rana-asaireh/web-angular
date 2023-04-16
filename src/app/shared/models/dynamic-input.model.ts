@@ -85,6 +85,7 @@ export interface DynamicInputConfigs {
 	disableAddTag?: boolean;
 	relatedRangeFilterKey?: string;
 	publicActionId?: string;
+	translationObject?: { [key: string]: string };
 }
 
 export interface Validations {

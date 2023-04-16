@@ -92,6 +92,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isOfferCycleActionVisible = false;
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
+	isInviewsStageActionVisible = false;
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
 	inviteBtnDisabled = false;
@@ -198,6 +199,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isChecklistWithUploadActionVisible = false;
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
+		this.isInviewsStageActionVisible = false;
 		this.isAssessmentActionVisible = false;
 		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
@@ -220,6 +222,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
+		this.isInviewsStageActionVisible = false;
 
 		// Reset interview form
 		this.resetInterviewToDefault();
@@ -276,6 +279,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.application._id,
 					this.editableMode ? this.application.current_stage.stage._id : stageToViewId,
 				);
+			} else if (
+				this.checkActionVisible(STAGE_ACTIONS.INVIEWS, this.application.current_stage) ||
+				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INVIEWS)
+			) {
 			}
 		}
 	}
