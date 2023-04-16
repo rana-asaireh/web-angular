@@ -4,6 +4,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
@@ -16,7 +17,7 @@ import { UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { Observable, of } from 'rxjs';
+import { Observable, Subscription, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -30,7 +31,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 	templateUrl: './file-upload.component.html',
 	styleUrls: ['./file-upload.component.scss'],
 })
-export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
+export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -62,6 +63,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			uploadError: 'uploadError',
 		},
 	};
+	closeListenerSubscription?: Subscription;
+
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
@@ -166,7 +169,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 				const previousFile = this.getFiles();
 				this.removeFiles();
 				this.uploader?.handleInputFile(validationError.file, 0);
-				this.uploader._cropClosed$.subscribe(() => {
+				this.closeListenerSubscription = this.uploader._cropClosed$.subscribe(() => {
 					if (this.getFiles()?.length === 0) {
 						this.uploader.setFiles(previousFile);
 					}
@@ -211,5 +214,9 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	sanitizeURL(blob: Blob): SafeResourceUrl {
 		const imageUrl = URL.createObjectURL(blob);
 		return this.sanitizer.bypassSecurityTrustResourceUrl(imageUrl);
+	}
+
+	ngOnDestroy(): void {
+		this.closeListenerSubscription?.unsubscribe();
 	}
 }
