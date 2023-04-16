@@ -364,7 +364,23 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="multiFactorAuthentication"
+					(checkboxUpdated)="disableMultiFactorAuthenticationThroughEmailToggle()"
 				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="multiFactorAuthenticationEmail"
+					(checkboxUpdated)="disableMultiFactorAuthenticationToggle()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-form-input
+					class="w-75"
+					[input]="multiFactorAuthenticationExcludedUsers"
+					[form]="formGroup"
+					(dropDownSearch)="dropdownSearched($event, passwordLifeTimeExceptedUsers)"
+				></hyr-form-input>
 			</div>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter

@@ -117,6 +117,8 @@ import { LanguagesTabsComponent } from './components/languages-tabs/languages-ta
 import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
+import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
+import { TextTimerComponent } from './components/text-timer/text-timer.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -220,10 +222,11 @@ const components = [
 	FilesViewerComponent,
 	HelpPanelComponent,
 	FilesViewerComponent,
+	TextTimerComponent,
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, MultiFactorAuthenticationEmailModalComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

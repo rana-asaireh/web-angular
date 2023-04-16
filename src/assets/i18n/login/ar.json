@@ -27,6 +27,12 @@
         "scan_qr_Code":"QR امسح رمز",
         "enter_code":"QR  أدخل رمز",
         "mfa_label":"رمز المصادقة",
-        "reset_multi_factor_code": "إعادة ضبط رمز المصادقة المتعددة"
+        "reset_multi_factor_code": "إعادة ضبط رمز المصادقة المتعددة",
+        "please_enter_2FA_code":"الرجاء ادخال الرمز السري الخاص بمعامل المصادقة",
+        "two_factor_authentication_2FA_is_enabled_for_your_account":"الرمز السري الخاص بمعامل المصادقة مفعل لدى حسابك",
+        "enter_a_code_that_were_sent_to":"ادخل الرمز المرسل الى",
+        "the_code_will_be_expired_in":"ستنتهي صلاحية الرمز في",
+        "didnt_receive_the_code":"لم تتلقى الرمز؟",
+        "resend_code":"اعد ارسال الرمز"
     }
 }

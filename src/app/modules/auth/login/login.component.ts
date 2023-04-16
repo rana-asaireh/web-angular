@@ -14,11 +14,9 @@ import { ActiveService } from '@shared/models/service-provider.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import {
-	actions,
-	MultiFactorAuthenticationModalComponent,
-} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+import { actions } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -271,19 +269,21 @@ export class LoginComponent implements OnInit {
 	}
 
 	checkMFA(data: { userData: any; rememberMe: boolean }): boolean {
-		if (data.userData.qr_code || data.userData.user.multi_factor_authentication_enabled) {
-			this.openMfaModal(data);
-			return true;
-		}
-		return false;
+		console.log(data);
+		// if (data.userData.qr_code || data.userData.user.multi_factor_authentication_enabled) {
+		this.openMfaModal(data);
+		// 	return true;
+		// }
+		return true;
 	}
 	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
-		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
-		model.componentInstance.qrCode = data?.userData?.qr_code;
-		model.componentInstance.user = data?.userData?.user;
-		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
+		const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent);
+		modal.componentInstance.userId = data?.userData?.user._id;
+		modal.componentInstance.qrCode = data?.userData?.qr_code;
+		modal.componentInstance.user = data?.userData?.user;
+		modal.componentInstance.action = actions.verifyMultiFactorAuthentication;
 		this.isLoading = false;
-		model.result.then(result => {
+		modal.result.then(result => {
 			if (result) {
 				this.setUserData(data.userData, data.rememberMe);
 				if (!data.userData.user.multi_factor_authentication_enabled) {

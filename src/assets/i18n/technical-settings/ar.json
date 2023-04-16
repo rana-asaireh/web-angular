@@ -155,6 +155,7 @@
             "api_link": "لنك الAPI",
             "scope": "المجال",
             "client_id": "رقم العميل"
-        }
+        },
+        "enable_multi_factor_authentication_through_email":"تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني"
     }
 }

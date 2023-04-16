@@ -159,6 +159,7 @@
             "api_link": "API Link",
             "scope": "Scope",
             "client_id": "Client id"
-        }
+        },
+        "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email"
     }
 }

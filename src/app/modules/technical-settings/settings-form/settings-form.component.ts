@@ -356,6 +356,33 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	multiFactorAuthenticationEmail: DynamicInput = {
+		key: 'enable_multi_factor_authentication_through_email',
+		label: 'technical_settings.enable_multi_factor_authentication_through_email',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	multiFactorAuthenticationExcludedUsers = new Dropdown({
+		key: 'multi_factor_authentication_excluded_users',
+		label: 'technical_settings.password_life_time_excepted_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [{}],
+		},
+		options: [],
+	});
+
 	limitedSessions: DynamicInput = {
 		key: 'limited_sessions',
 		label: 'technical_settings.limited_sessions',
@@ -946,6 +973,12 @@ export class SettingsFormComponent implements OnInit {
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
+				this.multiFactorAuthenticationExcludedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
+				console.log(this.multiFactorAuthenticationExcludedUsers);
+				this.multiFactorAuthenticationExcludedUsers = { ...this.multiFactorAuthenticationExcludedUsers };
 			},
 		);
 	}
@@ -1038,6 +1071,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.enable_multi_factor_authentication_through_email =
+				websiteSettings.enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
 			formValue.password_life_time_enabled = websiteSettings.password_life_time_enabled;
 			this.isPasswordLifeTimeEnabled = websiteSettings.password_life_time_enabled;
@@ -1293,6 +1328,8 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				show_nominee_section: this.formGroup.value.show_nominee_section,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
+				enable_multi_factor_authentication_through_email: this.formGroup.value
+					.enable_multi_factor_authentication_through_email,
 				limited_sessions: this.formGroup.value.limited_sessions,
 				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
 				social_media: this.socialMediaFormGroupValue,
@@ -1508,5 +1545,13 @@ export class SettingsFormComponent implements OnInit {
 
 	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
 		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
+	}
+
+	disableMultiFactorAuthenticationToggle(): void {
+		this.formGroup.controls?.[this.multiFactorAuthentication?.key]?.patchValue(false);
+	}
+
+	disableMultiFactorAuthenticationThroughEmailToggle(): void {
+		this.formGroup.controls?.[this.multiFactorAuthenticationEmail?.key]?.patchValue(false);
 	}
 }
