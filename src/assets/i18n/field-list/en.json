@@ -275,6 +275,10 @@
         "registration_date_from": "Registration Date From",
         "sign_up_date": "Sign Up Date",
         "basic information": "Basic Information",
-        "Enter Your Employment Number": "Enter Your Employment Number "
+        "Enter Your Employment Number": "Enter Your Employment Number ",
+        "from_internal_database":"From Internal Database",
+        "performance_result":"Performance Result",
+        "education":"Education",
+        "fields_of_study":"Fields Of Study"
     }
 }

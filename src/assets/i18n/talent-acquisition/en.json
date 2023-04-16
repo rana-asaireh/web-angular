@@ -1,7 +1,6 @@
 {
     "talent_acquisition": {
         "free_questions_name_unique" : "Free questions names should be unique for each category",
-        "uploaded_by": "Uploaded by",
         "agency": "Agency",
         "uploaded_by_agency" : "Uploaded By Agency",
         "accept_candidate_header" :"Accpet Candidate",
@@ -635,6 +634,7 @@
         "for_the_position_of":"For the Position of",
         "total_no_of_levels":"Total No. of levels",
         "set_reminder":"Set Reminder",
+        "edit_reminder":"Edit Reminder",
         "time_to_interview":"Time To interview",
         "fill_evaluation_toolTip_msg":"You can fill the evaluation form on the day of the interview.",
         "upcoming_interviews":"Upcoming Interviews",

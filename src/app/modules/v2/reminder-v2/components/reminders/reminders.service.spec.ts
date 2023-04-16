@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { RemindersService } from './reminders.service';
+import { RemindersService } from '../../services/reminders.service';
 
 describe('RemindersService', () => {
 	let service: RemindersService;

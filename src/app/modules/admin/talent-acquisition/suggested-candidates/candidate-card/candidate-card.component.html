@@ -91,7 +91,7 @@
 									*ngIf="profile?.expected_monthly_salary"
 									class="font-weight-bold text-heading text-right"
 								>
-									{{ profile.highest_education?.job_seeker }}
+									{{ profile?.highest_education?.translations?.[currentLang]?.job_seeker || profile.highest_education?.job_seeker}}
 								</span>
 								<span *ngIf="!profile?.expected_monthly_salary">-</span>
 							</div>
@@ -138,7 +138,7 @@
 								<span
 									*ngIf="profile?.nationality?.job_seeker"
 									class="font-weight-bold text-heading text-right"
-									>{{ profile?.nationality?.job_seeker }}</span
+									>{{ profile?.nationality?.translations?.[currentLang]?.job_seeker || profile.nationality?.job_seeker}}</span
 								>
 								<span *ngIf="!profile?.nationality?.job_seeker">-</span>
 							</div>

@@ -3,12 +3,15 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { RemindersService } from './reminders.service';
+import { RemindersService } from '../../services/reminders.service';
 import { Reminder, Reminders } from '@shared/models/reminders.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { ReminderFormModalComponent } from '../reminder-form-modal/reminder-form-modal.component';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-reminders',
@@ -20,7 +23,6 @@ export class RemindersComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	remindersList!: Reminders;
-
 	constructor(
 		private remindersService: RemindersService,
 		private modalService: NgbModal,
@@ -29,13 +31,11 @@ export class RemindersComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
-		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getRemindersList();
-		});
+		this.loadReminderData();
 		this.initRoles();
 	}
 
@@ -45,8 +45,16 @@ export class RemindersComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_DELETE);
 	}
 
-	getRemindersList(page: number = 1): void {
-		this.remindersService.getAllReminders(page).subscribe((data: Reminders) => {
+	loadReminderData(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			const term = encodeURI(params.get('term') || '');
+			this.getRemindersList(this.paginationService.pagination.page, term);
+		});
+	}
+
+	getRemindersList(page: number = 1, term: string = ''): void {
+		this.remindersService.getAllReminders(page, term).subscribe((data: Reminders) => {
 			this.remindersList = data;
 			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
 		});
@@ -85,5 +93,20 @@ export class RemindersComponent implements OnInit {
 	getReminderAction(reminder: Reminder): string {
 		const currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 		return reminder.action?.translations?.[currentLanguage]?.action || reminder?.action?.action;
+	}
+
+	getReminderCreationDate(reminder: Reminder): Date {
+		return reminder.created_at;
+	}
+
+	editReminder(reminderId?: string): void {
+		const modal = this.modalService.open(ReminderFormModalComponent);
+		modal.componentInstance.reminderId = reminderId;
+		modal.result.then(() => this.loadReminderData());
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filtersV2Service.resetFilters($event);
 	}
 }

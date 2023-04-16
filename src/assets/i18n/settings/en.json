@@ -76,6 +76,7 @@
     "reminders": {
         "reminders": "Reminders",
         "create_new_reminder": "Create New Reminder",
+        "add_new":"Add New",
         "update_reminder": "Update Reminder",
         "time": "Time",
         "action": "Action",

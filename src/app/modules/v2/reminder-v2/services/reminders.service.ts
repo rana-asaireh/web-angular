@@ -28,8 +28,8 @@ export class RemindersService {
 	 * get reminders list
 	 * @return Observable
 	 */
-	getAllReminders(page: number = 1): Observable<Reminders> {
-		return this.http.get(`${apiPaths.admin.reminders.getAll}?page=${page}`).pipe(
+	getAllReminders(page: number = 1, term: string): Observable<Reminders> {
+		return this.http.get(`${apiPaths.admin.reminders.getAll}?page=${page}&term=${term}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

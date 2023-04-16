@@ -40,7 +40,6 @@ import { OrgStructureInfoComponent } from './org-structure-info/org-structure-in
 import { JobApproversSectionComponent } from './job-posts-list/job-post-item/job-approvers-section/job-approvers-section.component';
 import { JobApproversModalComponent } from './job-posts-list/job-post-item/job-approvers-modal/job-approvers-modal.component';
 import { MainJobPostActionComponent } from './main-job-post-action/main-job-post-action.component';
-import { InterviewReminderFormFormComponent } from './job-posts-list/scheduled-interviews/interview-item/interview-reminder-form/interview-reminder-form.component';
 import { NominatedCandidateItemActionsComponent } from './job-posts-list/published-post-wrapper/published-post-item/nominated-candidate-item/nominated-candidate-item-actions/nominated-candidate-item-actions.component';
 import { JobPostTranslationFieldsComponent } from './job-posts-list/job-submit/job-post-translation-fields/job-post-translation-fields.component';
 import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
@@ -83,7 +82,6 @@ const components = [
 	AcceptProfileModalComponent,
 	OrgStructureInfoComponent,
 	MainJobPostActionComponent,
-	InterviewReminderFormFormComponent,
 	JobPostTranslationFieldsComponent,
 	UpdateNominationFormModalComponent,
 	NominationFormComponent,
