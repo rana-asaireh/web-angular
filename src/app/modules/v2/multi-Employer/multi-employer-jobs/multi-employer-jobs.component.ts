@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer..service';
-import { EmployerList } from '@shared/models/employer.model';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -8,6 +7,10 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { employerJobsSchema } from '@v2/search/schemas/employer-jobs-schema';
+import { ActivatedRoute } from '@angular/router';
+import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-multi-employer-jobs',
@@ -15,41 +18,67 @@ import { employerJobsSchema } from '@v2/search/schemas/employer-jobs-schema';
 	styleUrls: ['./multi-employer-jobs.component.scss'],
 })
 export class MultiEmployerJobsComponent implements OnInit {
-	data: EmployerList | undefined;
 	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	employerJobsSchema = employerJobsSchema;
 	websiteSettings!: WebsiteSettings;
+	params = [];
+	jobPostList: any = {};
+	postCount = 0;
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private filtersV2Service: FiltersV2Service,
+		private activatedRoute: ActivatedRoute,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
-		this.getEmployersList();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
+		this.getWebsiteSettings();
+		this.getJobsList();
 	}
-	getEmployersList(): void {
-		this.multiEmployerService.getEmployersList().subscribe((data: EmployerList) => {
-			this.data = data;
-		});
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => (this.websiteSettings = data));
+	}
+
+	getJobsList(params = []): void {
+		this.jobSeekerJobsService
+			.getPublicJobsList({
+				page: this.paginationService.pagination.page,
+				...params,
+				...this.activatedRoute?.snapshot?.queryParams,
+				activity_status: JOB_POST_GENERAL.PUBLISHED,
+				sort: JOB_POST_GENERAL.CREATED_AT,
+			})
+			.subscribe((data: any) => {
+				this.searchData = data;
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
+				console.log(this.jobPostList);
+
+				this.postCount = data?.hits?.total?.value;
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
+					data?.hits?.total?.value,
+					this.paginationService.pagination.pageSize,
+				);
+			});
 	}
 
 	takeAction({ employerId, action }: { employerId: string; action: string }): void {
 		this.multiEmployerService.employerAction({ employerId, action }).subscribe(() => {
-			this.getEmployersList();
+			this.getJobsList();
 		});
 	}
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
-			this.getEmployersList();
+			this.getJobsList();
 		}
 	}
 }

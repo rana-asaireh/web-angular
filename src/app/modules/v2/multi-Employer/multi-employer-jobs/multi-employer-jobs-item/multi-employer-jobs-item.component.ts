@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
-import { Employer } from '@shared/models/employer.model';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-multi-employer-jobs-item',
@@ -8,19 +9,24 @@ import { Employer } from '@shared/models/employer.model';
 	styleUrls: ['./multi-employer-jobs-item.component.scss'],
 })
 export class MultiEmployerJobsItemComponent implements OnInit {
-	@Input() employerData!: Employer;
+	@Input() jobPostItem!: JobPost;
 	@Output() takeAction = new EventEmitter<any>();
 	actions: { key: string; isOutline: boolean }[] = [];
 	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
-
 	buttonType = '';
 	action = '';
-	constructor() {}
+	currentUserLanguage = '';
+
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.buttonType = this.employerData?.employer_info?.activated ? 'btn-outline-primary' : 'btn-primary';
-		this.action = this.employerData?.employer_info?.activated
-			? this.EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER
-			: this.EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER;
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.buttonType = 'btn-primary';
+		this.action = this.EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER;
+
+		// this.buttonType = this.jobPostItem?.employer_info?.activated ? 'btn-outline-primary' : 'btn-primary';
+		// this.action = this.jobPostItem?.employer_info?.activated
+		// 	? this.EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER
+		// 	: this.EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER;
 	}
 }

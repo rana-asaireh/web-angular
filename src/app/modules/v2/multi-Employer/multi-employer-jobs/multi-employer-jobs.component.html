@@ -50,12 +50,12 @@
 	</div>
 	<div class="col-12 col-md-9">
 		<div class="mb-2 d-flex">
-			<span class="text-dark mr-2 font-weight-bold">52525</span>
+			<span class="text-dark mr-2 font-weight-bold">{{ postCount }}</span>
 			<span class="font-weight-bold">{{ 'multi_employer.jobs' | translate }}</span>
 		</div>
-		<div *ngFor="let item of data?.docs" class="mb-2">
+		<div *ngFor="let jobPostItem of jobPostList?.docs" class="mb-2">
 			<hyr-multi-employer-jobs-item
-				[employerData]="item"
+				[jobPostItem]="jobPostItem"
 				(takeAction)="takeAction($event)"
 			></hyr-multi-employer-jobs-item>
 		</div>
