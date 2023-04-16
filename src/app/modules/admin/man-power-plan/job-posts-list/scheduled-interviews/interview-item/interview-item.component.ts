@@ -51,7 +51,6 @@ export class InterviewItemComponent implements OnInit {
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
-	@Output() refreshInterviewItem = new EventEmitter();
 	interviewers: string[] = [];
 	interviewTimeStr = '';
 	interviewDate!: Date;
@@ -424,12 +423,12 @@ export class InterviewItemComponent implements OnInit {
 		return undefined;
 	}
 
-	openReminderFormModal(interviewId: string, reminderInfo?: Reminder): void {
+	openReminderFormModal(interview: InterviewGETModel, reminderInfo?: string): void {
 		const modal = this.modalService.open(ReminderFormModalComponent);
 		modal.componentInstance.reminderCategory = REMINDERS_CATEGORY.INTERVIEW;
-		modal.componentInstance.categoryReminderItemObjectId = interviewId;
+		modal.componentInstance.categoryReminderItemObjectId = interview._id;
 		modal.componentInstance.reminderId = reminderInfo;
-		modal.result.then(() => this.refreshInterviewItem.emit());
+		modal.result.then((result: Reminder) => (this.interview.reminder = result._id));
 	}
 
 	redirectToProfile(): void {

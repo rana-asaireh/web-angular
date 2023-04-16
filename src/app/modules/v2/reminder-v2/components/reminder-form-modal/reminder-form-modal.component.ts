@@ -33,7 +33,6 @@ export class ReminderFormModalComponent implements OnInit {
 	modalSchema: ModalWrapper = { title: 'settings.reminders.set_interview_reminder' };
 
 	action: DynamicInput = {
-		placeholder: 'settings.reminders.action',
 		key: 'action',
 		label: 'settings.reminders.action',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -48,7 +47,6 @@ export class ReminderFormModalComponent implements OnInit {
 
 	frequencyValue: DynamicInput = {
 		key: 'frequency_value',
-		placeholder: 'settings.reminders.time_value',
 		label: 'settings.reminders.time_value',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
@@ -154,7 +152,6 @@ export class ReminderFormModalComponent implements OnInit {
 			}
 			if (this.actionsList) {
 				this.setActionsValues();
-				console.log(reminder);
 				if (this.reminder) {
 					this.setReminder();
 				}
@@ -210,7 +207,7 @@ export class ReminderFormModalComponent implements OnInit {
 			this.remindersService
 				.updateReminder({
 					id: this.reminderId,
-					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action,
+					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action, // this.actionsList?.[0]._id represents the first action in the options, it's always selected when using action category like interview page, the backend ignores the action but has a validator that requires it.
 					limit: this.formGroup.value.limit,
 					enabled: this.formGroup.value.enabled,
 					frequency: {
@@ -223,7 +220,7 @@ export class ReminderFormModalComponent implements OnInit {
 					},
 				})
 				.subscribe(
-					() => {
+					(result: Reminder) => {
 						this.toastService.show(
 							this.translateService.instant('settings.reminders.reminder_updated_successfully'),
 							{
@@ -231,7 +228,7 @@ export class ReminderFormModalComponent implements OnInit {
 							},
 						);
 						this.isLoading = false;
-						this.activeModal.close(true);
+						this.activeModal.close(result);
 					},
 					_ => (this.isLoading = false),
 				);
@@ -255,7 +252,7 @@ export class ReminderFormModalComponent implements OnInit {
 					}),
 				})
 				.subscribe(
-					() => {
+					(result: Reminder) => {
 						this.toastService.show(
 							this.translateService.instant('settings.reminders.new_reminder_added_successfully'),
 							{
@@ -263,7 +260,7 @@ export class ReminderFormModalComponent implements OnInit {
 							},
 						);
 						this.isLoading = false;
-						this.activeModal.close(true);
+						this.activeModal.close(result);
 					},
 					_ => (this.isLoading = false),
 				);
