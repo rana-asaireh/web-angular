@@ -56,6 +56,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	}
 
 	getProfileImage(): void {
+		this.profileImage = '';
 		if (this.profile?.profile_picture) {
 			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);

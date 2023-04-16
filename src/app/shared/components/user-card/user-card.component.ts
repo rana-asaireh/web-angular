@@ -45,6 +45,8 @@ export class UserCardComponent implements OnInit {
 			if (logo) {
 				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));
 				this.userLogoLoadingError = false;
+			} else {
+				this.userLogo = '';
 			}
 		});
 	}
