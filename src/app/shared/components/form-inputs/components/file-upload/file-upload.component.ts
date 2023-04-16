@@ -4,6 +4,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
@@ -12,11 +13,11 @@ import {
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { FilePickerComponent, UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
+import { UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { Observable, of } from 'rxjs';
+import { Observable, Subscription, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -30,14 +31,15 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 	templateUrl: './file-upload.component.html',
 	styleUrls: ['./file-upload.component.scss'],
 })
-export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
+export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() uploadStarted = new EventEmitter<any>();
 	@Output() uploadFailed = new EventEmitter<void>();
-	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
+	// TODO:: add type instead of any
+	@ViewChild('uploader') uploader: any;
 	maxFileSize = FILE_MAX_SIZE;
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
@@ -61,6 +63,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			uploadError: 'uploadError',
 		},
 	};
+	closeListenerSubscription?: Subscription;
+
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
@@ -162,8 +166,14 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	validationFailed(validationError: ValidationError): void {
 		if (this.input.config?.showValidationMsg !== false) {
 			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
+				const previousFile = this.getFiles();
 				this.removeFiles();
 				this.uploader?.handleInputFile(validationError.file, 0);
+				this.closeListenerSubscription = this.uploader._cropClosed$.subscribe(() => {
+					if (this.getFiles()?.length === 0) {
+						this.uploader.setFiles(previousFile);
+					}
+				});
 			} else {
 				this.toastService.show(
 					this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
@@ -204,5 +214,9 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	sanitizeURL(blob: Blob): SafeResourceUrl {
 		const imageUrl = URL.createObjectURL(blob);
 		return this.sanitizer.bypassSecurityTrustResourceUrl(imageUrl);
+	}
+
+	ngOnDestroy(): void {
+		this.closeListenerSubscription?.unsubscribe();
 	}
 }
