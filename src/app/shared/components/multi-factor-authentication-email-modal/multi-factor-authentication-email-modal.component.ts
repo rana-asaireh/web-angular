@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { Component, HostListener, Input, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -18,25 +18,35 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 		key: 'mfa_input',
 		label: '',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
 	};
-	disableResendCode = true;
+	isCodeValid = true;
 	currentDate = new Date();
 	formattedEmail = '';
+	CODE_TIME_TO_EXPIRE = 3;
+	isLoading = false;
 	constructor(private fb: FormBuilder, public modal: NgbActiveModal, private authService: AuthService) {}
 
+	@HostListener('document:keydown.enter')
+	enterIsPressed(): void {
+		this.submit();
+	}
 	ngOnInit(): void {
 		this.setupMFAFormArray();
+		this.formatEmail();
 	}
 
-	// formatEmail():void{
-	// 	this.formattedEmail = this.email.slice()
-	// }
+	formatEmail(): void {
+		this.formattedEmail = this.email.replace(/(\w{3})[\w.-]+@([\w.]+\w)/, '$1***@$2');
+	}
 
 	setupMFAFormArray(): void {
 		this.formGroup = this.fb.group({
 			mfaInputs: this.fb.array(
 				[1, 2, 3, 4, 5, 6].map(() => {
-					return this.fb.group({ mfa_input: [''] });
+					return this.fb.group({ mfa_input: ['', Validators.required] });
 				}),
 			),
 		});
@@ -47,26 +57,39 @@ export class MultiFactorAuthenticationEmailModalComponent implements OnInit {
 	}
 
 	timerEnded(): void {
-		this.disableResendCode = false;
+		this.isCodeValid = false;
 	}
 
 	ResendMFACode(): void {
-		this.disableResendCode = true;
-		this.currentDate = new Date();
-		this.authService.resendMultiFactorAuthentication({ user_id: this.userId }).subscribe((data: any) => {
-			console.log(data);
-		});
+		this.isCodeValid = true;
+		this.currentDate = new Date(); // To retrigger the counter
+		this.authService.resendMultiFactorAuthentication({ user_id: this.userId }).subscribe();
 	}
 
 	submit(): void {
+		this.isLoading = true;
 		const values = this.mfaInputsFormArray.getRawValue();
 		const allValues = values
 			.map(value => {
 				return value.mfa_input;
 			})
 			.join('');
-		this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues }).subscribe((data: any) => {
-			console.log(data);
-		});
+		this.authService.verifyMFAEmailCode({ id: this.userId, code: allValues }).subscribe(
+			() => {
+				this.modal.close(true);
+				this.isLoading = false;
+			},
+			_ => (this.isLoading = false),
+		);
+	}
+
+	pasteCodeIntoFields(event: ClipboardEvent): void {
+		event.preventDefault();
+		const clipboardContent = event?.clipboardData?.getData('text');
+		const splittedContent = clipboardContent?.split('');
+		for (let i = 0; i < this.mfaInputsFormArray.controls.length; i++) {
+			const fieldFormGroup = this.mfaInputsFormArray.controls[i] as FormGroup;
+			fieldFormGroup.controls.mfa_input.patchValue(splittedContent?.[i]);
+		}
 	}
 }

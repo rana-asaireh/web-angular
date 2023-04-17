@@ -282,8 +282,8 @@ export class LoginComponent implements OnInit {
 			data.userData.qr_code ||
 			data.userData.user.multi_factor_authentication_enabled ||
 			(this.websiteSettings.enable_multi_factor_authentication_through_email &&
-				this.websiteSettings.multi_factor_authentication_excluded_users.findIndex(
-					(item: any) => item.user.email === data.userData.user.email,
+				this.websiteSettings?.multi_factor_authentication_excluded_users?.findIndex(
+					(item: any) => item?.user?.email === data?.userData?.user?.email,
 				) === -1)
 		) {
 			this.openMfaModal(data);

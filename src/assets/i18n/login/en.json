@@ -33,6 +33,7 @@
     "enter_a_code_that_were_sent_to":"Enter a code that we're sent to",
     "the_code_will_be_expired_in":"The code will be expired in",
     "didnt_receive_the_code":"Didn't receive the code?",
-    "resend_code":"Resend code"
+    "resend_code":"Resend code",
+    "code_expired":"Code expired"
 }
 }

@@ -1244,6 +1244,10 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
+			case this.multiFactorAuthenticationExcludedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
 			default:
 				break;
 		}
@@ -1267,7 +1271,6 @@ export class SettingsFormComponent implements OnInit {
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		console.log(this.formGroup);
 		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
 				default_values: {
@@ -1399,7 +1402,6 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 			};
-			console.log(this.formGroup.getRawValue());
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
 				this.websiteSettingsService.getWebsiteSettings().subscribe();
@@ -1566,11 +1568,31 @@ export class SettingsFormComponent implements OnInit {
 		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
 	}
 
-	disableMultiFactorAuthenticationToggle(): void {
+	multiFactorAuthenticationEmailUpdated(): void {
 		this.formGroup.controls?.[this.multiFactorAuthentication?.key]?.patchValue(false);
+		if (this.formGroup?.value.enable_multi_factor_authentication_through_email) {
+			const options = [
+				...this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+					if (
+						!this.multiFactorAuthenticationExcludedUsers.options?.some(
+							option => option.key === user.user._id,
+						)
+					) {
+						this.multiFactorAuthenticationExcludedUsers.options?.push({
+							id: -1,
+							key: user?.user?._id,
+							value: user?.user?.email,
+						});
+					}
+					return user?.user?._id;
+				}),
+			];
+			this.ref.detectChanges();
+			this.formGroup.patchValue({ multi_factor_authentication_excluded_users: options });
+		}
 	}
 
-	disableMultiFactorAuthenticationThroughEmailToggle(): void {
+	multiFactorAuthenticationUpdated(): void {
 		this.formGroup.controls?.[this.multiFactorAuthenticationEmail?.key]?.patchValue(false);
 	}
 }
