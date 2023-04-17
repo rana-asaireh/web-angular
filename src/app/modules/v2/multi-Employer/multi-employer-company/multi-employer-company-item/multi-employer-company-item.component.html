@@ -21,10 +21,8 @@
 			</div>
 		</div>
 		<div class="col-6">
-			<div>
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.status' | translate }}</div>
-				<div>{{ employerData?.employer_info?.activated ? 'activated' : 'inactivated' }}</div>
-			</div>
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.status' | translate }}</div>
+			<div>{{ employerData?.employer_info?.activated ? 'activated' : 'inactivated' }}</div>
 		</div>
 	</div>
 
@@ -34,8 +32,9 @@
 			class="mr-2"
 			[label]="'multi_employer.' + action.key"
 			type="button"
-			(clicked)="takeAction.emit({ employerId: employerData._id, action: action.key })"
-			[classes]="action.buttonType"
+			[disabled]="action.disabled || isLoading"
+			(clicked)="takeActionClicked({ actionKey: action.key })"
+			[classes]="action.buttonType + ' btn-sm'"
 		>
 		</hyr-button>
 	</div>

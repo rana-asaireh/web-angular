@@ -1,32 +1,44 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
-import { JobPost } from '@shared/models/job-post-item.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-multi-employer-jobs-item',
 	templateUrl: './multi-employer-jobs-item.component.html',
 	styleUrls: ['./multi-employer-jobs-item.component.scss'],
 })
 export class MultiEmployerJobsItemComponent implements OnInit {
-	@Input() jobPostItem!: JobPost;
+	@Input() jobPostItem: JobPostGETModel | undefined;
+	@Input() currentUserLanguage = '';
 	@Output() takeAction = new EventEmitter<any>();
-	actions: { key: string; isOutline: boolean }[] = [];
-	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	buttonType = '';
 	action = '';
-	currentUserLanguage = '';
-
-	constructor(private currentUserService: CurrentUserService) {}
+	label = '';
+	stats: { [key in string]: number } = {};
+	daysToclose = 0;
 
 	ngOnInit(): void {
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.buttonType = 'btn-primary';
-		this.action = this.EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER;
+		this.init();
+	}
 
-		// this.buttonType = this.jobPostItem?.employer_info?.activated ? 'btn-outline-primary' : 'btn-primary';
-		// this.action = this.jobPostItem?.employer_info?.activated
-		// 	? this.EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER
-		// 	: this.EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER;
+	init(): void {
+		this.buttonType = this.jobPostItem ? 'btn-primary' : 'btn-outline-primary';
+		this.action = this.jobPostItem ? EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER : EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER;
+		this.label = this.jobPostItem ? 'multi_employer.activate' : 'multi_employer.deactivate';
+		if (this.jobPostItem) {
+			const now = new Date();
+			if (new Date(this.jobPostItem.extra_details.expiry_date) > now) {
+				this.daysToclose = getDifferenceInDays(now, new Date(this.jobPostItem.extra_details.expiry_date));
+			} else {
+				this.daysToclose = 0;
+			}
+
+			this.stats = this.jobPostItem.stages_clone?.reduce((accStats, item) => {
+				return {
+					...accStats,
+					[item.name.toLowerCase()]: item.applications_count.toString(),
+				};
+			}, {});
+		}
 	}
 }

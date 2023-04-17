@@ -14,9 +14,9 @@
          "copmany_name":"Copmany Name",
 		 "contact_person":"Contact Person",
 		 "status":"Status",
-		"total_number_registered_companies":"Total NO. Expired Companies",
-		"total_number_active_companies":"Total NO. Expired Companies",
-		"total_number_inactive_companies":"Total NO. Expired Companies",
+		"total_number_registered_companies":"Total NO. Registered Companies",
+		"total_number_active_companies":"Total NO. Active Companies",
+		"total_number_inactive_companies":"Total NO. Inactive Companies",
 		"copmany_name_details":"copmany Name Details",
 		 "number_vacancies":" NO. Of Vacancies",
 		 "number_applications":" NO. Of Applications",
@@ -30,6 +30,9 @@
 		 "companies":"Companies",
 		"jobs":"jobs",
 		"upload_company_profile_pic":"Upload Company Profile Pic",
-		"upload_cover_profile_pic":"Upload Cover Profile Pic"
+		"upload_cover_profile_pic":"Upload Cover Profile Pic",
+		"activate":"Activate",
+		"deactivate":"Deactivate",
+		"expired":"Expired"
 	}
 }

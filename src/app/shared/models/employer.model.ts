@@ -43,6 +43,9 @@ export interface EmployerList {
 	hasNextPage: boolean;
 	prevPage?: any;
 	nextPage?: any;
+	num_of_active_companies: number;
+	num_of_all_companies: number;
+	num_of_inactive_companies: number;
 }
 
 export interface Employer {

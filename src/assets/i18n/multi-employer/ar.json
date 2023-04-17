@@ -1,5 +1,6 @@
 {
-    "multi_employer": {"multi_employer":"Multi Employer",
+    "multi_employer": {
+		"multi_employer":"Multi Employer",
 		"deactivate_employer":"إلغاء تنشيط صاحب العمل",
 		"grant_ability_to_publish":"Grant Ability To Publish",
 		"revoke_ability_to_publish":"Revoke Ability To Publish",
@@ -29,6 +30,9 @@
 		 "companies":"شركة",
 		 "jobs":"وظيفة",
 		"upload_company_profile_pic":"تحميل صورة ملف الشركة",
-		"upload_cover_profile_pic":"تحميل صورة غلاف الشركة"
+		"upload_cover_profile_pic":"تحميل صورة غلاف الشركة",
+		"activate":"تنشيط",
+		"deactivate":"تعطيل",
+		"expired":"منتهي"
 	}
 }

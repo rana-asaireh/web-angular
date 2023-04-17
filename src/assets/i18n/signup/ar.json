@@ -19,6 +19,10 @@
     "national_id_placeholder": "أدخل الرقم الوطني",
     "jobseeker":"باحث عن عمل",
     "employer":"صاحب عمل",
-     "join_us":"انضم إلينا"
+     "join_us":"انضم إلينا",
+     "employer_signup_thanks":"شكرا لإنشاء حساب صاحب العمل الخاص بك",
+    "employer_signup_validated":"سيتم التحقق من صحة حسابك في غضون 24 ساعة",
+    "happy_recruiting":"استمتع بالتوظيف",
+    "go_to_landing_page":"انتقل إلى الصفحة المقصودة"
 }
 }

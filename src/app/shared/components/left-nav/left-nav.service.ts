@@ -49,13 +49,14 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/man-power-plan',
 				userType: USER_TYPES.ADMIN,
-				hasPermission:
-					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-					this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+				hasPermission: websiteSettings.multi_employer_enabled
+					? this.currentUserService.isEmployer()
+					: this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					  this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+					  this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					  this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+					  this.currentUserService.isSuperAdmin() ||
+					  this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
 				section: 'man_power_plane',
@@ -160,7 +161,9 @@ export class LeftNavService {
 						title: 'settings.dropdown_values.dropdown_values',
 						link: '/admin/dropdown-values',
 						// drop downs always will have list permission
-						hasPermission: true,
+						hasPermission: websiteSettings.multi_employer_enabled
+							? !this.currentUserService.isEmployer()
+							: true,
 						children: [
 							{
 								title: 'settings.dropdown_values.job_seeker',
@@ -505,7 +508,9 @@ export class LeftNavService {
 					{
 						title: 'settings.email_templates.alert_templates',
 						link: '/admin/alert-templates',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
+						hasPermission: websiteSettings.multi_employer_enabled
+							? !this.currentUserService.isEmployer()
+							: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{
 						title: 'settings.job_templates.job_templates',
@@ -531,9 +536,10 @@ export class LeftNavService {
 					{
 						title: 'settings.theme.branding_theme',
 						link: '/admin/settings/theme',
-						hasPermission:
-							this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST),
+						hasPermission: websiteSettings.multi_employer_enabled
+							? !this.currentUserService.isEmployer()
+							: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
+							  this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST),
 					},
 					{
 						title: 'settings.questions_builder.questions_builder',
@@ -561,7 +567,9 @@ export class LeftNavService {
 					{
 						title: 'settings.reminders.reminders',
 						link: '/admin/reminders',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
+						hasPermission: websiteSettings.multi_employer_enabled
+							? !this.currentUserService.isEmployer()
+							: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
 					},
 					{
 						title: 'settings.extra_fields.extra_fields_menu_item',
@@ -597,7 +605,9 @@ export class LeftNavService {
 					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+						hasPermission: websiteSettings.multi_employer_enabled
+							? !this.currentUserService.isEmployer()
+							: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
 							return {
 								title: `settings.dictionary.${category.title}`,
@@ -615,7 +625,9 @@ export class LeftNavService {
 					{
 						title: 'audit_log.audit_log_settings',
 						link: '/admin/audit-log',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
+						hasPermission: websiteSettings.multi_employer_enabled
+							? !this.currentUserService.isEmployer()
+							: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},
 				],
 			},
@@ -698,7 +710,10 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/multi-employer',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.isSuperAdmin(),
+				hasPermission:
+					this.currentUserService.isSuperAdmin() &&
+					websiteSettings?.multi_employer_enabled &&
+					!this.currentUserService.isEmployer(),
 			},
 		];
 	}

@@ -10,6 +10,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class AccessGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST);
+		return (
+			this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) &&
+			!this.currentUserService.isEmployer()
+		);
 	}
 }

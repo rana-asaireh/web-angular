@@ -20,6 +20,11 @@
     "show_more": "Show More",
     "jobseeker":"Jobseeker",
     "employer":"Employer",
-    "join_us":"Join Us"
+    "join_us":"Join Us",
+    "employer_signup_thanks":"Thanks For Creating Your Employer Account",
+    "employer_signup_validated":"Your Account will be validated in 24 hours",
+    "happy_recruiting":"Happy Recruiting",
+    "go_to_landing_page":"Go To Landing Page"
+
 
 }}

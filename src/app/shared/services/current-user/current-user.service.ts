@@ -142,6 +142,14 @@ export class CurrentUserService {
 		return this.hasSuperAdminPermission(userPermissions);
 	}
 
+	isEmployer(): boolean {
+		return this.isSuperAdmin() && !!this.getUserData().user?.employer_info;
+	}
+
+	isSiteManager(): boolean {
+		return this.getUserData().user?.is_site_manager;
+	}
+
 	getUserRoles(): string[] {
 		const userData = this.getUserData();
 		const fixedRoles: Array<string> = [];

@@ -19,6 +19,7 @@ import { EmployerSignupComponent } from './employer-signup/employer-signup.compo
 import { SignupTypeComponent } from './signup-type/signup-type.component';
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { SuccessRegisteredComponent } from './employer-signup/success-registered/success-registered.component';
 
 @NgModule({
 	declarations: [
@@ -33,6 +34,7 @@ import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 		MultiFactorAuthenticationModalComponent,
 		EmployerSignupComponent,
 		SignupTypeComponent,
+		SuccessRegisteredComponent,
 	],
 	imports: [
 		CommonModule,

@@ -8,6 +8,10 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { employerCompanySchema } from '@v2/search/schemas/employer-company-schema';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-multi-employer-company',
@@ -15,32 +19,62 @@ import { employerCompanySchema } from '@v2/search/schemas/employer-company-schem
 	styleUrls: ['./multi-employer-company.component.scss'],
 })
 export class MultiEmployerCompanyComponent implements OnInit {
-	data: EmployerList | undefined;
+	employerList: EmployerList | undefined;
 	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	employerCompanySchema = employerCompanySchema;
 	websiteSettings!: WebsiteSettings;
+	isLoading = false;
+	currentUserLanguage = '';
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private filtersV2Service: FiltersV2Service,
+		public paginationService: PaginationService,
+		private activatedRoute: ActivatedRoute,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		this.getEmployersList();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
-	}
-	getEmployersList(): void {
-		this.multiEmployerService.getEmployersList().subscribe((data: EmployerList) => {
-			this.data = data;
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getEmployersList();
 		});
 	}
 
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => (this.websiteSettings = data));
+	}
+
+	getEmployersList(): void {
+		this.isLoading = true;
+		this.multiEmployerService
+			.getEmployersList({
+				page: this.paginationService.pagination.page,
+				...this.activatedRoute?.snapshot?.queryParams,
+				sort: JOB_POST_GENERAL.CREATED_AT,
+			})
+			.subscribe((data: EmployerList) => {
+				this.employerList = data;
+				// this.searchData = data;
+				// this.filtersV2Service.allAggregations = data?.all_aggregations;
+				// this.employerList = this.filtersV2Service.formatElasticHits(data.hits);
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
+					data.totalDocs,
+					this.paginationService.pagination.pageSize,
+				);
+				this.isLoading = false;
+			});
+	}
+
 	takeAction({ employerId, action }: { employerId: string; action: string }): void {
+		this.isLoading = true;
 		this.multiEmployerService.employerAction({ employerId, action }).subscribe(() => {
 			this.getEmployersList();
 		});
@@ -51,5 +85,11 @@ export class MultiEmployerCompanyComponent implements OnInit {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getEmployersList();
 		}
+	}
+
+	changePage(event: number): void {
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
+		scrollTo();
 	}
 }

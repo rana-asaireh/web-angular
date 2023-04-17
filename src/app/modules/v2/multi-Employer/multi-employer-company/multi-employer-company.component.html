@@ -1,44 +1,58 @@
-<div class="d-flex flex-wrap no-gutters mx-n2">
-	<hyr-info-card
-		class="col-6 col-lg-3 p-2"
-		[title]="'multi_employer.total_number_registered_companies'"
-		[count]="55"
-		backGroundColor="bg-white"
-	></hyr-info-card>
-	<hyr-info-card
-		class="col-6 col-lg-3 p-2"
-		[title]="'multi_employer.total_number_active_companies'"
-		[count]="55"
-		backGroundColor="bg-white"
-	></hyr-info-card>
-	<hyr-info-card
-		class="col-6 col-lg-3 p-2"
-		[title]="'multi_employer.total_number_inactive_companies'"
-		[count]="55"
-		backGroundColor="bg-white"
-	></hyr-info-card>
-</div>
-<div class="d-flex flex-wrap no-gutters mt-3">
-	<div class="col-12 col-md-3 pr-md-3 mb-3 mb-md-0">
-		<hyr-search-schema-builder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="employerCompanySchema"
-			[isSearchInputVisible]="true"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
+<div *ngIf="employerList">
+	<div class="d-flex flex-wrap no-gutters mx-n2">
+		<hyr-info-card
+			class="col-6 col-lg-3 p-2"
+			[title]="'multi_employer.total_number_registered_companies'"
+			[count]="employerList.num_of_all_companies"
+			backgroundColor="bg-white"
+		></hyr-info-card>
+		<hyr-info-card
+			class="col-6 col-lg-3 p-2"
+			[title]="'multi_employer.total_number_active_companies'"
+			[count]="employerList.num_of_active_companies"
+			backgroundColor="bg-white"
+		></hyr-info-card>
+		<hyr-info-card
+			class="col-6 col-lg-3 p-2"
+			[title]="'multi_employer.total_number_inactive_companies'"
+			[count]="employerList.num_of_inactive_companies"
+			backgroundColor="bg-white"
+		></hyr-info-card>
 	</div>
-	<div class="col-12 col-md-9">
-		<div class="mb-2 d-flex">
-			<span class="text-dark mr-2 font-weight-bold">52525</span>
-			<span class="font-weight-bold">{{ 'multi_employer.companies' | translate }}</span>
+	<div class="d-flex flex-wrap no-gutters mt-3">
+		<div class="col-12 col-md-3 pr-md-3 mb-3 mb-md-0">
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="employerCompanySchema"
+				[isSearchInputVisible]="true"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
 		</div>
-		<div *ngFor="let item of data?.docs" class="mb-2">
-			<hyr-multi-employer-company-item
-				[employerData]="item"
-				(takeAction)="takeAction($event)"
-			></hyr-multi-employer-company-item>
+		<div class="col-12 col-md-9">
+			<div class="mb-2 d-flex">
+				<span class="text-dark mr-2 font-weight-bold">{{ employerList.num_of_all_companies }}</span>
+				<span class="font-weight-bold">{{ 'multi_employer.companies' | translate }}</span>
+			</div>
+			<div *ngFor="let item of employerList?.docs" class="mb-2">
+				<hyr-multi-employer-company-item
+					[employerData]="item"
+					[currentUserLanguage]="currentUserLanguage"
+					(takeAction)="takeAction($event)"
+				></hyr-multi-employer-company-item>
+			</div>
 		</div>
 	</div>
+
+	<hyr-pagination
+		*ngIf="employerList && employerList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+		[maxSize]="5"
+	>
+	</hyr-pagination>
 </div>

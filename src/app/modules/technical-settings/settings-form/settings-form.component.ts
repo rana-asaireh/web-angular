@@ -539,17 +539,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	stageTemplatesEnabled: DynamicInput = {
-		key: 'stage_templates_enabled',
-		label: 'technical_settings.stage_templates_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
+	stageTemplatesEnabled: DynamicInput | undefined;
 
 	canSeeAllUploadedDocuments = new Checkbox({
 		key: 'show_candidate_document',
@@ -848,7 +838,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	enableMultiEmployer: DynamicInput | undefined;
+	isEnableMultiEmployer: DynamicInput | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -967,19 +957,32 @@ export class SettingsFormComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
-			if (websiteSettings.default_values) {
-				this.enableMultiEmployer = {
-					key: 'multi_employer_enabled',
-					label: 'technical_settings.multi_employer_enabled',
-					type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-					config: {
-						hideTopLabel: true,
-						isSwitch: true,
-						switchSize: 'sm',
-						isReadOnly: !!websiteSettings.multi_employer_enabled,
-					},
-				};
 
+			this.isEnableMultiEmployer = {
+				key: 'multi_employer_enabled',
+				label: 'technical_settings.multi_employer_enabled',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+					isReadOnly: !!websiteSettings.multi_employer_enabled,
+				},
+			};
+			this.stageTemplatesEnabled = {
+				key: 'stage_templates_enabled',
+				label: 'technical_settings.stage_templates_enabled',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					labelClasses: 'font-weight-bold mx-1',
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+					isReadOnly: !!websiteSettings.multi_employer_enabled,
+				},
+			};
+
+			if (websiteSettings.default_values) {
 				formValue = {
 					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence?._id,
 					job_post_nationality: websiteSettings.default_values.job_post_nationality?._id,
@@ -1526,16 +1529,18 @@ export class SettingsFormComponent implements OnInit {
 		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
 	}
 
-	enableMultiEmployerChange($event: any) {
+	enableMultiEmployer($event: any) {
 		if ($event.event.control.value) {
 			this.formGroup.get('stage_templates_enabled')?.patchValue(false);
 		}
-		this.stageTemplatesEnabled = {
-			...this.stageTemplatesEnabled,
-			config: {
-				...this.stageTemplatesEnabled.config,
-				isReadOnly: $event.event.control.value,
-			},
-		};
+		if (this.stageTemplatesEnabled) {
+			this.stageTemplatesEnabled = {
+				...this.stageTemplatesEnabled,
+				config: {
+					...this.stageTemplatesEnabled.config,
+					isReadOnly: $event.event.control.value,
+				},
+			};
+		}
 	}
 }

@@ -39,6 +39,8 @@ export interface User {
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
+	employer_info?: any;
+	is_site_manager: boolean;
 }
 export interface UsersList {
 	docs?: User[];

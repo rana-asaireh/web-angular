@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { Employer } from '@shared/models/employer.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-multi-employer-company-item',
@@ -10,40 +9,49 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class MultiEmployerCompanyItemComponent implements OnInit {
 	@Input() employerData!: Employer;
+	@Input() currentUserLanguage = '';
 	@Output() takeAction = new EventEmitter<any>();
-	actions: { key: string; buttonType: string }[] = [];
+	actions: { key: string; buttonType: string; disabled: boolean }[] = [];
 	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	city = '';
 	country = '';
-	currentUserLanguage = '';
-
-	constructor(public currentUserService: CurrentUserService) {}
+	isLoading = false;
 
 	ngOnInit(): void {
+		this.init();
+	}
+
+	init(): void {
 		this.actions = [
 			this.employerData?.employer_info?.activated
 				? {
 						key: EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER,
 						buttonType: 'btn-outline-primary',
+						disabled: false,
 				  }
-				: { key: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER, buttonType: 'btn-primary' },
+				: { key: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER, buttonType: 'btn-primary', disabled: false },
 			this.employerData?.employer_info?.publish_job_without_approvement
 				? {
 						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_PUBLISH,
 						buttonType: 'btn-outline-primary',
+						disabled: false,
 				  }
 				: {
 						key: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_PUBLISH,
 						buttonType: 'btn-primary',
+						disabled: !this.employerData?.employer_info?.activated,
 				  },
 		];
-		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-
 		this.city =
 			this.employerData?.employer_info?.employer_company?.city?.translations[this.currentUserLanguage]
 				?.job_post || this.employerData?.employer_info?.employer_company?.city?.job_post;
 		this.country =
 			this.employerData?.employer_info?.employer_company?.country?.translations[this.currentUserLanguage]
 				?.job_post || this.employerData?.employer_info?.employer_company?.country?.job_post;
+	}
+
+	takeActionClicked({ actionKey }: { actionKey: string }): void {
+		this.isLoading = true;
+		this.takeAction.emit({ employerId: this.employerData._id, action: actionKey });
 	}
 }

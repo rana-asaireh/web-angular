@@ -7,10 +7,11 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { employerJobsSchema } from '@v2/search/schemas/employer-jobs-schema';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-multi-employer-jobs',
@@ -23,9 +24,9 @@ export class MultiEmployerJobsComponent implements OnInit {
 	withDynamicFilter = false;
 	employerJobsSchema = employerJobsSchema;
 	websiteSettings!: WebsiteSettings;
-	params = [];
 	jobPostList: any = {};
 	postCount = 0;
+	currentUserLanguage = '';
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -34,32 +35,36 @@ export class MultiEmployerJobsComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		public paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.getJobsList();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.getJobsList();
+		});
 	}
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(data => (this.websiteSettings = data));
 	}
 
-	getJobsList(params = []): void {
+	getJobsList(): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				page: this.paginationService.pagination.page,
-				...params,
 				...this.activatedRoute?.snapshot?.queryParams,
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe((data: any) => {
+			.subscribe(data => {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
-				console.log(this.jobPostList);
-
 				this.postCount = data?.hits?.total?.value;
 				this.paginationService.setPagination(
 					this.paginationService.pagination?.page,
@@ -80,5 +85,11 @@ export class MultiEmployerJobsComponent implements OnInit {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getJobsList();
 		}
+	}
+
+	changePage(event: number): void {
+		this.paginationService.changePage(event);
+		this.paginationService.updateURL();
+		scrollTo();
 	}
 }

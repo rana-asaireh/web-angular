@@ -1,4 +1,8 @@
-<div *ngIf="registrationFormStep" class="p-4">
+<div class="employer-success-registered-container" *ngIf="isSuccessfullyRegistered">
+	<hyr-success-registered></hyr-success-registered>
+</div>
+
+<div *ngIf="registrationFormStep && !isSuccessfullyRegistered" class="p-4">
 	<div class="d-flex justify-content-between">
 		<div *ngIf="registrationFormStep.title" class="fs-20 text-dark font-weight-bold d-flex align-items-center">
 			{{ registrationFormStep.title | translate }}

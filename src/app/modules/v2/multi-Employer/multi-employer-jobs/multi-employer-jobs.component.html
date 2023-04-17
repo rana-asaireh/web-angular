@@ -3,37 +3,37 @@
 		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_jobs'"
 		[count]="55"
-		backGroundColor="bg-white"
+		backgroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
 		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_approval_jobs'"
 		[count]="55"
-		backGroundColor="bg-white"
+		backgroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
 		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_pending_approval_jobs'"
 		[count]="55"
-		backGroundColor="bg-white"
+		backgroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
 		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_active_jobs'"
 		[count]="55"
-		backGroundColor="bg-white"
+		backgroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
 		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_expired_jobs'"
 		[count]="55"
-		backGroundColor="bg-white"
+		backgroundColor="bg-white"
 	></hyr-info-card>
 	<hyr-info-card
 		class="col-6 col-lg-3 p-2"
 		[title]="'multi_employer.total_number_applications'"
 		[count]="55"
-		backGroundColor="bg-white"
+		backgroundColor="bg-white"
 	></hyr-info-card>
 </div>
 
@@ -56,8 +56,20 @@
 		<div *ngFor="let jobPostItem of jobPostList?.docs" class="mb-2">
 			<hyr-multi-employer-jobs-item
 				[jobPostItem]="jobPostItem"
+				[currentUserLanguage]="currentUserLanguage"
 				(takeAction)="takeAction($event)"
 			></hyr-multi-employer-jobs-item>
 		</div>
 	</div>
 </div>
+
+<hyr-pagination
+	*ngIf="jobPostList && jobPostList.totalPages > 1"
+	(valueChange)="changePage($event)"
+	[page]="paginationService.pagination.page"
+	[collectionSize]="paginationService.pagination.collectionSize"
+	[pageSize]="paginationService.pagination.pageSize"
+	class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+	[maxSize]="5"
+>
+</hyr-pagination>
