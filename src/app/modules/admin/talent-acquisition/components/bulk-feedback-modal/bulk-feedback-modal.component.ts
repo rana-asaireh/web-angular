@@ -168,7 +168,6 @@ export class BulkFeedbackModalComponent implements OnInit {
 			(this.nextStage && event.id === this.nextStage?._id && !this.hideNotifyCandidate()) ||
 			(event.id !== this.nextStage?._id && event.id !== this.previousStage._id)
 		);
-		console.log(!!(this.nextStage && event.id === this.nextStage._id && !this.hideNotifyCandidate()));
 	}
 
 	// get destination stages to move to
