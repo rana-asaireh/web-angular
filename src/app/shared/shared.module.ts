@@ -222,11 +222,12 @@ const components = [
 	FilesViewerComponent,
 	HelpPanelComponent,
 	FilesViewerComponent,
+	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
 ];
 
 @NgModule({
-	declarations: [components, MultiFactorAuthenticationEmailModalComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
