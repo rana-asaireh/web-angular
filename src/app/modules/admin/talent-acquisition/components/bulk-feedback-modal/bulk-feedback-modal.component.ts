@@ -13,6 +13,7 @@ import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -109,6 +110,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
+		private translateService: TranslateService,
 		private webSiteSettingsServise: WebsiteSettingsService,
 	) {}
 
@@ -163,9 +165,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 	stageChanged(event: { id: string; input: InputBase<string> }): void {
 		//hide or show Notify Candidate checkbox depending of the chosen stage
 		this.showNotifyCandidateInput = !!(
-			(this.nextStage && event.id === this.nextStage._id && !this.hideNotifyCandidate()) ||
-			(event.id !== this.nextStage._id && event.id !== this.previousStage._id)
+			(this.nextStage && event.id === this.nextStage?._id && !this.hideNotifyCandidate()) ||
+			(event.id !== this.nextStage?._id && event.id !== this.previousStage._id)
 		);
+		console.log(!!(this.nextStage && event.id === this.nextStage._id && !this.hideNotifyCandidate()));
 	}
 
 	// get destination stages to move to
@@ -180,16 +183,27 @@ export class BulkFeedbackModalComponent implements OnInit {
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 			this.nextStage = this.stagesList[currentStageIndex + 1];
 			this.previousStage = this.stagesList?.[currentStageIndex - 1];
-			if (this.nextStage) {
+			if (this.nextStage && !this.activeStage?.final_stage) {
 				options.push(this.nextStage);
 			}
 		}
 		// unsuccessful should always be an option
 		const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
-		if (unsuccessfulStage) {
+		if (unsuccessfulStage && !this.activeStage?.final_stage) {
 			options.push(unsuccessfulStage);
 		}
 		if (!this.previousStage?.fixed_name && this.previousStage.order !== STAGE_ORDER.APPLIED) {
+			switch (this.activeStage.order) {
+				case STAGE_ORDER.JUNK:
+					this.previousStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.REVIEWED) as Stage;
+					break;
+				case STAGE_ORDER.UNSUCCESSFUL:
+					this.previousStage = {
+						_id: '-1',
+						name: this.translateService.instant('man_power_plan.previous_stage'),
+					} as Stage;
+					break;
+			}
 			options.push(this.previousStage);
 		}
 		this.stage.options = options.map((item, index) => {
@@ -241,7 +255,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 			range: this.sliderRange,
 			selectionCriteria: this.formGroup.value.selectionCriteria,
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
-			back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
+			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
 			...rejectionReason,
 		});
 	}
