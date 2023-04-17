@@ -5,11 +5,15 @@
 				class="col-12 col-lg-6 px-1"
 				[inputData]="profile_picture"
 				[formGroup]="formGroup"
+				(uploadStarted)="disableSubmitButton()"
+				(uploadEnded)="enableSubmitButton()"
 			></hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
 				class="col-12 col-lg-6 px-1"
 				[inputData]="cv"
 				[formGroup]="formGroup"
+				(uploadStarted)="disableSubmitButton()"
+				(uploadEnded)="enableSubmitButton()"
 			></hyr-dynamic-input-painter>
 		</div>
 		<h5 class="mt-3 mb-4">{{ 'job_seeker.contact_information' | translate }}</h5>
@@ -62,6 +66,11 @@
 				[selectedCountry]="formGroup.controls.current_country_of_residence.value"
 			></hyr-dynamic-input-painter>
 		</div>
-		<hyr-dynamic-input-painter [inputData]="profile_video" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[inputData]="profile_video"
+			[formGroup]="formGroup"
+			(uploadStarted)="disableSubmitButton()"
+			(uploadEnded)="enableSubmitButton()"
+		></hyr-dynamic-input-painter>
 	</ng-template>
 </hyr-modal-wrapper>
