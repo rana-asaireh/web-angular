@@ -293,7 +293,7 @@ export class LoginComponent implements OnInit {
 	}
 	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
 		if (this.websiteSettings.enable_multi_factor_authentication_through_email) {
-			const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent);
+			const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent, { centered: true });
 			modal.componentInstance.userId = data?.userData?.user?._id;
 			modal.componentInstance.email = data?.userData?.user?.email;
 			this.isLoading = false;
@@ -306,7 +306,7 @@ export class LoginComponent implements OnInit {
 			});
 			return false;
 		} else {
-			const modal = this.modalService.open(MultiFactorAuthenticationModalComponent);
+			const modal = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
 			modal.componentInstance.userId = data?.userData?.user._id;
 			modal.componentInstance.qrCode = data?.userData?.qr_code;
 			modal.componentInstance.user = data?.userData?.user;
