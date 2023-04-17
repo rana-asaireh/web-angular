@@ -6,7 +6,6 @@
 		>
 			<hyr-search-bar
 				class="mr-0 mr-sm-1"
-				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
 				[form]="form"
 				[filter]="searchQuery?.status || 'Active'"
@@ -92,7 +91,7 @@
 					</div>
 					<div class="row user-roles">
 						<div class="col-12 user-roles-title">
-							{{ 'settings.admin.users.user_roles_title' | translate }}
+							{{ 'settings.admin.users.user_roles' | translate }}
 						</div>
 						<div class="col-12 d-flex align-items-center">
 							<span

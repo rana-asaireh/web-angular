@@ -46,19 +46,31 @@
 						</ng-template>
 						<ng-template ngbPanelContent>
 							<hyr-filters-v2 [searchData]="section" [formGroup]="formGroup"></hyr-filters-v2>
-							<hyr-button
-								*ngIf="
-									section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
-									section.type === INPUTS_TYPES.MULTIPLE_CHOICES
-								"
-								type="button"
-								classes="btn-sm btn-outline-primary text-headings mx-4 mb-3"
-								[id]="section.key"
-								(clicked)="showMoreHandler(section, filter)"
-								[label]="
-									section?.isShowMore ? 'fields_list.' + 'show_less' : 'fields_list.' + 'show_more'
-								"
-							></hyr-button>
+							<div class="d-flex px-4 mb-3">
+								<hyr-button
+									*ngIf="
+										section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT &&
+										section.type === INPUTS_TYPES.MULTIPLE_CHOICES
+									"
+									type="button"
+									classes="btn-sm btn-outline-primary text-headings"
+									[id]="section.key"
+									(clicked)="showMoreHandler(section, filter, true)"
+									[label]="section?.isShowMore ? 'fields_list.show_less' : 'fields_list.show_more'"
+								></hyr-button>
+								<hyr-button
+									*ngIf="section?.filterConfig?.abilityToShowDeletedItems"
+									type="button"
+									[ngClass]="{
+										'mx-3': section?.config?.cachedOptions?.length! > filtersV2Service.OPTIONS_LIMIT
+									}"
+									classes="btn-sm btn-outline-primary text-headings"
+									(clicked)="showDeletedFilterOptions(section, filter)"
+									[label]="
+										section.isShowDeleted ? 'fields_list.hide_deleted' : 'fields_list.show_deleted'
+									"
+								></hyr-button>
+							</div>
 						</ng-template>
 					</ngb-panel>
 				</ngb-accordion>

@@ -27,7 +27,6 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 })
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
-	defaultCurrency = '';
 	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [
@@ -76,7 +75,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.defaultCurrency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 	}

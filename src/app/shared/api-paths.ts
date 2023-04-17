@@ -1,6 +1,14 @@
 import { environment } from '../../environments/environment';
 
 export const apiPaths = {
+	dictionaryLanguages: {
+		dictionaryLanguagesList: `${environment.apiPath}/dictionary-languages/filter`,
+		createDictionaryLanguage: `${environment.apiPath}/dictionary-languages`,
+		deleteDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		updateDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		defaultLanguage: `${environment.apiPath}/dictionary-languages/default`,
+		setPreferredLanguage: `${environment.apiPath}/users/preferred-lang`,
+	},
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},
@@ -70,6 +78,7 @@ export const apiPaths = {
 			copyRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}/copy`,
 		},
 		roles: `${environment.apiPath}/roles`,
+		role: `${environment.apiPath}/roles/{id}`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			dropdownListContainsJobs: environment.apiPath + '/job-post/{list}?limit={limit}',
@@ -483,11 +492,13 @@ export const apiPaths = {
 			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 			exportApplications: `${environment.apiPath}/job-applications/export`,
 			getApplicantData: `${environment.apiPath}/job-applications/{id}/applicant-data`,
+			updateNominee: `${environment.apiPath}/job-post/{jobPostId}/nominated-candidate/{nominateId}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
 			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
 			update: `${environment.apiPath}/job-post/{job_post_id}`,
+			updateBasicDetails: `${environment.apiPath}/job-post/{job_post_id}/basic-details`,
 			assignRecruiter: `${environment.apiPath}/job-post/{job_post_id}/assign-recruiter`,
 			bulkAssignRecruiter: `${environment.apiPath}/job-post/bulk-assign-recruiter`,
 			getOrgStructuresRecruiters: `${environment.apiPath}/job-post/org-structures-recruiters`,
@@ -673,6 +684,7 @@ export const apiPaths = {
 		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
+		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -724,16 +736,33 @@ export const apiPaths = {
 			update: `${environment.apiPath}/agencies/documents/{id}`,
 			delete: `${environment.apiPath}/agencies/{agency_id}/documents/{id}`,
 		},
+		addCandidate: `${environment.apiPath}/agencies/add-candidate`,
+		deleteCandidate: `${environment.apiPath}/agencies/remove-agency-candidate/{id}`,
+		getAgencyCandidates: `${environment.apiPath}/agencies/agency-candidates/{id}`,
+		convertAgencyCandidate: `${environment.apiPath}/agencies/convert-agency-candidate/{id}`,
+		getAgencyCandidate: `${environment.apiPath}/agencies/candidate/{id}`,
+		bulkCandidateTemplate: `${environment.apiPath}/agencies/bulk-candidate-template`,
+		agencyCandidateAction: `${environment.apiPath}/agencies/agency-candidate-action/{action}/{id}`,
+		validateBulkCandidate: `${environment.apiPath}/agencies/bulk-candidate-upload`,
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
 		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
+		getJobPostData: `${environment.apiPath}/dashboard/job-post-data`,
+		getJobApplicationData: `${environment.apiPath}/dashboard/job-application-data`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
-		getStagesCount: `${environment.apiPath}/dashboard/stages-count`,
 		getJobDetails: `${environment.apiPath}/dashboard/job-post-details/{status}`,
 		getApplicationsDetails: `${environment.apiPath}/dashboard/job-applications-details`,
+		JobApplicationsStats: `${environment.apiPath}/dashboard/job-applications-stats`,
+		JobPostingStats: `${environment.apiPath}/dashboard/job-posting-stats`,
+		JobPostCount: `${environment.apiPath}/dashboard/job-post-count`,
+		JobApplicationPercentages: `${environment.apiPath}/dashboard/job-application-percentages`,
+		TotalKeywordSearch: `${environment.apiPath}/dashboard/total-keyword-search`,
+		DelayedVacancies: `${environment.apiPath}/dashboard/delayed-vacancies`,
+		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
+		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
@@ -766,5 +795,14 @@ export const apiPaths = {
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
 		getById: `${environment.apiPath}/audit/{id}`,
+	},
+	careerFairEvents: {
+		getAll: `${environment.apiPath}/career-fair-events`,
+		getById: `${environment.apiPath}/career-fair-events/{id}`,
+		create: `${environment.apiPath}/career-fair-events`,
+		update: `${environment.apiPath}/career-fair-events/{id}`,
+		delete: `${environment.apiPath}/career-fair-events/{id}`,
+		getForm: `${environment.apiPath}/career-fair-events/form/{id}`,
+		downloadReport: `${environment.apiPath}/career-fair-events/report`,
 	},
 };

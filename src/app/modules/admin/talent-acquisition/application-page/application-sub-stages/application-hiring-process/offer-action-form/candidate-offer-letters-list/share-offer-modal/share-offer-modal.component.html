@@ -8,7 +8,7 @@
 	<p *ngIf="isApproversFirst && !canUpdateApprovers">
 		{{ 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers' | translate }}
 	</p>
-	<p *ngIf="!isApproversFirst">
+	<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)">
 		{{ 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_candidate' | translate }}
 	</p>
 	<form [formGroup]="formGroup" *ngIf="canUpdateApprovers && !approversUpdated">
@@ -42,7 +42,19 @@
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button (clicked)="closeModal()" type="button" classes="btn-outline-primary" label="others.close"></hyr-button>
 	<hyr-button
-		[label]="canUpdateApprovers && !approversUpdated ? 'talent_acquisition.update_and_share' : 'others.share'"
+		[label]="
+			isApproversFirstFromActiveOffer &&
+			!isApproversFirst &&
+			canUpdateApprovers &&
+			!approversUpdated &&
+			levels?.length
+				? 'talent_acquisition.update_and_share_approvers'
+				: !isApproversFirst && canUpdateApprovers && !approversUpdated && levels?.length
+				? 'talent_acquisition.update_approvers'
+				: isApproversFirst && canUpdateApprovers && !approversUpdated && levels?.length
+				? 'talent_acquisition.update_and_share'
+				: 'others.share'
+		"
 		classes="btn-primary px-3 text-capitalize"
 		[disabled]="!formGroup.valid"
 		(clicked)="submitForm()"

@@ -1,5 +1,17 @@
 {
     "talent_acquisition": {
+        "free_questions_name_unique" : "Free questions names should be unique for each category",
+        "uploaded_by": "Uploaded by",
+        "agency": "Agency",
+        "uploaded_by_agency" : "Uploaded By Agency",
+        "accept_candidate_header" :"Accpet Candidate",
+        "accept_candidate_body" :"Are you sure you want to accept this candidate ?",
+        "candidate_accepted_successfully" : "Candidate accepted successfully",
+        "reject_candidate_header": "Reject Candidate",
+        "delete_candidate_header" : "Delete Candidate",
+        "delete_candidate_body" : "Are you sure you want to delete the candidate ?",
+        "current_status" : "Current Status",
+        "candidate_deleted_successfully" : "Candidate deleted successfully",
         "interview_suggested_date":"Interview Suggested Date",
         "joining_date_changed": "Joining date changed from",
         "is_set": "has been set",
@@ -353,7 +365,10 @@
         "joining_date": "Joining Date",
         "use_mouse_to_draw_signature": "Please use the mouse to draw your signature inside the below box",
         "or_import_your_signature_image": "Or import your signature image",
+        "use_mouse_to_draw_initial_signature": "Please use the mouse to draw your initial signature inside the below box",
+        "or_import_your_initial_signature_image": "Or import your initial signature image",
         "signature_image": "Signature Image",
+        "initial_signature_image": "Initial Signature Image",
         "please_add_your_signature": "Please Add Your Signature",
         "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
@@ -580,6 +595,9 @@
         "interview_created_successfully": "Interview created successfully",
         "updated_approvers": "Approvers have been updated",
         "moved_from": "Moved from",
+        "moved_back_from": "Moved back from",
+        "moved_back_to": "Moved back to",
+        "view_stage_details": "View Stage Details",
         "to": "to",
         "candidate_accepted": "The candidate has been accepted",
         "candidate_rejected": "The candidate has been rejected",
@@ -606,6 +624,9 @@
         "offer_accept": "Offer has been accepted",
         "offer_reject": "Offer has been rejected",
         "view_more": "View More",
-        "profile_shared":"profile shared"
+        "profile_shared":"profile shared",
+        "assessment_history": "Assessment History",
+        "update_approvers" :"Update Approvers",
+        "update_and_share_approvers" : "Update and share with approvers"
     }
 }

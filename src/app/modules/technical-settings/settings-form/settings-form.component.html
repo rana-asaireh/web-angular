@@ -78,6 +78,18 @@
 				></hyr-form-input>
 			</div>
 		</div>
+		<h6 class="my-2 fs-16">{{ 'technical_settings.phone_field_settings' | translate }}:</h6>
+		<div class="row p-2">
+			<div class="col-md-6 bg-body p-2">
+				<div class="my-3">
+					<hyr-form-input
+						[input]="phoneDefaultCountry"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, phoneDefaultCountry)"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
 		<div>
 			<hyr-dynamic-input-painter
 				[inputData]="internalDatabase"
@@ -137,16 +149,26 @@
 				</div>
 			</div>
 		</div>
-		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.sign_up' | translate }}:</h6>
-			<div class="d-flex flex-column">
-				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
-				<hyr-dynamic-input-painter
-					*ngIf="formGroup.value.show_national_id"
-					[inputData]="NationalIdLength"
-					[formGroup]="formGroup"
-					class="w-25 h-25"
-				></hyr-dynamic-input-painter>
+		<div class="row my-3">
+			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
+			<div class="col-md-12">
+				<div class="my-2 d-flex">
+					<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value.show_national_id"
+						[inputData]="NationalIdLength"
+						[formGroup]="formGroup"
+						class="w-25 h-25"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="abilityToShowExEmployee"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
@@ -184,6 +206,18 @@
 			<hyr-dynamic-input-painter
 				[inputData]="canAssignRecruiter"
 				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex w-100">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="showNominationSection"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex w-100">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="hiringManagerSuggestedJob"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="d-flex w-100">
@@ -227,6 +261,13 @@
 		</div>
 		<div class="d-flex my-3">
 			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="editJobOnPublish">
+			</hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex my-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="abilityToNotifyTheCandidateOnceMoveUserFromStageToOther"
+			>
 			</hyr-dynamic-input-painter>
 		</div>
 		<div class="my-3">
@@ -326,6 +367,13 @@
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enablePasswordLifeTime"
+					(checkboxUpdated)="enablePasswordLifeTimeInputs($event.event.control.value)"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3" *ngIf="isPasswordLifeTimeEnabled">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="passwordLifeTime"
@@ -432,12 +480,27 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
+		<hr />
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.career_fair_settings' | translate }}
+			</h6>
+			<div class="d-flex flex-column align-items-baseline">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="careerFairEnabled"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
 
-		<div class="border-top">
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.agency' | translate }}
+			</h6>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
-					[inputData]="defaultLanguage"
+					[inputData]="agencyCandidateProtectedWorkFlow"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

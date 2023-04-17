@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Applicant } from '@shared/models/applicant';
+import { AgencyCandidate, Applicant, UploadedBy } from '@shared/models/applicant';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -15,10 +15,11 @@ export class AgencyApplicationsListItemComponent implements OnInit {
 	isInOnboardingStage = false;
 	currentStageName = '';
 	LANGAUGE = '';
-
+	jobSeekerInfo!: AgencyCandidate;
 	constructor(private router: Router, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.jobSeekerInfo = { ...this.applicant?.jobseeker, uploaded_by: this.applicant?.uploaded_by as UploadedBy };
 		this.LANGAUGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isInOnboardingStage = this.applicant.current_stage.actions.some(
 			action => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,

@@ -1,0 +1,55 @@
+.help-panel-container {
+	background: none;
+	width: 0;
+	left: initial;
+	bottom: initial;
+	z-index: 1000;
+	&.open {
+		background-color: #00000040;
+		position: fixed;
+		top: 0;
+		right: 0;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+	}
+}
+
+aside {
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: 0;
+	transition: width 0.5s;
+	transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+	z-index: 1000;
+
+	&.open {
+		transform: none;
+		width: 400px;
+	}
+	ul {
+		li {
+			transition-timing-function: ease-in-out;
+			&:hover {
+				background-color: #f9f9f9;
+			}
+		}
+	}
+}
+
+:host-context([dir='rtl']) {
+	aside {
+		right: auto;
+		left: 0;
+		overflow: hidden;
+	}
+}
+
+@media (max-width: 450px) {
+	aside {
+		&.open {
+			width: 100%;
+		}
+	}
+}

@@ -136,6 +136,9 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		key: 'preferred_currency',
 		value: '',
 		label: 'job_seeker.preferred_currency',
+		validation: {
+			required: true,
+		},
 	});
 
 	constructor(

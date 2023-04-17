@@ -61,8 +61,11 @@ export class ProfileService {
 	// submit education modal data
 	submitEducation(data: { education_information: any[] }): Observable<any> {
 		data.education_information = data.education_information.map((education: any) => {
-			education.start_date = yearMonthDay(education.start_date);
-			education.end_date = yearMonthDay(education.end_date);
+			for (const [key, value] of Object.entries(education)) {
+				if (education[key]?.year && education[key]?.month && education[key]?.day) {
+					education[key] = yearMonthDay(value);
+				}
+			}
 			return education;
 		});
 		return this.http.put(apiPaths.jobSeeker.educationInformation, data);
@@ -88,5 +91,9 @@ export class ProfileService {
 
 	updateCustomField(data: any): Observable<any> {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
+	}
+
+	careerFairEventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
+		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 }
