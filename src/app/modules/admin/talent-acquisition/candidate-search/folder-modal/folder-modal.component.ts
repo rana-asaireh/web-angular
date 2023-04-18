@@ -35,7 +35,7 @@ export class FolderModalComponent implements OnInit {
 		if (this.folder) {
 			this.folderName.answer = [this.folder?.name];
 		} else {
-			this.modalSchema.submitLabel = 'talent_acquisition.create_new';
+			this.modalSchema.submitLabel = 'others.create';
 			this.modalSchema.title = 'talent_acquisition.create_new_folder';
 		}
 	}
