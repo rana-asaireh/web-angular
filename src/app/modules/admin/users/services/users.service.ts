@@ -72,10 +72,7 @@ export class UsersService {
 		return this.http.get<User>(apiPaths.admin.users.myProfile);
 	}
 
-	updateMicrosoftAuthentication(
-		action: string,
-		data: { access_token?: string; refresh_token?: string },
-	): Observable<void> {
+	updateMicrosoftAuthentication(action: string, data: { code?: string }): Observable<void> {
 		return this.http.put<void>(apiPaths.admin.users.updateMicrosoftAuth.replace('{action}', action), data);
 	}
 

@@ -151,7 +151,8 @@
             "enabled": "مفعل",
             "api_link": "لنك الAPI",
             "scope": "المجال",
-            "client_id": "رقم العميل"
+            "client_id": "رقم العميل",
+            "client_secret": "سر العميل"
         }
     }
 }
