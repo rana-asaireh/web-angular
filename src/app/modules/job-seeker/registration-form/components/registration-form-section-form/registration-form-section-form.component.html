@@ -14,7 +14,7 @@
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
-		<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
+		<div class="px-3 py-1" *ngIf="!field.children?.length && !field.isHidden">
 			<!-- single fields input -->
 			<hyr-dynamic-input-painter
 				*ngIf="sectionField(sectionIndex, fieldIndex)"

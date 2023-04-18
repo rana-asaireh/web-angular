@@ -102,7 +102,6 @@ export class EmployerSignupComponent implements OnInit {
 			...this.filledData,
 			...stepData,
 		};
-
 		this.profileData = {
 			...this.profileData,
 			...this.filledData,

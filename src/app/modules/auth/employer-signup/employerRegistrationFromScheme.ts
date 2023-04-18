@@ -1,4 +1,4 @@
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 
 export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] = [
@@ -46,7 +46,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 							isFloat: false,
 							isEmail: false,
 						},
-						dropdown_values_key: 'countries',
+						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -66,7 +66,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						validations: {
 							exists: true,
 						},
-						dropdown_values_key: 'cities',
+						dropdown_values_key: DROPDOWN_VALUES.CITIES,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -117,16 +117,17 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						allowed_effect: 'move',
 						searchable: false,
 						multiple: false,
-						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
 						key: 'company_type',
 						label: 'company_type',
 						placeholder: '',
 						children: [],
-						options: [{ _id: '642e75328cc72cb909182efb', option: 'a' }],
+						options: [],
 						validations: {
 							exists: true,
 						},
+						dropdown_values_key: DROPDOWN_VALUES.COMPANY_TYPE,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -136,16 +137,17 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						allowed_effect: 'move',
 						searchable: false,
 						multiple: false,
-						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
 						key: 'company_classification',
 						label: 'classification',
 						placeholder: '',
 						children: [],
-						options: [{ _id: '642e75328cc72cb909182efb', option: 's' }],
+						options: [],
 						validations: {
 							exists: true,
 						},
+						dropdown_values_key: DROPDOWN_VALUES.COMPANY_ClASSIFICATION,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -155,20 +157,19 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						allowed_effect: 'move',
 						searchable: false,
 						multiple: false,
-						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
 						key: 'company_size',
 						label: 'number_of_employees',
 						placeholder: '',
 						children: [],
-						options: [
-							{ _id: '642e75328cc72cb909182efb', option: 'a' },
-							{ _id: '642e75328cc72cb909182efa', option: 'a' },
-						],
+						options: [],
 
 						validations: {
 							exists: true,
 						},
+						dropdown_values_key: DROPDOWN_VALUES.COMPANY_SIZE,
+						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',

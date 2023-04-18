@@ -1,17 +1,11 @@
 <div class="d-flex flex-column align-items-center justify-content-center h-100">
-	<span class="material-icons fs-40 text-success"> check_circle </span>
-	<div class="text-center text-dark font-weight-bold">
+	<span class="material-icons fs-48 text-success"> check_circle </span>
+	<div class="text-center text-dark font-weight-bold mt-4">
 		{{ 'signup.employer_signup_thanks' | translate }}
 	</div>
 	<div class="fs-14">{{ 'signup.employer_signup_validated' | translate }}</div>
-	<div class="text-dark font-weight-bold">{{ 'signup.happy_recruiting' | translate }}</div>
+	<div class="text-dark font-weight-bold my-4">{{ 'signup.happy_recruiting' | translate }}</div>
 
-	<hyr-button
-		class="mt-3"
-		label="signup.go_to_landing_page"
-		type="button"
-		(clicked)="onClick()"
-		classes="btn-primary"
-	>
+	<hyr-button label="signup.go_to_landing_page" type="button" (clicked)="onClick()" classes="btn-primary">
 	</hyr-button>
 </div>
