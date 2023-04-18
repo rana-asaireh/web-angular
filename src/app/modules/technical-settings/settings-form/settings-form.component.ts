@@ -378,7 +378,6 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			isSearchable: true,
 			multiple: true,
-			currentOption: [{}],
 		},
 		options: [],
 	});
@@ -1034,22 +1033,7 @@ export class SettingsFormComponent implements OnInit {
 					return user?.user?._id;
 				}),
 			];
-			formValue.multi_factor_authentication_excluded_users = [
-				...this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
-					if (
-						!this.multiFactorAuthenticationExcludedUsers.options?.some(
-							option => option.key === user.user._id,
-						)
-					) {
-						this.multiFactorAuthenticationExcludedUsers.options?.push({
-							id: -1,
-							key: user?.user?._id,
-							value: user?.user?.email,
-						});
-					}
-					return user?.user?._id;
-				}),
-			];
+			formValue.multi_factor_authentication_excluded_users = this.setMultiFactorAuthenticationExcludedUsers();
 			formValue.phone_default_country = websiteSettings?.phone_default_country?._id;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
@@ -1571,22 +1555,7 @@ export class SettingsFormComponent implements OnInit {
 	multiFactorAuthenticationEmailUpdated(): void {
 		this.formGroup.controls?.[this.multiFactorAuthentication?.key]?.patchValue(false);
 		if (this.formGroup?.value.enable_multi_factor_authentication_through_email) {
-			const options = [
-				...this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
-					if (
-						!this.multiFactorAuthenticationExcludedUsers.options?.some(
-							option => option.key === user.user._id,
-						)
-					) {
-						this.multiFactorAuthenticationExcludedUsers.options?.push({
-							id: -1,
-							key: user?.user?._id,
-							value: user?.user?.email,
-						});
-					}
-					return user?.user?._id;
-				}),
-			];
+			const options = this.setMultiFactorAuthenticationExcludedUsers();
 			this.ref.detectChanges();
 			this.formGroup.patchValue({ multi_factor_authentication_excluded_users: options });
 		}
@@ -1594,5 +1563,18 @@ export class SettingsFormComponent implements OnInit {
 
 	multiFactorAuthenticationUpdated(): void {
 		this.formGroup.controls?.[this.multiFactorAuthenticationEmail?.key]?.patchValue(false);
+	}
+
+	setMultiFactorAuthenticationExcludedUsers(): string[] {
+		return this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+			if (!this.multiFactorAuthenticationExcludedUsers.options?.some(option => option.key === user.user._id)) {
+				this.multiFactorAuthenticationExcludedUsers.options?.push({
+					id: -1,
+					key: user?.user?._id,
+					value: user?.user?.email,
+				});
+			}
+			return user?.user?._id;
+		});
 	}
 }
