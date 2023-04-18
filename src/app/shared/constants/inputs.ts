@@ -21,6 +21,7 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
 	INTERNAL_DATABASE: 'internal_database',
+	EMPLOYER: 'employer',
 };
 export const GRADES = [4, 5, 7, 100];
 // max file upload size in MB
@@ -128,7 +129,10 @@ export enum DROPDOWN_VALUES {
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
-	CONTRACT_TYPES = 'contract_type',
+	CONTRACT_TYPES = 'contractType',
+	COMPANY_SIZE = 'companySize',
+	COMPANY_ClASSIFICATION = 'companyClassification',
+	COMPANY_TYPE = 'companyType',
 }
 
 export const REMINDERS_LIST = [

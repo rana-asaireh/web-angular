@@ -1,3 +1,4 @@
+import { URL_REGEX } from '@shared/constants/general';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 
@@ -128,6 +129,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 							exists: true,
 						},
 						dropdown_values_key: DROPDOWN_VALUES.COMPANY_TYPE,
+						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -148,6 +150,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 							exists: true,
 						},
 						dropdown_values_key: DROPDOWN_VALUES.COMPANY_ClASSIFICATION,
+						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -169,7 +172,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 							exists: true,
 						},
 						dropdown_values_key: DROPDOWN_VALUES.COMPANY_SIZE,
-						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
@@ -210,6 +213,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						options: [],
 						validations: {
 							exists: true,
+							pattern: URL_REGEX,
 							isFloat: false,
 							isEmail: false,
 							min: 1,
@@ -462,8 +466,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						options: [],
 						validations: {
 							exists: true,
-							isFloat: false,
-							isEmail: false,
+							isPassword: true,
 							min: 1,
 						},
 						dependency: [],
@@ -484,8 +487,7 @@ export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] =
 						options: [],
 						validations: {
 							exists: true,
-							isFloat: false,
-							isEmail: false,
+							isPassword: true,
 							min: 1,
 						},
 						dependency: [],
