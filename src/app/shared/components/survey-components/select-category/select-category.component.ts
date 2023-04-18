@@ -72,6 +72,8 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 			// select item if already selected in criteria forms list [update action]
 			if (preselectedCategoriesNames.includes(category.key)) {
 				category.value = true;
+			} else {
+				category.value = false;
 			}
 
 			this.categoryListArrayForm.push(

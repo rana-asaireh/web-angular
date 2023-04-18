@@ -34,7 +34,7 @@
 		{{ 'settings.evaluation_form.free_questions_names_error_msg' | translate }}
 	</div>
 
-	<div class="category-comments">
+	<div class="category-comments" *ngIf="!hideCommentSectionInEvaluationForm">
 		<h5 class="text-headings fs-18 d-flex justify-content-start">
 			{{ 'settings.evaluation_form.comments' | translate }}
 		</h5>

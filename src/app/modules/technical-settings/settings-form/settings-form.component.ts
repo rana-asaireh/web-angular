@@ -696,6 +696,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	HideCommentSectionInEvaluationForm: DynamicInput = {
+		key: 'hide_comment_section_in_evaluation_form',
+		label: 'technical_settings.hide_comment_section_in_evaluation_form',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	enableVisibilityOfContractType: DynamicInput = {
 		key: 'enable_contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
@@ -1065,6 +1077,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
 
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
+			formValue.hide_comment_section_in_evaluation_form = websiteSettings.hide_comment_section_in_evaluation_form;
 			formValue.notify_candidate = websiteSettings.notify_candidate;
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
@@ -1315,6 +1328,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
 				notify_candidate_once_moved: !!this.formGroup.value.notify_candidate_once_moved,
+				hide_comment_section_in_evaluation_form: !!this.formGroup.value.hide_comment_section_in_evaluation_form,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!this.formGroup.value.enable_line_score_evaluation_form
 					: false,

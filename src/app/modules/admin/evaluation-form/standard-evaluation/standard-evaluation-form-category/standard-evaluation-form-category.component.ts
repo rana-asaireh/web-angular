@@ -50,6 +50,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	weightsRestored = false;
 	showFreeQuestionNamesErrorMsg = false;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	hideCommentSectionInEvaluationForm!: boolean;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -67,6 +68,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canSkipQuestion = settings.allow_skip_evaluation_question;
+			this.hideCommentSectionInEvaluationForm = settings.hide_comment_section_in_evaluation_form;
 		});
 	}
 	addCommentsToCategoryForm(): void {
