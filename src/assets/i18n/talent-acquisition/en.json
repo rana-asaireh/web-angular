@@ -1,6 +1,5 @@
 {
     "talent_acquisition": {
-        "user_feeds" : "User feeds",
         "free_questions_name_unique" : "Free questions names should be unique for each category",
         "uploaded_by": "Uploaded by",
         "agency": "Agency",
