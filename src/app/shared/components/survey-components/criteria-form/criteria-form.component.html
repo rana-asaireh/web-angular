@@ -22,7 +22,6 @@
 					[form]="criteriaForms"
 					[fGroupName]="removeSpaces(criteriaFormItem.name)"
 				></hyr-form-input>
-				<!-- <div *ngIf="!hideCommentSectionInEvaluationForm"> -->
 
 				<hyr-button
 					type="button"
@@ -47,7 +46,6 @@
 					[ngbTooltip]="'settings.form_builder.delete_section' | translate"
 					(clicked)="removeSectionClicked.emit(criteriaFormIndex)"
 				></hyr-button>
-				<!-- </div> -->
 			</div>
 		</div>
 	</header>

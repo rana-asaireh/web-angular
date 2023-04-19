@@ -365,8 +365,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		});
 	}
 	removeSection(index: number): void {
-		console.log(this.criteriaFormsList.categories);
-
 		const removeSectionModalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
