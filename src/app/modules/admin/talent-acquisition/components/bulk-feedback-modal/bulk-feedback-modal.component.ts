@@ -14,6 +14,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -39,6 +40,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	showNotifyCandidateInput = true;
+	showPreviousStage = false;
 	nextStage!: Stage;
 	previousStage!: Stage;
 	formGroup: FormGroup = new FormGroup({});
@@ -117,14 +119,13 @@ export class BulkFeedbackModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.getDestinationStages();
-		this.ref.detectChanges();
 		this.selectionCriteriaChanged();
 		this.loadWebsiteSettings();
 	}
 
 	loadWebsiteSettings(): void {
-		this.webSiteSettingsServise.websiteSettingsObservable$.subscribe(settings => {
+		this.webSiteSettingsServise.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.showPreviousStage = settings.allow_move_to_previous_stage;
 			this.initNotifyCandidateInput(!!!settings.notify_candidate);
 			if (settings.matching_score_enabled) {
 				this.filter = {
@@ -140,6 +141,8 @@ export class BulkFeedbackModalComponent implements OnInit {
 				};
 			}
 		});
+		this.getDestinationStages();
+		this.ref.detectChanges();
 	}
 
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
@@ -173,25 +176,29 @@ export class BulkFeedbackModalComponent implements OnInit {
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];
+		const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 		if (
 			!this.isSharedStage() &&
 			(!this.activeStage.actions?.length ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE))
 		) {
 			// add next stage as an option
-			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 			this.nextStage = this.stagesList[currentStageIndex + 1];
-			this.previousStage = this.stagesList?.[currentStageIndex - 1];
 			if (this.nextStage && !this.activeStage?.final_stage) {
 				options.push(this.nextStage);
 			}
 		}
+		this.previousStage = this.stagesList?.[currentStageIndex - 1];
 		// unsuccessful should always be an option
 		const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 		if (unsuccessfulStage && !this.activeStage?.final_stage) {
 			options.push(unsuccessfulStage);
 		}
-		if (!this.previousStage?.fixed_name && this.previousStage.order !== STAGE_ORDER.APPLIED) {
+		if (
+			this.showPreviousStage &&
+			!this.previousStage?.fixed_name &&
+			this.previousStage.order !== STAGE_ORDER.APPLIED
+		) {
 			switch (this.activeStage.order) {
 				case STAGE_ORDER.JUNK:
 					this.previousStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.REVIEWED) as Stage;
