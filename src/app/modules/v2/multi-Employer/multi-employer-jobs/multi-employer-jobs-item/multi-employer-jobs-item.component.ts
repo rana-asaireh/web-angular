@@ -30,7 +30,7 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 			if (new Date(this.jobPostItem.extra_details.expiry_date) > now) {
 				this.daysToclose = getDifferenceInDays(now, new Date(this.jobPostItem.extra_details.expiry_date));
 			} else {
-				this.daysToclose = 0;
+				this.daysToclose = -1;
 			}
 
 			this.stats = this.jobPostItem.stages_clone?.reduce((accStats, item) => {

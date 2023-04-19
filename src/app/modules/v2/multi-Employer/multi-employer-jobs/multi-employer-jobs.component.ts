@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer..service';
-import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
@@ -19,7 +18,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./multi-employer-jobs.component.scss'],
 })
 export class MultiEmployerJobsComponent implements OnInit {
-	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	employerJobsSchema = employerJobsSchema;
@@ -27,6 +25,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 	jobPostList: any = {};
 	postCount = 0;
 	currentUserLanguage = '';
+	stats: { count: string; label: string }[] = [];
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -40,9 +39,9 @@ export class MultiEmployerJobsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.getJobPostData();
 		this.getJobsList();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobsList();
@@ -72,6 +71,24 @@ export class MultiEmployerJobsComponent implements OnInit {
 					this.paginationService.pagination.pageSize,
 				);
 			});
+	}
+
+	getJobPostData(): void {
+		this.multiEmployerService.getJobPostData({}).subscribe(data => {
+			this.stats = [
+				{ count: data.multi_employer_module_total_number_of_jobs, label: 'multi_employer.total_number_jobs' },
+				{
+					count: data.multi_employer_module_total_number_of_published_jobs,
+					label: 'multi_employer.total_number_published_jobs',
+				},
+				{
+					count: data.multi_employer_module_total_number_of_pending_jobs,
+					label: 'multi_employer.total_number_pending_approval_jobs',
+				},
+				{ count: data.job_analysis.total.expired_count, label: 'multi_employer.total_number_expired_jobs' },
+				{ count: data.total_job_applications, label: 'multi_employer.total_number_applications' },
+			];
+		});
 	}
 
 	takeAction({ employerId, action }: { employerId: string; action: string }): void {

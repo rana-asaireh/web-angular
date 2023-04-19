@@ -17,7 +17,7 @@
 				<div class="mr-2 font-weight-bold text-dark">{{ 'multi_employer.days_to_close' | translate }}:</div>
 				<div class="d-flex">
 					<span *ngIf="daysToclose > 0">{{ daysToclose }}</span>
-					<span *ngIf="daysToclose === 0" class="text-danger font-weight-bold">{{
+					<span *ngIf="daysToclose <= 0" class="text-danger font-weight-bold">{{
 						'multi_employer.expired' | translate
 					}}</span>
 				</div>
@@ -26,6 +26,7 @@
 		<hyr-button
 			[label]="label"
 			type="button"
+			[disabled]="daysToclose <= 0"
 			(clicked)="takeAction.emit({ employerId: jobPostItem?._id, action })"
 			[classes]="buttonType"
 		>

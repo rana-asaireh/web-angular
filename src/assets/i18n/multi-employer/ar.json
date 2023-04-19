@@ -6,7 +6,7 @@
 		"revoke_ability_to_publish":"Revoke Ability To Publish",
 		"activate_employer":"تنشيط صاحب العمل",
 		"total_number_jobs":"العدد الكلي للوظائف",
-	    "total_number_approval_jobs":"العدد الكلي للوظائف الموافق عليها",
+	    "total_number_published_jobs":"العدد الكلي للوظائف المنشورة",
 		"total_number_pending_approval_jobs":"العدد الكلي للوظائف بانتظار الموافقة عليها",
 		"total_number_active_jobs":"العدد الكلي للوظائف الفعالة",
 		"total_number_expired_jobs":"العدد الكلي للوظائف المنتهية",
