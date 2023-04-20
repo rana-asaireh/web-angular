@@ -9,7 +9,7 @@
 				{{ 'job_seeker.no_shared_offers' | translate }}
 			</span>
 		</div>
-		<div *ngIf="activeOffer.shared_with_candidate">
+		<div *ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()">
 			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
 			<div class="mt-4">
 				<div class="d-flex flex-row p-3 mt-3 bg-body">
@@ -32,6 +32,21 @@
 						</div>
 					</div>
 				</div>
+			</div>
+		</div>
+		<div
+			class="d-flex align-items-center alert alert-info mt-2"
+			role="alert"
+			*ngIf="
+				activeOffer.shared_with_candidate &&
+				!checkIfCanSeeOffer() &&
+				this.currentStage?.candidate_signature_required &&
+				this.activeOffer?.approved_by_jobseeker?.approved === 1
+			"
+		>
+			<span class="material-icons text-success fs-14" aria-hidden="true"> check_circle </span>
+			<div class="px-2">
+				{{ 'job_seeker.offer_signed_on_site' | translate }}
 			</div>
 		</div>
 		<div class="w-100 mt-4 pt-4">

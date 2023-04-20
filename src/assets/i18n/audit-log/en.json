@@ -1,6 +1,7 @@
 {
     "audit_log": {
         "audit_log": "Audit log",
+        "audit_log_settings": "Audit Log",
         "date_and_time": "Date & Time",
         "user_type": "User type",
         "user_name": "User name",

@@ -52,6 +52,7 @@ export interface AssessmentSubmission {
 	number_of_questions: number;
 	answers?: AssessmentSubmissionAnswer[];
 	total_score?: number;
+	active?: boolean;
 }
 
 export interface SubmissionResponse {

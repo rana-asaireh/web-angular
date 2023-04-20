@@ -711,4 +711,29 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
 		});
 	}
+
+	moveCandidateToNextStage(result: {
+		applicantDataId: string;
+		nextStageId: string;
+		notifyCandidate: boolean;
+		htmlProfile?: string;
+	}): void {
+		this.talentAcquisitionService
+			.moveToStage(
+				result.applicantDataId,
+				result.nextStageId,
+				result.notifyCandidate,
+				result.htmlProfile !== '' ? result.htmlProfile : '',
+			)
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.candidateMovedToNextStage.emit();
+			});
+	}
 }

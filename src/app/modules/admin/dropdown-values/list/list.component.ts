@@ -408,7 +408,6 @@ export class ListComponent implements OnInit, OnChanges {
 			if (typeof this.newItemIndex === 'undefined') {
 				this.newItemIndex = list.length;
 			}
-			console.log(item);
 			// handled ordering with it's special cases
 			this.objectToSave = {
 				...item,

@@ -37,7 +37,12 @@
 							<hyr-button
 								(click)="onEditCountry(country)"
 								classes="btn-edit p-1 mr-1 primary-border text-primary"
-								*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
+								*ngIf="
+									country[type + '_enabled'] &&
+									canUpdateCountry &&
+									!isUniversity &&
+									!country?.is_other
+								"
 								icon=" create"
 							>
 							</hyr-button>
@@ -107,7 +112,11 @@
 					<div>{{ city[type] }}</div>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
 						<hyr-button
-							*ngIf="city[type + '_enabled'] && (isUniversity ? canUpdateUniversity : canUpdateCity)"
+							*ngIf="
+								city[type + '_enabled'] &&
+								(isUniversity ? canUpdateUniversity : canUpdateCity) &&
+								!city?.is_other
+							"
 							(clicked)="onEditCity(city)"
 							classes="btn-edit p-1 mr-1 primary-border text-primary"
 							icon="create"

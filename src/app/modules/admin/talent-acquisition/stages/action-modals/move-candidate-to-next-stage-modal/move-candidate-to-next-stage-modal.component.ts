@@ -3,8 +3,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Applicant } from '@shared/models/applicant';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
@@ -12,7 +10,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
 import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -30,7 +27,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Output() candidateMovedToNextStage = new EventEmitter<any>();
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
-	isLoading = false;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
 	cuurentLanguage = '';
@@ -40,8 +36,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
-		private toastService: ToastService,
-		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
 		private alertTemplatesService: AlertTemplatesService,
 		private downloadProfileService: DownloadProfileService,
@@ -122,32 +116,17 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				});
 			}
 		}
-		this.isLoading = true;
-		this.talentAcquisitionService
-			.moveToStage(
-				this.applicantData._id,
-				this.nextStage._id,
-				!!this.formGroup.value.notify_candidate,
-				htmlProfile !== '' ? htmlProfile : '',
-			)
-			.subscribe(
-				() => {
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.closeModal.emit();
-					this.modal.close(true);
-					this.candidateMovedToNextStage.emit();
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+		const result = {
+			applicantDataId: this.applicantData._id,
+			nextStageId: this.nextStage._id,
+			notifyCandidate: !!this.formGroup.value.notify_candidate,
+			htmlProfile,
+		};
+		this.modal.close(result);
+		this.candidateMovedToNextStage.emit(result);
+		this.closeModal.emit();
 	}
+
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
 		this.notifyCandidate = {
 			key: 'notify_candidate',

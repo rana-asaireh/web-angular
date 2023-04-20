@@ -10,7 +10,13 @@
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.title">
 		<label for="jobName" class="form-label text-headings">{{ 'man_power_plan.job_name' | translate }}</label>
-		<input disabled type="text" class="form-control" id="jobName" [value]="jobPost.basic_details.title" />
+		<input
+			disabled
+			type="text"
+			class="form-control"
+			id="jobName"
+			[value]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.org_structure.name">
 		<label for="jobOrgStructureName" class="form-label text-headings">{{
