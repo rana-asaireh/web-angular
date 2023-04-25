@@ -1388,7 +1388,9 @@ export class SettingsFormComponent implements OnInit {
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
-				this.websiteSettingsService.getWebsiteSettings().subscribe();
+				this.websiteSettingsService.getWebsiteSettings().subscribe((data: WebsiteSettings) => {
+					this.websiteSettings = data;
+				});
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
