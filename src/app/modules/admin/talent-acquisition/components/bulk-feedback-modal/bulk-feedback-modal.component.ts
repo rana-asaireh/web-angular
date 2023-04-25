@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -20,7 +20,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './bulk-feedback-modal.component.html',
 	styleUrls: ['./bulk-feedback-modal.component.scss'],
 })
-export class BulkFeedbackModalComponent implements OnInit {
+export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
 		_id: '',
@@ -119,8 +119,11 @@ export class BulkFeedbackModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.selectionCriteriaChanged();
 		this.loadWebsiteSettings();
+	}
+
+	ngAfterViewInit(): void {
+		this.selectionCriteriaChanged();
 	}
 
 	loadWebsiteSettings(): void {
