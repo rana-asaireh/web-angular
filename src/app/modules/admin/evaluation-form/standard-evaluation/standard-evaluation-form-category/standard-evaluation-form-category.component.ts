@@ -18,6 +18,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	@Input() category!: Category;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() showComment!: boolean;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() formValue: any;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
@@ -227,5 +228,18 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
+	}
+
+	showComments(): boolean {
+		if (this.isPreview && this.showComment) {
+			return true;
+		}
+		if (this.isPreview && this.showComment === false) {
+			return false;
+		}
+		if (this.hideCommentSectionInEvaluationForm) {
+			return false;
+		}
+		return true;
 	}
 }

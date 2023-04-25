@@ -9,4 +9,5 @@ export interface Evaluation {
 	submitted: boolean;
 	created_at: Date;
 	updated_at: Date;
+	show_comment: boolean;
 }

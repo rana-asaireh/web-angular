@@ -36,6 +36,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() showTitle = false;
+	@Input() showComment!: boolean;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
 	@Input() evaluationFormName = '';
