@@ -397,12 +397,18 @@ export class AuthService {
 	 */
 	resetMultiFactorAuthentication(restPasswordData: { userId: string | null; token: string | null }): Observable<any> {
 		if (restPasswordData.userId && restPasswordData.token) {
-			return this.http.put(
-				apiPaths.auth.resetMultiFactorAuthentication
-					.replace('{id}', restPasswordData.userId)
-					.replace('{token}', restPasswordData.token),
-				this.httpOptions,
-			);
+			return this.http
+				.put(
+					apiPaths.auth.resetMultiFactorAuthentication
+						.replace('{id}', restPasswordData.userId)
+						.replace('{token}', restPasswordData.token),
+					this.httpOptions,
+				)
+				.pipe(
+					map((data: any) => {
+						return data;
+					}),
+				);
 		} else {
 			return throwError(new Error('userId and token is not valid'));
 		}
@@ -465,16 +471,10 @@ export class AuthService {
 	 */
 	resendMultiFactorAuthentication(data: { user_id: string }): Observable<any> {
 		if (data.user_id) {
-			return this.http
-				.get(
-					apiPaths.auth.resendMultiFactorAuthenticationEmailCode.replace('{user_id}', data.user_id),
-					this.httpOptions,
-				)
-				.pipe(
-					map((result: any) => {
-						return result;
-					}),
-				);
+			return this.http.get(
+				apiPaths.auth.resendMultiFactorAuthenticationEmailCode.replace('{user_id}', data.user_id),
+				this.httpOptions,
+			);
 		} else {
 			return throwError(new Error('userId and token is not valid'));
 		}
