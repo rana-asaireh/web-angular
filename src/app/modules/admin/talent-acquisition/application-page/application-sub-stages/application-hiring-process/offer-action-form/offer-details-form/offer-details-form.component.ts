@@ -979,30 +979,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	formatYears(yearsOfExperience: number): string {
-		let translationKey = 'years';
-		if (this.LANGUAGE === LANGUAGE.AR.toUpperCase()) {
-			translationKey =
-				yearsOfExperience === 1 || yearsOfExperience > 10
-					? 'year'
-					: yearsOfExperience === 2
-					? 'two_years'
-					: 'years';
-			return (
-				(yearsOfExperience > 2 ? yearsOfExperience : '') +
-				' ' +
-				this.translateService.instant('settings.offer_settings.' + translationKey)
-			);
-		}
-		translationKey = yearsOfExperience === 1 ? 'year' : 'years';
-
-		return (
-			this.application?.jobseeker?.years_of_experience +
-			' ' +
-			this.translateService.instant('settings.offer_settings.' + translationKey)
-		);
-	}
-
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
@@ -1018,7 +994,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Candidate_Total_Experience}',
 				value: this.application?.jobseeker?.years_of_experience
-					? this.formatYears(this.application?.jobseeker?.years_of_experience)
+					? this.translateFieldService.singularOrPluralFormat({
+							to: this.application?.jobseeker?.years_of_experience,
+							word: 'job_seeker.year',
+							words: 'job_seeker.years',
+					  })
 					: '',
 			},
 			{

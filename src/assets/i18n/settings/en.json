@@ -934,9 +934,6 @@
         "organization_settings": "Organization Settings"
     },
     "offer_settings": {
-        "year"  : "Year",
-        "years" : "Years",
-        "two_years" : "2 Years",
         "only_ar" : " فقط لا غير",
         "only_en" : " only and nothing else",
         "monthly_en": "Monthly",
