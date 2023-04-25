@@ -148,9 +148,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				observable = this.universitiesService.geUniversitiesList(
 					{
 						page: this.citiesPagination.page,
-						name: this.citySearchQuery.name.includes('%')
-							? encodeURIComponent(encodeURIComponent(encodeURIComponent(this.citySearchQuery.name)))
-							: encodeURIComponent(this.citySearchQuery.name),
+						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
 					},
 					this.selectedCountry?._id,

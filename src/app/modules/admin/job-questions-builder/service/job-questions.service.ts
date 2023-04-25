@@ -20,15 +20,11 @@ export class JobQuestionsService {
 		page: number = 1,
 		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
 	): Observable<JobQuestions> {
-		return this.http
-			.get(
-				`${apiPaths.admin.jobQuestions.getAll}?status=${searchQuery.filter}&name=${searchQuery.query}&page=${page}`,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+		return this.http.get(`${apiPaths.admin.jobQuestions.getAll}?page=${page}`, { params: searchQuery }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**

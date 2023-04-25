@@ -30,9 +30,8 @@ export class UniversitiesService {
 			.get<UniversitiesList>(
 				`${apiPaths.admin.dropdownValues.universities.list
 					.replace('{country_id}', countryId)
-					.replace('{type}', type)}&page=${options?.page || '1'}
-				${options.name ? '&name=' + options.name : ''}
-				${options.status ? '&status=' + options.status : ''}`,
+					.replace('{type}', type)}`,
+				{ params: options as any },
 			)
 			.pipe(
 				map((data: any) => {

@@ -46,11 +46,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = {
-				query: queryParams?.query
-					? queryParams?.query.includes('%')
-						? encodeURIComponent(encodeURIComponent(encodeURIComponent(queryParams?.query)))
-						: encodeURIComponent(queryParams?.query)
-					: '',
+				query: queryParams?.query ? queryParams?.query : '',
 				filter: this.selectedFilter,
 			};
 

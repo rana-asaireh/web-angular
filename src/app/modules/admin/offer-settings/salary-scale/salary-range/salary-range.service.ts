@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/salary-scale';
 import { SalaryRange, SalaryScaleLevel, SalaryRangeUnit } from '@shared/models/salary-scale.model';
@@ -133,8 +133,10 @@ export class SalaryRangeService {
 	}
 
 	getSalaryRanges(options: FilterOptions): Observable<any> {
-		return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}?page=${options?.page || '1'}
-		${options.name ? '&unit_name=' + options.name : ''}${options.rangeFrom ? '&range_from=' + options.rangeFrom : ''}
-		${options.rangeTo ? '&range_to=' + options.rangeTo : ''}`);
+		return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}`, { params: options as any }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }
