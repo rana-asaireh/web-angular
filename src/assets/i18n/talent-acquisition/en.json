@@ -59,6 +59,8 @@
         "shared_surveys": "Shared surveys",
         "select_routing_doc": "Select Routing Doc",
         "routing_doc": "Routing Doc",
+        "routing_doc_file" : "There is no active routing doc file",
+        "no_offer_file" : "There is no active offer file",
         "candidates": "Candidates",
         "time_slots": "Time slots",
         "bulk_interview": "Bulk interview",

@@ -76,12 +76,20 @@ export class SharedOfferActionItemComponent implements OnInit {
 			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
 			delete approveData.reason;
 		}
-		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(() => {
-			this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
-			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
-				classname: 'bg-success text-light',
-			});
-		});
+		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(
+			() => {
+				this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+			},
+			_ => {
+				this.sharedOffers.isLoading = false;
+			},
+		);
 	}
 
 	openRejectModal(offerId: string): void {
@@ -94,6 +102,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 		modalReference.result.then(
 			(result: { comment: string }) => {
 				if (result) {
+					this.sharedOffers.isLoading = true;
 					this.rejectOffer(offerId, result.comment);
 				}
 			},
@@ -112,6 +121,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 				modal.result.then(
 					result => {
 						if (result) {
+							this.sharedOffers.isLoading = true;
 							this.acceptOffer(offerId, result);
 						}
 					},
@@ -127,15 +137,20 @@ export class SharedOfferActionItemComponent implements OnInit {
 				reason,
 				offerId,
 			})
-			.subscribe(() => {
-				this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-			});
+			.subscribe(
+				() => {
+					this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+				},
+				_ => {
+					this.sharedOffers.isLoading = false;
+				},
+			);
 	}
 
 	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {

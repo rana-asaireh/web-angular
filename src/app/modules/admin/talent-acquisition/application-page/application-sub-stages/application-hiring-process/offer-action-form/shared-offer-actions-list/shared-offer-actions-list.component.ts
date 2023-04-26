@@ -128,10 +128,12 @@ export class SharedOfferActionsListComponent implements OnInit {
 				if (offer._id === offerId) {
 					offer.count = offers?.count || 0;
 					offer.data = offers?.data || [];
+					offer.isLoading = false;
 				}
 			});
 			if (offers) {
 				$event.offer.data = offers?.data;
+				$event.offer.isLoading = false;
 			}
 		});
 	}
