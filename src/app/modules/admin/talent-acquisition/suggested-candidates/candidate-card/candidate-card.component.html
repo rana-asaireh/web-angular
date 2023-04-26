@@ -19,12 +19,13 @@
 				class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row align-items-md-center no-gutters"
 			>
 				<div class="mb-2 mb-md-0 mr-md-3 h-100">
-					<div
-						*ngIf="!profileImageError && profileImage"
-						(error)="profileImageError = true"
-						class="profile-image h-100"
-					>
-						<img class="w-100 h-100 rounded" [src]="profileImage" alt="applicant-photo" />
+					<div *ngIf="!profileImageError && profileImage" class="profile-image h-100">
+						<img
+							class="w-100 h-100 rounded"
+							(error)="profileImageError = true"
+							[src]="profileImage"
+							alt="applicant-photo"
+						/>
 					</div>
 					<div
 						*ngIf="profileImageError || !profileImage"
@@ -34,17 +35,17 @@
 					</div>
 				</div>
 				<div>
-					<div class="text-capitalize">
-						<span class="text-headings font-weight-bold">{{ profile | fullName }}</span>
+					<div class="text-capitalize font-weight-bold">
+						<span class="text-headings">{{ profile | fullName }}</span>
 						<a (click)="viewProfile()">
-							<span class="text-underlined text-primary fs-14 cursor-pointer">
+							<span class="text-dark cursor-pointer">
 								{{ 'talent_acquisition.view_profile' | translate }}
 							</span>
 						</a>
 					</div>
-					<div class="text-capitalize my-1 fs-15">
-						<span class="text-color"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
-						<span class="text-color">{{ profile.job_seeker_sequential_id }}</span>
+					<div class="text-capitalize my-1 fs-15 font-weight-bold">
+						<span class="text-dark"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
+						<span class="text-dark">{{ profile.job_seeker_sequential_id }}</span>
 					</div>
 					<div
 						class="my-3 d-flex flex-column text-capitalize"
@@ -55,7 +56,7 @@
 						"
 					>
 						<span *ngIf="currentExperience?.job" class="text-color">{{ currentExperience?.job }}</span>
-						<span *ngIf="currentExperience?.company" class="text-color font-weight-bold mt-1">{{
+						<span *ngIf="currentExperience?.company" class="text-color mt-1">{{
 							currentExperience?.company
 						}}</span>
 						<span *ngIf="profile.current_city_of_residence?.job_seeker" class="text-color mt-1"
@@ -70,9 +71,7 @@
 						class="mb-2 rounded-pill border border-success fit-width-content px-2 py-1"
 					>
 						<span class="text-color fs-14">{{ 'job_seeker.last_seen' | translate }} </span>
-						<span class="text-success fs-14">{{
-							profile?.last_login_date | localizedDate: 'd MMM, y'
-						}}</span>
+						<span class="text-dsrk fs-14">{{ profile?.last_login_date | localizedDate: 'd MMM, y' }}</span>
 					</div>
 
 					<hyr-user-tag [profile]="profile"></hyr-user-tag>
