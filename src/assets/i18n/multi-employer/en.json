@@ -17,7 +17,7 @@
 		"total_number_registered_companies":"Total NO. Registered Companies",
 		"total_number_active_companies":"Total NO. Active Companies",
 		"total_number_inactive_companies":"Total NO. Inactive Companies",
-		"copmany_name_details":"copmany Name Details",
+		"copmany_name_details":"Copmany Name Details",
 		 "number_vacancies":" NO. Of Vacancies",
 		 "number_applications":" NO. Of Applications",
 		 "number_reviewed":" NO. Of Reviewed",
@@ -28,11 +28,13 @@
 		 "days_to_close":"Days To Close",
 		 "created_on":"Created On",
 		 "companies":"Companies",
-		"jobs":"jobs",
+		"jobs":"Jobs",
 		"upload_company_profile_pic":"Upload Company Profile Pic",
 		"upload_cover_profile_pic":"Upload Cover Profile Pic",
 		"activate":"Activate",
 		"deactivate":"Deactivate",
-		"expired":"Expired"
+		"expired":"Expired",
+		"activated":"activated",
+		"inactivated":"inactivated"
 	}
 }

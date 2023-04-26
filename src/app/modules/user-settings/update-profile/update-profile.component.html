@@ -1,0 +1,21 @@
+<div class="d-flex flex-wrap no-gutters">
+	<hyr-registration-form-section-form
+		[registrationSection]="section"
+		[formSections]="formSections"
+		[sectionIndex]="0"
+		[registrationFormStep]="registrationFormStep"
+		[profileData]="profileData"
+		[sectionsFormArray]="sectionsFormArray"
+		[websiteSettings]="websiteSettings"
+		(uploadStarted)="uploadStarted()"
+		(uploadEnded)="uploadEnded()"
+	></hyr-registration-form-section-form>
+</div>
+
+<hyr-button
+	[disabled]="isLoading"
+	(clicked)="onUpdate()"
+	classes="btn-primary text-capitalize rounded px-4 my-1"
+	label="others.update"
+>
+</hyr-button>

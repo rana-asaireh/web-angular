@@ -1,6 +1,7 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
+import { Employer } from './employer.model';
 
 export interface User {
 	roles: Role[];
@@ -39,7 +40,7 @@ export interface User {
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
-	employer_info?: any;
+	employer_info?: Employer;
 	is_site_manager: boolean;
 }
 export interface UsersList {

@@ -106,7 +106,9 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
+				hasPermission: websiteSettings?.multi_employer_enabled
+					? false
+					: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
 				section: 'candidate-search',

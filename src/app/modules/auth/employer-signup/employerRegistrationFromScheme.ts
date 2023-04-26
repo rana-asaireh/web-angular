@@ -2,7 +2,7 @@ import { URL_REGEX } from '@shared/constants/general';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 
-export const employerRegistrationFromStepsScheme: RegistrationFormStep | any[] = [
+export const employerRegistrationFromStepsScheme: RegistrationFormStep[] | any[] = [
 	{
 		order: 1,
 		steps_count: 3,

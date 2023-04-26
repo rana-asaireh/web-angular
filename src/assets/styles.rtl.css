@@ -9345,6 +9345,7 @@ button.bg-gold:focus {
 
 .border-right {
 	border-left: 1px solid #f1f1f1 !important;
+	border-right: none !important;
 }
 
 .border-bottom {

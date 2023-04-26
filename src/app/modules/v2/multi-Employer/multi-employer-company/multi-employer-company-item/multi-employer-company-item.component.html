@@ -1,28 +1,33 @@
 <div class="mb-2 bg-white p-3 rounded-lg">
 	<div class="d-flex justify-content-between border-bottom pb-3 mb-3 no-gutters">
-		<div class="col-6 border-right mr-2">
+		<div class="col-6 border-right">
 			<div>
 				<div class="font-weight-bold text-dark">
 					{{ 'multi_employer.copmany_name_details' | translate }}
 				</div>
-				<div class="mr-2">{{ employerData?.full_name }}. {{ city }}, {{ country }}</div>
+				<div>{{ employerData?.full_name }}. {{ city }}, {{ country }}</div>
 			</div>
 			<div class="my-1">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.created_on' | translate }}</div>
-				<div class="mr-2">
+				<div>
 					{{ employerData?.employer_info?.employer_company?.establishment_date | localizedDate: 'd MMMM, y' }}
 				</div>
 			</div>
 			<div>
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.contact_person' | translate }}</div>
-				<div class="mr-2">{{ employerData?.full_name }}</div>
-				<div class="mr-2">{{ employerData?.email }}</div>
-				<div class="mr-2">{{ employerData?.phone_number }}</div>
+				<div>{{ employerData?.full_name }}</div>
+				<div>{{ employerData?.email }}</div>
+				<div>{{ employerData?.phone_number }}</div>
 			</div>
 		</div>
-		<div class="col-6">
+		<div class="col-6 px-2">
 			<div class="font-weight-bold text-dark">{{ 'multi_employer.status' | translate }}</div>
-			<div>{{ employerData?.employer_info?.activated ? 'activated' : 'inactivated' }}</div>
+			<div>
+				{{
+					(employerData?.employer_info?.activated ? 'multi_employer.activated' : 'multi_employer.inactivated')
+						| translate
+				}}
+			</div>
 		</div>
 	</div>
 

@@ -4,13 +4,10 @@ import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { employerRegistrationFromStepsScheme } from './employerRegistrationFromScheme';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { COMPOSITE } from '@shared/constants/general';
-import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
 
 @Component({
 	selector: 'hyr-employer-signup',
@@ -54,7 +51,7 @@ export class EmployerSignupComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.websiteSettings = settings;
 		});
 	}
@@ -73,44 +70,19 @@ export class EmployerSignupComponent implements OnInit {
 	submit(): void {
 		this.isSubmitDisabled = true;
 		this.sectionsFormArray.markAllAsTouched();
-		const formValues = this.registrationStepFormGroup.getRawValue();
-		const stepData = {};
-		formValues.sections.forEach((section: RegistrationFormSection) => {
-			section.fields.forEach((field: DynamicInput) => {
-				if (field.type === COMPOSITE) {
-					field[field.key].forEach((subField: any) => {
-						if (subField) {
-							Object.keys(subField).forEach((subFieldKey: string) => {
-								if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
-									stepData[subFieldKey] = yearMonthDay(subField[subFieldKey][subFieldKey]);
-								} else {
-									stepData[subFieldKey] = subField[subFieldKey][subFieldKey];
-								}
-							});
-						}
-					});
-				}
-				if (field.type === INPUT_BUILDER_TYPES.DATE) {
-					stepData[field.key] = yearMonthDay(field[field.key]);
-				} else {
-					stepData[field.key] = field[field.key];
-				}
-			});
-		});
-
 		this.filledData = {
 			...this.filledData,
-			...stepData,
+			...formatStepSectionsFormToApiData({ registrationStepFormGroup: this.registrationStepFormGroup }),
 		};
 		this.profileData = {
 			...this.profileData,
 			...this.filledData,
+			mother_company_location: null,
 		};
-
 		this.authService
 			.signupEmployer({
 				step: this.activeStepNumber + 1,
-				...this.filledData,
+				...this.profileData,
 			})
 			.subscribe(
 				() => {

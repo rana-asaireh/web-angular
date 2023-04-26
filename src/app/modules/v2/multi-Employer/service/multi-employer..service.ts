@@ -23,6 +23,28 @@ export class MultiEmployerService {
 	}
 
 	/**
+	 * update Employer
+	 * @return Observable
+	 */
+	updateEmployer({
+		employerId,
+		step = 3,
+		profileData,
+	}: {
+		employerId: string;
+		profileData: any;
+		step?: number;
+	}): Observable<any> {
+		return this.http
+			.put(apiPaths.multiEmployer.company.update.replace('{id}', employerId), { step, ...profileData })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
 	 * employer Action
 	 * @return Observable
 	 */
