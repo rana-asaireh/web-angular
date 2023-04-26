@@ -1111,6 +1111,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
 			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
+			formValue.microsoft_client_secret = websiteSettings.microsoft_settings?.required_fields?.client_secret;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
@@ -1385,6 +1386,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
+				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
