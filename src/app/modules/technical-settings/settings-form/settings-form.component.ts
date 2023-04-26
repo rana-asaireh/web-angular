@@ -356,6 +356,32 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	multiFactorAuthenticationEmail: DynamicInput = {
+		key: 'enable_multi_factor_authentication_through_email',
+		label: 'technical_settings.enable_multi_factor_authentication_through_email',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	multiFactorAuthenticationExcludedUsers = new Dropdown({
+		key: 'multi_factor_authentication_excluded_users',
+		label: 'technical_settings.multi_factor_authentication_through_email_excluded_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+		options: [],
+	});
+
 	limitedSessions: DynamicInput = {
 		key: 'limited_sessions',
 		label: 'technical_settings.limited_sessions',
@@ -894,6 +920,7 @@ export class SettingsFormComponent implements OnInit {
 			this.passwordLifeTimeExceptedUsers,
 			this.sessionsLimitationExceptedUsers,
 			this.phoneDefaultCountry,
+			this.multiFactorAuthenticationExcludedUsers,
 		]);
 
 		combineLatest([
@@ -943,6 +970,10 @@ export class SettingsFormComponent implements OnInit {
 					'email',
 				);
 				this.sessionsLimitationExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
+				this.multiFactorAuthenticationExcludedUsers.options = populateDropDownItems(
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
@@ -1002,6 +1033,7 @@ export class SettingsFormComponent implements OnInit {
 					return user?.user?._id;
 				}),
 			];
+			formValue.multi_factor_authentication_excluded_users = this.setMultiFactorAuthenticationExcludedUsers();
 			formValue.phone_default_country = websiteSettings?.phone_default_country?._id;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
@@ -1038,6 +1070,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.enable_multi_factor_authentication_through_email =
+				websiteSettings.enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
 			formValue.password_life_time_enabled = websiteSettings.password_life_time_enabled;
 			this.isPasswordLifeTimeEnabled = websiteSettings.password_life_time_enabled;
@@ -1194,6 +1228,10 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
+			case this.multiFactorAuthenticationExcludedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
 			default:
 				break;
 		}
@@ -1293,6 +1331,8 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				show_nominee_section: this.formGroup.value.show_nominee_section,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
+				enable_multi_factor_authentication_through_email: this.formGroup.value
+					.enable_multi_factor_authentication_through_email,
 				limited_sessions: this.formGroup.value.limited_sessions,
 				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
 				social_media: this.socialMediaFormGroupValue,
@@ -1330,6 +1370,8 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
+				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
+					.multi_factor_authentication_excluded_users,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
@@ -1346,7 +1388,9 @@ export class SettingsFormComponent implements OnInit {
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
-				this.websiteSettingsService.getWebsiteSettings().subscribe();
+				this.websiteSettingsService.getWebsiteSettings().subscribe((data: WebsiteSettings) => {
+					this.websiteSettings = data;
+				});
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -1508,5 +1552,31 @@ export class SettingsFormComponent implements OnInit {
 
 	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
 		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
+	}
+
+	multiFactorAuthenticationEmailUpdated(): void {
+		this.formGroup.controls?.[this.multiFactorAuthentication?.key]?.patchValue(false);
+		if (this.formGroup?.value.enable_multi_factor_authentication_through_email) {
+			const options = this.setMultiFactorAuthenticationExcludedUsers();
+			this.ref.detectChanges();
+			this.formGroup.patchValue({ multi_factor_authentication_excluded_users: options });
+		}
+	}
+
+	multiFactorAuthenticationUpdated(): void {
+		this.formGroup.controls?.[this.multiFactorAuthenticationEmail?.key]?.patchValue(false);
+	}
+
+	setMultiFactorAuthenticationExcludedUsers(): string[] {
+		return this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+			if (!this.multiFactorAuthenticationExcludedUsers.options?.some(option => option.key === user.user._id)) {
+				this.multiFactorAuthenticationExcludedUsers.options?.push({
+					id: -1,
+					key: user?.user?._id,
+					value: user?.user?.email,
+				});
+			}
+			return user?.user?._id;
+		});
 	}
 }

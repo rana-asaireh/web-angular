@@ -364,7 +364,24 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="multiFactorAuthentication"
+					(checkboxUpdated)="multiFactorAuthenticationUpdated()"
 				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="multiFactorAuthenticationEmail"
+					(checkboxUpdated)="multiFactorAuthenticationEmailUpdated()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-form-input
+					class="w-75"
+					*ngIf="this.formGroup?.value.enable_multi_factor_authentication_through_email"
+					[input]="multiFactorAuthenticationExcludedUsers"
+					[form]="formGroup"
+					(dropDownSearch)="dropdownSearched($event, multiFactorAuthenticationExcludedUsers)"
+				></hyr-form-input>
 			</div>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
