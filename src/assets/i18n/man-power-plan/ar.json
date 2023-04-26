@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "move_back_header" : "الرجوع إلى المرحلة السابفة",
+        "move_back_body"  : "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",
         "planned" : "منشأ",
         "suggested" : "مقترح",
         "suggest_job" : "اقترح وظيفة",

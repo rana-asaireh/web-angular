@@ -6,7 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
@@ -15,6 +15,8 @@ import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { MODAL_TYPES } from '@shared/components/modal/modal.component';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -235,8 +237,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
-				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
 				modalReference.componentInstance.stage = unsuccessfulStage?.name;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
@@ -244,6 +247,18 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 					},
 					() => {},
 				);
+			} else if (this.previousStage._id === this.formGroup.value.stage) {
+				modalReference = this.modalService.open(ModalComponent);
+				modalReference.componentInstance.header = this.translateService.instant(
+					'man_power_plan.move_back_header',
+				);
+				modalReference.componentInstance.body = this.translateService.instant('man_power_plan.move_back_body', {
+					stage: this.previousStage.translations?.[this.language]?.name || this.previousStage.name,
+				});
+				modalReference.componentInstance.type = MODAL_TYPES.CONFIRMATION;
+				modalReference.result.then(() => {
+					this.submitForm();
+				});
 			} else {
 				this.submitForm();
 			}
