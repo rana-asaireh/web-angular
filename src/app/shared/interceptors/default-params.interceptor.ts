@@ -27,7 +27,6 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 					: clonedHttpParams.append(key, encodeURIComponent(value));
 			});
 		});
-		console.log(params);
 
 		const codec = new HttpUrlEncodingCodec();
 		const urlObject = new URL(codec.encodeValue(request.urlWithParams));
