@@ -49,7 +49,7 @@
 		<hyr-list-card
 			class="w-100 p-1 d-block"
 			*ngFor="let role of roles.docs; index as i"
-			[label]="role.fixed ? ('settings.roles.' + role.name | translate) : role.name"
+			[label]="role.name"
 			[id]="role._id"
 			(delete)="onDelete(role)"
 			(edit)="onEdit(role._id)"
