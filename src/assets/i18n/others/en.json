@@ -141,6 +141,7 @@
         "waiting": "Waiting",
         "pending": "Pending",
         "proceed_anyway": "Proceed Anyway",
-        "alert": "Alert"
+        "alert": "Alert",
+        "verify":"Verify"
     }
 }

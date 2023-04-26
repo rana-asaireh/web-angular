@@ -46,8 +46,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	categoryScore = 0;
 	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 	categoryFreeQuestions: Criterion[] = [];
-	// yes_or_no_questions and weighted_questions
-	categoryNonFreeQuestions: Criterion[] = [];
 	weightedQuestionsWeightSum = 0;
 	weightsRestored = false;
 	showFreeQuestionNamesErrorMsg = false;
@@ -203,8 +201,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			criterion.question_number = index;
 			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
 				this.categoryFreeQuestions.push(criterion);
-			} else {
-				this.categoryNonFreeQuestions.push(criterion);
 			}
 		});
 	}
