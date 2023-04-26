@@ -482,6 +482,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.application,
 					response.actions[0].input_definition.answer,
 					this.currentStage,
+					response.hospital,
 				)
 				.subscribe((document: DynamicDocument) => {
 					const updateChecklistItemPayload = {
@@ -492,6 +493,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						file: '',
 						input_definition: response.actions[0].input_definition,
 						document_content: document.content,
+						hospital: response.hospital,
 					};
 					this.checklistActionService
 						.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
