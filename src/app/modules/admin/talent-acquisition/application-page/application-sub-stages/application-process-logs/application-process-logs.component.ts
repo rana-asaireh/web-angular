@@ -107,7 +107,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					if (word === 'talent_acquisition.uploaded_document') {
 						isUploadedDoc = true;
 					}
-					if (comment.team_feeds && comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS) {
+					if (comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS) {
 						return this.translateService.instant('talent_acquisition.team_feeds') + ' : ' + word;
 					}
 					return this.translateService.instant(word);
