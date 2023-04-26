@@ -101,11 +101,7 @@
 
 					<ng-template #elseBlock>
 						<div *ngIf="comment.comment" class="font-italic opacity-4">
-							<span
-								*ngIf="
-									comment.team_feeds &&
-									comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS
-								"
+							<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS"
 								>{{ 'talent_acquisition.team_feeds' | translate }} :
 							</span>
 
