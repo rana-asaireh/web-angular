@@ -79,6 +79,7 @@ export interface WebsiteSettings {
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
 	notify_candidate_once_moved: boolean;
+	hide_comment_section_in_evaluation_form: boolean;
 	enable_contract_type: boolean;
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;
