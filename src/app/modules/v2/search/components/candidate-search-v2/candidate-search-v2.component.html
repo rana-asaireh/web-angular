@@ -1,6 +1,7 @@
 <div
 	*ngIf="
-		currentUserService.isEmployer() && !currentUserService.getUserData().user.employer_info?.ability_to_create_taqs
+		currentUserService.isEmployer() &&
+		!currentUserService.getUserData().user.employer_info?.ability_to_search_job_seekers
 	"
 	role="alert"
 	class="alert alert-warning"
@@ -11,7 +12,8 @@
 <hyr-candidates-list-v2
 	*ngIf="
 		!currentUserService.isEmployer() ||
-		(currentUserService.isEmployer() && currentUserService.getUserData().user.employer_info?.ability_to_create_taqs)
+		(currentUserService.isEmployer() &&
+			currentUserService.getUserData().user.employer_info?.ability_to_search_job_seekers)
 	"
 	searchTitle="candidate_search.all_candidates"
 	[candidates]="candidates"

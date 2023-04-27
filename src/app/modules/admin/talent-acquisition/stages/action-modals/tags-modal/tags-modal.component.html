@@ -9,7 +9,7 @@
 		*ngIf="
 			!currentUserService.isEmployer() ||
 			(currentUserService.isEmployer() &&
-				currentUserService.getUserData().user.employer_info?.ability_to_create_taqs)
+				currentUserService.getUserData().user.employer_info?.ability_to_create_tags)
 		"
 	>
 		<hyr-form-input
@@ -23,7 +23,7 @@
 	<div
 		*ngIf="
 			currentUserService.isEmployer() &&
-			!currentUserService.getUserData().user.employer_info?.ability_to_create_taqs
+			!currentUserService.getUserData().user.employer_info?.ability_to_create_tags
 		"
 		role="alert"
 		class="alert alert-warning"
