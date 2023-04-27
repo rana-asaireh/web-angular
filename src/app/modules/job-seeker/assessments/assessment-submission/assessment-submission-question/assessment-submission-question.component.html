@@ -9,11 +9,11 @@
 				<span class="text-headings">{{ submission.current_question + 1 }}</span> /
 				{{ submission.number_of_questions }}
 			</div>
-			<hyr-question-timer
+			<hyr-text-timer
 				[startTime]="question?.start_at"
 				[interval]="question?.question?.time"
 				(timerEnd)="timerEnded()"
-			></hyr-question-timer>
+			></hyr-text-timer>
 		</div>
 	</div>
 </div>

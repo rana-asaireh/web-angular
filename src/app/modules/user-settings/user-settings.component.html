@@ -5,7 +5,11 @@
 	<li ngbNavItem domId="/user-settings/change-profile-picture" *ngIf="!currentUserService.isEmployer()">
 		<a ngbNavLink routerLink="change-profile-picture">{{ 'user_settings.change_profile_picture' | translate }}</a>
 	</li>
-	<li ngbNavItem domId="/user-settings/change-security-settings">
+	<li
+		ngbNavItem
+		domId="/user-settings/change-security-settings"
+		*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
+	>
 		<a ngbNavLink routerLink="change-security-settings">{{ 'technical_settings.security_settings' | translate }}</a>
 	</li>
 	<li

@@ -452,4 +452,34 @@ export class AuthService {
 		data.user = userData;
 		return data;
 	}
+
+	/**
+	 * verifies mfa code that is sent in email.
+	 * @return Observable
+	 */
+	verifyMFAEmailCode(verifyData: { id: string; code: string }): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.verifyMultiFactorAuthenticationThroughEmailCode,
+			{
+				id: verifyData.id,
+				code: verifyData.code,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * Resend MFA code for user through email.
+	 * @return Observable
+	 */
+	resendMultiFactorAuthentication(data: { user_id: string }): Observable<any> {
+		if (data.user_id) {
+			return this.http.get(
+				apiPaths.auth.resendMultiFactorAuthenticationEmailCode.replace('{user_id}', data.user_id),
+				this.httpOptions,
+			);
+		} else {
+			return throwError(new Error('userId and token is not valid'));
+		}
+	}
 }
