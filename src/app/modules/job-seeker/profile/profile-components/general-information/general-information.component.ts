@@ -98,6 +98,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 	getProfileImage(): void {
 		if (this.fields?.profile_picture) {
+			this.currentUserService.setProfilePicture(this.fields.profile_picture);
 			this.filesService.getFile(this.fields?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
