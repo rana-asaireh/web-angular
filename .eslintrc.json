@@ -10,7 +10,11 @@
 				"createDefaultProgram": true,
 				"ecmaVersion": 2020
 			},
-			"extends": ["plugin:@angular-eslint/template/process-inline-templates"],
+			"extends": [
+				"plugin:@angular-eslint/ng-cli-compat",
+				"plugin:@angular-eslint/ng-cli-compat--formatting-add-on",
+				"plugin:@angular-eslint/template/process-inline-templates"
+			],
 			"plugins": [],
 			"rules": {
 				"@angular-eslint/component-selector": [
