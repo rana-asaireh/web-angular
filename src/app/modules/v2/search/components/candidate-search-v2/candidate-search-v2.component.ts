@@ -10,6 +10,7 @@ import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schem
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-candidate-search-v2',
@@ -36,6 +37,7 @@ export class CandidateSearchV2Component implements OnInit {
 		private filtersV2Service: FiltersV2Service,
 		public route: ActivatedRoute,
 		private router: Router,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {

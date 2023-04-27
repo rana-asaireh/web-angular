@@ -3,7 +3,7 @@ import { Item } from './dropdown-values.model';
 import { PaginatedResponse } from './paginated.model';
 
 export interface Employer extends Admin {
-	employer_info?: Employer;
+	employer_info: Employer;
 }
 
 export interface EmployerList extends PaginatedResponse {
@@ -18,8 +18,10 @@ export interface Employer {
 	last_name: string;
 	email: string;
 	phone_number: string;
-	publish_job_without_approvement: false;
+	publish_job_without_approval: false;
 	activated: true;
+	ability_to_create_tags: boolean;
+	ability_to_search_job_seekers: boolean;
 	_id: string;
 	employer_company: {
 		_id: string;

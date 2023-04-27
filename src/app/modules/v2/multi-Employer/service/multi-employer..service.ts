@@ -28,7 +28,7 @@ export class MultiEmployerService {
 	 */
 	updateEmployer({
 		employerId,
-		step = 3,
+		step = 2,
 		profileData,
 	}: {
 		employerId: string;
@@ -38,7 +38,7 @@ export class MultiEmployerService {
 		return this.http
 			.put(apiPaths.multiEmployer.company.update.replace('{id}', employerId), { step, ...profileData })
 			.pipe(
-				map((data: any) => {
+				map(data => {
 					return data;
 				}),
 			);

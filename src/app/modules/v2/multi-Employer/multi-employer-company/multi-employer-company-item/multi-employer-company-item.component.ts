@@ -30,7 +30,7 @@ export class MultiEmployerCompanyItemComponent implements OnInit {
 						disabled: false,
 				  }
 				: { key: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER, buttonType: 'btn-primary', disabled: false },
-			this.employerData?.employer_info?.publish_job_without_approvement
+			this.employerData?.employer_info?.publish_job_without_approval
 				? {
 						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_PUBLISH,
 						buttonType: 'btn-outline-primary',
@@ -41,7 +41,32 @@ export class MultiEmployerCompanyItemComponent implements OnInit {
 						buttonType: 'btn-primary',
 						disabled: !this.employerData?.employer_info?.activated,
 				  },
+
+			this.employerData?.employer_info?.ability_to_create_tags
+				? {
+						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_CREATE_TAGS,
+						buttonType: 'btn-outline-primary',
+						disabled: false,
+				  }
+				: {
+						key: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_CREATE_TAGS,
+						buttonType: 'btn-primary',
+						disabled: !this.employerData?.employer_info?.activated,
+				  },
+
+			this.employerData?.employer_info?.ability_to_search_job_seekers
+				? {
+						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS,
+						buttonType: 'btn-outline-primary',
+						disabled: false,
+				  }
+				: {
+						key: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_SEARCH_JOB_SEEKERS,
+						buttonType: 'btn-primary',
+						disabled: !this.employerData?.employer_info?.activated,
+				  },
 		];
+
 		this.city =
 			this.employerData?.employer_info?.employer_company?.city?.translations[this.currentUserLanguage]
 				?.job_post || this.employerData?.employer_info?.employer_company?.city?.job_post;

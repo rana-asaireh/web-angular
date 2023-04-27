@@ -4,6 +4,10 @@
 		"deactivate_employer":"Deactivate Employer",
 		"grant_ability_to_publish":"Grant Ability To Publish",
 		"revoke_ability_to_publish":"Revoke Ability To Publish",
+		"grant_ability_to_create_tags":"Grant Ability To Create Taqs",
+	    "revoke_ability_to_create_tags":"Revoke Ability To Create Taqs",
+	    "grant_ability_to_search_job_seekers":"Grant Ability To Search Jobeekers",
+        "revoke_ability_to_search_job_seekers":"revoke Ability To Search Jobseekers",
 		"activate_employer":"Activate Employer",
 		"total_number_jobs":"Total NO. Jobs",
 	    "total_number_published_jobs":"Total NO. Published Jobs",
@@ -13,7 +17,10 @@
 		"total_number_applications":"Total NO. Applications",
          "copmany_name":"Copmany Name",
 		 "contact_person":"Contact Person",
-		 "status":"Status",
+		 "employer_status":"Employer Status",
+		 "search_status":"Search Status",
+		 "tag_status":"Tag Status",
+		 "publish_status":"Publish Status",
 		"total_number_registered_companies":"Total NO. Registered Companies",
 		"total_number_active_companies":"Total NO. Active Companies",
 		"total_number_inactive_companies":"Total NO. Inactive Companies",
@@ -34,7 +41,10 @@
 		"activate":"Activate",
 		"deactivate":"Deactivate",
 		"expired":"Expired",
-		"activated":"activated",
-		"inactivated":"inactivated"
+		"active":"Active",
+		"inactive":"Inactive",
+		"ability_to_create_taqs_msg":"You don't have the access to add tags to candidates, ask your Site Manager to get the permission.",
+		"ability_to_search_job_seekers_msg":"You don't have the access to candidate search, ask your Site Manager to get the permission."
+
 	}
 }

@@ -1,4 +1,18 @@
+<div
+	*ngIf="
+		currentUserService.isEmployer() && !currentUserService.getUserData().user.employer_info?.ability_to_create_taqs
+	"
+	role="alert"
+	class="alert alert-warning"
+>
+	{{ 'multi_employer.ability_to_search_job_seekers_msg' | translate }}
+</div>
+
 <hyr-candidates-list-v2
+	*ngIf="
+		!currentUserService.isEmployer() ||
+		(currentUserService.isEmployer() && currentUserService.getUserData().user.employer_info?.ability_to_create_taqs)
+	"
 	searchTitle="candidate_search.all_candidates"
 	[candidates]="candidates"
 	[searchData]="searchData"

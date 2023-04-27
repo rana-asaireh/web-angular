@@ -20,13 +20,59 @@
 				<div>{{ employerData?.phone_number }}</div>
 			</div>
 		</div>
-		<div class="col-6 px-2">
-			<div class="font-weight-bold text-dark">{{ 'multi_employer.status' | translate }}</div>
+		<div class="col-6 px-3">
 			<div>
-				{{
-					(employerData?.employer_info?.activated ? 'multi_employer.activated' : 'multi_employer.inactivated')
-						| translate
-				}}
+				<div class="font-weight-bold text-dark">{{ 'multi_employer.employer_status' | translate }}</div>
+				<div [ngClass]="[employerData?.employer_info?.activated ? 'text-success' : 'text-danger']">
+					{{
+						(employerData?.employer_info?.activated ? 'multi_employer.active' : 'multi_employer.inactive')
+							| translate
+					}}
+				</div>
+			</div>
+
+			<div>
+				<div class="font-weight-bold text-dark">{{ 'multi_employer.publish_status' | translate }}</div>
+				<div
+					[ngClass]="[
+						employerData?.employer_info?.publish_job_without_approval ? 'text-success' : 'text-danger'
+					]"
+				>
+					{{
+						(employerData?.employer_info?.publish_job_without_approval
+							? 'multi_employer.active'
+							: 'multi_employer.inactive'
+						) | translate
+					}}
+				</div>
+			</div>
+
+			<div class="my-2">
+				<div class="font-weight-bold text-dark">{{ 'multi_employer.search_status' | translate }}</div>
+				<div
+					[ngClass]="[
+						employerData?.employer_info?.ability_to_search_job_seekers ? 'text-success' : 'text-danger'
+					]"
+				>
+					{{
+						(employerData?.employer_info?.ability_to_search_job_seekers
+							? 'multi_employer.active'
+							: 'multi_employer.inactive'
+						) | translate
+					}}
+				</div>
+			</div>
+
+			<div>
+				<div class="font-weight-bold text-dark">{{ 'multi_employer.tag_status' | translate }}</div>
+				<div [ngClass]="[employerData?.employer_info?.ability_to_create_tags ? 'text-success' : 'text-danger']">
+					{{
+						(employerData?.employer_info?.ability_to_create_tags
+							? 'multi_employer.active'
+							: 'multi_employer.inactive'
+						) | translate
+					}}
+				</div>
 			</div>
 		</div>
 	</div>

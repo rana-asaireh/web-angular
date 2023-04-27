@@ -19,7 +19,7 @@ export class EmployerSignupComponent implements OnInit {
 	profileData: Profile | {} = {};
 	registrationFormStep: RegistrationFormStep | undefined;
 	formSections: RegistrationFormSection[] = [];
-	stepsCount = 3;
+	stepsCount = 2;
 	activeStepNumber = 0;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
@@ -86,7 +86,7 @@ export class EmployerSignupComponent implements OnInit {
 			})
 			.subscribe(
 				() => {
-					if (this.activeStepNumber === 2) {
+					if (this.activeStepNumber === 1) {
 						this.isSuccessfullyRegistered = true;
 						return;
 					}

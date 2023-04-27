@@ -2,8 +2,12 @@
     "multi_employer": {
 		"multi_employer":"Multi Employer",
 		"deactivate_employer":"إلغاء تنشيط صاحب العمل",
-		"grant_ability_to_publish":"Grant Ability To Publish",
-		"revoke_ability_to_publish":"Revoke Ability To Publish",
+		"grant_ability_to_publish":"منح القدرة على النشر",
+		"revoke_ability_to_publish":"إلغاء القدرة على النشر",
+		"grant_ability_to_create_tags":"منح القدرة على إنشاء الاشارات",
+	    "revoke_ability_to_create_tags":"إبطال القدرة على إنشاء الاشارات",
+	    "grant_ability_to_search_job_seekers":"منح القدرة على البحث عن الباحثين عن عمل",
+        "revoke_ability_to_search_job_seekers":"إبطال القدرة على البحث عن الباحثين عن عمل",
 		"activate_employer":"تنشيط صاحب العمل",
 		"total_number_jobs":"العدد الكلي للوظائف",
 	    "total_number_published_jobs":"العدد الكلي للوظائف المنشورة",
@@ -13,7 +17,10 @@
 		"total_number_applications":"العدد الكلي للتطبيقات",
 		"copmany_name":"اسم الشركة",
 		"contact_person":"الشخص الذي يمكن الاتصال به",
-		"status":"الحالة",
+		"employer_status":"حالة صاحب العمل",
+		"search_status":"حالة البحث",
+		"tag_status":"حالة العلامة",
+		"publish_status":"حالة النشر",
 		"total_number_registered_companies":"العدد الكلي للشركات المسجلة",
 		"total_number_active_companies":"العدد الكلي للشركات الفعالة",
 		"total_number_inactive_companies":"العدد الكلي للشركات المنتهية",
@@ -34,7 +41,10 @@
 		"activate":"تنشيط",
 		"deactivate":"تعطيل",
 		"expired":"منتهي",
-		"activated":"فعال",
-		"inactivated":"غير فعال"
+		"active":"فعال",
+		"inactive":"غير فعال",
+		"ability_to_create_taqs_msg":"ليس لديك حق الوصول لإضافة اشارات إلى المرشحين ، اطلب من مدير الموقع الخاص بك الحصول على الإذن.",
+		"ability_to_search_job_seekers_msg":"ليس لديك حق الوصول إلى البحث عن المرشح ، اطلب من مدير الموقع الخاص بك الحصول على الإذن."
+
 	}
 }

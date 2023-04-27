@@ -69,6 +69,15 @@ export class UpdateProfileComponent implements OnInit {
 		employerRegistrationFromStepsScheme.forEach((step: RegistrationFormStep | any) => {
 			step.sections.forEach((section: RegistrationFormSection) => {
 				section.fields.forEach((field: DynamicInput) => {
+					if (['password', 'password_confirmation'].includes(field.key)) {
+						return;
+					}
+					if (field.key === 'email') {
+						field.config = {
+							...field.config,
+							isReadOnly: true,
+						};
+					}
 					this.inputs[field.key] = field;
 				});
 			});

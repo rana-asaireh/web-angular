@@ -6,6 +6,7 @@ import { FormGroup } from '@angular/forms';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { Tag } from '@shared/models/tag.model';
 import { JobSeeker } from '@shared/models/applicant';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-candidate-tags-modal',
@@ -13,7 +14,11 @@ import { JobSeeker } from '@shared/models/applicant';
 	styleUrls: ['./tags-modal.component.scss'],
 })
 export class TagsModalComponent implements OnInit {
-	constructor(private inputsGeneratorService: InputsGeneratorService, private tagsService: TagsService) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private tagsService: TagsService,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();

@@ -75,9 +75,14 @@ export class MultiEmployerCompanyComponent implements OnInit {
 
 	takeAction({ employerId, action }: { employerId: string; action: string }): void {
 		this.isLoading = true;
-		this.multiEmployerService.employerAction({ employerId, action }).subscribe(() => {
-			this.getEmployersList();
-		});
+		this.multiEmployerService.employerAction({ employerId, action }).subscribe(
+			() => {
+				this.getEmployersList();
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	reset(event: FormGroup): void {

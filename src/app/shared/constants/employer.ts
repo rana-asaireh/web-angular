@@ -3,4 +3,8 @@ export const EMPLOYER_ACTIONS = {
 	DEACTIVATE_EMPLOYER: 'deactivate_employer',
 	GRANT_ABILITY_TO_PUBLISH: 'grant_ability_to_publish',
 	INVOKE_ABILITY_TO_PUBLISH: 'revoke_ability_to_publish',
+	GRANT_ABILITY_TO_CREATE_TAGS: 'grant_ability_to_create_tags',
+	INVOKE_ABILITY_TO_CREATE_TAGS: 'revoke_ability_to_create_tags',
+	GRANT_ABILITY_TO_SEARCH_JOB_SEEKERS: 'grant_ability_to_search_job_seekers',
+	INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS: 'revoke_ability_to_search_job_seekers',
 };
