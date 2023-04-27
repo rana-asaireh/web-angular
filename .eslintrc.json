@@ -70,26 +70,16 @@
 				"no-irregular-whitespace": "off",
 				"no-trailing-spaces": "off",
 				"quote-props": "off",
-				"react/jsx-curly-spacing": "off",
-				"react/jsx-equals-spacing": "off",
 				"jsdoc/newline-after-description": "off",
 				"arrow-body-style": "off",
 				"no-underscore-dangle": "off",
-				"react/jsx-tag-spacing": [
-					"off",
-					{
-						"afterOpening": "allow",
-						"closingSlash": "allow"
-					}
-				],
-				"react/jsx-wrap-multilines": "off",
 				"space-before-function-paren": "off",
 				"space-in-parens": ["off", "never"],
 				"@typescript-eslint/member-ordering": "off",
 				"@typescript-eslint/ban-types": "off",
 				"prefer-arrow/prefer-arrow-functions": "off",
 				"@typescript-eslint/no-unused-expressions": ["warn", { "allowTernary": true }],
-				"@typescript-eslint/explicit-function-return-type": "error"
+				"@typescript-eslint/explicit-function-return-type": "warn"
 			}
 		},
 		{
