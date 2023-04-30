@@ -15,13 +15,6 @@
 		classes="btn-outline-primary"
 		label="others.no"
 		(clicked)="closeModalFunction()"
-		[disabled]="isLoading"
 	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="others.yes"
-		(clicked)="onSubmit()"
-		[disabled]="isLoading"
-	></hyr-button>
+	<hyr-button type="button" classes="btn-primary" label="others.yes" (clicked)="onSubmit()"></hyr-button>
 </div>

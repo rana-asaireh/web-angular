@@ -47,7 +47,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			max: 255,
 		},
 	};
-	isAcceptOfferButtonDisabled = false;
+	isActionButtonDisabled = false;
 
 	ngOnInit(): void {
 		if (this.jobItem.job_offers) {
@@ -83,28 +83,46 @@ export class MyJobOfferStageComponent implements OnInit {
 					);
 				},
 				_ => {
-					this.isAcceptOfferButtonDisabled = false;
+					this.isActionButtonDisabled = false;
 				},
 			);
 	}
 
+	checkIfCanSeeOffer(): boolean {
+		return !!(
+			this.activeOffer?.approved_by_jobseeker?.approved !== 1 ||
+			!this.currentStage?.candidate_signature_required ||
+			(this.activeOffer.approved_by_jobseeker?.approved === 1 &&
+				(this.activeOffer.approved_by_jobseeker?.pad_signature ||
+					this.activeOffer.approved_by_jobseeker?.signature_image ||
+					this.activeOffer.approved_by_jobseeker?.initial_pad_signature ||
+					this.activeOffer.approved_by_jobseeker?.initial_signature_image))
+		);
+	}
+
 	rejectOffer(reason: any): void {
+		this.isActionButtonDisabled = true;
 		this.applicationDetailService
 			.offerActionForSeeker({
 				status: 0,
 				reason,
 				offerId: this.activeOffer?._id,
 			})
-			.subscribe(() => {
-				this.isOfferActionButtonShown = false;
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			});
+			.subscribe(
+				() => {
+					this.isOfferActionButtonShown = false;
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				},
+				_ => {
+					this.isActionButtonDisabled = false;
+				},
+			);
 	}
 
 	closeModal(): void {
@@ -132,7 +150,7 @@ export class MyJobOfferStageComponent implements OnInit {
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
-				this.isAcceptOfferButtonDisabled = true;
+				this.isActionButtonDisabled = true;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
 				}
@@ -144,7 +162,7 @@ export class MyJobOfferStageComponent implements OnInit {
 						}
 					},
 					() => {
-						this.isAcceptOfferButtonDisabled = false;
+						this.isActionButtonDisabled = false;
 					},
 				);
 			});

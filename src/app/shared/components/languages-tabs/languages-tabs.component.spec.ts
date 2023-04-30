@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { QuestionTimerComponent } from './question-timer.component';
+import { LanguagesTabsComponent } from './languages-tabs.component';
 
-describe('QuestionTimerComponent', () => {
-	let component: QuestionTimerComponent;
-	let fixture: ComponentFixture<QuestionTimerComponent>;
+describe('LanguagesTabsComponent', () => {
+	let component: LanguagesTabsComponent;
+	let fixture: ComponentFixture<LanguagesTabsComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [QuestionTimerComponent],
+			declarations: [LanguagesTabsComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(QuestionTimerComponent);
+		fixture = TestBed.createComponent(LanguagesTabsComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

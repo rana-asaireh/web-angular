@@ -38,7 +38,8 @@ export class LeftNavService {
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW),
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
 			},
 			{
 				section: 'man_power_plane',
@@ -141,7 +142,7 @@ export class LeftNavService {
 				hasPermission: true,
 				children: [
 					{
-						title: 'settings.admin.users.user_roles_title',
+						title: 'settings.admin.users.user_roles',
 						link: '/admin/roles',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 					},
@@ -453,7 +454,7 @@ export class LeftNavService {
 									websiteSettings.show_routing_docs,
 							},
 							{
-								title: 'settings.offer_settings.offer_requisition',
+								title: 'settings.offer_settings.offer_requisition_settings',
 								link: '/admin/offer-settings/offer-requisition',
 								hasPermission: this.currentUserService.hasPermission(
 									ADMIN_ROLES.OFFER_REQUISITION_CREATE,
@@ -517,7 +518,7 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
 					},
 					{
-						title: 'settings.stages_builder.stages_builder',
+						title: 'settings.stages_builder.stages_builder_settings',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
@@ -612,7 +613,7 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
 					},
 					{
-						title: 'audit_log.audit_log',
+						title: 'audit_log.audit_log_settings',
 						link: '/admin/audit-log',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},

@@ -131,6 +131,9 @@
         "rejected": "تم الرفض",
         "accepted": "تم القبول",
         "waiting": "في الانتظار",
-        "pending": "في الانتظار"
+        "pending": "في الانتظار",
+        "proceed_anyway": "المتابعة على أي حال",
+        "alert": "تحذير",
+        "verify":"تحقق"
     }
 }

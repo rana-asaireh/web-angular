@@ -113,7 +113,7 @@
 	<ng-template #moveCandidateToNextStageModal>
 		<hyr-move-candidate-to-next-stage-modal
 			(closeModal)="closeModal()"
-			(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
+			(candidateMovedToNextStage)="moveCandidateToNextStage($event)"
 			[jobDetails]="jobDetails"
 			[applicantData]="applicantData"
 		>
