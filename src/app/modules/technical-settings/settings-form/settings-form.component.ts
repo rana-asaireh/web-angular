@@ -356,6 +356,32 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	multiFactorAuthenticationEmail: DynamicInput = {
+		key: 'enable_multi_factor_authentication_through_email',
+		label: 'technical_settings.enable_multi_factor_authentication_through_email',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	multiFactorAuthenticationExcludedUsers = new Dropdown({
+		key: 'multi_factor_authentication_excluded_users',
+		label: 'technical_settings.multi_factor_authentication_through_email_excluded_users',
+		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+		options: [],
+	});
+
 	limitedSessions: DynamicInput = {
 		key: 'limited_sessions',
 		label: 'technical_settings.limited_sessions',
@@ -696,6 +722,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	HideCommentSectionInEvaluationForm: DynamicInput = {
+		key: 'hide_comment_section_in_evaluation_form',
+		label: 'technical_settings.hide_comment_section_in_evaluation_form',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	enableVisibilityOfContractType: DynamicInput = {
 		key: 'enable_contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
@@ -894,6 +932,7 @@ export class SettingsFormComponent implements OnInit {
 			this.passwordLifeTimeExceptedUsers,
 			this.sessionsLimitationExceptedUsers,
 			this.phoneDefaultCountry,
+			this.multiFactorAuthenticationExcludedUsers,
 		]);
 
 		combineLatest([
@@ -943,6 +982,10 @@ export class SettingsFormComponent implements OnInit {
 					'email',
 				);
 				this.sessionsLimitationExceptedUsers.options = populateDropDownItems(
+					(usersEmailsData as UsersEmailsData).docs,
+					'email',
+				);
+				this.multiFactorAuthenticationExcludedUsers.options = populateDropDownItems(
 					(usersEmailsData as UsersEmailsData).docs,
 					'email',
 				);
@@ -1002,6 +1045,7 @@ export class SettingsFormComponent implements OnInit {
 					return user?.user?._id;
 				}),
 			];
+			formValue.multi_factor_authentication_excluded_users = this.setMultiFactorAuthenticationExcludedUsers();
 			formValue.phone_default_country = websiteSettings?.phone_default_country?._id;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
@@ -1038,6 +1082,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.enable_multi_factor_authentication_through_email =
+				websiteSettings.enable_multi_factor_authentication_through_email;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
 			formValue.password_life_time_enabled = websiteSettings.password_life_time_enabled;
 			this.isPasswordLifeTimeEnabled = websiteSettings.password_life_time_enabled;
@@ -1065,6 +1111,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
 
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
+			formValue.hide_comment_section_in_evaluation_form = websiteSettings.hide_comment_section_in_evaluation_form;
 			formValue.notify_candidate = websiteSettings.notify_candidate;
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
 			formValue.comment_on_request_job = websiteSettings.comment_on_request_job;
@@ -1077,6 +1124,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
 			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
+			formValue.microsoft_client_secret = websiteSettings.microsoft_settings?.required_fields?.client_secret;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
@@ -1194,6 +1242,10 @@ export class SettingsFormComponent implements OnInit {
 				loadData = this.loadUsersEmails(event.data.term);
 				optionValueKey = 'email';
 				break;
+			case this.multiFactorAuthenticationExcludedUsers.key:
+				loadData = this.loadUsersEmails(event.data.term);
+				optionValueKey = 'email';
+				break;
 			default:
 				break;
 		}
@@ -1293,6 +1345,8 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				show_nominee_section: this.formGroup.value.show_nominee_section,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
+				enable_multi_factor_authentication_through_email: this.formGroup.value
+					.enable_multi_factor_authentication_through_email,
 				limited_sessions: this.formGroup.value.limited_sessions,
 				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
 				social_media: this.socialMediaFormGroupValue,
@@ -1315,6 +1369,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
 				notify_candidate_once_moved: !!this.formGroup.value.notify_candidate_once_moved,
+				hide_comment_section_in_evaluation_form: !!this.formGroup.value.hide_comment_section_in_evaluation_form,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!this.formGroup.value.enable_line_score_evaluation_form
 					: false,
@@ -1330,6 +1385,8 @@ export class SettingsFormComponent implements OnInit {
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
 				session_excluded_users: this.formGroup.value.session_excluded_users,
+				multi_factor_authentication_excluded_users: this.formGroup.getRawValue()
+					.multi_factor_authentication_excluded_users,
 				...(!!this.formGroup.value.national_id_length && {
 					national_id_length: this.formGroup.value.national_id_length,
 				}),
@@ -1343,10 +1400,13 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
+				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
-				this.websiteSettingsService.getWebsiteSettings().subscribe();
+				this.websiteSettingsService.getWebsiteSettings().subscribe((data: WebsiteSettings) => {
+					this.websiteSettings = data;
+				});
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -1508,5 +1568,31 @@ export class SettingsFormComponent implements OnInit {
 
 	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
 		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
+	}
+
+	multiFactorAuthenticationEmailUpdated(): void {
+		this.formGroup.controls?.[this.multiFactorAuthentication?.key]?.patchValue(false);
+		if (this.formGroup?.value.enable_multi_factor_authentication_through_email) {
+			const options = this.setMultiFactorAuthenticationExcludedUsers();
+			this.ref.detectChanges();
+			this.formGroup.patchValue({ multi_factor_authentication_excluded_users: options });
+		}
+	}
+
+	multiFactorAuthenticationUpdated(): void {
+		this.formGroup.controls?.[this.multiFactorAuthenticationEmail?.key]?.patchValue(false);
+	}
+
+	setMultiFactorAuthenticationExcludedUsers(): string[] {
+		return this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+			if (!this.multiFactorAuthenticationExcludedUsers.options?.some(option => option.key === user.user._id)) {
+				this.multiFactorAuthenticationExcludedUsers.options?.push({
+					id: -1,
+					key: user?.user?._id,
+					value: user?.user?.email,
+				});
+			}
+			return user?.user?._id;
+		});
 	}
 }

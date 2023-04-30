@@ -18,7 +18,8 @@ export function yearMonthDay(dateObject: any): string {
 export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
 	const minutes = timeObject.minute < 10 ? `0${timeObject.minute}` : timeObject.minute;
 	const seconds = timeObject.second < 10 ? `0${timeObject.second}` : timeObject.second;
-	return `${timeObject.hour}:${minutes}:${seconds}`;
+	const hours = timeObject.hour < 10 ? `0${timeObject.hour}` : timeObject.hour;
+	return `${hours}:${minutes}:${seconds}`;
 }
 
 export function generateDateObject(dateObject: any, local = false): any {

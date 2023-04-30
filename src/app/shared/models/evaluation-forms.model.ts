@@ -62,6 +62,7 @@ export interface EvaluationFormGetModel {
 	evaluation_marking_criteria: EvaluationMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
 	interviewer_information: InterviewerInformation;
+	show_comment: boolean;
 }
 
 export interface EvaluationFormSubmitModel {
