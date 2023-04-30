@@ -44,6 +44,7 @@ export class EvaluationResultsService {
 		modal.componentInstance.disableForm = disableForm;
 		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
 		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.showComment = evaluationResult.evaluation_form.show_comment;
 		modal.componentInstance.candidateName = `${application.jobseeker.first_name} ${application.jobseeker.last_name}`;
 		modal.componentInstance.layoutVariables = {
 			position: application.job_post.basic_details.title,

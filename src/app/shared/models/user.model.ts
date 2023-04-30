@@ -96,3 +96,16 @@ export interface MicrosoftUserAuthentication {
 	refresh_token: string;
 	at: Date;
 }
+
+export interface UserSchedule {
+	interviewers: string[];
+	interview_times: string[];
+	timezone: string;
+	duration: number;
+}
+
+export interface UserScheduleStatus {
+	interviewer: string;
+	time: string;
+	status: number;
+}
