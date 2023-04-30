@@ -231,6 +231,9 @@ export class JobSubmitComponent implements OnInit {
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
 			const formData = this.form.getRawValue();
+			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
+				formData.internalHiring = 'both';
+			}
 			this.generateTranslations();
 
 			if (extraData?.comment) {
