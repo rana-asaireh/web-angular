@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "move_back_header" : "الرجوع إلى المرحلة السابفة",
+        "move_back_body"  : "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",
         "planned" : "منشأ",
         "suggested" : "مقترح",
         "suggest_job" : "اقترح وظيفة",
@@ -32,6 +34,7 @@
         "job_question_groups": "مجموعات أسئلة الوظيفة",
         "job_templates": "قوالب الوظائف",
         "man_power_plan": "خطة الطاقة البشرية",
+        "previous_stage" : "المرحلة السابقة",
         "external_shares": "المشاركة الخارجية",
         "budgeted_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "published_jobs": "الوظائف المنشورة",

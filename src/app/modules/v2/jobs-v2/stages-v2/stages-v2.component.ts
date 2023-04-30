@@ -359,6 +359,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		reason?: string;
 		caused_by?: string;
 		notify_candidate?: boolean;
+		bulk_back_to_stage: boolean;
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -393,6 +394,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			reason: $event.reason,
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
+			bulk_back_to_stage: $event.bulk_back_to_stage,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
