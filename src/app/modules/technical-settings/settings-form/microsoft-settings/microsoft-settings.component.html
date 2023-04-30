@@ -9,13 +9,17 @@
 			(checkboxUpdated)="microsoftEnabledChanged($event.event.control.value)"
 		></hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-4">
+	<div class="col-md-6">
 		<hyr-dynamic-input-painter [inputData]="microsoftApiLink" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-4">
+	<div class="col-md-6">
 		<hyr-dynamic-input-painter [inputData]="microsoftClientId" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
 	</div>
-	<div class="col-md-4">
+	<div class="col-md-6">
 		<hyr-dynamic-input-painter [inputData]="microsoftScope" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-6">
+		<hyr-dynamic-input-painter [inputData]="microsoftClientSecret" [formGroup]="formGroup">
+		</hyr-dynamic-input-painter>
 	</div>
 </div>

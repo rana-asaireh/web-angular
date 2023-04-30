@@ -22,6 +22,7 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() approversList: Approvers[] = [];
 	@Input() isApproversFirst = false;
 	@Input() approversUpdated = false;
+	@Input() isApproversFirstFromActiveOffer = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	users = [];

@@ -22,6 +22,10 @@ export class DictionaryLanguagesService {
 			);
 	}
 
+	getDictionaryDefaultLanguage(): Observable<SystemLanguage> {
+		return this.http.get<SystemLanguage>(apiPaths.dictionaryLanguages.defaultLanguage);
+	}
+
 	createDictionaryLanguage(apiPath: string, body: AddUpdateSystemLanguage): Observable<SystemLanguage> {
 		return this.http.post<SystemLanguage>(apiPath, {
 			...body,

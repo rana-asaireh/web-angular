@@ -16,7 +16,7 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	IS_DEFAULT = 'is_default';
 
-	langauageName: DynamicInput = {
+	languageName: DynamicInput = {
 		key: 'name',
 		label: 'technical_settings.language_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -25,7 +25,7 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		},
 		answer: [],
 	};
-	langauageNativeName: DynamicInput = {
+	languageNativeName: DynamicInput = {
 		key: 'native_name',
 		label: 'technical_settings.language_native_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -34,7 +34,7 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		},
 		answer: [],
 	};
-	langauageAbbreviation: DynamicInput = {
+	languageAbbreviation: DynamicInput = {
 		key: 'abbreviation',
 		label: 'technical_settings.language_abbreviation',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -43,7 +43,7 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		},
 		answer: [],
 	};
-	langauageDirection: DynamicInput = {
+	languageDirection: DynamicInput = {
 		key: 'right_to_left',
 		label: 'technical_settings.language_direction',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -96,12 +96,12 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 			abbreviation: this.language?.abbreviation,
 			is_default: this.language?.is_default + '',
 		};
-		this.langauageAbbreviation.config = { ...this.langauageAbbreviation?.config, isReadOnly: true };
+		this.languageAbbreviation.config = { ...this.languageAbbreviation?.config, isReadOnly: true };
 		this.formGroup.patchValue(initialLanguageValues);
-		this.langauageName.answer = [this.language?.name];
-		this.langauageNativeName.answer = [this.language?.native_name];
-		this.langauageAbbreviation.answer = [this.language?.abbreviation];
-		this.langauageDirection.answer = [this.language?.right_to_left + ''];
+		this.languageName.answer = [this.language?.name];
+		this.languageNativeName.answer = [this.language?.native_name];
+		this.languageAbbreviation.answer = [this.language?.abbreviation];
+		this.languageDirection.answer = [this.language?.right_to_left + ''];
 		if (this.language?.is_default) {
 			this.isDefaultLanguage.answer = [this.IS_DEFAULT];
 		}

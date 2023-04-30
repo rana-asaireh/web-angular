@@ -60,6 +60,7 @@ export class ListComponent implements OnInit, OnChanges {
 	canDelete = false;
 	languages: any[] = [];
 	isAgeGroup = false;
+	language = '';
 
 	constructor(
 		private listService: ListService,
@@ -83,6 +84,7 @@ export class ListComponent implements OnInit, OnChanges {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
