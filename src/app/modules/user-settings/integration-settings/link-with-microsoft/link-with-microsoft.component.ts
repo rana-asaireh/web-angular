@@ -2,11 +2,10 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { User } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { MicrosoftService } from 'src/app/modules/admin/users/services/microsoft.service';
-import { MicrosoftTokenResponse, MICROSOFT_ACTIONS } from '@shared/models/microsoft.model';
+import { MICROSOFT_ACTIONS } from '@shared/models/microsoft.model';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -35,38 +34,26 @@ export class LinkWithMicrosoftComponent implements OnInit {
 				this.loading = true;
 				// Login successful
 				const code = params.get('code');
-				this.microsoftService.generateAccessToken(code || '', this.websiteSettings).subscribe(
-					(tokenResponse: MicrosoftTokenResponse) => {
-						this.usersService
-							.updateMicrosoftAuthentication(MICROSOFT_ACTIONS.LOGIN, tokenResponse)
-							.subscribe(
-								() => {
-									this.loading = false;
-									this.userUpdated.emit();
-									this.router.navigate([], {
-										queryParams: {},
-									});
-									this.toastService.show(
-										this.translateService.instant('user_settings.account_connected_successfully'),
-										{
-											classname: 'bg-success text-light',
-										},
-									);
-								},
-								() => {
-									this.loading = false;
+				this.usersService
+					.updateMicrosoftAuthentication(MICROSOFT_ACTIONS.LOGIN, { code: code || '' })
+					.subscribe(
+						() => {
+							this.loading = false;
+							this.userUpdated.emit();
+							this.router.navigate([], {
+								queryParams: {},
+							});
+							this.toastService.show(
+								this.translateService.instant('user_settings.account_connected_successfully'),
+								{
+									classname: 'bg-success text-light',
 								},
 							);
-					},
-					(error: HttpErrorResponse) => {
-						this.loading = false;
-						if (error?.error?.error_description) {
-							this.toastService.show(error.error.error_description, {
-								classname: 'bg-danger text-light',
-							});
-						}
-					},
-				);
+						},
+						() => {
+							this.loading = false;
+						},
+					);
 			} else if (params.get('error')) {
 				// Login Failed
 				const error =
