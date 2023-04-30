@@ -31,9 +31,15 @@
 					[evaluationFormDetails]="evaluationFormDetails"
 					[formGroup]="formGroup"
 					[action]="action"
-					*ngFor="let criteriaForm of criteriaFormsList.categories"
+					*ngFor="let criteriaForm of criteriaFormsList.categories; let criteriaFormIndex = index"
 					[criteriaFormItem]="criteriaForm"
 					[evaluationFormScore]="evaluationFormScore"
+					[type]="type"
+					[criteriaFormIndex]="criteriaFormIndex"
+					[criteriaFormLength]="criteriaFormsList.categories.length"
+					(removeSectionClicked)="removeSection($event)"
+					(moveUpSectionClicked)="moveSectionUp($event)"
+					(moveDownSectionClicked)="moveSectionDown($event)"
 				></hyr-criteria-form>
 				<hyr-evaluation-recommendation
 					[formGroup]="formGroup"

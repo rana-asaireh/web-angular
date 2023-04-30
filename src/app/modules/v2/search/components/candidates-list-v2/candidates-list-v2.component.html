@@ -35,9 +35,9 @@
 				<hyr-candidate-card
 					*ngFor="let candidate of candidates?.docs"
 					[profile]="candidate"
-					[currency]="currency"
 					[websiteSettings]="websiteSettings"
 					[isCandidateSearch]="isCandidateSearch"
+					(tagsAdded)="addTags($event, candidate)"
 					(movedToInternalDatabase)="moveToInternal()"
 				></hyr-candidate-card>
 				<div

@@ -1,13 +1,36 @@
-<div class="small-job-card-list-container" [ngClass]="wrapperClasses">
+<div
+	[ngClass]="{
+		'small-job-card-list-container': !isFlatCard,
+		'flat-job-container': isFlatCard,
+		'd-flex flex-wrap': isNotNullable(wrapperClasses)
+	}"
+>
 	<h3 class="w-100 text-center" *ngIf="title">{{ title | translate }}</h3>
-	<div class="d-flex flex-column mb-3" [ngClass]="itemClasses" *ngFor="let jobPost of jobPosts?.docs">
-		<div class="p-3 d-md-flex bg-white">
-			<div class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo">
+	<div
+		class="d-flex flex-column mb-3"
+		[ngClass]="isFlatCard ? 'col-md-6 col-lg-3' : itemClasses"
+		*ngFor="let jobPost of jobPosts?.docs; let index = index"
+	>
+		<div
+			class="p-3 d-md-flex"
+			[ngClass]="{
+				'flex-column': isFlatCard,
+				'bg-light-job-card': isFlatCard && index % 2 === 0,
+				'bg-white': !isFlatCard
+			}"
+		>
+			<div
+				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
+				*ngIf="!isFlatCard"
+			>
 				<hyr-logo [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
 			</div>
-			<div class="text-truncate job-information">
-				<h4 class="text-truncate text-capitalize max-w-90 fs-19 mt-3 text-primary text-left line-h-1-5">
-					{{ jobPost.basic_details.title }}
+			<div class="line m-3" *ngIf="isFlatCard"></div>
+			<div class="text-truncate job-information m-3">
+				<h4
+					class="text-truncate text-capitalize max-w-90 fs-19 mt-3 text-primary text-left line-h-1-5 font-weight-600"
+				>
+					{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost.basic_details.title }}
 				</h4>
 				<div
 					class="text-left text-truncate"
@@ -19,7 +42,7 @@
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
 				<div class="text-left">{{ jobPost?.publishing_date | localizedDate: 'd MMM, y' }}</div>
-				<div class="fs-12 text-left">
+				<div *ngIf="!isFlatCard" class="fs-12 text-left">
 					<hyr-button
 						type="button"
 						classes="btn-link p-0"
@@ -28,9 +51,32 @@
 					></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}
 				</div>
+				<a
+					*ngIf="isFlatCard"
+					[href]="['/jobs/details/' + jobPost._id]"
+					class="mt-3 mt-lg-5 font-weight-600 text-dark d-block"
+					>{{ 'job_seeker.view_and_apply' | translate }}
+					<svg
+						width="10"
+						height="12"
+						class="flip-arabic mx-2"
+						viewBox="0 0 10 12"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M0.214335 7.13276L7.06244 2.91355C7.21582 2.81954 7.41218 2.82854 7.55578 2.93955C8.2064 3.44057 8.78766 3.9486 9.17549 4.37562C9.17549 4.37562 9.50959 4.71764 9.65418 4.93465C9.88766 5.23066 10 5.61768 10 5.9937C10 6.41572 9.87691 6.81474 9.63171 7.13376C9.57602 7.19076 9.36403 7.44177 9.16377 7.64678C7.99539 8.92285 4.94549 11.031 3.34141 11.67C3.10793 11.773 2.48466 11.988 2.16131 12C1.84967 12 1.54879 11.932 1.25962 11.783C0.90403 11.578 0.625612 11.26 0.469307 10.8829C0.368686 10.6209 0.213358 9.83489 0.213358 9.81189C0.112736 9.25086 0.0375146 8.46282 0.00039219 7.54278C-0.00644615 7.37777 0.0765909 7.21776 0.214335 7.13276Z"
+							fill="#333333"
+						></path>
+						<path
+							opacity="0.4"
+							d="M0.672276 4.86028C0.370413 5.04729 -0.00960379 4.80827 0.0050498 4.44926C0.0411953 3.60721 0.103717 2.86518 0.179916 2.31315C0.191639 2.30115 0.346967 1.3221 0.525741 0.991083C0.837374 0.376052 1.44892 3.33786e-05 2.10637 3.33786e-05H2.16108C2.58506 0.011034 3.48674 0.387053 3.48674 0.410054C3.941 0.599063 4.53399 0.919079 5.1719 1.3041C5.45912 1.47811 5.46595 1.90513 5.17874 2.08214L0.672276 4.86028Z"
+							fill="#333333"
+						></path></svg
+				></a>
 			</div>
 		</div>
-		<div class="p-3 bg-body d-flex">
+		<div class="p-3 bg-body d-flex" *ngIf="!isFlatCard">
 			<hyr-button
 				type="button"
 				classes="btn-primary"
@@ -39,4 +85,13 @@
 			></hyr-button>
 		</div>
 	</div>
+</div>
+
+<div *ngIf="showViewAllJobsButton" class="view-all-jobs-container">
+	<a *ngIf="jobPosts?.docs?.length" href="/jobs" class="text-primary view-all-jobs">{{
+		'landing_page.view_all_jobs' | translate
+	}}</a>
+	<span *ngIf="!jobPosts?.docs?.length" class="no-jobs-available">{{
+		'landing_page.no_jobs_available' | translate
+	}}</span>
 </div>

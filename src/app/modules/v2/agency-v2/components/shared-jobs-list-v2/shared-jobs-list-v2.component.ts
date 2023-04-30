@@ -29,7 +29,7 @@ export class SharedJobsListV2Component implements OnInit {
 	USER_TYPES = USER_TYPES;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	agencySharedJobsSchema = agencySharedJobsSchema;
+	agencySharedJobsSchema = [...agencySharedJobsSchema];
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
@@ -53,12 +53,14 @@ export class SharedJobsListV2Component implements OnInit {
 	}
 
 	downloadBulkCvTemplate(): void {
-		this.agencyService.getBulkCvTemplate().subscribe((fileData: { file_key: string }) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
-				fileData.file_key,
-			);
-		});
+		this.agencyService
+			.getBulkCvTemplate(!!this.websiteSettings.apply_new_agency_work_flow)
+			.subscribe((fileData: { file_key: string }) => {
+				downloadFile(
+					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+					fileData.file_key,
+				);
+			});
 	}
 
 	reset(event: FormGroup): void {

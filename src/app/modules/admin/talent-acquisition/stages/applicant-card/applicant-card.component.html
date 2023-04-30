@@ -41,7 +41,7 @@
 			(click)="openApplication()"
 		>
 			<div *ngIf="showJobTitle">
-				{{ jobDetails.basic_details.title }}
+				{{ jobDetails?.translations?.[currentLanguage]?.title || jobDetails?.basic_details?.title }}
 			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
@@ -53,9 +53,7 @@
 		</div>
 		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3" (click)="openApplication()">
 			<div class="d-flex flex-column col-md-5 px-0 px-md-2" *ngIf="applicantData?.jobseeker?.skills?.length">
-				<span class="text-headings fs-16 font-weight-bold text-right">{{
-					'talent_acquisition.skills' | translate
-				}}</span>
+				<span class="text-headings fs-16 font-weight-bold">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of applicantData?.jobseeker?.skills | slice: 0:3" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
@@ -107,8 +105,8 @@
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1 mb-1 mb-md-0"
 				>
 					<h6 class="fs-16 text-headings" *ngIf="applicantData.jobseeker?.expected_monthly_salary">
-						<span *ngIf="applicantData.jobseeker?.expected_monthly_salary"> {{ defaultCurrency }} </span>
 						{{ applicantData.jobseeker?.expected_monthly_salary }}
+						<span *ngIf="applicantData.jobseeker?.expected_monthly_salary"> {{ defaultCurrency }} </span>
 					</h6>
 					<h6 *ngIf="!applicantData.jobseeker?.expected_monthly_salary">-</h6>
 					<span class="fs-14 text-body">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
@@ -147,5 +145,6 @@
 		[isDisabled]="isTagSubmitButtonDisabled"
 		(closeModal)="closeModal()"
 		(submitTags)="concatenateTags($event)"
+		[jobSeekerData]="applicantData.jobseeker"
 	></hyr-candidate-tags-modal>
 </ng-template>

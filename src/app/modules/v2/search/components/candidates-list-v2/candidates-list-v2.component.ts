@@ -1,7 +1,7 @@
 import { FormControl, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
-import { JobSeekers } from '@shared/models/applicant';
+import { JobSeeker, JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -12,6 +12,9 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
@@ -63,7 +66,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		},
 	};
 	searchBarForm: FormGroup = new FormGroup({});
-	currency = '';
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
 	numberOfSelectedCards = LIMIT_10;
@@ -73,6 +75,9 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		private router: Router,
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
+		private tagsService: TagsService,
+		private candidateSearchService: CandidateSearchService,
+		private toastService: ToastService,
 		private route: ActivatedRoute,
 	) {}
 
@@ -83,7 +88,6 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.currency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
@@ -117,5 +121,27 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 		}
 		this.numberOfSelectedCards = selectedNumber;
 		this.filtersV2Service.submitSearch({ key: 'candidatesNumber', value: selectedNumber });
+	}
+
+	addTags(event: { tags: (string | { label: string })[] }, candidate: JobSeeker): void {
+		if (event.tags.length) {
+			event.tags = event.tags.map(tag => {
+				if (typeof tag === 'string') {
+					return { label: tag };
+				}
+				return tag;
+			});
+		}
+		const tags = this.tagsService.concatenateTags(event, candidate);
+		this.submitTags(tags, candidate._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+			});
+			this.searchSubmitted.emit();
+		});
 	}
 }

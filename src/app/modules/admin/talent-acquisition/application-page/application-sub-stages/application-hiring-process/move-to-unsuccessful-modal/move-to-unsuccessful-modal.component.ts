@@ -34,6 +34,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		key: 'caused_by',
 		config: {
 			radioListClasses: 'flex-row',
+			hideTopLabel: false,
 		},
 		validations: {
 			exists: true,

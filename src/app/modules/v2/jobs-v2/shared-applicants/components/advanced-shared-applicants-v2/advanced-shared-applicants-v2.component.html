@@ -10,11 +10,14 @@
 		></hyr-search-schema-builder>
 	</div>
 	<div class="col-lg-9 pt-4" *ngIf="applicantsList">
+		<div class="d-flex justify-content-end mb-1">
+			<hyr-dynamic-input-painter [inputData]="sortInput" (checkboxUpdated)="addSortToUrl($event)">
+			</hyr-dynamic-input-painter>
+		</div>
 		<hyr-applicant-card
 			[actions]="actions"
 			[applicantData]="applicantData"
 			[jobDetails]="applicantData.job_post"
-			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(paginationService.pagination.page)"
 			[openApplicationDetails]="false"
 			[hideTags]="true"

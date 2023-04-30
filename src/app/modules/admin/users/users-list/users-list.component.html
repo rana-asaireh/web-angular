@@ -6,7 +6,6 @@
 		>
 			<hyr-search-bar
 				class="mr-0 mr-sm-1"
-				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
 				[form]="form"
 				[filter]="searchQuery?.status || 'Active'"
@@ -63,32 +62,36 @@
 						<div
 							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
 						>
-							<button
-								[routerLink]="'edit/' + user._id"
-								class="btn btn-edit p-0 primary-border"
+							<hyr-button
 								*ngIf="canEdit && !user.deleted"
+								class="btn-mr"
+								[routerLink]="'edit/' + user._id"
+								classes="btn-sm btn-edit p-0 primary-border"
+								icon="create"
+								font="p-2 fs-16 text-primary"
 							>
-								<span class="p-2 material-icons fs-16 text-primary"> create </span>
-							</button>
-							<button
-								(click)="deleteModal(user, false)"
-								class="btn btn-delete p-0 primary-border"
+							</hyr-button>
+							<hyr-button
 								*ngIf="canDelete && !user.deleted"
+								(clicked)="deleteModal(user, false)"
+								classes="btn-sm btn-delete p-0 primary-border"
+								icon="delete"
+								font="p-2 fs-16 text-danger"
 							>
-								<span class="p-2 material-icons fs-16 text-danger">delete</span>
-							</button>
-							<button
-								(click)="deleteModal(user, true)"
-								class="btn btn-delete p-0 primary-border"
+							</hyr-button>
+							<hyr-button
 								*ngIf="canDelete && user.deleted"
+								(clicked)="deleteModal(user, true)"
+								classes="btn-sm btn-delete p-0 primary-border"
+								icon="restore"
+								font="p-2 fs-16"
 							>
-								<span class="p-2 material-icons fs-16">restore</span>
-							</button>
+							</hyr-button>
 						</div>
 					</div>
 					<div class="row user-roles">
 						<div class="col-12 user-roles-title">
-							{{ 'settings.admin.users.user_roles_title' | translate }}
+							{{ 'settings.admin.users.user_roles' | translate }}
 						</div>
 						<div class="col-12 d-flex align-items-center">
 							<span

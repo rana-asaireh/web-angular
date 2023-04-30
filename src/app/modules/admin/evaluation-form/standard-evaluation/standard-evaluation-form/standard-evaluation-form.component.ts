@@ -36,6 +36,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() showTitle = false;
+	@Input() showComment!: boolean;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
 	@Input() evaluationFormName = '';
@@ -214,10 +215,16 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	submitEvaluationForm(submit: boolean): void {
-		if (submit) {
+		const haveFreeQuestionsUniqueName = this.freeQuestionsNamesValid(this.categories);
+		if (!haveFreeQuestionsUniqueName) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.free_questions_name_unique'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		} else if (submit) {
 			this.form.markAllAsTouched();
 			scrollToFirstInvalidControl();
-			if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
+			if (this.form.valid) {
 				const modalReference = this.modalService.open(ModalComponent);
 				modalReference.componentInstance.header = this.translateService.instant(
 					'talent_acquisition.submit_evaluation_confirmation_header',
@@ -289,6 +296,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 										formValue[category._id]['display_name_' + criterion._id],
 									weight: criterion.weight,
 									not_calculated: formValue[category._id][criterion._id + 'skip'] || false,
+									optional: criterion.optional,
 									value: formValue[category._id][criterion._id],
 									type: criterion.type,
 								};

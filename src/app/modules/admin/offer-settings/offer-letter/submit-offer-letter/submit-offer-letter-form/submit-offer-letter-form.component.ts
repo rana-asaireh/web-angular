@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -11,14 +11,18 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { DOC_EXTENSIONS } from '@shared/constants/inputs';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { SalaryRangeService } from '../../../salary-scale/salary-range/salary-range.service';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
 	templateUrl: './submit-offer-letter-form.component.html',
 	styleUrls: ['./submit-offer-letter-form.component.scss'],
 })
-export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
+export class SubmitOfferLetterFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() levels: SalaryScaleLevel[] = [];
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
@@ -33,6 +37,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		content: '',
 		deleted: false,
 	};
+	levelSchemas: Dropdown<{}>[] = [];
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_offer_letter',
@@ -84,11 +89,13 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		public editorService: EditorService,
+		private salaryRangeService: SalaryRangeService,
 	) {}
 
-	ngOnInit(): void {}
-
 	ngOnChanges(): void {
+		if (this.levels?.length) {
+			this.levelSchemas = this.salaryRangeService.buildForm({ levels: this.levels, formGroup: this.formGroup });
+		}
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
@@ -107,6 +114,17 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 		if (!this.offerLetterItemDetails.is_document) {
 			this.formGroup.get('is_document')?.patchValue(false);
+		}
+		if (this.offerLetterItemDetails?.salary_scale_units && this.levels?.length) {
+			setTimeout(() => {
+				const formData = this.salaryRangeService.generateSalaryScaleUnitsFromData({
+					levels: this.levels,
+					levelSchemas: this.levelSchemas,
+					formGroup: this.formGroup,
+					selectedUnits: this.offerLetterItemDetails.salary_scale_units || [],
+				});
+				this.formGroup.patchValue(formData);
+			});
 		}
 	}
 
@@ -131,7 +149,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			if (this.formGroup?.value?.document) {
 				downloadFile(
 					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.formGroup?.value?.document)),
-					this.formGroup?.value?.document,
 				);
 			}
 			return;
@@ -151,7 +168,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		} else if (this.type?.value) {
 			delete this.formGroup.value.content;
 		}
-		this.formSubmitted.emit(this.formGroup.value);
+		const units = this.levels
+			.map(level => {
+				return this.formGroup.value[this.salaryRangeService.getLevelControlName(level)];
+			})
+			.filter((unit: string) => unit);
+		this.formSubmitted.emit({ ...this.formGroup.value, ...(units.length && { salary_scale_units: units }) });
 	}
 
 	get type(): FormControl {

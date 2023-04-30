@@ -33,7 +33,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
-import { DEBOUNCE_TIME } from '@shared/constants/general';
+import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -41,6 +41,7 @@ import { JOB_CURRENCY } from '@shared/constants/jobs';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
+import { Education } from '@shared/models/education.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -182,6 +183,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		label: '',
 	});
 	calculatedBenefits?: CalculatedBenefits;
+	isThereBenefits = false;
 	withRoutingDoc = false;
 	LANGUAGE = '';
 
@@ -207,6 +209,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				};
 		  }
 		| undefined;
+	salaryScaleUnits: string[] = [];
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -331,18 +334,32 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getOfferLetters(name = ''): void {
-		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
-			const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
-			this.offerLettersList = data.docs;
-			this.offerLettersInput.options = dropDownList;
+		this.applicationDetailService
+			.getOfferLetters({ name, salary_scale_units: this.salaryScaleUnits })
+			.subscribe(data => {
+				const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
+				this.offerLettersList = data.docs;
+				this.offerLettersInput = {
+					...this.offerLettersInput,
+					options: dropDownList,
+					config: {
+						...this.offerLettersInput.config,
+						// if the list that back depending just on the scale units flag and it is one item it will be selected and disabled
+						isReadOnly: dropDownList.length === 1 && !name,
+					},
+				};
 
-			// preselect first offer
-			if (data.docs && data.docs[0]) {
-				this.selectedOfferId = data.docs[0]._id;
-				this.offerLetters.patchValue(data.docs[0]._id);
-				this.offerLetterChanged({ id: this.selectedOfferId });
-			}
-		});
+				// preselect first offer
+				if (data.docs && data.docs[0]) {
+					this.selectedOfferId = data.docs[0]._id;
+					this.offerLetters.patchValue(data.docs[0]._id);
+					this.offerLetterChanged({ id: this.selectedOfferId });
+				} else {
+					this.selectedOfferId = '';
+					this.offerLetters.reset();
+					this.offerLetterChanged({ id: this.selectedOfferId });
+				}
+			});
 	}
 
 	getRoutingDocs(name = ''): void {
@@ -370,6 +387,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				const filterControl = filterQuery.control;
 				const filterControlValidation = filterControl.valid;
 				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
+					this.isGenerateNewOfferDisabled = true;
 					const isSalaryOutOfRange = this.isOutOfRange(
 						filterControl.value,
 						this.salaryScale.from,
@@ -377,14 +395,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					);
 					this.salaryScale.showSalaryOutOfRangeWarning = isSalaryOutOfRange;
 					isSalaryOutOfRange
-						? (this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation)
+						? ((this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation),
+						  (this.isGenerateNewOfferDisabled = isSalaryOutOfRange))
 						: this.calculateBenefits(filterQuery);
-					this.isGenerateNewOfferDisabled = isSalaryOutOfRange;
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
+					} else {
+						this.isGenerateNewOfferDisabled = !filterControlValidation;
 					}
-					this.isGenerateNewOfferDisabled = !filterControlValidation;
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
 			});
@@ -409,6 +428,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService
 			.calculateBenefits(this.applicationId, params)
 			.subscribe((data: CalculatedBenefitsResponse) => {
+				// to reset form on change salary after replacement
+				if (this.isOfferEditModeActive) {
+					this.isOfferEditModeActive = false;
+					this.isGenerateNewOfferDisabled = true;
+					this.isThereBenefits = false;
+					this.offerLetterChanged({ id: this.currentOfferLetter._id });
+					if (this.currentRoutingDoc) {
+						this.routingDocChanged({ id: this.currentRoutingDoc._id });
+					}
+				}
+				// and to make replacement button disabled before benefit modal is open
+				this.isGenerateNewOfferDisabled = !event.control?.valid;
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -446,6 +477,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
 		this.calculatedBenefits = calculatedBenefits;
 		const benefits = calculatedBenefits.benefits;
+		this.isThereBenefits = !!calculatedBenefits?.benefits?.length;
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 		if (!this.noBenefits) {
@@ -813,6 +845,21 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	// reset offer letter and benefits table and show replace button
+	// on change of offer letter or routing doc or offer info after replacement
+	resetOfferOnChangeAfterReplacement(): void {
+		if (this.isOfferEditModeActive) {
+			this.isOfferEditModeActive = false;
+			this.isGenerateNewOfferDisabled = true;
+			this.formGroup.get('salaryToBeOffer')?.setValue('');
+			this.isThereBenefits = false;
+			this.offerLetterChanged({ id: this.currentOfferLetter._id });
+			if (this.currentRoutingDoc) {
+				this.routingDocChanged({ id: this.currentRoutingDoc._id });
+			}
+		}
+	}
+
 	offerLetterChanged($event: any): void {
 		const offer = this.offerLettersList.find((offerLetter: OfferLetter) => {
 			return offerLetter._id === $event.id;
@@ -822,6 +869,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.offerEditorContent =
 				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
 		}
+		this.resetOfferOnChangeAfterReplacement();
 	}
 
 	routingDocChanged($event: any): void {
@@ -836,9 +884,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) ||
 				'';
 		}
+		this.resetOfferOnChangeAfterReplacement();
 	}
 
 	salaryScaleLevelChanged(): void {
+		this.resetOfferOnChangeAfterReplacement();
 		this.resetSalaryScale();
 		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
 			.map((selectedUnit: any) => selectedUnit.name)
@@ -847,8 +897,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.generateSalaryScale();
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		}
+
+		this.salaryScaleUnits = this.formGroup.value.salaryScaleLevels
+			.map((item: { name: string }) => {
+				return item.name;
+			})
+			.filter((item: string | null) => !!item);
+		this.getOfferLetters();
 	}
 
 	generatedCurrencyChanged($event: any): void {
@@ -859,7 +916,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.preferredCurrency = JOB_CURRENCY.SYSTEM_CURRENCY;
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 		}
 	}
 
@@ -911,10 +968,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					downloadFile(
-						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)),
-						response.file,
-					);
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)));
 				});
 		}
 	}
@@ -929,15 +983,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
+			this.isGeneratingNewOfferLabel = true;
 			this.isGenerateNewOfferDisabled = true;
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,
 				document: this.currentOfferLetter?.document,
 				offer_letter: this.formGroup.value.offerLetters,
 				routing_doc: this.formGroup.value.routingDocs,
-				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
-					return item.name;
-				}),
+				salary_scale_units: this.salaryScaleUnits,
 				offer_letter_content: this.offerEditorContent,
 				routing_doc_content: this.routingDocEditorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
@@ -949,7 +1002,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
-			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
+			{
+				name: '${Job_Title}',
+				value: this.jobPost?.translations?.[this.LANGUAGE]?.title || this.jobPost.basic_details.title,
+			},
 			{
 				name: '${Job_Unit}',
 				value: this.getOrgStructureUnit(),
@@ -1162,6 +1218,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Salary_Scale_Units_Rtl}',
 				value: this.generateSalaryScaleUnits('rtl'),
 			},
+			{
+				name: '${Candidate_Highest_Education_Degree}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
+			{
+				name: '${Candidate_Major}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
 		];
 
 		if (offer) {
@@ -1172,6 +1242,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offer;
 		}
 		return '';
+	}
+
+	getHighestEducationInformation(educationInformations: Education[]): Education {
+		let highestEducationalInformation = educationInformations[0];
+		educationInformations.forEach(educationalInformation => {
+			const educationOrder = educationalInformation?.educational_qualification?.order || 0;
+			const highestEducationOrder = highestEducationalInformation?.educational_qualification?.order || 0;
+			if (
+				educationOrder > highestEducationOrder ||
+				(educationOrder === highestEducationOrder &&
+					new Date(educationalInformation.start_date || MIN_DATE) >=
+						new Date(highestEducationalInformation.start_date || MIN_DATE))
+			) {
+				highestEducationalInformation = educationalInformation;
+			}
+		});
+		return highestEducationalInformation;
 	}
 
 	getOrgStructureUnit(): string {

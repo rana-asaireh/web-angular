@@ -8,7 +8,11 @@
 		class="row no-gutters mb-2 primary-radius light-shadow bg-body py-4 px-3 primary-border"
 		*ngFor="let historyItem of this.candidateHistoryList"
 	>
-		<hyr-candidate-history-item class="w-100" [historyItem]="historyItem"></hyr-candidate-history-item>
+		<hyr-candidate-history-item
+			class="w-100"
+			[historyItem]="historyItem"
+			[applicant]="applicant"
+		></hyr-candidate-history-item>
 	</div>
 	<hyr-no-results-found
 		[icon]="{ name: 'history', size: 'fs-40' }"

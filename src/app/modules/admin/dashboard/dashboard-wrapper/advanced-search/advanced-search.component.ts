@@ -12,7 +12,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs, Unit } from '@shared/models/org-structure';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
@@ -100,6 +100,7 @@ export class AdvancedSearchComponent implements OnInit {
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	queryString!: URLSearchParams;
+	showMyJobsPermission = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -118,13 +119,15 @@ export class AdvancedSearchComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
 		this.getCountriesList();
 		if (
 			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
+			this.showMyJobsPermission
 		) {
 			this.loadAdmins();
 			this.getOrgStructureList();
@@ -147,7 +150,8 @@ export class AdvancedSearchComponent implements OnInit {
 			this.byUser.config.isReadOnly =
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
 				!this.currentUserService.isSuperAdmin() &&
-				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL);
+				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) &&
+				!this.showMyJobsPermission;
 		}
 	}
 
@@ -168,7 +172,8 @@ export class AdvancedSearchComponent implements OnInit {
 	loadAdmins($event: any = ''): void {
 		if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
-			!this.currentUserService.isSuperAdmin()
+			!this.currentUserService.isSuperAdmin() &&
+			!this.showMyJobsPermission
 		) {
 			const currentUser = this.currentUserService.getUserData().user;
 			this.formGroup.get('by_user')?.setValue(currentUser._id);
@@ -210,9 +215,9 @@ export class AdvancedSearchComponent implements OnInit {
 	getOrgStructureList(event?: SearchEvent): void {
 		this.orgStructureService
 			.getCurrentUserOrgStructures({ search: event?.data.term || '', showAllOrgs: true })
-			.subscribe((data: OrgStructure[]) => {
-				this.orgStructureList = data;
-				this.orgStructure.options = populateDropDownItems(data);
+			.subscribe((data: OrgStructureDocs) => {
+				this.orgStructureList = data.docs;
+				this.orgStructure.options = populateDropDownItems(data.docs);
 			});
 	}
 

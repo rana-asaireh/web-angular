@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -11,7 +11,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { ElasticResponse } from '@shared/models/elastic.model';
-
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { jobsRequisitionsSchema } from '@v2/search/schemas/jobs-requisitions-schema';
@@ -30,7 +29,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	templateUrl: './jobs-requisitions-v2.component.html',
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
-export class JobsRequisitionsV2Component implements OnInit {
+export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
@@ -57,8 +56,10 @@ export class JobsRequisitionsV2Component implements OnInit {
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	jobsRequestionsSchema = jobsRequisitionsSchema;
+	jobsRequestionsSchema = [...jobsRequisitionsSchema];
 	type = JOBS_TABS.JOB_REQUISITIONS;
+	CURRENT_PAGE = 1;
+	isOrgStructureLastPage = false;
 	queryParams: any;
 
 	constructor(
@@ -129,11 +130,24 @@ export class JobsRequisitionsV2Component implements OnInit {
 		});
 	}
 
-	loadOrganizationStructures(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
-			this.userOrgStructures = data;
-			this.initUserOrgStructuresDropdown();
-		});
+	loadOrganizationStructures(page = 1, keepOldValues = false): void {
+		if (!this.isOrgStructureLastPage) {
+			this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
+				if (keepOldValues) {
+					data.docs.forEach(field => {
+						this.userOrgStructures?.push(field);
+					});
+				} else {
+					this.userOrgStructures = data.docs;
+				}
+				if (data?.hasNextPage) {
+					this.CURRENT_PAGE = data?.nextPage;
+				} else {
+					this.isOrgStructureLastPage = true;
+				}
+				this.initUserOrgStructuresDropdown();
+			});
+		}
 	}
 
 	reset(event: FormGroup): void {
@@ -183,7 +197,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 
 	loadPosts(): void {
 		this.params = {
-			...(isNotNullable(this.selectedOrgStructId) && { org_structures: this.selectedOrgStructId }),
+			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
 			requested: true,
 		};
@@ -217,7 +231,10 @@ export class JobsRequisitionsV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
-				scrollTo();
+				if (this.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
 			});
 	}
 
@@ -231,6 +248,7 @@ export class JobsRequisitionsV2Component implements OnInit {
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	orgStructureChange(event: any): void {
@@ -333,5 +351,9 @@ export class JobsRequisitionsV2Component implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	ngOnDestroy(): void {
+		this.isOrgStructureLastPage = false;
 	}
 }

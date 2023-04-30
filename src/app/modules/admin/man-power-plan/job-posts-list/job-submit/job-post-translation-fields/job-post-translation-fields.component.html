@@ -1,0 +1,37 @@
+<div class="p-3 w-100 bg-white no-gutters">
+	<div class="col-md-6">
+		<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
+	</div>
+
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 m-0">
+				{{ 'man_power_plan.job_description' | translate }}
+			</h2>
+		</div>
+		<div class="col-12 p-3">
+			<hyr-editor
+				[editorConfig]="editorConfig"
+				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				[editorData]="(jobDescription && jobDescription.value) || ''"
+				(changed)="jobDescriptionChanged($event)"
+			></hyr-editor>
+		</div>
+	</div>
+
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 text-capitalize">
+				{{ 'man_power_plan.job_requirements' | translate }}
+			</h2>
+		</div>
+		<div class="col-12 p-3">
+			<hyr-editor
+				[editorConfig]="editorConfig"
+				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
+				[editorData]="(jobRequirements && jobRequirements.value) || ''"
+				(changed)="jobRequirementsChanged($event)"
+			></hyr-editor>
+		</div>
+	</div>
+</div>

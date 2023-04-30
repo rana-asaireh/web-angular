@@ -1,7 +1,7 @@
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ProfessionalInformationModalComponent } from './professional-information-modal/professional-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
@@ -13,7 +13,7 @@ import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
 	templateUrl: './professional-information.component.html',
 	styleUrls: ['./professional-information.component.scss'],
 })
-export class ProfessionalInformationComponent extends ProfileBaseComponent implements OnInit {
+export class ProfessionalInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
 	PROFILE_FIELD_TYPES = PROFILE_FIELD_TYPES;
 	schema = {
 		sector_experience: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
@@ -39,6 +39,13 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 		public websiteSettingsService: WebsiteSettingsService,
 	) {
 		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
+	}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.fields) {
+			[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
+			this.schema = { ...this.schema };
+			this.translateFieldsValues();
+		}
 	}
 
 	ngOnInit(): void {

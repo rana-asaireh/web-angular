@@ -13,12 +13,12 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { apiPaths } from '@shared/api-paths';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-templates-list',

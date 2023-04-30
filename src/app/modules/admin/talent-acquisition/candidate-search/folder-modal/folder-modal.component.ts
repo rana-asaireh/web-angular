@@ -40,11 +40,11 @@ export class FolderModalComponent implements OnInit {
 				if (this.folder) {
 					payload = {
 						_id: this.folder._id,
-						name: this.form.value.folderName,
+						name: this.form.value.folderName.trim(),
 					};
 				} else {
 					payload = {
-						name: this.form.value.folderName,
+						name: this.form.value.folderName.trim(),
 					};
 				}
 				this.modal.close(payload);

@@ -22,6 +22,7 @@
 			[accept]="input.config?.accept ? input.config?.accept : ''"
 			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
 			(uploadSuccess)="fileUploaded($event)"
+			(uploadFail)="uploadFailed.emit()"
 			(validationError)="validationFailed($event)"
 			class="uploader-wrapper d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"

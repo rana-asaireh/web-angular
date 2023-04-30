@@ -22,8 +22,13 @@
 			[action]="action"
 			[isLoading]="isLoading"
 			[routingDocItemDetails]="routingDocItemDetails"
+			(previewClicked)="preview()"
 			(formSubmitted)="submitRoutingDocForm($event)"
 		>
 		</hyr-submit-routing-doc-form>
+	</div>
+	<div *ngIf="mode === 'preview'">
+		<hyr-routing-doc-preview [routingDocItemDetails]="routingDocItemDetails" (exitPreviewClicked)="exitPreview()">
+		</hyr-routing-doc-preview>
 	</div>
 </div>

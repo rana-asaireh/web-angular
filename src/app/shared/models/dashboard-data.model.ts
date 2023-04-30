@@ -1,4 +1,4 @@
-import { JobSeeker } from './applicant';
+import { AggregationBucket, Aggregations } from './elastic.model';
 import { Translation } from './translations.model';
 
 export interface ApplicantsByLocation {
@@ -22,8 +22,22 @@ export interface JobApplicationsStat {
 }
 
 export interface DelayedVacancy {
-	_id: string;
-	count: number;
+	key: string;
+	doc_count: number;
+}
+
+export interface DelayedVacanciesElastic {
+	buckets: DelayedVacancy[];
+}
+
+export interface MonthlyDataElastic {
+	buckets: MonthlyData[];
+}
+
+export interface MonthlyData {
+	key_as_string: string;
+	doc_count: number;
+	key: number;
 }
 
 export interface Total {
@@ -76,27 +90,14 @@ export interface Search {
 	common_keywords: CommonKeyword[];
 }
 
-export interface DashboardDataModel {
-	total_number_of_views: number;
-	total_number_of_requisitions: number;
-	total_published_jobs: number;
-	total_job_applications: number;
-	average_application_ratio: number | string;
-	average_applicants_per_job_post: number | string;
-	applicants_by_locations: ApplicantsByLocation[];
-	job_posting_stats: JobPostingStat[];
-	job_applications_stats: JobApplicationsStat[];
-	days_to_hire: string;
-	avg_views_per_job_post: number | string;
-	delayed_vacancies: DelayedVacancy[];
-	job_analysis: JobAnalysis;
-	avg_cost_per_hire: number | string;
-	percentages: AnalysisItem[];
-	search: Search;
-	total_number_of_successful: number;
-	total_number_of_balance: number;
-	total_number_of_sourcing: number;
-	total_number_of_transfer: number;
+export interface DashboardDataModel extends JobPostsCount, AverageNumbers, SearchKeyWords {
+	job_posting_stats?: MonthlyData[];
+	job_applications_stats?: MonthlyData[];
+	delayed_vacancies?: DelayedVacancy[];
+	job_analysis?: JobAnalysis;
+	percentages?: Percentage;
+	stage_count?: FunnelAnalytics[];
+	funnelAnalyticsStages?: FunnelAnalytics[];
 }
 
 export interface StageCount {
@@ -106,24 +107,88 @@ export interface StageCount {
 	count: number;
 }
 
-export interface ApplicationDetails {
-	jobseeker: JobSeeker;
-	gender: Translation;
-	nationality: Translation;
-	highest_education: Translation;
-	job_title: string;
+export interface AverageNumbers {
+	average_applicants_per_job_post?: number | string;
+	average_application_ratio?: number | string;
+	avg_cost_per_hire?: number | string;
+	avg_views_per_job_post?: number | string;
+	days_to_hire?: string;
+	total_job_applications?: number;
+	total_number_of_views?: number;
 }
 
-export interface ApplicationDetailsList {
-	docs: ApplicationDetails[];
-	page: number;
-	totalDocs: number;
-	limit: number;
+export interface Percentage {
+	applications?: {
+		applicants_by_locations?: Aggregations[];
+		age_group: Aggregations;
+		country: Aggregations;
+		education: Aggregations;
+		gender: Aggregations;
+		nationality: Aggregations;
+		sector: Aggregations;
+		hiring_sources_percentage: FunnelAnalytics[];
+		hiring_types_percentage: FunnelAnalytics[];
+	};
+	job_application_response?: FunnelAnalytics[];
+	total?: number;
+}
+
+export interface FunnelAnalytics {
+	_id?: string;
+	name: string;
+	percentage?: number;
+	count?: number;
+	order?: number;
+	total_applications?: number;
+}
+export interface SearchKeyWords {
+	search?: Search;
+}
+export interface JobPostsCount {
+	total_number_of_balance?: number;
+	total_number_of_requisitions?: number;
+	total_number_of_sourcing?: number;
+	total_number_of_successful?: number;
+	total_number_of_transfer?: number;
+	total_on_hold_count?: number;
+	total_published_jobs?: number;
+	cancelled_job?: number;
+}
+
+export interface JobPostDataElastic extends AverageNumbers, JobPostsCount {
+	delayed_vacancies: DelayedVacancy[];
+	job_analysis: JobAnalysis;
+	job_posting_stats: MonthlyData[];
+}
+
+export interface JobApplicationDataElastic {
+	days_to_hire: string;
+	percentage: Percentage;
+	total_number_of_transfer: number;
+	jobAnalysis: JobAnalysis;
+	jobPostCount: JobPostsCount;
+	jobPostingStats: MonthlyDataElastic;
+}
+
+export interface StagesElasticResponse {
+	stages: { current_stage: { buckets: StageAggregationBucket[] } };
+	total: number;
+}
+
+export interface StageAggregationBucket extends AggregationBucket {
+	order?: number;
 }
 
 export interface DashboardTableColumn {
 	header: string;
 	key: string;
+}
+
+export interface MonthlyDashboard {
+	id: number;
+	label: string;
+	value: number;
+	percentage?: number;
 }
 
 export interface DashboardTableRow {

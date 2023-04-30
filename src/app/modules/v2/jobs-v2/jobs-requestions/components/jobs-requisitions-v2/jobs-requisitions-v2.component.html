@@ -17,6 +17,7 @@
 						[input]="orgStructDropdown"
 						[form]="form"
 						(dropdownChanged)="orgStructureChange($event)"
+						(dropdownScrolledToEnd)="loadOrganizationStructures(CURRENT_PAGE, true)"
 					>
 					</hyr-form-input>
 				</div>

@@ -1,5 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { apiPaths } from '@shared/api-paths';
+import { USER_TYPES } from '@shared/constants/users';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { BurgerMenuModel } from '@shared/models/burger-menu.model';
+import { User } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-burger-menu',
@@ -7,15 +13,20 @@ import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 	styleUrls: ['./burger-menu.component.scss'],
 })
 export class BurgerMenuComponent implements OnInit {
-	@Input() hideClass = 'd-lg-none';
-	@Input() menuData: string | BurgerMenuModel[] = '';
+	@Input() menuData = '';
 	public isCollapsed = true;
 	linksData!: BurgerMenuModel[];
+	userTypes = USER_TYPES;
+	userLogoLoadingError = false;
+	userLogo = '';
+	user: User | null = null;
+	userRole = '';
 
-	constructor() {}
+	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 
 	ngOnInit(): void {
 		this.generateMenuLinksObject();
+		this.userInit();
 	}
 
 	/*
@@ -27,5 +38,42 @@ export class BurgerMenuComponent implements OnInit {
 		if (this.menuData && typeof this.menuData === 'string') {
 			this.linksData = JSON.parse(String(this.menuData.split('\\n').join('').split("'").join('')));
 		}
+	}
+
+	getNotSelectedLanguage(): string {
+		// TODO: change this to support more than 2 languages
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			return LANGUAGE.EN;
+		}
+		return LANGUAGE.AR;
+	}
+
+	logout(): void {
+		this.currentUserService.removeUserData();
+		this.router.navigateByUrl('/auth');
+	}
+
+	userInit(): void {
+		const userData = this.currentUserService.getUserData();
+		if (userData) {
+			this.user = userData?.user;
+			this.userRole = (this.user?.roles && this.user?.roles?.length && this.user?.roles?.[0]?.name) || '';
+		}
+		this.currentUserService.userData$.subscribe(data => {
+			const currentUser = data?.user;
+			if (data && data?.user) {
+				this.userLogo = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(currentUser?.profile_picture),
+				);
+			}
+		});
+
+		this.currentUserService.profilePictureObservable$.subscribe(logo => {
+			if (logo) {
+				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));
+				this.userLogoLoadingError = false;
+			}
+		});
 	}
 }

@@ -1,0 +1,69 @@
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+
+@Component({
+	selector: 'hyr-text-timer',
+	templateUrl: './text-timer.component.html',
+	styleUrls: ['./text-timer.component.scss'],
+})
+export class TextTimerComponent implements OnChanges, OnInit, OnDestroy {
+	@Input() startTime?: Date;
+	@Input() interval?: number;
+	@Output() timerEnd = new EventEmitter<void>();
+	minutes = 0;
+	seconds = 0;
+	intervalId?: NodeJS.Timeout;
+
+	constructor() {}
+
+	ngOnInit(): void {
+		this.generateTime();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.startTime?.currentValue && changes?.interval?.currentValue) {
+			this.generateTime();
+		}
+	}
+
+	generateTime(): void {
+		if (this.intervalId) {
+			clearInterval(this.intervalId);
+		}
+		if (this.startTime && this.interval) {
+			const endDate = new Date(this.startTime);
+			endDate.setMinutes(endDate.getMinutes() + this.interval);
+
+			const currentDate = new Date();
+			if (endDate.getTime() > currentDate.getTime()) {
+				const timeDiff = endDate.getTime() - currentDate.getTime();
+				this.minutes = Math.floor(timeDiff / 1000 / 60);
+				this.seconds = Math.floor(timeDiff / 1000 - this.minutes * 60);
+				this.startTimer();
+			}
+		}
+	}
+
+	startTimer(): void {
+		this.intervalId = setInterval(() => {
+			if (!this.minutes && !this.seconds) {
+				if (this.intervalId) {
+					clearInterval(this.intervalId);
+				}
+				this.timerEnd.emit();
+				return;
+			}
+			if (!this.seconds) {
+				this.minutes--;
+				this.seconds = 59;
+			} else {
+				this.seconds--;
+			}
+		}, 1000);
+	}
+
+	ngOnDestroy(): void {
+		if (this.intervalId) {
+			clearInterval(this.intervalId);
+		}
+	}
+}

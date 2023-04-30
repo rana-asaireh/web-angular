@@ -1,5 +1,6 @@
 {
     "validation": {
+        "session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
         "should_be_at_least" : "يجب أن يكون على الأقل",
         "should_be_a_valid_email" : "يجب أن يكون بريدًا إلكترونيًا صالحًا",
         "validation_error": "خطأ التحقق من الصحة",

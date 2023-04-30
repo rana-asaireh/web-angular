@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "offer_signed_on_site" : "تم الموافقة على العرض الوظيفي في مقر الشركة",
         "reason_is_required": "السبب مطلوب",
         "change": "تغيير",
         "joining_date_updated_successfully": "تم تحديث تاريخ الانضمام بنجاح",
@@ -148,7 +149,7 @@
         "video_profile": "فيديو الملف الشخصي",
         "age": "العمر",
         "view_certificate": "عرض الشهادة",
-        "view_cv": "مشاهدة ملف CV",
+        "view_cv": "مشاهدة ملف السيرة الذاتية",
         "error_in_form_please_check_your_data": "خطأ في الشكل الرجاء التحقق من البيانات المدخلة!",
         "all_jobs": "جميع الوظائف",
         "view_and_apply": "عرض وتطبيق",

@@ -16,56 +16,14 @@
 			></hyr-button>
 		</div>
 	</div>
-	<div class="row">
-		<div class="col-md-3">
-			<hyr-search-schema-builder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="agencySharedApplicationsSchema"
-				[isSearchInputVisible]="true"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</div>
-		<div class="col-md-9">
-			<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center mb-3">
-				<hyr-button
-					type="button"
-					classes="btn-outline-primary"
-					label="agency.download_cv_template"
-					fontIcon="icomoon-export-to-excel fs-20"
-					(clicked)="downloadBulkCvTemplate()"
-				></hyr-button>
-				<div class="d-flex align-items-baseline">
-					<hyr-button
-						type="button"
-						classes="btn-primary mr-2"
-						label="agency.upload_a_cv"
-						(clicked)="redirectToUploadCV()"
-					></hyr-button>
-					<hyr-form-input [form]="bulkCVFormGroup" [input]="bulkCvs" class="d-flex pt-2"></hyr-form-input>
-				</div>
-			</div>
-			<div *ngIf="applicationList">
-				<hyr-agency-applications-list-item
-					[applicant]="applicant"
-					[isSharedApplication]="!jobInfo"
-					*ngFor="let applicant of applicationList.docs"
-				></hyr-agency-applications-list-item>
-			</div>
-			<hyr-no-results-found
-				[noResultsFound]="!applicationList || !applicationList.docs.length"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
-			<hyr-pagination
-				*ngIf="applicationList && applicationList.totalPages > 1"
-				(valueChange)="changePage($event)"
-				[page]="paginationService.pagination.page"
-				[collectionSize]="paginationService.pagination.collectionSize"
-				[pageSize]="paginationService.pagination.pageSize"
-				class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
-				[maxSize]="2"
-			></hyr-pagination>
-		</div>
-	</div>
+	<ng-container *ngIf="jobInfo && agencyCandidateProtectedWorkFlow">
+		<ul ngbNav class="nav-tabs my-4 border-bottom" [activeId]="activeId">
+			<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
+				<a ngbNavLink [routerLink]="['./' + route.route, jobInfo]">{{
+					'fields_list.' + route.label | translate
+				}}</a>
+			</li>
+		</ul>
+	</ng-container>
+	<router-outlet></router-outlet>
 </div>

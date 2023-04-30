@@ -1,4 +1,9 @@
-<div class="d-flex align-items-center" (mouseleave)="isMenuActive = false" (mouseenter)="isMenuActive = true">
+<div
+	class="d-flex align-items-center"
+	(mouseout)="isMenuActive = false"
+	(mouseover)="isMenuActive = true"
+	(click)="isMenuActive = !isMenuActive"
+>
 	<div class="d-flex flex-column position-relative">
 		<ul class="list-container list-unstyled m-0" *ngIf="user">
 			<li class="w-100">

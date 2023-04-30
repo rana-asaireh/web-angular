@@ -9,7 +9,11 @@
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
-			*ngIf="activeStage?._id && !activeStage?.final_stage && canBulkFeedback"
+			*ngIf="
+				activeStage?._id &&
+				canBulkFeedback &&
+				(!activeStage?.final_stage || websiteSettings.allow_move_to_previous_stage)
+			"
 			icon="app_registration"
 			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
@@ -21,6 +25,13 @@
 			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.upload_cv"
 			(clicked)="showModal(uploadCvModal, 'xl')"
+		></hyr-button>
+		<hyr-button
+			*ngIf="canViewUploadedByAgency()"
+			icon="app_registration"
+			classes="fs-12 bg-white mx-1"
+			label="talent_acquisition.uploaded_by_agency"
+			(clicked)="showModal(agencyCandidateModal, 'xl')"
 		></hyr-button>
 	</div>
 	<div class="d-flex mt-1">
@@ -121,4 +132,8 @@
 		[selectedCriteriasList]="scoringCriteriaClone"
 		(closeModal)="closeModal()"
 	></hyr-sorting-criteria-modal>
+</ng-template>
+
+<ng-template #agencyCandidateModal>
+	<hyr-agency-candidate-modal [jobId]="jobId" (closeModal)="closeModal()"></hyr-agency-candidate-modal>
 </ng-template>

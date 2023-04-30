@@ -13,11 +13,14 @@
 			*ngIf="websiteSettings"
 			[form]="form"
 			[isAgency]="true"
+			[emailDisabled]="emailDisabled"
+			[isEmailRequired]="isEmailRequired"
 			[filesUploaded]="filesUploaded"
 			[isAgency]="isAgency"
 			[formValue]="formValue"
 			[certificates]="certificates"
 			[websiteSettings]="websiteSettings"
+			[currentOptions]="currentOptions"
 		></hyr-upload-cv-submit-form>
 	</div>
 </div>
@@ -27,7 +30,7 @@
 	<hyr-button
 		type="button"
 		classes="btn-primary"
-		label="agency.upload_now"
+		[label]="!candidateId ? 'agency.upload_now' : 'agency.convert_candidate'"
 		(clicked)="upload()"
 		[loading]="isLoading"
 		[disabled]="isLoading"

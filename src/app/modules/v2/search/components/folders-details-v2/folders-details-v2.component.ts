@@ -1,7 +1,6 @@
 import { Folder } from '@shared/models/folder.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { LIMIT_10 } from '@shared/constants/inputs';
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
@@ -24,7 +23,7 @@ export class FoldersDetailsV2Component implements OnInit {
 	customParams = { folder: '' };
 	searchData!: ElasticResponse;
 	numberOfCardsToShow = LIMIT_10;
-	candidateSearchSchema = candidateSearchSchema;
+	candidateSearchSchema = [...candidateSearchSchema];
 	resetFlag = false;
 	withDynamicFilter = true;
 	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };
@@ -91,13 +90,13 @@ export class FoldersDetailsV2Component implements OnInit {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
 					this.resetFlag = false;
 				}
-				scrollTo();
 			});
 	}
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	setCardsLimits(limit: number): void {

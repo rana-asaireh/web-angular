@@ -3,7 +3,6 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { Item } from '@shared/models/dropdown-values.model';
 import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
@@ -66,15 +65,15 @@ export class RolesListComponent implements OnInit {
 				roles => {
 					this.loaded = true;
 					this.loading = false;
-					this.roles.docs = roles.docs.map((role: Item) => {
-						return role.fixed
-							? role
-							: {
-									...role,
-									name:
-										role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-											?.name || role.name,
-							  };
+					this.roles.docs = roles.docs.map((role: Role) => {
+						return {
+							...role,
+							name:
+								((role.is_super || role.fixed) &&
+									role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+										?.name) ||
+								role.name,
+						};
 					});
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
@@ -127,12 +126,7 @@ export class RolesListComponent implements OnInit {
 							this.loading = false;
 						},
 						() => {
-							this.rolesService
-								.get({ page: 1, status: this.searchQuery.status })
-								.subscribe((res: Roles) => {
-									this.paginationService.setPagination(1, res.totalDocs, res.limit);
-									this.roles = res;
-								});
+							this.getRoles();
 							this.loading = false;
 						},
 					);

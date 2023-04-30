@@ -4,6 +4,8 @@
  * @param object object - Blob object to download
  */
 
+import { ActivatedRoute, Router } from '@angular/router';
+
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
 	const objectUrl = URL.createObjectURL(object);
@@ -19,10 +21,18 @@ export function downloadFileUsingBlob(fileName: string, object: any): void {
  * @param fileName fileName - fileName
  */
 
-export function downloadFile(fileUlr: string, fileName: string): void {
+export function downloadFile(fileUlr: string, fileName?: string): void {
 	const a = document.createElement('a');
 	a.href = fileUlr;
-	a.download = fileName;
+	if (fileName) {
+		a.download = fileName;
+	}
 	a.target = '_blank';
 	a.click();
+}
+
+export function viewCv(fileUrl: string, fileKey: string, route?: ActivatedRoute, router?: Router): void {
+	const queryParams = { fileUrl, fileKey };
+	const url = router?.createUrlTree(['/viewer'], { queryParams, relativeTo: route }).toString();
+	window.open(url, '_blank');
 }

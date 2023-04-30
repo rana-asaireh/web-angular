@@ -283,6 +283,12 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
+		inputConfigModalReference.componentInstance.disableOnEdit = true;
+		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
+			.map((inputType: string) => {
+				return inputType;
+			})
+			.filter(value => value !== INPUT_BUILDER_TYPES.TIME_PICKER);
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
 				if (this.compositeFieldsChildren.children) {

@@ -1,6 +1,6 @@
 import { Admin } from './admin.model';
 import { Unit } from './org-structure';
-import { ExternalShare, ExtraDetails } from './job-post.model';
+import { ExternalShare, ExtraDetails, FieldsTranslations } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
@@ -88,8 +88,11 @@ export interface JobPost {
 	created_at: Date;
 	updated_at: Date;
 	requisition_date?: Date;
+	requested_by: Admin;
 	publishing_date?: Date;
+	published_by: Admin;
 	closing_date?: Date;
+	closed_by: Admin;
 	job_post_number: number;
 	applicants_count: number;
 	__v: number;
@@ -118,6 +121,19 @@ export interface JobPost {
 		body: string;
 		at: Date;
 	};
+
+	translations: FieldsTranslations;
+	suggested_by?: SuggestedBy;
+}
+
+export interface SuggestedBy {
+	at: Date;
+	first_name?: string;
+	full_name?: string;
+	last_name?: string;
+	middle_name?: string;
+	type?: string;
+	_id: string;
 }
 
 export interface EditJobPostEvent {

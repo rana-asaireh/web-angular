@@ -74,6 +74,14 @@
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_created' | translate }}
 				</div>
+				<ng-container *ngIf="jobPost.created_by">
+					<div class="font-weight-bold">
+						{{ jobPost.created_by.full_name }}
+					</div>
+					<div class="opacity-4">
+						{{ 'man_power_plan.created_by' | translate }}
+					</div>
+				</ng-container>
 			</div>
 
 			<div
@@ -85,6 +93,14 @@
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_requested' | translate }}
 				</div>
+				<ng-container *ngIf="jobPost.requested_by">
+					<div class="font-weight-bold">
+						{{ jobPost.requested_by.full_name }}
+					</div>
+					<div class="opacity-4">
+						{{ 'man_power_plan.requested_by' | translate }}
+					</div>
+				</ng-container>
 			</div>
 
 			<div
@@ -99,6 +115,14 @@
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_published' | translate }}
 				</div>
+				<ng-container *ngIf="jobPost.published_by">
+					<div class="font-weight-bold">
+						{{ jobPost.published_by.full_name }}
+					</div>
+					<div class="opacity-4">
+						{{ 'man_power_plan.published_by' | translate }}
+					</div>
+				</ng-container>
 			</div>
 
 			<div
@@ -111,6 +135,18 @@
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_closed' | translate }}
 				</div>
+				<ng-container *ngIf="jobPost.closed_by">
+					<div class="font-weight-bold">
+						{{
+							jobPost.closed_by.type !== USER_TYPES.SYSTEM
+								? jobPost.closed_by.full_name
+								: ('talent_acquisition.system' | translate)
+						}}
+					</div>
+					<div class="opacity-4">
+						{{ 'man_power_plan.closed_by' | translate }}
+					</div>
+				</ng-container>
 			</div>
 		</div>
 

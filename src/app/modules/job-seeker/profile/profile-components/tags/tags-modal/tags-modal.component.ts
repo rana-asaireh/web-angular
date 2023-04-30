@@ -3,8 +3,8 @@ import { ProfileService } from '../../../services/profile.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Tag } from '@shared/models/tag.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-tags-modal',
@@ -24,10 +24,6 @@ export class TagsModalComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	reloadCurrentRoute(): void {
-		window.location.reload();
-	}
-
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
@@ -40,7 +36,6 @@ export class TagsModalComponent implements OnInit {
 							name: item.name,
 						};
 					});
-
 				this.formGroup.value.tags = this.formGroup.value.tags
 					.map((item: any) => {
 						return {
@@ -55,7 +50,6 @@ export class TagsModalComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.modal.close(true);
-						this.reloadCurrentRoute();
 					},
 					() => (this.loading = false),
 				);

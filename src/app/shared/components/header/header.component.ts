@@ -2,7 +2,7 @@ import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
-import { Notification } from '@shared/models/notification.model';
+import { NotificationsList } from '@shared/models/notification.model';
 
 @Component({
 	selector: 'hyr-header',
@@ -14,6 +14,7 @@ export class HeaderComponent implements OnInit {
 	isNavbarCollapsed = true;
 	isAuthenticated = false;
 	isNotificationPanelShown = false;
+	isHelpPanelShown = false;
 	unseenNotificationsCount = 0;
 
 	constructor(
@@ -28,18 +29,12 @@ export class HeaderComponent implements OnInit {
 	}
 
 	loadNotificationsPermissions(): void {
-		this.notificationsService.notificationsObservable$.subscribe((notifications: Notification[]) => {
-			this.unseenNotificationsCount = notifications.filter(
-				(notification: Notification) => !notification.seen,
-			).length;
+		this.notificationsService.notificationsObservable$.subscribe((event: { notifications: NotificationsList }) => {
+			this.unseenNotificationsCount = event?.notifications?.unseen_notifications;
 		});
 	}
 
 	triggerLeftNavDisplay(): void {
 		this.leftNavService.triggerLeftNavDisplay();
-	}
-
-	switchLanguage(lang: string): void {
-		this.currentUserService.switchLanguage(lang);
 	}
 }

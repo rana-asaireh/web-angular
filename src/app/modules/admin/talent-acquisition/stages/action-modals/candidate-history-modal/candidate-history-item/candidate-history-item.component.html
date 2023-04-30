@@ -1,6 +1,8 @@
 <div class="d-flex justify-content-between w-100 pb-4 mx-2">
 	<div class="d-flex flex-column">
-		<span class="fs-15 gray-text">{{ historyItem.job_post?.basic_details?.title }}</span>
+		<span class="fs-15 gray-text">{{
+			historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title
+		}}</span>
 		<span class="fs-14">
 			{{ historyItem.job_post?.extra_details?.job_city | joinArray }}
 			<span *ngIf="historyItem.job_post?.extra_details?.job_country?.job_post">
@@ -37,32 +39,32 @@
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
-							{{ comment.comment }}
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
 						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
-							{{ comment.comment }}
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
 						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
-							{{ comment.comment }}
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Shared'">
 						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
 						{{ stage.by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							{{ comment.comment }}
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Junk'">
 						{{ 'talent_acquisition.candidate_has_been_sent_to_junk' | translate }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							{{ comment.comment }}
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchDefault>
@@ -71,7 +73,7 @@
 						{{ 'talent_acquisition.by' | translate }}
 						{{ stage.by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							{{ comment.comment }}
+							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 				</div>

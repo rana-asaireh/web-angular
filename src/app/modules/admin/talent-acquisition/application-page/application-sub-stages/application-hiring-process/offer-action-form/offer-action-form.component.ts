@@ -70,8 +70,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	offerSubmitted($event: any): void {
 		if (this.applicationId) {
-			this.isGenerateNewOfferDisabled = true;
-			this.isGeneratingNewOfferLabel = true;
 			if (!$event.salary_scale_units.length) {
 				$event.salary_scale_units.push(null);
 			}
@@ -154,9 +152,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	offerShared($event: any): void {
 		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
 			this.getApplicationOffers(true);
-			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS) {
+			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS && $event.approvers?.length) {
 				this.toastMessage('talent_acquisition.offer_shared_with_approver');
-			} else {
+			}
+			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE) {
 				this.toastMessage('talent_acquisition.offer_shared_with_candidate');
 			}
 		});
@@ -169,7 +168,9 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				this.toastMessage('talent_acquisition.offer_approvers_updated_successfully');
 				if ($event.updatedApproversThroughShareWithCandidateModal) {
 					this.getApplicationOffers(true);
-					this.toastMessage('talent_acquisition.offer_shared_with_approver');
+					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
+						this.toastMessage('talent_acquisition.offer_shared_with_approver');
+					}
 				} else {
 					this.offerShared({
 						selectedOfferId: $event.selectedOfferId,

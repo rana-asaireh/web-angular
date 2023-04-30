@@ -17,13 +17,26 @@
 						*ngIf="userOrgStructures"
 						[input]="orgStructDropdown"
 						[form]="form"
+						(dropdownScrolledToEnd)="loadOrganizationStructures(CURRENT_PAGE, true)"
 						(dropdownChanged)="orgStructureChange($event)"
 					>
 					</hyr-form-input>
+					<hyr-dynamic-input-painter
+						*ngIf="canSuggest || canSeeVacancyDropDown"
+						[inputData]="jobType"
+						(dropDownChanged)="jobTypeChanged($event)"
+						class="ml-2"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+				<hyr-button
+					*ngIf="canSuggest"
+					classes="btn-primary mt-2 mt-xl-0 mr-1"
+					label="man_power_plan.suggest_job"
+					(clicked)="suggestJob()"
+				></hyr-button>
 				<hyr-button
 					*ngIf="canCreate"
 					classes="btn-primary mt-2 mt-xl-0"

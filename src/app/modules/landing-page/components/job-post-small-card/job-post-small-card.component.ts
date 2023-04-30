@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { JobPosts } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { isNotNullable } from '@shared/utilities/object';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 
 @Component({
@@ -12,26 +14,32 @@ export class JobPostSmallCardComponent implements OnInit {
 	@Input() itemClasses = '';
 	@Input() title = '';
 	@Input() limit = '3';
+	@Input() isFlatCard: string | boolean = false;
+	@Input() showViewAllJobsButton: string | boolean = false;
 	// expecting sectors to be passed as string of ids comma separated
 	@Input() sectors = '';
 	jobPosts!: JobPosts;
+	isNotNullable = isNotNullable;
+	currentUserLanguage = '';
 
-	constructor(private jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(private jobSeekerJobsService: JobSeekerJobsService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
+		this.isFlatCard = this.isFlatCard === 'true';
+		this.showViewAllJobsButton = this.showViewAllJobsButton === 'true';
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getJobsList(limit: string): any {
-		this.jobSeekerJobsService
-			.getJobsList({
-				page: 1,
-				sort: 'publishing_date:-1',
-				limit: +limit,
-				sector: this.sectors.split(',').map(sector => sector.trim()),
-			})
-			.subscribe((data: any) => {
-				this.jobPosts = data;
-			});
+		const params = {
+			page: 1,
+			sort: 'publishing_date:-1',
+			limit: +limit,
+			...(isNotNullable(this.sectors) && { sector: this.sectors.split(',').map(sector => sector.trim()) }),
+		};
+		this.jobSeekerJobsService.getJobsList(params).subscribe((data: any) => {
+			this.jobPosts = data;
+		});
 	}
 }

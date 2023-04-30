@@ -8,19 +8,45 @@
 				(textBoxUpdated)="totalCriteriaWeightUpdated()"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-7">
+		<div class="col-md-5">
 			<h6 class="fs-14 font-weight-bold criteria-title ml-md-3 py-3 py-md-0 m-0">
 				{{ criteriaFormItem.name }}
 			</h6>
 		</div>
-		<div class="col-md-3">
-			<hyr-form-input
-				[input]="criteriaCount"
-				(decrement)="removeLatestCriteria()"
-				(increment)="addCriteria()"
-				[form]="criteriaForms"
-				[fGroupName]="removeSpaces(criteriaFormItem.name)"
-			></hyr-form-input>
+		<div class="col-md-5">
+			<div class="d-flex justify-content-end">
+				<hyr-form-input
+					[input]="criteriaCount"
+					(decrement)="removeLatestCriteria()"
+					(increment)="addCriteria()"
+					[form]="criteriaForms"
+					[fGroupName]="removeSpaces(criteriaFormItem.name)"
+				></hyr-form-input>
+
+				<hyr-button
+					type="button"
+					icon="vertical_align_top"
+					classes="btn-light btn-sm primary-border mx-1"
+					[ngbTooltip]="'settings.form_builder.move_up' | translate"
+					*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== 0"
+					(clicked)="moveUpSectionClicked.emit(criteriaFormIndex)"
+				></hyr-button>
+				<hyr-button
+					type="button"
+					icon="vertical_align_bottom"
+					classes="btn-light btn-sm primary-border mx-1"
+					[ngbTooltip]="'settings.form_builder.move_below' | translate"
+					(clicked)="moveDownSectionClicked.emit(criteriaFormIndex)"
+					*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== criteriaFormLength - 1"
+				></hyr-button>
+				<hyr-button
+					type="button"
+					icon="delete"
+					classes="btn-light btn-sm primary-border mx-1"
+					[ngbTooltip]="'settings.form_builder.delete_section' | translate"
+					(clicked)="removeSectionClicked.emit(criteriaFormIndex)"
+				></hyr-button>
+			</div>
 		</div>
 	</header>
 
@@ -49,7 +75,7 @@
 						class="mt-2 mt-lg-0"
 						[ngClass]="{
 							'col-lg-3': criteria.value.type !== questionTypes.FREE_QUESTION,
-							'col-lg-10': criteria.value.type === questionTypes.FREE_QUESTION
+							'col-lg-8': criteria.value.type === questionTypes.FREE_QUESTION
 						}"
 					>
 						<hyr-form-input
@@ -59,7 +85,7 @@
 							(dropdownChanged)="criterionTypeChanged($event, criteria)"
 						></hyr-form-input>
 					</div>
-					<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">
+					<div class="mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">
 						<hyr-button
 							classes="text-danger mt-4 border"
 							type="button"
@@ -67,6 +93,14 @@
 							(clicked)="removeCriteria(index)"
 						>
 						</hyr-button>
+					</div>
+					<div class="mt-2 ml-2 mt-lg-4">
+						<hyr-form-input
+							*ngIf="type === evaluationTypes.EVALUATION_FORM"
+							controlName="optional"
+							[input]="optional"
+							[form]="criteria"
+						></hyr-form-input>
 					</div>
 				</div>
 			</div>

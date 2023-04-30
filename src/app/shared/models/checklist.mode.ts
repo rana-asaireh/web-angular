@@ -9,6 +9,7 @@ export interface ChecklistAction {
 		name: string;
 		type: string;
 		at: string;
+		full_name: string;
 	};
 	response?: StatusResponse;
 	input_definition: DynamicInput;

@@ -30,7 +30,11 @@
 
 	<!--Add tag modal-->
 	<ng-template #addTagModal>
-		<hyr-candidate-tags-modal (closeModal)="closeModal()" (submitTags)="addTags($event)"></hyr-candidate-tags-modal>
+		<hyr-candidate-tags-modal
+			[jobSeekerData]="applicantData.jobseeker"
+			(closeModal)="closeModal()"
+			(submitTags)="addTags($event)"
+		></hyr-candidate-tags-modal>
 	</ng-template>
 
 	<!--Short to a job modal-->
@@ -45,6 +49,7 @@
 	<ng-template #candidateHistoryModal>
 		<hyr-candidate-history-modal
 			[jobSeekerData]="applicantData.jobseeker"
+			[applicant]="applicantData"
 			(closeModal)="closeModal()"
 		></hyr-candidate-history-modal>
 	</ng-template>
@@ -67,6 +72,7 @@
 	<ng-template #applyToJobModal>
 		<hyr-apply-to-job-modal
 			[currentJobPost]="applicantData?.job_post?._id"
+			[userId]="applicantData.jobseeker._id"
 			(closeModal)="closeModal()"
 			(appliedToJob)="applyToJob($event)"
 			[isLoading]="isLoading"
@@ -107,7 +113,7 @@
 	<ng-template #moveCandidateToNextStageModal>
 		<hyr-move-candidate-to-next-stage-modal
 			(closeModal)="closeModal()"
-			(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
+			(candidateMovedToNextStage)="moveCandidateToNextStage($event)"
 			[jobDetails]="jobDetails"
 			[applicantData]="applicantData"
 		>

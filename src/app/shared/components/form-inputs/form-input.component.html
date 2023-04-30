@@ -1,14 +1,16 @@
 <div class="form-inputs-container" [ngClass]="input?.config?.inputClasses" *ngIf="input">
 	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}
+			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}
 		</span>
 		<span *ngIf="!input?.config?.translationsPrefix">
-			{{ input['label'] | translate }}
+			{{ getInputLabel() | translate }}
 		</span>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<span
-			*ngIf="input && input.validation && input.validation.required && input.label"
+			*ngIf="
+				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)
+			"
 			[ngbTooltip]="'validation.is_required' | translate"
 			class="text-danger fs-13"
 			>*</span
@@ -47,8 +49,9 @@
 			(dropdownOpened)="dropdownOpened.emit($event)"
 			(dropdownCleared)="dropdownCleared.emit($event)"
 			(dropdownRemove)="dropdownRemove.emit($event)"
+			(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoad.emit($event)"
 			(addTag)="addTag.emit($event)"
-			(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
+			(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
 			(dropdownScrolled)="dropdownScrolled.emit($event)"
 		>
 		</hyr-dropdown>
@@ -113,6 +116,7 @@
 			(inputUpdated)="fileInputUpdated($event)"
 			(fileRemoved)="fileRemoved.emit($event)"
 			(uploadStarted)="fileInputUploadStarted($event)"
+			(uploadFailed)="uploadFailed.emit()"
 			[form]="form"
 		>
 		</hyr-file-upload>

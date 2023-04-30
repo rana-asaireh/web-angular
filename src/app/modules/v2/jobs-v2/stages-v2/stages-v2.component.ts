@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -23,7 +23,6 @@ import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
@@ -35,7 +34,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	templateUrl: './stages-v2.component.html',
 	styleUrls: ['./stages-v2.component.scss'],
 })
-export class StagesV2Component implements OnInit {
+export class StagesV2Component implements OnInit, OnDestroy {
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -74,7 +73,6 @@ export class StagesV2Component implements OnInit {
 		},
 	};
 	activeStage: Stage = this.defaultStage;
-	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 	selectedApplicantsIdsForBulkInterview: string[] = [];
 	searchQuery: {
@@ -144,7 +142,6 @@ export class StagesV2Component implements OnInit {
 				this.paginationService.pagination.page,
 				this.urlParams,
 			);
-			scrollTo();
 		});
 	}
 
@@ -168,7 +165,6 @@ export class StagesV2Component implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.defaultCurrency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 	}
@@ -180,7 +176,7 @@ export class StagesV2Component implements OnInit {
 			totalCount += stage.applications_count;
 		});
 		stages?.unshift({
-			name: 'man_power_plan.applications',
+			name: 'man_power_plan.all_applications',
 			applications_count: totalCount,
 			fixed_name: APPLICATION_STAGES.APPLICATION,
 		});
@@ -236,8 +232,8 @@ export class StagesV2Component implements OnInit {
 			...(this.questionnaireFilters?.filters.length && {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
 			}),
-			...params,
 			...this.route.snapshot.queryParams,
+			...params,
 		};
 		if (stageId) {
 			this.searchQuery = {
@@ -281,6 +277,7 @@ export class StagesV2Component implements OnInit {
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
 		this.paginationService.updateURL();
+		scrollTo();
 	}
 
 	cvUploaded(formData: any): void {
@@ -362,6 +359,7 @@ export class StagesV2Component implements OnInit {
 		reason?: string;
 		caused_by?: string;
 		notify_candidate?: boolean;
+		bulk_back_to_stage: boolean;
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -396,13 +394,17 @@ export class StagesV2Component implements OnInit {
 			reason: $event.reason,
 			caused_by: $event.caused_by,
 			notify_candidate: $event.notify_candidate,
+			bulk_back_to_stage: $event.bulk_back_to_stage,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.new_candidate_s_moved_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
 			// refresh the stages
 			this.getJobDetails(this.jobId);
 			this.formGroup.patchValue({
@@ -595,5 +597,9 @@ export class StagesV2Component implements OnInit {
 			});
 			this.reset();
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.modalService.dismissAll();
 	}
 }
