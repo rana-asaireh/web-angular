@@ -12,3 +12,8 @@ export const IN_CHARGE = {
 	CANDIDATE: 'Candidate',
 	OFFICER: 'Officer',
 };
+export const CALENDAR_AVAILABILITY = {
+	FREE: 0,
+	BUSY: 1,
+	UNKNOWN: -1,
+};

@@ -60,6 +60,7 @@ export interface Role {
 	fixed: boolean;
 	key?: string;
 	translations: Translation;
+	is_super?: boolean;
 }
 
 export interface FilterOptions {
@@ -94,4 +95,17 @@ export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
 	at: Date;
+}
+
+export interface UserSchedule {
+	interviewers: string[];
+	interview_times: string[];
+	timezone: string;
+	duration: number;
+}
+
+export interface UserScheduleStatus {
+	interviewer: string;
+	time: string;
+	status: number;
 }

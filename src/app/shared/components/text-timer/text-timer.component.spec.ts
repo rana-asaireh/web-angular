@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { QuestionTimerComponent } from './question-timer.component';
+import { TextTimerComponent } from './text-timer.component';
 
-describe('QuestionTimerComponent', () => {
-	let component: QuestionTimerComponent;
-	let fixture: ComponentFixture<QuestionTimerComponent>;
+describe('TextTimerComponent', () => {
+	let component: TextTimerComponent;
+	let fixture: ComponentFixture<TextTimerComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [QuestionTimerComponent],
+			declarations: [TextTimerComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(QuestionTimerComponent);
+		fixture = TestBed.createComponent(TextTimerComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

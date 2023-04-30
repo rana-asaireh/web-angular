@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "move_back_header" : "Move Back to Previous Stage",
+        "move_back_body"  : "Are you sure you want to move candidates to {{stage}}",
         "suggest_job" : "Suggest job",
         "convert_suggested_job" : "Convert to planned job",
         "update": "Update",
@@ -30,6 +32,7 @@
         "job_question_groups": "Job Questions Groups",
         "job_questionnaires": "Job Questionnaires",
         "man_power_plan": "Man Power Plan",
+        "previous_stage" : "Previous Stage",
         "budgeted_vacancies": "Budgeted Vacancies",
         "published_jobs": "Published Jobs",
         "job_requisitions": "Job Requisitions",
