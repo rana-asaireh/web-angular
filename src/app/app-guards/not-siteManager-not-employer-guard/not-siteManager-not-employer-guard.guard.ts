@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class IsNotMultiEmployerSystemGuard implements CanActivate {
+export class IsNotSiteManagerAndIsNotEmployerGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return !this.currentUserService.isSiteManager() && !this.currentUserService.isEmployer();

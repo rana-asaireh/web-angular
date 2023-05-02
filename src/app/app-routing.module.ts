@@ -17,8 +17,8 @@ import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 import { IsNotEmployerGuard } from './modules/admin/guards/is-not-employer.guard';
-import { IsNotMultiEmployerSystemGuard } from './app-guards/is-not-multi-employer-system-guard/is-not-multi-employer-system-guard.guard';
 import { IsSiteManagerGuard } from './app-guards/is-site-manager-guard/is-site-manager-guard.guard';
+import { IsNotSiteManagerAndIsNotEmployerGuard } from './app-guards/not-siteManager-not-employer-guard/not-siteManager-not-employer-guard.guard';
 
 const routes: Routes = [
 	{
@@ -141,7 +141,7 @@ const routes: Routes = [
 			{
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
-				canActivate: [IsNotMultiEmployerSystemGuard],
+				canActivate: [IsNotSiteManagerAndIsNotEmployerGuard],
 			},
 			{
 				path: 'visa-management',

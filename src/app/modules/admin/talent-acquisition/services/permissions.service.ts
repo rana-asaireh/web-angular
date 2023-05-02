@@ -92,7 +92,8 @@ export class PermissionsService {
 				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
 				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
-				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
+				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT) &&
+				!additionalData.websiteSettings.multi_employer_enabled
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS) {
 			return (
