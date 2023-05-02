@@ -1,6 +1,7 @@
 .stage {
 	height: 65px;
 	width: 175px;
+	border-left: 2px;
 	border-radius: 0;
 	&:hover {
 		filter: brightness(95%);

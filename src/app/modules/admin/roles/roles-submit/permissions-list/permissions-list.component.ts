@@ -51,7 +51,8 @@ export class PermissionsListComponent implements OnInit {
 	// setup permission groups and permissions form controls
 	setupGroups(category: any, catIndex: number): void {
 		category?.permissions.map((permission: any) => {
-			const groupName = (permission.name as string).substring(0, (permission.name as string).indexOf('_'));
+			const groupName =
+				(permission.name as string).substring(0, (permission.name as string).indexOf('_')) || permission.name;
 			if (
 				!this.permissionGroups(catIndex).controls.find((group: any) => {
 					return group?.controls?.key?.value === groupName;

@@ -293,6 +293,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 										formValue[category._id]['display_name_' + criterion._id],
 									weight: criterion.weight,
 									not_calculated: formValue[category._id][criterion._id + 'skip'] || false,
+									optional: criterion.optional,
 									value: formValue[category._id][criterion._id],
 									type: criterion.type,
 								};

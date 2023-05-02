@@ -12,6 +12,7 @@
 				[alertTemplateDetails]="selectedAlertTemplate"
 				[alertTemplateList]="alertTemplatesList"
 				(showEmailClicked)="showAlertTemplate($event)"
+				[websiteSettings]="websiteSettings"
 			>
 			</hyr-email-templates-side-menu>
 		</div>
@@ -25,8 +26,10 @@
 						<hyr-alerts-center-editor-form
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
+							[dictionaryLanguages]="dictionaryLanguages"
+							[(selectedLanguage)]="selectedLanguage"
 							[canResetTemplate]="canResetAllEmailsTemplate"
-							(previewEmailClicked)="preview($event)"
+							(previewEmailClicked)="preview()"
 							(formSubmitted)="submitAlertTemplate($event)"
 						>
 						</hyr-alerts-center-editor-form>
@@ -70,6 +73,7 @@
 		<hyr-email-template-preview
 			*ngIf="selectedAlertTemplate"
 			[emailTemplateItemDetails]="selectedAlertTemplate"
+			[selectedLanguage]="selectedLanguage"
 			(exitPreviewClicked)="exitPreview()"
 		>
 		</hyr-email-template-preview>

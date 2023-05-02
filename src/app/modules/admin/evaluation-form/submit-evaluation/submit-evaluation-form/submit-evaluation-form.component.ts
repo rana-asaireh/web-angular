@@ -16,7 +16,11 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { DEFAULT_EVALUATION_FORM_SCORE, EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	EVALUATION_FORM_QUESTION_TYPES,
+	EVALUATION_TYPE,
+} from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
@@ -31,6 +35,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Input() action = 'create';
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	@Input() evaluationFormScore = 100;
+	type = EVALUATION_TYPE.EVALUATION_FORM;
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -162,6 +167,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 								display_name: item.name,
 								weight: Number(item.weight),
 								type: item.type,
+								optional: !!item.optional,
 							};
 						}),
 						number_of_free_questions: criteriaForm.criterias.filter(

@@ -161,6 +161,10 @@ export class RegistrationFormComponent implements OnInit {
 				} else {
 					const userData = this.currentUserService.getUserData();
 					userData.user.completed = data.completed;
+					userData.user.full_name = data.full_name;
+					userData.user.first_name = data.first_name;
+					userData.user.middle_name = data.middle_name ?? '';
+					userData.user.last_name = data.last_name;
 					this.currentUserService.setUserData(userData, true);
 					this.navigateToProfile();
 				}

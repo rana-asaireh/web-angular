@@ -1,7 +1,13 @@
 <form [formGroup]="form">
 	<div class="row border-bottom pb-3 mb-3">
 		<ng-container *ngFor="let schema of schemas">
-			<div class="col-md-3 my-2" *ngIf="!websiteSettingsService.isHiddenField(schema.key)">
+			<div
+				class="col-md-3 my-2"
+				*ngIf="
+					!websiteSettingsService.isHiddenField(schema.key) &&
+					!(isEmailRequired === false && schema.config?.hideField)
+				"
+			>
 				<hyr-form-input
 					[form]="form"
 					[input]="schema"
@@ -12,17 +18,23 @@
 		</ng-container>
 	</div>
 	<div class="row">
-		<div class="col-md-5 my-3" *ngFor="let fileUploadInput of fileUploadInputs">
-			<hyr-form-input
-				[form]="form"
-				[input]="fileUploadInput"
-				(fileUpdated)="fileUploaded(fileUploadInput)"
-				(fileRemoved)="fileRemoved(fileUploadInput)"
-				(uploadStarted)="fileStartedUploading(fileUploadInput)"
-			></hyr-form-input>
-		</div>
-		<div class="col-md-2 d-flex justify-content-center align-items-center">
-			<!--			<hyr-button label="agency.add_certificates" (clicked)="openCertificatesModal()"></hyr-button>-->
-		</div>
+		<ng-container *ngFor="let fileUploadInput of fileUploadInputs">
+			<div class="col-md-5 my-3" *ngIf="!(isEmailRequired === false && fileUploadInput.config?.hideField)">
+				<hyr-form-input
+					[form]="form"
+					[input]="fileUploadInput"
+					(fileUpdated)="fileUploaded(fileUploadInput)"
+					(fileRemoved)="fileRemoved(fileUploadInput)"
+					(uploadStarted)="fileStartedUploading(fileUploadInput)"
+				></hyr-form-input>
+			</div>
+		</ng-container>
+		<!-- <div *ngIf="isEmailRequired !== false" class="col-md-2 d-flex justify-content-center align-items-center">
+			<hyr-button
+				type="button"
+				label="agency.add_certificates"
+				(clicked)="openCertificatesModal()"
+			></hyr-button>
+		</div> -->
 	</div>
 </form>

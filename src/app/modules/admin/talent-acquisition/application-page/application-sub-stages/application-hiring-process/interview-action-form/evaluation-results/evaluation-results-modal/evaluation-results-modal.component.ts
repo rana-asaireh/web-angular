@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -12,7 +12,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./evaluation-results-modal.component.scss'],
 })
 export class EvaluationResultsModalComponent {
-	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() evaluationResults: Evaluation[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;

@@ -53,7 +53,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		},
 		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
-		placeholder: this.filterPlaceHolder || 'settings.admin.status',
+		placeholder: this.filterPlaceHolder || 'settings.admin.status_key',
 		value: this.filter || '',
 	});
 	rangeFrom: InputBase<string> = new TextBox({
@@ -134,7 +134,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 				...rangeQuery,
 			]);
 		}
-		if (!this.showRangeFrom && !this.showRangeTo) {
+		if (!this.showRangeFrom && !this.showRangeTo && !this.extraFilters.length) {
 			if (this.formData.filter && !isNotNullable(this.formData.query)) {
 				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
 			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
@@ -145,6 +145,20 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 					{ key: 'query', value: this.formData.query },
 				]);
 			}
+		}
+		// to handle extra filters searching
+		if (this.extraFilters.length) {
+			const extraFiltersParams: { key: string; value: string | string[] }[] = [];
+			this.extraFilters.forEach(extraFilter => {
+				if (this.formData[extraFilter.key]) {
+					extraFiltersParams.push({ key: extraFilter.key, value: this.formData[extraFilter.key] });
+				}
+			});
+			this.filtersV2Service.addSearchBarValuesToUrl([
+				{ key: 'filter', value: this.formData?.filter },
+				...(isNotNullable(this.formData?.query) ? [{ key: 'query', value: this.formData.query }] : []),
+				...extraFiltersParams,
+			]);
 		}
 		this.formSubmitted.emit(this.formData);
 	}

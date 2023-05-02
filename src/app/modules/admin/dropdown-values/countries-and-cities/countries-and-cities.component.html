@@ -55,7 +55,12 @@
 									type="btn-outline-dark"
 									(clicked)="onEditCountry(country)"
 									icon="ri-pencil-fill"
-									*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
+									*ngIf="
+										country[type + '_enabled'] &&
+										canUpdateCountry &&
+										!isUniversity &&
+										!country?.is_other
+									"
 								>
 								</hyr-button>
 								<hyr-button
@@ -150,7 +155,8 @@
 										icon="ri-pencil-fill"
 										*ngIf="
 											city[type + '_enabled'] &&
-											(isUniversity ? canUpdateUniversity : canUpdateCity)
+											(isUniversity ? canUpdateUniversity : canUpdateCity) &&
+											!city?.is_other
 										"
 									>
 									</hyr-button>

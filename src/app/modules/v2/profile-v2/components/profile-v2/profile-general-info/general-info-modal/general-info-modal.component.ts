@@ -212,4 +212,14 @@ export class GeneralInfoModalComponent implements OnInit {
 			);
 		}
 	}
+
+	disableSubmitButton(): void {
+		this.modalSchema.isSubmitButtonDisabled = true;
+		this.modalSchema = { ...this.modalSchema };
+	}
+
+	enableSubmitButton(): void {
+		this.modalSchema.isSubmitButtonDisabled = false;
+		this.modalSchema = { ...this.modalSchema };
+	}
 }

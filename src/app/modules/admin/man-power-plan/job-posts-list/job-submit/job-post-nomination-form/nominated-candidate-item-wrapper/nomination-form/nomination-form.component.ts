@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -12,6 +12,8 @@ import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 export class NominationFormComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() uploadStarted = new EventEmitter<any>();
+	@Output() fileUpdated = new EventEmitter<any>();
 	schemas = this.inputsGeneratorService.nominationInputs();
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}

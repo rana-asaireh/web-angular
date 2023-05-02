@@ -1,21 +1,8 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
 	<ng-template #itemTemplate>
-		<div class="mb-2 mt-3" *ngIf="!formGroup.value.signature_image">
-			<label class="mb-1">{{ 'talent_acquisition.use_mouse_to_draw_signature' | translate }}</label>
-			<div class="primary-border primary-radius">
-				<hyr-signature-pad [formGroup]="formGroup"></hyr-signature-pad>
-			</div>
-		</div>
-		<div class="mt-3">
-			<label class="mb-1">
-				<span *ngIf="!formGroup.value.signature_image">{{
-					'talent_acquisition.or_import_your_signature_image' | translate
-				}}</span>
-				<span *ngIf="formGroup.value.signature_image">{{
-					'talent_acquisition.signature_image' | translate
-				}}</span>
-			</label>
-			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="signatureImage"></hyr-dynamic-input-painter>
-		</div>
+		<hyr-signature-form [formGroup]="formGroup"></hyr-signature-form>
+		<ng-container *ngIf="initialSignatureRequired">
+			<hyr-signature-form [formGroup]="formGroup" controlName="initial"></hyr-signature-form>
+		</ng-container>
 	</ng-template>
 </hyr-modal-wrapper>

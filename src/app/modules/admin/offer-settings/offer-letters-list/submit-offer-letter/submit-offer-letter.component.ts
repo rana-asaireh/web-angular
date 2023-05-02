@@ -9,7 +9,8 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 import { Location } from '@angular/common';
-
+import { SalaryScaleService } from '../../salary-scale/service/salary-scale.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 @Component({
 	selector: 'hyr-submit-offer-letter',
 	templateUrl: './submit-offer-letter.component.html',
@@ -34,7 +35,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
 		[this.OFFER_LETTER_TYPES.ROUTING_DOCS]: this.routingDocService,
 	};
-
+	levels: SalaryScaleLevel[] = [];
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private route: ActivatedRoute,
@@ -44,6 +45,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		private paginationService: PaginationService,
 		private routingDocService: RoutingDocService,
 		private location: Location,
+		private salaryScaleService: SalaryScaleService,
 	) {
 		this.isPreview = this.router?.getCurrentNavigation()?.extras?.state?.isPreview;
 	}
@@ -58,6 +60,9 @@ export class SubmitOfferLetterComponent implements OnInit {
 		if (this.isPreview) {
 			this.preview();
 		}
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+			this.levels = result;
+		});
 	}
 
 	getOfferLetterDetails(): void {

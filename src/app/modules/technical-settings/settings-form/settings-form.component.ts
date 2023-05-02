@@ -32,7 +32,6 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
-
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -311,6 +310,19 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	showNominationSection: DynamicInput = {
+		key: 'show_nominee_section',
+		label: 'technical_settings.show_nomination',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	hideSalaryScale: DynamicInput = {
 		key: 'hide_salary_scale',
 		label: 'technical_settings.hide_salary_scale',
@@ -484,6 +496,7 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+
 	allowMoveToPreviousStage: DynamicInput = {
 		key: 'allow_move_to_previous_stage',
 		label: 'technical_settings.allow_move_to_previous_stage',
@@ -495,12 +508,15 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	defaultLanguage: DynamicInput = {
-		key: 'default_language',
-		label: 'technical_settings.default_language',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
+	abilityToShowExEmployee: DynamicInput = {
+		key: 'ability_to_show_is_ex_employee',
+		label: 'technical_settings.ability_to_show_is_ex_employee',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
 		},
 	};
 	targetedOrgStructureEnabled: DynamicInput = {
@@ -517,6 +533,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
 	stageTemplatesEnabled: DynamicInput = {
 		key: 'stage_templates_enabled',
 		label: 'technical_settings.stage_templates_enabled',
@@ -662,6 +679,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	abilityToNotifyTheCandidateOnceMoveUserFromStageToOther: DynamicInput = {
+		key: 'notify_candidate_once_moved',
+		label: 'technical_settings.notify_candidate_once_moved',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	enableVisibilityOfContractType: DynamicInput = {
 		key: 'enable_contract_type',
 		label: 'technical_settings.enable_visibility_of_contract_type',
@@ -789,7 +818,30 @@ export class SettingsFormComponent implements OnInit {
 			max: 50,
 		},
 	};
+	agencyCandidateProtectedWorkFlow: DynamicInput = {
+		key: 'apply_new_agency_work_flow',
+		label: 'technical_settings.apply_new_agency_work_flow',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	isPasswordLifeTimeEnabled = false;
+
+	careerFairEnabled: DynamicInput = {
+		key: 'career_fair_enabled',
+		label: 'technical_settings.career_fair_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -892,6 +944,17 @@ export class SettingsFormComponent implements OnInit {
 			},
 		);
 	}
+	hiringManagerSuggestedJob: DynamicInput = {
+		key: 'hiring_manager_suggesting_job',
+		label: 'technical_settings.hiring_manager_suggesting_job',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
@@ -963,9 +1026,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
+			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.limited_sessions = websiteSettings.limited_sessions;
@@ -983,6 +1048,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
+			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
@@ -991,6 +1057,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
+			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
+
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
 			formValue.notify_candidate = websiteSettings.notify_candidate;
 			formValue.edit_job_on_request = websiteSettings.edit_job_on_request;
@@ -999,6 +1067,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_line_score_evaluation_form = websiteSettings.enable_line_score_evaluation_form;
 			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
+			formValue.apply_new_agency_work_flow = websiteSettings.apply_new_agency_work_flow;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1006,6 +1075,7 @@ export class SettingsFormComponent implements OnInit {
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
+			formValue.career_fair_enabled = websiteSettings?.career_fair_enabled;
 			formValue.password_life_time = websiteSettings?.password_life_time?.toString() || '0';
 			this.passwordLifeTime.answer = [websiteSettings?.password_life_time?.toString() || '0'];
 			this.limitedSessions.answer = [websiteSettings?.limited_sessions?.toString()];
@@ -1212,9 +1282,11 @@ export class SettingsFormComponent implements OnInit {
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
+				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
+				show_nominee_section: this.formGroup.value.show_nominee_section,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				limited_sessions: this.formGroup.value.limited_sessions,
 				password_life_time_enabled: this.formGroup.value.password_life_time_enabled,
@@ -1227,6 +1299,7 @@ export class SettingsFormComponent implements OnInit {
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
+				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
 				company_website: this.formGroup.value.company_website,
@@ -1236,6 +1309,7 @@ export class SettingsFormComponent implements OnInit {
 				notify_candidate: this.formGroup.value.notify_candidate,
 				enable_contract_type: this.formGroup.value.enable_contract_type,
 				edit_job_on_publish: !!this.formGroup.value.edit_job_on_publish,
+				notify_candidate_once_moved: !!this.formGroup.value.notify_candidate_once_moved,
 				enable_line_score_evaluation_form: this.showEnableLineScoreEvaluationForm
 					? !!this.formGroup.value.enable_line_score_evaluation_form
 					: false,
@@ -1246,6 +1320,7 @@ export class SettingsFormComponent implements OnInit {
 				must_view_profile_before_action: this.formGroup.value.must_view_profile_before_action,
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
+				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
@@ -1257,6 +1332,7 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.number_of_decimals_digits_for_benefits
 					: 2,
 				allow_skip_evaluation_question: this.formGroup.value.allow_skip_evaluation_question,
+				career_fair_enabled: this.formGroup.value.career_fair_enabled,
 				password_history: this.formGroup.value.numberOfPasswords,
 				microsoft_enabled: this.formGroup.value.microsoft_enabled,
 				microsoft_api_link: this.formGroup.value.microsoft_api_link,

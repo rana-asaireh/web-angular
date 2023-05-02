@@ -1,0 +1,40 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
+			{{ 'career_fair_events.career_fair_events' | translate }}
+		</h2>
+		<div
+			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+		>
+			<hyr-search-input [canShowSearch]="true"></hyr-search-input>
+			<hyr-button
+				*ngIf="canCreate"
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="career_fair_events.new"
+				(clicked)="createEvent()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!careerFairEventList?.totalDocs"></hyr-no-results-found>
+	<div class="my-2">
+		<hyr-career-fair-event-item
+			*ngFor="let event of careerFairEventList?.docs"
+			[event]="event"
+			[canUpdate]="canUpdate"
+			[canDelete]="canDelete"
+			[canViewDetails]="canViewDetails"
+			(deleteClicked)="deleteEvent($event)"
+		>
+		</hyr-career-fair-event-item>
+	</div>
+	<hyr-pagination
+		*ngIf="careerFairEventList?.docs && careerFairEventList?.totalDocs"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+</div>

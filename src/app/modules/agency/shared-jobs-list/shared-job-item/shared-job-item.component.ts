@@ -31,6 +31,8 @@ export class SharedJobItemComponent implements OnInit {
 	isAdmin = false;
 	websiteSettings: WebsiteSettings | undefined;
 	USER_TYPES = USER_TYPES;
+	currentUserLanguage = '';
+	agencyCandidateProtectedWorkFlow = false;
 
 	constructor(
 		private router: Router,
@@ -59,16 +61,18 @@ export class SharedJobItemComponent implements OnInit {
 				showPreviewContainer: false,
 				showValidationMsg: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.agenciesService.validateCvsFile(file, this.sharedJob.job_post._id);
+					return this.agenciesService.validateCvsFile(
+						this.agencyCandidateProtectedWorkFlow,
+						file,
+						this.sharedJob.job_post._id,
+					);
 				},
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
-		if (this.isAdmin) {
-			this.getWebsiteSettings();
-		}
+		this.getWebsiteSettings();
 	}
 
 	uploadCVClicked(): void {
@@ -82,6 +86,7 @@ export class SharedJobItemComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
+			this.agencyCandidateProtectedWorkFlow = settings.apply_new_agency_work_flow;
 		});
 	}
 

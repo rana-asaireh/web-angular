@@ -1,6 +1,7 @@
 {
     "job_seeker": {
         "requisition_status":"حالة الطلب",
+        "offer_signed_on_site" : "تم الموافقة على العرض الوظيفي في مقر الشركة",
         "reason_is_required": "السبب مطلوب",
         "change": "تغيير",
         "joining_date_updated_successfully": "تم تحديث تاريخ الانضمام بنجاح",

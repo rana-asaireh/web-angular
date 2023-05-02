@@ -32,7 +32,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() registrationFormStep: RegistrationFormStep | undefined;
 	@Input() sectionIndex!: number;
 	@Input() activeFieldIndex = -1; // will be used in case just we need to show one field in the section like profile case
-	@Input() profileData!: Profile;
+	@Input() profileData!: Profile | {};
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
 	@Input() showCompositeWrapper = true;
@@ -581,7 +581,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	deleteCompositeField(
-		field: any,
 		sectionIndex: number,
 		fieldIndex: number,
 		mainCompositeFieldIndex: number,
@@ -590,10 +589,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.body = this.translateService.instant(
-			'settings.form_builder.are_you_sure_you_want_to_delete',
-			{
-				label: this.translateService.instant(`fields_list.${field.label}`),
-			},
+			'settings.form_builder.are_you_sure_you_want_to_delete_this',
 		);
 		modalReference.result.then(
 			() => {

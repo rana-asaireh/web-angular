@@ -71,6 +71,7 @@
 	<ng-template #applyToJobModal>
 		<hyr-apply-to-job-modal
 			[currentJobPost]="applicantData?.job_post?._id"
+			[userId]="applicantData.jobseeker._id"
 			(closeModal)="closeModal()"
 			(appliedToJob)="applyToJob($event)"
 			[isLoading]="isLoading"
@@ -106,7 +107,7 @@
 	<ng-template #moveCandidateToNextStageModal>
 		<hyr-move-candidate-to-next-stage-modal
 			(closeModal)="closeModal()"
-			(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
+			(candidateMovedToNextStage)="moveCandidateToNextStage($event)"
 			[jobDetails]="jobDetails"
 			[applicantData]="applicantData"
 		>

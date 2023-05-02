@@ -1,4 +1,5 @@
 export const JOB_STATUS = {
+	SUGGESTED_JOB: 'Suggested - Job',
 	REQUESTED_PENDING: 'Requested - Pending',
 	REQUESTED_APPROVED: 'Requested - Approved',
 	REQUESTED_REJECTED: 'Requested - Rejected',
@@ -58,6 +59,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	EXPORT_JOB: 'export_job',
 	EXPORT_APPLICATIONS: 'export_applications',
 	GENERATE_REPORT: 'generate_report',
+	CONVERT_JOB: 'convert_job',
 };
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',

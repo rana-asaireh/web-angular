@@ -12,7 +12,6 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { ElasticResponse } from '@shared/models/elastic.model';
-
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -27,6 +26,8 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -43,12 +44,14 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
 	received = false;
-	params = {};
+	params: any = {};
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	canSuggest = false;
+	canSeeVacancyDropDown = false;
 	casAssignRecruiterJobsCount = 0;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -60,6 +63,20 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	selectedJobPost!: JobPost;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
+	currentUserLanguage = '';
+	jobType: DynamicInput = {
+		key: 'jobType',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		answer: ['planned'],
+		label: 'vacancy_type',
+		options: [
+			{ _id: 'planned', option: 'planned' },
+			{ _id: 'suggested', option: 'suggested' },
+		],
+		config: {
+			translationsPrefix: 'man_power_plan',
+		},
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -73,6 +90,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		public filtersV2Service: FiltersV2Service,
 		private modalService: NgbModal,
 		private jobPostListService: JobPostListService,
+		private route: ActivatedRoute,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
@@ -80,19 +98,32 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.loadOrganizationStructures();
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
-
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadPosts();
-		});
 		this.getWebsiteSettings();
-		this.initRoles();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getWebsiteSettings(): void {
+		let subscribtionGotData = false;
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
+			this.initRoles();
+			// To not call listener twice.
+			if (Object.keys(data).length && !subscribtionGotData) {
+				subscribtionGotData = true;
+				this.queryParamsListener();
+			}
+		});
+	}
+
+	queryParamsListener(): void {
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
+			if (this.activatedRoute.snapshot.queryParams?.suggested) {
+				this.jobType.answer = ['suggested'];
+			}
+
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadPosts();
 		});
 	}
 
@@ -114,6 +145,19 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 				this.initUserOrgStructuresDropdown();
 			});
 		}
+	}
+
+	jobTypeChanged(event: any): void {
+		const queryParams = { ...this.route.snapshot.queryParams };
+		event.event.id === 'suggested'
+			? (delete queryParams?.planned, (queryParams.suggested = true))
+			: (delete queryParams?.suggested, (queryParams.planned = true));
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams,
+			skipLocationChange: false,
+			replaceUrl: false,
+		});
 	}
 
 	reset(event: FormGroup): void {
@@ -138,6 +182,15 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
+
+		this.canSuggest =
+			this.websiteSettings.hiring_manager_suggesting_job &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+				this.currentUserService.isSuperAdmin());
+
+		this.canSeeVacancyDropDown =
+			this.websiteSettings.hiring_manager_suggesting_job &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	initUserOrgStructuresDropdown(): void {
@@ -170,6 +223,16 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			...this.activatedRoute?.snapshot?.queryParams,
 			planned: true,
 		};
+		if (
+			this.params?.suggested &&
+			this.websiteSettings?.hiring_manager_suggesting_job &&
+			(this.activatedRoute.snapshot.url?.[0]?.path === 'budget-vacancies' ||
+				!this.activatedRoute.snapshot?.url?.[0]?.path)
+		) {
+			delete this.params?.planned;
+		} else {
+			delete this.params?.suggested;
+		}
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
@@ -226,6 +289,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	addBudgetedVacancies(): void {
 		this.router.navigate(['admin/man-power-plan/add-vacancy']);
+	}
+
+	suggestJob(): void {
+		this.router.navigate(['admin/man-power-plan/suggest-vacancy']);
 	}
 
 	openJobPostSubmit(id: string, requestJob: boolean = false): void {

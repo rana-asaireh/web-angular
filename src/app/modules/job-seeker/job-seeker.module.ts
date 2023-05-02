@@ -12,15 +12,9 @@ import { RegistrationFormsListComponent } from './registration-form/components/r
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
-import { RegistrationFormSectionFormComponent } from './registration-form/components/registration-form-section-form/registration-form-section-form.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
-const components = [
-	RegistrationFormsListComponent,
-	RegistrationFormsListContainerComponent,
-	RegistrationFormComponent,
-	RegistrationFormSectionFormComponent,
-];
+const components = [RegistrationFormsListComponent, RegistrationFormsListContainerComponent, RegistrationFormComponent];
 @NgModule({
 	declarations: [components],
 	imports: [

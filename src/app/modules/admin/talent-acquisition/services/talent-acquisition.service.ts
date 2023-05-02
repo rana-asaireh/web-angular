@@ -7,7 +7,7 @@ import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
@@ -19,7 +19,7 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
-import { DownloadProcessLogs, ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -556,13 +556,13 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	getProcessLogs(id: string): Observable<any> {
+	getProcessLogs(id: string): Observable<ProcessLog[]> {
 		const lang = (this.currentUserService.getCurrentLanguage() || 'EN').toUpperCase();
-		return this.http.get<ProcessLogs>(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
-			map((data: ProcessLogs) => {
+		return this.http.get<ProcessLog[]>(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
+			map((data: ProcessLog[]) => {
 				// Format Reason
-				data.stages.forEach((stage: StageObj) => {
-					stage.comments.forEach((comment: Comment) => {
+				data.forEach((processLog: ProcessLog) => {
+					processLog.comments.forEach((comment: Comment) => {
 						if (comment.rejection_reason && comment.rejection_reason?._id !== ALL_OPTIONS_ID) {
 							comment.reason = comment.rejection_reason.translations[lang].name;
 						}
@@ -603,7 +603,9 @@ export class TalentAcquisitionService {
 							if (value.name === 'Unknown') {
 								value.name = this.translateService.instant('others.unknown');
 							} else if (!value.translations) {
-								value.name = this.translateService.instant(`others.${value.name}`);
+								if (item.name !== 'Applications Received By Age Group') {
+									value.name = this.translateService.instant(`others.${value.name}`);
+								}
 							} else {
 								value.name = this.translateFieldService.translateField(value);
 							}
@@ -620,11 +622,10 @@ export class TalentAcquisitionService {
 					if (100 - Math.ceil(value.total)) {
 						value.values.push({
 							name: this.translateService.instant('others.other'),
-							percentage: 100 - Math.ceil(value.total),
+							percentage: 100 - value.total,
 						});
 					}
 				});
-
 				return { mainBarsData, otherBarsData };
 			}),
 		);
@@ -732,7 +733,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getEvaluationResults(interviewId: string): Observable<EvaluationResult[]> {
+	getEvaluationResults(interviewId: string): Observable<Evaluation[]> {
 		return this.http.get(apiPaths.admin.talentAcquisition.evaluationResults.replace('{id}', interviewId)).pipe(
 			map((data: any) => {
 				return data;

@@ -15,8 +15,14 @@ import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-la
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
+import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 
 const routes: Routes = [
+	{
+		path: 'viewer',
+		component: FilesViewerComponent,
+		canActivate: [AuthenticatedGuard],
+	},
 	{
 		path: 'auth',
 		component: AuthLayoutComponent,
@@ -104,7 +110,7 @@ const routes: Routes = [
 			},
 			{
 				path: 'reminders',
-				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
+				loadChildren: () => import('./modules/v2/reminder-v2/reminder-v2.module').then(m => m.RemindersModule),
 			},
 			{
 				path: 'job-extra-fields',
@@ -165,6 +171,10 @@ const routes: Routes = [
 			{
 				path: 'audit-log',
 				loadChildren: () => import('./modules/admin/audit-log/audit-log.module').then(m => m.AuditLogModule),
+			},
+			{
+				path: 'career-fair-events',
+				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
 			},
 		],
 	},

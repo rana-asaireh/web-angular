@@ -14,7 +14,8 @@
 					<span class="text-color"
 						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
 						<span class="text-info text-capitalize">
-							{{ interview?.job_application?.job_post?.basic_details?.title }}</span
+							{{ interview?.job_application?.job_post?.translations?.[currentUserLanguage]?.title ||
+								interview?.job_application?.job_post?.basic_details?.title }}</span
 						></span
 					>
 				</div>
@@ -62,10 +63,14 @@
 					</div>
 					<div class="header-btn">
 						<hyr-button
-							label="talent_acquisition.set_reminder"
+							[label]="
+								interview.reminder
+									? 'talent_acquisition.edit_reminder'
+									: 'talent_acquisition.set_reminder'
+							"
 							icon="ri-notification-3-line"
 							type="btn-outline-dark"
-							(clicked)="openReminderFormModal()"
+							(clicked)="openReminderFormModal(interview, interview.reminder)"
 							[block]="true"
 						></hyr-button>
 					</div>
@@ -192,7 +197,8 @@
 					}}</span>
 
 					<p class="pt-1 text-color">
-						{{ interview?.job_application?.job_post?.basic_details?.title }}
+						{{ interview?.job_application?.job_post?.translations?.[currentUserLanguage]?.title ||
+							interview?.job_application?.job_post?.basic_details?.title }}
 						<span
 							class="ml-1 text-primary cursor-pointer text-underlined"
 							(click)="redirectToJobDetails()"

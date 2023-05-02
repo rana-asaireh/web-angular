@@ -15,6 +15,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class ApplyToJobModalComponent implements OnInit {
 	@Input() currentJobPost?: string;
+	@Input() userId? = '';
 	@Input() isLoading = false;
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
@@ -46,7 +47,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	// get list of jobs to select the applied stage destination
 	getJobsList(event?: any): any {
 		this.candidateSearchService
-			.getJobsList(this.currentJobPost || '', event?.data?.term)
+			.getJobsList(this.currentJobPost || '', event?.data?.term, this.userId)
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 					return {

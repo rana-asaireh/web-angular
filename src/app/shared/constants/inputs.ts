@@ -122,8 +122,6 @@ export enum DROPDOWN_VALUES {
 	LANGUAGES_KNOWN = 'languagesKnown',
 	VISA_STATUS = 'visaStatus',
 	NATIONALITIES = 'nationalities',
-	COUNTRY_OF_THE_JOB = 'countryOfTheJob',
-	COUNTRY = 'country',
 	GENDER = 'gender',
 	MARITAL_STATUS = 'maritalStatus',
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',

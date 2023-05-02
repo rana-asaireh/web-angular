@@ -1,0 +1,45 @@
+<div class="row">
+	<div class="col-12 col-lg-3 pl-3">
+		<div class="page-head py-1">
+			{{ 'career_fair_events.advanced_filter' | translate }}
+		</div>
+		<hyr-search-schema-builder
+			[searchData]="elasticData"
+			[searchSchema]="careerFairEventApplicationsSchema"
+		></hyr-search-schema-builder>
+	</div>
+	<div class="col-12 col-lg-9">
+		<div class="d-flex justify-content-between mb-2">
+			<span class="fs-18">
+				{{ 'career_fair_events.event_details' | translate }}
+			</span>
+			<div class="d-flex">
+				<hyr-button
+					(clicked)="downloadReport()"
+					classes="mr-2 btn-outline-primary btn-sm"
+					label="career_fair_events.download_career_fair_report"
+				></hyr-button>
+				<hyr-back></hyr-back>
+			</div>
+		</div>
+		<hyr-career-fair-event-item
+			*ngIf="careerFairEvent"
+			[event]="careerFairEvent"
+			[showQRCode]="false"
+			[canUpdate]="canUpdate"
+			[canDelete]="canDelete"
+		></hyr-career-fair-event-item>
+		<div class="my-2">
+			<hyr-career-fair-event-candidates [candidates]="candidates"></hyr-career-fair-event-candidates>
+		</div>
+		<hyr-pagination
+			*ngIf="candidates?.totalDocs"
+			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

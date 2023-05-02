@@ -192,6 +192,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			.subscribe(data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				modal.result.then(
 					result => {

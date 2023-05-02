@@ -73,7 +73,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		},
 	};
 	activeStage: Stage = this.defaultStage;
-	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 	selectedApplicantsIdsForBulkInterview: string[] = [];
 	searchQuery: {
@@ -168,7 +167,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.defaultCurrency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 	}
@@ -180,7 +178,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			totalCount += stage.applications_count;
 		});
 		stages?.unshift({
-			name: 'man_power_plan.applications',
+			name: 'man_power_plan.all_applications',
 			applications_count: totalCount,
 			fixed_name: APPLICATION_STAGES.APPLICATION,
 		});
@@ -236,8 +234,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...(this.questionnaireFilters?.filters.length && {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
 			}),
-			...params,
 			...this.route.snapshot.queryParams,
+			...params,
 		};
 		if (stageId) {
 			this.searchQuery = {

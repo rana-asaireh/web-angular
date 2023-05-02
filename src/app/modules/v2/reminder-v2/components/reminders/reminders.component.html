@@ -1,0 +1,67 @@
+<div class="pb-3">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-button
+				label="settings.reminders.add_new"
+				size="btn-lg"
+				icon="ri-add-circle-fill"
+				(clicked)="editReminder()"
+				blockOn="lg"
+				*ngIf="canCreate"
+				class="w-lg-100"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+</div>
+<hyr-no-results-found [noResultsFound]="!remindersList?.docs?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
+
+<div class="row mx-n1">
+	<div class="p-1 col-md-6" *ngFor="let reminder of remindersList?.docs">
+		<hyr-primary-card-wrapper [showHeader]="false">
+			<ng-template #itemTemplate>
+				<div class="d-flex justify-content-between align-items-md-center text-left">
+					<div class="d-flex flex-wrap">
+						<div
+							class="d-flex justify-content-center rounded-lg align-items-center icon-container bg-primary-100 text-primary mr-2 mb-2 mb-md-0"
+						>
+							<i class="ri-notification-3-line"></i>
+						</div>
+						<div class="d-flex flex-column fs-16">
+							<p class="m-0 font-weight-bold">{{ getReminderAction(reminder) }}</p>
+							<div class="mt-1 text-color">
+								{{ 'settings.created_on' | translate }}:
+								{{ getReminderCreationDate(reminder) | localizedDate: 'd MMM, y' }}
+							</div>
+						</div>
+					</div>
+					<div class="d-flex gap-1">
+						<hyr-button
+							type="btn-outline-dark"
+							icon="ri-pencil-fill"
+							(clicked)="editReminder(reminder._id)"
+							*ngIf="canUpdate"
+						></hyr-button>
+						<hyr-button
+							type="btn-outline-danger"
+							icon="ri-delete-bin-fill"
+							(clicked)="deleteReminder(reminder._id)"
+							*ngIf="canDelete"
+						></hyr-button>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<div class="col-12">
+		<hyr-pagination
+			*ngIf="remindersList && remindersList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

@@ -12,16 +12,11 @@
 
 		<ng-template #buttonsTemplate>
 			<div *ngIf="canMoveCandidate()">
-				<hyr-button label="others.no" (clicked)="closeModalFunction()" [disabled]="isLoading"></hyr-button>
-				<hyr-button
-					classes="btn-primary"
-					label="others.yes"
-					(clicked)="onSubmit()"
-					[disabled]="isLoading"
-				></hyr-button>
+				<hyr-button label="others.no" (clicked)="closeModalFunction()"></hyr-button>
+				<hyr-button classes="btn-primary" label="others.yes" (clicked)="onSubmit()"></hyr-button>
 			</div>
 			<div *ngIf="!canMoveCandidate()">
-				<hyr-button label="others.cancel" (clicked)="closeModalFunction()" [disabled]="isLoading"></hyr-button>
+				<hyr-button label="others.cancel" (clicked)="closeModalFunction()"></hyr-button>
 			</div>
 		</ng-template>
 	</ng-template>

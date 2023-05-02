@@ -1,5 +1,9 @@
 {
     "technical_settings": {
+        "agency" : "Agency",
+        "apply_new_agency_work_flow" : "Apply Agency Candidate Protected Work Flow",
+        "hiring_manager_suggesting_job" : "Enable hiring manager suggested jobs workflow",
+        "ability_to_show_is_ex_employee": "Hide is ex employee question",
         "languages": "Languages",
         "language_name": "Language name",
         "language_native_name": "Language native name",
@@ -15,6 +19,7 @@
         "phone_field_settings": "Phone field settings",
         "phone_default_country": "Phone default country",
         "password_life_time_enabled": "Enable password life time",
+        "show_nomination":"Show the nominee section in job post",
         "password_life_time":"Password Life Time",
         "password_life_time_excepted_users": "Password life time excepted users",
         "limited_sessions":"Limited Sessions",
@@ -139,12 +144,15 @@
         "comment_on_request_job":"Enable Comment On Job Request",
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
+        "notify_candidate_once_moved": "ability to notify the candidate",
         "enable_visibility_of_contract_type": "Enable Contract Type",
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",
         "must_view_profile_before_action": "Must view profile before action",
         "matching_score_enabled": "Matching Score Enabled",
         "connect_org_structure_with_job_template": "Connect org structure with job template",
+        "career_fair_settings": "Career Fair Settings",
+        "career_fair_enabled": "Career Fair Enabled",
         "microsoft": {
             "title": "Microsoft Integration",
             "enabled": "Enabled",

@@ -20,7 +20,7 @@ export class JobListItemComponent implements OnInit {
 	isVisbilityWebsiteSettingEnabled = false;
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
-
+	currentUserLanguage = '';
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
@@ -36,6 +36,7 @@ export class JobListItemComponent implements OnInit {
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 			this.isVisbilityWebsiteSettingEnabled = settings.show_org_structure_unit;
 		});
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	checkStartDateBiggerThanTodayDate(): boolean {
@@ -76,7 +77,9 @@ export class JobListItemComponent implements OnInit {
 
 	navigateToJobDetails(): void {
 		this.router.navigateByUrl(
-			this.isPublic ? 'details/' + this.jobPost._id : '/job-seeker/jobs/details/' + this.jobPost._id,
+			!this.currentUserService.getUserData()
+				? '/jobs/details/' + this.jobPost._id
+				: '/job-seeker/jobs/details/' + this.jobPost._id,
 		);
 	}
 }

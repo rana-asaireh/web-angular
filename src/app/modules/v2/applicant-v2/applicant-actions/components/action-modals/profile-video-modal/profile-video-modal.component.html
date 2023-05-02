@@ -3,7 +3,7 @@
 		<video class="w-100" [src]="video" controls *ngIf="video"></video>
 		<div
 			*ngIf="!video"
-			class="d-flex flex-column justify-content-center align-items-center h-100 text-primary bg-primary-100 p-5 rounded-lg profile-video"
+			class="d-flex flex-column justify-content-center align-items-center h-100 text-primary bg-primary-100 p-5 rounded-lg w-100"
 		>
 			<i [class.font-weight-bolder]="true" class="fs-35 ri-vidicon-line"></i>
 			<span class="fs-14 text-color mt-2">{{ 'job_seeker.no_profile_video_uploaded' | translate }}</span>

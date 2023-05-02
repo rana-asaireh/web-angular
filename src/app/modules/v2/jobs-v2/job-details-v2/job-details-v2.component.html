@@ -17,7 +17,9 @@
 					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
 						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
 					</div>
-					<div class="mb-2 font-weight-bolder fs-24 text-wrap">{{ jobDetails?.basic_details?.title }}</div>
+					<div class="mb-2 font-weight-bolder fs-24 text-wrap">
+						{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
+					</div>
 
 					<div
 						*ngIf="jobDetails?.extra_details?.job_city || jobDetails?.extra_details?.job_country?.job_post"
@@ -267,7 +269,8 @@
 							</div>
 							<div
 								class="text-color paragraph-container"
-								[innerHTML]="jobDetails?.extra_details?.job_description"
+								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
+								"
 							></div>
 						</div>
 						<div class="pb-4 mb-3 border-bottom">
@@ -276,7 +279,8 @@
 							</div>
 							<div
 								class="text-color paragraph-container"
-								[innerHTML]="jobDetails?.extra_details?.job_requirements"
+								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||
+								jobDetails?.extra_details?.job_requirements"
 							></div>
 						</div>
 

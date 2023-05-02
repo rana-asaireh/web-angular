@@ -127,13 +127,7 @@
 								type="btn-danger-light"
 								icon="ri-close-line"
 								(click)="
-									deleteCompositeField(
-										field,
-										sectionIndex,
-										fieldIndex,
-										mainCompositeFieldIndex,
-										field.key
-									)
+									deleteCompositeField(sectionIndex, fieldIndex, mainCompositeFieldIndex, field.key)
 								"
 								*ngIf="
 									field.multiple &&
@@ -387,7 +381,6 @@
 											icon="ri-close-line"
 											(click)="
 												deleteCompositeField(
-													field,
 													sectionIndex,
 													fieldIndex,
 													mainCompositeFieldIndex,

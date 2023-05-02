@@ -5,13 +5,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import {
-	InterviewApprover,
-	Evaluation,
-	Interviewer,
-	InterviewGETModel,
-	interviewType,
-} from '@shared/models/interview.model';
+import { InterviewApprover, Interviewer, InterviewGETModel, interviewType } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
@@ -34,9 +28,12 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LocationsService } from '../../../../dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
-import { InterviewReminderFormFormComponent } from './interview-reminder-form/interview-reminder-form.component';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
+import { ReminderFormModalComponent } from '@v2/reminder-v2/components/reminder-form-modal/reminder-form-modal.component';
+import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
+import { Reminder } from '@shared/models/reminders.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -100,6 +97,8 @@ export class InterviewItemComponent implements OnInit {
 	recruiters: string[] = [];
 	showTimer = false;
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
+	currentUserLanguage = '';
+
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,
@@ -124,6 +123,7 @@ export class InterviewItemComponent implements OnInit {
 		this.checkIfMeetingTypeExists(this.interview?.details?.online_meetings?.[0]?.type);
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadWebsiteSettings(): void {
@@ -421,8 +421,12 @@ export class InterviewItemComponent implements OnInit {
 		return undefined;
 	}
 
-	openReminderFormModal(): void {
-		this.modalService.open(InterviewReminderFormFormComponent);
+	openReminderFormModal(interview: InterviewGETModel, reminderInfo?: string): void {
+		const modal = this.modalService.open(ReminderFormModalComponent);
+		modal.componentInstance.reminderCategory = REMINDERS_CATEGORY.INTERVIEW;
+		modal.componentInstance.categoryReminderItemObjectId = interview._id;
+		modal.componentInstance.reminderId = reminderInfo;
+		modal.result.then((result: Reminder) => (this.interview.reminder = result._id));
 	}
 
 	redirectToProfile(): void {

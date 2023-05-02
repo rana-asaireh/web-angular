@@ -1,6 +1,9 @@
 <div class="d-flex justify-content-between w-100 pb-3 text-left">
 	<div class="d-flex flex-column text-capitalize">
-		<span class="font-weight-bold">{{ historyItem.job_post?.basic_details?.title }}</span>
+		<span
+			class="font-weight-bold"
+			>{{ historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title }}</span
+		>
 		<span class="text-color my-1">
 			{{ historyItem.job_post?.extra_details?.job_city | joinArray }}
 			<span *ngIf="historyItem.job_post?.extra_details?.job_country?.job_post">

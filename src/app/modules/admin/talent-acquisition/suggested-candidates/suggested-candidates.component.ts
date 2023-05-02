@@ -12,6 +12,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-suggested-candidates',
@@ -23,6 +24,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 	jobTitle = '';
 	currency = '';
 	suggestedCandidates!: SuggestedCandidates;
+	currentUserLanguage = '';
 
 	constructor(
 		private location: Location,
@@ -35,15 +37,18 @@ export class SuggestedCandidatesComponent implements OnInit {
 		public modalService: NgbModal,
 		private tagsService: TagsService,
 		public paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.route.paramMap.subscribe((param: ParamMap) => {
 				this.jobId = param.get('jobId') as string;
 				this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
-					this.jobTitle = response.basic_details.title;
+					this.jobTitle =
+						response?.translations?.[this.currentUserLanguage]?.title || response?.basic_details?.title;
 				});
 				this.getSuggestedCandidates(this.jobId, this.paginationService.pagination.page);
 			});

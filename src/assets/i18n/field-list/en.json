@@ -2,6 +2,8 @@
     "fields_list": {
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
+        "agency_applications" : "Applications",
+        "agency_candidates" : "Agency Candidates",
         "same_field_already_added":"Same Field Already Added",
         "contract_periods":"Contract Periods",
         "education_grading_system_range": "Grading System Range",
@@ -268,6 +270,15 @@
         "level":"Level",
         "role":"Role",
         "organization_structure":"Organization Structure",
-        "salary_range": "Salary Range"
+        "salary_range": "Salary Range",
+        "registration_date_to": "Registration Date To",
+        "registration_date_from": "Registration Date From",
+        "sign_up_date": "Sign Up Date",
+        "basic information": "Basic Information",
+        "Enter Your Employment Number": "Enter Your Employment Number ",
+        "from_internal_database":"From Internal Database",
+        "performance_result":"Performance Result",
+        "education":"Education",
+        "fields_of_study":"Fields Of Study"
     }
 }

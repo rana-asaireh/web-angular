@@ -65,6 +65,13 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	initialCandidateSigniture: InputBase<boolean> = new Checkbox({
+		key: 'initial_candidate_signature',
+		label: 'settings.stages_builder.initial_candidate_signature',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	associatedAction: InputBase<string> = new Dropdown({
 		key: 'action',
 		label: 'associated_action',
@@ -191,6 +198,7 @@ export class StageFormComponent implements OnInit {
 			final_stage: stageDetails.fixed ? stageDetails.final_stage : false,
 			joining_date_required: stageDetails.joining_date_required,
 			candidate_signature_required: stageDetails.candidate_signature_required,
+			initial_candidate_signature: stageDetails.initial_candidate_signature,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
 			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
@@ -225,6 +233,7 @@ export class StageFormComponent implements OnInit {
 			this.candidateSignatureRequired,
 			this.ccStakeholders,
 			this.onSiteCandidateSignature,
+			this.initialCandidateSigniture,
 		]);
 	}
 
@@ -244,7 +253,6 @@ export class StageFormComponent implements OnInit {
 				};
 			}),
 		);
-		console.log(this.associatedAction);
 	}
 
 	translateField(item: StageAction): string {
@@ -317,6 +325,7 @@ export class StageFormComponent implements OnInit {
 					joining_date_required: !!this.form.value.joining_date_required,
 					with_routing_doc: !!this.form.value.with_routing_doc,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
+					initial_candidate_signature: !!this.form.value.initial_candidate_signature,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action || undefined,
 					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
@@ -361,6 +370,7 @@ export class StageFormComponent implements OnInit {
 					with_routing_doc: !!this.form.value.with_routing_doc,
 					joining_date_required: !!this.form.value.joining_date_required,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
+					initial_candidate_signature: !!this.form.value.initial_candidate_signature,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action,
 					order: this.stageDetails?.order || 3,

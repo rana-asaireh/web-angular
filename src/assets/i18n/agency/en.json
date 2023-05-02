@@ -1,5 +1,7 @@
 {
     "agency": {
+        "candidate_converted_successfully" : "Candidate converted successfully",
+        "agency_candidates" : "Agency Candidates",
         "no_of_jobs_active": "No. of Jobs Active",
         "no_of_jobs_assigned": "No. Of Jobs Assigned",
         "no_of_profiles_uploaded": "No. Of Profiles Uploaded",
@@ -14,6 +16,7 @@
         "professional_information": "Professional Information",
         "cancel": "Cancel",
         "upload_now": "Upload Now",
+        "convert_candidate" : "Convert Candidate",
         "upload_cv": "Upload CV",
         "first_name": "First Name",
         "last_name": "Last Name",

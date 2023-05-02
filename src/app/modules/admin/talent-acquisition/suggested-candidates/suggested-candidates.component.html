@@ -18,7 +18,6 @@
 		></hyr-no-results-found>
 		<div *ngIf="suggestedCandidates">
 			<hyr-candidate-card
-				[currency]="currency"
 				[score]="suggestedCandidate.score"
 				[profile]="suggestedCandidate.jobseekers"
 				[showScore]="true"

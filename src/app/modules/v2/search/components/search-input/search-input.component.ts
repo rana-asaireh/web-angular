@@ -46,7 +46,7 @@ export class SearchInputComponent implements OnChanges {
 	}
 
 	searchSubmit(event: FormGroup): void {
-		const value = event?.value?.term.trim();
+		const value = event?.value?.term?.trim();
 		if (this.functionProvided) {
 			return this.termUpdated.emit({ term: value });
 		}
