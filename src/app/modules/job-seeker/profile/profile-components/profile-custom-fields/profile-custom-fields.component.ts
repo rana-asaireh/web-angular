@@ -9,11 +9,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { isURL } from '@shared/utilities/string';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -37,6 +38,8 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private router: Router,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -64,7 +67,8 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	}
 
 	downloadFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
+		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+		viewFile(fileUrl, fileKey, this.route, this.router);
 	}
 
 	editCustomField(

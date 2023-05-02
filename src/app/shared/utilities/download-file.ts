@@ -31,7 +31,7 @@ export function downloadFile(fileUlr: string, fileName?: string): void {
 	a.click();
 }
 
-export function viewCv(fileUrl: string, fileKey: string, route?: ActivatedRoute, router?: Router): void {
+export function viewFile(fileUrl: string, fileKey: string, route?: ActivatedRoute, router?: Router): void {
 	const queryParams = { fileUrl, fileKey };
 	const url = router?.createUrlTree(['/viewer'], { queryParams, relativeTo: route }).toString();
 	window.open(url, '_blank');

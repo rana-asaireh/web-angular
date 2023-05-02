@@ -4,8 +4,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-extended-fields-items',
@@ -18,7 +19,7 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 	currentLang = this.translateService.currentLang.toUpperCase();
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 
-	constructor(private translateService: TranslateService) {}
+	constructor(private translateService: TranslateService, private router: Router, private route: ActivatedRoute) {}
 
 	ngOnChanges(): void {
 		this.extendedFields?.forEach((extendedField: DynamicInput) => {
@@ -38,7 +39,7 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 	}
 
 	downloadFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
+		viewFile(this.getCustomFieldFile(fileKey), fileKey, this.route, this.router);
 	}
 
 	isImage(file: string): boolean {
