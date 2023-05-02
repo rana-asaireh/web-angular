@@ -61,7 +61,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
-
 	canViewUploadedByAgency = false;
 	filters: string[] = [];
 	questionnaireName = '';
