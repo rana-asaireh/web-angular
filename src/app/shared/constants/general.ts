@@ -38,6 +38,13 @@ export const SALARY_BENEFITS_VALUES = {
 	FREE_TEXT: 3,
 	COMBINED: 4,
 };
+export const SALARY_BENEFITS = {
+	1: 'percentage',
+	2: 'amount',
+	3: 'free_text',
+	4: 'combined',
+};
+
 export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const COMPOSITE = 'composite';

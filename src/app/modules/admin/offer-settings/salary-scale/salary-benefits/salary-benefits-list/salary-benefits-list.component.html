@@ -1,8 +1,7 @@
 <hyr-page-header-wrapper [canShowSearch]="true">
 	<ng-template #item>
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+		<div class="d-flex flex-column flex-lg-row gap-1">
 			<hyr-shared-filters
-				class="mr-0 mr-sm-1"
 				[isLoading]="searchLoading"
 				[form]="formGroup"
 				[filter]="searchQuery.status"
@@ -13,6 +12,8 @@
 				label="settings.offer_settings.add_new"
 				routerLink="./submit"
 				size="btn-lg"
+				blockOn="lg"
+				[block]="true"
 				*ngIf="canCreate"
 			>
 			</hyr-button>
@@ -83,33 +84,53 @@
 					</ng-container>
 				</div>
 				<h6 class="m-0">{{ 'talent_acquisition.benefits_and_deductions' | translate }}</h6>
-				<div
-					class="d-flex flex-column col-md-6 col-lg-4 py-2 fs-14"
-					*ngFor="let jobBenefit of benefit.benefits"
-				>
-					<label class="py-2 font-weight-bold text-headings">{{
-						(+jobBenefit.details!.amount > 0 ||
-						+jobBenefit.details!.percentage > 0 ||
-						jobBenefit.details.formula
-							? 'settings.offer_settings.benefit'
-							: 'settings.offer_settings.deduction'
-						) | translate
-					}}</label>
-					<div class="p-3 bg-body">
-						<label class="text-body pr-2 m-0">{{ jobBenefit.name }}</label>
-						<span class="text-body px-3" *ngIf="jobBenefit.details.amount">
-							{{ jobBenefit.details.amount }} {{ defaultCurrency }}
-						</span>
-						<span class="text-body px-3" *ngIf="jobBenefit.details.percentage">
-							{{ jobBenefit.details.percentage }} %
-						</span>
-					</div>
-					<div class="px-3 pb-2 bg-body" *ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length">
-						<label class="font-weight-bold">{{ 'settings.offer_settings.sub_benefits' | translate }}</label>
-						<div class="d-flex" *ngFor="let subBenefits of jobBenefit.sub_benefits">
-							<label class="pr-2">{{ subBenefits.name }} </label>
-							<span>{{ subBenefits.percentage }} %</span>
-						</div>
+				<div class="d-flex flex-column" *ngFor="let jobBenefits of benefit.benefits">
+					<label
+						class="m-0"
+						>{{"settings.offer_settings."+SALARY_BENEFITS_TYPES_LIST?.[jobBenefits[0].type] | translate}}</label
+					>
+
+					<div class="d-flex py-2 fs-14 mx-n2 flex-wrap row-gap-2">
+						<ng-container *ngFor="let jobBenefit of jobBenefits">
+							<div class="d-flex flex-column col-12 col-md-6 col-lg-4 px-2">
+								<div
+									class="d-flex justify-content-between p-3 bg-primary-100 rounded-top"
+									[ngClass]="[
+										jobBenefit.sub_benefits && jobBenefit.sub_benefits.length
+											? ' border-bottom'
+											: ''
+									]"
+								>
+									<label
+										class="text-body m-0"
+										>{{ jobBenefit?.translations?.[currentLanguage]?.name || jobBenefit.name }}</label
+									>
+									<span class="text-body" *ngIf="jobBenefit.details.amount">
+										{{ jobBenefit.details.amount }} {{ defaultCurrency }}
+									</span>
+									<span class="text-body" *ngIf="jobBenefit.details.percentage">
+										{{ jobBenefit.details.percentage }} %
+									</span>
+								</div>
+								<div
+									class="p-3 bg-primary-100 rounded-bottom"
+									*ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length"
+								>
+									<label class="font-weight-bold m-0">{{
+										'settings.offer_settings.sub_benefits_new' | translate
+									}}</label>
+									<div
+										class="d-flex justify-content-between mt-3"
+										*ngFor="let subBenefits of jobBenefit.sub_benefits"
+									>
+										<label class="m-0"
+											>{{ subBenefits?.translations?.[currentLanguage]?.name || subBenefits.name }}
+										</label>
+										<span>{{ subBenefits.percentage }} %</span>
+									</div>
+								</div>
+							</div>
+						</ng-container>
 					</div>
 				</div>
 			</div>

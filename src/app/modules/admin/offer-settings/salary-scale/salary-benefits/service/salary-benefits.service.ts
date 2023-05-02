@@ -4,7 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
-import { Benefit, BenefitItem, JobBenefit, SubBenefit } from '@shared/models/job-benefit.model';
+import { Benefit, BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SALARY_BENEFITS_VALUES } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -26,15 +26,15 @@ export class SalaryBenefitsService {
 			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=created_at:-1`)
 			.pipe(
 				map((data: any) => {
-					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-					data.docs.forEach((benefitItem: BenefitItem) => {
-						benefitItem.benefits.forEach((benefit: Benefit) => {
-							benefit.name = benefit.translations?.[currentLanguage]?.name;
-							benefit.sub_benefits.forEach((subBenefit: SubBenefit) => {
-								subBenefit.name = subBenefit.translations?.[currentLanguage]?.name;
-							});
-						});
-					});
+					// const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					// data.docs.forEach((benefitItem: BenefitItem) => {
+					// 	benefitItem.benefits.forEach((benefit: Benefit) => {
+					// 		benefit.name = benefit.translations?.[currentLanguage]?.name;
+					// 		benefit?.sub_benefits?.forEach((subBenefit: SubBenefit) => {
+					// 			subBenefit.name = subBenefit.translations?.[currentLanguage]?.name;
+					// 		});
+					// 	});
+					// });
 					return data as JobBenefit;
 				}),
 			);
