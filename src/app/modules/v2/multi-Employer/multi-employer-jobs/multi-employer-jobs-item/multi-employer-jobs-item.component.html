@@ -5,8 +5,14 @@
 			<div class="font-weight-bold text-dark">
 				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
 			</div>
-			<div>name</div>
-			<div>location</div>
+			<div>{{ jobPostItem?.employer | fullName }}</div>
+			<div *ngIf="jobPostItem?.extra_details">
+				{{
+					(jobPostItem?.extra_details?.job_city?.length
+						? (jobPostItem?.extra_details?.job_city | joinArray) + ', '
+						: '') + jobPostItem?.extra_details?.job_country?.job_post
+				}}
+			</div>
 			<div class="d-flex align-items-center">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.posted_date' | translate }}:</div>
 				<div class="mx-2">
@@ -23,14 +29,44 @@
 				</div>
 			</div>
 		</div>
-		<hyr-button
-			[label]="label"
-			type="button"
-			[disabled]="daysToclose <= 0"
-			(clicked)="takeAction.emit({ employerId: jobPostItem?._id, action })"
-			[classes]="buttonType"
-		>
-		</hyr-button>
+
+		<div class="d-flex flex-column">
+			<div
+				class="d-flex mb-3"
+				*ngIf="
+					jobPostItem?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING &&
+					daysToclose > 0
+				"
+			>
+				<hyr-button
+					type="button"
+					classes="btn-outline-success btn-sm"
+					label="talent_acquisition.approve"
+					class="fit-height-content"
+					(clicked)="
+						takeAction.emit({
+							employerId: jobPostItem?._id,
+							action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB
+						})
+					"
+				>
+				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="btn-outline-danger btn-sm mx-2"
+					label="talent_acquisition.reject"
+					class="fit-height-content"
+					(clicked)="openRejectModal()"
+				>
+				</hyr-button>
+			</div>
+			<hyr-job-post-pretty-status
+				*ngIf="jobPostItem?.site_manager_approval?.status?.status"
+				class="d-md-flex justify-content-md-start"
+				[status]="jobPostItem.site_manager_approval.status.status"
+				[reason]="this.jobPostItem?.latest_status?.reason"
+			></hyr-job-post-pretty-status>
+		</div>
 	</div>
 
 	<div class="d-flex flex-wrap mx-n2">

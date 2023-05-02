@@ -164,6 +164,9 @@
         },
         "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email",
         "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users",
-       "multi_employer_enabled":"Multi employer enabled"
+       "multi_employer_enabled":"Multi employer enabled",
+        "enable_multi_employer_confirmation":"Enable Multi Employer Confirmation",
+        "enable_multi_employer_confirmation_msg":"Are you sure you want to enable Multi Employer ? If you enable this, you can't disable it later and will disable stage templates.",
+        "you_cant_disable_multi_employer":"you can't disable multi employer"
     }
 }

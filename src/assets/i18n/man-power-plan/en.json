@@ -331,6 +331,7 @@
         "job_post_published_successfully": "Job post was published successfully!",
         "contract_type":"Contract Type",
         "stage_template": "Stage Template",
-        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes",
+        "pending_admin_approval":"Pending Admin Approval"
     }
 }

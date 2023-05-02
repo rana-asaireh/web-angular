@@ -152,11 +152,15 @@
 		<div class="row my-3">
 			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
 			<div class="col-md-12">
-				<div class="mt-2 d-flex" *ngIf="isEnableMultiEmployer">
+				<div
+					class="mt-2 d-flex cursor-pointer"
+					*ngIf="isEnableMultiEmployer"
+					(click)="enableMultiEmployer($event)"
+				>
 					<hyr-dynamic-input-painter
+						class="multi-employer-input"
 						[inputData]="isEnableMultiEmployer"
 						[formGroup]="formGroup"
-						(checkboxUpdated)="enableMultiEmployer($event)"
 					></hyr-dynamic-input-painter>
 				</div>
 				<div class="my-2 d-flex">

@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
+import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 @Component({
@@ -11,24 +14,22 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 	@Input() jobPostItem: JobPostGETModel | undefined;
 	@Input() currentUserLanguage = '';
 	@Output() takeAction = new EventEmitter<any>();
-	buttonType = '';
-	action = '';
-	label = '';
 	stats: { [key in string]: number } = {};
 	daysToclose = 0;
+	JOB_STATUS = JOB_STATUS;
+	EMPLOYER_JOBS_ACTIONS = EMPLOYER_JOBS_ACTIONS;
+
+	constructor(private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.init();
 	}
 
 	init(): void {
-		this.buttonType = this.jobPostItem ? 'btn-primary' : 'btn-outline-primary';
-		this.action = this.jobPostItem ? EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER : EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER;
-		this.label = this.jobPostItem ? 'multi_employer.activate' : 'multi_employer.deactivate';
 		if (this.jobPostItem) {
 			const now = new Date();
-			if (new Date(this.jobPostItem.extra_details.expiry_date) > now) {
-				this.daysToclose = getDifferenceInDays(now, new Date(this.jobPostItem.extra_details.expiry_date));
+			if (new Date(this.jobPostItem?.extra_details?.expiry_date) > now) {
+				this.daysToclose = getDifferenceInDays(now, new Date(this.jobPostItem?.extra_details?.expiry_date));
 			} else {
 				this.daysToclose = -1;
 			}
@@ -40,5 +41,34 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 				};
 			}, {});
 		}
+	}
+
+	openRejectModal(): void {
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.config = {
+			labels: {
+				textAreaLabel: 'talent_acquisition.reject_reason',
+				confirmButtonLabel: 'talent_acquisition.reject',
+				cancelButtonLabel: 'talent_acquisition.cancel',
+			},
+			validation: {
+				required: true,
+				min: 10,
+				max: 255,
+			},
+		};
+		modalReference.componentInstance.enableNotifyCandidate = false;
+		modalReference.result.then(
+			(result: { comment: string }) => {
+				if (result && this.jobPostItem) {
+					this.takeAction.emit({
+						jobId: this.jobPostItem._id,
+						action: this.EMPLOYER_JOBS_ACTIONS.REJECT_EMPLOYER_JOB,
+						reason: result.comment,
+					});
+				}
+			},
+			() => {},
+		);
 	}
 }

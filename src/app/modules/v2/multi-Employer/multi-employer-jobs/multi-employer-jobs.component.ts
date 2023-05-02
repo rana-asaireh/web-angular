@@ -91,8 +91,8 @@ export class MultiEmployerJobsComponent implements OnInit {
 		});
 	}
 
-	takeAction({ employerId, action }: { employerId: string; action: string }): void {
-		this.multiEmployerService.employerAction({ employerId, action }).subscribe(() => {
+	takeAction({ jobId, action, reason }: { jobId: string; action: string; reason?: string }): void {
+		this.multiEmployerService.jobsAction({ jobId, action, reason }).subscribe(() => {
 			this.getJobsList();
 		});
 	}

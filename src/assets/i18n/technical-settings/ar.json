@@ -160,6 +160,10 @@
         },
         "enable_multi_factor_authentication_through_email":"تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني",
         "multi_factor_authentication_through_email_excluded_users":"مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين ",
-        "multi_employer_enabled":"تفعيل متعدد اصحاب العمل"
+        "multi_employer_enabled":"تفعيل متعدد اصحاب العمل",
+         "enable_multi_employer_confirmation":"تمكين تأكيد أصحاب العمل المتعددين",
+         "enable_multi_employer_confirmation_msg":"هل أنت متأكد أنك تريد تمكين أصحاب العمل المتعدد؟ إذا قمت بتمكين هذا ، فلن تتمكن من تعطيله لاحقًا وسيتم تعطيل قوالب المرحلة.",
+        "you_cant_disable_multi_employer":"لا يمكنك تعطيل أصحاب العمل المتعددين"
+
     }
 }

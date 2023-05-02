@@ -840,5 +840,11 @@ export const apiPaths = {
 			update: `${environment.apiPath}/employers/{id}`,
 			delete: `${environment.apiPath}/employers/{id}`,
 		},
+		jobs: {
+			getAll: `${environment.apiPath}/employers-jobs`,
+			getById: `${environment.apiPath}/employers-jobs/{id}`,
+			update: `${environment.apiPath}/employers-jobs/{id}`,
+			delete: `${environment.apiPath}/employers-jobs/{id}`,
+		},
 	},
 };

@@ -37,6 +37,8 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -892,6 +894,7 @@ export class SettingsFormComponent implements OnInit {
 		private serviceProvidersService: ServiceProviderService,
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -1000,7 +1003,6 @@ export class SettingsFormComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
-
 			this.isEnableMultiEmployer = {
 				key: 'multi_employer_enabled',
 				label: 'technical_settings.multi_employer_enabled',
@@ -1603,7 +1605,7 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setMultiFactorAuthenticationExcludedUsers(): string[] {
-		return this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+		return this.websiteSettings?.multi_factor_authentication_excluded_users?.map((user: { user: User }) => {
 			if (!this.multiFactorAuthenticationExcludedUsers.options?.some(option => option.key === user.user._id)) {
 				this.multiFactorAuthenticationExcludedUsers.options?.push({
 					id: -1,
@@ -1616,17 +1618,45 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	enableMultiEmployer($event: any): void {
-		if ($event.event.control.value) {
-			this.formGroup.get('stage_templates_enabled')?.patchValue(false);
-		}
-		if (this.stageTemplatesEnabled) {
-			this.stageTemplatesEnabled = {
-				...this.stageTemplatesEnabled,
-				config: {
-					...this.stageTemplatesEnabled.config,
-					isReadOnly: $event.event.control.value,
+		$event.stopPropagation();
+		const { multi_employer_enabled } = this.formGroup.getRawValue();
+		if (this.websiteSettings.multi_employer_enabled) {
+			this.toastService.show(
+				this.translateService.instant('technical_settings.you_cant_disable_multi_employer'),
+				{
+					classname: 'bg-warning text-light',
+					delay: TOAST_DEFAULT_DELAY,
 				},
-			};
+			);
+		} else {
+			if (!multi_employer_enabled) {
+				const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+				modalReference.componentInstance.header = this.translateService.instant(
+					'technical_settings.enable_multi_employer_confirmation',
+				);
+				modalReference.componentInstance.body = this.translateService.instant(
+					'technical_settings.enable_multi_employer_confirmation_msg',
+				);
+				modalReference.result
+					.then(result => {
+						if (result) {
+							this.formGroup.get('stage_templates_enabled')?.patchValue(false);
+							this.formGroup.get('multi_employer_enabled')?.patchValue(true);
+						}
+						if (this.stageTemplatesEnabled) {
+							this.stageTemplatesEnabled = {
+								...this.stageTemplatesEnabled,
+								config: {
+									...this.stageTemplatesEnabled.config,
+									isReadOnly: result === true,
+								},
+							};
+						}
+					})
+					.catch(() => {});
+			} else {
+				this.formGroup.get('multi_employer_enabled')?.patchValue(false);
+			}
 		}
 	}
 }

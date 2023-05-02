@@ -137,6 +137,17 @@
 					[status]="status"
 					[reason]="this.jobPost?.latest_status?.reason"
 				></hyr-job-post-pretty-status>
+
+				<hyr-job-post-pretty-status
+					*ngIf="
+						status?.name === JOB_STATUS.PUBLISHED_ACTIVE && jobPost?.site_manager_approval?.status?.status
+					"
+					class="d-md-flex justify-content-md-start"
+					[status]="jobPost.site_manager_approval.status.status"
+					[reason]="this.jobPost?.latest_status?.reason"
+					[isSiteManager]="true"
+				></hyr-job-post-pretty-status>
+
 				<div class="d-md-flex justify-content-md-start mb-2 mx-1 flex-wrap" *ngIf="showActions">
 					<hyr-button
 						*ngFor="let action of actions"

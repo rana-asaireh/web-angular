@@ -8,3 +8,8 @@ export const EMPLOYER_ACTIONS = {
 	GRANT_ABILITY_TO_SEARCH_JOB_SEEKERS: 'grant_ability_to_search_job_seekers',
 	INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS: 'revoke_ability_to_search_job_seekers',
 };
+
+export const EMPLOYER_JOBS_ACTIONS = {
+	APPROVE_EMPLOYER_JOB: 'approve_job_post',
+	REJECT_EMPLOYER_JOB: 'reject_job_post',
+};

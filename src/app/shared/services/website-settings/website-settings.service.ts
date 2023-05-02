@@ -28,6 +28,10 @@ export class WebsiteSettingsService {
 		private currentUserService: CurrentUserService,
 	) {}
 
+	callGetWebsiteSettingsAPI(): Observable<Object> {
+		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`);
+	}
+
 	getWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {

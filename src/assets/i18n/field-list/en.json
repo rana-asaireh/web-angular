@@ -273,6 +273,10 @@
         "confirm_password":"Confirm Password",
         "branding_image":"Branding Image",
         "po_box":"P.O Box",
-        "jobs":"Jobs"
+        "jobs":"Jobs",
+        "owner_first_name":"Owner First Name",
+         "owner_second_name":"Owner Second Name",
+         "registered_date":"Registered Date"
+        
     }
 }

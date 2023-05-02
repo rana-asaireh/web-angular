@@ -73,4 +73,20 @@ export class MultiEmployerService {
 			}),
 		);
 	}
+
+	/**
+	 * employer Action
+	 * @return Observable
+	 */
+	jobsAction({ jobId, action, reason }: { jobId: string; action: string; reason?: string }): Observable<any> {
+		return this.http
+			.post(apiPaths.multiEmployer.jobs.getById.replace('{id}', jobId as string) + `/action/${action}`, {
+				...(reason && { reason }),
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

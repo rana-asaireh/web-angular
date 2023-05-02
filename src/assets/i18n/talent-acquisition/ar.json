@@ -614,6 +614,7 @@
         "following_interviewers_are_unavailable": "المقابلون التاليون غير متوفرين",
         "assessment_history": "تاريخ التقييم",
         "update_approvers" :"تحديث المعتمدين",
-        "update_and_share_approvers" : "تحديث و مشاركة المعتمدين"
+        "update_and_share_approvers" : "تحديث و مشاركة المعتمدين",
+         "admin":"المشرف"
     }
 }

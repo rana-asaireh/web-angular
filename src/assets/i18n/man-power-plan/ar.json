@@ -277,6 +277,7 @@
         "comment":"تعليق",
         "by":"من قبل؟",
         "stage_template": "قالب المراحل",
-        "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع"
+        "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
+        "pending_admin_approval":"في انتظار موافقة المسؤول"
     }
 }

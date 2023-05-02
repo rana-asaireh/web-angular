@@ -360,6 +360,12 @@ export interface JobPostGETModel {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
 	};
 	show_nominee_section: boolean;
+	employer?: any;
+	site_manager_approval: {
+		_id: string;
+		status: StatusHistory;
+		site_manager: User;
+	};
 }
 
 export interface JobPosts {
