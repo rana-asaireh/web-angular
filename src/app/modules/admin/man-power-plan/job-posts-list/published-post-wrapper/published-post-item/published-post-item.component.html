@@ -15,7 +15,9 @@
 	<div class="d-md-flex justify-content-md-between p-3">
 		<div class="w-50 fs-14">
 			<div class="text-body">{{ '#' + jobPost.job_post_number }}</div>
-			<div class="text-headings font-weight-bold fs-16">{{ jobPost.basic_details.title }}</div>
+			<div class="text-headings font-weight-bold fs-16">
+				{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+			</div>
 			<div class="text-body fs-14">
 				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 			</div>

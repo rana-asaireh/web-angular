@@ -70,9 +70,7 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 
 		this.categoriesList.map((category: Checkbox) => {
 			// select item if already selected in criteria forms list [update action]
-			if (preselectedCategoriesNames.includes(category.key)) {
-				category.value = true;
-			}
+			category.value = !!preselectedCategoriesNames.includes(category.key);
 
 			this.categoryListArrayForm.push(
 				new FormGroup({

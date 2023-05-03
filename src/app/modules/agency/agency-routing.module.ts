@@ -12,9 +12,10 @@ import { SharedJobsListV2Component } from '@v2/agency-v2/components/shared-jobs-
 import { AgencyApplicationsListV2Component } from '@v2/agency-v2/components/agency-applications-list-v2/agency-applications-list-v2.component';
 import { AgencyEmployeesComponent } from './agency-employees/agency-employees.component';
 import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency-shared-documents.component';
-import { SharedJobUploadedCvsListV2Component } from '@v2/agency-v2/components/shared-job-uploaded-cvs-list-v2/shared-job-uploaded-cvs-list-v2.component';
 import { AuthenticatedGuard } from 'src/app/guards/authenticated.guard';
-
+import { AgencyApplicationsListItemsComponent } from '@v2/agency-v2/components/agency-applications-list-items/agency-applications-list-items.component';
+import { AgencyCandidatesComponent } from './agency-candidates/agency-candidates.component';
+import { AgencyCandidateGuard } from './guards/agencyCandidate.guard';
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListV2Component, canActivate: [ListGuard] },
 	{
@@ -24,7 +25,11 @@ const routes: Routes = [
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },
-			{ path: 'shared-applications', component: AgencyApplicationsListV2Component },
+			{
+				path: 'shared-applications/applications',
+				component: AgencyApplicationsListV2Component,
+				children: [{ path: '', component: AgencyApplicationsListItemsComponent }],
+			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 		],
@@ -36,19 +41,31 @@ const routes: Routes = [
 		children: [
 			{ path: '', component: SharedJobsListV2Component },
 			{ path: 'shared-jobs', component: SharedJobsListV2Component },
-			{ path: 'shared-applications', component: AgencyApplicationsListV2Component },
+			{
+				path: 'shared-applications/applications',
+				component: AgencyApplicationsListV2Component,
+				children: [{ path: '', component: AgencyApplicationsListItemsComponent }],
+			},
 			{ path: 'employees', component: AgencyEmployeesComponent },
 			{ path: 'shared-documents', component: AgencySharedDocumentsComponent },
 		],
 	},
 	{
-		path: 'uploaded-job-applications/:jobId',
-		component: SharedJobUploadedCvsListV2Component,
+		path: 'uploaded-job-applications',
+		component: AgencyApplicationsListV2Component,
 		canActivate: [IsAgencyGuard],
+		children: [
+			{ path: 'applications', component: AgencyApplicationsListItemsComponent },
+			{ path: 'agency-candidates', component: AgencyCandidatesComponent, canActivate: [AgencyCandidateGuard] },
+		],
 	},
 	{ path: 'upload-cv', component: UploadCvSubmitComponent, canActivate: [IsAgencyGuard] },
 	{ path: 'job-details/:id', component: JobDetailsComponent, canActivate: [IsAgencyGuard] },
-	{ path: 'application-details/:applicationId', component: ApplicationPageComponent, canActivate: [IsAgencyGuard] },
+	{
+		path: 'application-details/:applicationId',
+		component: ApplicationPageComponent,
+		canActivate: [IsAgencyGuard],
+	},
 	{ path: '', component: AgencyWrapperComponent, canActivate: [IsAgencyGuard] },
 ];
 

@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 
 @Component({
-	selector: 'hyr-question-timer',
-	templateUrl: './question-timer.component.html',
-	styleUrls: ['./question-timer.component.scss'],
+	selector: 'hyr-text-timer',
+	templateUrl: './text-timer.component.html',
+	styleUrls: ['./text-timer.component.scss'],
 })
-export class QuestionTimerComponent implements OnChanges, OnInit, OnDestroy {
+export class TextTimerComponent implements OnChanges, OnInit, OnDestroy {
 	@Input() startTime?: Date;
 	@Input() interval?: number;
 	@Output() timerEnd = new EventEmitter<void>();

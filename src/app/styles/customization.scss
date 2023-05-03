@@ -114,6 +114,15 @@ a:not(.btn-primary, .text-white),
 		}
 	}
 }
+hyr-job-submit,
+hyr-job-templates-submit {
+	.languages-tabs-container {
+		background-color: #fbfcfe;
+		.nav-tabs {
+			border-bottom: 0 !important;
+		}
+	}
+}
 
 .form-control::placeholder {
 	color: var(--placeholder-color);

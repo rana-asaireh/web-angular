@@ -7,6 +7,12 @@ import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { FormGroup, Validators } from '@angular/forms';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobTemplate } from '@shared/models/job-template.model';
+import { SystemLanguage } from '@shared/models/system-languages.model';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -14,10 +20,15 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/gene
 	styleUrls: ['./job-templates-submit.component.scss'],
 })
 export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
+	formGroup: FormGroup = new FormGroup({});
 	id = '';
 	loaded = false;
 	data: any;
 	websiteSettings: WebsiteSettings | undefined;
+	translations = {};
+	selectedLanguage = '';
+	currentUserLanguage = '';
+	defaultLanguage = '';
 
 	constructor(
 		private templateService: JobTemplateService,
@@ -27,6 +38,8 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		private route: ActivatedRoute,
 		private location: Location,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
 	ngAfterViewInit(): void {
@@ -34,22 +47,33 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
 		if (!this.id) {
 			this.getWebsiteSettings();
 		}
 	}
 
+	getDictionaryDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toUpperCase();
+			this.selectedLanguage = lang.abbreviation.toUpperCase();
+		});
+	}
+
 	loadTemplateData(): void {
 		if (this.id) {
-			this.templateService.getTemplate(this.id).subscribe((data: any) => {
+			this.templateService.getTemplate(this.id).subscribe((data: JobTemplate) => {
 				this.loaded = true;
 				this.data = data;
+				this.translations = data.translations;
 			});
 		}
 	}
 
 	formSubmitted(event: any): void {
+		this.generateTranslations();
 		event = {
 			job_code: event.job_code || undefined,
 			sector: event.sector || undefined,
@@ -79,6 +103,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 				};
 			}),
 			recruiters: event.recruiters,
+			translations: objectWithoutNullableDataV2(this.translations),
 		};
 		if (!event.years_of_experience_from) {
 			// if event.years_of_experience_from is empty set it to null so that BE can detect it as null
@@ -119,5 +144,33 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
+	}
+
+	// TODO:unify the code with job post and handle duplicates
+	generateTranslations(): void {
+		const formData = this.formGroup.getRawValue();
+		this.translations[this.selectedLanguage] = {
+			...(formData.job_title && { job_title: formData.job_title }),
+			...(formData.job_description && { job_description: formData.job_description }),
+			...(formData.job_requirements && { job_requirements: formData.job_requirements }),
+		};
+	}
+
+	fillTranslations(): void {
+		this.formGroup.get('job_title')?.patchValue(this.translations[this.selectedLanguage]?.job_title);
+		this.formGroup.get('job_description')?.patchValue(this.translations[this.selectedLanguage]?.job_description);
+		this.formGroup.get('job_requirements')?.patchValue(this.translations[this.selectedLanguage]?.job_requirements);
+	}
+
+	changeLanguage(language: string): void {
+		if (language !== this.defaultLanguage) {
+			this.formGroup.get('job_title')?.clearValidators();
+		} else {
+			this.formGroup.get('job_title')?.setValidators(Validators.required);
+		}
+		this.formGroup.get('job_title')?.updateValueAndValidity();
+		this.generateTranslations();
+		this.selectedLanguage = language?.toUpperCase();
+		this.fillTranslations();
 	}
 }

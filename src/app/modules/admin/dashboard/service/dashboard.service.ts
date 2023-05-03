@@ -190,24 +190,25 @@ export class DashboardService {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		return applications.hits.hits.map((applicant: Hit) => {
 			return {
-				ref_number: applicant._source.jobseeker.job_seeker_sequential_id,
-				candidate_name: applicant._source.jobseeker.full_name,
-				candidate_email: applicant._source.jobseeker.email,
-				years_of_experience: applicant._source.jobseeker.years_of_experience,
-				nationality: applicant._source.jobseeker.nationality?.translations?.[currentLang]?.job_post,
-				gender: applicant._source.jobseeker.gender?.translations?.[currentLang]?.job_post,
-				age: applicant._source.jobseeker.date_of_birth
-					? this.agePipe.transform(applicant._source.jobseeker.date_of_birth + '')
+				ref_number: applicant?._source?.jobseeker?.job_seeker_sequential_id,
+				candidate_name: applicant?._source?.jobseeker?.full_name,
+				candidate_email: applicant?._source?.jobseeker?.email,
+				years_of_experience: applicant?._source?.jobseeker?.years_of_experience,
+				nationality: applicant?._source?.jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				gender: applicant?._source?.jobseeker?.gender?.translations?.[currentLang]?.job_post,
+				age: applicant?._source?.jobseeker?.date_of_birth
+					? this.agePipe.transform(applicant?._source?.jobseeker?.date_of_birth + '')
 					: '',
-				mobile_number: applicant._source.jobseeker.mobile_number,
-				highest_education: applicant._source.jobseeker.highest_education?.translations?.[currentLang]?.job_post,
-				job_title: applicant._source.job_post.basic_details.title,
+				mobile_number: applicant?._source?.jobseeker?.mobile_number,
+				highest_education:
+					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
+				job_title: applicant?._source?.job_post?.basic_details?.title,
 				candidate_profile: {
 					isButton: true,
 					icon: 'visibility',
 					clicked: () => {
 						window.open(
-							`/admin/talent-acquisition/candidate-search/profile/${applicant._source.jobseeker._id}`,
+							`/admin/talent-acquisition/candidate-search/profile/${applicant?._source?.jobseeker._id}`,
 						);
 					},
 				},

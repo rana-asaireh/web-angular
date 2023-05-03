@@ -61,6 +61,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
+	canViewUploadedByAgency = false;
 	filters: string[] = [];
 	questionnaireName = '';
 	interviewStage = false;
@@ -103,11 +104,20 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.initRoles();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.sortApplicantsByList.answer = [params.get('sortApplicantsBy') || ''];
-			this.sortBy = params.get('sortApplicantsBy') || '';
-			this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
+			this.splitAndSortApplicantsParams(params);
 			this.initCriteriasFormList();
 		});
+	}
+	splitAndSortApplicantsParams(params: ParamMap): void {
+		const sort_params = (params.get('sort') || '').split(':');
+		this.sortBy = sort_params[0] ? sort_params[0] : '';
+		this.sortApplicantsByList.answer = [this.sortBy];
+		this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
+		if (this.sortBy) {
+			this.sortType = sort_params[1] ? sort_params[1] : this.sortType;
+			this.sortTypeInput.answer = [this.sortType];
+			this.formGroup.patchValue({ sort_type: this.sortType });
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -115,6 +125,13 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.interviewStage = !!this.activeStage?.actions?.filter(
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
+		}
+
+		if (changes.websiteSettings.currentValue) {
+			this.canViewUploadedByAgency =
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
+				this.websiteSettings.apply_new_agency_work_flow;
 		}
 	}
 
@@ -134,7 +151,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 				option: this.translate.instant('talent_acquisition.years_of_experience'),
 			},
 			{
-				_id: 'expected_monthly_salary:desc',
+				_id: 'expected_monthly_salary',
 				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
 			},
 			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
@@ -232,13 +249,17 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	sortApplicantsBy($event: any): void {
 		this.sortBy = $event.event.id;
-		this.filtersV2Service.submitSearch({ key: 'sortApplicantsBy', value: this.sortBy });
+		if (this.sortBy) {
+			this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
+			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		}
 	}
 
 	sortTypeChanged($event: any): void {
 		this.sortType = $event.event.value;
 		if (this.sortBy) {
 			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+			this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
 		}
 	}
 }

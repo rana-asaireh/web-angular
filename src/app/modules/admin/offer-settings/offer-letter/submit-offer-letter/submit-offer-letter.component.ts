@@ -6,6 +6,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { SalaryScaleService } from '../../salary-scale/service/salary-scale.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -23,6 +25,8 @@ export class SubmitOfferLetterComponent implements OnInit {
 		content: '',
 		deleted: false,
 	};
+	levels: SalaryScaleLevel[] = [];
+
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private activatedRoute: ActivatedRoute,
@@ -30,6 +34,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private paginationService: PaginationService,
+		private salaryScaleService: SalaryScaleService,
 	) {
 		// Get offer letter id
 		this.offerLetterId = this.activatedRoute.snapshot.paramMap.get('id');
@@ -40,6 +45,9 @@ export class SubmitOfferLetterComponent implements OnInit {
 			this.action = 'update';
 			this.getOfferLetterDetails();
 		}
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+			this.levels = result;
+		});
 	}
 
 	getOfferLetterDetails(): void {
@@ -62,7 +70,6 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 	submitOfferLetterForm(offerLetterData: any): void {
 		this.isLoading = true;
-
 		if (this.action === 'create') {
 			this.offerLetterService.create(offerLetterData).subscribe(
 				() => {

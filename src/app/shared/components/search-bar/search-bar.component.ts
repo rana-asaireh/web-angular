@@ -63,7 +63,7 @@ export class SearchBarComponent implements OnInit {
 		},
 		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
-		placeholder: this.filterPlaceHolder || 'settings.admin.status',
+		placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
 		value: this.filter || '',
 	});
 	rangeFrom: InputBase<string> = new TextBox({
