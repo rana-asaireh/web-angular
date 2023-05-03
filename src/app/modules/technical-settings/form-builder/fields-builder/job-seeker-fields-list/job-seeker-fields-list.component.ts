@@ -30,6 +30,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
 	noResultsFound = false;
+	isLoading = false;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -69,12 +70,23 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			filter: this.filterStatus || FilterStatusOptions.ACTIVE,
 		},
 	): void {
-		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
-			this.jobSeekerFieldsList = data;
-			this.noResultsFound = !data.docs.length;
-			this.paginationService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
-			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
-		});
+		this.isLoading = true;
+		this.fieldsBuilderService.getAvailableInputsList($event).subscribe(
+			(data: JobSeekerDynamicField) => {
+				this.jobSeekerFieldsList = data;
+				this.noResultsFound = !data.docs.length;
+				this.paginationService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
+				);
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	editFieldClicked(field: DynamicInput): void {
@@ -191,12 +203,18 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	refreshTranslations(): void {
+		this.isLoading = true;
 		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
-		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
-			// set the translations after reload to trigger onTranslationChange
-			this.translateService.setTranslation(this.translateService.currentLang, res);
-			this.getJobSeekerFieldsList();
-		});
+		this.translateService.reloadLang(this.translateService.currentLang).subscribe(
+			res => {
+				// set the translations after reload to trigger onTranslationChange
+				this.translateService.setTranslation(this.translateService.currentLang, res);
+				this.getJobSeekerFieldsList();
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	changePage(event: any): void {
