@@ -80,7 +80,7 @@
         "update": "تحديث",
         "remove": "حذف",
         "remove_upload_key": "حذف {{label}}",
-        "upload": "تحميل",
+        "upload_key": "تحميل {{label}}",
         "not_found": "غير متاح",
         "range_from": "تتراوح من",
         "range_to": "النطاق إلى",
