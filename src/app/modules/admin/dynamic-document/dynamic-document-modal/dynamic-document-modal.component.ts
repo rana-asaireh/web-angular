@@ -54,6 +54,24 @@ export class DynamicDocumentModalComponent implements OnInit {
 		});
 	}
 
+	validateRequiredInputs(): boolean {
+		const s = new Set();
+		const s2 = new Set();
+		document
+			.querySelector('#dynamic-document form')
+			?.querySelectorAll('[required]')
+			.forEach((data: any) => {
+				if (
+					(['radio', 'checkbox'].includes(data.type) && data.checked) ||
+					(!['radio', 'checkbox'].includes(data.type) && data.value)
+				) {
+					s2.add(data.name);
+				}
+				s.add(data.name);
+			});
+		return s2.size === s.size;
+	}
+
 	saveDocument(submit = false): void {
 		const form = document.querySelector('#dynamic-document form') as HTMLFormElement;
 		const value = {};
@@ -66,6 +84,9 @@ export class DynamicDocumentModalComponent implements OnInit {
 		}
 
 		if (submit) {
+			if (!this.validateRequiredInputs()) {
+				return;
+			}
 			result.document_content = this.dynamicDocumentService.fillInputsWithValues(
 				document.getElementById('dynamic-document')?.outerHTML || '',
 				[value],
