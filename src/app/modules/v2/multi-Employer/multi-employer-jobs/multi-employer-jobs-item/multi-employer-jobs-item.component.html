@@ -1,7 +1,12 @@
 <div class="mb-2 bg-white p-3 rounded-lg" *ngIf="jobPostItem">
 	<div class="d-flex justify-content-between mb-2">
-		<div class="">
-			<div>{{ '#' + jobPostItem.job_post_number }}</div>
+		<div>
+			<div class="d-flex align-items-center">
+				<div>{{ '#' + jobPostItem.job_post_number }}</div>
+				<div class="cursor-pointer fs-14 mx-2 text-dark" (click)="viewJobDetails()">
+					{{ 'multi_employer.view_details' | translate }}
+				</div>
+			</div>
 			<div class="font-weight-bold text-dark">
 				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
 			</div>
@@ -43,12 +48,7 @@
 					classes="btn-outline-success btn-sm"
 					label="talent_acquisition.approve"
 					class="fit-height-content"
-					(clicked)="
-						takeAction.emit({
-							employerId: jobPostItem?._id,
-							action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB
-						})
-					"
+					(clicked)="approveJob()"
 				>
 				</hyr-button>
 				<hyr-button

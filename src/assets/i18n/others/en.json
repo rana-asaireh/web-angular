@@ -143,6 +143,7 @@
         "proceed_anyway": "Proceed Anyway",
         "alert": "Alert",
         "verify":"Verify",
-        "continue":"Continue"
+        "continue":"Continue",
+         "warning": "Warning"
     }
 }

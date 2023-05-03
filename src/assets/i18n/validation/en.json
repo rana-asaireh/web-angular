@@ -33,6 +33,7 @@
         "blocked_due_to_maximum_failed_login_attempts":"Account has been locked for 30 minutes, try again later",
         "User not found":"Expired link",
         "should_be_num_characters":"should be {{value}} characters",
-        "should_be_greater_than_num_characters":"should be greater than {{value}} characters"
+        "should_be_greater_than_num_characters":"should be greater than {{value}} characters",
+        "admin_not_active":"Your Account Need activation"
     }
 }

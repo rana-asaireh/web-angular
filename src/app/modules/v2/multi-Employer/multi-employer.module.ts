@@ -11,6 +11,8 @@ import { MultiEmployerCompanyComponent } from './multi-employer-company/multi-em
 import { MultiEmployerCompanyItemComponent } from './multi-employer-company/multi-employer-company-item/multi-employer-company-item.component';
 import { MultiEmployerJobsItemComponent } from './multi-employer-jobs/multi-employer-jobs-item/multi-employer-jobs-item.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
+import { JobsModule } from '../../job-seeker/jobs/jobs.module';
+import { MultiEmployerJobsItemDetailsComponent } from './multi-employer-jobs/multi-employer-jobs-item-details/multi-employer-jobs-item-details.component';
 
 @NgModule({
 	declarations: [
@@ -19,6 +21,7 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 		MultiEmployerCompanyComponent,
 		MultiEmployerCompanyItemComponent,
 		MultiEmployerJobsItemComponent,
+		MultiEmployerJobsItemDetailsComponent,
 	],
 	imports: [
 		CommonModule,
@@ -27,6 +30,7 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 		SharedModule,
 		ReactiveFormsModule,
 		NgbNavModule,
+		JobsModule,
 		SearchV2Module,
 	],
 })

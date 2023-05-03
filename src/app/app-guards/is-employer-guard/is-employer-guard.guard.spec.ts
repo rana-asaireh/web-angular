@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { IsEmployerGuard } from './is-employer-.guard';
+import { IsEmployerGuard } from './is-employer-guard.guard';
 
 describe('IsEmployerGuard', () => {
 	let guard: IsEmployerGuard;

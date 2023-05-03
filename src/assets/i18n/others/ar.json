@@ -135,7 +135,7 @@
         "proceed_anyway": "المتابعة على أي حال",
         "alert": "تحذير",
         "verify":"تحقق",
-         "continue":"استمرار"
-
+         "continue":"استمرار",
+        "warning": "تحذير"
     }
 }

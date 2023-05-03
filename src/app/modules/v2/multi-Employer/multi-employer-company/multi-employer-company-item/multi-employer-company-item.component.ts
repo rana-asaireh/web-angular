@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { Employer } from '@shared/models/employer.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-multi-employer-company-item',
@@ -10,12 +11,12 @@ import { Employer } from '@shared/models/employer.model';
 export class MultiEmployerCompanyItemComponent implements OnInit {
 	@Input() employerData!: Employer;
 	@Input() currentUserLanguage = '';
+	@Input() isLoading = false;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() takeAction = new EventEmitter<any>();
 	actions: { key: string; buttonType: string; disabled: boolean }[] = [];
-	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	city = '';
 	country = '';
-	isLoading = false;
 
 	ngOnInit(): void {
 		this.init();
@@ -65,6 +66,22 @@ export class MultiEmployerCompanyItemComponent implements OnInit {
 						buttonType: 'btn-primary',
 						disabled: !this.employerData?.employer_info?.activated,
 				  },
+
+			...(this.websiteSettings?.career_fair_enabled
+				? [
+						this.employerData?.employer_info?.career_fair_feature_enabled
+							? {
+									key: EMPLOYER_ACTIONS.DISABLE_CAREER_FAIR_FEATURE,
+									buttonType: 'btn-outline-primary',
+									disabled: false,
+							  }
+							: {
+									key: EMPLOYER_ACTIONS.ENABLE_CAREER_FAIR_FEATURE,
+									buttonType: 'btn-primary',
+									disabled: !this.employerData?.employer_info?.activated,
+							  },
+				  ]
+				: []),
 		];
 
 		this.city =

@@ -154,6 +154,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			}
 			this.canPublishJob();
 		}
+		if (this.websiteSettings?.multi_employer_enabled) {
+			this.actions = this.actions.filter(action => {
+				return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
+			});
+		}
+
 		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));

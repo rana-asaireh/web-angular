@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { getDifferenceInDays } from '@shared/utilities/dates';
+import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer..service';
 @Component({
 	selector: 'hyr-multi-employer-jobs-item',
 	templateUrl: './multi-employer-jobs-item.component.html',
@@ -19,7 +20,11 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 	JOB_STATUS = JOB_STATUS;
 	EMPLOYER_JOBS_ACTIONS = EMPLOYER_JOBS_ACTIONS;
 
-	constructor(private modalService: NgbModal) {}
+	constructor(
+		private modalService: NgbModal,
+		private router: Router,
+		private multiEmployerService: MultiEmployerService,
+	) {}
 
 	ngOnInit(): void {
 		this.init();
@@ -27,12 +32,9 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 
 	init(): void {
 		if (this.jobPostItem) {
-			const now = new Date();
-			if (new Date(this.jobPostItem?.extra_details?.expiry_date) > now) {
-				this.daysToclose = getDifferenceInDays(now, new Date(this.jobPostItem?.extra_details?.expiry_date));
-			} else {
-				this.daysToclose = -1;
-			}
+			this.daysToclose = this.multiEmployerService.clacdaysToClose({
+				expiryDate: this.jobPostItem?.extra_details?.expiry_date,
+			});
 
 			this.stats = this.jobPostItem.stages_clone?.reduce((accStats, item) => {
 				return {
@@ -41,6 +43,17 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 				};
 			}, {});
 		}
+	}
+
+	viewJobDetails(): void {
+		this.router.navigateByUrl(`/admin/multi-employer/jobs/details/${this.jobPostItem?._id}`);
+	}
+
+	approveJob(): void {
+		this.takeAction.emit({
+			jobId: this.jobPostItem?._id,
+			action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB,
+		});
 	}
 
 	openRejectModal(): void {

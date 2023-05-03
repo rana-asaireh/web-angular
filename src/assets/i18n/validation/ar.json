@@ -33,6 +33,7 @@
         "blocked_due_to_maximum_failed_login_attempts":"تم قفل الحساب لمدة 30 دقيقة ، حاول مرة أخرى لاحقًا",
         "User not found":"رابط منتهي الصلاحية ",
         "should_be_num_characters":"يجب ان يكون {{value}} احرف",
-        "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف"
+        "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
+        "admin_not_active":"حسابك بحاجة إلى تفعيل"
     }
 }

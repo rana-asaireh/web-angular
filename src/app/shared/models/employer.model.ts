@@ -22,6 +22,7 @@ export interface Employer {
 	activated: true;
 	ability_to_create_tags: boolean;
 	ability_to_search_job_seekers: boolean;
+	career_fair_feature_enabled: boolean;
 	_id: string;
 	employer_company: {
 		_id: string;

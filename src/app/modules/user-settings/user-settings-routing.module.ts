@@ -7,7 +7,7 @@ import { ChangeSecuritySettingsComponent } from './change-security-settings/chan
 import { IntegrationSettingsComponent } from './integration-settings/integration-settings.component';
 import { UserSettingsComponent } from './user-settings.component';
 import { UpdateProfileComponent } from './update-profile/update-profile.component';
-import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employer-.guard';
+import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employer-guard.guard';
 
 const routes: Routes = [
 	{

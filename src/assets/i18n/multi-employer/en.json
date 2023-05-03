@@ -2,13 +2,15 @@
     "multi_employer": {
 		"multi_employer":"Multi Employer",
 		"deactivate_employer":"Deactivate Employer",
-		"grant_ability_to_publish":"Grant Ability To Publish",
-		"revoke_ability_to_publish":"Revoke Ability To Publish",
-		"grant_ability_to_create_tags":"Grant Ability To Create Taqs",
-	    "revoke_ability_to_create_tags":"Revoke Ability To Create Taqs",
-	    "grant_ability_to_search_job_seekers":"Grant Ability To Search Jobeekers",
-        "revoke_ability_to_search_job_seekers":"revoke Ability To Search Jobseekers",
+		"grant_ability_to_publish":"Enable To Publish",
+		"revoke_ability_to_publish":"Disable To Publish",
+		"grant_ability_to_create_tags":"Enable To Create Taqs",
+	    "revoke_ability_to_create_tags":"Disable To Create Taqs",
+	    "grant_ability_to_search_job_seekers":"Enable To Search Jobeekers",
+        "revoke_ability_to_search_job_seekers":"Disable To Search Jobseekers",
 		"activate_employer":"Activate Employer",
+		"enable_career_fair_feature":"Enable Career Fair",
+		"disable_career_fair_feature":"Disable Career Fair",
 		"total_number_jobs":"Total NO. Jobs",
 	    "total_number_published_jobs":"Total NO. Published Jobs",
 		"total_number_pending_approval_jobs":"Total NO. pending Approval Jobs",
@@ -44,7 +46,8 @@
 		"active":"Active",
 		"inactive":"Inactive",
 		"ability_to_create_taqs_msg":"You don't have the access to add tags to candidates, ask your Site Manager to get the permission.",
-		"ability_to_search_job_seekers_msg":"You don't have the access to candidate search, ask your Site Manager to get the permission."
+		"ability_to_search_job_seekers_msg":"You don't have the access to candidate search, ask your Site Manager to get the permission.",
+		"view_details":"View Details"
 
 	}
 }

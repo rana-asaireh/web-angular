@@ -1,12 +1,16 @@
 <h6 class="border-bottom py-2 mx-1 mb-3">{{ 'job_seeker.job_details' | translate }}</h6>
 <div *ngIf="jobDetails">
-	<div class="no-gutters mb-2 mx-1 p-4 bg-white primary-radius light-shadow d-md-flex">
+	<div
+		class="no-gutters mb-2 mx-1 p-4 bg-white primary-radius light-shadow d-md-flex"
+		[ngClass]="[isMultiEmployer ? 'd-flex justify-content-between' : '']"
+	>
 		<div
+			*ngIf="!isMultiEmployer"
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 mb-2 mb-md-0 campany-avatar"
 		>
 			<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
 		</div>
-		<div class="d-flex flex-column mx-md-3">
+		<div class="d-flex flex-column" [ngClass]="[!isMultiEmployer ? 'mx-md-3' : '']">
 			<h6 class="font-weight-bold fs-15">
 				{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
 			</h6>
@@ -30,7 +34,7 @@
 				>{{ 'job_seeker.closes_on' | translate }}
 				{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMM, y' }}</span
 			>
-			<div class="d-flex align-items-center mt-3">
+			<div class="d-flex align-items-center mt-3" *ngIf="!isMultiEmployer">
 				<hyr-button
 					label="job_seeker.apply_now"
 					[loading]="isLoading"
@@ -53,6 +57,40 @@
 					(clicked)="openSocialSharePopup()"
 				></hyr-button>
 			</div>
+		</div>
+		<div class="d-flex flex-column" *ngIf="isMultiEmployer">
+			<div
+				class="d-flex mb-3"
+				*ngIf="
+					jobDetails?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING &&
+					daysToclose > 0
+				"
+			>
+				<hyr-button
+					type="button"
+					classes="btn-outline-success btn-sm"
+					label="talent_acquisition.approve"
+					class="fit-height-content"
+					(clicked)="approveJob()"
+					[disabled]="isLoading"
+				>
+				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="btn-outline-danger btn-sm mx-2"
+					label="talent_acquisition.reject"
+					class="fit-height-content"
+					(clicked)="openRejectModal()"
+					[disabled]="isLoading"
+				>
+				</hyr-button>
+			</div>
+			<hyr-job-post-pretty-status
+				*ngIf="jobDetails?.site_manager_approval?.status?.status"
+				class="d-md-flex justify-content-md-start"
+				[status]="jobDetails.site_manager_approval.status.status"
+				[reason]="this.jobDetails?.latest_status?.reason"
+			></hyr-job-post-pretty-status>
 		</div>
 	</div>
 

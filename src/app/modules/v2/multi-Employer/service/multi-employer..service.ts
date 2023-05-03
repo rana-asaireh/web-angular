@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { JobPostDataElastic } from '@shared/models/dashboard-data.model';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -88,5 +89,14 @@ export class MultiEmployerService {
 					return data;
 				}),
 			);
+	}
+
+	clacdaysToClose({ expiryDate }: { expiryDate: string }): number {
+		const now = new Date();
+		if (new Date(expiryDate) > now) {
+			return getDifferenceInDays(now, new Date(expiryDate));
+		} else {
+			return -1;
+		}
 	}
 }

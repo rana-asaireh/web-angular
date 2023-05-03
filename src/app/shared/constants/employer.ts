@@ -7,6 +7,8 @@ export const EMPLOYER_ACTIONS = {
 	INVOKE_ABILITY_TO_CREATE_TAGS: 'revoke_ability_to_create_tags',
 	GRANT_ABILITY_TO_SEARCH_JOB_SEEKERS: 'grant_ability_to_search_job_seekers',
 	INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS: 'revoke_ability_to_search_job_seekers',
+	ENABLE_CAREER_FAIR_FEATURE: 'enable_career_fair_feature',
+	DISABLE_CAREER_FAIR_FEATURE: 'disable_career_fair_feature',
 };
 
 export const EMPLOYER_JOBS_ACTIONS = {

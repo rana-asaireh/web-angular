@@ -50,6 +50,6 @@ import { MyJobAssessmentStageComponent } from './my-jobs/my-job-assessment-stage
 		TalentAcquisitionModule,
 		AnalyticsModule,
 	],
-	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent],
+	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent, JobDetailsComponent],
 })
 export class JobsModule {}
