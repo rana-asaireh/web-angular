@@ -26,6 +26,9 @@
 .bg-body {
 	background-color: $gray-100;
 }
+.bg-secondary {
+	background-color: var(--secondary) !important;
+}
 
 .bg-purple-100 {
 	background-color: mix(white, $purple, 90);
