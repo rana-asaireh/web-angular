@@ -88,7 +88,15 @@
 							!uploader!.files.length
 						"
 						type="btn-secondary"
-						[label]="'others.upload' | translate"
+						[label]="
+							'others.upload_key'
+								| translate
+									: {
+											label: input?.config?.translationsPrefix
+												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+												: (input['label'] | translate)
+									  }
+						"
 						class="ml-4 mt-2"
 					></hyr-button>
 				</div>
@@ -340,7 +348,10 @@
 		<div class="rounded-lg p-5 border d-flex flex-column align-items-center justify-content-center">
 			<i class="ri-image-line fs-30 file-upload"></i>
 			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image">{{
-				'others.upload' | translate
+				'others.upload_key' | translate:{label:input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+						: (input['label'] | translate)}"
+				}
 			}}</span>
 		</div>
 	</div>
