@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "fill_required_fields" : "Fill the required fields",
         "free_questions_name_unique" : "Free questions names should be unique for each category",
         "uploaded_by": "Uploaded by",
         "agency": "Agency",

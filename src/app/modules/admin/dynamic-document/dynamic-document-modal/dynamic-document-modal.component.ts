@@ -1,8 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 
 @Component({
@@ -18,7 +21,12 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
 
-	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
+	constructor(
+		public activeModal: NgbActiveModal,
+		private dynamicDocumentService: DynamicDocumentService,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadDocumentContent();
@@ -55,8 +63,8 @@ export class DynamicDocumentModalComponent implements OnInit {
 	}
 
 	validateRequiredInputs(): boolean {
-		const s = new Set();
-		const s2 = new Set();
+		const controlNames = new Set();
+		const filledControlNames = new Set();
 		document
 			.querySelector('#dynamic-document form')
 			?.querySelectorAll('[required]')
@@ -65,11 +73,11 @@ export class DynamicDocumentModalComponent implements OnInit {
 					(['radio', 'checkbox'].includes(data.type) && data.checked) ||
 					(!['radio', 'checkbox'].includes(data.type) && data.value)
 				) {
-					s2.add(data.name);
+					filledControlNames.add(data.name);
 				}
-				s.add(data.name);
+				controlNames.add(data.name);
 			});
-		return s2.size === s.size;
+		return controlNames.size === filledControlNames.size;
 	}
 
 	saveDocument(submit = false): void {
@@ -85,6 +93,10 @@ export class DynamicDocumentModalComponent implements OnInit {
 
 		if (submit) {
 			if (!this.validateRequiredInputs()) {
+				this.toastService.show(this.translationService.instant('talent_acquisition.fill_required_fields'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 				return;
 			}
 			result.document_content = this.dynamicDocumentService.fillInputsWithValues(
