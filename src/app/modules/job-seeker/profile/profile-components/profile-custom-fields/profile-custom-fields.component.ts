@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { viewFile } from '@shared/utilities/download-file';
+import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -68,7 +68,11 @@ export class ProfileCustomFieldsComponent implements OnInit {
 
 	downloadFile(fileKey: string): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
-		viewFile(fileUrl, fileKey, this.route, this.router);
+		if (!isVideo(fileKey)) {
+			viewFile(fileUrl, fileKey, this.route, this.router);
+		} else {
+			downloadFile(fileUrl);
+		}
 	}
 
 	editCustomField(

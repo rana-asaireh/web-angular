@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
-import { viewFile } from '@shared/utilities/download-file';
+import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -39,7 +39,11 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 	}
 
 	downloadFile(fileKey: string): void {
-		viewFile(this.getCustomFieldFile(fileKey), fileKey, this.route, this.router);
+		if (!isVideo(fileKey)) {
+			viewFile(this.getCustomFieldFile(fileKey), fileKey, this.route, this.router);
+		} else {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
+		}
 	}
 
 	isImage(file: string): boolean {
