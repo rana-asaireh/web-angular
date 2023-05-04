@@ -35,12 +35,14 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	});
 	siteTitle: InputBase<string> = new TextBox({
 		key: 'main_site_title',
+		placeholder: 'others.enter',
 		value: '',
 		label: 'settings.website_social_media.main_site_title',
 		validation: { required: true },
 	});
 	siteKeywords: InputBase<string> = new Dropdown({
 		key: 'site_keywords',
+		placeholder: 'others.select',
 		label: 'settings.website_social_media.site_keywords',
 		options: [],
 		config: {
@@ -54,6 +56,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	});
 	siteDescription: InputBase<string> = new TextArea({
 		key: 'site_description',
+		placeholder: 'others.enter',
 		value: '',
 		label: 'settings.website_social_media.site_description',
 		config: {
