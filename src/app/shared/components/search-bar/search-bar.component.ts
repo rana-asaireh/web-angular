@@ -84,7 +84,7 @@ export class SearchBarComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.addFilter();
+		this.generateFilterInput();
 		this.addFormInputs();
 		this.query.label = this.searchLabel || this.translateService.instant('others.shared.search_bar.label');
 		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
@@ -113,7 +113,7 @@ export class SearchBarComponent implements OnInit {
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
 	}
-	addFilter(): void {
+	generateFilterInput(): void {
 		this.filterInput = new Dropdown({
 			key: this.filterKey ? this.filterKey : 'filter',
 			label: 'Search',

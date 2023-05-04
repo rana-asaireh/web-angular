@@ -49,7 +49,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canCreateUniversity = false;
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
-	customFilter = 'custom_filter';
+	filterKey = 'custom_filter';
 	languages: any[] = [];
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -183,7 +183,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 	submitCitiesSearch(data: { query: any; [key: string]: string }): void {
 		this.citySearchQuery.name = data.query;
-		this.citySearchQuery.status = data[this.customFilter];
+		this.citySearchQuery.status = data[this.filterKey];
 		this.citiesPagination.page = 1;
 		this.loadCountryCities();
 	}
