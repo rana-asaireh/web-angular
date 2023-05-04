@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
@@ -35,6 +36,10 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Input() action = 'create';
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	@Input() evaluationFormScore = 100;
+	@Output() removeSectionClicked = new EventEmitter<any>();
+	@Output() moveUpSectionClicked = new EventEmitter<any>();
+	@Output() moveDownSectionClicked = new EventEmitter<any>();
+	criteriaFormIndex!: number;
 	type = EVALUATION_TYPE.EVALUATION_FORM;
 	categoriesList = [];
 	criteriaNamesList: string[];
@@ -132,22 +137,24 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		} else {
 			// todo:: show alert on remove category
 			// remove criteria form from the list
-			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
-				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
-			});
-
-			this.criteriaFormsList.categories.splice(index, 1);
-			this.evaluationFormDetails?.categories.splice(index, 1);
-			this.criteriaForms.removeControl(event.input.key);
+			this.removeCategory(event.input.key);
 		}
 	}
-
+	removeCategory(key: string): void {
+		const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+			return this.removeSpaces(element?.name) === this.removeSpaces(key);
+		});
+		this.criteriaFormsList.categories.splice(index, 1);
+		this.evaluationFormDetails?.categories.splice(index, 1);
+		this.criteriaForms.removeControl(key);
+		//retrigger child component
+		this.categoriesList = [...this.categoriesList];
+	}
 	generateEvaluationFormPayload(): any {
 		const criteriaListArray: any = [];
-		const criteriaItems = Object.entries(this.formGroup.value.criteriaForms);
 
-		for (const [key] of criteriaItems) {
-			criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+		for (const category of this.criteriaFormsList.categories) {
+			criteriaListArray.push(this.formGroup.value.criteriaForms[category._id]);
 		}
 
 		let totalCount = 0;
@@ -351,5 +358,31 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				value: this.convertScore.transform(markingCriteria.value, fullScore, currentScore),
 			};
 		});
+	}
+	removeSection(index: number): void {
+		const removeSectionModalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		removeSectionModalReference.componentInstance.body = this.translate.instant(
+			'settings.form_builder.are_you_sure_want_to_delete_this_section',
+		);
+		removeSectionModalReference.result
+			.then(() => {
+				this.removeCategory(this.criteriaFormsList.categories[index].name);
+				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
+					classname: 'bg-success text-light',
+				});
+			})
+			.catch(() => {});
+	}
+	moveSectionUp(index: number): void {
+		const sectionToMove = this.criteriaFormsList.categories?.splice(index, 1);
+		this.criteriaFormsList.categories?.splice(index - 1, 0, sectionToMove[0]);
+	}
+
+	moveSectionDown(index: number): void {
+		const sectionToMove = this.criteriaFormsList.categories?.splice(index, 1);
+		this.criteriaFormsList.categories?.splice(index + 1, 0, sectionToMove[0]);
 	}
 }

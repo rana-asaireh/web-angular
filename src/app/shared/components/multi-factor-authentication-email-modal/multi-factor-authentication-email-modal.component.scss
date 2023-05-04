@@ -1,0 +1,11 @@
+.mfa-input-gap {
+	gap: 12px;
+}
+
+::ng-deep {
+	hyr-multi-factor-authentication-email-modal {
+		input[type='text'] {
+			text-align: center;
+		}
+	}
+}

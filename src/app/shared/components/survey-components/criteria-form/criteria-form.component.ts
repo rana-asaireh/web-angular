@@ -31,6 +31,12 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Input() action = 'create';
 	@Input() evaluationFormScore!: number;
 	@Input() type = EVALUATION_TYPE.SURVEY_FORM;
+	@Input() hideCommentSectionInEvaluationForm!: Boolean;
+	@Input() criteriaFormIndex = 0;
+	@Input() criteriaFormLength = 0;
+	@Output() removeSectionClicked = new EventEmitter<any>();
+	@Output() moveUpSectionClicked = new EventEmitter<any>();
+	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	showWeightShouldBe100 = false;
 	showWeightShouldBeLessThan100 = false;
 	showCategoryWeightShouldBeZero = false;

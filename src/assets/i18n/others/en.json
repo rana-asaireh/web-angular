@@ -171,6 +171,9 @@
         "comma":",",
         "alert":"Alert",
         "crop":"Crop",
-        "no_form_found":"No Form Found"
+        "no_form_found":"No Form Found",
+        "proceed_anyway": "Proceed Anyway",
+        "alert": "Alert",
+        "verify":"Verify"
     }
 }
