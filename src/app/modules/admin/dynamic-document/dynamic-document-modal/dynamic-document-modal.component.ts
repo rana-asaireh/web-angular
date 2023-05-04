@@ -68,14 +68,14 @@ export class DynamicDocumentModalComponent implements OnInit {
 		document
 			.querySelector('#dynamic-document form')
 			?.querySelectorAll('[required]')
-			.forEach((data: any) => {
+			.forEach((input: any) => {
 				if (
-					(['radio', 'checkbox'].includes(data.type) && data.checked) ||
-					(!['radio', 'checkbox'].includes(data.type) && data.value)
+					(['radio', 'checkbox'].includes(input.type) && input.checked) ||
+					(!['radio', 'checkbox'].includes(input.type) && input.value)
 				) {
-					filledControlNames.add(data.name);
+					filledControlNames.add(input.name);
 				}
-				controlNames.add(data.name);
+				controlNames.add(input.name);
 			});
 		return controlNames.size === filledControlNames.size;
 	}
