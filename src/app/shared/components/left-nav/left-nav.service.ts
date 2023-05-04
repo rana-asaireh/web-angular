@@ -130,7 +130,8 @@ export class LeftNavService {
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.isEmployer()
-					? this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled
+					? this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled &&
+					  websiteSettings?.career_fair_enabled
 					: this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
 					  websiteSettings?.career_fair_enabled,
 				children: [],

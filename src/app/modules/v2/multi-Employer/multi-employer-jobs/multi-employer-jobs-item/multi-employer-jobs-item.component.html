@@ -64,7 +64,7 @@
 				*ngIf="jobPostItem?.site_manager_approval?.status?.status"
 				class="d-md-flex justify-content-md-start"
 				[status]="jobPostItem.site_manager_approval.status.status"
-				[reason]="this.jobPostItem?.latest_status?.reason"
+				[reason]="jobPostItem?.site_manager_approval?.status?.reason"
 			></hyr-job-post-pretty-status>
 		</div>
 	</div>

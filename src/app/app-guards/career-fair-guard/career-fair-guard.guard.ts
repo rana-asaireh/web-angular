@@ -18,7 +18,8 @@ export class CareerFairGuard implements CanActivate {
 		return this.websiteSettingsService.callGetWebsiteSettingsAPI().pipe(
 			map((websiteSettings: any) => {
 				return this.currentUserService.isEmployer()
-					? this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled
+					? this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled &&
+							websiteSettings?.career_fair_enabled
 					: this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
 							websiteSettings?.career_fair_enabled;
 			}),
