@@ -3,6 +3,7 @@ import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { fileUpload } from './file-upload.model';
+import { DropdownPosition } from '@ng-select/ng-select';
 
 export interface DynamicInput {
 	_id?: string;
@@ -60,6 +61,7 @@ export interface DynamicInputConfigs {
 	with_bar?: boolean;
 	vertical?: boolean;
 	enum?: true;
+	dropdownPosition?: DropdownPosition;
 	accept?: string;
 	showPreviewContainer?: boolean;
 	currentOption?: {};
