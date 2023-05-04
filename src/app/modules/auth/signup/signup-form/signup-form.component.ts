@@ -184,9 +184,8 @@ export class SignupFormComponent implements OnInit {
 					this.router.navigate(['/auth']);
 				}, REDIRECT_AFTER_TIME);
 			},
-			error => {
+			_ => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
 			},
 		);
 	};
