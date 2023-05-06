@@ -5,8 +5,9 @@
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
-						'/agency/uploaded-job-applications/' + sharedJob.job_post._id,
-						{ jobTitle: sharedJob.job_post.basic_details.title }
+						'/agency/uploaded-job-applications/' +
+							(agencyCandidateProtectedWorkFlow ? 'agency-candidates' : 'applications'),
+						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
 				  ]
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
@@ -16,7 +17,10 @@
 		</div>
 		<div>
 			<div class="font-weight-bold text-capitalize text-headings">
-				{{ sharedJob.job_post.basic_details.title }}
+				{{
+					sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
+						sharedJob?.job_post?.basic_details?.title
+				}}
 			</div>
 			<div class="text-capitalize fs-14">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
 			<div class="fs-14">
@@ -48,7 +52,9 @@
 				[form]="formGroup"
 				[input]="bulkCvs"
 				class="d-flex w-100"
-				(fileUpdated)="agenciesService.validateCvsFile($event, sharedJob.job_post._id)"
+				(fileUpdated)="
+					agenciesService.validateCvsFile(agencyCandidateProtectedWorkFlow, $event, sharedJob.job_post._id)
+				"
 			></hyr-form-input>
 		</div>
 	</div>

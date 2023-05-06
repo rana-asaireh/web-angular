@@ -256,6 +256,7 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
+	DASHBOARD_SHOW_MY_JOBS: 'dashboard_show_my_jobs',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
@@ -282,6 +283,11 @@ export const ADMIN_ROLES = {
 	JOB_OFFER_VIEW_EVALUATION_FORMS: 'jobOffer_view_evaluation_forms',
 	JOB_OFFER_VIEW_UPLOADED_DOCUMENTS: 'jobOffer_view_uploaded_documents',
 	AUDIT_LOG_LIST: 'auditLog_list',
+	CAREER_FAIR_EVENTS_LIST: 'careerFairEvent_list',
+	CAREER_FAIR_EVENTS_CREATE: 'careerFairEvent_create',
+	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
+	CAREER_FAIR_EVENTS_DELETE: 'careerFairEvent_delete',
+	CAREER_FAIR_EVENTS_DETAILS: 'careerFairEvent_details',
 };
 
 export const FIXED_ROLES = {

@@ -134,7 +134,10 @@
 						</div>
 					</div>
 				</div>
-				<div class="d-flex flex-column col-12 mt-2 mb-2 py-2 border-bottom">
+				<div
+					class="d-flex flex-column col-12 mt-2 mb-2 py-2 border-bottom"
+					*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+				>
 					<div class="bg-body">
 						<label class="text-headings mb-0 px-3 mt-2">
 							{{ 'man_power_plan.recruiters' | translate }}
@@ -168,7 +171,10 @@
 			</div>
 			<div
 				class="d-flex flex-column align-items-start mb-2 px-3 w-100 border-bottom"
-				*ngIf="jobPostSubmitService.canEditJobRequestTimeFrame"
+				*ngIf="
+					jobPostSubmitService.canEditJobRequestTimeFrame &&
+					suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				"
 			>
 				<label class="text-headings mb-0 mt-2">
 					{{ 'man_power_plan.job_request_limitation_title' | translate }}
@@ -200,7 +206,10 @@
 				</div>
 			</div>
 			<div class="row px-3" *ngIf="isFullDetails">
-				<div class="col-12 mt-2" *ngIf="salaryScaleLevels.length">
+				<div
+					class="col-12 mt-2"
+					*ngIf="salaryScaleLevels.length && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+				>
 					<div
 						[ngClass]="{ 'bg-body px-3': !selectedOrgStructure, 'px-0': selectedOrgStructure }"
 						class="py-3"
@@ -232,6 +241,7 @@
 					<div
 						[ngClass]="{ 'bg-body': selectedOrgStructure, 'px-0': !selectedOrgStructure }"
 						class="d-flex flex-wrap w-100 pt-3"
+						*ngIf="extraDetailsFields"
 					>
 						<ng-container *ngFor="let field of extraDetailsFields">
 							<div
@@ -244,6 +254,7 @@
 								<hyr-job-post-field
 									[formGroup]="form"
 									[field]="field"
+									*ngIf="field"
 									class="w-100"
 									(dropdownChanged)="dropdownChanged($event, field)"
 									(dropDownSearch)="dropDownSearch($event, field)"
@@ -319,7 +330,7 @@
 						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
-				<div class="d-flex row px-2 pt-3">
+				<div class="d-flex flex-column px-2 pt-3">
 					<hyr-job-post-field
 						*ngFor="let field of internalHiringFields"
 						[formGroup]="form"
@@ -328,16 +339,38 @@
 						[ngClass]="field.classes || field.groupClasses || ''"
 						(dropdownChanged)="dropdownChanged($event, field)"
 						(dropDownSearch)="dropDownSearch($event, field)"
+						(radioUpdated)="internalHiringTypeChanged()"
 					>
 					</hyr-job-post-field>
-					<hyr-dynamic-input-painter
-						*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
-						class="col-md"
-						[inputData]="targetedOrgStructures"
-						[formGroup]="form"
-						(dropDownSearch)="targetedOrgStructureSearch($event)"
-						(dropDownCleared)="targetedOrgStructureClear($event)"
-					></hyr-dynamic-input-painter>
+					<div class="internal-added-fields d-flex col-md py-2">
+						<div class="w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="targetedOrgStructureEnabled && form.getRawValue()?.internalHiring === 'yes'"
+								class="col-md"
+								[inputData]="targetedOrgStructures"
+								[formGroup]="form"
+								(dropDownSearch)="targetedOrgStructureSearch($event)"
+								(dropDownCleared)="targetedOrgStructureClear($event)"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="convertToBePublicDate && form.getRawValue()?.internalHiring === 'yes'"
+								class="col-md"
+								[inputData]="convertToBePublicDate"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+							<div
+								class="text-warning fs-11 text-lowercase"
+								*ngIf="
+									form.getRawValue()?.internalHiring === 'yes' &&
+									convertToBePublicDate?.config?.isReadOnly
+								"
+							>
+								{{ 'man_power_plan.converting_to_external_note' | translate }}
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -349,6 +382,7 @@
 			[stageList]="stageList"
 			[stageTemplate]="formInitialValue?.stage_template"
 			[numberOfApplications]="numberOfApplications"
+			[canEditOnPublish]="canEditOnPublish"
 		></hyr-job-stage-list>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
@@ -454,7 +488,10 @@
 			</div>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div
+		class="bg-white primary-border primary-radius light-shadow mt-3"
+		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+	>
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
 				{{ 'man_power_plan.benefits' | translate }}
@@ -479,7 +516,10 @@
 			</div>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div
+		class="bg-white primary-border primary-radius light-shadow mt-3"
+		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+	>
 		<div class="page-head py-3">
 			<h2 class="fs-16 text-capitalize m-0">
 				{{ 'man_power_plan.selection_criteria' | translate }}
@@ -505,13 +545,16 @@
 			</ng-container>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails && isNomineeShown">
 		<hyr-job-post-nomination-form
 			[formGroup]="form"
+			[jobPostId]="jobPostId"
+			[isCopy]="isCopy"
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
 			[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+			(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 		></hyr-job-post-nomination-form>
 	</div>
 	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">
@@ -524,6 +567,9 @@
 					[formGroup]="form"
 					[inputData]="field"
 					[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+					(uploadStarted)="extraFieldUploadStarted.emit()"
+					(uploadEnded)="extraFieldUploadEnded.emit()"
+					(uploadFailed)="extraFieldUploadEnded.emit()"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

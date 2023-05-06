@@ -19,7 +19,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() rows: any[] = [];
 	@Input() pagination = getPaginationInitials();
 	@Input() loading = true;
-	@Output() pageChanged: EventEmitter<number> = new EventEmitter();
+	@Output() pageChanged: EventEmitter<[number, string]> = new EventEmitter();
 	@Output() searchChanged: EventEmitter<string> = new EventEmitter();
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
@@ -39,6 +39,6 @@ export class DashboardModalComponent implements OnInit {
 	}
 
 	changePage($event: number): void {
-		this.pageChanged.emit($event);
+		this.pageChanged.emit([$event, this.formGroup.value.search]);
 	}
 }

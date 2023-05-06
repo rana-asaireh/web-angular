@@ -123,8 +123,17 @@ export class SharedOfferActionsListComponent implements OnInit {
 		};
 		this.applicationDetailService.sharedOffersList(params).subscribe((data: SharedOffersModels) => {
 			const offers = data.docs.find(doc => doc._id === $event.offer._id);
+			const offerId = $event.offer?._id;
+			this.sharedOffersList?.docs.forEach(offer => {
+				if (offer._id === offerId) {
+					offer.count = offers?.count || 0;
+					offer.data = offers?.data || [];
+					offer.isLoading = false;
+				}
+			});
 			if (offers) {
-				$event.offer.data = offers.data;
+				$event.offer.data = offers?.data;
+				$event.offer.isLoading = false;
 			}
 		});
 	}

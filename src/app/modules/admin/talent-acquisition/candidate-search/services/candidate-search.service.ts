@@ -22,7 +22,9 @@ export class CandidateSearchService {
 		private processFilterService: ProcessFiltersService,
 	) {}
 
-	get(params: { lang: string } = { lang: 'en' }): Observable<any> {
+	get(
+		params: { [key: string]: string | number } = { lang: this.currentUserService.defaultLanguage },
+	): Observable<any> {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}
@@ -69,12 +71,12 @@ export class CandidateSearchService {
 	 * get all jobs [published & not expired]
 	 * @return Observable
 	 */
-	getJobsList(currentJobPost: string, title: string): Observable<any> {
+	getJobsList(currentJobPost: string, title: string, userId?: string): Observable<any> {
 		return this.http
 			.get(
 				`${apiPaths.jobSeeker.jobPost}?published=${true}&expired=${false}&title=${
 					title || ''
-				}&current_job_post=${currentJobPost || ''}`,
+				}&current_job_post=${currentJobPost || ''}&exlcude_jobs_for_jobseeker=${userId || ''}`,
 			)
 			.pipe(
 				map((data: any) => {

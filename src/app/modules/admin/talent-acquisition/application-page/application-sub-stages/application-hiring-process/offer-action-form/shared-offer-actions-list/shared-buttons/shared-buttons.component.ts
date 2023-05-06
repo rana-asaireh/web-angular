@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest } from 'rxjs';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewCv } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -36,6 +36,7 @@ export class SharedButtonsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -61,7 +62,8 @@ export class SharedButtonsComponent implements OnInit {
 
 	downloadCv(fileName: string): void {
 		if (fileName) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)));
+			const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName));
+			viewCv(fileUrl, fileName, this.route, this.router);
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',

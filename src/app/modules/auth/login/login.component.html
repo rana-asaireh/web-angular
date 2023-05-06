@@ -6,12 +6,19 @@
 			*ngIf="sessionInterruptedError"
 			>{{ 'validation.session_interrupted' | translate }}</span
 		>
+		<span
+			class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+			*ngIf="isPasswordExpired"
+			>{{ 'forget_password.password_expired_message' | translate }}</span
+		>
 		<hyr-login-form
 			(formSubmitted)="loginFormSubmitted($event)"
 			(facebookLoginSubmitted)="facebookLoginSubmitted()"
+			(expiredLinkClicked)="onResetLinkClicked($event)"
 			[isLoading]="isLoading"
 			[errorMsg]="errorMsg"
 			[loginProviders]="loginProviders"
+			[isPasswordExpired]="isPasswordExpired"
 			id="login-form"
 		>
 		</hyr-login-form>

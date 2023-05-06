@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -12,8 +12,11 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { objectWithoutNullableData } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableData } from '@shared/utilities/object';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Translation } from '@shared/models/translations.model';
+import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -30,6 +33,11 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
+	candidateId = '';
+	currentOptions: any;
+	language = '';
+	isEmailRequired: boolean | undefined = undefined;
+
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 
@@ -41,16 +49,53 @@ export class UploadCvSubmitComponent implements OnInit {
 		private agencyService: AgencyService,
 		public modal: NgbActiveModal,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			this.jobPostId = params.get('jobPost') as string;
-		});
+		this.jobPostId = this.route?.snapshot?.params?.jobPost;
+		this.candidateId = this.route?.snapshot?.params?.candidate;
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		if (this.candidateId) {
+			this.loadCandidateInitialValues();
+		}
 		if (this.formValue && this.formValue.cv) {
 			this.filesUploaded.cvUploaded = true;
 		}
 		this.getWebsiteSettings();
+	}
+
+	loadCandidateInitialValues(): void {
+		this.agencyService.getAgencyCandidate(this.candidateId).subscribe(data => {
+			this.formValue = {
+				first_name: data.first_name,
+				last_name: data.last_name,
+				email: data.email,
+				job_title: data.job_title,
+				gender: data.gender?._id,
+				nationality: data.nationality?._id,
+				highest_education: data.highest_education?._id,
+				years_of_experience: data.years_of_experience,
+				mobile_number: data.mobile_number,
+				profile_picture: data.profile_picture,
+				cv: data.cv_link,
+			};
+
+			this.currentOptions = {
+				...(isNotNullable(data.gender?._id) && { gender: this.convertToOption(data.gender) }),
+				...(isNotNullable(data.nationality?._id) && { nationality: this.convertToOption(data.nationality) }),
+				...(isNotNullable(data.highest_education?._id) && {
+					highest_education: this.convertToOption(data.highest_education),
+				}),
+			};
+			if (this.formValue && this.formValue.cv) {
+				this.filesUploaded.cvUploaded = true;
+			}
+		});
+	}
+
+	convertToOption(data: { _id: string; translations?: Translation }): Option {
+		return { id: -1, key: data._id, value: data.translations?.[this.language]?.job_seeker };
 	}
 
 	upload(): void {
@@ -90,11 +135,16 @@ export class UploadCvSubmitComponent implements OnInit {
 				job_title: submittedFormValue.job_title,
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,
+				cv_link: submittedFormValue.cv,
 			};
 
 			// remove nullable object properties
 			candidateData = objectWithoutNullableData(candidateData);
-
+			if (this.formValue && this.isAgency) {
+				candidateData.job_post = this.jobPostId;
+				this.uploadCV(candidateData, !!this.candidateId);
+				return;
+			}
 			if (this.formValue) {
 				this.modal.close(candidateData);
 				return;
@@ -104,7 +154,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				return;
 			}
 			candidateData.job_post = this.jobPostId;
-			this.uploadCV(candidateData);
+			this.uploadCV(candidateData, !!this.candidateId);
 		}
 	}
 
@@ -118,23 +168,40 @@ export class UploadCvSubmitComponent implements OnInit {
 		}
 	}
 
-	uploadCV(candidateData: CandidateData): void {
-		this.agencyService.applyToJob(candidateData).subscribe(
-			() => {
-				this.isLoading = false;
-				this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.location.back();
-			},
-			_ => (this.isLoading = false),
-		);
+	uploadCV(candidateData: CandidateData, isConvert = false): void {
+		if (!isConvert) {
+			this.agencyService.applyToJob(candidateData, !!this.websiteSettings?.apply_new_agency_work_flow).subscribe(
+				() => {
+					this.isLoading = false;
+					this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.location.back();
+				},
+				_ => (this.isLoading = false),
+			);
+		} else {
+			this.agencyService.convertAgencyCandidate(this.candidateId, candidateData).subscribe(
+				() => {
+					this.isLoading = false;
+					this.toastService.show(this.translateService.instant('agency.candidate_converted_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.location.back();
+				},
+				_ => (this.isLoading = false),
+			);
+		}
 	}
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettings = settings;
+			if (this.websiteSettings?.apply_new_agency_work_flow) {
+				this.isEmailRequired = !!((this.isAgency && this.candidateId) || !this.isAgency);
+			}
 		});
 	}
 }

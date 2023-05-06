@@ -1,5 +1,6 @@
 {
     "agency": {
+		"agency_candidates" : "المتقدمين من قبل الوكالة",
 		"no_of_jobs_active": "عدد الوظائف الفعالة",
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
 		"no_of_profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",
@@ -14,6 +15,8 @@
 		"professional_information": "معلومات احترافية",
 		"cancel": "الفاء",
 		"upload_now": "تحميل الآن",
+		"convert_candidate" : "تحويل المرشح",
+		"candidate_converted_successfully" : "تم تحويل المرشح بنجاح",
 		"upload_cv": "تحميل السيرة الذاتية",
 		"first_name": "الاسم الاول",
 		"last_name": "الكنية",

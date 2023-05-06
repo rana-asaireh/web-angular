@@ -1,6 +1,11 @@
 <div class="page-head py-2 mb-2">
 	<h2 class="fs-18 mb-0">
-		{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		<ng-container *ngIf="suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
+			{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		</ng-container>
+		<ng-container *ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION">
+			{{ id ? ('man_power_plan.convert_suggested_job' | translate) : ('man_power_plan.suggest_job' | translate) }}
+		</ng-container>
 	</h2>
 	<hyr-button
 		type="button"
@@ -10,8 +15,20 @@
 	>
 	</hyr-button>
 </div>
+
+<div class="languages-tabs-container p-2 mb-2">
+	<hyr-languages-tabs
+		(changeLanguage)="changeLanguage($event)"
+		[selectedLanguage]="selectedLanguage"
+	></hyr-languages-tabs>
+</div>
+
 <hyr-job-submit-form
+	[ngClass]="{ 'd-none': defaultLanguage !== selectedLanguage }"
+	[isCopy]="isCopy"
 	[form]="form"
+	[jobPostId]="id"
+	[suggestedJob]="suggestedJob"
 	[jobPost]="jobPost"
 	[orgStructureList]="orgStructureList"
 	[isFullDetails]="isFullDetails"
@@ -26,13 +43,32 @@
 	[numberOfApplications]="numberOfApplications"
 	[fixedStages]="fixedStages"
 	[jobExtraFields]="jobExtraFields"
+	[selectedLanguage]="selectedLanguage"
+	[isDisabled]="isDisabled"
+	[canEditOnPublish]="canEditOnPublish"
+	[isPublish]="isPublish"
 	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 	(updateOrgStructureList)="updateOrgStructureList($event)"
 	(isFormDisabled)="formDisabled($event)"
+	(templateChanged)="templateChanged($event)"
+	(canEditOnPublishChanged)="canEditOnPublishChanged($event)"
+	(nominatedCandidateUpdated)="loadData()"
+	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
+	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
 ></hyr-job-submit-form>
+
+<hyr-job-post-translation-fields
+	[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
+	[form]="form"
+	[isFullDetails]="isFullDetails"
+	[isDisabled]="isDisabled"
+	[canEditOnPublish]="canEditOnPublish"
+	[isPublish]="isPublish"
+></hyr-job-post-translation-fields>
+
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"
-	*ngIf="!hideSaveButton"
+	*ngIf="!hideSaveButton && defaultLanguage === selectedLanguage"
 >
 	<hyr-button
 		*ngIf="!isFullDetails"
@@ -43,7 +79,7 @@
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
-		*ngIf="!isCopy && !hideSaveButton"
+		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 		type="button"
 		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="checkForCommentAndSubmitJobForm()"
@@ -64,6 +100,18 @@
 		label="man_power_plan.copy_job_button"
 		icon="content_copy"
 		(clicked)="submitJobForm()"
+		[disabled]="loading"
+	></hyr-button>
+	<hyr-button
+		*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
+		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
+		[label]="
+			suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
+				? 'man_power_plan.suggest_job'
+				: 'man_power_plan.convert_suggested_job'
+		"
+		(clicked)="submitJobForm()"
+		icon="add"
 		[disabled]="loading"
 	></hyr-button>
 </div>

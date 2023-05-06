@@ -1,0 +1,37 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+
+@Component({
+	selector: 'hyr-nomination-form',
+	templateUrl: './nomination-form.component.html',
+	styleUrls: ['./nomination-form.component.scss'],
+})
+export class NominationFormComponent implements OnInit {
+	@Input() nominatedCandidate!: NominatedCandidate;
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() uploadStarted = new EventEmitter<any>();
+	@Output() fileUpdated = new EventEmitter<any>();
+	schemas = this.inputsGeneratorService.nominationInputs();
+
+	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+
+	ngOnInit(): void {
+		if (!Object.keys(this.formGroup.controls).length) {
+			this.formGroup = this.inputsGeneratorService.generateFormGroup(this.schemas);
+		}
+		this.initFormValues();
+	}
+
+	initFormValues(): void {
+		this.schemas.forEach((item: InputBase) => {
+			item.value = this.nominatedCandidate?.[item.key];
+			this.formGroup.controls?.[item.key].patchValue(this.nominatedCandidate?.[item.key]);
+			if (item.key === 'email' && this.nominatedCandidate?.invited) {
+				item.config = { ...item.config, isReadOnly: true };
+			}
+		});
+	}
+}

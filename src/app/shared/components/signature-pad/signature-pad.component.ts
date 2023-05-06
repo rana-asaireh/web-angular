@@ -9,6 +9,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 })
 export class SignaturePadComponent implements AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() controlName = 'pad_signature';
 	@ViewChild('signature') public signaturePad: signaturePad | undefined;
 	@Output() drawStarted = new EventEmitter<any>();
 	@Output() drawCompleted = new EventEmitter<any>();
@@ -21,13 +22,13 @@ export class SignaturePadComponent implements AfterViewInit {
 	constructor() {}
 
 	ngAfterViewInit(): void {
-		this.formGroup.addControl('pad_signature', new FormControl());
+		this.formGroup.addControl(this.controlName, new FormControl());
 		this.signaturePad?.set('minWidth', 1);
 	}
 
 	clear(): void {
 		this.signaturePad?.clear();
-		this.formGroup.patchValue({ pad_signature: '' });
+		this.formGroup.patchValue({ [this.controlName]: '' });
 	}
 
 	drawStart(): void {
@@ -36,6 +37,6 @@ export class SignaturePadComponent implements AfterViewInit {
 
 	drawComplete(): void {
 		this.drawCompleted.emit({ value: this.signaturePad?.toDataURL() });
-		this.formGroup.patchValue({ pad_signature: this.signaturePad?.toDataURL() });
+		this.formGroup.patchValue({ [this.controlName]: this.signaturePad?.toDataURL() });
 	}
 }

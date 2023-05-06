@@ -22,6 +22,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() numberOfApplications!: number;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() stageTemplate?: string;
+	@Input() canEditOnPublish!: boolean;
 	stagesDropdown: DynamicInput = {
 		key: 'stages',
 		label: 'man_power_plan.select_the_stages_you_want_to_use',

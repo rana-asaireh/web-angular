@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterStatusOptions, User } from '@shared/models/user.model';
+import { FilterStatusOptions, Role, User, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,10 +21,10 @@ export class UsersService {
 		return this.http.get(`${apiPaths.admin.users.list}`, {
 			params: {
 				...params,
-				status: params?.status?.toString() || FilterStatusOptions.ACTIVE,
+				status: params?.status?.toString() || params?.filter?.toString() || FilterStatusOptions.ACTIVE,
 				page: params?.page?.toString() || '1',
-				name: params?.name?.toString() || '',
-				email: params?.email?.toString() || '',
+				name: params?.name?.toString() || params?.query?.toString() || '',
+				email: params?.email?.toString() || params?.query?.toString() || '',
 				org_structures: params?.org_structures || [],
 				roles: params?.roles || [],
 			},
@@ -52,6 +52,9 @@ export class UsersService {
 		}
 		return this.http.get(url);
 	}
+	getRole(id: string): Observable<Role> {
+		return this.http.get<Role>(apiPaths.admin.role.replace('{id}', id));
+	}
 
 	getAdminWithRole(role: string, params: { name: string; value: string }[] = []): Observable<any> {
 		let httpParams = new HttpParams();
@@ -69,10 +72,11 @@ export class UsersService {
 		return this.http.get<User>(apiPaths.admin.users.myProfile);
 	}
 
-	updateMicrosoftAuthentication(
-		action: string,
-		data: { access_token?: string; refresh_token?: string },
-	): Observable<void> {
+	updateMicrosoftAuthentication(action: string, data: { code?: string }): Observable<void> {
 		return this.http.put<void>(apiPaths.admin.users.updateMicrosoftAuth.replace('{action}', action), data);
+	}
+
+	getSchedule(body: UserSchedule): Observable<UserScheduleStatus[]> {
+		return this.http.post<UserScheduleStatus[]>(apiPaths.admin.users.getSchedule, body);
 	}
 }

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { Notification } from '@shared/models/notification.model';
+import { NotificationsList } from '@shared/models/notification.model';
 import { Observable, Subject } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
@@ -11,7 +11,7 @@ import { CurrentUserService } from '../current-user/current-user.service';
 	providedIn: 'root',
 })
 export class NotificationsService {
-	public notificationsObservable = new Subject<Notification[]>();
+	public notificationsObservable = new Subject<{ notifications: NotificationsList; append: boolean }>();
 	notificationsObservable$ = this.notificationsObservable.asObservable();
 	socket?: Socket;
 
@@ -33,14 +33,14 @@ export class NotificationsService {
 		}
 	}
 
-	loadNotifications(): void {
-		this.findAll().subscribe((notifications: Notification[]) => {
-			this.notificationsObservable.next(notifications || []);
+	loadNotifications(page: number = 1): void {
+		this.findAll({ page, limit: 20 }).subscribe((notifications: NotificationsList) => {
+			this.notificationsObservable.next({ notifications, append: page !== 1 });
 		});
 	}
 
-	findAll(): Observable<Notification[]> {
-		return this.http.get<Notification[]>(apiPaths.notifications.getAll);
+	findAll(params: { page: number; limit: number }): Observable<NotificationsList> {
+		return this.http.get<NotificationsList>(apiPaths.notifications.getAll, { params });
 	}
 
 	markAsSeen(id: string): Observable<void> {

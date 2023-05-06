@@ -1,5 +1,25 @@
 {
     "technical_settings": {
+        "agency" : "الوكالة",
+        "apply_new_agency_work_flow" : "تفعيل  تغيير آلية عمل الوكيل",
+        "hiring_manager_suggesting_job" : "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
+        "ability_to_show_is_ex_employee" : "اخفاء سؤال هل أنت موظف سابق",
+        "languages": "اللغات",
+        "language_name": "اسم اللغة",
+        "language_native_name": "اسم اللغة المحلي",
+        "language_abbreviation": "اختصار اسم اللغة",
+        "language_direction": "اتجاه اللغة",
+        "rtl": "من اليمين إلى اليسار",
+        "ltr": "من اليسار إلى اليمين",
+        "add_language": "اضافة لغة",
+        "update_language": "تحديث اللغة",
+        "is_default_language": "تعيين لغة افتراضية؟",
+        "dictionary_language_added_successfully": "تم إضافة اللغة بنجاح",
+        "dictionary_language_updated_successfully": "تم تحديث اللغة بنجاح",
+        "phone_field_settings": "اعدادات حقل رقم الهاتف",
+        "phone_default_country": "الدولة الافتراضية لرقم الهاتف",
+        "password_life_time_enabled": "تفعيل كلمة السر المحدودة",
+        "show_nomination":"اظهار قسم الترشيح عند انشاء وظيفة",
         "limited_sessions":"جلسات محدودة",
         "session_excepted_users":"المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time":"العمر الافتراضي لكلمة السر",
@@ -81,7 +101,7 @@
         "currency_exchange_settings": "إعدادات تبادل العملات",
         "currency_exchange_url": "رابط خدمة تبادل العملات",
         "currency_exchange_key": "مفتاح خدمة تبادل العملات",
-        "filter_by_org": "الفلترة حسب الهيكل التنظيمي",
+        "filter_by_org_structure": "الفلترة حسب الهيكل التنظيمي",
         "can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
         "default_language": "اللغة الافتراضية",
         "mfa_enable": "تفعيل المصادقة متعددة العوامل",
@@ -117,6 +137,8 @@
         "zoom_enabled":"مفعل",
         "hide_salary_scale": "إخفاء مقياس الراتب عن مدير التوظيف",
         "edit_job_on_publish": "يستطيع مسؤول التوظيف تعديل الوظيفة عند النشر",
+        "notify_candidate_once_moved": "امنح المستخدم القدرة على إخطار المرشح بمجرد نقله من مرحلة إلى أخرى",
+        "hide_comment_section_in_evaluation_form":"إخفاء قسم التعليق في نموذج التقييم",
         "enable_visibility_of_contract_type": "تفعيل نوع العقد",
         "stage_templates_enabled": "تفعيل قوالب المراحل",
         "hiring_manager_settings":"اعدادات مدير التوظيف",
@@ -126,12 +148,17 @@
         "must_view_profile_before_action": "يجب عرض المرشح قبل اخذ اجراء",
         "matching_score_enabled": "تفعيل نتيجة المطابقة",
         "connect_org_structure_with_job_template": "ربط الهيكلة بقوالب الوظيفة",
+        "career_fair_settings": "إعدادات معرض الوظائف",
+        "career_fair_enabled": "تفعيل معرض الوظائف",
         "microsoft": {
             "title": "مايكروسوفت",
             "enabled": "مفعل",
             "api_link": "لنك الAPI",
             "scope": "المجال",
-            "client_id": "رقم العميل"
-        }
+            "client_id": "رقم العميل",
+            "client_secret": "سر العميل"
+        },
+        "enable_multi_factor_authentication_through_email":"تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني",
+        "multi_factor_authentication_through_email_excluded_users":"مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين "
     }
 }

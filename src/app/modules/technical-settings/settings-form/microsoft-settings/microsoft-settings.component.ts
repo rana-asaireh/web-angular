@@ -54,6 +54,15 @@ export class MicrosoftSettingsComponent implements OnChanges {
 		},
 	};
 
+	microsoftClientSecret: DynamicInput = {
+		key: 'microsoft_client_secret',
+		label: 'technical_settings.microsoft.client_secret',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.websiteSettings?.currentValue) {
 			this.microsoftEnabledChanged(!!this.websiteSettings?.microsoft_settings?.enabled);
@@ -65,10 +74,12 @@ export class MicrosoftSettingsComponent implements OnChanges {
 			this.formGroup.controls[this.microsoftApiLink.key].enable();
 			this.formGroup.controls[this.microsoftScope.key].enable();
 			this.formGroup.controls[this.microsoftClientId.key].enable();
+			this.formGroup.controls[this.microsoftClientSecret.key].enable();
 		} else {
-			this.formGroup.controls[this.microsoftApiLink.key].disable();
-			this.formGroup.controls[this.microsoftScope.key].disable();
-			this.formGroup.controls[this.microsoftClientId.key].disable();
+			this.formGroup.controls[this.microsoftApiLink.key]?.disable();
+			this.formGroup.controls[this.microsoftScope.key]?.disable();
+			this.formGroup.controls[this.microsoftClientId.key]?.disable();
+			this.formGroup.controls[this.microsoftClientSecret.key]?.disable();
 		}
 	}
 }

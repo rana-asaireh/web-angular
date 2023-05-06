@@ -24,7 +24,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() applicantData!: Applicant;
 	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
-	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
 	@Input() openApplicationDetails = true;
@@ -38,6 +37,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
+	defaultCurrency = '';
 	currentStageName: Stage | undefined;
 	hasPendingInterview = false;
 	selectApplicant = new Checkbox({
@@ -73,6 +73,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
 		}
+		this.defaultCurrency =
+			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 	}
 
 	canAddtags(): boolean {

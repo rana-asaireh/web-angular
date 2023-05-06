@@ -17,18 +17,19 @@
 		</hyr-button>
 	</header>
 
-	<div *ngIf="mode === 'edit'">
+	<div [ngClass]="[mode === 'edit' ? 'd-block' : 'd-none']">
 		<hyr-submit-offer-letter-form
 			[action]="action"
 			[isLoading]="isLoading"
 			[offerLetterItemDetails]="offerLetterItemDetails"
+			[levels]="levels"
 			(formSubmitted)="submitOfferLetterForm($event)"
 			(previewClicked)="preview()"
 		>
 		</hyr-submit-offer-letter-form>
 	</div>
 
-	<div *ngIf="mode === 'preview'">
+	<div [ngClass]="[mode === 'preview' ? 'd-block' : 'd-none']">
 		<hyr-offer-letter-preview
 			[offerLetterItemDetails]="offerLetterItemDetails"
 			(exitPreviewClicked)="exitPreview()"

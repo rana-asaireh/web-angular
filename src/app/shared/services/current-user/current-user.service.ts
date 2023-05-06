@@ -12,6 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,6 +37,7 @@ export class CurrentUserService {
 		private router: Router,
 		private injector: Injector,
 		private http: HttpClient,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {
 		setTimeout(() => {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
@@ -45,6 +47,17 @@ export class CurrentUserService {
 		});
 	}
 
+	switchPreferredLanguage(lang: string): void {
+		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
+			this.onSwitchPreferredLanguage(lang);
+		});
+	}
+
+	onSwitchPreferredLanguage(lang: string) {
+		this.localStorageService.setLocalStorageItem('language', lang);
+		location.reload();
+	}
+
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
@@ -52,8 +65,11 @@ export class CurrentUserService {
 	switchLanguage(lang: string): void {
 		// i think here we need to reload the page
 		if (lang !== this.getCurrentLanguage()) {
-			this.localStorageService.setLocalStorageItem('language', lang);
-			location.reload();
+			if (this.isCurrentUserLoggedIn()) {
+				this.switchPreferredLanguage(lang);
+			} else {
+				this.onSwitchPreferredLanguage(lang);
+			}
 			return;
 		}
 		this.localStorageService.setLocalStorageItem('language', lang);
@@ -256,7 +272,11 @@ export class CurrentUserService {
 				if (this.isSuperAdmin() || this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)) {
 					return '/admin/dashboard';
 				} else if (
-					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
+				) {
+					return '/admin/man-power-plan/shared-profiles';
+				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||

@@ -18,6 +18,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	@Input() category!: Category;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() showComment!: boolean;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() formValue: any;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
@@ -28,7 +29,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
-		criteria: { id: string; weight: number; value: number; type: string; not_calculated?: boolean }[];
+		criteria: {
+			id: string;
+			weight: number;
+			value: number;
+			type: string;
+			not_calculated?: boolean;
+			optional?: boolean;
+		}[];
 		comments: string;
 	} = {
 		categoryId: '',
@@ -39,12 +47,11 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	categoryScore = 0;
 	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 	categoryFreeQuestions: Criterion[] = [];
-	// yes_or_no_questions and weighted_questions
-	categoryNonFreeQuestions: Criterion[] = [];
 	weightedQuestionsWeightSum = 0;
 	weightsRestored = false;
 	showFreeQuestionNamesErrorMsg = false;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	hideCommentSectionInEvaluationForm!: boolean;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -62,6 +69,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canSkipQuestion = settings.allow_skip_evaluation_question;
+			this.hideCommentSectionInEvaluationForm = settings.hide_comment_section_in_evaluation_form;
 		});
 	}
 	addCommentsToCategoryForm(): void {
@@ -91,18 +99,21 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			.filter(
 				criterion =>
 					criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-					(criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criterion.weight),
+					criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			)
 			.map(criterion => {
 				return {
 					id: criterion._id,
 					weight:
-						this.categoryFreeQuestions.length && this.weightedQuestionsWeightSum
-							? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
+						this.categoryFreeQuestions.length &&
+						this.weightedQuestionsWeightSum &&
+						criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
+							? (100 - this.weightedQuestionsWeightSum) / this.categoryFreeQuestions.length
 							: criterion.weight,
 					value: this.formValue?.[criterion._id] || 0,
 					type: criterion.type,
 					not_calculated: criterion.not_calculated,
+					optional: criterion.optional,
 				};
 			});
 		this.calculateCategoryScore();
@@ -167,12 +178,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
 		const totalCriteriaWeight = this.categoryInformation.criteria
-			.filter(
-				criteria =>
+			.filter(criteria => {
+				return (
 					!criteria?.not_calculated &&
 					(criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION ||
-						(criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && criteria.weight)),
-			)
+						criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) &&
+					!(!criteria.value && criteria.optional)
+				);
+			})
 			.map(criteria => criteria.weight)
 			.reduce((totalScore: number, currentScore: number) => totalScore + currentScore, 0);
 		totalCriteriaWeight
@@ -191,8 +204,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			criterion.question_number = index;
 			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
 				this.categoryFreeQuestions.push(criterion);
-			} else {
-				this.categoryNonFreeQuestions.push(criterion);
 			}
 		});
 	}
@@ -217,5 +228,18 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
+	}
+
+	showComments(): boolean {
+		if (this.isPreview && this.showComment) {
+			return true;
+		}
+		if (this.isPreview && this.showComment === false) {
+			return false;
+		}
+		if (this.hideCommentSectionInEvaluationForm) {
+			return false;
+		}
+		return true;
 	}
 }

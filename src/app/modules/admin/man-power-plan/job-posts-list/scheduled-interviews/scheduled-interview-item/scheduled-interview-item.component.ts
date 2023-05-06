@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewApprover, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
@@ -22,6 +22,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -53,6 +54,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	allSubmitted = false;
 	websiteSettings!: WebsiteSettings;
 	timeZoneOffset?: string;
+	currentUserLanguage = '';
 
 	constructor(
 		private datePipe: DatePipe,
@@ -74,6 +76,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.loadWebsiteSettings();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	loadWebsiteSettings(): void {
@@ -237,6 +240,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = evaluationForm?.name;
 		modal.componentInstance.interviewId = this.interview._id;
+		modal.componentInstance.showComment = !!evaluationForm?.show_comment;
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
 		}

@@ -20,6 +20,7 @@ export interface Criterion {
 	value?: number;
 	not_calculated?: boolean;
 	question_number?: number;
+	optional?: number;
 }
 
 export interface Category {
@@ -61,6 +62,7 @@ export interface EvaluationFormGetModel {
 	evaluation_marking_criteria: EvaluationMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
 	interviewer_information: InterviewerInformation;
+	show_comment: boolean;
 }
 
 export interface EvaluationFormSubmitModel {

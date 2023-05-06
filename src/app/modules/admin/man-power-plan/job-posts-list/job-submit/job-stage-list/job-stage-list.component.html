@@ -11,7 +11,7 @@
 		(dropDownChanged)="stageTemplateChanged()"
 		(dropDownCleared)="stageTemplateCleared($event)"
 		(dropDownSearch)="stageTemplateSearch($event)"
-		[disabled]="!!numberOfApplications && !isCopy"
+		[disabled]="(!!numberOfApplications && !isCopy) || !canEditOnPublish"
 	></hyr-dynamic-input-painter>
 	<hyr-dynamic-input-painter
 		[inputData]="stagesDropdown"

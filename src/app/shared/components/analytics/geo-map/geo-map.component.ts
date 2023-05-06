@@ -41,7 +41,7 @@ export class GeoMapComponent implements OnChanges {
 	loadHiChars(): void {
 		const thisRef = this;
 
-		(window as any).Highcharts.mapChart('geo-map-container', {
+		(window as any).Highcharts?.mapChart('geo-map-container', {
 			chart: {
 				map: 'custom/world-palestine',
 			},

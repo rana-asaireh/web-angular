@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { ExcelOrgStructureAdminsUnit } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { generateTranslationsFromImports } from '@shared/utilities/generate-translations-from-imports';
+import { isNotNullable } from '@shared/utilities/object';
 import * as Excel from 'exceljs';
 
 @Injectable({
@@ -66,6 +68,7 @@ export class JobPostImportService {
 			expectedMonthlySalaryTo,
 			salaryCurrency,
 			internalHiring,
+			targetedDateInternalHiring,
 			jobDescription,
 			jobRequirements,
 			preferableApplicantCountry,
@@ -83,18 +86,22 @@ export class JobPostImportService {
 			selectionCriteriaApplicantNationality,
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
+			selectionCriteriaSector,
+			selectionCriteriaFunctionalArea,
 			selectionCriteriaApplicantLanguage,
 		] = values;
+		const translations = generateTranslationsFromImports({ headers, values, isJobPost: true });
+
 		const selectionCriteriaApplicantLanguageIndex = headers.findIndex(col =>
 			['Selection Criteria - Applicant Language ?', 'معايير لغة المتقدم'].includes(col),
 		);
 		let stageTemplate!: string;
 		let extraValues!: string[];
 		if (websiteSettings.stage_templates_enabled) {
-			stageTemplate = values[selectionCriteriaApplicantLanguageIndex + 1];
-			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 2, values.length);
-		} else {
+			stageTemplate = values[selectionCriteriaApplicantLanguageIndex];
 			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex + 1, values.length);
+		} else {
+			extraValues = values.splice(selectionCriteriaApplicantLanguageIndex, values.length);
 		}
 
 		const { orgStructureUnits, approversOrgStructureUnits, hiringManagersOrgStructureUnits } = this.fillUnitsData(
@@ -140,7 +147,7 @@ export class JobPostImportService {
 					?.map((city: string) => city.split(':')[1]?.trim())
 					?.filter(item => item),
 				sector,
-				functional_area: functionalArea,
+				...(functionalArea && { functional_area: functionalArea }),
 				minimum_education: minimumEducation,
 				experience_level: applicantExperienceLevel,
 				benefits: benefits
@@ -156,6 +163,9 @@ export class JobPostImportService {
 				expected_monthly_salary_to: expectedMonthlySalaryTo,
 				salary_currency: salaryCurrency,
 				internal_hiring: internalHiring,
+				...(isNotNullable(targetedDateInternalHiring) && {
+					targeted_date_internal_hiring: new Date(targetedDateInternalHiring).toISOString(),
+				}),
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
 				joining_date: new Date(joiningDate).toISOString(),
@@ -189,11 +199,14 @@ export class JobPostImportService {
 				experience_level: selectionCriteriaApplicantExperienceLevel || false,
 				gender: selectionCriteriaApplicantGender || false,
 				language: selectionCriteriaApplicantLanguage || false,
+				sector: selectionCriteriaSector || false,
+				functional_area: selectionCriteriaFunctionalArea,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
 			stage_template: stageTemplate,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
+			translations,
 		};
 	}
 

@@ -25,10 +25,25 @@
 
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
+					label="settings.offer_settings.preview"
+					type="button"
+					(clicked)="preview()"
+					classes="btn-primary mx-2 mt-3 px-3"
+					[loading]="isLoading"
+					[disabled]="
+						(!editorContent && !documentType?.value) || (documentType?.value && !formGroup?.value?.document)
+					"
+				>
+				</hyr-button>
+				<hyr-button
 					[label]="action === 'create' ? 'settings.offer_settings.save' : 'settings.offer_settings.update'"
 					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
-					[disabled]="isLoading"
+					[disabled]="
+						formGroup.invalid ||
+						(!editorContent && !documentType?.value) ||
+						(documentType?.value && !formGroup?.value?.document)
+					"
 				>
 				</hyr-button>
 			</div>
