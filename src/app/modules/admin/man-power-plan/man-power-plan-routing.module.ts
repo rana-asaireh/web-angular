@@ -16,6 +16,7 @@ import { ScheduledInterviewsV2Component } from '@v2/jobs-v2/interviews/component
 import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
 import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.guard';
 import { JobConvertGuard } from './job-posts-list/job-submit/guards/job-convert.guard';
+import { ViewSharedProfilesGuard } from './job-posts-list/shared-applications-list/guards/view-shared-profiles.guard';
 
 const routes: Routes = [
 	{
@@ -28,7 +29,11 @@ const routes: Routes = [
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
 			{ path: 'interviews', component: ScheduledInterviewsV2Component },
-			{ path: 'shared-profiles', component: SharedApplicationsListComponent },
+			{
+				path: 'shared-profiles',
+				component: SharedApplicationsListComponent,
+				canActivate: [ViewSharedProfilesGuard],
+			},
 			{ path: 'shared-offers', component: SharedOfferActionsListComponent },
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
 		],
