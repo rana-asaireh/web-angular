@@ -62,24 +62,6 @@ export class DynamicDocumentModalComponent implements OnInit {
 		});
 	}
 
-	validateRequiredInputs(): boolean {
-		const controlNames = new Set();
-		const filledControlNames = new Set();
-		document
-			.querySelector('#dynamic-document form')
-			?.querySelectorAll('[required]')
-			.forEach((input: any) => {
-				if (
-					(['radio', 'checkbox'].includes(input.type) && input.checked) ||
-					(!['radio', 'checkbox'].includes(input.type) && input.value)
-				) {
-					filledControlNames.add(input.name);
-				}
-				controlNames.add(input.name);
-			});
-		return controlNames.size === filledControlNames.size;
-	}
-
 	saveDocument(submit = false): void {
 		const form = document.querySelector('#dynamic-document form') as HTMLFormElement;
 		const value = {};
@@ -92,7 +74,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		}
 
 		if (submit) {
-			if (!this.validateRequiredInputs()) {
+			if (!form.checkValidity()) {
 				this.toastService.show(this.translationService.instant('talent_acquisition.fill_required_fields'), {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
