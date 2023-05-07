@@ -220,9 +220,9 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			});
 	} */
 
-	getCountriesList(searchQuery: any = ''): void {
+	getCountriesList(): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				if (this.country.config) {
 					this.country = {
