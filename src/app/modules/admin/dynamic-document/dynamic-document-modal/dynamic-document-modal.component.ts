@@ -62,6 +62,19 @@ export class DynamicDocumentModalComponent implements OnInit {
 		});
 	}
 
+	validateRequiredInputs(): boolean {
+		let inputsHasValue = true;
+		document
+			.querySelector('#dynamic-document form')
+			?.querySelectorAll('[required]')
+			.forEach((data: any) => {
+				if (data.validity.valueMissing) {
+					inputsHasValue = false;
+				}
+			});
+		return inputsHasValue;
+	}
+
 	saveDocument(submit = false): void {
 		const form = document.querySelector('#dynamic-document form') as HTMLFormElement;
 		const value = {};
@@ -74,7 +87,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		}
 
 		if (submit) {
-			if (!form.checkValidity()) {
+			if (!this.validateRequiredInputs()) {
 				this.toastService.show(this.translationService.instant('talent_acquisition.fill_required_fields'), {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
