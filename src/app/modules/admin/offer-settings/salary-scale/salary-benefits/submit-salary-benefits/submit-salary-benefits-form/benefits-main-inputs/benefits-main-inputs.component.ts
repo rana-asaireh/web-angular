@@ -249,10 +249,58 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	dropDownChanged(event: any): void {
 		event.input.value = event?.id;
 	}
-
-	getNationalitiesList(searchQuery: any = ''): void {
+	countriesListSearch($event: { data: { term: string }; input: Dropdown }): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: $event.data?.term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				$event.input.options = data.docs.map((item: any, index: number) => {
+					return {
+						id: index,
+						key: item._id,
+						value: item.job_seeker || item.name,
+					};
+				});
+			});
+
+		if (this.benefitDetails?.country?._id) {
+			this.selectedCountryId = this.benefitDetails?.country?._id;
+			this.getCitiesList();
+		}
+	}
+	nationalitiesListSearch($event: { data: { term: string }; input: Dropdown }): void {
+		this.countriesAndCitiesService
+			.getCountriesList({ name: $event.data?.term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				$event.input.options = data.docs.map((item: any, index: number) => {
+					return {
+						id: index,
+						key: item._id,
+						value: item.job_seeker || item.name,
+					};
+				});
+			});
+	}
+	citiesListSearch($event: { data: { term: string }; input: Dropdown }): void {
+		this.countriesAndCitiesService
+			.getCitiesList(
+				this.selectedCountryId,
+				{ name: $event.data?.term || '' },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				$event.input.options = data.docs.map((item: any, index: number) => {
+					return {
+						id: index,
+						key: item._id,
+						value: item.job_seeker || item.name,
+					};
+				});
+			});
+	}
+
+	getNationalitiesList(): void {
+		this.countriesAndCitiesService
+			.getCountriesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				if (this.nationality.config) {
 					// if nationality not in the list
@@ -282,13 +330,9 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			});
 	}
 
-	getCitiesList(searchQuery: any = ''): void {
+	getCitiesList(): void {
 		this.countriesAndCitiesService
-			.getCitiesList(
-				this.selectedCountryId,
-				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
+			.getCitiesList(this.selectedCountryId, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				if (this.city.config) {
 					this.city = {

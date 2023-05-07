@@ -10,13 +10,13 @@
 		<hyr-form-input
 			[input]="country"
 			[form]="mainInfo"
-			(dropDownSearch)="getCountriesList($event)"
+			(dropDownSearch)="countriesListSearch($event)"
 			(dropdownCleared)="countryCleared()"
 			(dropdownChanged)="countryChanged($event)"
 		></hyr-form-input>
 	</div>
 	<div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3">
-		<hyr-form-input [input]="city" [form]="mainInfo" (dropDownSearch)="getCitiesList($event)"></hyr-form-input>
+		<hyr-form-input [input]="city" [form]="mainInfo" (dropDownSearch)="citiesListSearch($event)"></hyr-form-input>
 	</div>
 	<div
 		class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3"
@@ -26,7 +26,7 @@
 			[input]="nationality"
 			[form]="mainInfo"
 			(dropdownChanged)="dropDownChanged($event)"
-			(dropDownSearch)="getNationalitiesList($event)"
+			(dropDownSearch)="nationalitiesListSearch($event)"
 		></hyr-form-input>
 	</div>
 	<div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3" *ngFor="let level of salaryScaleLevels; index as i">
