@@ -127,6 +127,11 @@ export class JobPostListService {
 			icon: 'content_copy',
 			permission: ADMIN_ROLES.JOB_POST_COPY,
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.CONVERT_JOB,
+			label: 'man_power_plan.convert_suggested_job',
+			roles: [FIXED_ROLES.recruiter.key],
+		},
 	];
 
 	receivedJobActionsArr = [
@@ -409,6 +414,10 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
+			});
+		} else if (status === JOB_STATUS.SUGGESTED_JOB) {
+			return actionsBasedOnRole.filter(action => {
+				return action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB;
 			});
 		} else {
 			// request

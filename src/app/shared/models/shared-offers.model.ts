@@ -42,4 +42,5 @@ export interface JobOffers {
 	count: number;
 	data: SharedOffersModel[];
 	_id: string;
+	isLoading?: boolean;
 }

@@ -66,7 +66,8 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 
 		if (
 			changes?.initialValue?.currentValue &&
-			this.initialValue.requisition_type === REQUISITION_TYPES.REPLACEMENT
+			this.initialValue.requisition_type === REQUISITION_TYPES.REPLACEMENT &&
+			this.formGroup.getRawValue().requisition_type === REQUISITION_TYPES.REPLACEMENT
 		) {
 			this.formGroup.addControl(
 				'number_of_applicants',

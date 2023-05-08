@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -19,6 +20,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
+		private modalService: NgbModal,
 	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
@@ -35,12 +37,13 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
 				// to handle when user session is interrupted
-				if (error?.error?.message === 'session_interrupted') {
+				if (error?.error?.message === 'session_interrupted' || error?.error?.message === 'Invalid token') {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.router.navigate(['auth'], {
 						relativeTo: this.activatedRoute,
 						queryParams: { ['isSessionInterrupted']: true },
 					});
+					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {

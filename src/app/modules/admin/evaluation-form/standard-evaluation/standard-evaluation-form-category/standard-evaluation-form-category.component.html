@@ -14,23 +14,9 @@
 			</p>
 		</div>
 	</div>
-	<div *ngFor="let criterion of categoryNonFreeQuestions; index as i">
+	<div *ngFor="let critereon of category?.criteria; index as i">
 		<hyr-standard-evaluation-form-criteria
-			[criterion]="criterion"
-			[form]="form"
-			[isPreview]="isPreview"
-			[markingCriteria]="markingCriteria"
-			(criterionValueChanged)="criterionValueChanged($event)"
-			[themeVariables]="themeVariables"
-			[canSkipQuestion]="canSkipQuestion"
-			[evaluationFormScore]="evaluationFormScore"
-		>
-		</hyr-standard-evaluation-form-criteria>
-	</div>
-
-	<div *ngFor="let freeQuestion of categoryFreeQuestions; index as i">
-		<hyr-standard-evaluation-form-criteria
-			[criterion]="freeQuestion"
+			[criterion]="critereon"
 			[form]="form"
 			[isPreview]="isPreview"
 			[markingCriteria]="markingCriteria"
@@ -48,7 +34,7 @@
 		{{ 'settings.evaluation_form.free_questions_names_error_msg' | translate }}
 	</div>
 
-	<div class="category-comments">
+	<div class="category-comments" *ngIf="showComments()">
 		<h5 class="text-headings fs-18 d-flex justify-content-start">
 			{{ 'settings.evaluation_form.comments' | translate }}
 		</h5>

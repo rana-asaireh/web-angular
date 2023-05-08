@@ -46,7 +46,7 @@ export class AgencyWrapperComponent implements OnInit {
 			label: 'shared_jobs',
 		},
 		{
-			route: 'shared-applications',
+			route: 'shared-applications/applications',
 			name: 'sharedApplications',
 			label: 'shared_applications',
 		},

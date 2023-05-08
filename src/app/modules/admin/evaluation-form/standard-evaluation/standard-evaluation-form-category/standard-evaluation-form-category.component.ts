@@ -18,6 +18,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	@Input() category!: Category;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() showComment!: boolean;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() formValue: any;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
@@ -46,12 +47,11 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	categoryScore = 0;
 	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 	categoryFreeQuestions: Criterion[] = [];
-	// yes_or_no_questions and weighted_questions
-	categoryNonFreeQuestions: Criterion[] = [];
 	weightedQuestionsWeightSum = 0;
 	weightsRestored = false;
 	showFreeQuestionNamesErrorMsg = false;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	hideCommentSectionInEvaluationForm!: boolean;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -69,6 +69,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canSkipQuestion = settings.allow_skip_evaluation_question;
+			this.hideCommentSectionInEvaluationForm = settings.hide_comment_section_in_evaluation_form;
 		});
 	}
 	addCommentsToCategoryForm(): void {
@@ -203,8 +204,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			criterion.question_number = index;
 			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
 				this.categoryFreeQuestions.push(criterion);
-			} else {
-				this.categoryNonFreeQuestions.push(criterion);
 			}
 		});
 	}
@@ -229,5 +228,18 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
+	}
+
+	showComments(): boolean {
+		if (this.isPreview && this.showComment) {
+			return true;
+		}
+		if (this.isPreview && this.showComment === false) {
+			return false;
+		}
+		if (this.hideCommentSectionInEvaluationForm) {
+			return false;
+		}
+		return true;
 	}
 }
