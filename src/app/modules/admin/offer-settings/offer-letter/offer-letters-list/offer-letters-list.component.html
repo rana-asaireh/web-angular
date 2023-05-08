@@ -1,6 +1,6 @@
 <div class="h-100">
 	<div
-		*ngIf="loaded && !offerLettersList.docs.length && !searchQuery.name"
+		*ngIf="loading && !offerLettersList.docs.length && !searchQuery.name"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
 	>
 		<div class="fs-20 mb-5 font-weight-bold text-headings">
@@ -14,7 +14,7 @@
 			></hyr-box-card>
 		</div>
 	</div>
-	<div *ngIf="(loaded && offerLettersList?.docs?.length) || searchQuery.name" class="h-100 d-flex flex-column">
+	<div *ngIf="(loading && offerLettersList?.docs?.length) || searchQuery.name" class="h-100 d-flex flex-column">
 		<div class="page-head">
 			<h2 class="fs-20 text-headings m-0">{{ 'settings.offer_settings.offer_letters' | translate }}</h2>
 			<div

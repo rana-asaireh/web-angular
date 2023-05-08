@@ -41,7 +41,6 @@ export class OfferLettersListComponent implements OnInit {
 	canEdit = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
-	loaded = false;
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private currentUserService: CurrentUserService,
@@ -87,11 +86,11 @@ export class OfferLettersListComponent implements OnInit {
 						data.totalDocs,
 						data.limit,
 					);
-					this.loaded = true;
+					this.loading = true;
 				},
 				() => {
 					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
-					this.loaded = true;
+					this.loading = true;
 				},
 			);
 	}
