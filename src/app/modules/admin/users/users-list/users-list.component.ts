@@ -32,7 +32,7 @@ export class UsersListComponent implements OnInit {
 	canEdit = false;
 	canDelete = false;
 	searchQuery: UserFilterOptions = {
-		status: FilterStatusOptions.ACTIVE,
+		filter: FilterStatusOptions.ACTIVE,
 	};
 	loaded = false;
 	noResultsFound = false;
