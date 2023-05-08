@@ -101,6 +101,7 @@ export interface CheckListItem {
 	incharge_officers?: User[];
 	officer_approvers?: User[];
 	hospital?: string;
+	document_upload?: string;
 }
 
 export interface ActionCategory {

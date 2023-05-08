@@ -26,6 +26,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	PDF_EXTENSIONS,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
@@ -243,6 +244,20 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	};
+
+	documentFileUpload: DynamicInput = {
+		key: 'document_upload',
+		label: 'settings.stages_builder.document_file_upload',
+		type: INPUT_BUILDER_TYPES.UPLOAD,
+		config: {
+			accept: '.pdf,.doc,.docx',
+			extensions: PDF_EXTENSIONS,
+			icon: 'upload_file',
+			classes: 'text-primary fs-40',
+			showPreviewContainer: true,
+		},
+	};
+
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
@@ -397,6 +412,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			incharge_officers: inchargeOfficers,
 			officer_approvers: officerApprovers,
 			is_hospital: !!itemObject.input_definition?.is_hospital,
+			document_upload: itemObject.document_upload,
 		});
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
@@ -751,6 +767,11 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
 				formValue.available_for_job_seeker = false;
 			}
+			console.log(
+				formValue.document && !formValue.two_way_upload && formValue.document_upload
+					? formValue.document_upload
+					: undefined,
+			);
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -769,6 +790,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				exclude_countries_of_residence: !!formValue.exclude_countries_of_residence,
 				selectedCandidateNationalities: this.selectedCandidateNationalities,
 				selectedCountryOfResidence: this.selectedCountryOfResidence,
+				document_upload:
+					formValue.document && !formValue.two_way_upload && formValue.document_upload
+						? formValue.document_upload
+						: undefined,
 			});
 		}
 	}
