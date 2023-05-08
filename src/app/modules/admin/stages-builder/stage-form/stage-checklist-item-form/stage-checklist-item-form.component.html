@@ -148,6 +148,10 @@
 				*ngIf="form.value.document && !form.value.two_way_upload"
 				[inputData]="documentFileUpload"
 				[formGroup]="form"
+				(uploadStarted)="isUploading = true"
+				(uploadFailed)="isUploading = false"
+				(uploadEnded)="isUploading = false"
+				(fileRemoved)="isUploading = false"
 				class="col-auto pt-1"
 			></hyr-dynamic-input-painter>
 		</div>
@@ -240,6 +244,7 @@
 					? 'settings.stages_builder.edit_check_list_item'
 					: 'settings.stages_builder.add_new_check_list_item'
 			"
+			[disabled]="isUploading"
 		>
 		</hyr-button>
 	</div>

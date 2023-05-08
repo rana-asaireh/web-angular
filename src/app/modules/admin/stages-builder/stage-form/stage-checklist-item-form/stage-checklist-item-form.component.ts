@@ -281,6 +281,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	dropDownOptions: DropDownValue[] = [];
 	selectedInputType = '';
 	BAYANATI_GRADE = BAYANATI_GRADE;
+	isUploading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -414,6 +415,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			is_hospital: !!itemObject.input_definition?.is_hospital,
 			document_upload: itemObject.document_upload,
 		});
+		this.documentFileUpload.answer = [this.itemObject?.document_upload + ''];
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
 		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
