@@ -220,9 +220,9 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			});
 	} */
 
-	getCountriesList(): void {
+	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				if (this.country.config) {
 					this.country = {
@@ -230,11 +230,13 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.country?._id,
-								value: this.benefitDetails?.country?.job_post,
-							},
+							...(!!!searchQuery?.data?.term && {
+								currentOption: {
+									id: this.benefitDetails ? 0 : -1,
+									key: this.benefitDetails?.country?._id,
+									value: this.benefitDetails?.country?.job_post,
+								},
+							}),
 						},
 					};
 
@@ -249,69 +251,24 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	dropDownChanged(event: any): void {
 		event.input.value = event?.id;
 	}
-	countriesListSearch($event: { data: { term: string }; input: Dropdown }): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: $event.data?.term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				$event.input.options = data.docs.map((item: any, index: number) => {
-					return {
-						id: index,
-						key: item._id,
-						value: item.job_seeker || item.name,
-					};
-				});
-			});
 
-		if (this.benefitDetails?.country?._id) {
-			this.selectedCountryId = this.benefitDetails?.country?._id;
-			this.getCitiesList();
-		}
-	}
-	nationalitiesListSearch($event: { data: { term: string }; input: Dropdown }): void {
+	getNationalitiesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: $event.data?.term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				$event.input.options = data.docs.map((item: any, index: number) => {
-					return {
-						id: index,
-						key: item._id,
-						value: item.job_seeker || item.name,
-					};
-				});
-			});
-	}
-	citiesListSearch($event: { data: { term: string }; input: Dropdown }): void {
-		this.countriesAndCitiesService
-			.getCitiesList(
-				this.selectedCountryId,
-				{ name: $event.data?.term || '' },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				$event.input.options = data.docs.map((item: any, index: number) => {
-					return {
-						id: index,
-						key: item._id,
-						value: item.job_seeker || item.name,
-					};
-				});
-			});
-	}
-
-	getNationalitiesList(): void {
-		this.countriesAndCitiesService
-			.getCountriesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				if (this.nationality.config) {
 					// if nationality not in the list
-					this.benefitDetails?.candidate_nationalities?.map((item: any) => {
-						const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
-							return nationality._id === item._id;
+
+					if (!searchQuery?.data?.term) {
+						this.benefitDetails?.candidate_nationalities?.map((item: any) => {
+							const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
+								return nationality._id === item._id;
+							});
+							if (candidateNationalityIndex < 0) {
+								data.docs.push(item);
+							}
 						});
-						if (candidateNationalityIndex < 0) {
-							data.docs.push(item);
-						}
-					});
+					}
 
 					this.nationality = {
 						...this.nationality,
@@ -319,20 +276,26 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						config: {
 							isSearchable: true,
 							multiple: true,
-							currentOption: this.benefitDetails?.candidate_nationalities?.length && {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.candidate_nationalities[0]?._id,
-								value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
-							},
+							...(!!!searchQuery?.data?.term && {
+								currentOption: this.benefitDetails?.candidate_nationalities?.length && {
+									id: this.benefitDetails ? 0 : -1,
+									key: this.benefitDetails?.candidate_nationalities[0]?._id,
+									value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
+								},
+							}),
 						},
 					};
 				}
 			});
 	}
 
-	getCitiesList(): void {
+	getCitiesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCitiesList(this.selectedCountryId, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCitiesList(
+				this.selectedCountryId,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				if (this.city.config) {
 					this.city = {
@@ -340,11 +303,13 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: this.benefitDetails?.city && {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.city._id,
-								value: this.benefitDetails?.city.job_post,
-							},
+							...(!!!searchQuery?.data?.term && {
+								currentOption: this.benefitDetails?.city && {
+									id: this.benefitDetails ? 0 : -1,
+									key: this.benefitDetails?.city._id,
+									value: this.benefitDetails?.city.job_post,
+								},
+							}),
 						},
 					};
 				}
