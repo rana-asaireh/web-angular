@@ -835,7 +835,7 @@ export const apiPaths = {
 	},
 	multiEmployer: {
 		company: {
-			getAll: `${environment.apiPath}/employers`,
+			getAll: `${environment.apiPath}/employers/search`,
 			getById: `${environment.apiPath}/employers/{id}`,
 			update: `${environment.apiPath}/employers/{id}`,
 			delete: `${environment.apiPath}/employers/{id}`,

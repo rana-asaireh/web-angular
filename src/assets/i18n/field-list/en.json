@@ -276,7 +276,7 @@
         "jobs":"Jobs",
         "owner_first_name":"Owner First Name",
          "owner_second_name":"Owner Second Name",
-         "registered_date":"Registered Date"
-        
+         "registered_date":"Registered Date",
+        "activity_status":"Activity Status"
     }
 }

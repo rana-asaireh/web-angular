@@ -1,4 +1,3 @@
-import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -57,96 +56,13 @@ export const employerJobsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'job_type',
-				label: 'job_type',
+				config: { hideTopLabel: true },
+				key: 'company_name',
+				label: 'company_name',
+				placeholder: 'fields_list.company_name',
 				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				filterConfig: {
-					affectedFiltersToReset: ['contract_period'],
-				},
-			},
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				filterConfig: {
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
-				},
-				key: 'contract_period',
-				label: 'contract_periods',
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-			},
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'by_user',
-				label: 'by_users',
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-			},
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'org_structure',
-				label: 'org_structure',
-				placeholder: 'fields_list.org_structure',
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-				filterConfig: {
-					affectedFiltersToReset: ['org_structure_levels'],
-					abilityToShowDeletedItems: true,
-					deletedOptions: [],
-				},
-			},
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				filterConfig: {
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
-					deletedOptions: [],
-				},
-				key: 'org_structure_levels',
-				label: 'org_structure_levels',
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-			},
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'contract_type',
-				label: 'contract_type',
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-				filterConfig: {
-					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
-					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
-				},
 			},
 		] as DynamicInput[],
 	},

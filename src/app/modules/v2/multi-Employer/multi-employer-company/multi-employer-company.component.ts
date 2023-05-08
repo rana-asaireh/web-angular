@@ -10,7 +10,6 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { employerCompanySchema } from '@v2/search/schemas/employer-company-schema';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -55,15 +54,12 @@ export class MultiEmployerCompanyComponent implements OnInit {
 		this.isLoading = true;
 		this.multiEmployerService
 			.getEmployersList({
-				page: this.paginationService.pagination.page,
 				...this.activatedRoute?.snapshot?.queryParams,
-				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe((data: EmployerList) => {
-				this.employerList = data;
-				// this.searchData = data;
-				// this.filtersV2Service.allAggregations = data?.all_aggregations;
-				// this.employerList = this.filtersV2Service.formatElasticHits(data.hits);
+			.subscribe(data => {
+				this.searchData = data;
+				this.filtersV2Service.allAggregations = data?.all_aggregations;
+				this.employerList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.paginationService.setPagination(
 					this.paginationService.pagination?.page,
 					data.totalDocs,

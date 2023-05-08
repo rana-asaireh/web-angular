@@ -276,6 +276,7 @@
         "jobs":"الوظائف",
        "owner_first_name":"الاسم الاول للمالك",
        "owner_second_name":"الاسم الثاني للمالك",
-         "registered_date":"تاريخ التسجيل"
+         "registered_date":"تاريخ التسجيل",
+         "activity_status":"حالة النشاط"
     }
 }
