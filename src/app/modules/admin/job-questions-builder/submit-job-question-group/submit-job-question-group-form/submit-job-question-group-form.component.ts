@@ -150,7 +150,6 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 
 	submitQuestionsGroup(): void {
 		this.isSubmiting = true;
-		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.action === 'create') {
 			this.jobQuestionsService

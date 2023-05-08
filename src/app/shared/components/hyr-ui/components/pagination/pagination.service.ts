@@ -18,12 +18,18 @@ export class PaginationService {
 		return this.selectedPage || 1;
 	}
 
-	setPagination(page: number = 1, collectionSize?: number, pageSize?: number): void {
+	setPagination(page: number = 1, collectionSize?: number, pageSize?: number, responseLength?: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize || this.pagination.collectionSize;
 			this.pagination.pageSize = pageSize || this.pagination.pageSize;
 		}
+		// This line is needed when you delete the last item in the page it will show no result found so
+		// fetch the previous page
+
+		this.updateURL(
+			responseLength ? this.pagination.page || page : this.pagination.page - 1 > 0 ? this.pagination.page - 1 : 1,
+		);
 	}
 
 	changePage(page: number): void {

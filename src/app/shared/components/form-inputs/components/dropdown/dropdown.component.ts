@@ -92,6 +92,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	cleared(id: string): void {
 		this.dropdownCleared.emit({ id, input: this.input });
+		this.searchBar.reset();
 	}
 
 	opened(id: string): void {
