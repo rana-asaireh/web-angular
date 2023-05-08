@@ -74,7 +74,6 @@ export interface FilterOptions {
 export interface UserFilterOptions extends FilterOptions {
 	roles?: string[];
 	org_structures?: string[];
-	filter?: string;
 }
 
 export enum FilterStatusOptions {
