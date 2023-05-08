@@ -137,11 +137,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	createCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.translateService.setTranslation(
-				this.translateService.currentLang,
-				{ fields_list: { [$event.formGroup.value.compositeTitle]: $event.formGroup.value.compositeTitle } },
-				true,
-			);
+			this.fieldsBuilderService.refreshTranslations({ label: $event.formGroup.value.compositeTitle });
 			this.fieldsBuilderService.addCompositeField($event).subscribe(
 				() => {
 					this.toastService.show(
@@ -167,11 +163,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	updateCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.translateService.setTranslation(
-				this.translateService.currentLang,
-				{ fields_list: { [$event.formGroup.value.compositeTitle]: $event.formGroup.value.compositeTitle } },
-				true,
-			);
+			this.fieldsBuilderService.refreshTranslations({ label: $event.formGroup.value.compositeTitle });
 			this.fieldsBuilderService.updateCompositeField($event).subscribe(
 				() => {
 					this.toastService.show(
@@ -340,4 +332,8 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
+
+	// refreshTranslations({ label }: { label: string }): void {
+	// this.fieldsBuilderService.refreshTranslations({ label }: { label: string })
+	// }
 }

@@ -30,7 +30,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
 	noResultsFound = false;
-	isLoading = false;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -54,6 +53,10 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobSeekerFieldsList();
 		});
+
+		this.fieldsBuilderService.refreshTranslationObservable$.subscribe(() => {
+			this.getJobSeekerFieldsList();
+		});
 	}
 
 	initRoles(): void {
@@ -70,23 +73,12 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			filter: this.filterStatus || FilterStatusOptions.ACTIVE,
 		},
 	): void {
-		this.isLoading = true;
-		this.fieldsBuilderService.getAvailableInputsList($event).subscribe(
-			(data: JobSeekerDynamicField) => {
-				this.jobSeekerFieldsList = data;
-				this.noResultsFound = !data.docs.length;
-				this.paginationService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page,
-					data.totalDocs,
-					data.limit,
-				);
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
+			this.jobSeekerFieldsList = data;
+			this.noResultsFound = !data.docs.length;
+			this.paginationService.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
+			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
+		});
 	}
 
 	editFieldClicked(field: DynamicInput): void {
@@ -138,12 +130,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	createCustomSingleField($event: FormGroup): void {
 		this.fieldsBuilderService.addCustomField($event).subscribe((data: DynamicInput) => {
-			this.translateService.setTranslation(
-				this.translateService.currentLang,
-				{ fields_list: { [data.label]: data.label } },
-				true,
-			);
-			this.refreshTranslations();
+			this.fieldsBuilderService.refreshTranslations({ label: data.label });
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.new_custom_field_added_successfully'),
 				{
@@ -156,12 +143,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	updateSingleField($event: { formGroup: FormGroup; field: DynamicInput }): void {
 		this.fieldsBuilderService.updateSingleField($event).subscribe((data: DynamicInput) => {
-			this.translateService.setTranslation(
-				this.translateService.currentLang,
-				{ fields_list: { [data.label]: data.label } },
-				true,
-			);
-			this.refreshTranslations();
+			this.fieldsBuilderService.refreshTranslations({ label: data.label });
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),
 				{
@@ -200,21 +182,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 				});
 			})
 			.catch(() => {});
-	}
-
-	refreshTranslations(): void {
-		this.isLoading = true;
-		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
-		this.translateService.reloadLang(this.translateService.currentLang).subscribe(
-			res => {
-				// set the translations after reload to trigger onTranslationChange
-				this.translateService.setTranslation(this.translateService.currentLang, res);
-				this.getJobSeekerFieldsList();
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
 	}
 
 	changePage(event: any): void {
