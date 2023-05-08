@@ -3,6 +3,8 @@
         "key_words_search": "Keywords (Job Title, Skill or Company)",
         "find_jobs": "Find Jobs",
         "functional_area": "Functional Area",
+        "view_all_jobs": "View All Jobs",
+        "no_jobs_available": "Vacancies will be announced upon availability",
         "fahr": {
             "home": "HOME",
             "about_fahr": "ABOUT FAHR",

@@ -2,6 +2,16 @@
     "talent_acquisition": {
         "free_questions_name_unique" : "Free questions names should be unique for each category",
         "uploaded_by": "Uploaded by",
+        "agency": "Agency",
+        "uploaded_by_agency" : "Uploaded By Agency",
+        "accept_candidate_header" :"Accpet Candidate",
+        "accept_candidate_body" :"Are you sure you want to accept this candidate ?",
+        "candidate_accepted_successfully" : "Candidate accepted successfully",
+        "reject_candidate_header": "Reject Candidate",
+        "delete_candidate_header" : "Delete Candidate",
+        "delete_candidate_body" : "Are you sure you want to delete the candidate ?",
+        "current_status" : "Current Status",
+        "candidate_deleted_successfully" : "Candidate deleted successfully",
         "interview_suggested_date":"Interview Suggested Date",
         "joining_date_changed": "Joining date changed from",
         "is_set": "has been set",
@@ -49,6 +59,8 @@
         "shared_surveys": "Shared surveys",
         "select_routing_doc": "Select Routing Doc",
         "routing_doc": "Routing Doc",
+        "routing_doc_file" : "There is no active routing doc file",
+        "no_offer_file" : "There is no active offer file",
         "candidates": "Candidates",
         "time_slots": "Time slots",
         "bulk_interview": "Bulk interview",
@@ -585,6 +597,9 @@
         "interview_created_successfully": "Interview created successfully",
         "updated_approvers": "Approvers have been updated",
         "moved_from": "Moved from",
+        "moved_back_from": "Moved back from",
+        "moved_back_to": "Moved back to",
+        "view_stage_details": "View Stage Details",
         "to": "to",
         "candidate_accepted": "The candidate has been accepted",
         "candidate_rejected": "The candidate has been rejected",
@@ -611,6 +626,10 @@
         "offer_accept": "Offer has been accepted",
         "offer_reject": "Offer has been rejected",
         "view_more": "View More",
-        "profile_shared":"profile shared"
+        "profile_shared":"profile shared",
+        "following_interviewers_are_unavailable": "The following interviewers are unavailable",
+        "assessment_history": "Assessment History",
+        "update_approvers" :"Update Approvers",
+        "update_and_share_approvers" : "Update and share with approvers"
     }
 }

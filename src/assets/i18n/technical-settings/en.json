@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "agency" : "Agency",
+        "apply_new_agency_work_flow" : "Apply Agency Candidate Protected Work Flow",
+        "hiring_manager_suggesting_job" : "Enable hiring manager suggested jobs workflow",
         "ability_to_show_is_ex_employee": "Hide is ex employee question",
         "languages": "Languages",
         "language_name": "Language name",
@@ -142,6 +145,7 @@
         "default_number_of_vacancies":"Default Number Of Vacancies",
         "edit_job_on_publish": "Recruiter can edit job on publish",
         "notify_candidate_once_moved": "ability to notify the candidate",
+        "hide_comment_section_in_evaluation_form":"Hide comment section in evaluation form",
         "enable_visibility_of_contract_type": "Enable Contract Type",
         "national_id_length":"National Id length",
         "stage_templates_enabled": "Stage Templates Enabled",
@@ -155,7 +159,10 @@
             "enabled": "Enabled",
             "api_link": "API Link",
             "scope": "Scope",
-            "client_id": "Client id"
-        }
+            "client_id": "Client id",
+            "client_secret": "Client Secret"
+        },
+        "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email",
+        "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users"
     }
 }

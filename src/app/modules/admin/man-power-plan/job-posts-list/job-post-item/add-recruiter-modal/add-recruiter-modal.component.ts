@@ -52,6 +52,7 @@ export class AddRecruiterModalComponent implements OnInit {
 			currentOption: [],
 		},
 	});
+	currentUserLanguage = '';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -73,6 +74,8 @@ export class AddRecruiterModalComponent implements OnInit {
 			}
 			this.form.addControl('orgStructureRecruiters', new FormArray([]));
 		}
+
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	checkIfJobsExcluded(): void {

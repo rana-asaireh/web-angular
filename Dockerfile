@@ -19,7 +19,7 @@ RUN npm run buildProd
 FROM nginx:1.15 AS production
 
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
-
+RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list
 RUN apt-get update -qq  &&\
     apt-get install -y gettext
 
