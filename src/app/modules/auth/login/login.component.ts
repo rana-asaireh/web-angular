@@ -15,8 +15,8 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { LOGIN_PROVIDERS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
-	actions,
 	MultiFactorAuthenticationModalComponent,
+	actions,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -25,6 +25,8 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -62,12 +64,11 @@ export class LoginComponent implements OnInit {
 		password: '',
 		token: '',
 	};
-	websiteSettings: any = {};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	sessionInterruptedError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
-
+	websiteSettings!: WebsiteSettings;
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -76,19 +77,19 @@ export class LoginComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private inputsGenerator: InputsGeneratorService,
-		private websiteSettingService: WebsiteSettingsService,
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
 		private localStorageService: LocalStorageService,
 		private currentUser: CurrentUserService,
 		private notificationService: NotificationsService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
-		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
@@ -115,6 +116,9 @@ export class LoginComponent implements OnInit {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
 		this.loadLoginProviders();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
+			this.websiteSettings = result;
+		});
 	}
 
 	loadLoginProviders(): void {
@@ -310,7 +314,14 @@ export class LoginComponent implements OnInit {
 	}
 
 	checkMFA(data: { userData: any; rememberMe: boolean }): boolean {
-		if (data.userData.qr_code || data.userData.user.multi_factor_authentication_enabled) {
+		if (
+			data.userData.qr_code ||
+			data.userData.user.multi_factor_authentication_enabled ||
+			(this.websiteSettings.enable_multi_factor_authentication_through_email &&
+				this.websiteSettings?.multi_factor_authentication_excluded_users?.findIndex(
+					item => item?.user?.email === data?.userData?.user?.email,
+				) === -1)
+		) {
 			this.openMfaModal(data);
 			return true;
 		}
@@ -331,18 +342,39 @@ export class LoginComponent implements OnInit {
 		}
 	};
 
-	openMfaModal(data: any): void {
-		const model = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
-		model.componentInstance.qrCode = data?.userData?.qr_code;
-		model.componentInstance.user = data?.userData?.user;
-		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
-		this.isLoading = false;
-		model.result.then(result => {
-			if (result) {
-				this.setUserData(data.userData, data.rememberMe);
-				this.isLoading = true;
-			}
-		});
+	openMfaModal(data: { userData: any; rememberMe: boolean }): boolean {
+		if (this.websiteSettings.enable_multi_factor_authentication_through_email) {
+			const modal = this.modalService.open(MultiFactorAuthenticationEmailModalComponent, { centered: true });
+			modal.componentInstance.userId = data?.userData?.user?._id;
+			modal.componentInstance.email = data?.userData?.user?.email;
+			this.isLoading = false;
+			modal.result.then(result => {
+				if (result) {
+					this.setUserData(data.userData, data.rememberMe);
+				}
+
+				return false;
+			});
+			return false;
+		} else {
+			const modal = this.modalService.open(MultiFactorAuthenticationModalComponent, { centered: true });
+			modal.componentInstance.userId = data?.userData?.user._id;
+			modal.componentInstance.qrCode = data?.userData?.qr_code;
+			modal.componentInstance.user = data?.userData?.user;
+			modal.componentInstance.action = actions.verifyMultiFactorAuthentication;
+			this.isLoading = false;
+			modal.result.then(result => {
+				if (result) {
+					this.setUserData(data.userData, data.rememberMe);
+					if (!data.userData.user.multi_factor_authentication_enabled) {
+						this.currentUser.setMultiFactorAuthentication(true);
+					}
+				}
+
+				return false;
+			});
+			return false;
+		}
 	}
 
 	loginByProvider(loginProvider: ServiceProvider): void {

@@ -1,0 +1,19 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto text-nowrap" id="modal-title">
+		{{ 'others.alert' | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<div class="mb-2 font-weight-bold">
+		{{ 'talent_acquisition.following_interviewers_are_unavailable' | translate }}
+	</div>
+	<ol>
+		<li *ngFor="let busyTime of busyTimes" class="font-italic">
+			{{ busyTime.interviewer }} - {{ busyTime.time | localizedDate: 'd/MM/y  h:mm a' }}
+		</li>
+	</ol>
+</div>
+<div class="modal-footer justify-content-center border-0">
+	<hyr-button (clicked)="modal.dismiss()" [label]="'others.cancel' | translate" ngbAutofocus> </hyr-button>
+	<hyr-button (clicked)="modal.close()" [label]="'others.proceed_anyway' | translate"> </hyr-button>
+</div>

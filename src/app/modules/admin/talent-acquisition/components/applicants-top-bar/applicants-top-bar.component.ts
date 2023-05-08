@@ -61,6 +61,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
+	canViewUploadedByAgency = false;
 	filters: string[] = [];
 	questionnaireName = '';
 	interviewStage = false;
@@ -122,6 +123,13 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.interviewStage = !!this.activeStage?.actions?.filter(
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
+		}
+
+		if (changes.websiteSettings.currentValue) {
+			this.canViewUploadedByAgency =
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
+				this.websiteSettings.apply_new_agency_work_flow;
 		}
 	}
 
@@ -223,12 +231,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV)
-		);
-	}
-
-	canViewUploadedByAgency(): boolean {
-		return (
-			this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
 		);
 	}
 

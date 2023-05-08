@@ -1,0 +1,55 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ 'login.please_enter_2FA_code' | translate }}</h5>
+</div>
+<div class="modal-body text-center font-weight-bold">
+	<form [formGroup]="formGroup" class="text-left d-flex justify-content-center align-items-md-center flex-column">
+		<div class="fs-14">
+			<p>{{ 'login.two_factor_authentication_2FA_is_enabled_for_your_account' | translate }}</p>
+			<p>
+				{{ 'login.enter_the_code_that_we_have_sent_to' | translate }}
+				<span class="text-primary">{{ formattedEmail }}</span>
+			</p>
+		</div>
+		<div class="d-flex justify-content-center mfa-input-gap">
+			<hyr-dynamic-input-painter
+				class="w-12_5"
+				*ngFor="let input of mfaInputsFormArray.controls"
+				[inputData]="mfa_input"
+				[formGroup]="$any(input)"
+				formArrayName="mfaInputs"
+				(paste)="pasteCodeIntoFields($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="mt-3 fs-14">
+			<p *ngIf="isCodeValid">
+				{{ 'login.the_code_will_be_expired_in' | translate }}
+				<hyr-text-timer
+					[startTime]="currentDate"
+					[interval]="CODE_TIME_TO_EXPIRE"
+					(timerEnd)="timerEnded()"
+				></hyr-text-timer>
+			</p>
+			<p *ngIf="!isCodeValid" class="text-danger text-center">{{ 'login.code_expired' | translate }}</p>
+			<p>
+				{{ 'login.didnt_receive_the_code' | translate }}
+				<a
+					[ngClass]="[isCodeValid ? 'btn-link disabled' : 'text-primary cursor-pointer']"
+					(click)="ResendMFACode()"
+				>
+					{{ 'login.resend_code' | translate }}</a
+				>
+			</p>
+		</div>
+	</form>
+</div>
+<div class="modal-footer justify-content-center border-0">
+	<hyr-button (clicked)="modal.close(false)" [label]="'others.cancel' | translate" ngbAutofocus> </hyr-button>
+	<hyr-button
+		(clicked)="submit()"
+		[loading]="isLoading"
+		[disabled]="!formGroup.valid || isLoading"
+		classes="btn-primary px-4"
+		[label]="'others.verify' | translate"
+	>
+	</hyr-button>
+</div>

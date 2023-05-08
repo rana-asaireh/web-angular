@@ -39,6 +39,13 @@
     "scan_qr_Code": "Scan Qr code and enter the code using google authenticators app",
     "enter_code": "Enter Authentication code from google authenticator",
     "mfa_label": "Authentication code",
-    "reset_multi_factor_code": "Reset Multi-Factor code?"
+    "reset_multi_factor_code": "Reset Multi-Factor code?",
+    "please_enter_2FA_code":"Please Enter 2FA Code",
+    "two_factor_authentication_2FA_is_enabled_for_your_account":"Two-factor authentication (2FA) is enabled for your account.",
+    "enter_the_code_that_we_have_sent_to":"Enter the code we've sent to",
+    "the_code_will_be_expired_in":"The code will be expired in",
+    "didnt_receive_the_code":"Didn't receive the code?",
+    "resend_code":"Resend code",
+    "code_expired":"Code expired"
 }
 }

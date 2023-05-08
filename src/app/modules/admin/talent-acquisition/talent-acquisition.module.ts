@@ -74,6 +74,7 @@ import { ApplicationDocumentsModalComponent } from './application-page/applicati
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
+import { InterviewerAvailabilityModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
 import { ProcessLogStageInfoComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/process-log-stage-info.component';
 import { InterviewProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/interview-process-log/interview-process-log.component';
 import { OfferProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/offer-process-log/offer-process-log.component';
@@ -160,6 +161,7 @@ const declarations = [
 		InterviewSlotDetailsWithActionComponent,
 		InterviewActionBehalfOfCandidateComponent,
 		ApplicationDocumentsModalComponent,
+		InterviewerAvailabilityModalComponent,
 		AssessmentProcessLogComponent,
 		AssessmentHistoryModalComponent,
 	],

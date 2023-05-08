@@ -57,6 +57,7 @@
 		<hyr-button
 			label="talent_acquisition.view_profile_and_take_action"
 			classes="btn-outline-primary"
+			[disabled]="isActionButtonDisabled"
 			(click)="viewProfileAndTakeAction()"
 		>
 		</hyr-button>
@@ -73,7 +74,7 @@
 		<hyr-button label="others.reject" (clicked)="openActionModal(actionType, false)"> </hyr-button>
 		<hyr-button
 			label="others.accept"
-			[disabled]="isAcceptButtondisabled"
+			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, true)"
 		>
 		</hyr-button>

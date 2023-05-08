@@ -57,7 +57,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusRejected = false;
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
-
+	isLoading = false;
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -161,12 +161,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
 			delete approveData.reason;
 		}
-		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(() => {
-			this.offerUpdated.emit();
-			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
-				classname: 'bg-success text-light',
-			});
-		});
+		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(
+			() => {
+				this.offerUpdated.emit();
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+			},
+			_ => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	openRejectModal(offerId: string): void {
@@ -179,6 +187,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		modalReference.result.then(
 			(result: { comment: string }) => {
 				if (result) {
+					this.isLoading = true;
 					this.rejectOffer(offerId, result.comment);
 				}
 			},
@@ -197,6 +206,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				modal.result.then(
 					result => {
 						if (result) {
+							this.isLoading = true;
 							this.acceptOffer(offerId, result);
 						}
 					},
@@ -212,15 +222,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				reason,
 				offerId,
 			})
-			.subscribe(() => {
-				this.offerUpdated.emit();
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-			});
+			.subscribe(
+				() => {
+					this.offerUpdated.emit();
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+				},
+				_ => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
