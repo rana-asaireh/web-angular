@@ -30,6 +30,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			fileUploadType: 'with-button',
+			uploadButtonLabel: 'settings.website_social_media.sharing_image_button_label',
 		},
 		validation: { required: true },
 	});

@@ -304,6 +304,7 @@
     },
     "website_social_media": {
         "sharing_image": "صورة مشاركة الروابط الافتراضية",
+        "sharing_image_button_label": "صورة مشاركة الروابط ",
         "main_site_title": "العنوان الرئيسي للموقع",
         "site_keywords": "الكلمات المفتاحية للموقع",
         "site_description": "وصف الموقع",

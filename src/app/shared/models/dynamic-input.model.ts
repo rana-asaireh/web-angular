@@ -101,6 +101,7 @@ export interface DynamicInputConfigs {
 	isTagMenu?: boolean;
 	publicActionId?: string;
 	fileMaxSize?: string;
+	uploadButtonLabel?: string;
 }
 
 export interface Validations {

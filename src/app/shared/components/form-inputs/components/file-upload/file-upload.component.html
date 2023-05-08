@@ -92,7 +92,9 @@
 							'others.upload_key'
 								| translate
 									: {
-											label: input?.config?.translationsPrefix
+											label: input?.config?.uploadButtonLabel
+												? (input?.config?.uploadButtonLabel | translate)
+												: input?.config?.translationsPrefix
 												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 												: (input['label'] | translate)
 									  }
@@ -279,7 +281,9 @@
 							'others.change_upload_key'
 								| translate
 									: {
-											label: input?.config?.translationsPrefix
+											label: input?.config?.uploadButtonLabel
+												? (input?.config?.uploadButtonLabel | translate)
+												: input?.config?.translationsPrefix
 												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 												: (input['label'] | translate)
 									  }
@@ -291,7 +295,9 @@
 							'others.remove_upload_key'
 								| translate
 									: {
-											label: input?.config?.translationsPrefix
+											label: input?.config?.uploadButtonLabel
+												? (input?.config?.uploadButtonLabel | translate)
+												: input?.config?.translationsPrefix
 												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 												: (input['label'] | translate)
 									  }
@@ -351,7 +357,7 @@
 				'others.upload_key' | translate:{label:input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 						: (input['label'] | translate)}"
-				}
+
 			}}</span>
 		</div>
 	</div>
