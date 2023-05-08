@@ -230,7 +230,7 @@ export class UsersListComponent implements OnInit {
 						() => {
 							// set search bar filter to active
 							this.usersService
-								.getUsersList({ page: 1, status: this.searchQuery.status })
+								.getUsersList({ page: 1, status: this.searchQuery.filter })
 								.subscribe((res: UsersList) => {
 									this.paginationService.setPagination(
 										this.paginationService.pagination.page,
