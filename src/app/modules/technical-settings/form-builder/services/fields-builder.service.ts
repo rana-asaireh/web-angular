@@ -21,7 +21,7 @@ export class FieldsBuilderService {
 		private translateService: TranslateService,
 	) {}
 
-	private refreshTranslationObservable = new BehaviorSubject<any>({});
+	private refreshTranslationObservable = new BehaviorSubject<boolean>(false);
 	refreshTranslationObservable$ = this.refreshTranslationObservable.asObservable();
 
 	fieldTypes = {

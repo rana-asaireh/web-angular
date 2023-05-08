@@ -332,8 +332,4 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
-
-	// refreshTranslations({ label }: { label: string }): void {
-	// this.fieldsBuilderService.refreshTranslations({ label }: { label: string })
-	// }
 }
