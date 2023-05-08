@@ -142,6 +142,10 @@
         "pending": "Pending",
         "proceed_anyway": "Proceed Anyway",
         "alert": "Alert",
-        "verify":"Verify"
+        "verify":"Verify",
+        "no_items_found": "No items found",
+        "type_to_search":"Type to search",
+        "add_item":"Add item",
+        "clear_all":"Clear all"
     }
 }
