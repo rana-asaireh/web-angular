@@ -396,6 +396,17 @@ export class StageFormComponent implements OnInit {
 
 	associatedActionDropdownChanged(event: any): void {
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
+		if (this.selectedAction && this.selectedAction.name === this.ACTIONS.OFFER_CYCLE) {
+			this.form?.patchValue({
+				joining_date_required: null,
+				allowed_joining_days: null,
+				with_routing_doc: null,
+				candidate_signature_required: null,
+				final_approver_signature_required: null,
+				on_site_candidate_signature: null,
+				initial_candidate_signature: null,
+			});
+		}
 	}
 
 	openAddNewCategoryPopup(): void {
