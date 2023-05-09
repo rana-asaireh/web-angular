@@ -37,6 +37,8 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { RenewModalComponent } from './renew-modal/renew-modal.component';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -886,6 +888,32 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	systemRemainingDays: DynamicInput = {
+		key: 'system_remaining_days',
+		label: 'technical_settings.system_remaining_days',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			isInteger: true,
+		},
+		config: {
+			isReadOnly: true,
+		},
+	};
+
+	enableExpiredSystem: DynamicInput = {
+		key: 'enable_expired_system',
+		label: 'technical_settings.enable_expired_system',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	expiredDate: Date | undefined;
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -900,6 +928,7 @@ export class SettingsFormComponent implements OnInit {
 		private serviceProvidersService: ServiceProviderService,
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -1140,6 +1169,8 @@ export class SettingsFormComponent implements OnInit {
 			];
 			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
+			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
+			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -1149,7 +1180,16 @@ export class SettingsFormComponent implements OnInit {
 			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
+
+			if (websiteSettings.enable_expired_system) {
+				this.calcExpiredDate({ system_remaining_days: websiteSettings.system_remaining_days });
+			}
 		});
+	}
+
+	calcExpiredDate({ system_remaining_days }: { system_remaining_days: number }): void {
+		this.expiredDate = new Date();
+		this.expiredDate.setDate(this.expiredDate.getDate() + system_remaining_days);
 	}
 
 	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
@@ -1401,6 +1441,8 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
+				enable_expired_system: this.formGroup.value.enable_expired_system,
+				system_remaining_days: this.formGroup.value.system_remaining_days,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -1593,6 +1635,21 @@ export class SettingsFormComponent implements OnInit {
 				});
 			}
 			return user?.user?._id;
+		});
+	}
+
+	renewSystemRemainingDays(): void {
+		const modalReference = this.modalService.open(RenewModalComponent);
+		modalReference.componentInstance.submitClicked.subscribe((system_remaining_days: number) => {
+			this.technicalSettingsService.renewSystemRemainingDays({ system_remaining_days }).subscribe(data => {
+				this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
+				this.calcExpiredDate({ system_remaining_days });
+				this.modalService.dismissAll();
+			});
+		});
+
+		modalReference.componentInstance.closeModal.subscribe(() => {
+			this.modalService.dismissAll();
 		});
 	}
 }

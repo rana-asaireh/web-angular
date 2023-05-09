@@ -526,6 +526,38 @@
 			</div>
 		</div>
 
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.system_expiration_date' | translate }}
+			</h6>
+
+			<div class="d-flex">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="enableExpiredSystem"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3" *ngIf="websiteSettings.enable_expired_system">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="systemRemainingDays"
+				></hyr-dynamic-input-painter>
+				<div class="mx-5">
+					<div class="mb-3">expired on</div>
+					<div
+						*ngIf="expiredDate"
+						[ngClass]="[websiteSettings.system_remaining_days <= 0 ? 'text-danger' : '']"
+					>
+						{{ expiredDate | localizedDate: 'd MMM, y' }}
+					</div>
+				</div>
+				<hyr-button
+					label="others.renew"
+					classes="btn-primary mt-auto"
+					(clicked)="renewSystemRemainingDays()"
+				></hyr-button>
+			</div>
+		</div>
 		<hyr-button label="others.submit" classes="btn-primary mt-3" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

@@ -159,6 +159,9 @@
             "client_secret": "سر العميل"
         },
         "enable_multi_factor_authentication_through_email":"تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني",
-        "multi_factor_authentication_through_email_excluded_users":"مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين "
+        "multi_factor_authentication_through_email_excluded_users":"مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين ",
+       "system_expiration_date":"تاريخ انتهاء صلاحية النظام",
+       "system_remaining_days":"الايام المتبقية للنظام",
+        "renew_system_remaining_days":"تجديد أيام النظام المتبقية"
     }
 }

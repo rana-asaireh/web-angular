@@ -142,6 +142,8 @@
         "pending": "Pending",
         "proceed_anyway": "Proceed Anyway",
         "alert": "Alert",
-        "verify":"Verify"
+        "verify":"Verify",
+        "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
+        "renew":"Renew"
     }
 }

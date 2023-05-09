@@ -1,0 +1,22 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'technical_settings.renew_system_remaining_days' | translate }}
+	</h6>
+</div>
+<div class="modal-body">
+	<div>
+		<hyr-dynamic-input-painter
+			[formGroup]="formGroup"
+			[inputData]="systemRemainingDays"
+		></hyr-dynamic-input-painter>
+	</div>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		(clicked)="closeModal.emit()"
+		type="button"
+		classes="btn-outline-primary"
+		label="talent_acquisition.cancel"
+	></hyr-button>
+	<hyr-button (clicked)="onSubmit()" type="button" classes="btn-primary" label="talent_acquisition.done"></hyr-button>
+</div>

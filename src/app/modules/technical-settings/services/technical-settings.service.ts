@@ -28,4 +28,12 @@ export class TechnicalSettingsService {
 				}),
 			);
 	}
+
+	renewSystemRemainingDays({ system_remaining_days }: { system_remaining_days: number }): Observable<any> {
+		return this.http.patch(apiPaths.technical_settings.systemRemainingDays, { system_remaining_days }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
