@@ -22,9 +22,9 @@
 			[readonly]="input?.config?.isDisabled"
 			[placeholder]="
 				input['placeholder']
-					? (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+					? input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+						: (input['placeholder'] | translate)
 					: input?.config?.translationsPrefix
 					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 					: (input['label'] | translate)
@@ -93,9 +93,9 @@
 			[clearable]="input?.config?.canClearAll"
 			[placeholder]="
 				input['placeholder']
-					? (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+					? input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+						: (input['placeholder'] | translate)
 					: input?.config?.translationsPrefix
 					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 					: (input['label'] | translate)
@@ -131,9 +131,9 @@
 			[clearable]="input?.config?.canClearAll !== false"
 			[placeholder]="
 				input['placeholder']
-					? (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+					? input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+						: (input['placeholder'] | translate)
 					: input?.config?.translationsPrefix
 					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 					: (input['label'] | translate)
