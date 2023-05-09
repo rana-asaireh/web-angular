@@ -49,21 +49,14 @@
 				[form]="form"
 				class="mb-3"
 			></hyr-form-input>
-			<div *ngFor="let input of extraFields">
-				<hyr-dynamic-input-painter
-					*ngIf="input.type !== 'upload'"
-					[inputData]="input"
-					[formGroup]="form"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					*ngIf="input.type === 'upload'"
-					[inputData]="input"
-					[formGroup]="form"
-					(uploadEnded)="fileUpdated()"
-					(fileRemoved)="fileRemoved()"
-					(uploadStarted)="uploadStarted()"
-				></hyr-dynamic-input-painter>
-			</div>
+			<hyr-dynamic-input-painter
+				*ngFor="let input of extraFields"
+				[inputData]="input"
+				[formGroup]="form"
+				(uploadEnded)="fileUpdated()"
+				(fileRemoved)="fileRemoved()"
+				(uploadStarted)="uploadStarted()"
+			></hyr-dynamic-input-painter>
 		</div>
 	</form>
 	<div class="text-danger fs-12 my-1" *ngIf="showFromToErrorMsg">
