@@ -13,6 +13,7 @@ export interface ChecklistAction {
 	};
 	response?: StatusResponse;
 	input_definition: DynamicInput;
+	fixed: boolean;
 }
 
 export interface StatusResponse {

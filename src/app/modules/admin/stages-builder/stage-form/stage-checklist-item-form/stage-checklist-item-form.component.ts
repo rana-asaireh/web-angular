@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -23,6 +23,7 @@ import { UsersService } from '../../../users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import {
 	BAYANATI_GRADE,
+	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
@@ -245,13 +246,22 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		},
 	};
 
+	documentFileCheckbox: DynamicInput = {
+		key: 'document_upload_checked',
+		label: 'settings.stages_builder.document_file_upload',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true },
+	};
+
 	documentFileUpload: DynamicInput = {
 		key: 'document_upload',
 		label: 'settings.stages_builder.document_file_upload',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
+		validations: { exists: true },
 		config: {
+			hideTopLabel: true,
 			accept: '.pdf,.doc,.docx',
-			extensions: PDF_EXTENSIONS,
+			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			showPreviewContainer: true,
@@ -415,7 +425,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			is_hospital: !!itemObject.input_definition?.is_hospital,
 			document_upload: itemObject.document_upload,
 		});
-		this.documentFileUpload.answer = [this.itemObject?.document_upload + ''];
+		if (this.itemObject?.document_upload?.checked) {
+			this.documentFileCheckbox.value = this.itemObject?.document_upload?.checked;
+			this.documentFileUpload.answer = [this.itemObject?.document_upload?.file_key + ''];
+		}
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
 		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
@@ -751,6 +764,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.validateForm();
 	}
 
+	documentFileCheckboxUpdated(event: { event: { control: FormControl } }): void {
+		if (event.event?.control?.value) {
+			this.form?.get('document_upload')?.addValidators(Validators.required);
+		} else {
+			this.form?.get('document_upload')?.removeValidators(Validators.required);
+		}
+		this.form?.get('document_upload')?.updateValueAndValidity();
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
@@ -769,11 +791,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
 				formValue.available_for_job_seeker = false;
 			}
-			console.log(
-				formValue.document && !formValue.two_way_upload && formValue.document_upload
-					? formValue.document_upload
-					: undefined,
-			);
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
@@ -793,8 +810,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				selectedCandidateNationalities: this.selectedCandidateNationalities,
 				selectedCountryOfResidence: this.selectedCountryOfResidence,
 				document_upload:
-					formValue.document && !formValue.two_way_upload && formValue.document_upload
-						? formValue.document_upload
+					formValue.document && !formValue.two_way_upload && formValue.document_upload_checked
+						? { file_key: formValue.document_upload, checked: formValue.document_upload_checked }
 						: undefined,
 			});
 		}

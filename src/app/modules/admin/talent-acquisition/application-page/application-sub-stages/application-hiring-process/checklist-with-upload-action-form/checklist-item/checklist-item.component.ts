@@ -414,13 +414,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 								this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 								this.lastAction.created_by._id === this.currentUserObject?._id) ||
-							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
+							this.lastAction.fixed
 						);
 					} else {
 						return (
 							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 								this.lastAction.created_by._id === this.currentUserObject?._id) ||
-							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
+							this.lastAction.fixed
 						);
 					}
 				}
@@ -440,13 +442,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id === this.currentUserObject?._id) ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+						((this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
+							this.lastAction.fixed) &&
+							userInCharge)
 					);
 				} else {
 					return (
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id === this.currentUserObject?._id) ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+						((this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
+							this.lastAction.fixed) &&
+							userInCharge)
 					);
 				}
 			} else {

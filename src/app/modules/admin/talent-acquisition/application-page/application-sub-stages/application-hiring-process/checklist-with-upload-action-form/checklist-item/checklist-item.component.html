@@ -169,7 +169,8 @@
 			(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 			(!isVisaDropdown || needsVisa) &&
 			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
-			lastAction?.created_by?._id !== currentUserObject?._id
+			lastAction?.created_by?._id !== currentUserObject?._id &&
+			!lastAction?.fixed
 		"
 	>
 		{{

@@ -112,40 +112,44 @@
 				</div>
 			</div>
 		</div>
-		<div class="d-flex border-bottom justify-content-between w-100">
-			<div class="d-flex">
-				<hyr-form-input
-					[input]="documentUpload"
-					[form]="form"
-					(checkboxUpdated)="documentUploadUpdated($event)"
-					class="col-auto"
-				></hyr-form-input>
-				<hyr-form-input [input]="requiredField" [form]="form"></hyr-form-input>
-				<hyr-form-input
-					[input]="twoWayUpload"
-					[form]="form"
-					class="col-auto"
-					*ngIf="form.value.document"
-					(checkboxUpdated)="twoWayUploadChanged()"
-				></hyr-form-input>
-				<hyr-form-input
-					[input]="availableForJobSeeker"
-					[form]="form"
-					class="col-auto"
-					*ngIf="
-						(form.value.document &&
-							!form.value.two_way_upload &&
-							(!form.value.uploadFromCandidate ||
-								form.value.uploadFromRecruiter ||
-								form.value.uploadFromAgency ||
-								form.value.uploadFromOfficer)) ||
-						form?.value?.inputTypes === DYNAMIC_DOCUMENT
-					"
-					(checkboxUpdated)="availableForJobSeekerUpdated()"
-				></hyr-form-input>
-			</div>
+		<div class="d-flex border-bottom">
+			<hyr-form-input
+				[input]="documentUpload"
+				[form]="form"
+				(checkboxUpdated)="documentUploadUpdated($event)"
+				class="col-auto"
+			></hyr-form-input>
+			<hyr-form-input [input]="requiredField" [form]="form"></hyr-form-input>
+			<hyr-form-input
+				[input]="twoWayUpload"
+				[form]="form"
+				class="col-auto"
+				*ngIf="form.value.document"
+				(checkboxUpdated)="twoWayUploadChanged()"
+			></hyr-form-input>
+			<hyr-form-input
+				[input]="availableForJobSeeker"
+				[form]="form"
+				class="col-auto"
+				*ngIf="
+					(form.value.document &&
+						!form.value.two_way_upload &&
+						(!form.value.uploadFromCandidate ||
+							form.value.uploadFromRecruiter ||
+							form.value.uploadFromAgency ||
+							form.value.uploadFromOfficer)) ||
+					form?.value?.inputTypes === DYNAMIC_DOCUMENT
+				"
+				(checkboxUpdated)="availableForJobSeekerUpdated()"
+			></hyr-form-input>
 			<hyr-dynamic-input-painter
 				*ngIf="form.value.document && !form.value.two_way_upload"
+				[inputData]="documentFileCheckbox"
+				[formGroup]="form"
+				(checkboxUpdated)="documentFileCheckboxUpdated($event)"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				*ngIf="form.value.document && !form.value.two_way_upload && form.value.document_upload_checked"
 				[inputData]="documentFileUpload"
 				[formGroup]="form"
 				(uploadStarted)="isUploading = true"
