@@ -1,5 +1,5 @@
 <div *ngIf="header" class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title">{{ header }}</h5>
+	<h5 class="modal-title m-auto" id="modal-title">{{ header }} +11</h5>
 </div>
 <div class="modal-body">
 	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
@@ -49,11 +49,21 @@
 				[form]="form"
 				class="mb-3"
 			></hyr-form-input>
-			<hyr-dynamic-input-painter
-				*ngFor="let input of extraFields"
-				[inputData]="input"
-				[formGroup]="form"
-			></hyr-dynamic-input-painter>
+			<div *ngFor="let input of extraFields">
+				<hyr-dynamic-input-painter
+					*ngIf="input.type !== 'upload'"
+					[inputData]="input"
+					[formGroup]="form"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="input.type === 'upload'"
+					[inputData]="input"
+					[formGroup]="form"
+					(uploadEnded)="fileUpdated()"
+					(fileRemoved)="fileRemoved()"
+					(uploadStarted)="uploadStarted()"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 	</form>
 	<div class="text-danger fs-12 my-1" *ngIf="showFromToErrorMsg">
