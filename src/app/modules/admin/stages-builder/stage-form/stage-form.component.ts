@@ -395,7 +395,6 @@ export class StageFormComponent implements OnInit {
 	}
 
 	associatedActionDropdownChanged(event: any): void {
-		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 		if (this.selectedAction && this.selectedAction.name === this.ACTIONS.OFFER_CYCLE) {
 			this.form?.patchValue({
 				joining_date_required: null,
@@ -407,6 +406,7 @@ export class StageFormComponent implements OnInit {
 				initial_candidate_signature: null,
 			});
 		}
+		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 	}
 
 	openAddNewCategoryPopup(): void {
