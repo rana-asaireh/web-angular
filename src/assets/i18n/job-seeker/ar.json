@@ -255,6 +255,7 @@
         "profile_video_new": "فيديو",
         "other_information": "معلومات أخرى",
         "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",    
-        "candidate_details":"تفاصيل المرشح"
+        "candidate_details":"تفاصيل المرشح",
+        "create_tags":"انشاء #العلامات"
     }
 }
