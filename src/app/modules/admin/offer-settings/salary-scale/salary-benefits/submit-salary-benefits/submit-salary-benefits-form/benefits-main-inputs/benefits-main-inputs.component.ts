@@ -230,7 +230,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							...(!!!searchQuery?.data?.term && {
+							...(!searchQuery?.data?.term && {
 								currentOption: {
 									id: this.benefitDetails ? 0 : -1,
 									key: this.benefitDetails?.country?._id,
@@ -276,7 +276,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						config: {
 							isSearchable: true,
 							multiple: true,
-							...(!!!searchQuery?.data?.term && {
+							...(!searchQuery?.data?.term && {
 								currentOption: this.benefitDetails?.candidate_nationalities?.length && {
 									id: this.benefitDetails ? 0 : -1,
 									key: this.benefitDetails?.candidate_nationalities[0]?._id,
@@ -303,7 +303,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							...(!!!searchQuery?.data?.term && {
+							...(!searchQuery?.data?.term && {
 								currentOption: this.benefitDetails?.city && {
 									id: this.benefitDetails ? 0 : -1,
 									key: this.benefitDetails?.city._id,
