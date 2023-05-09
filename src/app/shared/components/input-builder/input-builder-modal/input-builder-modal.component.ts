@@ -49,7 +49,7 @@ export class InputBuilderModalComponent implements OnInit {
 		this.modalSchema = {
 			title:
 				this.action === 'create' ? 'settings.form_builder.add_new_input' : 'settings.form_builder.update_input',
-			submitLabel: this.action === 'create' ? 'others.add' : 'others.update',
+			submitLabel: this.action === 'create' ? 'others.create' : 'others.update',
 		};
 	}
 

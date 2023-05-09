@@ -51,6 +51,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
+		placeholder: 'select',
 		value: 'text_input',
 		options: [],
 		validation: {
@@ -97,7 +98,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
 		label: 'settings.form_builder.label',
-		placeholder: 'settings.form_builder.label',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},
@@ -168,7 +169,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
-		placeholder: 'settings.form_builder.placeholder',
+		placeholder: 'others.enter',
 	});
 	isRequired: InputBase<boolean> = new Checkbox({
 		value: false,
@@ -205,12 +206,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		label: 'others.min',
 		key: 'min',
 		type: 'number',
-		placeholder: 'others.min',
+		placeholder: 'other.enter',
 	});
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
 		label: 'others.max',
-		placeholder: 'others.max',
+		placeholder: 'others.enter',
 		key: 'max',
 		type: 'number',
 	});
@@ -259,6 +260,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	minAge: DynamicInput = {
 		key: 'minAge',
 		label: 'settings.form_builder.minimum_age',
+		placeholder: 'other.select',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -324,6 +326,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.choice = new TextArea({
 			key: 'choice',
 			label: 'settings.form_builder.answer_choice',
+			placeholder: 'others.enter',
 			validation: {
 				required: true,
 			},
