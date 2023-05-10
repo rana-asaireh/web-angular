@@ -31,13 +31,14 @@ export class ProfileSubmitModalComponent implements OnInit {
 			sections: [this.schema],
 		};
 		this.modalSchema = {
-			submitLabel: 'others.save_changes',
+			submitLabel: 'others.submit',
 			size: '',
 			type: 'submit',
 			isSubmitButtonDisabled: false,
 			isSubmitButtonShown: true,
 			isCloseButtonShown: true,
-			title: this.schema?.title,
+			title: this.schema.modalTitle || this.schema?.title,
+			closeLabel: 'others.cancel',
 		};
 	}
 

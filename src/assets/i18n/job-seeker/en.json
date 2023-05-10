@@ -279,6 +279,7 @@
         "profile_video_new": "Profile Video",
         "other_information": "Other Information",
         "other_information_update_success": "Other Information updated successfully",
-        "candidate_details":"Candidate Details"
+        "candidate_details":"Candidate Details",
+        "create_tags":"Create #Tags"
     }
 }

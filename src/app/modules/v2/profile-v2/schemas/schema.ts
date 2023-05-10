@@ -589,10 +589,14 @@ export const schema: Schema[] = [
 			{
 				key: 'summary',
 				label: 'job_seeker.summary',
+				placeholder: 'others.enter',
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
 				formatterKey: 'text',
 				schemaConfig: {
 					fullWidth: true,
+				},
+				validations: {
+					exists: true,
 				},
 			},
 		],
@@ -812,7 +816,7 @@ export const schema: Schema[] = [
 				key: 'tags',
 				label: 'job_seeker.tags_label',
 				value: '',
-				placeholder: 'job_seeker.tags_placeholder',
+				placeholder: 'others.select',
 				dataSource: 'tags',
 				validations: {
 					exists: true,
@@ -831,5 +835,6 @@ export const schema: Schema[] = [
 		],
 		apiCallKey: 'tags',
 		fullWidth: true,
+		modalTitle: 'job_seeker.create_tags',
 	},
 ];

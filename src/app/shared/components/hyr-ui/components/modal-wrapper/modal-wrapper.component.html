@@ -22,7 +22,7 @@
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button
 		*ngIf="!!modalSchema.isCloseButtonShown"
-		label="others.close"
+		[label]="modalSchema.closeLabel ? modalSchema.closeLabel : 'others.close'"
 		type="btn-secondary"
 		(clicked)="activeModal.dismiss(); closeButtonClicked.emit()"
 	></hyr-button>

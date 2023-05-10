@@ -5,6 +5,7 @@ export interface RegistrationFormSection {
 	_id?: string;
 	title: string;
 	fields: DynamicInput[];
+	modalTitle?: string;
 }
 
 export interface RegistrationFormStep {
