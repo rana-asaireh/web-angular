@@ -108,6 +108,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 							hideTopLabel: false,
 						};
 					}
+					if (extraField.type === INPUT_BUILDER_TYPES.FREE_TEXT) {
+						extraField.config = {
+							...extraField.config,
+							disableResize: true,
+						};
+					}
 					this.extraFieldsList.push(extraField);
 					this.extraFieldsListClone.push(extraField);
 				});
