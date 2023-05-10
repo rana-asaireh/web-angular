@@ -1195,7 +1195,7 @@ export class SettingsFormComponent implements OnInit {
 
 	calcExpiredDate({ system_remaining_days }: { system_remaining_days: number }): void {
 		let now = spacetime.now();
-		now = now.add(system_remaining_days, 'day');
+		now = now.add(Number(system_remaining_days), 'day');
 		this.expiredDate = now.unixFmt('d MMM, y');
 	}
 
@@ -1449,7 +1449,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
 				enable_expired_system: this.formGroup.value.enable_expired_system,
-				system_remaining_days: this.formGroup.value.system_remaining_days,
+				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -1646,11 +1646,13 @@ export class SettingsFormComponent implements OnInit {
 	renewSystemRemainingDays(): void {
 		const modalReference = this.modalService.open(RenewModalComponent);
 		modalReference.componentInstance.submitClicked.subscribe((system_remaining_days: number) => {
-			this.technicalSettingsService.renewSystemRemainingDays({ system_remaining_days }).subscribe(data => {
-				this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
-				this.calcExpiredDate({ system_remaining_days: data.website_settings.system_remaining_days });
-				this.modalService.dismissAll();
-			});
+			this.technicalSettingsService
+				.renewSystemRemainingDays({ system_remaining_days: Number(system_remaining_days || 0) })
+				.subscribe(data => {
+					this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
+					this.calcExpiredDate({ system_remaining_days: data.website_settings.system_remaining_days });
+					this.modalService.dismissAll();
+				});
 		});
 
 		modalReference.componentInstance.closeModal.subscribe(() => {

@@ -25,6 +25,6 @@ export class RenewModalComponent {
 	};
 
 	onSubmit(): void {
-		this.submitClicked.emit(Number(this.formGroup.getRawValue().system_remaining_days));
+		this.submitClicked.emit(this.formGroup.getRawValue().system_remaining_days);
 	}
 }
