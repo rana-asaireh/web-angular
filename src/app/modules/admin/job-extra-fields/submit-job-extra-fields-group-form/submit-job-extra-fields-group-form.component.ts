@@ -201,10 +201,21 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+	removeUnneededConfig(): void {
+		this.extraFieldsList.forEach((extraField: JobExtraFieldInput) => {
+			if (extraField.type === INPUT_BUILDER_TYPES.FREE_TEXT) {
+				extraField.config = {
+					...extraField.config,
+					disableResize: false,
+				};
+			}
+		});
+	}
 
 	submitExtraFieldsGroup(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		this.removeUnneededConfig();
 		if (this.action === this.INPUT_ACTION.CREATE) {
 			this.jobExtraFieldsService
 				.create({ job_extra_fields: this.extraFieldsList })
