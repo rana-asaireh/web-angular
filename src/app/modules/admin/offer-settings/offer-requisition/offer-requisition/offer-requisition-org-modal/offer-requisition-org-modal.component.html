@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.close(false)">
 	<ng-template #itemTemplate>
 		<div class="text-color">{{ 'settings.offer_settings.offer_requisition_modal' | translate }}</div>
 		<ng-template #buttonsTemplate>

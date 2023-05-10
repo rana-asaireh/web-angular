@@ -10,7 +10,7 @@
 	</h5>
 	<hyr-button
 		[curve]="true"
-		(clicked)="activeModal.dismiss(false); closeButtonClicked.emit()"
+		(clicked)="closeButtonClicked.emit(); activeModal.dismiss(false)"
 		type="btn-light"
 		icon="ri-close-line"
 	></hyr-button>
