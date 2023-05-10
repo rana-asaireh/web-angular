@@ -774,7 +774,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			ducumentUploadControl?.removeValidators(Validators.required);
 		}
 		ducumentUploadControl?.updateValueAndValidity();
-		ducumentUploadControl?.markAllAsTouched();
 	}
 
 	closePopup(): void {
