@@ -537,24 +537,25 @@
 					[inputData]="enableExpiredSystem"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="d-flex w-100 my-3" *ngIf="websiteSettings.enable_expired_system">
+			<div class="d-flex w-100 my-3 align-items-end">
 				<hyr-dynamic-input-painter
+					*ngIf="
+						systemRemainingDays &&
+						(formGroup?.value.enable_expired_system || websiteSettings.enable_expired_system)
+					"
 					[formGroup]="formGroup"
 					[inputData]="systemRemainingDays"
 				></hyr-dynamic-input-painter>
-				<div class="mx-5">
-					<div class="mb-3">expired on</div>
-					<div
-						*ngIf="expiredDate"
-						[ngClass]="[websiteSettings.system_remaining_days <= 0 ? 'text-danger' : '']"
-					>
-						{{ expiredDate | localizedDate: 'd MMM, y' }}
-					</div>
+				<div class="mx-2 d-flex py-2 fs-18" *ngIf="expiredDate && websiteSettings.enable_expired_system">
+					{{ expiredDate }}
 				</div>
 				<hyr-button
+					type="button"
 					label="others.renew"
-					classes="btn-primary mt-auto"
+					classes="btn-primary mt-auto mx-5"
 					(clicked)="renewSystemRemainingDays()"
+					[disabled]="!formGroup?.value.enable_expired_system"
+					*ngIf="websiteSettings.enable_expired_system"
 				></hyr-button>
 			</div>
 		</div>

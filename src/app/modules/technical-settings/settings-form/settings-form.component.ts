@@ -39,6 +39,8 @@ import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
+import spacetime from 'spacetime';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -888,18 +890,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	systemRemainingDays: DynamicInput = {
-		key: 'system_remaining_days',
-		label: 'technical_settings.system_remaining_days',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			isFloat: true,
-			isInteger: true,
-		},
-		config: {
-			isReadOnly: true,
-		},
-	};
+	systemRemainingDays: DynamicInput | undefined;
 
 	enableExpiredSystem: DynamicInput = {
 		key: 'enable_expired_system',
@@ -912,7 +903,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	expiredDate: Date | undefined;
+	expiredDate: any;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1050,6 +1041,21 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
+
+			this.systemRemainingDays = {
+				key: 'system_remaining_days',
+				label: 'technical_settings.system_remaining_days',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				validations: {
+					isFloat: true,
+					isInteger: true,
+					min: 1,
+				},
+				config: {
+					isReadOnly: websiteSettings.enable_expired_system,
+				},
+			};
+
 			formValue.password_life_time_excluded_users = [
 				...this.websiteSettings.password_life_time_excluded_users.map((user: { user: User }) => {
 					if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
@@ -1188,8 +1194,9 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	calcExpiredDate({ system_remaining_days }: { system_remaining_days: number }): void {
-		this.expiredDate = new Date();
-		this.expiredDate.setDate(this.expiredDate.getDate() + system_remaining_days);
+		let now = spacetime.now();
+		now = now.add(system_remaining_days, 'day');
+		this.expiredDate = now.unixFmt('d MMM, y');
 	}
 
 	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
@@ -1446,9 +1453,7 @@ export class SettingsFormComponent implements OnInit {
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
-				this.websiteSettingsService.getWebsiteSettings().subscribe((data: WebsiteSettings) => {
-					this.websiteSettings = data;
-				});
+				this.getWebsiteSettings();
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -1643,7 +1648,7 @@ export class SettingsFormComponent implements OnInit {
 		modalReference.componentInstance.submitClicked.subscribe((system_remaining_days: number) => {
 			this.technicalSettingsService.renewSystemRemainingDays({ system_remaining_days }).subscribe(data => {
 				this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
-				this.calcExpiredDate({ system_remaining_days });
+				this.calcExpiredDate({ system_remaining_days: data.website_settings.system_remaining_days });
 				this.modalService.dismissAll();
 			});
 		});

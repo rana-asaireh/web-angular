@@ -4,7 +4,7 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { NotificationsList } from '@shared/models/notification.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { TranslateService } from '@ngx-translate/core';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-header',
@@ -20,13 +20,13 @@ export class HeaderComponent implements OnInit {
 	unseenNotificationsCount = 0;
 	systemExpirationDateMsg = '';
 	isShowSystemExpirationDateMsg = false;
+	systemRemainingDays = 0;
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private leftNavService: LeftNavService,
 		private notificationsService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -47,19 +47,13 @@ export class HeaderComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.systemExpirationDateMsg = this.translateService.instant('others.system_expiration_date_msg', {
-				days: settings.system_remaining_days || 5,
-			});
-			settings.system_remaining_days = 5;
+			this.systemRemainingDays = settings.system_remaining_days;
 			this.isShowSystemExpirationDateMsg =
 				settings.enable_expired_system &&
 				settings.system_remaining_days <= 14 &&
 				this.isAuthenticated &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.isInterviewer() ||
-					this.currentUserService.isHiringManager() ||
-					this.currentUserService.isOnBoarding() ||
-					this.currentUserService.isRecruiter());
+				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
+				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
 		});
 	}
 }
