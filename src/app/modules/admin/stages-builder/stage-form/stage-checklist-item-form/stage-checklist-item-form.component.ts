@@ -765,12 +765,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	}
 
 	documentFileCheckboxUpdated(event: { event: { control: FormControl } }): void {
+		const ducumentUploadControl = this.form?.get('document_upload');
 		if (event.event?.control?.value) {
-			this.form?.get('document_upload')?.addValidators(Validators.required);
+			ducumentUploadControl?.addValidators(Validators.required);
+			this.documentFileUpload.answer = [''];
+			ducumentUploadControl?.setValue('');
 		} else {
-			this.form?.get('document_upload')?.removeValidators(Validators.required);
+			ducumentUploadControl?.removeValidators(Validators.required);
 		}
-		this.form?.get('document_upload')?.updateValueAndValidity();
+		ducumentUploadControl?.updateValueAndValidity();
+		ducumentUploadControl?.markAllAsTouched();
 	}
 
 	closePopup(): void {
