@@ -1049,7 +1049,7 @@ export class SettingsFormComponent implements OnInit {
 				validations: {
 					isFloat: true,
 					isInteger: true,
-					min: 1,
+					...(!websiteSettings.enable_expired_system && { min: 0 }),
 				},
 				config: {
 					isReadOnly: websiteSettings.enable_expired_system,
