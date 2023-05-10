@@ -310,6 +310,7 @@
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",
+        "sharing_image_button_label": "Social Media Sharing Image",
         "main_site_title": "Main Site Title",
         "site_keywords": "Site Keywords",
         "site_description": "Site Description",

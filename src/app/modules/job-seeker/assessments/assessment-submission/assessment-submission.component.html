@@ -38,12 +38,12 @@
 		<h5>
 			{{ submission?.assessment?.name }}
 		</h5>
-		<hyr-question-timer
+		<hyr-text-timer
 			class="bg-light-blue py-2 px-3"
 			[startTime]="submission?.start_at"
 			[interval]="submission?.assessment?.time"
 			(timerEnd)="completeAssessment()"
-		></hyr-question-timer>
+		></hyr-text-timer>
 	</div>
 	<div class="w-100 p-3 d-flex flex-column justify-content-between">
 		<hyr-assessment-submission-question

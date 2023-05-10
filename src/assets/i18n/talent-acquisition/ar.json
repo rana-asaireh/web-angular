@@ -54,6 +54,8 @@
         "shared_surveys": "مشاركة الاستبيانات",
         "select_routing_doc": "اختر مستند توجيه",
         "routing_doc": "مستند التوجيه",
+        "no_offer_file" : "لا يوجد ملف عقد فعال",
+        "routing_doc_file" : "لا يوجد مستند توجيه فعال",
         "candidates": "المرشحون",
         "time_slots": "الفترات الزمنية",
         "bulk_interview": "مقابلة جماعية",
@@ -647,6 +649,7 @@
         "registration_date": "تاريخ التسجيل",
         "onboarding_form":"نموذج تهيئة الموظف",
         "edit_folder":"تعديل الملف",
+        "following_interviewers_are_unavailable": "المقابلون التاليون غير متوفرين",
         "assessment_history": "تاريخ التقييم",
         "update_approvers" :"تحديث المعتمدين",
         "update_and_share_approvers" : "تحديث و مشاركة المعتمدين"

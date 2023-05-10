@@ -75,7 +75,7 @@
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
 		</div>
-		<div class="mb-3" *ngIf="selectionActions?.length || (activeStage?._id && !activeStage?.final_stage)">
+		<div class="mb-3" *ngIf="selectionActions?.length || activeStage?._id">
 			<hyr-selection-bar
 				[activeStage]="activeStage"
 				[showSelectAllPages]="applicantsList.totalPages > 1"

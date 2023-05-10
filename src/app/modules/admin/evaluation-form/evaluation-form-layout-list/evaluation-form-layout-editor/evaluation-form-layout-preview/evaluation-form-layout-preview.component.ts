@@ -28,6 +28,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() evaluationFormName = '';
 	@Input() interviewId = '';
 	@Input() themeContent = '';
+	@Input() showComment!: boolean;
 	@Input() layoutVariables: { [key: string]: string } = {};
 	logoFullPath: any;
 	contentToBeViewed: any = null;
@@ -81,6 +82,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					themeContent: this.themeContent,
 					scoreFullMark: this.scoreFullMark,
 					evaluationFormScore: this.evaluationFormScore,
+					showComment: this.showComment,
 				},
 			};
 		});

@@ -63,7 +63,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 	invalidStage = false;
 	websiteSettings!: WebsiteSettings;
-	isAcceptButtondisabled = false;
+	isActionButtonDisabled = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -153,7 +153,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.showPublicAction = false;
 				},
 				_ => {
-					this.isAcceptButtondisabled = false;
+					this.isActionButtonDisabled = false;
 				},
 			);
 	}
@@ -166,15 +166,20 @@ export class QuickSharedApproveComponent implements OnInit {
 				offerId,
 				approverId: this.approver._id,
 			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.showPublicAction = false;
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.showPublicAction = false;
+				},
+				_ => {
+					this.isActionButtonDisabled = false;
+				},
+			);
 	}
 
 	openProfileActionModal(action: boolean): Observable<void> {
@@ -243,13 +248,13 @@ export class QuickSharedApproveComponent implements OnInit {
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(
 						result => {
-							this.isAcceptButtondisabled = true;
+							this.isActionButtonDisabled = true;
 							if (result) {
 								this.acceptOffer(offerActionData.offerId, result);
 							}
 						},
 						() => {
-							this.isAcceptButtondisabled = false;
+							this.isActionButtonDisabled = false;
 						},
 					);
 				});
@@ -259,9 +264,12 @@ export class QuickSharedApproveComponent implements OnInit {
 			modalReference.componentInstance.enableNotifyCandidate = false;
 			modalReference.result.then(
 				data => {
+					this.isActionButtonDisabled = true;
 					this.rejectOffer(offerActionData.offerId, data.comment);
 				},
-				() => {},
+				() => {
+					this.isActionButtonDisabled = false;
+				},
 			);
 		}
 	}
@@ -348,7 +356,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.setupPageData(this.actionToken);
 				},
 				_ => {
-					this.isAcceptButtondisabled = false;
+					this.isActionButtonDisabled = false;
 				},
 			);
 	}
@@ -393,9 +401,12 @@ export class QuickSharedApproveComponent implements OnInit {
 		modalReference.componentInstance.config = this.modalConfigInput;
 		modalReference.result.then(
 			data => {
+				this.isActionButtonDisabled = true;
 				this.rejectOfferForJobSeeker(data?.comment);
 			},
-			() => {},
+			() => {
+				this.isActionButtonDisabled = false;
+			},
 		);
 	}
 
@@ -418,13 +429,13 @@ export class QuickSharedApproveComponent implements OnInit {
 
 				modal.result.then(
 					result => {
-						this.isAcceptButtondisabled = true;
+						this.isActionButtonDisabled = true;
 						if (result) {
 							this.acceptOfferForJobSeeker(result);
 						}
 					},
 					() => {
-						this.isAcceptButtondisabled = false;
+						this.isActionButtonDisabled = false;
 					},
 				);
 			});

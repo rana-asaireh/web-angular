@@ -18,11 +18,14 @@
 			</div>
 			<div class="d-flex flex-wrap justify-content-end col-lg-8 mt-3 mt-lg-0 px-md-0">
 				<div class="d-flex">
-					<hyr-button label="job_seeker.preview_offer" (clicked)="previewOffer()"></hyr-button>
+					<hyr-button
+						label="job_seeker.preview_offer"
+						(clicked)="previewOffer(OFFER_TYPE.OFFER_LETTER)"
+					></hyr-button>
 					<hyr-button
 						*ngIf="withRoutingDoc && activeOffer.routing_doc_file"
 						label="job_seeker.preview_routing_doc"
-						(clicked)="previewRoutingDoc()"
+						(clicked)="previewOffer(OFFER_TYPE.ROUTING_DOC)"
 					></hyr-button>
 				</div>
 				<div *ngIf="canShareOfferToApprovers() || canShareOfferToCandidate()">

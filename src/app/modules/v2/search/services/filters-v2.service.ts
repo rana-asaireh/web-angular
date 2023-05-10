@@ -329,12 +329,15 @@ export class FiltersV2Service {
 	}
 
 	formatElasticHits(hits: Hits): any {
-		const applicantsList = hits?.hits?.map((item: Hit) => {
-			return {
-				...item._source,
-				_id: item._id,
-			};
-		});
+		let applicantsList = [];
+		if (hits?.hits?.length) {
+			applicantsList = hits?.hits?.map((item: Hit) => {
+				return {
+					...item._source,
+					_id: item._id,
+				};
+			});
+		}
 		// mimic paginated response from elastic response
 		return {
 			docs: applicantsList?.length ? applicantsList : [],

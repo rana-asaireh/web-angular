@@ -82,7 +82,7 @@
         "update": "Update",
         "remove": "Remove",
         "remove_upload_key": "Remove {{label}}",
-        "upload": "Upload",
+        "upload_key": "Upload {{label}}",
         "not_found": "N/A",
         "range_from": "Range From",
         "range_to": "Range To",
@@ -171,6 +171,9 @@
         "comma":",",
         "alert":"Alert",
         "crop":"Crop",
-        "no_form_found":"No Form Found"
+        "no_form_found":"No Form Found",
+        "proceed_anyway": "Proceed Anyway",
+        "alert": "Alert",
+        "verify":"Verify"
     }
 }
