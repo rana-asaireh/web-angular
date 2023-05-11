@@ -40,6 +40,7 @@ export interface Employer {
 		mother_company_city: string;
 		profile_picture: string;
 		cover_picture: string;
+		website_url: string;
 	};
 	address_line_1: string;
 	address_line_2: string;
