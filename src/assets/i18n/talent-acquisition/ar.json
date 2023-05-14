@@ -1,6 +1,6 @@
 {
     "talent_acquisition": {
-        "view_uploaded_document" : "عرض الملف المرفوع",
+        "download_template" : "تحميل النموذج",
         "free_questions_name_unique" : "يجب أن تكون أسماء الأسئلة الحرة غير متكررة لكل مجموعة ",
         "agency" : "الوكالة",
         "uploaded_by_agency" : "تم الرفع من قبل الوكالة",

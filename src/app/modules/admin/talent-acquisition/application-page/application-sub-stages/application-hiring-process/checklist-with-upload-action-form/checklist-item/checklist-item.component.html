@@ -4,14 +4,15 @@
 >
 	<label class="mr-4 mb-0 min-width-100" *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
 		{{ item.name }}
+		<span
+			*ngIf="itemValue?.fixed_document"
+			(click)="viewDefaultDocument()"
+			class="fs-12 font-italic text-primary cursor-pointer"
+		>
+			{{ 'talent_acquisition.download_template' | translate }}
+		</span>
 	</label>
 	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
-		<hyr-button
-			*ngIf="itemValue?.fixed_document"
-			label="talent_acquisition.view_uploaded_document"
-			classes="mx-1 btn-outline-primary"
-			(clicked)="viewDefaultDocument()"
-		></hyr-button>
 		<div class="d-flex w-100" *ngIf="isFileUploaded() && !item.input_definition?.type">
 			<ng-container>
 				<hyr-button
