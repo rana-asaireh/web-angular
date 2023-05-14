@@ -293,18 +293,26 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	ngOnInit(): void {
 		this.initializeForm();
-	}
-
-	minValueChanges(event: any): void {
 		this.min.validation = { max: this.max.value };
-		this.min.value = event.control.value;
-	}
-
-	maxValueChanges(event: any): void {
 		this.max.validation = {
 			min: this.min.value,
 		};
+	}
+
+	minValueChanges(event: any): void {
+		this.min.value = event.control.value;
+		this.min.validation = { max: this.max.value };
+		this.max.validation = {
+			min: this.min.value,
+		};
+	}
+
+	maxValueChanges(event: any): void {
 		this.max.value = event.control.value;
+		this.max.validation = {
+			min: this.min.value,
+		};
+		this.min.validation = { max: this.max.value };
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges?.additionalInputOptions?.currentValue) {
@@ -359,8 +367,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.isEmail.value = this.inputData.validations?.isEmail;
 			this.isUnique.value = this.inputData.validations?.isUnique;
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
-			this.min.value = this.inputData.validations?.min;
-			this.max.value = this.inputData.validations?.max;
+			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
+			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
@@ -380,6 +388,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
 		}
+		console.log('this.inputData', this.inputData);
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		if (this.showLabel) {
@@ -515,6 +524,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	lengthSliderRangeChanged($event: any): void {
 		this.formGroup.get('min')?.patchValue($event.from);
 		this.formGroup.get('max')?.patchValue($event.to);
+		this.min.value = $event.from;
+		this.max.value = $event.to;
+		this.max.validation = {
+			min: this.min.value,
+		};
+		this.min.validation = { max: this.max.value };
 	}
 
 	inputTypesChanged($event: any): void {
