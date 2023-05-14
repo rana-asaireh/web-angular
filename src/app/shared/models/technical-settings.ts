@@ -1,6 +1,6 @@
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
-export interface technicalSettings {
+export interface TechnicalSettings {
 	theme_settings: ThemeSettings;
 	website_settings: WebsiteSettings;
 }

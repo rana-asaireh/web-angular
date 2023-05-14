@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { UsersEmailsData } from '@shared/models/system-users.model';
-import { technicalSettings } from '@shared/models/technical-settings';
+import { TechnicalSettings } from '@shared/models/technical-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,10 +34,10 @@ export class TechnicalSettingsService {
 		system_remaining_days,
 	}: {
 		system_remaining_days: number;
-	}): Observable<technicalSettings> {
+	}): Observable<TechnicalSettings> {
 		return this.http.patch(apiPaths.technical_settings.systemRemainingDays, { system_remaining_days }).pipe(
 			map((data: any) => {
-				return data as technicalSettings;
+				return data as TechnicalSettings;
 			}),
 		);
 	}
