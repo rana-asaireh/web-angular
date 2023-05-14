@@ -21,7 +21,7 @@ export class FieldsBuilderService {
 		private translateService: TranslateService,
 	) {}
 
-	private refreshTranslationObservable = new BehaviorSubject<boolean>(false);
+	refreshTranslationObservable = new BehaviorSubject<boolean>(false);
 	refreshTranslationObservable$ = this.refreshTranslationObservable.asObservable();
 
 	fieldTypes = {
@@ -161,13 +161,12 @@ export class FieldsBuilderService {
 	}
 
 	refreshTranslations({ label }: { label: string }): void {
-		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
 		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
 			this.translateService.setTranslation(
 				this.translateService.currentLang,
 				{
-					[`fields_list.${label}`]: label,
 					...res,
+					[`fields_list.${label}`]: label,
 				},
 				true,
 			);

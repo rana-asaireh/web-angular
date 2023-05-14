@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -15,13 +15,14 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_INPUTS_ICONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { USER_TYPES } from '@shared/constants/users';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',
 	templateUrl: './job-seeker-fields-list.component.html',
 	styleUrls: ['./job-seeker-fields-list.component.scss'],
 })
-export class JobSeekerFieldsListComponent implements OnInit {
+export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -30,6 +31,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
 	noResultsFound = false;
+	refreshTranslationSubscription: Subscription | undefined;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -54,9 +56,13 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			this.getJobSeekerFieldsList();
 		});
 
-		this.fieldsBuilderService.refreshTranslationObservable$.subscribe(() => {
+		this.refreshTranslationSubscription = this.fieldsBuilderService.refreshTranslationObservable$.subscribe(() => {
 			this.getJobSeekerFieldsList();
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.refreshTranslationSubscription?.unsubscribe();
 	}
 
 	initRoles(): void {
@@ -143,7 +149,12 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	updateSingleField($event: { formGroup: FormGroup; field: DynamicInput }): void {
 		this.fieldsBuilderService.updateSingleField($event).subscribe((data: DynamicInput) => {
-			this.fieldsBuilderService.refreshTranslations({ label: data.label });
+			if (!$event.field.pre_defined) {
+				this.fieldsBuilderService.refreshTranslations({ label: data.label });
+			} else {
+				this.getJobSeekerFieldsList();
+			}
+
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),
 				{
