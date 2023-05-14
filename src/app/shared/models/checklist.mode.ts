@@ -13,7 +13,6 @@ export interface ChecklistAction {
 	};
 	response?: StatusResponse;
 	input_definition: DynamicInput;
-	fixed: boolean;
 }
 
 export interface StatusResponse {
@@ -28,4 +27,5 @@ export interface ChecklistResponse {
 	actions: ChecklistAction[];
 	_id: string;
 	hospital?: string;
+	fixed_document?: string;
 }

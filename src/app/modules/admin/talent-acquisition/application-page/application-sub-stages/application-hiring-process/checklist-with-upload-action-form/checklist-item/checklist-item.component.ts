@@ -414,15 +414,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 								this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 								this.lastAction.created_by._id === this.currentUserObject?._id) ||
-							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-							this.lastAction.fixed
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					} else {
 						return (
 							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 								this.lastAction.created_by._id === this.currentUserObject?._id) ||
-							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-							this.lastAction.fixed
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					}
 				}
@@ -442,17 +440,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id === this.currentUserObject?._id) ||
-						((this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-							this.lastAction.fixed) &&
-							userInCharge)
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
 					);
 				} else {
 					return (
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id === this.currentUserObject?._id) ||
-						((this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-							this.lastAction.fixed) &&
-							userInCharge)
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
 					);
 				}
 			} else {
@@ -616,6 +610,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		return false;
+	}
+
+	viewDefaultDocument(): void {
+		if (this.itemValue?.fixed_document) {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.itemValue?.fixed_document)),
+			);
+		}
 	}
 
 	viewFile(): void {

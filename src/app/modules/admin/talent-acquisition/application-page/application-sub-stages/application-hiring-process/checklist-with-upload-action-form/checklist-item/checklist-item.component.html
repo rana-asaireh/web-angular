@@ -6,6 +6,12 @@
 		{{ item.name }}
 	</label>
 	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
+		<hyr-button
+			*ngIf="itemValue?.fixed_document"
+			label="talent_acquisition.view_uploaded_document"
+			classes="mx-1 btn-outline-primary"
+			(clicked)="viewDefaultDocument()"
+		></hyr-button>
 		<div class="d-flex w-100" *ngIf="isFileUploaded() && !item.input_definition?.type">
 			<ng-container>
 				<hyr-button
@@ -169,8 +175,7 @@
 			(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 			(!isVisaDropdown || needsVisa) &&
 			(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
-			lastAction?.created_by?._id !== currentUserObject?._id &&
-			!lastAction?.fixed
+			lastAction?.created_by?._id !== currentUserObject?._id
 		"
 	>
 		{{

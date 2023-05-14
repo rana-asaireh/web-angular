@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "view_uploaded_document" : "View Uploaded Document",
         "free_questions_name_unique" : "Free questions names should be unique for each category",
         "uploaded_by": "Uploaded by",
         "agency": "Agency",

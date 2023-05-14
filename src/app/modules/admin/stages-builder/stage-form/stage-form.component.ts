@@ -302,7 +302,6 @@ export class StageFormComponent implements OnInit {
 							input_definition: item.input_definition,
 							incharge_officers: item.incharge_officers,
 							officer_approvers: item.officer_approvers,
-							document_upload: item.document_upload,
 						};
 					}),
 				};
