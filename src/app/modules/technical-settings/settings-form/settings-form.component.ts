@@ -877,7 +877,6 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	isPasswordLifeTimeEnabled = false;
-
 	careerFairEnabled: DynamicInput = {
 		key: 'career_fair_enabled',
 		label: 'technical_settings.career_fair_enabled',
@@ -889,9 +888,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-
 	systemRemainingDays: DynamicInput | undefined;
-
 	enableExpiredSystem: DynamicInput = {
 		key: 'enable_expired_system',
 		label: 'technical_settings.enable_expired_system',
@@ -902,8 +899,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-
-	expiredDate: any;
+	expiredDate: string | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,

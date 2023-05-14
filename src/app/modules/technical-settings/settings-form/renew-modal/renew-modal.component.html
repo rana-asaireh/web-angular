@@ -4,19 +4,14 @@
 	</h6>
 </div>
 <div class="modal-body">
-	<div>
-		<hyr-dynamic-input-painter
-			[formGroup]="formGroup"
-			[inputData]="systemRemainingDays"
-		></hyr-dynamic-input-painter>
-	</div>
+	<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="systemRemainingDays"></hyr-dynamic-input-painter>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
 		(clicked)="closeModal.emit()"
 		type="button"
 		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
+		label="others.cancel"
 	></hyr-button>
-	<hyr-button (clicked)="onSubmit()" type="button" classes="btn-primary" label="talent_acquisition.done"></hyr-button>
+	<hyr-button (clicked)="onSubmit()" type="button" classes="btn-primary" label="others.submit"></hyr-button>
 </div>
