@@ -388,7 +388,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
 		}
-		console.log('this.inputData', this.inputData);
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		if (this.showLabel) {
