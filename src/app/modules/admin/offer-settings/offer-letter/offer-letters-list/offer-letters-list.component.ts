@@ -86,11 +86,9 @@ export class OfferLettersListComponent implements OnInit {
 						data.totalDocs,
 						data.limit,
 					);
-					this.loading = true;
 				},
 				() => {
 					this.alertMessage = this.translateService.instant('settings.offer_settings.loading_failed_message');
-					this.loading = true;
 				},
 			);
 	}
