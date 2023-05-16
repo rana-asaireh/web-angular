@@ -13,6 +13,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
+	isShowErrorMessage = true;
+
 	constructor(
 		private toastService: ToastService,
 		private domSanitizer: DomSanitizer,
@@ -39,12 +41,16 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				// to handle when user session is interrupted or expired system
 				if (['session_interrupted', 'Invalid token', 'expired.system'].includes(error?.error?.message)) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
-					this.router.navigate(['auth'], {
-						relativeTo: this.activatedRoute,
-						...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
-							queryParams: { ['isSessionInterrupted']: true },
-						}),
-					});
+					this.router
+						.navigate(['auth'], {
+							relativeTo: this.activatedRoute,
+							...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
+								queryParams: { ['isSessionInterrupted']: true },
+							}),
+						})
+						.then(() => {
+							this.isShowErrorMessage = true;
+						});
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
@@ -84,11 +90,17 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						errorMessage = translatedErrorMessage;
 					}
 					errorMessage = errorMessage || this.translateService?.instant('others.api_error');
-					this.toastService.show(errorMessage, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-						html: true,
-					});
+					if (this.isShowErrorMessage) {
+						this.toastService.show(errorMessage, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+							html: true,
+						});
+					}
+
+					if (error?.error?.message === 'expired.system') {
+						this.isShowErrorMessage = false;
+					}
 				}
 				return throwError(error);
 			}),
