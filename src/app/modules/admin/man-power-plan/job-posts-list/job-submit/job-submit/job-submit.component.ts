@@ -463,7 +463,6 @@ export class JobSubmitComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				console.log('Updated Successfully');
 				this.doExtraActions({ comment: formData.comment }).then(() => {
 					this.activeModal.close();
 				});
