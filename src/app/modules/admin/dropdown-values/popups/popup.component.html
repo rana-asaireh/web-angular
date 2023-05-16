@@ -60,7 +60,7 @@
 		</div>
 	</form>
 	<div class="text-danger fs-12 my-1" *ngIf="showFromToErrorMsg">
-		{{ 'settings.dropdown_values.from_value_should_be_less_than_to_value' | translate }}
+		{{ showFromToErrorMsglabel }}
 	</div>
 	<div class="text-danger fs-12 my-1" *ngIf="showMinMaxErrorMsg">
 		{{ 'settings.dropdown_values.min_should_be_less_than_max' | translate }}

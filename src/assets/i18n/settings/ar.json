@@ -181,7 +181,7 @@
         "country": "دولة",
         "study_major": "التخصصات الدراسية",
         "experience_level": "مستوى الخبرة",
-        "from_value_should_be_less_than_to_value": "القيمة العليا يجب أن تكون أقل من الحد الأعلى",
+        "from_value_must_be_less_than_to_value": "يجب ان تكون قيمة ({{from_value}}) أقل من قيمة ({{to_value}})",
         "min_should_be_less_than_max": "القيمة الصغرى يجب أن تكون أقل من الحد الأعلى",
         "draged_tip": "قم بإجراء الطلب باستخدام (اضغط وحرّك)",
         "gender": "الجنس",
