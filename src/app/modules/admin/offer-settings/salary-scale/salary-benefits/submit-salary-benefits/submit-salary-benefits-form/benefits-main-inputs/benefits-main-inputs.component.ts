@@ -282,7 +282,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			});
 	}
 
-	getCitiesList(searchQuery: any = ''): void {
+	getCitiesList(searchQuery: any = '', resetCities = false): void {
 		this.countriesAndCitiesService
 			.getCitiesList(
 				this.selectedCountryId,
@@ -296,11 +296,14 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: this.benefitDetails?.city && {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.city._id,
-								value: this.benefitDetails?.city.job_post,
-							},
+							...(!searchQuery?.data?.term &&
+								!resetCities && {
+									currentOption: this.benefitDetails?.city && {
+										id: this.benefitDetails ? 0 : -1,
+										key: this.benefitDetails?.city._id,
+										value: this.benefitDetails?.city.job_post,
+									},
+								}),
 						},
 					};
 				}
@@ -311,10 +314,10 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	countryChanged(event: any): void {
 		this.selectedCountryId = event.id;
 		if (this.selectedCountryId) {
-			// reset cities
 			this.mainInfo.controls.city.patchValue([]);
 			this.city.options = [];
-			this.getCitiesList();
+			this.city.value = '';
+			this.getCitiesList('', true);
 		}
 	}
 
