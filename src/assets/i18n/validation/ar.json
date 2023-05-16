@@ -22,6 +22,8 @@
         "email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
         "minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
         "maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
+        "minimum_value_should_less_than": "يجب أن تكون القيمة الدنيا أقل من",
+        "maximum_value_should_more_than": "يجب أن تكون القيمة القصوى أكثر من",
         "password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
         "email already exists": "البريد الالكتروني موجود بالفعل",
         "file_max_size": "الملف الذي قمت باختياره تجاوز الحجم المسموح ({{size}} MB)",
