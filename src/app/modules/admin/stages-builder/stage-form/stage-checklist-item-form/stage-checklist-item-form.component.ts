@@ -423,7 +423,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			incharge_officers: inchargeOfficers,
 			officer_approvers: officerApprovers,
 			is_hospital: !!itemObject.input_definition?.is_hospital,
-			document_upload: itemObject.document_upload,
+			document_upload: this.itemObject?.document_upload?.file_key,
 		});
 		if (this.itemObject?.document_upload?.checked) {
 			this.documentFileCheckbox.value = this.itemObject?.document_upload?.checked;
