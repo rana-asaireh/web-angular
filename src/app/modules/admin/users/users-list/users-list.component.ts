@@ -223,22 +223,9 @@ export class UsersListComponent implements OnInit {
 								),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
+							this.loadUsers();
 						},
 						() => {
-							this.loading = false;
-						},
-						() => {
-							// set search bar filter to active
-							this.usersService
-								.getUsersList({ page: 1, status: this.searchQuery.status })
-								.subscribe((res: UsersList) => {
-									this.paginationService.setPagination(
-										this.paginationService.pagination.page,
-										res.totalDocs,
-										res.limit,
-									);
-									this.usersList = res;
-								});
 							this.loading = false;
 						},
 					);
