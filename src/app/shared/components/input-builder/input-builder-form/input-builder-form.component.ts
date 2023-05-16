@@ -540,14 +540,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		}
 
 		this.initShowFilterAsInput();
-		if (
-			$event.id !== INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
-			$event.id !== INPUT_BUILDER_TYPES.SINGLE_CHOICES &&
-			$event.id !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
-		) {
-			this.inputValues.controls.forEach(() => {
-				this.inputValues.removeAt(0);
-			});
+		if ($event.id !== INPUT_BUILDER_TYPES.SINGLE_CHOICES && $event.id !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+			this.inputValues.clear();
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
