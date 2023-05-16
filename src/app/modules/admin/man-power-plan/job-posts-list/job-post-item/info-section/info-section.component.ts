@@ -3,7 +3,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { FormGroup } from '@angular/forms';
@@ -31,6 +31,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -79,12 +80,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private router: Router,
+		private route: ActivatedRoute,
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private inputsGenerator: InputsGeneratorService,
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
+		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -211,6 +214,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	jobRequisitionsSentShowDetails(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.localStorageService.setLocalStorageItem('path', location.pathname);
+		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
 		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
 	}
 
