@@ -53,6 +53,9 @@
 				*ngFor="let input of extraFields"
 				[inputData]="input"
 				[formGroup]="form"
+				(uploadEnded)="fileUpdated()"
+				(fileRemoved)="fileRemoved()"
+				(uploadStarted)="uploadStarted()"
 			></hyr-dynamic-input-painter>
 		</div>
 	</form>
