@@ -49,7 +49,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 							}),
 						})
 						.then(() => {
-							this.isShowErrorMessage = true;
+							// because there is a delayed requests and we need to show expired error message one time
+							if (error?.error?.message === 'expired_system') {
+								setTimeout(() => {
+									this.isShowErrorMessage = true;
+								}, 5000);
+							}
 						});
 					this.modalService.dismissAll();
 				}
