@@ -134,10 +134,12 @@
         "pending": "في الانتظار",
         "proceed_anyway": "المتابعة على أي حال",
         "alert": "تحذير",
-        "verify":"تحقق",
         "no_items_found": "لا يوجد نتائج",
        "type_to_search":"اكتب للبحث",
         "add_item":"إضافة عنصر",
-        "clear_all":"مسح الكل"
+        "clear_all":"مسح الكل",
+        "verify":"تحقق",
+        "system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {{days}} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
+        "renew":"تجديد"
     }
 }

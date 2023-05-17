@@ -163,6 +163,10 @@
             "client_secret": "Client Secret"
         },
         "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email",
-        "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users"
+        "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users",
+        "system_expiration_date":"System Expiration Date",
+        "system_remaining_days":"System Remaining Days",
+        "enable_expired_system":"Enable Expired System",
+         "renew_system_remaining_days":"Renew System Remaining Days"
     }
 }

@@ -104,6 +104,8 @@ export interface WebsiteSettings {
 	hiring_manager_suggesting_job: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
+	enable_expired_system: boolean;
+	system_remaining_days: number;
 }
 
 export interface WebsiteSettingsDefaultValues {
