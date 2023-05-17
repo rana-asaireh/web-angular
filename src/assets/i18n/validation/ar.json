@@ -34,6 +34,6 @@
         "User not found":"رابط منتهي الصلاحية ",
         "should_be_num_characters":"يجب ان يكون {{value}} احرف",
         "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
-         "expired.system":"انتهت صلاحية النظام"
+         "expired_system":"انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام"
     }
 }
