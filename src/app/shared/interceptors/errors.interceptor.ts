@@ -98,7 +98,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						});
 					}
 
-					if (error?.error?.message === 'expired.system') {
+					if (error?.error?.message === 'expired_system') {
 						this.isShowErrorMessage = false;
 					}
 				}
