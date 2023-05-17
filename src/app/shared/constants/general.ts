@@ -97,6 +97,7 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	ACCEPT_OFFER: 'accept-offer',
 	REJECT_OFFER: 'reject-offer',
 	SHARE_OFFER: 'share-offer',
+	TEAM_FEEDS: 'team-feeds',
 };
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',

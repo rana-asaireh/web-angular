@@ -16,6 +16,7 @@
 		[ngClass]="input.config?.classes"
 		aria-label="textarea"
 		[readOnly]="input.config?.isReadOnly"
+		[class.no-resize]="input.config?.disableResize"
 		(ngModelChange)="onChange()"
 	>
 	</textarea>

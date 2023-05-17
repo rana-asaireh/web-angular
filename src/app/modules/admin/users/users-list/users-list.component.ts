@@ -201,13 +201,19 @@ export class UsersListComponent implements OnInit {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (user.deleted) {
-			modal.componentInstance.body = this.translateService.instant('settings.admin.users.restore_user_text', {
-				user: name,
-			});
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.admin.users.restore_user_text_confirm',
+				{
+					user: name,
+				},
+			);
 		} else {
-			modal.componentInstance.body = this.translateService.instant('settings.admin.users.delete_user_text', {
-				user: name,
-			});
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.admin.users.delete_user_text_confirm',
+				{
+					user: name,
+				},
+			);
 		}
 
 		modal.result
@@ -223,22 +229,9 @@ export class UsersListComponent implements OnInit {
 								),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
+							this.loadUsers();
 						},
 						() => {
-							this.loading = false;
-						},
-						() => {
-							// set search bar filter to active
-							this.usersService
-								.getUsersList({ page: 1, status: this.searchQuery.status })
-								.subscribe((res: UsersList) => {
-									this.paginationService.setPagination(
-										this.paginationService.pagination.page,
-										res.totalDocs,
-										res.limit,
-									);
-									this.usersList = res;
-								});
 							this.loading = false;
 						},
 					);

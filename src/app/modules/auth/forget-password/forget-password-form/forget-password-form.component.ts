@@ -6,6 +6,8 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { EventEmitter } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-forget-password-form',
@@ -37,20 +39,43 @@ export class ForgetPasswordFormComponent implements OnInit {
 			hideTopLabel: true,
 			isNgbRadio: false,
 			vertical: true,
-			values: [
-				{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
-				{ value: 'resetPassword', label: 'reset_password.reset_password' },
-			],
+			values: [{ value: 'resetPassword', label: 'reset_password.reset_password' }],
 		},
 
 		validations: { exists: true },
 	};
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		// generate the password form
 		this.form = this.inputsGenerator.generateFormGroup([this.email]);
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			if (
+				Object.keys(data).length &&
+				!data?.enable_multi_factor_authentication_through_email &&
+				this.emailType.config
+			) {
+				// Push reset MFA option to email type when mfa through email is disabled.
+				this.emailType.config.values = [
+					{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
+					...this.emailType.config.values,
+				];
+				// Used to reset the value of emailType incase websiteSettings at first is empty and executed the else clause
+				this.form.controls.emailType.reset();
+				this.emailType = { ...this.emailType };
+			} else {
+				// Incase mfa through email is enabled reset password is the only option so we need to select it by default.
+				this.emailType.answer = ['resetPassword'];
+			}
+		});
 	}
 
 	// on submit forget password form will send the data to forget password page

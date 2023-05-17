@@ -48,7 +48,7 @@ export class ProfessionalInformationModalComponent implements OnInit {
 							);
 							this.modal.close(true);
 						},
-						() => (this.loading = true),
+						() => (this.loading = false),
 					);
 			}
 		}

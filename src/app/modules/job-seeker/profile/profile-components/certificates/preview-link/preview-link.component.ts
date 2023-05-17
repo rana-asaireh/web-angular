@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-preview-link',
@@ -13,11 +14,16 @@ export class PreviewLinkComponent implements OnInit {
 		name: '',
 		link: '',
 	};
-	constructor() {}
+	constructor(private router: Router, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {}
 
 	getCertificate(): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.fileName)));
+		viewFile(
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.fileName)),
+			this.fileName,
+			this.route,
+			this.router,
+		);
 	}
 }
