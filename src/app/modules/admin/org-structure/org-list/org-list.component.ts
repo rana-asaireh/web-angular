@@ -97,7 +97,7 @@ export class OrgListComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.body = this.translateService.instant(
-			!orgItem.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+			!orgItem.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',
 			{
 				value: orgItem.name,
 			},

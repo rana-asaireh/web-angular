@@ -18,7 +18,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile, viewCv } from '@shared/utilities/download-file';
+import { downloadFile, viewFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../services/download-profile.service';
@@ -626,7 +626,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			});
 			return;
 		} else {
-			viewCv(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileUrl, fileKey, this.route, this.router);
 		}
 	}
 

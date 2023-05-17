@@ -5,7 +5,7 @@
 	class="ng-select-container"
 >
 	<div class="ng-value-container">
-		<div class="ng-placeholder">{{ placeholder }}</div>
+		<div class="ng-placeholder">{{ placeholder | translate }}</div>
 
 		<ng-container *ngIf="(!multiLabelTemplate || !multiple) && selectedItems.length > 0">
 			<div
@@ -68,7 +68,7 @@
 		<ng-template [ngTemplateOutlet]="loadingSpinnerTemplate || defaultLoadingSpinnerTemplate"> </ng-template>
 	</ng-container>
 
-	<span class="ng-clear-wrapper" *ngIf="canShowClear(selectedItems)" title="{{ clearAllText }}">
+	<span class="ng-clear-wrapper" *ngIf="canShowClear(selectedItems)" title="{{ clearAllText | translate }}">
 		<span class="ng-clear" aria-hidden="true">×</span>
 	</span>
 	<span class="ng-arrow-wrapper">
@@ -137,7 +137,7 @@
 		>
 			<ng-template #defaultTagTemplate>
 				<span
-					><span class="ng-tag-label">{{ addTagText }}</span
+					><span class="ng-tag-label">{{ addTagText | translate }}</span
 					>"{{ searchTerm }}"</span
 				>
 			</ng-template>
@@ -152,7 +152,7 @@
 
 	<ng-container *ngIf="showNoItemsFound()">
 		<ng-template #defaultNotFoundTemplate>
-			<div class="ng-option ng-option-disabled">{{ notFoundText }}</div>
+			<div class="ng-option ng-option-disabled">{{ notFoundText | translate }}</div>
 		</ng-template>
 
 		<ng-template
@@ -164,7 +164,7 @@
 
 	<ng-container *ngIf="showTypeToSearch()">
 		<ng-template #defaultTypeToSearchTemplate>
-			<div class="ng-option ng-option-disabled">{{ typeToSearchText }}</div>
+			<div class="ng-option ng-option-disabled">{{ typeToSearchText | translate }}</div>
 		</ng-template>
 
 		<ng-template [ngTemplateOutlet]="typeToSearchTemplate || defaultTypeToSearchTemplate"> </ng-template>
@@ -172,7 +172,7 @@
 
 	<ng-container *ngIf="loading && itemsList.filteredItems.length === 0">
 		<ng-template #defaultLoadingTextTemplate>
-			<div class="ng-option ng-option-disabled">{{ loadingText }}</div>
+			<div class="ng-option ng-option-disabled">{{ loadingText | translate }}</div>
 		</ng-template>
 
 		<ng-template

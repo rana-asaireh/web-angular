@@ -22,6 +22,8 @@
         "email_unique_validation": "Email should be unique",
         "minimum_value_should_be": "Minimum value should be ",
         "maximum_value_should_be": "Maximum value should be ",
+        "minimum_value_should_less_than": "Minimum value should be less than",
+        "maximum_value_should_more_than": "Maximum value should be more than",
         "password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
         "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",

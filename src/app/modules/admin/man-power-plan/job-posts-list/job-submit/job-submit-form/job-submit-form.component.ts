@@ -1217,6 +1217,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.websiteSettings = websiteSettings;
 			this.isDisabled =
 				this.currentUserService.isHiringManager() &&
+				!this.currentUserService.isRecruiter() &&
 				!this.currentUserService.isSuperAdmin() &&
 				!this.websiteSettings?.edit_job_on_request &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&

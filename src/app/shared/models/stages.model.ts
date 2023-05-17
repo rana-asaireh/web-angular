@@ -101,6 +101,7 @@ export interface CheckListItem {
 	incharge_officers?: User[];
 	officer_approvers?: User[];
 	hospital?: string;
+	document_upload?: { checked: boolean; file_key: string };
 }
 
 export interface ActionCategory {
