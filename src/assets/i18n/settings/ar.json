@@ -1142,6 +1142,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
             "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
