@@ -194,7 +194,7 @@ export class SalaryRangeComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				this.salaryRangeService.delete(salaryRange?._id).subscribe(() => {
-					this.toastService.show('Deleted Successfully', {
+					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
