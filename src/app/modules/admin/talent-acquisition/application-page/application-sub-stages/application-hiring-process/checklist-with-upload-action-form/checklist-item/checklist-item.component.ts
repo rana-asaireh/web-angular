@@ -479,20 +479,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isCurrentUserCanConfirm(): boolean {
+		let canConfirm = false;
 		if (this.currentUserService.isSuperAdmin()) {
-			return true;
+			canConfirm = true;
 		}
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
-		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
-		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
-			return this.isOfficerAndCanApprove;
-		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
+			canConfirm = this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
 		}
-
-		return false;
+		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
+			canConfirm = this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
+		}
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
+			canConfirm = this.isOfficerAndCanApprove;
+		}
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
+			canConfirm = this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+		}
+		return canConfirm;
 	}
 
 	canViewDynamicDocument(): boolean {

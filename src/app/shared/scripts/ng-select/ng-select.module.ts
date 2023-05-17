@@ -18,6 +18,7 @@ import {
 	NgTypeToSearchTemplateDirective,
 } from './ng-templates.directive';
 import { DefaultSelectionModelFactory } from './selection-model';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
 	declarations: [
@@ -37,7 +38,7 @@ import { DefaultSelectionModelFactory } from './selection-model';
 		NgLoadingSpinnerTemplateDirective,
 		NgItemLabelDirective,
 	],
-	imports: [CommonModule],
+	imports: [CommonModule, TranslateModule],
 	exports: [
 		NgSelectComponent,
 		NgOptionComponent,
