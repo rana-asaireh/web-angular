@@ -18,6 +18,7 @@ import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
 import { WILD_REGEX } from '@shared/constants/general';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
@@ -34,11 +35,13 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	@ViewChild('inputElement') private inputElement: ElementRef | undefined;
 	minErrorMsg = false;
 	maxErrorMsg = false;
+	minErrorMsgText = '';
+	maxErrorMsgText = '';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor(private differs: KeyValueDiffers) {
+	constructor(private differs: KeyValueDiffers, private translate: TranslateService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -60,6 +63,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		) {
 			this.form.controls[this.input.key].setErrors({ minError: true });
 			this.minErrorMsg = true;
+			this.minErrorMsgText = this.translate.instant('validation.minimum_value_should_be_or_more', {
+				value: this.input?.validation?.min,
+			});
 		}
 	}
 
@@ -71,6 +77,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		) {
 			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
+			this.maxErrorMsgText = this.translate.instant('validation.maximum_value_should_be_or_less', {
+				value: this.input?.validation?.max,
+			});
 		}
 	}
 
