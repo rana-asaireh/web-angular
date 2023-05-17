@@ -1172,6 +1172,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "document_file_upload" : "Document file upload",
         "officer" : "Officer",
         "optional": "Optional",
         "initial_candidate_signature" : "Initial Candidate Signiture",

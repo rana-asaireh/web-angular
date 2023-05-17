@@ -394,10 +394,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			} else {
 				if (firstUploader === IN_CHARGE.OFFICER) {
 					// make sure that current user is the same user that can do upload
-					const officerInChargeTurn =
+					return (
 						this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
-						false;
-					return officerInChargeTurn;
+						false
+					);
 				}
 				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge() === firstUploader;
 			}
@@ -610,6 +610,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		return false;
+	}
+
+	viewDefaultDocument(): void {
+		if (this.itemValue?.fixed_document) {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.itemValue?.fixed_document)),
+			);
+		}
 	}
 
 	viewFile(): void {
