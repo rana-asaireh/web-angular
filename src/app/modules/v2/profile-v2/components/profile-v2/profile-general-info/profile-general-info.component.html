@@ -4,8 +4,8 @@
 			class="w-100 position-absolute h-100 p-4 text-white d-flex flex-column justify-content-end profile-pic-overlay"
 		>
 			<p class="fs-20 mb-2 font-weight-bold">{{ profile?.full_name }}</p>
-			<p class="mb-2">{{ currentWorkExperience?.job }}</p>
-			<p class="m-0">{{ 'job_seeker.reference' | translate }} {{ profile?.job_seeker_sequential_id }}</p>
+			<p class="mb-2 fs-20">{{ currentWorkExperience?.job }}</p>
+			<p class="m-0 fs-20">{{ 'job_seeker.reference' | translate }} {{ profile?.job_seeker_sequential_id }}</p>
 		</div>
 		<img
 			*ngIf="!profileImageError && profileImage"
@@ -58,7 +58,7 @@
 	</div>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">
 		<ng-template #itemTemplate>
-			<h5>{{ 'job_seeker.contact_information' | translate }}</h5>
+			<h5 class="fs-18">{{ 'job_seeker.contact_information' | translate }}</h5>
 			<p class="d-flex mb-2">
 				<i class="ri-mail-line mr-2 text-primary text-wrap"></i>
 				<span *ngIf="profile?.email; else empty" class="text-color text-wrap">{{ profile?.email }}</span>
@@ -73,13 +73,13 @@
 	</hyr-primary-card-wrapper>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">
 		<ng-template #itemTemplate>
-			<h5 class="mb-3">{{ 'job_seeker.other_information' | translate }}</h5>
+			<h5 class="mb-3 fs-18">{{ 'job_seeker.other_information' | translate }}</h5>
 			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.registration_date' | translate }}</p>
-			<p class="text-color text-wraps" *ngIf="profile?.created_at">
+			<p class="text-color text-wraps fs-14" *ngIf="profile?.created_at">
 				{{ profile?.created_at | localizedDate: 'd MMM, y' }}
 			</p>
-			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.last_seen' | translate }}</p>
-			<p class="text-color text-wrap" *ngIf="profile?.last_login_date">
+			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.last_seen_key' | translate }}</p>
+			<p class="text-color text-wrap fs-14" *ngIf="profile?.last_login_date">
 				{{ profile?.last_login_date | localizedDate: 'd MMM, y' }}
 			</p>
 			<hyr-user-tag [profile]="profile"></hyr-user-tag>

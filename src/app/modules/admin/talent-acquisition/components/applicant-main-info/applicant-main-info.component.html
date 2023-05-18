@@ -39,7 +39,7 @@
 			{{ jobSeekerData.created_at | localizedDate: 'd MMM, y' }}
 		</span>
 		<span *ngIf="jobSeekerData.last_login_date" class="fs-14">
-			{{ 'job_seeker.last_seen' | translate }}:
+			{{ 'job_seeker.last_seen_key' | translate }}:
 			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}
 		</span>
 		<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">
