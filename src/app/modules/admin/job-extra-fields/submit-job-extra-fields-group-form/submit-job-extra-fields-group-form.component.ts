@@ -152,6 +152,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 						hideTopLabel: false,
 					};
 				}
+				if (modalData.value.type === INPUT_BUILDER_TYPES.FREE_TEXT) {
+					modalData.value.config = {
+						...modalData.value.config,
+						disableResize: true,
+					};
+				}
 				if (modalData.action === this.INPUT_ACTION.UPDATE && index >= 0) {
 					// add the new changes for the selected dynamic input
 					this.extraFieldsList[index] = modalData.value;
