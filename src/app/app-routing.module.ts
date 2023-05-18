@@ -259,6 +259,8 @@ const routes: Routes = [
 		AdminRoutingModule,
 		RouterModule.forRoot(routes, {
 			initialNavigation: 'enabled',
+			scrollPositionRestoration: 'enabled',
+			scrollOffset: [0, 0],
 		}),
 	],
 	exports: [RouterModule],
