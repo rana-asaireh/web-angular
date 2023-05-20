@@ -45,7 +45,7 @@ export class ForgetPasswordComponent implements OnInit {
 		if (type === EXTERNAL_PAGES_CONSTANTS.PASSWORD) {
 			this.forgetWhat = EXTERNAL_PAGES_CONSTANTS.PASSWORD;
 		} else {
-			this.forgetWhat = EXTERNAL_PAGES_CONSTANTS.MULTIFACTOR;
+			this.forgetWhat = EXTERNAL_PAGES_CONSTANTS.MULTI_FACTOR;
 		}
 	}
 
