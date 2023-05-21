@@ -207,7 +207,7 @@ export class ReminderFormModalComponent implements OnInit {
 			this.remindersService
 				.updateReminder({
 					id: this.reminderId,
-					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action, // this.actionsList?.[0]._id represents the first action in the options, it's always selected when using action category like interview page, the backend ignores the action but has a validator that requires it.
+					action: this.formGroup.value.action || this.selectedAction?._id, // this.actionsList?.[0]._id represents the first action in the options, it's always selected when using action category like interview page, the backend ignores the action but has a validator that requires it.
 					limit: this.formGroup.value.limit,
 					enabled: this.formGroup.value.enabled,
 					frequency: {
@@ -235,7 +235,7 @@ export class ReminderFormModalComponent implements OnInit {
 		} else {
 			this.remindersService
 				.addNewReminder({
-					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action,
+					action: this.formGroup.value.action || this.selectedAction?._id,
 					limit: this.formGroup.value.limit,
 					enabled: this.formGroup.value.enabled,
 					frequency: {
@@ -277,5 +277,9 @@ export class ReminderFormModalComponent implements OnInit {
 				};
 			}),
 		};
+
+		if (this.reminderCategory) {
+			this.setSelectedAction(this.actionsList?.[1]._id);
+		}
 	}
 }
