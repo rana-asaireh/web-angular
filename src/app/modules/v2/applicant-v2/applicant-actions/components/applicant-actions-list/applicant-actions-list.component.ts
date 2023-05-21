@@ -172,7 +172,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
 				icon: 'ri-price-tag-3-fill',
-				label: 'talent_acquisition.add_tags',
+				label: 'talent_acquisition.add_tags_key',
 				modal: this.addTagModal,
 				actionName: 'addTag',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
