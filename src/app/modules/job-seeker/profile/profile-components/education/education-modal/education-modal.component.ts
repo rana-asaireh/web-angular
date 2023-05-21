@@ -54,15 +54,6 @@ export class EducationModalComponent implements OnInit {
 			this.loading = true;
 			this.formGroup.value.education_information.forEach((item: any) => {
 				item.currently_studying = !!item.currently_studying;
-				if (item?.university_or_school?.length) {
-					item.university_or_school =
-						item.university_or_school[0]?.id ||
-						item.university_or_school[0]?.name ||
-						item.university_or_school[0];
-				} else {
-					item.university_or_school = null;
-					item.field_of_study = null;
-				}
 				Object.keys(item).forEach((key: string) => {
 					if (item?.[key]?.year) {
 						item[key].year = yearMonthDay(item[key].year);
