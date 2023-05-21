@@ -36,8 +36,12 @@
 		</span>
 	</div>
 
-	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1">{{ minErrorMsgText }}</label>
-	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">{{ maxErrorMsgText }}</label>
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
+		>{{ 'validation.minimum_value_should_be_or_more' | translate: { value: this.input?.validation?.min } }}
+	</label>
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">{{
+		'validation.maximum_value_should_be_or_less' | translate: { value: this.input?.validation?.max }
+	}}</label>
 </div>
 
 <!--For nested form groups-->
