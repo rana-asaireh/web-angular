@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap justify-content-start align-items-center auth-page-wrapper">
-	<div class="col-md-8 p-2">
+	<div class="col-md-8 p-2 text-left">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
 				<i class="ri-checkbox-circle-line mb-3 text-success"></i>
@@ -20,13 +20,13 @@
 <ng-template #emailTemplate>
 	<h1 class="font-weight-bolder fs-48">
 		{{ 'login.check_your_email' | translate }}
-		<span class="text-primary"> {{ successMsg | translate }}. </span>
+		<span class="text-primary"> {{ 'login.' + successMsg | translate }}. </span>
 	</h1>
 	<span class="fs-18 mt-3"
 		>{{ 'login.sent_email' | translate }}
 		<span class="text-primary">{{ email }}</span>
 		{{ 'login.instructions' | translate }}
-		{{ successNote | translate }}.
+		{{ 'login.' + successNote | translate }}.
 	</span>
 </ng-template>
 

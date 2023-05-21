@@ -46,6 +46,8 @@
         "the_code_will_be_expired_in":"ستنتهي صلاحية الرمز في",
         "didnt_receive_the_code":"لم تتلقى الرمز؟",
         "resend_code":"اعد ارسال الرمز",
-        "code_expired":"انتهت صلاحية الرمز"
+        "code_expired":"انتهت صلاحية الرمز",
+        "multi_factor_code":"رمز المصادقة المتعددة"
+
     }
 }

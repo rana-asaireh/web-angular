@@ -166,7 +166,7 @@ export enum JOB_OFFER_LINK_TYPES {
 
 export enum EXTERNAL_PAGES_CONSTANTS {
 	PASSWORD = 'password',
-	MULTIFACTOR = 'multi-factor code',
+	MULTI_FACTOR = 'multi_factor_code',
 }
 
 export const SVG_PATH = {

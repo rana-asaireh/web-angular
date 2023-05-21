@@ -50,7 +50,6 @@ export class ResetPasswordComponent implements OnInit {
 	submitResetPassword = (passwordData: any) => {
 		this.isLoading = true;
 		this.isPasswordUpdated = false;
-		this.errorMsg = '';
 
 		this.authService
 			.resetPassword({
@@ -64,16 +63,14 @@ export class ResetPasswordComponent implements OnInit {
 					this.isPasswordUpdated = true;
 					this.isLoading = false;
 				},
-				error => {
+				_ => {
 					this.isLoading = false;
-					this.errorMsg = error?.error?.message;
 				},
 			);
 	};
 
 	// on submit reset password form will send the data to reset password page
 	onSubmit = () => {
-		this.errorMsg = '';
 		this.isLoading = true;
 		this.formData = this.form.value;
 		this.submitResetPassword(this.formData);
