@@ -119,7 +119,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		// 			value: data.job_post,
 		// 		});
 		// 	});
-		if (this.input?.config?.can_accept_custom_values) {
+		if (this.input?.config?.can_accept_custom_values && !this.input?.config?.dontCreateStatus) {
 			return new Promise(resolve => {
 				this.skillService.createStatus(name, USER_TYPES.JOB_SEEKER, 0).subscribe(data => {
 					this.input.options?.unshift({
