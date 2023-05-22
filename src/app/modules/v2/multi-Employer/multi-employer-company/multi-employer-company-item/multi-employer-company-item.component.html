@@ -1,50 +1,43 @@
 <div class="mb-2 bg-white p-3 rounded-lg">
 	<div class="d-flex justify-content-between border-bottom pb-3 mb-3 no-gutters">
 		<div class="col-6 border-right">
-			<div>
-				<div class="font-weight-bold text-dark">
-					{{ 'multi_employer.copmany_name_details' | translate }}
-				</div>
-				<div>{{ employerData?.full_name }}. {{ city }}, {{ country }}</div>
+			<div class="font-weight-bold text-dark">
+				{{ 'multi_employer.company_name_details' | translate }}
 			</div>
+			<div>{{ employerData?.full_name }}. {{ city }}, {{ country }}</div>
+
 			<div class="my-1">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.created_on' | translate }}</div>
 				<div *ngIf="employerData?.employer_info?.employer_company?.establishment_date">
 					{{ employerData?.employer_info?.employer_company?.establishment_date | localizedDate: 'd MMMM, y' }}
 				</div>
 			</div>
-			<div>
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.contact_person' | translate }}</div>
-				<div>{{ employerData?.full_name }}</div>
-				<div>{{ employerData?.email }}</div>
-				<div>{{ employerData?.phone_number }}</div>
+			<div class="d-flex flex-column">
+				<span class="font-weight-bold text-dark">{{ 'multi_employer.contact_person' | translate }}</span>
+				<span>{{ employerData?.full_name }}</span>
+				<span>{{ employerData?.email }}</span>
+				<span>{{ employerData?.phone_number }}</span>
 			</div>
 		</div>
 		<div class="col-6 px-3">
-			<div>
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.employer_status' | translate }}</div>
-				<div [ngClass]="[employerData?.employer_info?.activated ? 'text-success' : 'text-danger']">
-					{{
-						(employerData?.employer_info?.activated ? 'multi_employer.active' : 'multi_employer.inactive')
-							| translate
-					}}
-				</div>
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.employer_status' | translate }}</div>
+			<div [ngClass]="[employerData?.employer_info?.activated ? 'text-success' : 'text-danger']">
+				{{
+					(employerData?.employer_info?.activated ? 'multi_employer.active' : 'multi_employer.inactive')
+						| translate
+				}}
 			</div>
 
-			<div>
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.publish_status' | translate }}</div>
-				<div
-					[ngClass]="[
-						employerData?.employer_info?.publish_job_without_approval ? 'text-success' : 'text-danger'
-					]"
-				>
-					{{
-						(employerData?.employer_info?.publish_job_without_approval
-							? 'multi_employer.active'
-							: 'multi_employer.inactive'
-						) | translate
-					}}
-				</div>
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.publish_status' | translate }}</div>
+			<div
+				[ngClass]="[employerData?.employer_info?.publish_job_without_approval ? 'text-success' : 'text-danger']"
+			>
+				{{
+					(employerData?.employer_info?.publish_job_without_approval
+						? 'multi_employer.active'
+						: 'multi_employer.inactive'
+					) | translate
+				}}
 			</div>
 
 			<div class="my-2">
@@ -63,16 +56,14 @@
 				</div>
 			</div>
 
-			<div>
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.tag_status' | translate }}</div>
-				<div [ngClass]="[employerData?.employer_info?.ability_to_create_tags ? 'text-success' : 'text-danger']">
-					{{
-						(employerData?.employer_info?.ability_to_create_tags
-							? 'multi_employer.active'
-							: 'multi_employer.inactive'
-						) | translate
-					}}
-				</div>
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.tag_status' | translate }}</div>
+			<div [ngClass]="[employerData?.employer_info?.ability_to_create_tags ? 'text-success' : 'text-danger']">
+				{{
+					(employerData?.employer_info?.ability_to_create_tags
+						? 'multi_employer.active'
+						: 'multi_employer.inactive'
+					) | translate
+				}}
 			</div>
 		</div>
 	</div>

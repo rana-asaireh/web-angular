@@ -3,7 +3,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { employerRegistrationFromStepsScheme } from './employerRegistrationFromScheme';
+import { employerRegistrationFromStepsSchema } from './employerRegistrationFromSchema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
@@ -30,7 +30,7 @@ export class EmployerSignupComponent implements OnInit {
 		next: 'next',
 		back: 'back',
 	};
-	employerRegistrationFromStepsScheme = employerRegistrationFromStepsScheme;
+	employerRegistrationFromStepsSchema = employerRegistrationFromStepsSchema;
 	filledData = {};
 	isSuccessfullyRegistered = false;
 
@@ -41,8 +41,8 @@ export class EmployerSignupComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.registrationFormStep = this.employerRegistrationFromStepsScheme[0];
-		this.formSections = this.employerRegistrationFromStepsScheme[0].sections;
+		this.registrationFormStep = this.employerRegistrationFromStepsSchema[0];
+		this.formSections = this.employerRegistrationFromStepsSchema[0].sections;
 		this.getWebsiteSettings();
 	}
 
@@ -62,8 +62,8 @@ export class EmployerSignupComponent implements OnInit {
 			return;
 		}
 		this.activeStepNumber = this.activeStepNumber - 1;
-		this.registrationFormStep = employerRegistrationFromStepsScheme[this.activeStepNumber];
-		this.formSections = employerRegistrationFromStepsScheme[this.activeStepNumber].sections;
+		this.registrationFormStep = employerRegistrationFromStepsSchema[this.activeStepNumber];
+		this.formSections = employerRegistrationFromStepsSchema[this.activeStepNumber].sections;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 	}
 
@@ -92,8 +92,8 @@ export class EmployerSignupComponent implements OnInit {
 					}
 					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 					this.activeStepNumber = this.activeStepNumber + 1;
-					this.registrationFormStep = employerRegistrationFromStepsScheme[this.activeStepNumber];
-					this.formSections = this.employerRegistrationFromStepsScheme[this.activeStepNumber].sections;
+					this.registrationFormStep = employerRegistrationFromStepsSchema[this.activeStepNumber];
+					this.formSections = this.employerRegistrationFromStepsSchema[this.activeStepNumber].sections;
 					this.isSubmitDisabled = false;
 				},
 				() => {

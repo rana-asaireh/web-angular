@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MultiEmployerService } from '../service/multi-employer..service';
+import { MultiEmployerService } from '../service/multi-employer.service';
 import { EmployerList } from '@shared/models/employer.model';
-import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -19,7 +18,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class MultiEmployerCompanyComponent implements OnInit {
 	employerList: EmployerList | undefined;
-	EMPLOYER_ACTIONS = EMPLOYER_ACTIONS;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	employerCompanySchema = employerCompanySchema;

@@ -26,9 +26,14 @@ export class TagsModalComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
 	tags: InputBase<string> | undefined;
+	isEmployer: boolean | undefined;
+	employerAbilityToCreateTags: boolean | undefined;
 
 	ngOnInit(): void {
 		this.initTagsInput();
+		this.isEmployer = this.currentUserService.isEmployer();
+		this.employerAbilityToCreateTags =
+			this.isEmployer && this.currentUserService.getUserData().user.employer_info?.ability_to_create_tags;
 	}
 
 	initTagsInput(): void {

@@ -3,8 +3,14 @@
 		<div>
 			<div class="d-flex align-items-center">
 				<div>{{ '#' + jobPostItem.job_post_number }}</div>
-				<div class="cursor-pointer fs-14 mx-2 text-dark" (click)="viewJobDetails()">
-					{{ 'multi_employer.view_details' | translate }}
+				<div class="mx-2">
+					<hyr-button
+						type="button"
+						classes="btn-primary btn-sm"
+						label="multi_employer.view_details"
+						(clicked)="viewJobDetails()"
+					>
+					</hyr-button>
 				</div>
 			</div>
 			<div class="font-weight-bold text-dark">
@@ -98,29 +104,29 @@
 			<div
 				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 			>
-				<div class="font-weight-bold text-headings f-16">{{ stats.reviewed }}</div>
+				<div class="font-weight-bold text-headings f-16">{{ stats?.reviewed }}</div>
 				<div class="fs-14 text-body">
 					{{ 'multi_employer.number_reviewed' | translate }}
 				</div>
 			</div>
 		</div>
 
-		<div class="p-1" *ngIf="stats.interview">
+		<div class="p-1" *ngIf="stats?.interview">
 			<div
 				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 			>
-				<div class="font-weight-bold text-headings f-16">{{ stats.interview }}</div>
+				<div class="font-weight-bold text-headings f-16">{{ stats?.interview }}</div>
 				<div class="fs-14 text-body">
 					{{ 'multi_employer.number_interviewed' | translate }}
 				</div>
 			</div>
 		</div>
 
-		<div class="p-1" *ngIf="stats.selectd">
+		<div class="p-1" *ngIf="stats?.selectd">
 			<div
 				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 			>
-				<div class="font-weight-bold text-headings f-16">{{ stats.selectd }}</div>
+				<div class="font-weight-bold text-headings f-16">{{ stats?.selectd }}</div>
 				<div class="fs-14 text-body">
 					{{ 'multi_employer.number_selected' | translate }}
 				</div>
@@ -131,7 +137,7 @@
 			<div
 				class="stats-card primary-border mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
 			>
-				<div class="font-weight-bold text-headings f-16">{{ stats.successful }}</div>
+				<div class="font-weight-bold text-headings f-16">{{ stats?.successful }}</div>
 				<div class="fs-14 text-body">
 					{{ 'multi_employer.number_hired' | translate }}
 				</div>

@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { employerRegistrationFromStepsScheme } from '../../auth/employer-signup/employerRegistrationFromScheme';
+import { employerRegistrationFromStepsSchema } from '../../auth/employer-signup/employerRegistrationFromSchema';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { User } from '@shared/models/user.model';
-import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer..service';
+import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Profile } from '@shared/models/profile.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -16,7 +16,7 @@ import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
 	templateUrl: './update-profile.component.html',
 	styleUrls: ['./update-profile.component.scss'],
 })
-export class UpdateProfileComponent implements OnInit {
+export class UpdateEmployerProfileComponent implements OnInit {
 	inputs: { [key in string]: DynamicInput } = {};
 	formGroup: FormGroup = new FormGroup({});
 	userData!: User;
@@ -38,21 +38,8 @@ export class UpdateProfileComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formateInputs();
-		this.userData = this.currentUserService.getUserData()?.user;
-		this.profileData = {
-			...this.userData?.employer_info,
-			...this.userData?.employer_info?.employer_company,
-			...this.userData,
-			company_size: this.userData?.employer_info?.employer_company.size,
-			company_sector: this.userData?.employer_info?.employer_company.sector,
-			company_type: this.userData?.employer_info?.employer_company.type,
-			company_city: this.userData?.employer_info?.employer_company.city,
-			company_country: this.userData?.employer_info?.employer_company.country,
-			company_classification: this.userData?.employer_info?.employer_company.classification,
-			company_name: this.userData?.employer_info?.employer_company.name,
-			company_email: this.userData?.employer_info?.employer_company.email,
-		};
+		this.formatInputs();
+		this.fillFormData();
 	}
 
 	get sectionsFormArray(): FormArray {
@@ -65,8 +52,26 @@ export class UpdateProfileComponent implements OnInit {
 		});
 	}
 
-	formateInputs(): void {
-		employerRegistrationFromStepsScheme.forEach((step: RegistrationFormStep | any) => {
+	fillFormData(): void {
+		this.userData = this.currentUserService.getUserData()?.user;
+		const employerCompany = this.userData?.employer_info?.employer_company;
+		this.profileData = {
+			...this.userData?.employer_info,
+			...employerCompany,
+			...this.userData,
+			company_size: employerCompany?.size,
+			company_sector: employerCompany?.sector,
+			company_type: employerCompany?.type,
+			company_city: employerCompany?.city,
+			company_country: employerCompany?.country,
+			company_classification: employerCompany?.classification,
+			company_name: employerCompany?.name,
+			company_email: employerCompany?.email,
+		};
+	}
+
+	formatInputs(): void {
+		employerRegistrationFromStepsSchema.forEach((step: RegistrationFormStep | any) => {
 			step.sections.forEach((section: RegistrationFormSection) => {
 				section.fields.forEach((field: DynamicInput) => {
 					if (['password', 'password_confirmation'].includes(field.key)) {

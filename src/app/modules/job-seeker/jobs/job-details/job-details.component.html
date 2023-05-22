@@ -63,23 +63,23 @@
 				class="d-flex mb-3"
 				*ngIf="
 					jobDetails?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING &&
-					daysToclose > 0
+					daysToClose > 0
 				"
 			>
+				<div class="mx-2">
+					<hyr-button
+						type="button"
+						classes="btn-outline-success btn-sm"
+						label="talent_acquisition.approve"
+						(clicked)="approveJob()"
+						[disabled]="isLoading"
+					>
+					</hyr-button>
+				</div>
 				<hyr-button
 					type="button"
-					classes="btn-outline-success btn-sm"
-					label="talent_acquisition.approve"
-					class="fit-height-content"
-					(clicked)="approveJob()"
-					[disabled]="isLoading"
-				>
-				</hyr-button>
-				<hyr-button
-					type="button"
-					classes="btn-outline-danger btn-sm mx-2"
+					classes="btn-outline-danger btn-sm "
 					label="talent_acquisition.reject"
-					class="fit-height-content"
 					(clicked)="openRejectModal()"
 					[disabled]="isLoading"
 				>

@@ -91,12 +91,11 @@ export class MultiEmployerService {
 			);
 	}
 
-	clacdaysToClose({ expiryDate }: { expiryDate: string }): number {
+	clacDaysToClose({ expiryDate }: { expiryDate: string }): number {
 		const now = new Date();
 		if (new Date(expiryDate) > now) {
 			return getDifferenceInDays(now, new Date(expiryDate));
-		} else {
-			return -1;
 		}
+		return -1;
 	}
 }

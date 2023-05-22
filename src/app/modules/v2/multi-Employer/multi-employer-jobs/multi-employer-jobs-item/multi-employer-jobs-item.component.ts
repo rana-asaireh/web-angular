@@ -5,7 +5,7 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { JOB_STATUS } from '@shared/constants/jobs';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer..service';
+import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 @Component({
 	selector: 'hyr-multi-employer-jobs-item',
 	templateUrl: './multi-employer-jobs-item.component.html',
@@ -15,7 +15,7 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 	@Input() jobPostItem: JobPostGETModel | undefined;
 	@Input() currentUserLanguage = '';
 	@Output() takeAction = new EventEmitter<any>();
-	stats: { [key in string]: number } = {};
+	stats: { [key in string]: number } | undefined = {};
 	daysToclose = 0;
 	JOB_STATUS = JOB_STATUS;
 	EMPLOYER_JOBS_ACTIONS = EMPLOYER_JOBS_ACTIONS;
@@ -27,22 +27,20 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.init();
+		this.getStatsAndDaysToClose();
 	}
 
-	init(): void {
-		if (this.jobPostItem) {
-			this.daysToclose = this.multiEmployerService.clacdaysToClose({
-				expiryDate: this.jobPostItem?.extra_details?.expiry_date,
-			});
+	getStatsAndDaysToClose(): void {
+		this.daysToclose = this.multiEmployerService.clacDaysToClose({
+			expiryDate: this.jobPostItem?.extra_details?.expiry_date || '',
+		});
 
-			this.stats = this.jobPostItem.stages_clone?.reduce((accStats, item) => {
-				return {
-					...accStats,
-					[item.name.toLowerCase()]: item.applications_count.toString(),
-				};
-			}, {});
-		}
+		this.stats = this.jobPostItem?.stages_clone?.reduce((accStats, item) => {
+			return {
+				...accStats,
+				[item.name.toLowerCase()]: item.applications_count.toString(),
+			};
+		}, {});
 	}
 
 	viewJobDetails(): void {

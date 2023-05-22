@@ -714,7 +714,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	HideCommentSectionInEvaluationForm: DynamicInput = {
+	hideCommentSectionInEvaluationForm: DynamicInput = {
 		key: 'hide_comment_section_in_evaluation_form',
 		label: 'technical_settings.hide_comment_section_in_evaluation_form',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -878,7 +878,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	isEnableMultiEmployer: DynamicInput | undefined;
+	isMultiEmployerEnable: DynamicInput | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -1003,7 +1003,7 @@ export class SettingsFormComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
-			this.isEnableMultiEmployer = {
+			this.isMultiEmployerEnable = {
 				key: 'multi_employer_enabled',
 				label: 'technical_settings.multi_employer_enabled',
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -1630,33 +1630,37 @@ export class SettingsFormComponent implements OnInit {
 			);
 		} else {
 			if (!multi_employer_enabled) {
-				const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-				modalReference.componentInstance.header = this.translateService.instant(
-					'technical_settings.enable_multi_employer_confirmation',
-				);
-				modalReference.componentInstance.body = this.translateService.instant(
-					'technical_settings.enable_multi_employer_confirmation_msg',
-				);
-				modalReference.result
-					.then(result => {
-						if (result) {
-							this.formGroup.get('stage_templates_enabled')?.patchValue(false);
-							this.formGroup.get('multi_employer_enabled')?.patchValue(true);
-						}
-						if (this.stageTemplatesEnabled) {
-							this.stageTemplatesEnabled = {
-								...this.stageTemplatesEnabled,
-								config: {
-									...this.stageTemplatesEnabled.config,
-									isReadOnly: result === true,
-								},
-							};
-						}
-					})
-					.catch(() => {});
+				this.openMultiEmployerModal();
 			} else {
 				this.formGroup.get('multi_employer_enabled')?.patchValue(false);
 			}
 		}
+	}
+
+	openMultiEmployerModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translateService.instant(
+			'technical_settings.enable_multi_employer_confirmation',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'technical_settings.enable_multi_employer_confirmation_msg',
+		);
+		modalReference.result
+			.then(result => {
+				if (result) {
+					this.formGroup.get('stage_templates_enabled')?.patchValue(false);
+					this.formGroup.get('multi_employer_enabled')?.patchValue(true);
+				}
+				if (this.stageTemplatesEnabled) {
+					this.stageTemplatesEnabled = {
+						...this.stageTemplatesEnabled,
+						config: {
+							...this.stageTemplatesEnabled.config,
+							isReadOnly: result === true,
+						},
+					};
+				}
+			})
+			.catch(() => {});
 	}
 }

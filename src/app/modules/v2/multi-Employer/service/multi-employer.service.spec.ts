@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MultiEmployerService } from './multi-employer..service';
+import { MultiEmployerService } from './multi-employer.service';
 
 describe('MultiEmployerService', () => {
 	let service: MultiEmployerService;

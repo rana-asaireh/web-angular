@@ -12,7 +12,7 @@ import { ChangeMultiFactorFormComponent } from './change-password/change-multi-f
 import { ChangeSecuritySettingsComponent } from './change-security-settings/change-security-settings.component';
 import { LinkWithMicrosoftComponent } from './integration-settings/link-with-microsoft/link-with-microsoft.component';
 import { IntegrationSettingsComponent } from './integration-settings/integration-settings.component';
-import { UpdateProfileComponent } from './update-profile/update-profile.component';
+import { UpdateEmployerProfileComponent } from './update-employer-profile/update-profile.component';
 
 @NgModule({
 	declarations: [
@@ -24,7 +24,7 @@ import { UpdateProfileComponent } from './update-profile/update-profile.componen
 		ChangeSecuritySettingsComponent,
 		LinkWithMicrosoftComponent,
 		IntegrationSettingsComponent,
-		UpdateProfileComponent,
+		UpdateEmployerProfileComponent,
 	],
 	imports: [CommonModule, SettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 })

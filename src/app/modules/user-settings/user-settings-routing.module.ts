@@ -6,7 +6,7 @@ import { ChangeProfilePictureComponent } from './change-profile-picture/change-p
 import { ChangeSecuritySettingsComponent } from './change-security-settings/change-security-settings.component';
 import { IntegrationSettingsComponent } from './integration-settings/integration-settings.component';
 import { UserSettingsComponent } from './user-settings.component';
-import { UpdateProfileComponent } from './update-profile/update-profile.component';
+import { UpdateEmployerProfileComponent } from './update-employer-profile/update-profile.component';
 import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employer-guard.guard';
 
 const routes: Routes = [
@@ -18,7 +18,11 @@ const routes: Routes = [
 			{ path: 'change-profile-picture', component: ChangeProfilePictureComponent },
 			{ path: 'change-security-settings', component: ChangeSecuritySettingsComponent },
 			{ path: 'integration-settings', canActivate: [IsAdminGuard], component: IntegrationSettingsComponent },
-			{ path: 'update-profile', canActivate: [IsEmployerGuard], component: UpdateProfileComponent },
+			{
+				path: 'update-employer-profile',
+				canActivate: [IsEmployerGuard],
+				component: UpdateEmployerProfileComponent,
+			},
 		],
 	},
 ];

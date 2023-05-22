@@ -24,7 +24,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
-import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer..service';
+import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -64,7 +64,7 @@ export class JobDetailsComponent implements OnInit {
 	encodeURIComponent = encodeURIComponent;
 	currentUserLanguage = '';
 	JOB_STATUS = JOB_STATUS;
-	daysToclose = -1;
+	daysToClose = -1;
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
@@ -167,7 +167,7 @@ export class JobDetailsComponent implements OnInit {
 					this.getMainInfoList();
 				}
 
-				this.daysToclose = this.multiEmployerService.clacdaysToClose({
+				this.daysToClose = this.multiEmployerService.clacDaysToClose({
 					expiryDate: this.jobDetails?.extra_details?.expiry_date,
 				});
 
@@ -376,18 +376,20 @@ export class JobDetailsComponent implements OnInit {
 		return item.translations?.[language]?.[key] || item.name;
 	}
 
-	approveJob(): void {
+	takeJobsAction({ jobId, action, reason }: { jobId: string; action: string; reason?: string }): void {
 		this.isLoading = true;
-		this.multiEmployerService
-			.jobsAction({ jobId: this.jobDetails._id, action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB })
-			.subscribe(
-				() => {
-					this.getJobDetails(this.jobId);
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+		this.multiEmployerService.jobsAction({ jobId, action, ...(reason && { reason }) }).subscribe(
+			() => {
+				this.getJobDetails(this.jobId);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	approveJob(): void {
+		this.takeJobsAction({ jobId: this.jobDetails._id, action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB });
 	}
 
 	openRejectModal(): void {
@@ -408,22 +410,11 @@ export class JobDetailsComponent implements OnInit {
 		modalReference.result.then(
 			(result: { comment: string }) => {
 				if (result) {
-					this.isLoading = true;
-
-					this.multiEmployerService
-						.jobsAction({
-							jobId: this.jobDetails._id,
-							action: EMPLOYER_JOBS_ACTIONS.REJECT_EMPLOYER_JOB,
-							reason: result.comment,
-						})
-						.subscribe(
-							() => {
-								this.getJobDetails(this.jobId);
-							},
-							() => {
-								this.isLoading = false;
-							},
-						);
+					this.takeJobsAction({
+						jobId: this.jobDetails._id,
+						action: EMPLOYER_JOBS_ACTIONS.REJECT_EMPLOYER_JOB,
+						reason: result.comment,
+					});
 				}
 			},
 			() => {},

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MultiEmployerService } from '../service/multi-employer..service';
+import { MultiEmployerService } from '../service/multi-employer.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
