@@ -347,6 +347,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					validation: {
 						...this.inputData?.validations,
+						...(this.inputData?.validations?.minAge && { max: generateDateObject(new Date()) }),
 						required: this.inputData?.validations?.exists,
 					},
 				});
