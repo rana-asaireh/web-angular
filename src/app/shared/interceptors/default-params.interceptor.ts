@@ -15,7 +15,7 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 				return;
 			}
 			params.getAll(key)?.forEach((value: string) => {
-				clonedHttpParams = value.toString().includes('%')
+				clonedHttpParams = value?.toString()?.includes('%')
 					? clonedHttpParams.append(key, encodeURIComponent(encodeURIComponent(value)))
 					: clonedHttpParams.append(key, encodeURIComponent(value));
 			});
