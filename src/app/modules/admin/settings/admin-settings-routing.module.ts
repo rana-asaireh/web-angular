@@ -2,9 +2,9 @@ import { ThemeComponent } from './theme/theme.component';
 import { AccessGuard } from './theme/guards/access.guard';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { IsNotEmployerGuard } from '../guards/is-not-employer.guard';
+import { IsEmployerGuard } from 'src/app/app-guards/is-employer-guard/is-employer-guard.guard';
 
-const routes: Routes = [{ path: 'theme', component: ThemeComponent, canActivate: [AccessGuard, IsNotEmployerGuard] }];
+const routes: Routes = [{ path: 'theme', component: ThemeComponent, canActivate: [AccessGuard, !IsEmployerGuard] }];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
