@@ -43,11 +43,8 @@ export class OffcanvasWrapperComponent implements OnChanges {
 
 	onCanvasScroll($event: { target: EventTarget | null }): void {
 		if ($event?.target) {
-			const notificationPanelDiv = $event.target as HTMLDivElement;
-			if (
-				Math.ceil(notificationPanelDiv.offsetHeight + notificationPanelDiv.scrollTop) >=
-				notificationPanelDiv.scrollHeight
-			) {
+			const offcanvasDiv = $event.target as HTMLDivElement;
+			if (Math.ceil(offcanvasDiv.offsetHeight + offcanvasDiv.scrollTop) >= offcanvasDiv.scrollHeight) {
 				this.offcanvasScrolled.emit();
 			}
 		}

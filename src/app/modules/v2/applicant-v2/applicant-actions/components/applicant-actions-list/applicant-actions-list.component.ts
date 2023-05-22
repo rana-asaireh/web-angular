@@ -138,7 +138,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
 					);
 				},
-				label: 'candidate_search.show_profile',
+				label: 'candidate_search.show_profile_key',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE),
 			},
 			{
@@ -146,6 +146,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 				icon: 'ri-video-fill',
 				modal: this.videoModal,
 				label: 'talent_acquisition.profile_video',
+				size: 'lg',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_PROFILE_VIDEO),
 			},
 			{
@@ -164,7 +165,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
 				icon: 'ri-file-text-line',
-				label: 'talent_acquisition.show_cv',
+				label: 'talent_acquisition.view_cv',
 				actionName: 'showCV',
 				type: 'link',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
@@ -175,6 +176,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 				label: 'talent_acquisition.add_tags_key',
 				modal: this.addTagModal,
 				actionName: 'addTag',
+				size: 'lg',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
 			},
 			{
@@ -183,6 +185,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 				label: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
+				size: 'lg',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
 			},
 			{
@@ -200,6 +203,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 				label: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
+				size: 'lg',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
 			},
 			{
@@ -523,7 +527,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 
 	getAllFolders(page?: number): Observable<any> {
 		const pageToSend = page ? page : 1;
-		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 5 }).pipe(
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 10 }).pipe(
 			map(data => {
 				this.folderList = data;
 				return this.folderList;
