@@ -16,19 +16,12 @@ export class SchemaGeneratorService {
 	textFields = ['grade', 'company', 'job'];
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
-	dropdownFields = [
-		'country',
-		'city',
-		'field_of_study',
-		'university_or_school',
-		'educational_qualification',
-		'grading_system',
-		'sector',
-	];
+	dropdownFields = ['country', 'city', 'field_of_study', 'educational_qualification', 'grading_system', 'sector'];
+	tagMenuFields = ['university_or_school'];
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 	textAreaFields = ['roles_and_responsibilities'];
-	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = ''): InputBase {
+	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = '', config = {}): InputBase {
 		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
@@ -92,6 +85,22 @@ export class SchemaGeneratorService {
 					isSwitch: true,
 					noSpacing: true,
 					classes: 'text-capitalize',
+				},
+			});
+		} else if (this.tagMenuFields.includes(key)) {
+			return new Dropdown({
+				key,
+				label: 'job_seeker.' + fieldLabel,
+				value: '',
+				type: 'dropdown',
+				validation: {
+					required,
+				},
+				config: {
+					isTagMenu: true,
+					canClearAll: false,
+					customTagHint: 'others.press_enter_to_add',
+					...config,
 				},
 			});
 		} else if (this.textAreaFields.includes(key)) {

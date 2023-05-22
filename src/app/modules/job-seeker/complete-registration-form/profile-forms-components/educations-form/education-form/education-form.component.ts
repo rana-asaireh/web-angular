@@ -252,7 +252,12 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				)
 				.subscribe((data: any) => {
-					this.fillDropDownOptions(data.docs, 'universityOrSchool');
+					this.universityOrSchool.options = data?.docs?.map((item: any) => {
+						return {
+							id: item._id,
+							name: item.job_seeker,
+						};
+					});
 				});
 		}
 	}
