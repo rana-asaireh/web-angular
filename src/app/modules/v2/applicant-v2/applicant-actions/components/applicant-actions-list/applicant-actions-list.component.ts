@@ -172,7 +172,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
 				icon: 'ri-price-tag-3-fill',
-				label: 'talent_acquisition.add_tags_key',
+				label: 'talent_acquisition.add_tags_key_new',
 				modal: this.addTagModal,
 				actionName: 'addTag',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
@@ -197,7 +197,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
 				icon: 'ri-folder-2-fill',
-				label: 'talent_acquisition.add_to_folder',
+				label: 'talent_acquisition.add_to_folder_key',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
@@ -255,7 +255,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
 				icon: 'ri-clockwise-2-line',
-				label: 'talent_acquisition.move_to_internal_database',
+				label: 'talent_acquisition.move_to_internal_database_key',
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
@@ -295,7 +295,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 				icon: 'ri-file-copy-line',
 				label: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_a_job'
+					? 'candidate_search.shortlist_against_job'
 					: 'candidate_search.invite_candidate_to_apply',
 				message: settings.can_apply_candidate_to_job
 					? 'supre_to_move_this_candidate_to_applied'

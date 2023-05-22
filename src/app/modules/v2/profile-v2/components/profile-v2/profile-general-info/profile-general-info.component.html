@@ -58,7 +58,7 @@
 	</div>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">
 		<ng-template #itemTemplate>
-			<h5 class="fs-18">{{ 'job_seeker.contact_information' | translate }}</h5>
+			<h5 class="fs-18">{{ 'job_seeker.contact_information_key' | translate }}</h5>
 			<p class="d-flex mb-2">
 				<i class="ri-mail-line mr-2 text-primary text-wrap"></i>
 				<span *ngIf="profile?.email; else empty" class="text-color text-wrap">{{ profile?.email }}</span>
@@ -74,7 +74,7 @@
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">
 		<ng-template #itemTemplate>
 			<h5 class="mb-3 fs-18">{{ 'job_seeker.other_information' | translate }}</h5>
-			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.registration_date' | translate }}</p>
+			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.registration_date_key' | translate }}</p>
 			<p class="text-color text-wraps fs-14" *ngIf="profile?.created_at">
 				{{ profile?.created_at | localizedDate: 'd MMM, y' }}
 			</p>

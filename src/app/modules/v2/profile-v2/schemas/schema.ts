@@ -594,6 +594,7 @@ export const schema: Schema[] = [
 				formatterKey: 'text',
 				schemaConfig: {
 					fullWidth: true,
+					hideSubTitle: true,
 				},
 				validations: {
 					exists: true,

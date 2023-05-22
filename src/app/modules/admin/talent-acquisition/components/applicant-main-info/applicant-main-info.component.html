@@ -35,7 +35,7 @@
 			{{ jobSeekerData?.registration_form?.name }}
 		</span>
 		<span *ngIf="jobSeekerData.created_at" class="fs-14">
-			{{ 'job_seeker.registration_date' | translate }}:
+			{{ 'job_seeker.registration_date_key' | translate }}:
 			{{ jobSeekerData.created_at | localizedDate: 'd MMM, y' }}
 		</span>
 		<span *ngIf="jobSeekerData.last_login_date" class="fs-14">

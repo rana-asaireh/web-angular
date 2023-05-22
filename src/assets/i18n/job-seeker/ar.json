@@ -142,7 +142,7 @@
         "education": "تعليم",
         "profile_grade": "الدرجة: {{grade}} من {{grading_system}}",
         "general_information": "معلومات عامة",
-        "contact_information": "معلومات الاتصال",
+        "contact_information_key": "معلومات الاتصال",
         "registration_date": "تاريخ التسجيل",
         "last_seen_key": "اخر ظهور",
         "reference": "الرقم المرجعي:",
