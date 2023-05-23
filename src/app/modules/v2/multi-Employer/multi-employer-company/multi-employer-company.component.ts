@@ -50,10 +50,14 @@ export class MultiEmployerCompanyComponent implements OnInit {
 
 	getEmployersList(): void {
 		this.isLoading = true;
+		console.log(this.activatedRoute?.snapshot?.queryParams.activity_status === 'active');
 		this.multiEmployerService
 			.getEmployersList({
 				page: this.paginationService.pagination.page,
 				...this.activatedRoute?.snapshot?.queryParams,
+				...(this.activatedRoute?.snapshot?.queryParams.activity_status && {
+					activity_status: this.activatedRoute?.snapshot?.queryParams.activity_status === 'active',
+				}),
 			})
 			.subscribe(data => {
 				this.searchData = data;

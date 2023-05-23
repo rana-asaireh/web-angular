@@ -92,8 +92,19 @@ export const employerCompanySchema: FiltersSchema[] = [
 				key: 'activity_status',
 				label: 'activity_status',
 				placeholder: 'fields_list.activity_status',
-				options: [],
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				options: [
+					{
+						_id: '1',
+						option: 'active',
+						label: 'multi_employer.active',
+					},
+					{
+						_id: '2',
+						option: 'inactive',
+						label: 'multi_employer.inactive',
+					},
+				],
+				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
 		] as DynamicInput[],
