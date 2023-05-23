@@ -4,7 +4,7 @@
 <div class="d-flex flex-wrap">
 	<div
 		[ngClass]="{
-			'col-md-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
+			'col-lg-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
 			'd-contents': field.flat_field,
 			'col-12': (field.children?.length && !field.flat_field) || field?.schemaConfig?.fullWidth,
 			'd-none':
@@ -45,7 +45,7 @@
 					[ngClass]="{
 						'd-none': isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
 					}"
-					class="col-md-6 p-3"
+					class="col-lg-6 p-3"
 					*ngFor="let subField of field.children; let subIndex = index"
 					[formGroup]="
 						subFieldGroup(
@@ -162,7 +162,7 @@
 								<div
 									[ngClass]="{
 										'w-100': field.flat_field,
-										'col-md-6': !field.flat_field,
+										'col-lg-6': !field.flat_field,
 										'mb-3': !field.is_card,
 										'd-none':
 											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
