@@ -536,8 +536,8 @@ export class JobSubmitComponent implements OnInit {
 				resolve({});
 				setTimeout(() => {
 					const routeToRedirect = this.localStorageService.getLocalStorageItem('path');
-					const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 					if (routeToRedirect) {
+						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
 						this.router.navigate([routeToRedirect], {
