@@ -1,25 +1,30 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="moveToFolder()" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
-		<div *ngIf="folderList" class="overflow-auto add-to-folder-container pr-4" (scroll)="onCanvasScroll($event)">
-			<div
-				class="d-flex justify-content-between align-items-center cursor-pointer text-color"
-				[class.bg-body]="selectedFolderId === folder._id"
-				*ngFor="let folder of folderItems; let last = last"
-				[ngClass]="{ 'border-bottom  pb-2 mb-2': !last }"
-				(click)="folderCLicked(folder)"
-			>
-				<div class="d-flex align-items-center">
-					<i
-						[ngClass]="['ri-folder-5-fill']"
-						[class.font-weight-bolder]="true"
-						class="fs-40 text-primary"
-					></i>
-					<div class="ml-2 folder-name text-truncate" [title]="folder.name">
-						{{ folder.name }}
+		<hyr-scrollable-container-wrapper (scrolledToEnd)="changePage()" [hasNextPage]="folderList.hasNextPage">
+			<ng-template #itemTemplate>
+				<div *ngIf="folderList">
+					<div
+						class="d-flex justify-content-between align-items-center cursor-pointer text-color"
+						[class.bg-body]="selectedFolderId === folder._id"
+						*ngFor="let folder of folderItems; let last = last"
+						[ngClass]="{ 'border-bottom  pb-2 mb-2': !last }"
+						(click)="folderCLicked(folder)"
+					>
+						<div class="d-flex align-items-center">
+							<i
+								[ngClass]="['ri-folder-5-fill']"
+								[class.font-weight-bolder]="true"
+								class="fs-40 text-primary"
+							></i>
+							<div class="ml-2 folder-name text-truncate" [title]="folder.name">
+								{{ folder.name }}
+							</div>
+						</div>
 					</div>
 				</div>
-			</div>
-		</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
+
 		<div *ngIf="showNoSelectedFolderMsg" class="mt-2">
 			<small class="text-danger">{{ 'talent_acquisition.no_folder_was_selected' | translate }}</small>
 		</div>

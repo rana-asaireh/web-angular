@@ -135,6 +135,7 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
+import { ScrollableContainerWrapperComponent } from './components/hyr-ui/components/scrollable-container-wrapper/scrollable-container-wrapper.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -258,6 +259,7 @@ const components = [
 	FilesViewerComponent,
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
+	ScrollableContainerWrapperComponent,
 ];
 
 @NgModule({

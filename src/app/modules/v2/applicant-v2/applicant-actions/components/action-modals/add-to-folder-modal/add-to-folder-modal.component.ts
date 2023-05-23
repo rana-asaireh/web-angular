@@ -75,8 +75,8 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 		}
 	}
 
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+	changePage(): void {
+		this.setPagination(this.pagination.page + 1 || 1, this.pagination.collectionSize, this.pagination.pageSize);
 		this.pageChanged.emit(this.pagination.page);
 	}
 
@@ -102,16 +102,5 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 
 	onClose(): void {
 		this.closeModal.emit();
-	}
-
-	onCanvasScroll($event: { target: EventTarget | null }): void {
-		if ($event?.target) {
-			const offcanvasDiv = $event.target as HTMLDivElement;
-			if (Math.ceil(offcanvasDiv.offsetHeight + offcanvasDiv.scrollTop) >= offcanvasDiv.scrollHeight) {
-				if (this.folderList.hasNextPage) {
-					this.changePage(this.pagination.page + 1 || 1);
-				}
-			}
-		}
 	}
 }

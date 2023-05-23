@@ -1,0 +1,17 @@
+@import 'variables.scss';
+
+.add-to-folder-container {
+	height: 300px;
+}
+
+::-webkit-scrollbar-track {
+	background-color: $border-color;
+}
+
+::-webkit-scrollbar {
+	width: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--primary);
+}
