@@ -70,6 +70,11 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	changed(id: string): void {
+		// To prevent emitting form control event bubbling
+		if (typeof id !== 'string') {
+			return;
+		}
+
 		if (
 			this.input.config?.allOption &&
 			this.input.config?.multiple &&
