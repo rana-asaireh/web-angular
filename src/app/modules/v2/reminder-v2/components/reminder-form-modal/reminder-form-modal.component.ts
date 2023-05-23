@@ -14,6 +14,7 @@ import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { isNotNullable } from '@shared/utilities/object';
+import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
 @Component({
 	selector: 'hyr-reminder-form-modal',
 	templateUrl: './reminder-form-modal.component.html',
@@ -279,7 +280,12 @@ export class ReminderFormModalComponent implements OnInit {
 		};
 
 		if (this.reminderCategory) {
-			this.setSelectedAction(this.actionsList?.[1]._id);
+			if (this.reminderCategory === REMINDERS_CATEGORY.INTERVIEW) {
+				this.setSelectedAction(
+					this.actionsList?.find(item => item.action === 'interview reminder')?._id ||
+						this.actionsList?.[1]._id,
+				);
+			}
 		}
 	}
 }
