@@ -132,6 +132,47 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				};
 				processLogs.push(payloadComment);
 			});
+			stage?.shared?.shared?.forEach(shared => {
+				const fullShared: string[] = [];
+				if (shared?.accepted === undefined) {
+					fullShared.push(
+						this.translateService.instant('talent_acquisition.profile_shared_with_hiring_managers'),
+					);
+				} else if (shared.accepted) {
+					fullShared.push(this.translateService.instant('talent_acquisition.accepted'));
+					if (shared?.reason) {
+						fullShared.push(
+							this.translateService.instant('talent_acquisition.reason'),
+							':',
+							this.translateService.instant(shared.reason),
+						);
+					}
+				} else {
+					fullShared.push(
+						this.translateService.instant('talent_acquisition.rejected'),
+						',',
+						this.translateService.instant('talent_acquisition.reason'),
+						':',
+						this.translateService.instant(shared.reason),
+					);
+				}
+				if (this.lang === LANGUAGE.AR.toUpperCase()) {
+					fullShared.reverse();
+				}
+				const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(shared.at), 'd MMM, y'));
+				const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(shared.at), 'h:mm a'));
+				const sharedAction = fullShared.join(' ');
+
+				const sharedComment = {
+					is_stage: false,
+					action: sharedAction.toString(),
+					time: isNotNullable(shared?.at) ? sharedActionTime : '',
+					date: isNotNullable(shared?.at) ? sharedActionDate : '',
+					file: '',
+					action_by: isNotNullable(shared?.by?.full_name) ? shared.by?.full_name : '',
+				};
+				processLogs.push(sharedComment);
+			});
 		});
 		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
