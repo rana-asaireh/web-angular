@@ -23,7 +23,7 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	@Output() folderUpdated = new EventEmitter<any>();
 	@Output() pageChanged = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.add_to_folder',
+		title: 'talent_acquisition.add_to_folder_key',
 		submitLabel: 'talent_acquisition.move',
 	};
 	modalSchema2: ModalWrapper = {

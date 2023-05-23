@@ -29,7 +29,7 @@
 										class="d-flex flex-column px-3 pt-3 text-left text-wrap"
 										*ngIf="!Array?.isArray(fieldValue) || !schema.fullWidth; else multiple"
 									>
-										<h5 class="fs-16 text-wrap">
+										<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
 											{{
 												(field?.config?.translationsPrefix
 													? field?.config?.translationsPrefix + '.'

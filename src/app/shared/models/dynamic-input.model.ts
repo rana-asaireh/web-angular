@@ -168,4 +168,5 @@ export interface SchemaConfig {
 	currentPage?: number;
 	isLastPage?: boolean;
 	fullWidth?: boolean;
+	hideSubTitle?: boolean;
 }
