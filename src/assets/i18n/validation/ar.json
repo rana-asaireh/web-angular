@@ -34,6 +34,7 @@
         "User not found":"رابط منتهي الصلاحية ",
         "should_be_num_characters":"يجب ان يكون {{value}} احرف",
         "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
-        "one_level_is_required_at_least":"مستوى واحد مطلوب على الأقل"
+        "one_level_is_required_at_least":"مستوى واحد مطلوب على الأقل",
+        "please_check_section_fields_value":"يرجى التأكد من قيم حقول {{section}} "
     }
 }

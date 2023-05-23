@@ -13,8 +13,11 @@
 		[ngClass]="!last ? 'border-bottom' : ''"
 		*ngFor="let subBenefit of subBenefits.controls; let index = index; let last = last"
 	>
-		<div class="col-xl-7 p-0 px-xl-2">
-			<div class="mb-2 px-1" *ngFor="let benefitName of namesListArray(index).controls; let nameIndex = index">
+		<div class="col-xl-5 p-0 px-xl-2">
+			<div
+				[ngClass]="[!last ? 'mb-4 px-1' : '']"
+				*ngFor="let benefitName of namesListArray(index).controls; let nameIndex = index; let last = last"
+			>
 				<hyr-form-input
 					controlName="name"
 					[input]="getDynamicNameInput(nameIndex)"

@@ -26,15 +26,6 @@ export class SalaryBenefitsService {
 			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=created_at:-1`)
 			.pipe(
 				map((data: any) => {
-					// const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-					// data.docs.forEach((benefitItem: BenefitItem) => {
-					// 	benefitItem.benefits.forEach((benefit: Benefit) => {
-					// 		benefit.name = benefit.translations?.[currentLanguage]?.name;
-					// 		benefit?.sub_benefits?.forEach((subBenefit: SubBenefit) => {
-					// 			subBenefit.name = subBenefit.translations?.[currentLanguage]?.name;
-					// 		});
-					// 	});
-					// });
 					return data as JobBenefit;
 				}),
 			);

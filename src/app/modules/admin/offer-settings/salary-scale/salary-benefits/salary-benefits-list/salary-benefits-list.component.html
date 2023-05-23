@@ -1,11 +1,12 @@
 <hyr-page-header-wrapper [canShowSearch]="true">
 	<ng-template #item>
-		<div class="d-flex flex-column flex-lg-row gap-1">
+		<div class="d-flex flex-column flex-sm-row justify-content-between gap-1">
 			<hyr-shared-filters
 				[isLoading]="searchLoading"
 				[form]="formGroup"
 				[filter]="searchQuery.status"
 				[hideInputSearch]="true"
+				class="w-lg-100"
 			></hyr-shared-filters>
 			<hyr-button
 				icon="ri-add-circle-fill"
@@ -13,7 +14,6 @@
 				routerLink="./submit"
 				size="btn-lg"
 				blockOn="lg"
-				[block]="true"
 				*ngIf="canCreate"
 			>
 			</hyr-button>
@@ -52,7 +52,6 @@
 							'settings.offer_settings.deleted' | translate
 						}}</label>
 						<hyr-button
-							type="btn-outline-primary"
 							[routerLink]="'./submit/' + benefit._id"
 							icon="ri-pencil-fill"
 							type="btn-outline-dark"
@@ -60,7 +59,7 @@
 						>
 						</hyr-button>
 						<hyr-button
-							[icon]="benefit.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill		'"
+							[icon]="benefit.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill'"
 							*ngIf="canDelete"
 							type="btn-outline-danger"
 							(clicked)="showConfirmDeleteRestoreModal(benefit, index)"

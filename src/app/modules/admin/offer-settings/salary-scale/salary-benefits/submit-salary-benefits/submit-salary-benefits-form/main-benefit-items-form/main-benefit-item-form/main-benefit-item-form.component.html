@@ -1,11 +1,14 @@
 <div
 	class="mb-2"
 	[ngClass]="{
-		'col-12 col-lg-6': !mainBenefitFormGroup.get('formula'),
-		'col-md-8': mainBenefitFormGroup.get('formula')
+		'col-12 col-lg-4': !mainBenefitFormGroup.get('formula'),
+		'col-md-4': mainBenefitFormGroup.get('formula')
 	}"
 >
-	<div class="mb-2" *ngFor="let benefitName of namesList.controls; let index = index">
+	<div
+		[ngClass]="[!last ? 'mb-4' : '']"
+		*ngFor="let benefitName of namesList.controls; let index = index; let last = last"
+	>
 		<hyr-form-input
 			controlName="name"
 			[input]="getDynamicNameInput(index)"
@@ -13,7 +16,7 @@
 			(textBoxUpdated)="nameUpdated.emit()"
 		></hyr-form-input>
 	</div>
-	<div *ngIf="mainBenefitFormGroup.get('percentage')">
+	<div class="mt-4" *ngIf="mainBenefitFormGroup.get('percentage')">
 		<hyr-form-input
 			[controlName]="'percentage'"
 			[input]="percentage"
@@ -21,12 +24,12 @@
 			(textBoxUpdated)="percentageUpdated.emit()"
 		></hyr-form-input>
 	</div>
-	<div *ngIf="mainBenefitFormGroup.get('amount')">
+	<div class="mt-4" *ngIf="mainBenefitFormGroup.get('amount')">
 		<hyr-form-input [controlName]="'amount'" [input]="amount" [form]="mainBenefitFormGroup"></hyr-form-input>
 	</div>
 </div>
 
-<div class="col-md-8" *ngIf="mainBenefitFormGroup.get('formula')">
+<div class="col-md-4" *ngIf="mainBenefitFormGroup.get('formula')">
 	<hyr-form-input
 		[input]="formula"
 		[form]="mainBenefitFormGroup"

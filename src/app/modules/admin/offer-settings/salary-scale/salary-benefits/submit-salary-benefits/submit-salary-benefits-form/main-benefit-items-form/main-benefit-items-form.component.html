@@ -100,7 +100,7 @@
 							{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 						</h5>
 						<div class="d-flex justify-content-between align-items-center pb-4 border-bottom">
-							<span
+							<span class="font-weight-bold"
 								>{{ 'settings.offer_settings.benefit' | translate }}
 								{{ index + 1 | trailingZeros: 2 }}</span
 							>
@@ -126,7 +126,12 @@
 							[amount]="amount"
 							[percentage]="percentage"
 							[formula]="formula"
-							class="row py-4"
+							class="py-4"
+							[ngClass]="
+								benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab]).get('formula')
+									? 'd-flex flex-column no-gutters '
+									: 'row'
+							"
 						></hyr-main-benefit-item-form>
 					</div>
 				</div>
@@ -155,7 +160,7 @@
 				? 'settings.offer_settings.create_new_benefits_key'
 				: 'settings.offer_settings.update_benefits_key'
 		"
-		(clicked)="submitButtonClicked.emit()"
+		(clicked)="submitButtonClicked.emit({benefitsToShow})"
 		[disabled]="isLoading"
 		*ngIf="(canCreate || canUpdate) && formGroup.get('mainBenefits')?.value?.length"
 		blockOn="xl"
