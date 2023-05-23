@@ -72,7 +72,7 @@ export interface DynamicInputConfigs {
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
 	can_accept_custom_values?: boolean;
-	dontCreateStatus?: boolean;
+	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
