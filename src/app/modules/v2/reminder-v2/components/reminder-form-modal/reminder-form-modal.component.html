@@ -64,8 +64,8 @@
 				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="enabled"></hyr-dynamic-input-painter>
 			</div>
 
-			<div class="rounded-lg p-3 text-warning bg-gold-100 fs-14">
-				{{ 'settings.reminders.warning_msg' | translate }}
+			<div class="rounded-lg p-3 text-warning bg-gold-100 fs-14" *ngIf="description">
+				{{ description }}
 			</div>
 		</form>
 	</ng-template>

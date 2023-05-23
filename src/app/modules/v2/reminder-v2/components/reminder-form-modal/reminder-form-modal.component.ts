@@ -14,6 +14,7 @@ import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { isNotNullable } from '@shared/utilities/object';
+import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
 @Component({
 	selector: 'hyr-reminder-form-modal',
 	templateUrl: './reminder-form-modal.component.html',
@@ -207,7 +208,7 @@ export class ReminderFormModalComponent implements OnInit {
 			this.remindersService
 				.updateReminder({
 					id: this.reminderId,
-					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action, // this.actionsList?.[0]._id represents the first action in the options, it's always selected when using action category like interview page, the backend ignores the action but has a validator that requires it.
+					action: this.formGroup.value.action || this.selectedAction?._id, // this.actionsList?.[0]._id represents the first action in the options, it's always selected when using action category like interview page, the backend ignores the action but has a validator that requires it.
 					limit: this.formGroup.value.limit,
 					enabled: this.formGroup.value.enabled,
 					frequency: {
@@ -235,7 +236,7 @@ export class ReminderFormModalComponent implements OnInit {
 		} else {
 			this.remindersService
 				.addNewReminder({
-					action: this.reminderCategory ? this.actionsList?.[0]._id : this.formGroup.value.action,
+					action: this.formGroup.value.action || this.selectedAction?._id,
 					limit: this.formGroup.value.limit,
 					enabled: this.formGroup.value.enabled,
 					frequency: {
@@ -277,5 +278,14 @@ export class ReminderFormModalComponent implements OnInit {
 				};
 			}),
 		};
+
+		if (this.reminderCategory) {
+			if (this.reminderCategory === REMINDERS_CATEGORY.INTERVIEW) {
+				this.setSelectedAction(
+					this.actionsList?.find(item => item.action === 'interview reminder')?._id ||
+						this.actionsList?.[1]._id,
+				);
+			}
+		}
 	}
 }
