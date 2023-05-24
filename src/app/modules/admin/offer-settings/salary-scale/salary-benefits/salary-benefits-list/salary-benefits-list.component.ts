@@ -13,7 +13,6 @@ import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general'
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -43,7 +42,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 	selectedStatus = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
-	currentLanguage = LANGUAGE.EN;
+	currentLanguage = this.currentUserService.defaultLanguage;
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
