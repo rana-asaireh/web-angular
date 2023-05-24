@@ -35,6 +35,7 @@ import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/sub
 import { OfferLettersItemComponent } from './offer-letters-list/offer-letters-item/offer-letters-item.component';
 import { offerRequisitionCardComponent } from './offer-requisition/offer-requisition/offer-requisition-card/offer-requisition-card.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
+import { TrailingZerosPipe } from '@shared/pipes/trailing-zeros.pipe';
 
 @NgModule({
 	declarations: [
@@ -79,5 +80,6 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 		SearchV2Module,
 		NgbTooltipModule,
 	],
+	providers: [TrailingZerosPipe],
 })
 export class OfferSettingsModule {}

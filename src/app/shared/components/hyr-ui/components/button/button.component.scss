@@ -242,3 +242,8 @@ $types: primary, success, danger, warning, dark, 'gold';
 		display: none;
 	}
 }
+.min-xl-d-none {
+	@media (min-width: $xl) {
+		display: none;
+	}
+}

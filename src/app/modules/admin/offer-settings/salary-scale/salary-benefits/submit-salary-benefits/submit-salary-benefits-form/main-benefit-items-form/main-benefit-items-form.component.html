@@ -1,119 +1,170 @@
-<div class="mt-4">
-	<div class="d-flex justify-content-between align-items-center pb-3 border-bottom">
-		<h6 class="fs-16 mb-0 text-headings font-weight-bold">
-			{{ 'settings.offer_settings.add_benefits_list' | translate }}
-		</h6>
-		<hyr-button type="btn-outline-primary" icon="add" (clicked)="showSelectBenefitType()"> </hyr-button>
-	</div>
+<div class="d-flex justify-content-between align-items-center pb-3">
+	<h6 class="fs-16 mb-0 text-headings font-weight-bold">
+		{{ 'settings.offer_settings.add_benefits_list_key' | translate }}
+	</h6>
+</div>
 
-	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs mb-4 border-bottom">
-		<li
-			ngbNavItem
-			[domId]="SALARY_BENEFITS_TYPES[benefitTypeTab]"
-			*ngFor="let benefitTypeTab of benefitTypesArray"
-			(click)="getBenefitsList(SALARY_BENEFITS_TYPES[benefitTypeTab])"
-		>
-			<a ngbNavLink>{{ 'settings.offer_settings.' + SALARY_BENEFITS_TYPES[benefitTypeTab] | translate }}</a>
+<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="mb-4 bg-primary-100 py-3 rounded-lg">
+	<li
+		ngbNavItem
+		[domId]="SALARY_BENEFITS_TYPES[benefitTypeTab]"
+		*ngFor="let benefitTypeTab of benefitTypesArray"
+		(click)="getBenefitsList(SALARY_BENEFITS_TYPES[benefitTypeTab])"
+	>
+		<a ngbNavLink class="text-color">{{
+			'settings.offer_settings.' + SALARY_BENEFITS_TYPES[benefitTypeTab] | translate
+		}}</a>
 
-			<ng-template ngbNavContent>
-				<div class="d-flex row">
-					<div
-						*ngIf="
-							activeTab === benefitTypeTab.toLowerCase() &&
-							!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length
-						"
-						[ngClass]="{
-							'col-12': benefitTypeTab.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED,
-							'col-md-6': benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED
-						}"
-					>
-						<hyr-no-results-found
-							labelClasses="fs-18"
-							label="settings.offer_settings.no_benefits_found"
-							[icon]="noBenefitsIcon"
-							[noResultsFound]="!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length"
-						></hyr-no-results-found>
+		<ng-template ngbNavContent>
+			<div class="mb-4 text-left" *ngIf="benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED">
+				<div class="d-none d-xl-flex row">
+					<div class="col-12 col-lg-6 mb-1 font-weight-bold">
+						{{ 'settings.offer_settings.benefit_name' | translate }}
 					</div>
-					<div
-						*ngIf="benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length"
-						[ngClass]="{
-							'col-12': benefitTypeTab.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED,
-							'col-md-6': benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED
-						}"
-					>
-						<div
-							*ngFor="
-								let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]];
-								let index = index
-							"
-						>
-							<h5
-								class="text-warning fs-16 my-3"
-								*ngIf="
-									showPercentageTotalWarningMessage &&
-									index === 0 &&
-									SALARY_BENEFITS_TYPES[benefitTypeTab] === 'percentage'
-								"
-							>
-								{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
-							</h5>
-							<hyr-main-benefit-item-form
-								*ngIf="availableLanguages.length"
-								[mainBenefits]="mainBenefits"
-								[availableLanguages]="availableLanguages"
-								[mainBenefitFormGroup]="
-									benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])
-								"
-								(percentageUpdated)="percentageUpdated()"
-								(removeMainBenefit)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
-								(showSelectBenefitType)="showSelectBenefitType()"
-								(nameUpdated)="nameUpdated()"
-								[amount]="amount"
-								[percentage]="percentage"
-								[formula]="formula"
-								class="row w-100 mb-3 pb-3 border-bottom"
-							></hyr-main-benefit-item-form>
-						</div>
-					</div>
-					<div
-						class="col-md-6 border-left"
-						*ngIf="benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED"
-					>
-						<div class="d-flex row">
-							<div class="col-6 py-2 font-weight-bold border">
-								{{ 'settings.offer_settings.benefit_name' | translate }}
-							</div>
-							<div class="col-6 py-2 font-weight-bold border">
-								{{ 'settings.offer_settings.variable_name' | translate }}
-							</div>
-						</div>
-						<div class="d-flex row">
-							<div class="col-6 py-2 border">
-								{{ 'settings.offer_settings.' + SALARY_TO_BE_OFFERED | translate }}
-							</div>
-							<div class="col-6 py-2 border">
-								{{ '${' + SALARY_TO_BE_OFFERED + '}' }}
-							</div>
-						</div>
-						<div class="d-flex row" *ngFor="let benefit of benefitVariables">
-							<div class="col-6 py-2 border">{{ benefit.name }}</div>
-							<div class="col-6 py-2 border">{{ benefit.variable }}</div>
-						</div>
+					<div class="col-12 col-lg-6 mb-1 font-weight-bold">
+						{{ 'settings.offer_settings.variable_name' | translate }}
 					</div>
 				</div>
-			</ng-template>
-		</li>
-	</ul>
-	<div [ngbNavOutlet]="nav"></div>
-	<div
-		class="d-flex justify-content-center align-items-center my-5"
-		*ngIf="!formGroup.get('mainBenefits')?.value?.length"
+				<div class="d-flex row">
+					<div class="col-12 col-lg-6">
+						<p class="bg-primary-100 px-3 py-2 rounded mb-1">
+							<span class="d-inline d-xl-none"
+								>{{ 'settings.offer_settings.benefit_name' | translate }}:
+							</span>
+							{{ 'settings.offer_settings.' + SALARY_TO_BE_OFFERED | translate }}
+						</p>
+					</div>
+					<div class="col-12 col-lg-6">
+						<p class="bg-primary-100 px-3 py-2 rounded mb-1">
+							<span class="d-inline d-xl-none"
+								>{{ 'settings.offer_settings.variable_name' | translate }}: </span
+							>{{ '${' + SALARY_TO_BE_OFFERED + '}' }}
+						</p>
+					</div>
+				</div>
+				<div class="d-flex row" *ngFor="let benefit of benefitVariables">
+					<div class="col-12 col-lg-6">
+						<p class="bg-primary-100 px-3 py-2 rounded mb-1">
+							<span class="d-inline d-xl-none"
+								>{{ 'settings.offer_settings.benefit_name' | translate }}: </span
+							>{{ benefit.name }}
+						</p>
+					</div>
+					<div class="col-12 col-lg-6">
+						<p class="bg-primary-100 px-3 py-2 rounded mb-1">
+							<span class="d-inline d-xl-none"
+								>{{ 'settings.offer_settings.variable_name' | translate }}: </span
+							>{{ benefit.variable }}
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="d-flex row row-gap-2"
+				[ngClass]="{ 'add-new-benefit': !benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length }"
+			>
+				<div
+					*ngIf="
+						activeTab === benefitTypeTab.toLowerCase() &&
+						!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length
+					"
+					class="d-flex flex-column justify-content-center align-items-center my-5 col-12"
+				>
+					<hyr-button
+						[curve]="true"
+						size="btn-lg"
+						type="btn-outline-dark"
+						icon="ri-add-line"
+						(clicked)="addNewBenefitForm(activeTab)"
+					></hyr-button>
+					<p class="mt-3 mb-0">
+						{{
+							'settings.offer_settings.add_variable'
+								| translate: { variable: 'settings.offer_settings.' + activeTab | translate }
+						}}
+					</p>
+				</div>
+				<div *ngIf="benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length" class="col-12">
+					<div
+						*ngFor="let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]]; let index = index"
+					>
+						<h5
+							class="text-warning fs-16 my-3"
+							*ngIf="
+								showPercentageTotalWarningMessage &&
+								index === 0 &&
+								SALARY_BENEFITS_TYPES[benefitTypeTab] === SALARY_BENEFITS_TYPES.PERCENTAGE
+							"
+						>
+							{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
+						</h5>
+						<div class="d-flex justify-content-between align-items-center pb-4 border-bottom">
+							<span class="font-weight-bold"
+								>{{ 'settings.offer_settings.benefit' | translate }}
+								{{ index + 1 | trailingZeros: 2 }}</span
+							>
+							<hyr-button
+								type="btn-outline-danger"
+								icon="ri-delete-bin-fill"
+								*ngIf="mainBenefits.controls.length > 0"
+								(clicked)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
+							>
+							</hyr-button>
+						</div>
+
+						<hyr-main-benefit-item-form
+							*ngIf="availableLanguages.length"
+							[mainBenefits]="mainBenefits"
+							[availableLanguages]="availableLanguages"
+							[mainBenefitFormGroup]="
+								benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])
+							"
+							(percentageUpdated)="percentageUpdated()"
+							(showSelectBenefitType)="showSelectBenefitType()"
+							(nameUpdated)="nameUpdated()"
+							[amount]="amount"
+							[percentage]="percentage"
+							[formula]="formula"
+							class="py-4"
+							[ngClass]="
+								benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab]).get('formula')
+									? 'd-flex flex-column no-gutters '
+									: 'row'
+							"
+						></hyr-main-benefit-item-form>
+					</div>
+				</div>
+			</div>
+		</ng-template>
+	</li>
+</ul>
+<div [ngbNavOutlet]="nav"></div>
+<div
+	class="d-flex justify-content-center align-items-center my-5"
+	*ngIf="!formGroup.get('mainBenefits')?.value?.length"
+></div>
+<div class="d-flex flex-wrap no-gutters gap-1 justify-content-end pt-xl-5">
+	<hyr-button
+		label="others.add_more"
+		*ngIf="benefitsToShow?.[activeTab]?.length"
+		type="btn-secondary"
+		(clicked)="addNewBenefitForm(activeTab)"
+		blockOn="xl"
+		class="w-xl-100"
 	>
-		<hyr-box-card
-			type="btn-outline-primary"
-			icon="add"
-			label="settings.offer_settings.add_new_benefit"
-			(click)="showSelectBenefitType()"
-		></hyr-box-card>
-	</div>
+	</hyr-button>
+	<hyr-button
+		[label]="
+			action === 'create'
+				? 'settings.offer_settings.create_new_benefits_key'
+				: 'settings.offer_settings.update_benefits_key'
+		"
+		(clicked)="submitButtonClicked.emit({benefitsToShow})"
+		[disabled]="isLoading"
+		*ngIf="(canCreate || canUpdate) && formGroup.get('mainBenefits')?.value?.length"
+		blockOn="xl"
+		class="w-xl-100"
+	>
+	</hyr-button>
 </div>

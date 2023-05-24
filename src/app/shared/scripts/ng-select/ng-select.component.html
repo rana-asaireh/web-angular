@@ -15,7 +15,12 @@
 				*ngFor="let item of selectedItems; trackBy: trackByOption"
 			>
 				<ng-template #defaultLabelTemplate>
-					<span class="ng-value-label" [ngItemLabel]="checkValue(item.label)" [escape]="escapeHTML"></span>
+					<span
+						[ngClass]="!multiple ? 'single' : ''"
+						class="ng-value-label"
+						[ngItemLabel]="checkValue(item.label)"
+						[escape]="escapeHTML"
+					></span>
 					<span class="ng-value-icon" (click)="unselect(item)" aria-hidden="true">×</span>
 				</ng-template>
 

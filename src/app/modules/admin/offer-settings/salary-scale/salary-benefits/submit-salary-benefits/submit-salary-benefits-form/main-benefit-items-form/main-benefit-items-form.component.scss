@@ -1,0 +1,20 @@
+@import 'variables.scss';
+
+.active {
+	color: $primary !important;
+	font-weight: bold;
+}
+
+::ng-deep {
+	.add-new-benefit {
+		button {
+			width: 116px !important;
+			height: 116px !important;
+		}
+
+		i {
+			font-size: 40px;
+			color: $gray-300;
+		}
+	}
+}

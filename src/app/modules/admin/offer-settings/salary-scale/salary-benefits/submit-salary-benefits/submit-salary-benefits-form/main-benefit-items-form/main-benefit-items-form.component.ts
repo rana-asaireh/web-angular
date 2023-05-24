@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -36,6 +36,9 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	@Input() percentage!: InputBase;
 	@Input() formula!: InputBase;
 	@Input() availableLanguages: Language[] = [];
+	@Input() isLoading = false;
+	@Input() action = '';
+	@Output() submitButtonClicked = new EventEmitter();
 	benefitTypeModalReference: NgbModalRef | null = null;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
@@ -56,6 +59,8 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	lang!: string;
 	benefitVariables: { name: string; variable: string }[] = [];
 	nameChanged: Subject<void> = new Subject<void>();
+	canCreate?: boolean = false;
+	canUpdate?: boolean = false;
 
 	ngOnInit(): void {
 		this.activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
@@ -67,6 +72,8 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		});
 		this.getBenefitsList(this.activeTab);
 		this.lang = this.currentUserService.getCurrentLanguage();
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_UPDATE);
 	}
 
 	get mainBenefits(): FormArray {
@@ -92,6 +99,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				this.getCombinedBenefits();
 				break;
 		}
+		this.activeTab = type;
 	}
 
 	getFreeTextBenefits(): any {

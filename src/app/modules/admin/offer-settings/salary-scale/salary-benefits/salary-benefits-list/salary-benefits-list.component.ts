@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -41,7 +41,8 @@ export class SalaryBenefitsListComponent implements OnInit {
 	defaultCurrency = '';
 	selectedStatus = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
-
+	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
+	currentLanguage = this.currentUserService.defaultLanguage;
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
@@ -53,6 +54,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getWebsiteSettings(): void {

@@ -43,6 +43,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() isLoading = false;
 	@Input() benefitId = '';
+	activeTab = '';
 	salaryScaleLevels: ScaleLevel[] = [];
 	benefitDetails!: BenefitItem;
 	canCreate = false;
@@ -262,11 +263,29 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		});
 	}
 
-	onSubmit(): void {
+	onSubmit($event: { benefitsToShow: { [key: string]: FormGroup[] } }): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid && this.validateVariables()) {
 			this.formSubmitted.emit(this.formGroup.value);
+		} else {
+			const errorMessages: string[] = [];
+			Object.entries($event.benefitsToShow).forEach(([key, value]) => {
+				const benefitStatus = value.every(formGroup => {
+					return !!formGroup.valid;
+				});
+				if (!benefitStatus) {
+					errorMessages.push(key);
+				}
+			});
+			errorMessages.slice(0, 3).forEach(type => {
+				this.toastService.show(
+					this.translateService.instant('validation.please_check_section_fields_value', {
+						section: this.translateService.instant('settings.offer_settings.' + type),
+					}),
+					{ classname: 'bg-danger text-light' },
+				);
+			});
 		}
 	}
 

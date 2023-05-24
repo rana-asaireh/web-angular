@@ -67,7 +67,7 @@ export interface BenefitItem {
 	city: City;
 	organization_structure: OrganizationStructure;
 	candidate_nationalities: DropdownListItem[];
-	benefits: Benefit[];
+	benefits: Benefit[][];
 	created_by: CreatedBy;
 }
 

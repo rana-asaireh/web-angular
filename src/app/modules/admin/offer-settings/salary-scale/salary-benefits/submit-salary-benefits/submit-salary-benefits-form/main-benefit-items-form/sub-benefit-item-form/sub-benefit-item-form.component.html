@@ -2,11 +2,21 @@
 	<h5 class="text-warning fs-16 my-3" *ngIf="showSubPercentageTotalWarningMessage">
 		{{ 'settings.offer_settings.total_sub_percentage_should_be_less_than_100' | translate }}
 	</h5>
-	<div class="d-md-flex mb-2 bg-body p-3" *ngFor="let subBenefit of subBenefits.controls; let index = index">
-		<div class="d-flex flex-wrap col-md-8 px-0">
+	<div
+		*ngIf="subBenefits.controls.length"
+		class="d-flex justify-content-between align-items-center pb-4 border-bottom"
+	>
+		<span>{{ 'settings.offer_settings.sub_benefits_new' | translate }}</span>
+	</div>
+	<div
+		class="d-flex flex-wrap justify-content-between pl-xl-4 py-4 row-gap-2"
+		[ngClass]="!last ? 'border-bottom' : ''"
+		*ngFor="let subBenefit of subBenefits.controls; let index = index; let last = last"
+	>
+		<div class="col-xl-5 p-0 px-xl-2">
 			<div
-				class="col-md-6 mb-2 px-1"
-				*ngFor="let benefitName of namesListArray(index).controls; let nameIndex = index"
+				[ngClass]="[!last ? 'mb-4 px-1' : '']"
+				*ngFor="let benefitName of namesListArray(index).controls; let nameIndex = index; let last = last"
 			>
 				<hyr-form-input
 					controlName="name"
@@ -14,20 +24,34 @@
 					[form]="nameGroup(index, nameIndex)"
 				></hyr-form-input>
 			</div>
+			<div class="px-1">
+				<hyr-form-input
+					[controlName]="'percentage'"
+					[input]="percentage"
+					[form]="subBenefitFormGroup(index)"
+					(textBoxUpdated)="percentageUpdated()"
+				></hyr-form-input>
+			</div>
 		</div>
-		<div class="w-100 mx-md-2 my-2 my-md-0">
-			<hyr-form-input
-				[controlName]="'percentage'"
-				[input]="percentage"
-				[form]="subBenefitFormGroup(index)"
-				(textBoxUpdated)="percentageUpdated()"
-			></hyr-form-input>
-		</div>
-		<div class="w-auto mt-4 pt-2">
-			<hyr-button type="btn-outline-primary" icon="delete_outline" (clicked)="removeSubBenefit(index)">
-			</hyr-button>
-		</div>
+		<hyr-button
+			type="btn-outline-danger"
+			label="others.delete"
+			icon="ri-delete-bin-fill"
+			(clicked)="removeSubBenefit(index)"
+			blockOn="xl"
+			class="w-xl-100"
+			hideLabelOn="min-xl-d-none "
+		>
+		</hyr-button>
 	</div>
-
-	<hyr-button label="settings.offer_settings.add_sub_benefit" (clicked)="addNewSubBenefitForm()"> </hyr-button>
+	<div class="border-top pt-3">
+		<hyr-button
+			type="btn-secondary"
+			label="settings.offer_settings.add_sub_benefit_key"
+			(clicked)="addNewSubBenefitForm()"
+			blockOn="xl"
+			class="w-xl-100"
+		>
+		</hyr-button>
+	</div>
 </div>

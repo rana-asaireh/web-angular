@@ -1,12 +1,12 @@
-<div class="row">
-	<!-- <div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3">
+<div class="d-flex flex-column">
+	<!-- <div class="col-12 mb-3">
 		<hyr-form-input
 			[input]="orgStructure"
 			[form]="mainInfo"
 			(dropDownSearch)="getOrgStructuresList($event)"
 		></hyr-form-input>
 	</div> -->
-	<div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3">
+	<div class="col-12 mb-3">
 		<hyr-form-input
 			[input]="country"
 			[form]="mainInfo"
@@ -15,13 +15,10 @@
 			(dropdownChanged)="countryChanged($event)"
 		></hyr-form-input>
 	</div>
-	<div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3">
+	<div class="col-12 mb-3">
 		<hyr-form-input [input]="city" [form]="mainInfo" (dropDownSearch)="getCitiesList($event)"></hyr-form-input>
 	</div>
-	<div
-		class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3"
-		*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.NATIONALITY)"
-	>
+	<div class="col-12 mb-3" *ngIf="!websiteSettingsService.isHiddenField(hiddenFields.NATIONALITY)">
 		<hyr-form-input
 			[input]="nationality"
 			[form]="mainInfo"
@@ -29,7 +26,7 @@
 			(dropDownSearch)="getNationalitiesList($event)"
 		></hyr-form-input>
 	</div>
-	<div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3" *ngFor="let level of salaryScaleLevels; index as i">
+	<div class="col-12 mb-3 text-left" *ngFor="let level of salaryScaleLevels; index as i">
 		<label>
 			{{ level.name }}
 		</label>

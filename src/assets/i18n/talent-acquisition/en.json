@@ -660,6 +660,8 @@
         "offer_accepted_by_candidate_on":"Offer Accepted by Applicant on",
         "pending_candidate_acceptance":"Pending Candidate Acceptance",
         "offer_rejected_by_candidate_on":"Offer Rejected by Applicant on",
+        "levels":"Levels",
+        "benefits_and_deductions":"Benefits and Deductions",
         "registration_date": "Registration date",
         "onboarding_form":"OnBoarding Form",
         "edit_folder":"Edit Folder",
