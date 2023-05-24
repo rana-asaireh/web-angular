@@ -41,12 +41,14 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 		validation: { required: true },
 	});
 	createNewFolderModalReference: NgbModalRef | null = null;
+	folderItems: Folder[] = [];
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, private modalService: NgbModal) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.folderList) {
 			this.setPagination(this.folderList.page || 0, this.folderList.totalDocs || 0, this.folderList.limit || 0);
+			this.folderItems.push(...this.folderList.docs);
 		}
 	}
 
@@ -73,8 +75,8 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 		}
 	}
 
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+	changePage(): void {
+		this.setPagination(this.pagination.page + 1 || 1, this.pagination.collectionSize, this.pagination.pageSize);
 		this.pageChanged.emit(this.pagination.page);
 	}
 

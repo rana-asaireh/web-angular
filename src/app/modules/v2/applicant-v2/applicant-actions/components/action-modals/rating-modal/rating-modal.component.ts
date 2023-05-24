@@ -21,6 +21,7 @@ export class RatingModalComponent implements OnInit, OnChanges {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.rate_candidate',
 		type: 'submit',
+		submitLabel: 'others.submit',
 	};
 	formGroup = new FormGroup({});
 	ratingValue = 0;
