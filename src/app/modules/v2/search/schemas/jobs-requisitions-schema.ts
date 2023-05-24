@@ -16,7 +16,6 @@ export const jobsRequisitionsSchema: FiltersSchema[] = [
 				key: 'org_structure',
 				label: 'org_structure',
 				dataSource: 'orgStructure',
-				placeholder: 'fields_list.org_structure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],

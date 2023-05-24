@@ -17,7 +17,6 @@ export const schema: Schema[] = [
 				key: 'sector_experience',
 				value: '',
 				label: 'job_seeker.sector_experience',
-				placeholder: 'job_seeker.select',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -31,7 +30,6 @@ export const schema: Schema[] = [
 				key: 'functional_area',
 				value: '',
 				label: 'job_seeker.functional_area',
-				placeholder: 'job_seeker.select',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -44,7 +42,6 @@ export const schema: Schema[] = [
 				key: 'experience_level',
 				value: '',
 				label: 'job_seeker.experience_level',
-				placeholder: 'job_seeker.select',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -57,7 +54,6 @@ export const schema: Schema[] = [
 				key: 'highest_education',
 				value: '',
 				label: 'job_seeker.highest_education',
-				placeholder: 'job_seeker.highest_education',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -70,7 +66,6 @@ export const schema: Schema[] = [
 				key: 'current_job_type',
 				value: '',
 				label: 'job_seeker.current_job_type',
-				placeholder: 'job_seeker.current_job_type',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -83,7 +78,6 @@ export const schema: Schema[] = [
 				key: 'notice_period',
 				value: '',
 				label: 'job_seeker.notice_period',
-				placeholder: 'job_seeker.notice_period',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -96,7 +90,6 @@ export const schema: Schema[] = [
 				key: 'years_of_experience',
 				value: '',
 				label: 'job_seeker.year_of_experience',
-				placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: {
 					exists: true,
@@ -109,7 +102,6 @@ export const schema: Schema[] = [
 				key: 'last_month_salary',
 				value: '',
 				label: 'job_seeker.last_month_salary',
-				placeholder: 'job_seeker.last_month_salary',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: {
 					exists: true,
@@ -122,7 +114,6 @@ export const schema: Schema[] = [
 				value: '',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				label: 'job_seeker.expected_monthly_salary',
-				placeholder: 'job_seeker.expected_monthly_salary',
 				validations: {
 					exists: true,
 					min: 0,
@@ -150,7 +141,6 @@ export const schema: Schema[] = [
 				key: 'nationality',
 				value: '',
 				label: 'job_seeker.nationality',
-				placeholder: 'job_seeker.select',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -163,7 +153,6 @@ export const schema: Schema[] = [
 				key: 'marital_status',
 				value: '',
 				label: 'job_seeker.marital_status',
-				placeholder: 'job_seeker.select',
 				options: [],
 				validations: {
 					exists: true,
@@ -176,7 +165,6 @@ export const schema: Schema[] = [
 				key: 'gender',
 				value: '',
 				label: 'job_seeker.gender',
-				placeholder: 'job_seeker.select',
 				options: [],
 				validations: {
 					exists: true,
@@ -189,7 +177,6 @@ export const schema: Schema[] = [
 				key: 'visa_status',
 				value: '',
 				label: 'job_seeker.visa_status',
-				placeholder: 'job_seeker.select',
 				options: [],
 				validations: {
 					exists: true,
@@ -202,7 +189,6 @@ export const schema: Schema[] = [
 				key: 'residency_id',
 				value: '',
 				label: 'job_seeker.residency_id',
-				placeholder: 'job_seeker.residency_id',
 				validations: {
 					exists: true,
 				},
@@ -224,7 +210,6 @@ export const schema: Schema[] = [
 				key: 'home_address',
 				value: '',
 				label: 'job_seeker.home_address',
-				placeholder: 'job_seeker.home_address',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				formatterKey: 'text',
 			},
@@ -244,7 +229,6 @@ export const schema: Schema[] = [
 			},
 			{
 				key: 'country_of_issue',
-				placeholder: '',
 				label: 'job_seeker.country_of_issue',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
@@ -277,7 +261,6 @@ export const schema: Schema[] = [
 			{
 				key: 'second_nationality',
 				label: 'job_seeker.second_nationality',
-				placeholder: 'others.shared.select.placeholder',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				validations: {
 					exists: false,
@@ -339,7 +322,6 @@ export const schema: Schema[] = [
 						type: 'dropdown_values',
 						key: 'language',
 						label: 'language',
-						placeholder: '',
 						options: [],
 						validations: {
 							exists: true,
@@ -356,7 +338,6 @@ export const schema: Schema[] = [
 						type: 'dropdown_list',
 						key: 'level',
 						label: 'level',
-						placeholder: '',
 						options: [
 							{
 								_id: 'beginner',
@@ -481,7 +462,6 @@ export const schema: Schema[] = [
 					{
 						key: 'project_field',
 						label: 'job_seeker.project_field',
-						placeholder: 'others.shared.select.placeholder',
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						validations: {
 							exists: false,
@@ -498,7 +478,6 @@ export const schema: Schema[] = [
 					{
 						key: 'project_sub_field',
 						label: 'job_seeker.project_subfield',
-						placeholder: 'others.shared.select.placeholder',
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						validations: {
 							exists: false,
@@ -516,7 +495,6 @@ export const schema: Schema[] = [
 					{
 						key: 'project_product',
 						label: 'job_seeker.project_product',
-						placeholder: 'others.shared.select.placeholder',
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						validations: {
 							exists: false,
@@ -589,7 +567,6 @@ export const schema: Schema[] = [
 			{
 				key: 'summary',
 				label: 'job_seeker.summary',
-				placeholder: 'others.enter',
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
 				formatterKey: 'text',
 				schemaConfig: {
@@ -816,7 +793,6 @@ export const schema: Schema[] = [
 				key: 'tags',
 				label: 'job_seeker.tags_label',
 				value: '',
-				placeholder: 'others.select',
 				dataSource: 'tags',
 				validations: {
 					exists: true,
