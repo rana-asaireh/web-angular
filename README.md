@@ -19,7 +19,7 @@
 
 ┣ 📂app
 
-┃ ┣ 📂layout
+┃ ┣ 📂layout 
 
 ┃ ┃ ┣ 📂authenticated-layout
 
