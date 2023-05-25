@@ -1,3 +1,4 @@
+import { FieldsTranslations } from './job-post.model';
 import { PaginatedResponse } from './paginated.model';
 
 export interface OrgStructure {
@@ -37,6 +38,7 @@ export interface JobPost {
 	extra_details: ExtraDetails;
 	_id: string;
 	publishing_date: Date;
+	translations: FieldsTranslations;
 }
 
 export interface Agency {

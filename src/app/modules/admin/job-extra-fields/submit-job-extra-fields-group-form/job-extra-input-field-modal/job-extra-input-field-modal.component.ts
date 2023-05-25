@@ -85,7 +85,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		const formValues = this.formGroup.value;
 		const formData: JobExtraFieldInput = {
-			...this.inputBuilderService.formatPayLoad(this.formGroup),
+			...this.inputBuilderService.formatPayLoad(this.formGroup, this.inputData),
 			...(formValues?.is_exportable && { is_exportable: formValues.is_exportable }),
 			...(formValues?.is_importable && { is_importable: formValues.is_importable }),
 			...(formValues?.visible_to_jobseeker && { visible_to_jobseeker: formValues.visible_to_jobseeker }),

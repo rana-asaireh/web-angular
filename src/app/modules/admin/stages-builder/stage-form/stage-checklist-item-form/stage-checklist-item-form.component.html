@@ -142,6 +142,22 @@
 				"
 				(checkboxUpdated)="availableForJobSeekerUpdated()"
 			></hyr-form-input>
+			<hyr-dynamic-input-painter
+				*ngIf="form.value.document && !form.value.two_way_upload"
+				[inputData]="documentFileCheckbox"
+				[formGroup]="form"
+				(checkboxUpdated)="documentFileCheckboxUpdated($event)"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				*ngIf="form.value.document && !form.value.two_way_upload && form.value.document_upload_checked"
+				[inputData]="documentFileUpload"
+				[formGroup]="form"
+				(uploadStarted)="isUploading = true"
+				(uploadFailed)="isUploading = false"
+				(uploadEnded)="isUploading = false"
+				(fileRemoved)="isUploading = false"
+				class="col-auto pt-1"
+			></hyr-dynamic-input-painter>
 		</div>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
@@ -232,6 +248,7 @@
 					? 'settings.stages_builder.edit_check_list_item'
 					: 'settings.stages_builder.add_new_check_list_item'
 			"
+			[disabled]="isUploading"
 		>
 		</hyr-button>
 	</div>

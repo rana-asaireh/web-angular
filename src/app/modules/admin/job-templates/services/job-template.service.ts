@@ -12,6 +12,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { ErrorResponse } from '@shared/models/errors.model';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JobPostImportService } from '../../man-power-plan/job-posts-list/job-post-import/job-post-import.service';
+import { generateTranslationsFromImports } from '@shared/utilities/generate-translations-from-imports';
 
 @Injectable({
 	providedIn: 'root',
@@ -85,7 +86,6 @@ export class JobTemplateService {
 					if (rows.length) {
 						this.validateBulkCvs(rows).subscribe(
 							() => {
-								subject.next(true);
 								this.toastService.show(
 									this.translateService.instant(
 										'agency.bulk_upload_completed_successfully_check_your_email_for_detailed_report',
@@ -148,11 +148,12 @@ export class JobTemplateService {
 			orgStructure,
 
 			salaryScaleUnits,
-			jobRequirements,
-			jobDescription,
 			jobCode,
 			jobTitle,
+			jobRequirements,
+			jobDescription,
 		] = values;
+
 		return {
 			title,
 			sector: sector || undefined,
@@ -182,6 +183,7 @@ export class JobTemplateService {
 			job_description: jobDescription || undefined,
 			job_code: jobCode,
 			job_title: jobTitle,
+			translations: generateTranslationsFromImports({ headers, values }),
 		};
 	}
 

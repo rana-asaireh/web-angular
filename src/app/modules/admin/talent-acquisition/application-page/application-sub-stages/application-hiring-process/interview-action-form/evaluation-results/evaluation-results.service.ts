@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
-import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Injectable({
@@ -11,7 +11,7 @@ export class EvaluationResultsService {
 	constructor(private modalService: NgbModal) {}
 
 	viewEvaluationForm(
-		evaluationResult: EvaluationResult,
+		evaluationResult: Evaluation,
 		isPreview: boolean,
 		disableForm: boolean,
 		evaluationFormLayoutContent: string,
@@ -44,6 +44,7 @@ export class EvaluationResultsService {
 		modal.componentInstance.disableForm = disableForm;
 		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
 		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.showComment = evaluationResult.evaluation_form.show_comment;
 		modal.componentInstance.candidateName = `${application.jobseeker.first_name} ${application.jobseeker.last_name}`;
 		modal.componentInstance.layoutVariables = {
 			position: application.job_post.basic_details.title,

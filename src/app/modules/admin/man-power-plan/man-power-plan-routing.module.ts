@@ -14,6 +14,9 @@ import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/compon
 import { PublishedPostWrapperV2Component } from '@v2/jobs-v2/published-jobs/components/published-post-wrapper-v2/published-post-wrapper-v2.component';
 import { ScheduledInterviewsV2Component } from '@v2/jobs-v2/interviews/components/scheduled-interviews-v2/scheduled-interviews-v2.component';
 import { AdvancedSharedApplicantsV2Component } from '@v2/jobs-v2/shared-applicants/components/advanced-shared-applicants-v2/advanced-shared-applicants-v2.component';
+import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.guard';
+import { JobConvertGuard } from './job-posts-list/job-submit/guards/job-convert.guard';
+import { ViewSharedProfilesGuard } from './job-posts-list/shared-applications-list/guards/view-shared-profiles.guard';
 
 const routes: Routes = [
 	{
@@ -26,12 +29,18 @@ const routes: Routes = [
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
 			{ path: 'interviews', component: ScheduledInterviewsV2Component },
-			{ path: 'shared-profiles', component: SharedApplicationsListComponent },
+			{
+				path: 'shared-profiles',
+				component: SharedApplicationsListComponent,
+				canActivate: [ViewSharedProfilesGuard],
+			},
 			{ path: 'shared-offers', component: SharedOfferActionsListComponent },
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
 		],
 	},
 	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
+	{ path: 'suggest-vacancy', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
+	{ path: 'suggest-vacancy/:id', component: JobSubmitComponent, canActivate: [JobConvertGuard] },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
 	{ path: 'details', component: JobPostDetailsPageComponent },
 	{ path: 'job-details/:id', component: JobDetailsComponent },

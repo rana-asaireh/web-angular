@@ -79,6 +79,7 @@ export interface WebsiteSettings {
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
 	notify_candidate_once_moved: boolean;
+	hide_comment_section_in_evaluation_form: boolean;
 	enable_contract_type: boolean;
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;
@@ -95,10 +96,16 @@ export interface WebsiteSettings {
 	password_life_time_excluded_users: { user: UserEmail }[];
 	session_excluded_users: { user: UserEmail }[];
 	microsoft_settings: ActiveService;
+	apply_new_agency_work_flow: boolean;
 	phone_default_country: DropdownListItem;
 	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
+	hiring_manager_suggesting_job: boolean;
+	enable_multi_factor_authentication_through_email: boolean;
+	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
+	enable_expired_system: boolean;
+	system_remaining_days: number;
 }
 
 export interface WebsiteSettingsDefaultValues {

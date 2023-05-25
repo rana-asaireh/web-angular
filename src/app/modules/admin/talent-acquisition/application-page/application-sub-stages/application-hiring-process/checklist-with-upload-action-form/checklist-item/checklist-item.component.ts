@@ -394,10 +394,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			} else {
 				if (firstUploader === IN_CHARGE.OFFICER) {
 					// make sure that current user is the same user that can do upload
-					const officerInChargeTurn =
+					return (
 						this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
-						false;
-					return officerInChargeTurn;
+						false
+					);
 				}
 				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge() === firstUploader;
 			}
@@ -479,20 +479,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isCurrentUserCanConfirm(): boolean {
+		let canConfirm = false;
 		if (this.currentUserService.isSuperAdmin()) {
-			return true;
+			canConfirm = true;
 		}
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
-		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
-		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
-			return this.isOfficerAndCanApprove;
-		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
+			canConfirm = this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
 		}
-
-		return false;
+		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
+			canConfirm = this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
+		}
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
+			canConfirm = this.isOfficerAndCanApprove;
+		}
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
+			canConfirm = this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+		}
+		return canConfirm;
 	}
 
 	canViewDynamicDocument(): boolean {
@@ -610,6 +613,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		return false;
+	}
+
+	viewDefaultDocument(): void {
+		if (this.itemValue?.fixed_document) {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.itemValue?.fixed_document)),
+			);
+		}
 	}
 
 	viewFile(): void {

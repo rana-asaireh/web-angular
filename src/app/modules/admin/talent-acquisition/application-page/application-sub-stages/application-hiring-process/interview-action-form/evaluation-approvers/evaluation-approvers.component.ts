@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { Evaluation, InterviewApprover, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewApprover, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Component({
 	selector: 'hyr-evaluation-approvers',

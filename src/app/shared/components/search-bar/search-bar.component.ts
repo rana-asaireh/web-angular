@@ -42,7 +42,8 @@ export class SearchBarComponent implements OnInit {
 	@Output() extraFilterSearch = new EventEmitter<any>();
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
-
+	@Input() filterKey = '';
+	filterInput!: Dropdown;
 	query: InputBase<string> = new TextBox({
 		key: 'query',
 		label: this.searchLabel || 'others.search',
@@ -55,17 +56,6 @@ export class SearchBarComponent implements OnInit {
 		value: this.queryValue || '',
 	});
 
-	filterInput: Dropdown = new Dropdown({
-		key: 'filter',
-		label: 'Search',
-		config: {
-			hideTopLabel: true,
-		},
-		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
-		validation: { required: false },
-		placeholder: this.filterPlaceHolder || 'settings.admin.status',
-		value: this.filter || '',
-	});
 	rangeFrom: InputBase<string> = new TextBox({
 		key: 'rangeFrom',
 		label: 'others.range_from',
@@ -94,6 +84,7 @@ export class SearchBarComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.generateFilterInput();
 		this.addFormInputs();
 		this.query.label = this.searchLabel || this.translateService.instant('others.shared.search_bar.label');
 		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
@@ -101,7 +92,9 @@ export class SearchBarComponent implements OnInit {
 			return item;
 		});
 		this.route.queryParams.subscribe(param => {
-			this.filterInput.value = param?.filter || FilterStatusOptions.ACTIVE;
+			this.filterInput.value = this.filterKey
+				? this.formData[this.filterKey] || FilterStatusOptions.ACTIVE
+				: param?.filter || FilterStatusOptions.ACTIVE;
 			this.query.value = param?.query || '';
 			this.rangeFrom.value = param?.rangeFrom || '';
 			this.rangeTo.value = param?.rangeTo || '';
@@ -119,6 +112,19 @@ export class SearchBarComponent implements OnInit {
 		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
+	}
+	generateFilterInput(): void {
+		this.filterInput = new Dropdown({
+			key: this.filterKey ? this.filterKey : 'filter',
+			label: 'Search',
+			config: {
+				hideTopLabel: true,
+			},
+			options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
+			validation: { required: false },
+			placeholder: this.filterPlaceHolder || 'settings.admin.user_status',
+			value: this.filter || '',
+		});
 	}
 	ngOnChange(changes: SimpleChanges): void {
 		if (changes.filter?.currentValue) {
@@ -144,7 +150,7 @@ export class SearchBarComponent implements OnInit {
 		if (!this.showRangeFrom && !this.showRangeTo && !this.extraFilters.length) {
 			if (this.formData.filter && !isNotNullable(this.formData.query)) {
 				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'filter', value: this.formData.filter }]);
-			} else if (!this.formData.filter && isNotNullable(this.formData.query)) {
+			} else if (!(this.formData.filter || this.formData[this.filterKey]) && isNotNullable(this.formData.query)) {
 				this.filtersV2Service.addSearchBarValuesToUrl([{ key: 'query', value: this.formData.query }]);
 			} else if (this.shouldReflectOnUrl) {
 				this.filtersV2Service.addSearchBarValuesToUrl([
@@ -183,7 +189,10 @@ export class SearchBarComponent implements OnInit {
 
 	addFormInputs(): void {
 		this.form.addControl('query', this.inputsGenerator.generateFormControl(this.query));
-		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filterInput));
+		this.form.addControl(
+			this.filterKey ? this.filterKey : 'filter',
+			this.inputsGenerator.generateFormControl(this.filterInput),
+		);
 		if (this.showRangeFrom) {
 			this.form.addControl('rangeFrom', this.inputsGenerator.generateFormControl(this.rangeFrom));
 		}

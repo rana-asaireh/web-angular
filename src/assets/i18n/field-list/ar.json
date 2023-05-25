@@ -2,6 +2,8 @@
     "fields_list": {
         "show_deleted": "اظهار المحذوف",
         "hide_deleted": "اخفاء المحذوف",
+        "agency_applications" : "تطبيقات الوكالة",
+        "agency_candidates" : "مرشحون الوكالة",
         "contract_periods":"مدة العقود",
         "same_field_already_added": "الحقل مضاف مسبقا",
         "education_grading_system_range": "مستوى العلامات",
@@ -249,6 +251,7 @@
         "registration_date_to": "تاريخ التسجيل إلى",
         "registration_date_from": "تاريخ التسجيل من",
         "sign_up_date": "تاريخ التسجيل",
-        "basic information": "المعلومات الأساسية"
+        "basic information": "المعلومات الأساسية",
+        "Enter Your Employment Number": "أدخل رقمك الوظيفي"
     }
 }

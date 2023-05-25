@@ -97,12 +97,15 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	ACCEPT_OFFER: 'accept-offer',
 	REJECT_OFFER: 'reject-offer',
 	SHARE_OFFER: 'share-offer',
+	TEAM_FEEDS: 'team-feeds',
 };
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
 };
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
+
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
@@ -131,6 +134,11 @@ export const SHARED_ITEM_STATUS = {
 	PENDING: 2,
 	WAITING: 3,
 };
+export const STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+};
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE: 'your job application has been moved to next stage',
@@ -144,6 +152,12 @@ export enum EVALUATION_APPROVAL_STATUS {
 	PENDING = 2,
 	ACCEPTED = 1,
 	REJECTED = 0,
+}
+
+export enum JOB_SUGGESTION_ACTION {
+	DEFAULT_JOB_ACTION = 0,
+	SUGGEST_JOB = 1,
+	CONVERT_SUGGESTED_JOB = 2,
 }
 
 export enum JOB_OFFER_LINK_TYPES {

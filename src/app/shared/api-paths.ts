@@ -6,6 +6,7 @@ export const apiPaths = {
 		createDictionaryLanguage: `${environment.apiPath}/dictionary-languages`,
 		deleteDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
 		updateDictionaryLanguage: `${environment.apiPath}/dictionary-languages/{id}`,
+		defaultLanguage: `${environment.apiPath}/dictionary-languages/default`,
 		setPreferredLanguage: `${environment.apiPath}/users/preferred-lang`,
 	},
 	translation: {
@@ -33,6 +34,8 @@ export const apiPaths = {
 		resetMultiFactorAuthentication:
 			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
+		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
+		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 	},
 	admin: {
 		users: {
@@ -44,6 +47,7 @@ export const apiPaths = {
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
+			getSchedule: `${environment.apiPath}/users/schedule`,
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
@@ -735,6 +739,14 @@ export const apiPaths = {
 			update: `${environment.apiPath}/agencies/documents/{id}`,
 			delete: `${environment.apiPath}/agencies/{agency_id}/documents/{id}`,
 		},
+		addCandidate: `${environment.apiPath}/agencies/add-candidate`,
+		deleteCandidate: `${environment.apiPath}/agencies/remove-agency-candidate/{id}`,
+		getAgencyCandidates: `${environment.apiPath}/agencies/agency-candidates/{id}`,
+		convertAgencyCandidate: `${environment.apiPath}/agencies/convert-agency-candidate/{id}`,
+		getAgencyCandidate: `${environment.apiPath}/agencies/candidate/{id}`,
+		bulkCandidateTemplate: `${environment.apiPath}/agencies/bulk-candidate-template`,
+		agencyCandidateAction: `${environment.apiPath}/agencies/agency-candidate-action/{action}/{id}`,
+		validateBulkCandidate: `${environment.apiPath}/agencies/bulk-candidate-upload`,
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
@@ -769,6 +781,7 @@ export const apiPaths = {
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
+		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

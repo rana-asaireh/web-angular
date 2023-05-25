@@ -43,7 +43,7 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() loadItem = false;
 	@Input() isIconCard = false;
 	@Output() itemActionClicked = new EventEmitter<any>();
-
+	docsCopy: Item[] = [];
 	dndEffectAllowed: EffectAllowed = 'move';
 	newItemIndex: number | undefined;
 	objectToSave!: Item;
@@ -60,6 +60,7 @@ export class ListComponent implements OnInit, OnChanges {
 	canDelete = false;
 	languages: any[] = [];
 	isAgeGroup = false;
+	language = '';
 
 	constructor(
 		private listService: ListService,
@@ -83,6 +84,7 @@ export class ListComponent implements OnInit, OnChanges {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
@@ -132,9 +134,15 @@ export class ListComponent implements OnInit, OnChanges {
 							return 0;
 						}),
 					};
+					if (this.isDragAndDrop) {
+						this.docsCopy = [...this.list.docs];
+					}
 					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
+					this.dndEffectAllowed = 'move';
 				},
-				() => {},
+				() => {
+					this.dndEffectAllowed = 'move';
+				},
 				() => {},
 			);
 	}
@@ -408,22 +416,22 @@ export class ListComponent implements OnInit, OnChanges {
 			if (typeof this.newItemIndex === 'undefined') {
 				this.newItemIndex = list.length;
 			}
-			console.log(item);
 			// handled ordering with it's special cases
 			this.objectToSave = {
 				...item,
 				name: item[this.type],
-				order:
-					this.newItemIndex > oldItemIndex
+				order: this.docsCopy[
+					(this.newItemIndex > oldItemIndex
 						? this.newItemIndex
 						: oldItemIndex - this.newItemIndex === 1
 						? oldItemIndex
-						: this.newItemIndex + 1,
+						: this.newItemIndex + 1) - 1
+				].order,
 			};
-
+			this.dndEffectAllowed = 'none';
 			this.listService.updateItem(this.apiPathsObject, item._id, this.type, this.objectToSave).subscribe(
 				() => {
-					this.dndEffectAllowed = 'move';
+					this.loadItems();
 				},
 				() => {
 					this.dndEffectAllowed = 'move';

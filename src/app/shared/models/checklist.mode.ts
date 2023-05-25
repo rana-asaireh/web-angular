@@ -27,4 +27,5 @@ export interface ChecklistResponse {
 	actions: ChecklistAction[];
 	_id: string;
 	hospital?: string;
+	fixed_document?: string;
 }

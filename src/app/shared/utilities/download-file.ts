@@ -5,6 +5,7 @@
  */
 
 import { ActivatedRoute, Router } from '@angular/router';
+import { VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
@@ -31,8 +32,17 @@ export function downloadFile(fileUlr: string, fileName?: string): void {
 	a.click();
 }
 
-export function viewCv(fileUrl: string, fileKey: string, route?: ActivatedRoute, router?: Router): void {
+export function viewFile(fileUrl: string, fileKey: string, route?: ActivatedRoute, router?: Router): void {
 	const queryParams = { fileUrl, fileKey };
 	const url = router?.createUrlTree(['/viewer'], { queryParams, relativeTo: route }).toString();
 	window.open(url, '_blank');
+}
+
+export function isVideo(file: string): boolean {
+	return (
+		VIDEO_EXTENSIONS.includes(file.slice(-2)) ||
+		VIDEO_EXTENSIONS.includes(file.slice(-3)) ||
+		VIDEO_EXTENSIONS.includes(file.slice(-4)) ||
+		VIDEO_EXTENSIONS.includes(file.slice(-5))
+	);
 }

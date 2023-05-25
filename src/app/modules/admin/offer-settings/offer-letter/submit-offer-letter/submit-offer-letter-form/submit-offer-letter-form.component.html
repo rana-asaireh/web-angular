@@ -18,6 +18,15 @@
 				<div class="d-flex justify-content-start">
 					<hyr-form-input [input]="templateType" [form]="formGroup"></hyr-form-input>
 				</div>
+				<div class="d-flex flex-column">
+					<hyr-form-input
+						*ngFor="let levelSchema of levelSchemas; index as i"
+						[input]="levelSchema"
+						[form]="formGroup"
+						class="mb-3"
+					></hyr-form-input>
+				</div>
+
 				<div class="my-5">
 					<div *ngIf="formGroup.value?.is_document">
 						<hyr-form-input [input]="upload" [form]="formGroup"></hyr-form-input>
@@ -41,7 +50,7 @@
 				>
 				</hyr-button>
 				<hyr-button
-					[label]="action === 'create' ? 'settings.offer_settings.save' : 'settings.offer_settings.update'"
+					[label]="action === 'create' ? 'others.save' : 'settings.offer_settings.update'"
 					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
 					[disabled]="

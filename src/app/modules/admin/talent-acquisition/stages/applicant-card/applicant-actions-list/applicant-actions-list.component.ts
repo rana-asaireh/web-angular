@@ -18,7 +18,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile, viewCv } from '@shared/utilities/download-file';
+import { downloadFile, viewFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../services/download-profile.service';
@@ -626,7 +626,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			});
 			return;
 		} else {
-			viewCv(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileUrl, fileKey, this.route, this.router);
 		}
 	}
 
@@ -710,5 +710,30 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 				.docs as InterviewGETModel[];
 			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
 		});
+	}
+
+	moveCandidateToNextStage(result: {
+		applicantDataId: string;
+		nextStageId: string;
+		notifyCandidate: boolean;
+		htmlProfile?: string;
+	}): void {
+		this.talentAcquisitionService
+			.moveToStage(
+				result.applicantDataId,
+				result.nextStageId,
+				result.notifyCandidate,
+				result.htmlProfile !== '' ? result.htmlProfile : '',
+			)
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.candidateMovedToNextStage.emit();
+			});
 	}
 }
