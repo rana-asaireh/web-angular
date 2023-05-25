@@ -106,7 +106,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			},
 			validations: {
 				exists: this.isApproveReasonRequired,
-				min: 10,
+				min: this.isApproveReasonRequired ? 10 : 0,
 				max: 255,
 			},
 		};
