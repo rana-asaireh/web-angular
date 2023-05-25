@@ -42,6 +42,7 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
+import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -1001,6 +1002,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
+		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
@@ -1016,13 +1018,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Total_Experience}',
-				value: this.application?.jobseeker?.years_of_experience
-					? this.translateFieldService.singularOrPluralFormat({
-							to: this.application?.jobseeker?.years_of_experience,
-							word: 'job_seeker.year',
-							words: 'job_seeker.years',
-					  })
-					: '',
+				value: this.translateService.instant(
+					pluralTranslate.transform(
+						'settings.offer_settings.year',
+						this.application?.jobseeker?.years_of_experience,
+					),
+					{ days: this.application?.jobseeker?.years_of_experience || 0 },
+				),
 			},
 			{
 				name: '${Candidate_Highest_Education}',

@@ -118,7 +118,11 @@
         "add_certificate": "أضف شهادة",
         "months": "شهور",
         "years": "سنوات",
-        "year": "سنة",
+        "year": {
+            "singular" : "سنة",
+            "two" : "سنة",
+            "plural" :"سنوات"
+        },
         "current_job_type": "نوع الوظيفة الحالية",
         "notice_period": "فترة إشعار",
         "professional_information_update_success": "!تم تحديث المعلومات المهنية بنجاح",
