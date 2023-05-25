@@ -47,6 +47,7 @@ export class CandidatesListV2Component implements OnInit {
 			hideTopLabel: false,
 			classes: 'w-100',
 			dropdownPosition: 'top',
+			isSearchable: false,
 		},
 	};
 	searchBarForm: FormGroup = new FormGroup({});
@@ -84,6 +85,7 @@ export class CandidatesListV2Component implements OnInit {
 	}
 
 	reset(event: FormGroup): void {
+		console.log(event);
 		this.filtersV2Service.resetFilters(event);
 		this.candidateSearchFilterBuilder.reset();
 		this.resetSearch.emit(true);
