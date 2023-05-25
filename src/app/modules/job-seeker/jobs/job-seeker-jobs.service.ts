@@ -114,7 +114,6 @@ export class JobSeekerJobsService {
 			extraDetails?.years_of_experience_from &&
 			extraDetails?.years_of_experience_to
 		) {
-			console.log(extraDetails?.years_of_experience_from, extraDetails?.years_of_experience_to);
 			this.mainInfoList.push({
 				label: name,
 				value: `${extraDetails?.years_of_experience_from} - 
