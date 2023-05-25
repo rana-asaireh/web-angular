@@ -1,4 +1,10 @@
-<a *ngIf="user" class="d-flex align-items-center user-card-container" (click)="dropdown.open()">
+<a
+	*ngIf="user"
+	class="d-flex align-items-center user-card-container card-container-mz"
+	(mouseout)="dropdown.close()"
+	(mouseover)="dropdown.open()"
+	(click)="dropdown.open()"
+>
 	<div class="col text-right">
 		<div class="font-weight-bold text-dark fs-14">{{ user.full_name }}</div>
 		<div class="user-role fs-14 text-secondary">{{ userRole }}</div>
