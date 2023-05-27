@@ -18,6 +18,12 @@
 		[readOnly]="input.config?.isReadOnly"
 		[class.no-resize]="input.config?.disableResize"
 		(ngModelChange)="onChange()"
+		(input)="autoResizing($event)"
+		[class.auto-resize]="input.config?.autoResize"
+		(paste)="onPaste($event)"
 	>
 	</textarea>
+</div>
+<div class="text-danger fs-11 text-lowercase mt-1" *ngIf="resizeTextareaErrMsg">
+	{{ 'validation.maximum_rows' | translate }} {{ this.input.config?.maxRows }}
 </div>

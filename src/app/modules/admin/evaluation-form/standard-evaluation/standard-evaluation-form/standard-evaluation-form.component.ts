@@ -51,6 +51,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		label: '',
 		config: {
 			rows: 7,
+			autoResize: true,
+			maxRows: 15,
 		},
 	});
 	recommendationOptionsInput = new Radio({

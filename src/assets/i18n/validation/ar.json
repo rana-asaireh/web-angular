@@ -7,6 +7,7 @@
         "This_title_is_already_used" : "عنوان النموذج : {{value}} مستخدم بالفعل",
         "this_job_code_is_already_used" : "الكود الوظيفي : {{value}} مستخدم بالفعل",
         "is_required": "حقل اجباري",
+        "maximum_rows": "يجب أن يكون الحد الأقصى لعدد الصفوف",
         "should_less_than": "يجب أن يكون أقل من",
         "should_more_than": "يجب أن يكون أكثر من",
         "invalid_credentials": "بيانات الاعتماد غير صالحة",
