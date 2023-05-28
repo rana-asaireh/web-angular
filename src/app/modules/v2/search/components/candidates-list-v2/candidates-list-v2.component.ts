@@ -47,6 +47,7 @@ export class CandidatesListV2Component implements OnInit {
 			hideTopLabel: false,
 			classes: 'w-100',
 			dropdownPosition: 'top',
+			isSearchable: false,
 		},
 	};
 	searchBarForm: FormGroup = new FormGroup({});
