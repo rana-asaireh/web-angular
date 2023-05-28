@@ -31,7 +31,52 @@
 					*ngIf="!stageDetails?.fixed"
 				></hyr-form-input>
 				<div class="d-flex flex-wrap w-100 mt-2">
+					<div class="col-md-6 col-lg-4">
+						<hyr-dynamic-input-painter
+							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+							[inputData]="offerLetters"
+							[formGroup]="form"
+							[keyReference]="offerLettersInputKeyRef"
+							(dropDownSearch)="offerLettersSearch($event)"
+							(dropDownCleared)="offerLettersSearch()"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+				<div class="d-flex flex-wrap w-100 mt-2">
 					<div class="col-md-3">
+						<hyr-dynamic-input-painter
+							[inputData]="salaryScaleApprovers"
+							[formGroup]="form"
+							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="skipCandidateAction"
+							[formGroup]="form"
+							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+							(checkboxUpdated)="
+								booleanParamChanged(
+									skipCandidateAction.key,
+									candidateSignatureRequired.key,
+									initialCandidateSigniture.key
+								)
+							"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="allApproversSignaturesRequired"
+							[formGroup]="form"
+							(checkboxUpdated)="
+								booleanParamChanged(
+									allApproversSignaturesRequired.key,
+									finalApproverSignatureRequired.key
+								)
+							"
+							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="salaryToBeOffered"
+							[formGroup]="form"
+							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+						></hyr-dynamic-input-painter>
 						<hyr-form-input
 							[input]="informCandidateToResign"
 							[form]="form"
@@ -50,11 +95,18 @@
 							[input]="candidateSignatureRequired"
 							[form]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+							(checkboxUpdated)="toggleSkipCandidateAction()"
 						></hyr-form-input>
 						<hyr-form-input
 							[input]="finalApproverSignatureRequired"
 							[form]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+							(checkboxUpdated)="
+								booleanParamChanged(
+									finalApproverSignatureRequired.key,
+									allApproversSignaturesRequired.key
+								)
+							"
 						></hyr-form-input>
 						<hyr-form-input
 							[input]="onSiteCandidateSignature"
@@ -69,6 +121,7 @@
 							[input]="initialCandidateSigniture"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 							[form]="form"
+							(checkboxUpdated)="toggleSkipCandidateAction()"
 						></hyr-form-input>
 					</div>
 					<div class="col-md-3">

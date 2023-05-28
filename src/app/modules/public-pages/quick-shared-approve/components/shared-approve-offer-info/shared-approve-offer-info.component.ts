@@ -8,4 +8,5 @@ import { HireOfferModel } from '@shared/models/hiring-offer.model';
 })
 export class SharedApproveOfferInfoComponent {
 	@Input() offer!: HireOfferModel;
+	@Input() currentStageName!: string;
 }

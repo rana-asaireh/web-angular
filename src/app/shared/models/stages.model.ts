@@ -1,6 +1,7 @@
 import { DynamicInput } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
+import { OfferLetter } from './hiring-offer.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -29,6 +30,11 @@ export interface Stage {
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
+	offer_letters?: OfferLetter[];
+	salary_scale_approvers?: boolean;
+	skip_candidate_action?: boolean;
+	all_approvers_signature_required?: boolean;
+	salary_to_be_offered?: boolean;
 }
 
 export interface StagesList {
