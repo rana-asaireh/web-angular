@@ -2849,27 +2849,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
-		const fieldValue = this.form.getRawValue()?.[fieldName];
+		const fieldValue = this.form.getRawValue()?.[fieldName] as string | string[];
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
-			if (!options.find(item => fieldValue === item.key)) {
-				if (Array.isArray(fieldValue)) {
-					options.splice(
-						options.length,
-						0,
-						...this.formInitialValue[fieldName + 'Item']
-							.filter((fieldObject: any) => fieldObject._id !== ALL_OPTIONS_ID)
-							.map((fieldObject: any, index: number) => {
-								return {
-									id: index,
-									key: fieldObject._id,
-									value: fieldObject?.translations
-										? fieldObject?.translations?.[this.language].job_post
-										: fieldObject.job_post || fieldObject.name,
-								};
-							}),
-					);
-					options = this.removeDuplicatedOption(options, fieldValue[0]);
-				} else {
+			if (Array.isArray(fieldValue)) {
+				fieldValue.forEach((value, index) => {
+					if (!options.find(item => value === item.key)) {
+						const fieldObject = this.formInitialValue?.[fieldName + 'Item']?.[index];
+						options.push({
+							id: options.length,
+							key: fieldObject?._id,
+							value: fieldObject?.translations
+								? fieldObject?.translations?.[this.language].job_post
+								: fieldObject.job_post || fieldObject.name,
+						});
+					}
+				});
+			} else {
+				if (!options.find(item => fieldValue === item.key)) {
 					options.splice(
 						options.length,
 						0,
@@ -2885,31 +2881,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								};
 							}),
 					);
-					options = this.removeDuplicatedOption(options, fieldValue);
 				}
 			}
 		}
-	}
-
-	removeDuplicatedOption(
-		options: { id: string; key: string; value: string }[],
-		fieldValue: string,
-	): { id: string; key: string; value: string }[] {
-		let optionIndex = -1;
-		const optionsWithoutDuplication: { id: string; key: string; value: string }[] = [];
-		options.map(item => {
-			optionIndex = optionsWithoutDuplication.findIndex(
-				option => option.key === fieldValue || option.key === item.key,
-			);
-			if (!optionsWithoutDuplication.length) {
-				optionsWithoutDuplication.push(item);
-			} else if (optionIndex > -1) {
-				options.splice(optionIndex, 1);
-			} else {
-				optionsWithoutDuplication.push(item);
-			}
-		});
-		return optionsWithoutDuplication;
 	}
 
 	dropdownChanged(event: any, field: JobPostField): void {
