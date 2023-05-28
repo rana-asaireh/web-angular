@@ -16,7 +16,13 @@
 }
 .drop-menu {
 	margin-top: 25px !important;
-	min-width: 200px;
+	min-width: 230px;
+}
+.user-card-container::after {
+	content: '';
+	width: 242px;
+	height: 200px;
+	position: absolute;
 }
 
 ::ng-deep {
