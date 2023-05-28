@@ -1186,6 +1186,8 @@
             "required_field": "حقل مطلوب",
             "two_way_upload": "اتجاهين للتحميل",
             "recruiter": "مسؤول التوظيف",
+            "hiring_manager": "مدير التوظيف",
+            "multi_levels_approvers":"المعتمدون على مستويات متعددة",
             "agency": "وكالة",
             "candidate": "مرشح",
             "in_charge": "مسؤول عن",
@@ -1231,7 +1233,8 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية"
-            }
+            },
+         "static_approvers":"المعتمدون الثابتون"
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
