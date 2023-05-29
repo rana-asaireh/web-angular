@@ -23,6 +23,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'candidate_search.select_job',
+		placeholder: 'others.select',
 		validation: { required: true },
 		config: {
 			isSearchable: true,
