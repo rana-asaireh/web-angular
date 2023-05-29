@@ -44,7 +44,7 @@
 				[disabled]="getNotSelectedLanguage() === languages.AR"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
 			>
 			</hyr-button>
 			<hyr-button
@@ -52,7 +52,7 @@
 				[disabled]="getNotSelectedLanguage() === languages.EN"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-buttons"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
 			>
 			</hyr-button>
 		</div>
