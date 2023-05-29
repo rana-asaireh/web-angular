@@ -80,7 +80,8 @@
 								*ngFor="let item of comment.comment; first as first"
 								class="font-italic opacity-4"
 								[ngClass]="first ? 'text-primary' : ''"
-								>{{ item | translate }}
+							>
+								{{ item | translate }}
 							</span>
 							<p class="font-italic opacity-4" *ngIf="comment.reason">
 								<ng-container
@@ -99,6 +100,10 @@
 
 					<ng-template #elseBlock>
 						<div *ngIf="comment.comment" class="font-italic opacity-4">
+							<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS"
+								>{{ 'talent_acquisition.team_feeds' | translate }} :
+							</span>
+
 							<span>"</span>
 							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 							<span>"</span>

@@ -88,9 +88,9 @@
 
 <ng-template #errorMsg>
 	<label *ngIf="minErrorMsg"
-		>{{ 'validation.minimum_value_should_be' | translate }} {{ input?.validation?.min }}</label
+		>{{ 'validation.maximum_value_should_more_than' | translate }} {{ input?.validation?.min }}</label
 	>
 	<label *ngIf="maxErrorMsg"
-		>{{ 'validation.maximum_value_should_be' | translate }} {{ input?.validation?.max }}</label
+		>{{ 'validation.minimum_value_should_less_than' | translate }} {{ input?.validation?.max }}</label
 	>
 </ng-template>

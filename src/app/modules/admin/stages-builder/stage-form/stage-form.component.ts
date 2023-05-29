@@ -302,6 +302,7 @@ export class StageFormComponent implements OnInit {
 							input_definition: item.input_definition,
 							incharge_officers: item.incharge_officers,
 							officer_approvers: item.officer_approvers,
+							document_upload: item.document_upload,
 						};
 					}),
 				};
@@ -393,6 +394,17 @@ export class StageFormComponent implements OnInit {
 	}
 
 	associatedActionDropdownChanged(event: any): void {
+		if (this.selectedAction && this.selectedAction.name === this.ACTIONS.OFFER_CYCLE) {
+			this.form?.patchValue({
+				joining_date_required: null,
+				allowed_joining_days: null,
+				with_routing_doc: null,
+				candidate_signature_required: null,
+				final_approver_signature_required: null,
+				on_site_candidate_signature: null,
+				initial_candidate_signature: null,
+			});
+		}
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 	}
 

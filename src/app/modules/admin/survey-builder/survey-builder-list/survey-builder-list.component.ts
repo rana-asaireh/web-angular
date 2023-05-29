@@ -110,7 +110,7 @@ export class SurveyBuilderListComponent implements OnInit {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.survey.delete_form_modal_text', {
+		modal.componentInstance.body = this.translateService.instant('settings.survey.delete_form_modal_text_confirm', {
 			form: name,
 		});
 

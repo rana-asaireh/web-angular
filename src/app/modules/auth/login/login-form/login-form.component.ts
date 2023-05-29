@@ -14,6 +14,7 @@ import {
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LOGIN_PROVIDERS } from '@shared/constants/general';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-login-form',
@@ -52,7 +53,7 @@ export class LoginFormComponent implements OnInit {
 		password: '',
 		token: '',
 	};
-	websiteSettings: any = {};
+	websiteSettings!: WebsiteSettings;
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 
 	constructor(

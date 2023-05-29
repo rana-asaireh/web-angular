@@ -103,7 +103,9 @@ export class RolesListComponent implements OnInit {
 
 	deleteModal(role: Role): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		const alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
+		const alertText = role.deleted
+			? 'settings.admin.roles.restore_text_confirm'
+			: 'settings.admin.roles.delete_text_confirm';
 		modal.componentInstance.body = this.translateService.instant(alertText, {
 			role: role.name,
 		});

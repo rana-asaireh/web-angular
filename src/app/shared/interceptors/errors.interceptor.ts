@@ -13,6 +13,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
+	isShowErrorMessage = true;
+
 	constructor(
 		private toastService: ToastService,
 		private domSanitizer: DomSanitizer,
@@ -31,18 +33,24 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return translation !== key && translation !== '';
 	}
 
-	sendToastMessage(errorMessage: string) {
+	sendToastMessage(errorMessage: string): void {
 		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 		if (!translatedErrorMessage.includes('validation.')) {
 			errorMessage = translatedErrorMessage;
 		}
 		errorMessage = errorMessage || this.translateService?.instant('others.api_error');
-		this.toastService.show(errorMessage, {
-			classname: 'bg-danger text-light',
 
-			html: true,
-		});
+		if (this.isShowErrorMessage) {
+			this.toastService.show(errorMessage, {
+				classname: 'bg-danger text-light',
+				html: true,
+			});
+		}
+
+		if (errorMessage === 'expired_system') {
+			this.isShowErrorMessage = false;
+		}
 	}
 
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -51,13 +59,24 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				// to handle when user session is interrupted
-				if (error?.error?.message === 'session_interrupted' || error?.error?.message === 'Invalid token') {
+				// to handle when user session is interrupted or expired system
+				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
-					this.router.navigate(['auth'], {
-						relativeTo: this.activatedRoute,
-						queryParams: { ['isSessionInterrupted']: true },
-					});
+					this.router
+						.navigate(['auth'], {
+							relativeTo: this.activatedRoute,
+							...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
+								queryParams: { ['isSessionInterrupted']: true },
+							}),
+						})
+						.then(() => {
+							// because there is a delayed requests and we need to show expired error message one time
+							if (error?.error?.message === 'expired_system') {
+								setTimeout(() => {
+									this.isShowErrorMessage = true;
+								}, 5000);
+							}
+						});
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen

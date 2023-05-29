@@ -86,7 +86,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	handleDeleteRestoreModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
-			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+			!form.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',
 			{
 				value: form.name,
 			},

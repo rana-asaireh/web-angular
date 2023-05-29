@@ -78,7 +78,11 @@
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						></hyr-form-input>
 						<hyr-dynamic-input-painter
-							*ngIf="this.form.value.joining_date_required"
+							*ngIf="
+								this.form.value.joining_date_required &&
+								selectedAction &&
+								selectedAction.name === ACTIONS.OFFER_CYCLE
+							"
 							[inputData]="allowedJoiningDates"
 							[formGroup]="form"
 						></hyr-dynamic-input-painter>

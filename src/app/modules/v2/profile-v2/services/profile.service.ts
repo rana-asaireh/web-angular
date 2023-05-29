@@ -6,6 +6,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Profile } from '@shared/models/profile.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 
 @Injectable({
 	providedIn: 'root',
@@ -104,5 +106,14 @@ export class ProfileService {
 
 	careerFairEventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
 		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
+	}
+
+	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
+		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+		if (!isVideo(fileKey)) {
+			viewFile(fileUrl, fileKey, route, router);
+		} else {
+			downloadFile(fileUrl);
+		}
 	}
 }

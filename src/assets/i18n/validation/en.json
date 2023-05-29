@@ -22,6 +22,8 @@
         "email_unique_validation": "Email should be unique",
         "minimum_value_should_be": "Minimum value should be ",
         "maximum_value_should_be": "Maximum value should be ",
+        "minimum_value_should_less_than": "Minimum value should be less than",
+        "maximum_value_should_more_than": "Maximum value should be more than",
         "password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
         "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
@@ -35,6 +37,7 @@
         "should_be_num_characters":"should be {{value}} characters",
         "should_be_greater_than_num_characters":"should be greater than {{value}} characters",
         "one_level_is_required_at_least":"One level is required at least ",
-        "please_check_section_fields_value":"Please check {{section}} fields value"
+        "please_check_section_fields_value":"Please check {{section}} fields value",
+        "expired_system":"Your system license is expired please contact the administrator"
     }
 }

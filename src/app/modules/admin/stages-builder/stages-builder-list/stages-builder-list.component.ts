@@ -54,7 +54,10 @@ export class StagesBuilderListComponent implements OnInit {
 			this.activatedRoute.paramMap.subscribe((param: ParamMap) => {
 				// read selected filter or search query from url if exist
 				const queryParams = this.activatedRoute.snapshot.queryParams;
-				this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
+				this.searchQuery = {
+					status: queryParams?.filter || FilterStatusOptions.ACTIVE,
+					name: queryParams?.term || '',
+				};
 				this.templateId = param.get('templateId') || '';
 
 				this.paginationService.pagination.page = +(params.get('page') || '1');

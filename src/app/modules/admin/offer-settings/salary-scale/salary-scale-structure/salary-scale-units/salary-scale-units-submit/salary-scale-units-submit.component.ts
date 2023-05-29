@@ -33,9 +33,9 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 				salaryScaleUnitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
 			});
 			this.formGroup.value.translations = salaryScaleUnitTranslation;
-			this.formGroup.value.name = this.formGroup.value.translations[LANGUAGE.AR.toUpperCase()]?.name
-				? this.formGroup.value.translations[LANGUAGE.AR.toUpperCase()]?.name
-				: this.formGroup.value.translations[LANGUAGE.EN.toUpperCase()]?.name;
+			this.formGroup.value.name = this.formGroup.value.translations[LANGUAGE.EN.toUpperCase()]?.name
+				? this.formGroup.value.translations[LANGUAGE.EN.toUpperCase()]?.name
+				: this.formGroup.value.translations[LANGUAGE.AR.toUpperCase()]?.name;
 			this.formGroup.markAllAsTouched();
 			if (!this.formGroup.invalid) {
 				this.modal.close(this.formGroup?.value);

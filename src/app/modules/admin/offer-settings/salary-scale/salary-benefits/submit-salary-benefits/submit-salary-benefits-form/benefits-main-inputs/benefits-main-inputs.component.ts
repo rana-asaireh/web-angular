@@ -233,11 +233,13 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.country?._id,
-								value: this.benefitDetails?.country?.job_post,
-							},
+							...(!searchQuery?.data?.term && {
+								currentOption: {
+									id: this.benefitDetails ? 0 : -1,
+									key: this.benefitDetails?.country?._id,
+									value: this.benefitDetails?.country?.job_post,
+								},
+							}),
 						},
 					};
 
@@ -259,14 +261,17 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			.subscribe((data: any) => {
 				if (this.nationality.config) {
 					// if nationality not in the list
-					this.benefitDetails?.candidate_nationalities?.map((item: any) => {
-						const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
-							return nationality._id === item._id;
+
+					if (!searchQuery?.data?.term) {
+						this.benefitDetails?.candidate_nationalities?.map((item: any) => {
+							const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
+								return nationality._id === item._id;
+							});
+							if (candidateNationalityIndex < 0) {
+								data.docs.push(item);
+							}
 						});
-						if (candidateNationalityIndex < 0) {
-							data.docs.push(item);
-						}
-					});
+					}
 
 					this.nationality = {
 						...this.nationality,
@@ -274,18 +279,20 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						config: {
 							isSearchable: true,
 							multiple: true,
-							currentOption: this.benefitDetails?.candidate_nationalities?.length && {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.candidate_nationalities[0]?._id,
-								value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
-							},
+							...(!searchQuery?.data?.term && {
+								currentOption: this.benefitDetails?.candidate_nationalities?.length && {
+									id: this.benefitDetails ? 0 : -1,
+									key: this.benefitDetails?.candidate_nationalities[0]?._id,
+									value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
+								},
+							}),
 						},
 					};
 				}
 			});
 	}
 
-	getCitiesList(searchQuery: any = ''): void {
+	getCitiesList(searchQuery: any = '', resetCities = false): void {
 		this.countriesAndCitiesService
 			.getCitiesList(
 				this.selectedCountryId,
@@ -299,11 +306,14 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: this.benefitDetails?.city && {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.city._id,
-								value: this.benefitDetails?.city.job_post,
-							},
+							...(!searchQuery?.data?.term &&
+								!resetCities && {
+									currentOption: this.benefitDetails?.city && {
+										id: this.benefitDetails ? 0 : -1,
+										key: this.benefitDetails?.city._id,
+										value: this.benefitDetails?.city.job_post,
+									},
+								}),
 						},
 					};
 				}
@@ -317,7 +327,8 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			// reset cities
 			this.mainInfo.controls.city.patchValue([]);
 			this.city.options = [];
-			this.getCitiesList();
+			this.city.value = '';
+			this.getCitiesList('', true);
 		}
 	}
 

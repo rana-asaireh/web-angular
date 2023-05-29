@@ -22,6 +22,8 @@
         "email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
         "minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
         "maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
+        "minimum_value_should_less_than": "يجب أن تكون القيمة الدنيا أقل من",
+        "maximum_value_should_more_than": "يجب أن تكون القيمة القصوى أكثر من",
         "password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
         "email already exists": "البريد الالكتروني موجود بالفعل",
         "file_max_size": "الملف الذي قمت باختياره تجاوز الحجم المسموح ({{size}} MB)",
@@ -35,6 +37,7 @@
         "should_be_num_characters":"يجب ان يكون {{value}} احرف",
         "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
         "one_level_is_required_at_least":"مستوى واحد مطلوب على الأقل",
-        "please_check_section_fields_value":"يرجى التأكد من قيم حقول {{section}} "
+        "please_check_section_fields_value":"يرجى التأكد من قيم حقول {{section}} ",
+         "expired_system":"انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام"
     }
 }

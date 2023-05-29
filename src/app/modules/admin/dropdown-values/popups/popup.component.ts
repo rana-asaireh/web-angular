@@ -32,6 +32,7 @@ export class CreatePopupComponent implements OnInit {
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	showFromToErrorMsg = false;
+	showFromToErrorMsglabel = '';
 	showMinMaxErrorMsg = false;
 	uploadInProgress = false;
 	name: InputBase<string> = new TextBox({
@@ -170,6 +171,15 @@ export class CreatePopupComponent implements OnInit {
 			Number(this.form.get(this.experienceTo.key)?.value);
 		this.showMinMaxErrorMsg =
 			Number(this.form.get(this.min.key)?.value) >= Number(this.form.get(this.max.key)?.value);
+		if (this.showFromToErrorMsg) {
+			this.showFromToErrorMsglabel = this.translate.instant(
+				'settings.dropdown_values.from_value_must_be_less_than_to_value',
+				{
+					from_value: this.translate.instant('settings.dropdown_values.experience_from'),
+					to_value: this.translate.instant('settings.dropdown_values.experience_to'),
+				},
+			);
+		}
 		if (this.showFromToErrorMsg || this.showMinMaxErrorMsg) {
 			return;
 		}

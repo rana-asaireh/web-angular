@@ -782,6 +782,7 @@ export const apiPaths = {
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
+		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

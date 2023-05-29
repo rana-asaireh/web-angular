@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -23,9 +23,11 @@ import { UsersService } from '../../../users/services/users.service';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import {
 	BAYANATI_GRADE,
+	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	PDF_EXTENSIONS,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
@@ -245,6 +247,29 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	};
+
+	documentFileCheckbox: DynamicInput = {
+		key: 'document_upload_checked',
+		label: 'settings.stages_builder.document_file_upload',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: { hideTopLabel: true },
+	};
+
+	documentFileUpload: DynamicInput = {
+		key: 'document_upload',
+		label: 'settings.stages_builder.document_file_upload',
+		type: INPUT_BUILDER_TYPES.UPLOAD,
+		validations: { exists: true },
+		config: {
+			hideTopLabel: true,
+			accept: '.pdf,.doc,.docx',
+			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
+			icon: 'upload_file',
+			classes: 'text-primary fs-40',
+			showPreviewContainer: true,
+		},
+	};
+
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
@@ -268,6 +293,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	dropDownOptions: DropDownValue[] = [];
 	selectedInputType = '';
 	BAYANATI_GRADE = BAYANATI_GRADE;
+	isUploading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -403,7 +429,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			incharge_officers: inchargeOfficers,
 			officer_approvers: officerApprovers,
 			is_hospital: !!itemObject.input_definition?.is_hospital,
+			document_upload: this.itemObject?.document_upload?.file_key,
 		});
+		if (this.itemObject?.document_upload?.checked) {
+			this.documentFileCheckbox.value = this.itemObject?.document_upload?.checked;
+			this.documentFileUpload.answer = [this.itemObject?.document_upload?.file_key + ''];
+		}
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
 		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
@@ -739,6 +770,18 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.validateForm();
 	}
 
+	documentFileCheckboxUpdated(event: { event: { control: FormControl } }): void {
+		const ducumentUploadControl = this.form?.get('document_upload');
+		if (event.event?.control?.value) {
+			ducumentUploadControl?.addValidators(Validators.required);
+			this.documentFileUpload.answer = [''];
+			ducumentUploadControl?.setValue('');
+		} else {
+			ducumentUploadControl?.removeValidators(Validators.required);
+		}
+		ducumentUploadControl?.updateValueAndValidity();
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
@@ -775,6 +818,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				exclude_countries_of_residence: !!formValue.exclude_countries_of_residence,
 				selectedCandidateNationalities: this.selectedCandidateNationalities,
 				selectedCountryOfResidence: this.selectedCountryOfResidence,
+				document_upload:
+					formValue.document && !formValue.two_way_upload && formValue.document_upload_checked
+						? { file_key: formValue.document_upload, checked: formValue.document_upload_checked }
+						: undefined,
 			});
 		}
 	}

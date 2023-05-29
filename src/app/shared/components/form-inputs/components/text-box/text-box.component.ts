@@ -56,6 +56,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 
 	validateMin(): void {
 		if (
+			this.input?.validation?.min &&
 			this.form.controls[this.input.key]?.value &&
 			Number(this.form.controls[this.input.key]?.value) < Number(this.input?.validation?.min)
 		) {
@@ -72,7 +73,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		) {
 			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
-			this.form.controls[this.input.key].setValue(null);
 		}
 	}
 

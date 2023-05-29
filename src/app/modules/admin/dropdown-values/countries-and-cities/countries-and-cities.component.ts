@@ -50,6 +50,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canCreateUniversity = false;
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
+	filterKey = 'custom_filter';
 	languages: any[] = [];
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -127,7 +128,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	submitCountriesSearch({ term, status }: any): void {
-		console.log(term);
 		if (term !== undefined) {
 			this.countrySearchQuery.name = term;
 		}
@@ -193,9 +193,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 		}
 	}
-	submitCitiesSearch({ query, filter }: any): void {
-		this.citySearchQuery.name = query;
-		this.citySearchQuery.status = filter;
+	submitCitiesSearch(data: { term: string; [key: string]: unknown }): void {
+		if (data.term !== undefined) {
+			this.citySearchQuery.name = data.term;
+		}
+		if (data?.[this.filterKey] !== undefined) {
+			this.citySearchQuery.status = data[this.filterKey];
+		}
 		this.citiesPagination.page = 1;
 		this.loadCountryCities();
 	}

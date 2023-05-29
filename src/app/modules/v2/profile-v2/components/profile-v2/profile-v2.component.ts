@@ -1,8 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { COMPOSITE } from '@shared/constants/general';
@@ -25,7 +24,6 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { schema } from '@v2/profile-v2/schemas/schema';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
@@ -141,8 +139,7 @@ export class ProfileV2Component implements OnInit {
 				}),
 		},
 		actions: {
-			downloadFile: (fileKey: string) =>
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))),
+			downloadFile: (fileKey: string) => this.profileService.downloadORViewFile(fileKey, this.route, this.router),
 		},
 		changeApiValue: {
 			tags: (value: Tag[]) => {
@@ -176,6 +173,7 @@ export class ProfileV2Component implements OnInit {
 		private translateService: TranslateService,
 		private currentUser: CurrentUserService,
 		private tagsService: TagsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {

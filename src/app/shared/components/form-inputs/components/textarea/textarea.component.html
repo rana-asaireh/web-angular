@@ -15,6 +15,7 @@
 		"
 		aria-label="textarea"
 		[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
+		[class.no-resize]="input.config?.disableResize || input.config?.isDisabled"
 		(ngModelChange)="onChange()"
 	>
 	</textarea>

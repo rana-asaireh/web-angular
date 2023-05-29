@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closePopup()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closePopup()" [isLoading]="isUploading">
 	<ng-template #itemTemplate>
 		<div class="row" *ngIf="form">
 			<div class="col-12 mb-3">
@@ -144,6 +144,22 @@
 					"
 					(checkboxUpdated)="availableForJobSeekerUpdated()"
 				></hyr-form-input>
+				<hyr-dynamic-input-painter
+					*ngIf="form.value.document && !form.value.two_way_upload"
+					[inputData]="documentFileCheckbox"
+					[formGroup]="form"
+					(checkboxUpdated)="documentFileCheckboxUpdated($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					*ngIf="form.value.document && !form.value.two_way_upload && form.value.document_upload_checked"
+					[inputData]="documentFileUpload"
+					[formGroup]="form"
+					(uploadStarted)="isUploading = true"
+					(uploadFailed)="isUploading = false"
+					(uploadEnded)="isUploading = false"
+					(fileRemoved)="isUploading = false"
+					class="col-auto pt-1"
+				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 		<div class="my-2" *ngIf="form && !form.value.document">

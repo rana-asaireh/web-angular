@@ -9,12 +9,13 @@ import { Profile } from '@shared/models/profile.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { viewCv } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/profile-video-modal/profile-video-modal.component';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -39,6 +40,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		private tagsService: TagsService,
 		private router: Router,
 		private route: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {}
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
@@ -58,6 +60,11 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	getProfileImage(): void {
 		this.profileImage = '';
 		if (this.profile?.profile_picture) {
+			// Used to fix profile picture not updating when finishing registration form steps and redirecting to profile.
+			this.profile._id === this.currentUserService.getUserData().user._id
+				? this.currentUserService.setProfilePicture(this.profile.profile_picture)
+				: null;
+
 			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
@@ -103,7 +110,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 				classname: 'bg-danger text-light',
 			});
 		} else {
-			viewCv(file, fileKey, this.route, this.router);
+			viewFile(file, fileKey, this.route, this.router);
 		}
 	}
 

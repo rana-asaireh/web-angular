@@ -24,6 +24,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	styleUrls: ['./job-post-import-modal.component.scss'],
 })
 export class JobPostImportModalComponent implements OnInit {
+	document = document;
 	formGroup: FormGroup = new FormGroup({});
 	importType = new Radio({
 		key: 'import_type',
@@ -33,15 +34,15 @@ export class JobPostImportModalComponent implements OnInit {
 			values: [
 				{
 					value: '',
-					label: 'none_on_import',
+					label: 'none_on_import_new',
 				},
 				{
 					value: BULK_JOB_POST_IMPORT_TYPE.REQUESTED,
-					label: 'requested_on_import',
+					label: 'requested_on_import_new',
 				},
 				{
 					value: BULK_JOB_POST_IMPORT_TYPE.APPROVED,
-					label: 'approved_on_import',
+					label: 'approved_on_import_new',
 				},
 			],
 		},

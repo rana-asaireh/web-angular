@@ -102,6 +102,7 @@ export interface DynamicInputConfigs {
 	publicActionId?: string;
 	fileMaxSize?: string;
 	uploadButtonLabel?: string;
+	disableResize?: boolean;
 }
 
 export interface Validations {
