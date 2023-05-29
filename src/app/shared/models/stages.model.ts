@@ -137,3 +137,27 @@ export interface StageTemplateList {
 	totalDocs: number;
 	totalPages: number;
 }
+
+export interface StageDto {
+	name: string;
+	translations: Translation;
+	skippable: boolean;
+	inform_candidate_to_resign: boolean;
+	final_stage: boolean;
+	joining_date_required: boolean;
+	with_routing_doc: boolean;
+	candidate_signature_required: boolean;
+	initial_candidate_signature: boolean;
+	final_approver_signature_required: boolean;
+	action: string;
+	on_site_candidate_signature: boolean;
+	order: number;
+	cc_stakeholders_on_reject: boolean;
+	allowed_joining_days: boolean;
+	stage_template?: string;
+	offer_letters: string[];
+	salary_scale_approvers: boolean;
+	skip_candidate_action: boolean;
+	all_approvers_signature_required: boolean;
+	salary_to_be_offered: boolean;
+}

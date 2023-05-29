@@ -54,7 +54,7 @@
 							[formGroup]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 							(checkboxUpdated)="
-								booleanParamChanged(
+								stageFlagValueChanged(
 									skipCandidateAction.key,
 									candidateSignatureRequired.key,
 									initialCandidateSigniture.key
@@ -65,7 +65,7 @@
 							[inputData]="allApproversSignaturesRequired"
 							[formGroup]="form"
 							(checkboxUpdated)="
-								booleanParamChanged(
+								stageFlagValueChanged(
 									allApproversSignaturesRequired.key,
 									finalApproverSignatureRequired.key
 								)
@@ -102,7 +102,7 @@
 							[form]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 							(checkboxUpdated)="
-								booleanParamChanged(
+								stageFlagValueChanged(
 									finalApproverSignatureRequired.key,
 									allApproversSignaturesRequired.key
 								)

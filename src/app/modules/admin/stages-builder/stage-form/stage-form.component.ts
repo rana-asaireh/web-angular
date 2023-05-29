@@ -20,7 +20,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
-import { isNotNullable } from '@shared/utilities/object';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
@@ -389,32 +388,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: {
-					name: this.form.value.name.trim(),
-					translations: {
-						EN: { name: this.form.value.name.trim() },
-						AR: { name: this.form.value.translationName.trim() },
-					},
-					skippable: !!this.form.value.skippable,
-					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
-					final_stage: false,
-					joining_date_required: !!this.form.value.joining_date_required,
-					with_routing_doc: !!this.form.value.with_routing_doc,
-					candidate_signature_required: !!this.form.value.candidate_signature_required,
-					initial_candidate_signature: !!this.form.value.initial_candidate_signature,
-					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
-					action: this.form.value.action || undefined,
-					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
-					order: 3,
-					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
-					allowed_joining_days: this.form.value.allowed_joining_days || [],
-					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
-					offer_letters: this.form.value.offer_letters,
-					salary_scale_approvers: !!this.form.value.salary_scale_approvers,
-					skip_candidate_action: !!this.form.value.skip_candidate_action,
-					all_approvers_signature_required: !!this.form.value.all_approvers_signature_required,
-					salary_to_be_offered: !!this.form.value.salary_to_be_offered,
-				},
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value, this.templateId),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -440,32 +414,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: {
-					name: this.form.value.name.trim(),
-					translations: {
-						EN: { name: this.form.value.name.trim() },
-						AR: { name: this.form.value.translationName.trim() },
-					},
-					skippable: !!this.form.value.skippable,
-					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
-					final_stage: false,
-					with_routing_doc: !!this.form.value.with_routing_doc,
-					joining_date_required: !!this.form.value.joining_date_required,
-					candidate_signature_required: !!this.form.value.candidate_signature_required,
-					initial_candidate_signature: !!this.form.value.initial_candidate_signature,
-					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
-					action: this.form.value.action,
-					order: this.stageDetails?.order || 3,
-					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
-					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
-					allowed_joining_days: this.form.value.allowed_joining_days || [],
-					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
-					offer_letters: this.form.value.offer_letters,
-					salary_scale_approvers: !!this.form.value.salary_scale_approvers,
-					skip_candidate_action: !!this.form.value.skip_candidate_action,
-					all_approvers_signature_required: !!this.form.value.all_approvers_signature_required,
-					salary_to_be_offered: !!this.form.value.salary_to_be_offered,
-				},
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
@@ -763,7 +712,15 @@ export class StageFormComponent implements OnInit {
 		}
 	}
 
-	booleanParamChanged(sourceInputKey: string, ...targetInputKey: string[]): void {
+	/**
+	 * This function checks the source input value and disabled the targeted inputs based on it
+	 * if the source input value is true the target input is disabled
+	 * if the target input value is false the target input is enabled
+	 *
+	 * @param sourceInputKey Source input key (the key of the changed input)
+	 * @param targetInputKey Target input key (the key of the targeted input to enable/disable)
+	 */
+	stageFlagValueChanged(sourceInputKey: string, ...targetInputKey: string[]): void {
 		if (!!this.form?.value[sourceInputKey]) {
 			targetInputKey.forEach((key: string) => {
 				this.form?.get(key)?.disable();

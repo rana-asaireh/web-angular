@@ -10,6 +10,7 @@ import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { User, UsersList } from '@shared/models/user.model';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-salary-scale-units-submit-form',
@@ -50,7 +51,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadApprovers();
+		this.fillApproversDropdown();
 	}
 
 	ngOnChanges(): void {
@@ -76,7 +77,6 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		});
 		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.levelsInput));
 		if (this.selectedUnit) {
-			// debugger
 			this.ref.detectChanges();
 			this.formGroup.patchValue({
 				translations: this.availableLanguages?.map((lang: Language) => {
@@ -103,8 +103,12 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		}
 	}
 
-	loadApprovers(): void {
-		this.usersService.getUsersList().subscribe((users: UsersList) => {
+	loadApprovers(term?: string): Observable<UsersList> {
+		return this.usersService.getUsersList({ name: term || '', email: term || '' });
+	}
+
+	fillApproversDropdown(): void {
+		this.loadApprovers().subscribe((users: UsersList) => {
 			this.approvers = {
 				...this.approvers,
 				options: users.docs?.map((user: User) => {
@@ -140,16 +144,14 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 	}
 
 	searchApprovers($event: SearchEvent): void {
-		this.usersService
-			.getUsersList({ name: $event.data?.term || '', email: $event.data?.term || '' })
-			.subscribe((usersList: UsersList) => {
-				$event.input.options = usersList.docs?.map((user: User, index: number) => {
-					return {
-						id: index,
-						key: user._id,
-						value: user.full_name || '',
-					};
-				});
+		this.loadApprovers($event?.data?.term).subscribe((usersList: UsersList) => {
+			$event.input.options = usersList.docs?.map((user: User, index: number) => {
+				return {
+					id: index,
+					key: user._id,
+					value: user.full_name || '',
+				};
 			});
+		});
 	}
 }
