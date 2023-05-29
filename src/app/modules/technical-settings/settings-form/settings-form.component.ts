@@ -1387,7 +1387,14 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				currency_exchange_url: this.formGroup.value.currency_exchange_url,
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
-				company_domain: this.formGroup.getRawValue().company_domain,
+				company_domain: this.formGroup
+					.getRawValue()
+					.company_domain?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
