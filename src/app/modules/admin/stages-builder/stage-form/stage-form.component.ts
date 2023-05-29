@@ -303,6 +303,7 @@ export class StageFormComponent implements OnInit {
 							incharge_officers: item.incharge_officers,
 							officer_approvers: item.officer_approvers,
 							document_upload: item.document_upload,
+							is_multi_levels_approvers: item.is_multi_levels_approvers,
 						};
 					}),
 				};
@@ -569,6 +570,7 @@ export class StageFormComponent implements OnInit {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'xl',
 		});
+		console.log(category, 'sss');
 		modalReference.componentInstance.itemObject = checkListToEdit;
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(

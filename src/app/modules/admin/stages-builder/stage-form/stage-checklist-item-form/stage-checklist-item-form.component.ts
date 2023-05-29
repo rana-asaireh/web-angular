@@ -675,7 +675,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				(!formValue[this.uploadFromRecruiter.key] && !formValue.levels[0]?.[this.officerCanConfirm.key]) ||
 					(formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]),
 			);
-			formValue[this.recruiterCanConfirm.key] = this.levels[0].get(this.recruiterCanConfirm.key).value;
+			formValue[this.recruiterCanConfirm.key] = this.levels.controls[0]?.get(this.recruiterCanConfirm.key)?.value;
 			this.enableDisableControl(this.uploadFromAgency.key, !formValue.levels[0]?.[this.agencyCanConfirm.key]);
 			this.enableDisableControl(
 				this.uploadFromCandidate.key,
@@ -710,7 +710,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				formValue[this.uploadFromOfficer.key]
 			) {
 				// reEnable uploadFromRec since it disabled above
-				this.levels[0].get(this.officerCanConfirm.key)?.disable();
+				this.levels.controls[0].get(this.officerCanConfirm.key)?.disable();
 				this?.form?.get(this.uploadFromRecruiter.key)?.enable();
 				this?.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
 				this.enableDisableControl(this.recruiterCanConfirm.key, true, true);
@@ -734,7 +734,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				!formValue[this.uploadFromRecruiter.key] ||
 					!!(formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]),
 			);
-			formValue.levels[0][this.recruiterCanConfirm.key] = this.levels.get(this.recruiterCanConfirm.key)?.value;
+			formValue.levels[0][this.recruiterCanConfirm.key] = this.levels[0]?.get(
+				this.recruiterCanConfirm.key,
+			)?.value;
 
 			this.enableDisableControl(this.uploadFromAgency.key, !formValue.levels[0]?.[this.agencyCanConfirm.key]);
 			this.enableDisableControl(
@@ -781,17 +783,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				'officer_approvers',
 			].includes(controlKey)
 		) {
-			this.levels.controls.forEach(formGroup => {
-				if (!!enabled) {
-					formGroup?.get(controlKey)?.enable();
-					if (setEnabled) {
-						formGroup?.get(controlKey)?.setValue(true);
-					}
-				} else {
-					formGroup?.get(controlKey)?.setValue(false);
-					formGroup?.get(controlKey)?.disable();
+			if (!!enabled) {
+				console.log(this.levels);
+				this.levels.controls[0]?.get(controlKey)?.enable();
+				if (setEnabled) {
+					this.levels.controls[0]?.get(controlKey)?.setValue(true);
 				}
-			});
+			} else {
+				this.levels.controls[0]?.get(controlKey)?.setValue(false);
+				this.levels.controls[0]?.get(controlKey)?.disable();
+			}
 		} else {
 			if (!!enabled) {
 				this.form?.get(controlKey)?.enable();
@@ -956,7 +957,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				approvers.push(IN_CHARGE.RECRUITER);
 			}
 			if (levelItem.hiringManagerCanConfirm) {
-				approvers.push(IN_CHARGE.HIRINGMANAGER);
+				approvers.push(IN_CHARGE.HIRING_MANAGER);
 			}
 			if (levelItem.agencyCanConfirm) {
 				approvers.push(IN_CHARGE.AGENCY);
