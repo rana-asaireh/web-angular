@@ -455,7 +455,24 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.removeControl('inputValues');
 		this.formGroup.removeControl('dropdownValues');
 	}
+	reinitialize(): void {
+		this.formGroup.patchValue({ isRequired: true });
+		this.formGroup.patchValue({ isFloat: false });
+		this.formGroup.patchValue({ isEmail: false });
+		this.formGroup.patchValue({ isUnique: false });
+		this.formGroup.patchValue({ inputLength: false });
+		this.formGroup.patchValue({ min_date: false });
+		this.formGroup.patchValue({ max_date: false });
+		this.formGroup.patchValue({ is_birth_date: false });
+		this.formGroup.patchValue({ minAge: false });
+		this.formGroup.patchValue({ multiple: false });
+		this.formGroup.patchValue({ vertical: false });
+		this.resetInputLength();
+	}
 
+	EmailUpdated(): void {
+		this.formGroup.patchValue({ isUnique: false });
+	}
 	// list of answer options
 	get inputValues(): FormArray {
 		return this.formGroup.get('inputValues') as FormArray;
@@ -512,11 +529,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	removeInputValue(index: number): void {
 		this.inputValues.removeAt(index);
 	}
+	resetInputLength(): void {
+		this.min.value = TEXT_INPUT_DEFAULT_MIN_MAX.min;
+		this.max.value = TEXT_INPUT_DEFAULT_MIN_MAX.max;
+		this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
+		this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+	}
 
 	inputLengthUpdated($event: any): void {
 		if ($event.control.value) {
-			this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
-			this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+			this.resetInputLength();
 		}
 	}
 
@@ -545,6 +567,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
+		this.reinitialize();
 		this.inputTypeChanged.emit($event);
 	}
 
