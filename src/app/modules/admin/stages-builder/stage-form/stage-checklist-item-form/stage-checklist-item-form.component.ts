@@ -296,7 +296,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
-		value: 1,
 		label: 'settings.org_structure.num_of_levels',
 		validation: {
 			required: true,
@@ -428,10 +427,22 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this?.itemObject?.incharge_officers
 				?.map((officer: User) => officer?._id || officer.toString())
 				?.filter(item => item) || [];
-		// const officerApprovers: string[] =
-		this?.itemObject?.officer_approvers
-			?.map((officer: User) => officer?._id || officer.toString())
-			?.filter(item => item) || [];
+
+		const levels = itemObject.can_confirm.map((level: any) => {
+			return {
+				recruiterCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.RECRUITER)),
+				hiringManagerCanConfirm: !!level.approvers?.find((approver: any) =>
+					approver.includes(IN_CHARGE.HIRING_MANAGER),
+				),
+				agencyCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.AGENCY)),
+				candidateCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.CANDIDATE)),
+				officerCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.OFFICER)),
+				officer_approvers:
+					level.officer_approvers
+						?.map((officer: User) => officer?._id || officer.toString())
+						?.filter((item: string) => item) || [],
+			};
+		});
 		this.form?.patchValue({
 			name: itemObject.name,
 			projectLocations: this.itemObject?.selectedProjectLocations?.map(
@@ -450,19 +461,17 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			two_way_upload: itemObject.two_way_upload,
 			available_for_job_seeker: itemObject.available_for_job_seeker,
 			required_field: itemObject.required_field,
-			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.RECRUITER)),
-			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.AGENCY)),
-			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.CANDIDATE)),
-			uploadFromOfficer: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.OFFICER)),
+			uploadFromRecruiter: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.RECRUITER)),
+			uploadFromAgency: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.AGENCY)),
+			uploadFromCandidate: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.CANDIDATE)),
+			uploadFromOfficer: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.OFFICER)),
 			dynamic_document: itemObject.input_definition?.dynamic_document || [],
-			// recruiterCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.RECRUITER)),
-			// agencyCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.AGENCY)),
-			// candidateCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.CANDIDATE)),
-			// officerCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.OFFICER)),
+			levels,
 			incharge_officers: inchargeOfficers,
-			// officer_approvers: officerApprovers,
 			is_hospital: !!itemObject.input_definition?.is_hospital,
 			document_upload: this.itemObject?.document_upload?.file_key,
+			is_multi_levels_approvers: itemObject.is_multi_levels_approvers,
+			approversLevelsCounter: itemObject.can_confirm.length,
 		});
 		if (this.itemObject?.document_upload?.checked) {
 			this.documentFileCheckbox.value = this.itemObject?.document_upload?.checked;
@@ -478,6 +487,11 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	}
 
 	buildForm(): void {
+		this.approversLevelsCounter = {
+			...this.approversLevelsCounter,
+			value: this.itemObject?.can_confirm.length,
+		};
+
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
 			this.projectLocations,
@@ -519,6 +533,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				}),
 			]),
 		);
+
+		this.itemObject?.can_confirm.forEach((_, index) => {
+			if (index > 0) {
+				this.addLevel();
+			}
+		});
 		this.loadDynamicDocuments();
 	}
 
@@ -784,7 +804,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			].includes(controlKey)
 		) {
 			if (!!enabled) {
-				console.log(this.levels);
 				this.levels.controls[0]?.get(controlKey)?.enable();
 				if (setEnabled) {
 					this.levels.controls[0]?.get(controlKey)?.setValue(true);
