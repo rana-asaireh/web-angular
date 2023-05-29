@@ -40,19 +40,19 @@
 			[ngClass]="[showTwoButtons ? 'mr-2 mr-md-5' : '']"
 		>
 			<hyr-button
-				label="EN"
+				[label]="allLanguagesNamesTypes?.[languages.EN.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.AR"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button"
 			>
 			</hyr-button>
 			<hyr-button
-				label="عربي"
+				[label]="allLanguagesNamesTypes?.[languages.AR.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.EN"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button"
 			>
 			</hyr-button>
 		</div>
