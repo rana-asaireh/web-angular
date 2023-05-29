@@ -18,7 +18,7 @@ export const META_TAGS_NAMES = {
 };
 
 const LANGUAGE_ABBREVIATION = {
-	AR: 'عربيه',
+	AR: 'عربي',
 	EN: 'EN',
 };
 
