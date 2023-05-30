@@ -43,7 +43,7 @@ export class TagsModalComponent implements OnInit {
 				key: 'tags',
 				label: 'job_seeker.tags_label',
 				value: '',
-				placeholder: 'job_seeker.tags_placeholder',
+				placeholder: 'others.enter',
 				validation: {
 					required: true,
 				},
