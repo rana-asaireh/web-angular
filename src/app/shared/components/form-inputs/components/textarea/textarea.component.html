@@ -19,7 +19,7 @@
 		[class.no-resize]="input.config?.disableResize"
 		(ngModelChange)="onChange()"
 		(input)="autoResizing($event)"
-		[class.auto-resize]="input.config?.autoResize"
+		[class.no-resize]="input.config?.autoResize"
 		(paste)="onPaste($event)"
 	>
 	</textarea>
