@@ -1,14 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE } from '@shared/constants/website-settings';
+import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-language-selector',
 	templateUrl: './language-selector.component.html',
 	styleUrls: ['./language-selector.component.scss'],
 })
-export class LanguageSelectorComponent {
+export class LanguageSelectorComponent implements OnInit {
+	// To use it on landing page editor instead of capital case use hyphens.For example: selector-type instead of selectorType
+	@Input() selectorType: 'dropdown' | 'button' = 'dropdown';
+	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
+	@Input() showFullText: 'true' | 'false' | boolean = 'false';
+	isMenuActive = false;
 	languages = LANGUAGE;
-
+	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
 	constructor(public currentUserService: CurrentUserService) {}
+
+	ngOnInit(): void {
+		this.showTwoButtons = this.showTwoButtons === 'true';
+		this.showFullText = this.showFullText === 'true';
+	}
+
+	getNotSelectedLanguage(): string {
+		// TODO: change this to support more than 2 languages
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			return LANGUAGE.EN;
+		}
+		return LANGUAGE.AR;
+	}
+
+	matchTextType(): string {
+		return this.showFullText ? LANGUAGE_TEXT_TYPE.FULL_TEXT : LANGUAGE_TEXT_TYPE.ABBREVIATION;
+	}
 }

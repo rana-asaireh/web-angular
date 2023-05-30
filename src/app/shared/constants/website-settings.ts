@@ -18,3 +18,29 @@ export const META_TAGS_NAMES = {
 	URL: 'url',
 	KEYWORDS: 'keywords',
 };
+
+const LANGUAGE_ABBREVIATION = {
+	AR: 'عربي',
+	EN: 'EN',
+};
+
+const LANGUAGE_FULL_TEXT = {
+	AR: 'العربية',
+	EN: 'English',
+};
+
+export enum LANGUAGE_TEXT_TYPE {
+	ABBREVIATION = 'abbreviation',
+	FULL_TEXT = 'full_text',
+}
+
+export const ALL_LANGUAGES_NAMES_TYPES = {
+	EN: {
+		[LANGUAGE_TEXT_TYPE.ABBREVIATION]: LANGUAGE_ABBREVIATION.EN,
+		[LANGUAGE_TEXT_TYPE.FULL_TEXT]: LANGUAGE_FULL_TEXT.EN,
+	},
+	AR: {
+		[LANGUAGE_TEXT_TYPE.ABBREVIATION]: LANGUAGE_ABBREVIATION.AR,
+		[LANGUAGE_TEXT_TYPE.FULL_TEXT]: LANGUAGE_FULL_TEXT.AR,
+	},
+};

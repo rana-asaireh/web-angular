@@ -7,3 +7,30 @@
 		}
 	}
 }
+
+.dropdown-container::after {
+	content: '';
+	width: 242px;
+	height: 84px;
+	z-index: 1;
+	position: absolute;
+}
+
+::ng-deep {
+	.language-switch-btn-container {
+		.dropdown-item {
+			color: var(--text-color);
+			&:active {
+				color: var(--text-color);
+				background-color: var(--border);
+			}
+			&:focus {
+				outline: 0;
+			}
+		}
+	}
+}
+
+.drop-menu {
+	min-width: 105px !important;
+}
