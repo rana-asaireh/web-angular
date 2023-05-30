@@ -1234,7 +1234,10 @@
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية"
             },
-         "static_approvers":"المعتمدون الثابتون"
+         "static_approvers":"الموافقون الثابتون",
+          "number_of_approvers":"عدد الموافقين",
+           "approver": "الموافق"
+
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",

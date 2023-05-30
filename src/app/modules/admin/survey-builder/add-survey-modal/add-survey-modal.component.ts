@@ -90,7 +90,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 				category?.check_list?.forEach((checklist: CheckListItem) => {
 					if (
 						checklist.incharge?.some(inChargeUserType => inChargeUserType === IN_CHARGE.OFFICER) ||
-						checklist.can_confirm?.some(canConfirmUserType => canConfirmUserType === IN_CHARGE.OFFICER)
+						checklist.current_approver.approvers?.some(approver => approver === IN_CHARGE.OFFICER)
 					) {
 						this.isApplicationHasOnboardingOfficer = true;
 						return;

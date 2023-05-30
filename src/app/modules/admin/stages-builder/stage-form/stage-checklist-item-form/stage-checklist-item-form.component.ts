@@ -296,10 +296,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
-		label: 'settings.org_structure.num_of_levels',
-		validation: {
-			required: true,
-		},
+		label: 'settings.stages_builder.number_of_approvers',
+		value: 1,
 		config: {
 			isReadOnly: true,
 			min: 1,
@@ -427,8 +425,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this?.itemObject?.incharge_officers
 				?.map((officer: User) => officer?._id || officer.toString())
 				?.filter(item => item) || [];
-
+		const officerApprovers: { officer_approvers: string[] }[] = [];
 		const levels = itemObject.can_confirm.map((level: any) => {
+			officerApprovers.push({
+				officer_approvers:
+					level.officer_approvers
+						?.map((officer: User) => officer?._id || officer.toString())
+						?.filter((item: string) => item) || [],
+			});
+
 			return {
 				recruiterCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.RECRUITER)),
 				hiringManagerCanConfirm: !!level.approvers?.find((approver: any) =>
@@ -437,12 +442,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				agencyCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.AGENCY)),
 				candidateCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.CANDIDATE)),
 				officerCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.OFFICER)),
-				officer_approvers:
-					level.officer_approvers
-						?.map((officer: User) => officer?._id || officer.toString())
-						?.filter((item: string) => item) || [],
 			};
 		});
+
 		this.form?.patchValue({
 			name: itemObject.name,
 			projectLocations: this.itemObject?.selectedProjectLocations?.map(
@@ -462,6 +464,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			available_for_job_seeker: itemObject.available_for_job_seeker,
 			required_field: itemObject.required_field,
 			uploadFromRecruiter: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.RECRUITER)),
+			uploadFromHiringManager: !!itemObject.incharge.find((inCharge: any) =>
+				inCharge.includes(IN_CHARGE.HIRING_MANAGER),
+			),
 			uploadFromAgency: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.AGENCY)),
 			uploadFromCandidate: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.CANDIDATE)),
 			uploadFromOfficer: !!itemObject.incharge.find((inCharge: any) => inCharge.includes(IN_CHARGE.OFFICER)),
@@ -471,7 +476,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			is_hospital: !!itemObject.input_definition?.is_hospital,
 			document_upload: this.itemObject?.document_upload?.file_key,
 			is_multi_levels_approvers: itemObject.is_multi_levels_approvers,
-			approversLevelsCounter: itemObject.can_confirm.length,
+			approversLevelsCounter: itemObject.can_confirm.length || 1,
+		});
+		// this for patch  officer approvers because there is ngif on the input
+		this.ref.detectChanges();
+		this.form?.patchValue({
+			levels: officerApprovers,
 		});
 		if (this.itemObject?.document_upload?.checked) {
 			this.documentFileCheckbox.value = this.itemObject?.document_upload?.checked;
@@ -489,7 +499,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	buildForm(): void {
 		this.approversLevelsCounter = {
 			...this.approversLevelsCounter,
-			value: this.itemObject?.can_confirm.length,
+			value: this.itemObject?.can_confirm.length || 1,
 		};
 
 		this.form = this.inputsGeneratorService.generateFormGroup([
@@ -905,7 +915,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				_id: this.itemObject?._id,
 				name: formValue.name,
 				document: isDocument,
-				is_multi_levels_approvers: formValue.is_multi_levels_approvers,
+				is_multi_levels_approvers: !!formValue.is_multi_levels_approvers,
 				two_way_upload: !!formValue.two_way_upload,
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				required_field: !!formValue.required_field,
@@ -950,6 +960,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		const inCharge = [];
 		if (checkListItem.uploadFromRecruiter) {
 			inCharge.push(IN_CHARGE.RECRUITER);
+		}
+		if (checkListItem.uploadFromHiringManager) {
+			inCharge.push(IN_CHARGE.HIRING_MANAGER);
 		}
 		if (checkListItem.uploadFromAgency) {
 			inCharge.push(IN_CHARGE.AGENCY);
@@ -1156,6 +1169,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			while (this.levels.length > 1) {
 				this.levels.removeAt(this.levels.length - 1);
 			}
+			this.approversLevelsCounter = {
+				...this.approversLevelsCounter,
+				value: 1,
+			};
 		}
 	}
 

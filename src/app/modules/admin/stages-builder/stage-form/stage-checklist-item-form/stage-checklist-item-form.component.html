@@ -222,14 +222,12 @@
 				></hyr-form-input>
 			</div>
 
-			<div class="col-md-6 col-lg-3">
-				<div *ngFor="let level of levels?.controls; let index = index">
-					<div class="form-group" *ngIf="form.value.is_multi_levels_approvers">
-						<label class="col-12 px-0">
-							{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
-						</label>
+			<div class="col-md-6 col-lg-12">
+				<div *ngFor="let level of levels?.controls; let index = index; let last = last">
+					<div *ngIf="form.value.is_multi_levels_approvers">
+						{{ 'settings.stages_builder.approver' | translate }} {{ index + 1 }}
 					</div>
-					<div class="d-flex justify-content-between border-bottom">
+					<div class="d-flex justify-content-between mb-2" [ngClass]="{ 'border-bottom ': !last }">
 						<hyr-form-input
 							[input]="recruiterCanConfirm"
 							[form]="levelGroup(index)"

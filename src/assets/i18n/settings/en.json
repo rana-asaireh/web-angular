@@ -1273,7 +1273,9 @@
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English"
         },
-        "static_approvers":"Static Approvers"
+        "static_approvers":"Static Approvers",
+         "number_of_approvers":"Number Of Approvers",
+         "approver": "Approver"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",

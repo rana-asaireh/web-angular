@@ -301,7 +301,7 @@ export class StageFormComponent implements OnInit {
 							required_field: item.required_field,
 							input_definition: item.input_definition,
 							incharge_officers: item.incharge_officers,
-							officer_approvers: item.officer_approvers,
+							officer_approvers: item.current_approver?.officer_approvers,
 							document_upload: item.document_upload,
 							is_multi_levels_approvers: item.is_multi_levels_approvers,
 						};

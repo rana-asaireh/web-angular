@@ -90,14 +90,17 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return item?.incharge?.includes(USER_TYPES.AGENCY) || item?.can_confirm?.includes(IN_CHARGE.AGENCY);
+				return (
+					item?.incharge?.includes(USER_TYPES.AGENCY) ||
+					item?.current_approver.approvers?.includes(IN_CHARGE.AGENCY)
+				);
 			}
 			// check for jobseeker
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 				return (
 					item.available_for_job_seeker ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
-					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE)
+					item?.current_approver.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE)
 				);
 			}
 			// check for officer
@@ -107,10 +110,17 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 						!!item?.incharge_officers?.some(
 							officer => officer._id === this.currentUserService.getUserData().user._id,
 						)) ||
-					(item?.can_confirm?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.officer_approvers?.some(
+					(item?.current_approver.approvers?.includes(IN_CHARGE.OFFICER) &&
+						!!item?.current_approver?.officer_approvers?.some(
 							officer => officer._id === this.currentUserService.getUserData().user._id,
 						))
+				);
+			}
+			// check for hiring manager
+			if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+				return (
+					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
+					item?.current_approver.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER)
 				);
 			}
 		}
