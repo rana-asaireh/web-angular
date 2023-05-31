@@ -47,7 +47,7 @@ export class PermissionsService {
 							checkListItem.incharge?.some((inCharge: string) => {
 								return inCharge === USER_TYPES.AGENCY;
 							}) ||
-							checkListItem.current_approver.approvers?.some((approver: string) => {
+							checkListItem?.current_approver?.approvers?.some((approver: string) => {
 								return approver === USER_TYPES.AGENCY;
 							})
 						);

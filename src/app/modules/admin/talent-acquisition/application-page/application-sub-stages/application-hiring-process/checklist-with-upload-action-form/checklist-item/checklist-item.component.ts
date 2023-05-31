@@ -127,7 +127,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserObject = this.currentUserService.getUserData().user;
 			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 			this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(
-				this.item?.current_approver.officer_approvers || [],
+				this.item?.current_approver?.officer_approvers || [],
 			);
 			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 			this.prepareForm();
@@ -387,7 +387,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							this.currentUserObject?.type === USER_TYPES.AGENCY)) ||
 					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.currentUserObject?._id !== this.lastAction.created_by._id &&
-						(this.item?.current_approver.officer_approvers?.some(
+						(this.item?.current_approver?.officer_approvers?.some(
 							officer => officer._id === this.lastAction?.created_by?._id,
 						) ||
 							false) &&
@@ -486,16 +486,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			canConfirm = true;
 		}
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
-			canConfirm = this.item.current_approver.approvers?.includes(IN_CHARGE.CANDIDATE);
+			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE);
 		}
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY && !canConfirm) {
-			canConfirm = this.item.current_approver.approvers?.includes(IN_CHARGE.AGENCY);
+			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY);
 		}
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) && !canConfirm) {
 			canConfirm = this.isOfficerAndCanApprove;
 		}
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
-			canConfirm = this.item.current_approver.approvers?.includes(IN_CHARGE.RECRUITER);
+			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER);
 		}
 		return canConfirm;
 	}
@@ -550,7 +550,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			// If no approvers are stored dont show button
 			return false;
 		}
-		const officerApproversTurn = this.item?.current_approver.officer_approvers?.some(
+		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(
 			officer => officer._id === this.currentUserObject?._id,
 		);
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
@@ -607,7 +607,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.item?.can_confirm?.length &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
-			const jobSeekerCanConfirm = this.item?.current_approver.approvers?.some(
+			const jobSeekerCanConfirm = this.item?.current_approver?.approvers?.some(
 				item => item === IN_CHARGE.CANDIDATE,
 			);
 			if (jobSeekerCanConfirm) {
@@ -698,22 +698,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 				return (
 					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
-					this.item.current_approver.approvers.includes(IN_CHARGE.RECRUITER) ||
-					this.item.current_approver.approvers.includes(IN_CHARGE.OFFICER)
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER) ||
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER)
 				);
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				return (
-					this.item.incharge.includes(IN_CHARGE.AGENCY) ||
-					this.item.current_approver.approvers.includes(IN_CHARGE.AGENCY)
+					this.item?.incharge?.includes(IN_CHARGE.AGENCY) ||
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY)
 				);
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 				return (
-					this.item.incharge.includes(IN_CHARGE.CANDIDATE) ||
-					this.item.current_approver.approvers.includes(IN_CHARGE.CANDIDATE)
+					this.item?.incharge?.includes(IN_CHARGE.CANDIDATE) ||
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.CANDIDATE)
 				);
 			}
 		}
