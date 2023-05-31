@@ -142,6 +142,8 @@
         "pending": "Pending",
         "proceed_anyway": "Proceed Anyway",
         "alert": "Alert",
-        "verify":"Verify"
+        "verify":"Verify",
+        "pm":"PM",
+        "am":"AM"
     }
 }
