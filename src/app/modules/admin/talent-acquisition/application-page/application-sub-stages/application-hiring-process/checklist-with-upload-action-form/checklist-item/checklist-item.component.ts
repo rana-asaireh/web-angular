@@ -477,6 +477,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.item.incharge.includes(IN_CHARGE.AGENCY);
 		}
 
+		// check if hiring manager
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+			return this.item.incharge.includes(IN_CHARGE.HIRING_MANAGER);
+		}
+
 		return false;
 	}
 
@@ -496,6 +501,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) && !canConfirm) {
 			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER);
+		}
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) && !canConfirm) {
+			canConfirm = this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER);
 		}
 		return canConfirm;
 	}

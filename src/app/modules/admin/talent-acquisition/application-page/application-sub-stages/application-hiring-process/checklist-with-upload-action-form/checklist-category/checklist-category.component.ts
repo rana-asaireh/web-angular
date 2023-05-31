@@ -1,5 +1,5 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
+import { ActionCategory, Approver, CheckListItem, Stage } from '@shared/models/stages.model';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -33,13 +33,25 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	}
 
 	fillItems(): void {
-		this.category.check_list =
-			this.category?.check_list?.filter(item => {
-				if (item && item.input_definition) {
-					item.input_definition.value = item.input_definition.answer;
-				}
-				return this.showChecklistItem(item);
-			}) || [];
+		const checkListWithCurrentApprover = this.category?.check_list?.map((checkList: CheckListItem) => {
+			return {
+				...checkList,
+				current_approver: this.checklistValues?.find(
+					checklistValuesItem => checklistValuesItem?.checklist?._id === checkList?._id,
+				)?.checklist?.current_approver as Approver,
+			};
+		});
+
+		this.category = {
+			...this.category,
+			check_list:
+				checkListWithCurrentApprover?.filter(item => {
+					if (item && item.input_definition) {
+						item.input_definition.value = item.input_definition.answer;
+					}
+					return this.showChecklistItem(item);
+				}) || [],
+		};
 	}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {

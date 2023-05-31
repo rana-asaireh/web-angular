@@ -1169,10 +1169,20 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			while (this.levels.length > 1) {
 				this.levels.removeAt(this.levels.length - 1);
 			}
-			this.approversLevelsCounter = {
-				...this.approversLevelsCounter,
-				value: 1,
-			};
+			this.approversLevelsCounter.value = 1;
+		}
+		if (
+			this.form?.getRawValue().is_multi_levels_approvers &&
+			this.itemObject &&
+			this.itemObject?.can_confirm.length > 1
+		) {
+			this.itemObject?.can_confirm.forEach((_, index) => {
+				if (index > 0) {
+					this.addLevel();
+				}
+			});
+			this.approversLevelsCounter.value = this.levels.controls.length;
+			this.fillFormWithCheckListItem(this.itemObject);
 		}
 	}
 

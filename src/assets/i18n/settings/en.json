@@ -1275,7 +1275,8 @@
         },
         "static_approvers":"Static Approvers",
          "number_of_approvers":"Number Of Approvers",
-         "approver": "Approver"
+         "approver": "Approver",
+         "hiring manager":"Hiring Manager"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
