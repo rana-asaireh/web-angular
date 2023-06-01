@@ -26,7 +26,6 @@ export class TextareaComponent implements OnInit {
 		};
 	}
 
-	resizeTextareaErrMsg = false;
 	previousValue = '';
 	ngOnInit(): void {}
 
@@ -47,7 +46,6 @@ export class TextareaComponent implements OnInit {
 
 		// if the number of rows greater than the maximum , restore the previous value
 		if (numberOfRows > maxRows) {
-			this.resizeTextareaErrMsg = true;
 			textarea.value = this.previousValue;
 		} else {
 			this.previousValue = JSON.parse(JSON.stringify(textarea.value)); // Store the current value for future reference
@@ -58,11 +56,9 @@ export class TextareaComponent implements OnInit {
 	}
 
 	onPaste(event: Event): void {
-		this.resizeTextareaErrMsg = false;
 		this.resizeTextarea(event);
 	}
 	autoResizing(event: Event): void {
-		this.resizeTextareaErrMsg = false;
 		this.resizeTextarea(event);
 	}
 }
