@@ -4,7 +4,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
+import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX, MINIMUN_REGEX } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -21,6 +21,9 @@ export class SignupFormComponent implements OnInit {
 	formData = {};
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
+	MinimumRegex = MINIMUN_REGEX;
+	MinimumnationalIdLengthErr = false;
+	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
 
@@ -78,6 +81,7 @@ export class SignupFormComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
 			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
+			this.websiteSettingsNationalIdLength = websiteSettings?.national_id_length;
 			if (this.showNationalIdInput) {
 				this.nationalId = new TextBox({
 					key: 'national_id',
@@ -85,9 +89,7 @@ export class SignupFormComponent implements OnInit {
 					placeholder: 'signup.national_id_placeholder',
 					type: 'text',
 					config: {
-						custom_error_msg: websiteSettings?.national_id_length
-							? 'validation.should_be_num_characters'
-							: 'validation.should_be_greater_than_num_characters',
+						custom_error_msg: this.getcustomErrorMsg(),
 						custom_error_variable: parseInt(this.nationalIdLength, 10),
 					},
 					validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
@@ -113,5 +115,25 @@ export class SignupFormComponent implements OnInit {
 			this.errorMsg = 'password_strength_validation';
 			this.weakPassword = true;
 		}
+	}
+
+	checkNationalIdMsg(event: any): void {
+		this.MinimumnationalIdLengthErr = !!this.MinimumRegex(this.nationalIdLength).test(event.control.value);
+		console.log(this.MinimumnationalIdLengthErr);
+		if (this.nationalId && this.nationalId?.config) {
+			console.log(this.getcustomErrorMsg());
+			this.nationalId.config = {
+				custom_error_msg: this.getcustomErrorMsg(),
+				custom_error_variable: parseInt(this.nationalIdLength, 10),
+			};
+		}
+	}
+	getcustomErrorMsg(): string {
+		if (!this.MinimumnationalIdLengthErr) {
+			return this.websiteSettingsNationalIdLength
+				? 'validation.should_be_num_characters'
+				: 'validation.should_be_greater_than_num_characters';
+		}
+		return 'validation.should_be_a_valid_national_id';
 	}
 }
