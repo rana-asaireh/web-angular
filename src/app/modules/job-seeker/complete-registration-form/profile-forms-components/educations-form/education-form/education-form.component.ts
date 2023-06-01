@@ -198,6 +198,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				{
 					name: searchQuery?.data?.term,
 					max_order: 'highest_education.order',
+					sort: 'order:asc',
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
