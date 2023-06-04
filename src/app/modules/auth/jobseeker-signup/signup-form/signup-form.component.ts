@@ -4,7 +4,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX, MINIMUN_REGEX } from '@shared/constants/general';
+import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -21,7 +21,6 @@ export class SignupFormComponent implements OnInit {
 	formData = {};
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
-	MinimumRegex = MINIMUN_REGEX;
 	MinimumnationalIdLengthErr = false;
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
