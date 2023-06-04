@@ -14,7 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
-import { viewCv } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -98,6 +98,10 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 	getProfileImage(): void {
 		if (this.fields?.profile_picture) {
+			// Used to fix profile picture not updating when finishing registration form steps and redirecting to profile.
+			this.fields._id === this.currentUserService.getUserData().user._id
+				? this.currentUserService.setProfilePicture(this.fields.profile_picture)
+				: null;
 			this.filesService.getFile(this.fields?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
@@ -124,7 +128,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			viewCv(file, fileKey, this.route, this.router);
+			viewFile(file, fileKey, this.route, this.router);
 		}
 	}
 	socialLinks(): any[] {

@@ -39,7 +39,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 	canDelete = false;
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
-	selectedStatus = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 
 	ngOnInit(): void {
@@ -95,7 +94,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 				if (result) {
 					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe(() => {
 						this.benefitsList.docs.splice(index, 1);
-						this.getSalaryBenefits(this.selectedStatus);
+						this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE);
 						this.toastService.show(
 							this.translateService.instant(
 								benefit.deleted ? 'settings.restore_value_success' : 'settings.delete_value_success',

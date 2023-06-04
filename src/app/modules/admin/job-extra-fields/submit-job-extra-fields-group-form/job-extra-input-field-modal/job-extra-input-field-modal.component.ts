@@ -85,7 +85,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		const formValues = this.formGroup.value;
 		const formData: JobExtraFieldInput = {
-			...this.inputBuilderService.formatPayLoad(this.formGroup),
+			...this.inputBuilderService.formatPayLoad(this.formGroup, this.inputData),
 			...(formValues?.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
 				answer: [{}],
 			}),

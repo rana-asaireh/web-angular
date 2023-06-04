@@ -37,6 +37,10 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { User } from '@shared/models/user.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { RenewModalComponent } from './renew-modal/renew-modal.component';
+import spacetime from 'spacetime';
+
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -873,7 +877,6 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	isPasswordLifeTimeEnabled = false;
-
 	careerFairEnabled: DynamicInput = {
 		key: 'career_fair_enabled',
 		label: 'technical_settings.career_fair_enabled',
@@ -885,6 +888,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	systemRemainingDays: DynamicInput | undefined;
+	enableExpiredSystem: DynamicInput = {
+		key: 'enable_expired_system',
+		label: 'technical_settings.enable_expired_system',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	expiredDate: string | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -900,6 +915,7 @@ export class SettingsFormComponent implements OnInit {
 		private serviceProvidersService: ServiceProviderService,
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -1021,6 +1037,21 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
+
+			this.systemRemainingDays = {
+				key: 'system_remaining_days',
+				label: 'technical_settings.system_remaining_days',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				validations: {
+					isFloat: true,
+					isInteger: true,
+					...(!websiteSettings.enable_expired_system && { min: 0 }),
+				},
+				config: {
+					isReadOnly: websiteSettings.enable_expired_system,
+				},
+			};
+
 			formValue.password_life_time_excluded_users = [
 				...this.websiteSettings.password_life_time_excluded_users.map((user: { user: User }) => {
 					if (!this.passwordLifeTimeExceptedUsers.options?.some(option => option.key === user.user._id)) {
@@ -1140,6 +1171,8 @@ export class SettingsFormComponent implements OnInit {
 			];
 			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
+			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
+			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -1149,7 +1182,17 @@ export class SettingsFormComponent implements OnInit {
 			this.showEnableLineScoreEvaluationForm = formValue.evaluation_form_score !== DEFAULT_EVALUATION_FORM_SCORE;
 			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
+
+			if (websiteSettings.enable_expired_system) {
+				this.calcExpiredDate({ system_remaining_days: websiteSettings.system_remaining_days });
+			}
 		});
+	}
+
+	calcExpiredDate({ system_remaining_days }: { system_remaining_days: number }): void {
+		let now = spacetime.now();
+		now = now.add(Number(system_remaining_days), 'day');
+		this.expiredDate = now.unixFmt('d MMM, y');
 	}
 
 	loadUsersEmails(term?: string): Observable<UsersEmailsData> {
@@ -1401,12 +1444,12 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
+				enable_expired_system: this.formGroup.value.enable_expired_system,
+				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
-				this.websiteSettingsService.getWebsiteSettings().subscribe((data: WebsiteSettings) => {
-					this.websiteSettings = data;
-				});
+				this.getWebsiteSettings();
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -1593,6 +1636,23 @@ export class SettingsFormComponent implements OnInit {
 				});
 			}
 			return user?.user?._id;
+		});
+	}
+
+	renewSystemRemainingDays(): void {
+		const modalReference = this.modalService.open(RenewModalComponent);
+		modalReference.componentInstance.submitClicked.subscribe((system_remaining_days: number) => {
+			this.technicalSettingsService
+				.renewSystemRemainingDays({ system_remaining_days: Number(system_remaining_days || 0) })
+				.subscribe(data => {
+					this.formGroup.patchValue({ system_remaining_days: data.website_settings.system_remaining_days });
+					this.calcExpiredDate({ system_remaining_days: data.website_settings.system_remaining_days });
+					this.modalService.dismissAll();
+				});
+		});
+
+		modalReference.componentInstance.closeModal.subscribe(() => {
+			this.modalService.dismissAll();
 		});
 	}
 }

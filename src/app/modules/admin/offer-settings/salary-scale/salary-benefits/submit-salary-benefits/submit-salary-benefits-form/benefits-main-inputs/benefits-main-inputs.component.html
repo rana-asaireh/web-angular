@@ -16,7 +16,11 @@
 		></hyr-form-input>
 	</div>
 	<div class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3">
-		<hyr-form-input [input]="city" [form]="mainInfo" (dropDownSearch)="getCitiesList($event)"></hyr-form-input>
+		<hyr-form-input
+			[input]="city"
+			[form]="mainInfo"
+			(dropDownSearch)="getCitiesList($event, true)"
+		></hyr-form-input>
 	</div>
 	<div
 		class="col-12 col-md-4 col-lg-3 col-xl-2 mb-3"

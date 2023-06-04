@@ -562,7 +562,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	checkActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
 		if (this.editableMode) {
-			if (!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action)) {
+			if (!!currentStage?.actions?.find((act: StageAction) => act.name === action)) {
 				return (
 					this.isCurrentUseAJobPostRecruiter() ||
 					this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
