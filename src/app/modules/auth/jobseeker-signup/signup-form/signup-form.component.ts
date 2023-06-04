@@ -117,11 +117,9 @@ export class SignupFormComponent implements OnInit {
 		}
 	}
 
-	checkNationalIdMsg(event: any): void {
-		this.MinimumnationalIdLengthErr = !!this.MinimumRegex(this.nationalIdLength).test(event.control.value);
-		console.log(this.MinimumnationalIdLengthErr);
+	validateNationalId(event: any): void {
+		this.MinimumnationalIdLengthErr = parseInt(this.nationalIdLength, 10) >= event.control.value.length;
 		if (this.nationalId && this.nationalId?.config) {
-			console.log(this.getcustomErrorMsg());
 			this.nationalId.config = {
 				custom_error_msg: this.getcustomErrorMsg(),
 				custom_error_variable: parseInt(this.nationalIdLength, 10),
@@ -129,7 +127,7 @@ export class SignupFormComponent implements OnInit {
 		}
 	}
 	getcustomErrorMsg(): string {
-		if (!this.MinimumnationalIdLengthErr) {
+		if (this.MinimumnationalIdLengthErr) {
 			return this.websiteSettingsNationalIdLength
 				? 'validation.should_be_num_characters'
 				: 'validation.should_be_greater_than_num_characters';
