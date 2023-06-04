@@ -31,7 +31,6 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 		},
 	});
 	markingCriterionValue!: TextBox;
-	enableLineScoreEvaluationForm!: boolean;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -49,7 +48,6 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		this.enableLineScoreEvaluationForm = this.evaluationFormScore === DEFAULT_EVALUATION_FORM_SCORE;
 		if (changes.evaluationFormScore && changes.evaluationFormScore?.currentValue !== undefined) {
 			this.markingCriterionValue = new TextBox({
 				key: 'value',
@@ -58,7 +56,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 				validation: {
 					required: true,
 					min: 1,
-					...((this.enableLineScoreEvaluationForm || this.enableLineScore) && {
+					...((this.evaluationFormScore === DEFAULT_EVALUATION_FORM_SCORE || this.enableLineScore) && {
 						max: this.evaluationFormScore,
 					}),
 				},
