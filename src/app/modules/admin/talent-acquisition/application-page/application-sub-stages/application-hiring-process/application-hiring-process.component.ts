@@ -1004,7 +1004,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 		this.interviewForm?.get('date')?.setValue(generateDateObject(new Date()));
-		this.interviewForm?.get('time')?.setValue({
+		this.interviewForm?.get('time')?.patchValue({
 			hour: new Date().getHours(),
 			minute: new Date().getMinutes(),
 		});

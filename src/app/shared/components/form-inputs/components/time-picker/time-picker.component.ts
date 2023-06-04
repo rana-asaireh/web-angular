@@ -1,9 +1,10 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
-import { FormControl, FormGroup } from '@angular/forms';
-import { TextBox } from '../text-box/text-box';
-import { InputsGeneratorService } from '../../services/inputs-generator.service';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-time-picker',
 	templateUrl: './time-picker.component.html',
@@ -14,44 +15,38 @@ export class TimePickerComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	timePickerFormGroup = new FormGroup({});
-	timeModel: NgbTimeStruct;
+	timeModel!: { hour: number; minute: number; second: number; hourIn12Format: number };
 	minuteError = 1;
 	hourError = 1;
 	isPM = false;
-	hours: InputBase<number> = new TextBox({
+	hours: DynamicInput = {
 		key: 'hour',
-		type: 'number',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: '',
 		placeholder: 'talent_acquisition.HH',
-		validation: {
+		validations: {
 			min: 1,
 			max: 12,
+			isFloat: true,
+			exists: true,
 		},
-		config: {
-			inputClasses: 'px-2 mt-0',
-		},
-	});
-	minutes: InputBase<number> = new TextBox({
+	};
+
+	minutes: DynamicInput = {
 		key: 'minute',
-		type: 'number',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: '',
 		placeholder: 'talent_acquisition.MM',
-		validation: {
+		validations: {
 			min: 0,
 			max: 59,
+			isFloat: true,
+			exists: true,
 		},
-		config: {
-			inputClasses: 'px-2 mt-0',
-		},
-	});
+	};
 
-	constructor(private inputsGenerator: InputsGeneratorService) {
-		const date = new Date();
-		this.timeModel = {
-			hour: date.getHours(),
-			minute: date.getMinutes(),
-			second: date.getSeconds(),
-		};
+	constructor() {
+		this.initializeTimeModel();
 		this.input = {
 			value: this.timeModel,
 			controlType: '',
@@ -66,42 +61,28 @@ export class TimePickerComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.timePickerFormGroup.addControl(
-			'minute',
-			this.inputsGenerator.generateFormControl({
-				...this.minutes,
-				value: this.form?.controls[this.input.key]?.value?.minute || '',
-			}),
-		);
-		this.timePickerFormGroup.addControl(
-			'hour',
-			this.inputsGenerator.generateFormControl({
-				...this.hours,
-				value: this.form?.controls[this.input.key]?.value?.hour || '',
-			}),
-		);
-		this.timePickerFormGroup.addControl('second', new FormControl(0));
-		this.form.setControl(this.input.key, this.timePickerFormGroup);
-		if (this.form?.controls[this.input.key].value) {
-			this.timeModel = this.form?.controls[this.input.key].value;
-		} else {
-			const date = new Date();
+		const formGroup = new FormGroup({
+			hour: new FormControl(this.timeModel.hour, Validators.required),
+			minute: new FormControl(this.timeModel.minute, Validators.required),
+			second: new FormControl(this.timeModel.second, Validators.required),
+		});
+		this.form.setControl(this.input.key, formGroup);
+		if (this.form?.controls[this.input.key].value.hour && this.form?.controls[this.input.key].value.minute) {
 			this.timeModel = {
-				hour: date.getHours(),
-				minute: date.getMinutes(),
-				second: date.getSeconds(),
+				...this.form?.controls[this.input.key].value,
+				hourIn12Format:
+					this.form?.controls[this.input.key].value.hour > 12
+						? this.form?.controls[this.input.key].value.hour - 12
+						: this.form?.controls[this.input.key].value.hour,
 			};
-			this.form?.controls[this.input.key].patchValue(this.timeModel);
+		} else {
+			this.initializeTimeModel();
 		}
-
 		this.isPM = this.timeModel.hour >= 12 ? true : false;
+		this.patchValue();
 	}
 
 	onHourChange(): void {
-		this.validateTwoDigitsInteger(this.hours);
-		this.validateMin(this.hours);
-		this.validateMax(this.hours);
-		this.changeHour();
 		this.inputUpdated.emit({
 			date: { input: this.input, control: this.form.controls[this.input.key] },
 			input: this.input,
@@ -109,9 +90,6 @@ export class TimePickerComponent implements OnInit {
 	}
 
 	onMinuteChange(): void {
-		this.validateTwoDigitsInteger(this.minutes);
-		this.validateMin(this.minutes);
-		this.validateMax(this.minutes);
 		this.inputUpdated.emit({
 			date: { input: this.input, control: this.form.controls[this.input.key] },
 			input: this.input,
@@ -120,53 +98,59 @@ export class TimePickerComponent implements OnInit {
 
 	toggleTime(): void {
 		this.isPM = !this.isPM;
-		this.changeHour();
+		this.convertTime();
+		this.patchValue();
 	}
 
-	changeHour(): void {
-		let value = this.timePickerFormGroup.controls?.hour?.value || '';
-
-		if (value && this.isPM) {
-			value = value === 12 ? 0 : +value + 12;
+	timeUpdated(key: string): void {
+		if (isNotNullable(this.timeModel?.[key])) {
+			if (key === 'hour') {
+				if (
+					Number(this.timePickerFormGroup.controls?.[key].value) !== 12 &&
+					Number(this.timePickerFormGroup.controls?.[key].value) !== 0
+				) {
+					this.timeModel[key] = this.isPM
+						? Number(this.timePickerFormGroup.controls?.[key].value) + 12
+						: Number(this.timePickerFormGroup.controls?.[key].value);
+				} else {
+					this.handle12Case(Number(this.timePickerFormGroup.controls?.[key].value));
+				}
+				this.timeModel.hourIn12Format =
+					Number(this.timePickerFormGroup.controls?.[key].value) > 12
+						? Number(this.timePickerFormGroup.controls?.[key].value) - 12
+						: Number(this.timePickerFormGroup.controls?.[key].value);
+			} else {
+				this.timeModel[key] = Number(this.timePickerFormGroup.controls?.[key].value);
+			}
 		}
-		this.form?.get(this.input.key)?.get('hour')?.patchValue(value);
+		this.patchValue();
 	}
 
-	validateTwoDigitsInteger(input: InputBase<number>): void {
-		let value = this.timePickerFormGroup.controls[input.key].value as string;
-		let moreThanTwoDigits = false;
-		if (value?.length > 2) {
-			moreThanTwoDigits = true;
-			value = value.slice(1, 3);
+	patchValue(): void {
+		this.form?.controls[this.input.key].patchValue(this.timeModel);
+		this.hours.answer = [this.timeModel.hourIn12Format + ''];
+		this.minutes.answer = [this.timeModel.minute + ''];
+	}
+
+	convertTime(): void {
+		if (this.timeModel.hour !== 12 && this.timeModel.hour !== 0) {
+			this.timeModel.hour = this.isPM ? this.timeModel.hour + 12 : this.timeModel.hourIn12Format;
+		} else {
+			this.handle12Case();
 		}
-		value = value?.replace(/\D/g, '');
-		value = moreThanTwoDigits && value.length === 1 ? '0' + value : value;
-		this.timePickerFormGroup.controls[input.key].setValue(value);
 	}
 
-	validateMin(input: InputBase<number>): boolean {
-		if (
-			this.timePickerFormGroup.controls[input.key]?.value &&
-			Number(this.timePickerFormGroup.controls[input.key]?.value) < Number(input?.validation?.min)
-		) {
-			this.form.controls[this.input.key].setErrors({ minError: true });
-			this.timePickerFormGroup.controls[input.key].setValue(null);
-			return true;
-		}
-		return false;
+	handle12Case(hour?: number): void {
+		// 12 has a special case that when it's pm it stays 12 and am will have a value of 0.
+		this.timeModel.hour = !this.isPM ? 0 : hour || this.timeModel.hourIn12Format;
 	}
-
-	validateMax(input: InputBase<number>): boolean {
-		if (
-			this.timePickerFormGroup.controls[input.key]?.value &&
-			Number(this.timePickerFormGroup.controls[input.key]?.value) > Number(input?.validation?.max)
-		) {
-			this.form.controls[this.input.key].setErrors({ maxError: true });
-			this.timePickerFormGroup.controls[input.key].setValue(null);
-			return true;
-		}
-		return false;
+	initializeTimeModel(): void {
+		const date = new Date();
+		this.timeModel = {
+			hour: date.getHours(),
+			minute: date.getMinutes(),
+			second: date.getSeconds(),
+			hourIn12Format: date.getHours() > 12 ? date.getHours() - 12 : date.getHours(),
+		};
 	}
-
-	onBlur() {}
 }
