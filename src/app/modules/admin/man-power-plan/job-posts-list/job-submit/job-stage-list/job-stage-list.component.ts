@@ -68,7 +68,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
-			this.InviewsEnabled = websiteSettings.inviews_settings.enabled;
+			this.InviewsEnabled = websiteSettings?.inviews_settings?.enabled;
 			if (websiteSettings.stage_templates_enabled) {
 				this.buildTemplatesInput();
 			}

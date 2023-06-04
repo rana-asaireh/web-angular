@@ -72,6 +72,7 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
+// import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -120,6 +121,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	otherId = '';
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	citizenResidencyStatusId = '';
+	inviewsOptions: { _id: string; option: string }[] | undefined;
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -1093,9 +1095,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
 			this.loadContractTypes(1, false);
 		},
-		[DROPDOWN_VALUES.INVIEWS_JOBS]: () => {
-			this.loadInviewsJobs();
-		},
 	};
 
 	delayEnabledToggle: DynamicInput = {
@@ -1121,6 +1120,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
+		// private modalService: NgbModal,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
 		public jobPostSubmitService: JobPostSubmitService,
@@ -1232,20 +1232,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						lastScroll: 0,
 				  })
 				: '';
-			websiteSettings?.inviews_settings?.enabled
-				? this.extraDetailsFields.push({
-						classes: 'col-md-3 mb-3',
-						key: 'inviews_jobs',
-						label: 'inviews_jobs',
-						// its important to define options here so the field take it when you edit on it
-						options: [],
-						dropDownSearch: () => {
-							this.loadInviewsJobs();
-						},
-						lastRequestedPage: 0,
-						lastScroll: 0,
-				  })
-				: '';
 
 			this.websiteSettings = websiteSettings;
 			this.isDisabled =
@@ -1255,19 +1241,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
 				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish) &&
 				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
+			if (this.websiteSettings?.inviews_settings?.enabled) {
+				this.loadInviewsJobs();
+			}
 		});
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		this.inviewsDropdowns = currentStages.map(stage => {
+			this.form.addControl(`create_inviews${stage._id}`, new FormGroup({}));
 			return {
 				key: `inviews${stage._id}`,
 				label: stage.translations?.[this.language].name || stage.name,
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				dropDownSearch: (input: DynamicInput) => {
+					this.loadInviewsJobs(input);
+				},
+				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
-		console.log('test', this.inviewsDropdowns);
 	}
+
+	// openInviewsModal(inviewsDropdown : DynamicInput) :void {
+	// }
 
 	fillOrgStructValues(selected: string = ''): void {
 		let options = this.orgStructureList;
@@ -2831,9 +2827,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	loadInviewsJobs(): void {
+	loadInviewsJobs(input?: DynamicInput): void {
+		let inviewsJobsOptions: any[];
 		this.inviewsService.getJobs().subscribe(inviewsJobs => {
-			this.populateDropdownValues(inviewsJobs, 'inviews_jobs', false);
+			inviewsJobsOptions = inviewsJobs.docs.map(job => {
+				return {
+					_id: job._id,
+					option: job.title,
+				};
+			});
+			if (input) {
+				input.options = inviewsJobsOptions;
+			} else {
+				this.inviewsOptions = inviewsJobsOptions;
+			}
 		});
 	}
 
@@ -2849,7 +2856,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					field.options?.push({
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.job_post || fieldObject.name || fieldObject.title,
+						value: fieldObject.job_post || fieldObject.name,
 					});
 				});
 			} else {
@@ -2861,7 +2868,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						return {
 							id: index,
 							key: fieldObject._id,
-							value: fieldObject.job_post || fieldObject.name || fieldObject.title,
+							value: fieldObject.job_post || fieldObject.name,
 						};
 					}) || []),
 				);
