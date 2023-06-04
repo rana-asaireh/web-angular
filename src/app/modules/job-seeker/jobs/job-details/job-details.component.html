@@ -34,10 +34,9 @@
 				<hyr-button
 					label="job_seeker.apply_now"
 					[loading]="isLoading"
-					[disabled]="isLoading"
+					[disabled]="isLoading || !canApply"
 					classes="btn-primary"
 					(clicked)="applyJob()"
-					[disabled]="!canApply"
 					*ngIf="
 						!currentUserService.isCurrentUserLoggedIn() ||
 						(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
