@@ -632,6 +632,7 @@
         "following_interviewers_are_unavailable": "The following interviewers are unavailable",
         "assessment_history": "Assessment History",
         "update_approvers" :"Update Approvers",
-        "update_and_share_approvers" : "Update and share with approvers"
+        "update_and_share_approvers" : "Update and share with approvers",
+        "show_approvers":"Show Approvers"
     }
 }

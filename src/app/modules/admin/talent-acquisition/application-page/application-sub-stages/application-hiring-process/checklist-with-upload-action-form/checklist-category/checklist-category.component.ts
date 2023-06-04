@@ -33,12 +33,15 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	}
 
 	fillItems(): void {
-		const checkListWithCurrentApprover = this.category?.check_list?.map((checkList: CheckListItem) => {
+		const checkListWithCurrentApprover = this.category?.check_list?.map((checkListItem: CheckListItem) => {
+			const checklist = this.checklistValues?.find(
+				checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id,
+			)?.checklist;
+
 			return {
-				...checkList,
-				current_approver: this.checklistValues?.find(
-					checklistValuesItem => checklistValuesItem?.checklist?._id === checkList?._id,
-				)?.checklist?.current_approver as Approver,
+				...checkListItem,
+				current_approver: checklist?.current_approver as Approver,
+				can_confirm: checklist?.can_confirm as Approver[],
 			};
 		});
 

@@ -136,6 +136,9 @@ export interface Approver {
 	order: number;
 	officer_approvers: User[];
 	approvers: string[];
-	approved: string;
+	approved: number;
 	reason: string;
+	action_by?: User;
+	action_at?: Date;
+	shared_at?: Date;
 }

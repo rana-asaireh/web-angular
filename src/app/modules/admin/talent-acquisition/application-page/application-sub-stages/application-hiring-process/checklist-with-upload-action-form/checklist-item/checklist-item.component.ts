@@ -48,6 +48,7 @@ import {
 } from '@shared/constants/inputs';
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -948,5 +949,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getCreatedAtFromLatestAction(): string {
 		return this.itemValue?.actions?.[0]?.created_by.at || '';
+	}
+
+	showApprovers() {
+		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
+		modal.componentInstance.approvers = this.item.can_confirm;
 	}
 }

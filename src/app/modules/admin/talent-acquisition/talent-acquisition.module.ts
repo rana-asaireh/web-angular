@@ -105,6 +105,7 @@ import { ChecklistItemProcessLogComponent } from './application-page/application
 import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
 import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
 import { AssessmentHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-history-modal/assessment-history-modal.component';
+import { ChecklistItemApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -190,6 +191,7 @@ const declarations = [
 	ChecklistProcessLogComponent,
 	ChecklistItemProcessLogComponent,
 	ProfileApprovalProcessLogComponent,
+	ChecklistItemApproversModalComponent,
 ];
 @NgModule({
 	declarations: [
