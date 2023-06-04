@@ -455,7 +455,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.removeControl('inputValues');
 		this.formGroup.removeControl('dropdownValues');
 	}
-	reinitialize(): void {
+	resetInputValidations(): void {
 		this.formGroup.patchValue({ isRequired: true });
 		this.formGroup.patchValue({ isFloat: false });
 		this.formGroup.patchValue({ isEmail: false });
@@ -567,7 +567,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
-		this.reinitialize();
+		this.resetInputValidations();
 		this.inputTypeChanged.emit($event);
 	}
 
