@@ -730,7 +730,9 @@
         "contractPeriod":"Contract period",
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
-        "contractPeriod_delete":"Contract period - Delete"
+        "contractPeriod_delete":"Contract period - Delete",
+        "Officer" : "Officer"
+
     },
     "evaluation_form": {
         "skip" : "Skip",

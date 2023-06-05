@@ -41,6 +41,16 @@
 						<span class="font-weight-bold fs-16">
 							{{ 'talent_acquisition.waiting_approver_action' | translate }}
 						</span>
+						<ng-container *ngIf="approver?.approvers?.length">
+							<span>:</span>
+							<span
+								class="font-italic d-flex"
+								*ngFor="let approver of approver?.approvers; let last = last"
+							>
+								{{ 'settings.roles.' + approver | translate }}
+								<span *ngIf="!last">,</span>
+							</span>
+						</ng-container>
 					</div>
 					<div
 						class="d-flex align-items-center text-black"

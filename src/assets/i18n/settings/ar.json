@@ -718,7 +718,8 @@
         "contractPeriod":"مدة العقد",
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
-        "contractPeriod_delete":"حذف مدة العقد"
+        "contractPeriod_delete":"حذف مدة العقد",
+         "Officer": "ضابط التهيئة"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

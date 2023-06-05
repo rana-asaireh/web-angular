@@ -11,7 +11,6 @@ import { Approver } from '@shared/models/stages.model';
 })
 export class ChecklistItemApproversModalComponent implements OnInit {
 	@Input() approvers: Approver[] = [];
-	approverOrRejector: string[] = [];
 	CHECKLIST_STATUS_CODE = CHECKLIST_STATUS_CODE;
 	constructor(public translateService: TranslateService, public activeModal: NgbActiveModal) {}
 

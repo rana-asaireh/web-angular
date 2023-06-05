@@ -160,6 +160,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}, 1000);
 	}
 
+	isShowApprovers(): boolean {
+		return !!(this.itemValue && this.currentUserObject?.type !== USER_TYPES.JOB_SEEKER);
+	}
+
 	loadWaitingMessage(): void {
 		this.waitingMessage = this.item.two_way_upload
 			? this.getTwoWayUploadCurrentIncharge()
