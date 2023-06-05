@@ -1,3 +1,5 @@
+import { Translation } from './translations.model';
+
 export interface InviewsJob {
 	title: string;
 	country: string;
@@ -37,4 +39,10 @@ export interface InviewsJobResponse extends InviewsJob {
 export interface InviewsJobView {
 	_id: string;
 	title: string;
+}
+
+export interface InviewsLookup {
+	_id: string;
+	name: string;
+	translations?: Translation;
 }

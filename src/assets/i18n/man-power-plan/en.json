@@ -1,5 +1,17 @@
 {
     "man_power_plan": {
+        "city" : "City",
+        "interview_languages" :"Interview Language",
+        "create_inviews_job" : "Create Inviews Job",
+        "create_target_profile" : "Create Target Profile",
+        "personality" :"Personality",
+        "you_are_looking_for" : "Here you can determine which kind of personality profile you are looking for. Please think about a character in your head and how you would describe it. For example: I’m looking for a person who is…",
+        "agreeableness" : {
+            "agreeableness" : "Agreeableness",
+            "low"  :"This candidate is stubborn, finds it difficult to forgive mistakes, self-centered, and has less compassion for others. They also lack empathy and display a harsh, callous demeanor. They may come across as blunt, critical, and unwilling to compromise, sometimes leading to conflict in relationships.",
+            "mid": "This candidate is ready to help only in extreme cases without being a proactive or an initiative taker, neutral towards working with people (can be indifferent), accessible, and willing to extend help if requested only, compatible, and can work with others without any friction or issues if the need is there.",
+            "high" : "This candidate is always ready to help out, caring, honest, interested in people, and believes the best about others. They are approachable, honest, and genuinely interested in helping others succeed. They often prioritize the needs of others before their own, while maintaining a positive outlook."
+        },
         "inviews_jobs" : "Inviews Jobs",
         "suggest_job" : "Suggest job",
         "convert_suggested_job" : "Convert to planned job",

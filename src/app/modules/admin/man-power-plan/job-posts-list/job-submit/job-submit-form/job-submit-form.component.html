@@ -32,12 +32,6 @@
 					(dropDownSearch)="orgStructureSearch($event)"
 				></hyr-form-input>
 			</div>
-			<div class="col-md-6">
-				<hyr-dynamic-input-painter
-					[formGroup]="form"
-					[inputData]="delayEnabledToggle"
-				></hyr-dynamic-input-painter>
-			</div>
 			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
 				<div class="col-md-6 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
 					<hyr-form-input
@@ -401,9 +395,18 @@
 				{{ 'man_power_plan.inviews_jobs' | translate }}
 			</h2>
 		</div>
-		<div class="col-md-6" *ngFor="let input of inviewsDropdowns">
-			<hyr-dynamic-input-painter [inputData]="input" [formGroup]="form"></hyr-dynamic-input-painter>
-			<hyr-button></hyr-button>
+		<div class="col-md-6 d-flex align-items-end" *ngFor="let input of inviewsDropdowns">
+			<hyr-dynamic-input-painter
+				[inputData]="input"
+				[formGroup]="form"
+				class="col-md-8"
+			></hyr-dynamic-input-painter>
+			<hyr-button
+				[label]="'man_power_plan.create_inviews_job'"
+				(clicked)="openInviewsJobCreation('create_' + input.key)"
+				type="button"
+				classes="btn-primary ml-2 mb-1"
+			></hyr-button>
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">

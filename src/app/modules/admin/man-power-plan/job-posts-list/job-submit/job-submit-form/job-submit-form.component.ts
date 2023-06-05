@@ -72,6 +72,8 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { InviewsJobsModalComponent } from '../inviews-jobs-modal/inviews-jobs-modal.component';
 // import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -113,6 +115,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
+	inviewsApiLink = '';
 	jobRecruiters: Admin[] = [];
 	today = new Date();
 	dayOfTommorow = this.today.getDate() + 1;
@@ -1097,16 +1100,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	};
 
-	delayEnabledToggle: DynamicInput = {
-		key: 'tesxrst',
-		label: 'settings.days.is_delay',
-		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
@@ -1119,6 +1112,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsDropdowns: DynamicInput[] = [];
 
 	constructor(
+		private modalService: NgbModal,
 		private inputsGenerator: InputsGeneratorService,
 		// private modalService: NgbModal,
 		private fb: FormBuilder,
@@ -1204,6 +1198,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
 			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
+			this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
 			websiteSettings.enable_contract_type
 				? this.extraDetailsFields.push({
 						classes: 'col-md-6 mb-3',
@@ -2206,6 +2201,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureVisibilityLevels as FormGroup;
 	}
 
+	openInviewsJobCreation(controlName: string): void {
+		const modalReference = this.modalService.open(InviewsJobsModalComponent, { size: 'xl' });
+		modalReference.componentInstance.apiLink = this.inviewsApiLink;
+		modalReference.componentInstance.formGroup = this.form.controls?.[controlName];
+	}
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(

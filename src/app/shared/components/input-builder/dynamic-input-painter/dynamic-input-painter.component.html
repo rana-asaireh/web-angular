@@ -15,6 +15,7 @@
 	(fileUpdated)="uploadEnded.emit()"
 	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
+	(valueChanged)="valueChanged.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"

@@ -38,6 +38,8 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { JobPostTranslationFieldsComponent } from './job-posts-list/job-submit/job-post-translation-fields/job-post-translation-fields.component';
 import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 import { NominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nomination-form/nomination-form.component';
+import { InviewsJobsModalComponent } from './job-posts-list/job-submit/inviews-jobs-modal/inviews-jobs-modal.component';
+import { InviewsSliderCardComponent } from './job-posts-list/job-submit/inviews-slider-card/inviews-slider-card.component';
 
 const components = [
 	JobPostFieldComponent,
@@ -56,6 +58,8 @@ const components = [
 	JobPostNominationFormComponent,
 	NominatedCandidateItemComponent,
 	JobSubmitComponent,
+	InviewsJobsModalComponent,
+	InviewsSliderCardComponent,
 	VacancySubmitFormComponent,
 	NominatedCandidateItemWrapperComponent,
 	HiringManagerEvaluationResultsComponent,

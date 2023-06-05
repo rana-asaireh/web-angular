@@ -1,5 +1,11 @@
 {
     "man_power_plan": {
+        "city": "المدينة",
+        "interview_languages" :"لغة المقابلة",
+        "create_inviews_job" : "إنشاء وظيفة إنفيوز",
+        "create_target_profile" :"اختيار السمات الخمس الكبرى",
+        "personality" :"الصفات الشخصية",
+        "you_are_looking_for" : "هنا يمكنك تحديد صفات الشخص الذي تبحث عنه، يرجى التفكير في تلك الشخصية وكيف ستصفها. على سبيل المثال: أنا أبحث عن شخص (كذا وكذا)...",
         "inviews_jobs" : "وظائف إنفيوز",
         "planned" : "منشأ",
         "suggested" : "مقترح",

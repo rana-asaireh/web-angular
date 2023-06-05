@@ -18,6 +18,7 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 export class WebsiteSettingsService {
 	private websiteSettingsObservable = new BehaviorSubject<any>({});
 	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
+	websiteSettings!: WebsiteSettings;
 	hiddenFields: string[] = [];
 
 	constructor(
@@ -45,6 +46,7 @@ export class WebsiteSettingsService {
 				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
+				this.websiteSettings = data;
 				this.updateTheme({
 					logo: data.logo,
 					primary_color: data.primary_color,

@@ -1,14 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { InviewsJob, InviewsJobResponse, InviewsJobView } from '@shared/models/inviews.model';
+import { InviewsJob, InviewsJobResponse, InviewsJobView, InviewsLookup } from '@shared/models/inviews.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable, map } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InviewsService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private websiteSettingsService: WebsiteSettingsService) {}
 
 	createJob(body: InviewsJob): Observable<InviewsJobResponse> {
 		return this.http.post<InviewsJobResponse>(apiPaths.integrations.inviews.createInviewsJob, body);
@@ -22,5 +23,25 @@ export class InviewsService {
 				};
 			}),
 		);
+	}
+
+	getCountries(): Observable<InviewsLookup[]> {
+		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
+		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getCountries.replace('{api}', apiLink));
+	}
+
+	getCities(countryId: string): Observable<InviewsLookup[]> {
+		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
+		return this.http.get<InviewsLookup[]>(
+			apiPaths.integrations.inviews.getCities.replace('{api}', apiLink).replace('{countryId}', countryId),
+		);
+	}
+	getSectors(): Observable<InviewsLookup[]> {
+		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
+		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getSectors.replace('{api}', apiLink));
+	}
+	getLanguages(): Observable<InviewsLookup[]> {
+		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
+		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getLanguages.replace('{api}', apiLink));
 	}
 }
