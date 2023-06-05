@@ -582,6 +582,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return !!(
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+					this.currentUserService.isHiringManager() ||
 					userRoleInCanApprove ||
 					officerApproversTurn) &&
 				lastAction?.file &&
@@ -593,6 +594,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.item.document &&
 			(this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+				this.currentUserService.isHiringManager() ||
 				userRoleInCanApprove ||
 				officerApproversTurn) &&
 			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
