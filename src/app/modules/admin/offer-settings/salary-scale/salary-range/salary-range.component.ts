@@ -199,6 +199,15 @@ export class SalaryRangeComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.rows.splice(index, 1);
+					if (
+						this.paginationService.pagination.page > 1 &&
+						this.paginationService.pagination.collectionSize ===
+							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
+								(this.paginationService.pagination.pageSize - 1)
+					) {
+						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
+					}
+					this.loadSalaryRanges();
 				});
 				modalReference.close();
 			},
@@ -210,6 +219,7 @@ export class SalaryRangeComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+		this.searchQuery.page = this.paginationService.pagination.page;
 		this.paginationService.updateURL();
 	}
 }
