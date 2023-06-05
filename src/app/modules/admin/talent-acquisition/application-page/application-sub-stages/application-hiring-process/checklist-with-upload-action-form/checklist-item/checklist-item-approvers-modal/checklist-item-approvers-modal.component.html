@@ -48,7 +48,7 @@
 					>
 						<span class="material-icons fs-18"> hourglass_top </span>
 						<span class="font-weight-bold">
-							{{ 'talent_acquisition.waiting_to_offer_to_be_shared' | translate }}
+							{{ 'talent_acquisition.waiting_to_be_shared' | translate }}
 						</span>
 					</div>
 					<div class="d-flex mx-1" *ngIf="approver?.action_by">
@@ -57,7 +57,7 @@
 						{{ 'others.at' | translate }}
 						<span class="mx-1">{{ approver?.action_at | localizedDate: 'd MMM, y h:mm a' }}</span>
 					</div>
-					<div class="d-flex align-items-center mt-1" *ngIf="approver.shared_at">
+					<div class="d-flex align-items-center mt-1" *ngIf="approver?.shared_at">
 						<span class="font-weight-bold">{{ 'job_seeker.shared_at' | translate }}</span>
 						<span class="mx-1">{{ approver.shared_at | localizedDate: 'd MMM, y h:mm a' }}</span>
 					</div>

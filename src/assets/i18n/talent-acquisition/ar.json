@@ -360,7 +360,7 @@
         "offer_approved_successfully": "تمت الموافقة على العرض بنجاح!",
         "offer_rejected_successfully": "تم رفض العرض بنجاح!",
         "requested_at": "مطلوب في:",
-        "waiting_to_offer_to_be_shared": "انتظار العرض ليتم مشاركته",
+        "waiting_to_be_shared": "انتظار ليتم مشاركته",
         "waiting_approver_action": "في انتظار إجراء المعتمد",
         "has_shared_offer": "شارك عرض",
         "has_shared_routing_doc": "شارك مستند توجيه",
