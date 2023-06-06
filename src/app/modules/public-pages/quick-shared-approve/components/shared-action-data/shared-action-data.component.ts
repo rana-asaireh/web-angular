@@ -62,7 +62,7 @@ export class SharedActionDataComponent implements OnInit {
 				title: this.translateService.instant('talent_acquisition.profile_approval'),
 			},
 			[this.pageActions.APPROVER_OFFER_ACTION]: {
-				title: this.translateService.instant('talent_acquisition.offer_approval', {
+				title: this.translateService.instant('talent_acquisition.offer_approval_stage', {
 					stageName: this.currentStageName,
 				}),
 			},

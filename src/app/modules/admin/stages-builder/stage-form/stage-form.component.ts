@@ -439,7 +439,20 @@ export class StageFormComponent implements OnInit {
 				final_approver_signature_required: null,
 				on_site_candidate_signature: null,
 				initial_candidate_signature: null,
+				[this.skipCandidateAction.key]: null,
+				[this.salaryScaleApprovers.key]: null,
+				[this.allApproversSignaturesRequired.key]: null,
+				[this.salaryToBeOffered.key]: null,
 			});
+
+			this.form?.get(this.skipCandidateAction.key)?.enable();
+			this.form?.get(this.salaryScaleApprovers.key)?.enable();
+			this.form?.get(this.allApproversSignaturesRequired.key)?.enable();
+			this.form?.get(this.salaryToBeOffered.key)?.enable();
+			this.form?.get(this.candidateSignatureRequired.key)?.enable();
+			this.form?.get(this.finalApproverSignatureRequired.key)?.enable();
+			this.form?.get(this.initialCandidateSigniture.key)?.enable();
+			this.form?.get(this.onSiteCandidateSignature.key)?.enable();
 		}
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 		if (this.selectedAction?.name !== this.ACTIONS.OFFER_CYCLE) {

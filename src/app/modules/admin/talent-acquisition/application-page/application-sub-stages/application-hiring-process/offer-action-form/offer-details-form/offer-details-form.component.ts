@@ -227,7 +227,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.currentStageName =
 			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
 			this.application?.current_stage?.stage?.name;
-		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter', {
+		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.currentStageName,
 		});
 		if (this.editableMode === false) {
