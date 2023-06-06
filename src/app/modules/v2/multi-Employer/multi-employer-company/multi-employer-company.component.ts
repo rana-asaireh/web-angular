@@ -50,7 +50,6 @@ export class MultiEmployerCompanyComponent implements OnInit {
 
 	getEmployersList(): void {
 		this.isLoading = true;
-		console.log(this.activatedRoute?.snapshot?.queryParams.activity_status === 'active');
 		this.multiEmployerService
 			.getEmployersList({
 				page: this.paginationService.pagination.page,
@@ -70,7 +69,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 				};
 				this.paginationService.setPagination(
 					this.paginationService.pagination?.page,
-					data.totalDocs,
+					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
 				this.isLoading = false;

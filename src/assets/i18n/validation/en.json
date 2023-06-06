@@ -34,6 +34,6 @@
         "User not found":"Expired link",
         "should_be_num_characters":"should be {{value}} characters",
         "should_be_greater_than_num_characters":"should be greater than {{value}} characters",
-        "admin_not_active":"Your Account Need activation"
+        "admin_not_active":"Your Account Need Activation"
     }
 }
