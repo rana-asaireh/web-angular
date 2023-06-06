@@ -257,6 +257,8 @@
         "other_information": "معلومات أخرى",
         "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",    
         "candidate_details":"تفاصيل المرشح",
-        "create_tags":"انشاء #العلامات"
+        "create_tags":"انشاء #العلامات",
+        "social_media":"وسائل التواصل الاجتماعي",
+        "select_social_media":"اختر وسائل التواصل الاجتماعي"
     }
 }

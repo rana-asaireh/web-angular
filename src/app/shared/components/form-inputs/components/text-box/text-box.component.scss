@@ -6,16 +6,6 @@
 			border-bottom-right-radius: 0 !important;
 		}
 	}
-	[dir='rtl'] {
-		.input-group {
-			input {
-				border-top-right-radius: 0.25rem !important;
-				border-bottom-right-radius: 0.25rem !important;
-				border-top-left-radius: 0 !important;
-				border-bottom-left-radius: 0 !important;
-			}
-		}
-	}
 }
 
 .sm {

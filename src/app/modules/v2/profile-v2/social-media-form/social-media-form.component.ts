@@ -16,7 +16,8 @@ export class SocialMediaFormComponent implements OnInit {
 
 	socialMedia: InputBase<string> = new Dropdown({
 		key: 'social_media',
-		label: 'social media',
+		label: 'job_seeker.select_social_media',
+		placeholder: 'others.select',
 		options: [
 			{
 				id: 1,
@@ -46,7 +47,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.facebook_url',
-		placeholder: 'job_seeker.facebook_url_placeholder',
+		placeholder: 'others.enter',
 		validation: {
 			required: false,
 		},
@@ -60,7 +61,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.linkedin_url',
-		placeholder: 'job_seeker.linkedin_url_placeholder',
+		placeholder: 'others.enter',
 		validation: {
 			required: false,
 		},
@@ -74,7 +75,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.twitter_url',
-		placeholder: 'job_seeker.twitter_url_placeholder',
+		placeholder: 'others.enter',
 		validation: {
 			required: false,
 		},
@@ -87,7 +88,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.skype_placeholder',
+		placeholder: 'others.enter',
 		validation: {
 			required: false,
 		},
@@ -96,6 +97,29 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 	});
 	selectedSocials: any[] = [];
+	allSocialMedia: { key: string; icon: string; input: InputBase<any> }[] = [
+		{
+			key: this.facebookUrl.key,
+			icon: 'icomoon-facebook',
+			input: this.facebookUrl,
+		},
+		{
+			key: this.linkedin.key,
+			icon: 'icomoon-linkedin2',
+			input: this.linkedin,
+		},
+
+		{
+			key: this.twitter.key,
+			icon: 'icomoon-twitter',
+			input: this.twitter,
+		},
+		{
+			key: this.skype.key,
+			icon: 'icomoon-skype',
+			input: this.skype,
+		},
+	];
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {

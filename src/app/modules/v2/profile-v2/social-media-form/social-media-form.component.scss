@@ -1,0 +1,48 @@
+::ng-deep {
+	hyr-social-media-form {
+		.icomoon-facebook:before {
+			content: '\ea90';
+			position: static !important;
+			transform: translateY(0) !important;
+		}
+
+		.icomoon-whatsapp:before {
+			content: '\ea93';
+			position: static !important;
+			transform: translateY(0) !important;
+		}
+
+		.icomoon-twitter:before {
+			content: '\ea96';
+			position: static !important;
+			transform: translateY(0) !important;
+		}
+
+		.icomoon-linkedin2:before {
+			content: '\eaca';
+			position: static !important;
+			transform: translateY(0) !important;
+		}
+
+		.input-group {
+			hyr-form-input {
+				width: 71%;
+			}
+
+			input {
+				border-radius: 0 !important;
+				border-color: #ced3ea !important;
+			}
+
+			.input-group-prepend > .input-group-text {
+				border-color: #ced3ea !important;
+				background-color: white;
+			}
+
+			.input-group-append > .input-group-text {
+				border-color: #ced3ea !important;
+				background-color: white;
+			}
+		}
+	}
+}

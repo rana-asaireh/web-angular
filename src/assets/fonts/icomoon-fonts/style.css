@@ -34,7 +34,6 @@
   top: 50%;
   left: 16px;
   transform: translateY(-50%);
-    top: 50%;
 }
 .icomoon-whatsapp:before {
   content: "\ea93";
@@ -42,7 +41,6 @@
   top: 50%;
   left: 16px;
   transform: translateY(-50%);
-    top: 50%;
 }
 .icomoon-twitter:before {
   content: "\ea96";
@@ -50,7 +48,6 @@
   top: 50%;
   left: 16px;
   transform: translateY(-50%);
-    top: 50%;
 }
 .icomoon-linkedin2:before {
   content: "\eaca";
@@ -58,5 +55,7 @@
    top: 50%;
   left: 16px;
   transform: translateY(-50%);
-    top: 50%;
+}
+.icomoon-skype:before {
+  content: "\eac5";
 }
