@@ -176,7 +176,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 						this.input.options?.splice(
 							0,
 							this.input.options.length,
-							...this.input.options.concat(currentOptions),
+							...this.input.options.concat(currentOption),
 						);
 					}
 				});
