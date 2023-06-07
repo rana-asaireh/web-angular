@@ -25,6 +25,7 @@ import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs'
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/hiring-offer.model';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -703,15 +704,17 @@ export class StageFormComponent implements OnInit {
 	}
 
 	loadofferLetters(term?: string): void {
-		this.offerLetterService.getAll({ name: term || '', status: 'active' }).subscribe(offerLettersList => {
-			this.offerLetters.options = offerLettersList.docs.map((offerLetter: OfferLetter) => {
-				return {
-					_id: offerLetter._id,
-					option: offerLetter.name,
-				};
+		this.offerLetterService
+			.getAll({ name: term || '', status: FilterStatusOptions.ACTIVE })
+			.subscribe(offerLettersList => {
+				this.offerLetters.options = offerLettersList.docs.map((offerLetter: OfferLetter) => {
+					return {
+						_id: offerLetter._id,
+						option: offerLetter.name,
+					};
+				});
+				this.offerLettersInputKeyRef = Math.random();
 			});
-			this.offerLettersInputKeyRef = Math.random();
-		});
 	}
 
 	toggleSkipCandidateAction(): void {
