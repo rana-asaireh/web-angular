@@ -170,8 +170,8 @@
 				</hyr-button>
 				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
 					{{
-						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
-							| translate
+						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode'
+							| translate: { stageName: currentStageName }
 					}}
 				</label>
 			</div>

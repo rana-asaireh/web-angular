@@ -330,7 +330,7 @@
         "generating": "Generating...",
         "preview": "Preview",
         "replace_variables_preview": "Replace Variables and Preview",
-        "please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode": "Please fill the salary and click Replace Variables And Preview to enable edit offer mode",
+        "please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode": "Please fill the salary and click Replace Variables And Preview to enable edit {{stageName}} mode",
         "submit_for_approvers": "Submit for Approvers",
         "generate_new_offer_letter": "Generate New Offer",
         "reason": "Reason",

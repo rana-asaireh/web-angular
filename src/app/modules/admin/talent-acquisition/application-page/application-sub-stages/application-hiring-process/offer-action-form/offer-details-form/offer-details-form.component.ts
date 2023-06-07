@@ -252,17 +252,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			};
 		}
 
-		const currentStage = this.jobPost.stages_clone?.find(
+		const currentStageIndex = this.jobPost.stages_clone?.findIndex(
 			(stageClone: Stage) => stageClone._id === this.application.current_stage?.stage?._id,
 		);
-		if (currentStage?.salary_to_be_offered) {
+		if (currentStageIndex !== -1 && this.jobPost.stages_clone[currentStageIndex]?.salary_to_be_offered) {
 			const lastOfferStage = this.jobPost.stages_clone
+				.filter((_: Stage, index: number) => index < currentStageIndex)
 				.reverse()
-				.find(
-					(stageClone: Stage) =>
-						stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE &&
-						stageClone._id !== currentStage._id,
-				);
+				.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
 			if (lastOfferStage) {
 				this.applicationDetailService
 					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, true)
