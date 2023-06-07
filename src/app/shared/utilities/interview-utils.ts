@@ -98,7 +98,3 @@ export function listToHtmlTable(data: string[][]): string {
 	result.push('</table>');
 	return result.join('');
 }
-
-export function getClickableLink(link: string): string {
-	return link?.startsWith('http://') || link?.startsWith('https://') ? link : `http://${link}`;
-}

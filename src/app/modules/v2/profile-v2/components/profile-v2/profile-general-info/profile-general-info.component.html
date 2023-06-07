@@ -69,6 +69,16 @@
 					profile?.mobile_number
 				}}</span>
 			</p>
+			<div class="d-flex mt-3">
+				<ng-container *ngFor="let social of socialMedia">
+					<a
+						class="mr-2 text-primary border rounded-lg p-2 fs-18"
+						[ngClass]="social.icon"
+						[href]="getClickableLink(social.value)"
+						target="_blank"
+					></a>
+				</ng-container>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">

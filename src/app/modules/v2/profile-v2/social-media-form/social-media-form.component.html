@@ -10,11 +10,11 @@
 			<ng-container *ngFor="let social of allSocialMedia">
 				<div class="d-flex col-12 col-lg-6" *ngIf="checkIfExists(social.key)">
 					<div class="bg-primary-100 p-4 d-flex w-100 input-group rounded-lg justify-content-center">
-						<div class="input-group-prepend">
+						<div class="input-group-prepend col-3 w-100 p-0 justify-content-end">
 							<span class="text-primary input-group-text fs-20" [ngClass]="social.icon"></span>
 						</div>
-						<hyr-form-input [form]="formGroup" [input]="social.input"></hyr-form-input>
-						<div class="input-group-append">
+						<hyr-form-input [form]="formGroup" [input]="social.input" class="col-6 p-0"></hyr-form-input>
+						<div class="input-group-append col-3 w-100 p-0">
 							<span
 								class="input-group-text text-danger ri-delete-bin-5-line fs-20"
 								(click)="remove(social.key)"

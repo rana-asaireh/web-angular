@@ -16,6 +16,8 @@ import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
+import { getClickableLink } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -30,6 +32,8 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	@Output() profileUpdated = new EventEmitter();
 	listCurrentWorkExperience: WorkExperience[] = [];
 	currentWorkExperience?: WorkExperience;
+	socialMedia: { key: string; icon: string; value: string }[] = [];
+	getClickableLink = getClickableLink;
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
@@ -55,6 +59,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	ngOnChanges(): void {
 		this.getProfileImage();
 		this.getCurrentWork();
+		this.checkSocialMedia();
 	}
 
 	getProfileImage(): void {
@@ -138,5 +143,14 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		const generalModal = this.modalService.open(GeneralInfoModalComponent, { size: 'lg' });
 		generalModal.componentInstance.profile = this.profile;
 		generalModal.result.then(() => this.profileUpdated.emit());
+	}
+
+	checkSocialMedia(): void {
+		this.socialMedia = [];
+		Object.values(PROFILE_SOCIAL_MEDIA).forEach(social => {
+			if (this.profile?.[social.key]) {
+				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
+			}
+		});
 	}
 }
