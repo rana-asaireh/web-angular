@@ -27,19 +27,24 @@ export class TextareaComponent implements OnInit {
 	}
 
 	previousValue = '';
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		setTimeout(() => {
+			const textarea = document.getElementById(this.input.key) as HTMLTextAreaElement;
+			this.previousValue = JSON.parse(JSON.stringify(this.form.getRawValue()?.[this.input?.key])); // Store the current value for future reference
+			this.resizeTextarea(textarea);
+		});
+	}
 
 	onChange(): void {
 		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 
 	//This function performs auto-resizing of the textarea and handles text deletion based on the number of rows.
-	resizeTextarea(event: Event): void {
+	resizeTextarea(textarea: HTMLTextAreaElement): void {
 		if (!this.input.config?.autoResize) {
 			return;
 		}
 		const maxRows = this.input.config?.maxRows ? this.input.config?.maxRows : 10;
-		const textarea = event.target as HTMLTextAreaElement;
 
 		// get the number of rows in the textarea
 		const numberOfRows = Math.ceil(textarea.scrollHeight / parseFloat(getComputedStyle(textarea).lineHeight)) - 1;
@@ -56,9 +61,11 @@ export class TextareaComponent implements OnInit {
 	}
 
 	onPaste(event: Event): void {
-		this.resizeTextarea(event);
+		const textarea = event.target as HTMLTextAreaElement;
+		this.resizeTextarea(textarea);
 	}
 	autoResizing(event: Event): void {
-		this.resizeTextarea(event);
+		const textarea = event.target as HTMLTextAreaElement;
+		this.resizeTextarea(textarea);
 	}
 }

@@ -163,7 +163,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 
 	ngAfterViewInit(): void {
 		if (this.formValue) {
-			this.form.patchValue(this.formValue);
+			this.form.patchValue(this.formValue, { emitEvent: true });
 			this.setRecommendationOptionsValue(this.formValue);
 			this.ref.detectChanges();
 		}
