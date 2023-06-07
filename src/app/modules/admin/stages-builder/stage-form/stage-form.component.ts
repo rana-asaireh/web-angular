@@ -703,7 +703,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	loadofferLetters(term?: string): void {
-		this.offerLetterService.getAll({ name: term || '' }).subscribe(offerLettersList => {
+		this.offerLetterService.getAll({ name: term || '', status: 'active' }).subscribe(offerLettersList => {
 			this.offerLetters.options = offerLettersList.docs.map((offerLetter: OfferLetter) => {
 				return {
 					_id: offerLetter._id,
