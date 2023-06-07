@@ -5,8 +5,8 @@
 </div>
 <div class="modal-body">
 	<div class="d-flex flex-wrap offer-approver-container">
-		<div class="w-100" *ngIf="approvers">
-			<div class="d-flex w-100 mb-4" *ngFor="let approver of approvers; index as i">
+		<div class="w-100" *ngIf="generatedApprovers">
+			<div class="d-flex w-100 mb-4" *ngFor="let approver of generatedApprovers; index as i">
 				<div class="d-flex flex-column">
 					<div class="d-flex align-items-center" *ngIf="approver.approved === CHECKLIST_STATUS_CODE.REJECTED">
 						<span class="d-flex align-items-center">

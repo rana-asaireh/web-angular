@@ -566,6 +566,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const officerApproversTurn = this.item?.current_approver?.officer_approvers?.some(
 			officer => officer._id === this.currentUserObject?._id,
 		);
+
+		const hiringManagerTurns =
+			this.currentUserService.isHiringManager() &&
+			this.item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER);
+
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
 		if (this?.currentUserObject?.type === USER_TYPES.AGENCY) {
 			userRoles.push(USER_TYPES.AGENCY.toLowerCase());
@@ -582,7 +587,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return !!(
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-					this.currentUserService.isHiringManager() ||
+					hiringManagerTurns ||
 					userRoleInCanApprove ||
 					officerApproversTurn) &&
 				lastAction?.file &&
@@ -594,7 +599,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.item.document &&
 			(this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-				this.currentUserService.isHiringManager() ||
+				hiringManagerTurns ||
 				userRoleInCanApprove ||
 				officerApproversTurn) &&
 			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
@@ -692,12 +697,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.officer.key)) {
 				return IN_CHARGE.OFFICER;
 			}
+			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.hiring_manager.key)) {
+				return IN_CHARGE.HIRING_MANAGER;
+			}
 			return IN_CHARGE.RECRUITER;
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			return IN_CHARGE.AGENCY;
 		} else if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 			return IN_CHARGE.CANDIDATE;
 		}
+
 		return '';
 	}
 
@@ -709,12 +718,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (whoDidTheLastAction?._id === this.lastAction?.response?.by?._id) {
 			return false;
 		}
+		if (this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED) {
+			return true;
+		}
 		if (this.item.incharge?.length && this.item.can_confirm?.length) {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 				return (
 					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
 					this.item?.current_approver?.approvers?.includes(IN_CHARGE.RECRUITER) ||
-					this.item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER)
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) ||
+					this.item?.current_approver?.approvers?.includes(IN_CHARGE.HIRING_MANAGER)
 				);
 			}
 
@@ -959,6 +972,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	showApprovers() {
 		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
-		modal.componentInstance.approvers = this.item.can_confirm;
+		modal.componentInstance.approvers = this.item.can_confirm || [];
 	}
 }
