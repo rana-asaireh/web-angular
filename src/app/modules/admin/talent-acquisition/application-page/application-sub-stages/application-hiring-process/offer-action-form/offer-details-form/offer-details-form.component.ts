@@ -258,7 +258,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (currentStage?.salary_to_be_offered) {
 			const lastOfferStage = this.jobPost.stages_clone
 				.reverse()
-				.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
+				.find(
+					(stageClone: Stage) =>
+						stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE &&
+						stageClone._id !== currentStage._id,
+				);
 			if (lastOfferStage) {
 				this.applicationDetailService
 					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, true)
