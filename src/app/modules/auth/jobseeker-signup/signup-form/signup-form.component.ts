@@ -4,7 +4,12 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
+import {
+	ALPHA_REGEX,
+	NATIONAL_ID_REGEX,
+	NATIONAL_ID_WITHOUT_MIN_REGEX,
+	PASSWORD_STRENGTH_REGEX,
+} from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -22,6 +27,7 @@ export class SignupFormComponent implements OnInit {
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
 	MinimumnationalIdLengthErr = false;
+	nationalIdWithoutRegexErr = false;
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
@@ -117,7 +123,9 @@ export class SignupFormComponent implements OnInit {
 	}
 
 	validateNationalId(event: any): void {
-		this.MinimumnationalIdLengthErr = parseInt(this.nationalIdLength, 10) >= event.control.value.length;
+		this.MinimumnationalIdLengthErr = parseInt(this.nationalIdLength, 10) > event.control.value.length;
+		this.nationalIdWithoutRegexErr = !!NATIONAL_ID_WITHOUT_MIN_REGEX().test(event.control.value);
+
 		if (this.nationalId && this.nationalId?.config) {
 			this.nationalId.config = {
 				custom_error_msg: this.getcustomErrorMsg(),
@@ -125,12 +133,18 @@ export class SignupFormComponent implements OnInit {
 			};
 		}
 	}
-	getcustomErrorMsg(): string {
+	getcustomErrorMsg(): any {
+		const errorArr = [];
 		if (this.MinimumnationalIdLengthErr) {
-			return this.websiteSettingsNationalIdLength
-				? 'validation.should_be_num_characters'
-				: 'validation.should_be_greater_than_num_characters';
+			errorArr.push(
+				this.websiteSettingsNationalIdLength
+					? 'validation.should_be_num_characters'
+					: 'validation.should_be_greater_than_num_characters',
+			);
 		}
-		return 'validation.should_be_a_valid_national_id';
+		if (!this.nationalIdWithoutRegexErr) {
+			errorArr.push('validation.should_be_a_valid_national_id');
+		}
+		return errorArr;
 	}
 }
