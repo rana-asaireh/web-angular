@@ -962,6 +962,8 @@
             "routing_doc_type.document": "مستند",
             "routing_doc_document": "ملف مستند التوجيه",
             "salary_range": "نطاق الراتب",
+            "salary_range_from": "نطاق الراتب من",
+            "salary_range_to": "نطاق الراتب الى",
             "create_new_offer_letter": "إنشاء خطاب عرض جديد",
             "update_offer_letter": "تحديث خطاب العرض",
             "name_offer_letter": "اسم خطاب العرض",

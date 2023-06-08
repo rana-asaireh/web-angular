@@ -966,6 +966,8 @@
         "offer_type.text": "Text",
         "offer_type.document": "Word Document",
         "salary_range": "Salary Range",
+        "salary_range_from": "Salary Range from",
+        "salary_range_to": "Salary Range to",
         "create_new_offer_letter": "Create New Offer Letter",
         "update_offer_letter": "Update Offer Letter",
         "name_offer_letter": "Name of Offer Letter",
