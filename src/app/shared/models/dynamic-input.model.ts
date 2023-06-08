@@ -43,6 +43,7 @@ export interface DynamicInput {
 export interface DynamicInputConfigs {
 	hideTopLabel?: boolean;
 	classes?: string;
+	addTag?: boolean;
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;

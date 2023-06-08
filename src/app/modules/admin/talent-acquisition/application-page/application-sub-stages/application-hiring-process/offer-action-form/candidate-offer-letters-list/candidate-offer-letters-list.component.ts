@@ -44,6 +44,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		OFFER_LETTER: 'offer_file',
 		ROUTING_DOC: 'routing_doc_file',
 	};
+	stageName!: string;
 
 	constructor(
 		public modalService: NgbModal,
@@ -60,6 +61,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
+		this.stageName =
+			this.currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()].name ||
+			this.currentStageClone?.name ||
+			'';
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
 	}
@@ -148,7 +153,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	canShareOfferToApprovers(): boolean {
 		return (
-			(this.activeOffer.approvers_first && !this.activeOffer.shared_with_approvers) ||
+			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
+				!this.activeOffer.shared_with_approvers) ||
 			(!this.activeOffer.approvers_first &&
 				this.activeOffer.approved_by_jobseeker.approved === 1 &&
 				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
@@ -157,6 +163,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	canShareOfferToCandidate(): boolean {
+		if (this.currentStageClone?.skip_candidate_action) {
+			return false;
+		}
 		return (
 			(!this.activeOffer.approvers_first &&
 				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&

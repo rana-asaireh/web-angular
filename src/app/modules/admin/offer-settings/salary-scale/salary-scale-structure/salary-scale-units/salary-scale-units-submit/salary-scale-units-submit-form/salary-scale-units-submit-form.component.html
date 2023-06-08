@@ -6,5 +6,13 @@
 		<div class="my-2" *ngFor="let language of availableLanguages; let index = index">
 			<hyr-form-input [input]="getDynamicNameInput(index)" [form]="nameGroup(index)"></hyr-form-input>
 		</div>
+		<div class="my-2">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="approvers"
+				(dropDownSearch)="approversDropdownSearched($event)"
+				(dropDownCleared)="approversDropdownCleared($event)"
+			></hyr-dynamic-input-painter>
+		</div>
 	</div>
 </form>

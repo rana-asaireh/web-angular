@@ -191,6 +191,7 @@
         "health_certificates": "الشهادات الصحية",
         "preview": "معاينة",
         "preview_offer": "مراجعة عرض العمل",
+        "preview_offer_stage": "مراجعة {{stageName}}",
         "preview_routing_doc": "مراجعة مستند التوجيه",
         "offer_letter": "رسالة عرض الوظيفة",
         "accept_offer": "قبول عرض الوظيفة",

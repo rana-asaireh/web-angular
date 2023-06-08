@@ -189,6 +189,7 @@
         "health_certificates": "Health Certificates",
         "preview": "Preview",
         "preview_offer": "Preview Offer",
+        "preview_offer_stage": "Preview {{stageName}}",
         "preview_routing_doc": "Preview Routing Doc",
         "offer_letter": "Offer Letter",
         "accept_offer": "Accept Offer",

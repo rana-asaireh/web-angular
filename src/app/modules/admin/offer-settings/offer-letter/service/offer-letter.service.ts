@@ -26,8 +26,8 @@ export class OfferLetterService {
 	 * get variables list
 	 * @return Observable
 	 */
-	getVariables(): Observable<any> {
-		return this.http.get(apiPaths.admin.offerSettings.getVariables).pipe(
+	getVariables(type: number): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getVariables, { params: { type } }).pipe(
 			map((data: any) => {
 				return data;
 			}),
