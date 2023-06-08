@@ -87,6 +87,8 @@ export interface DynamicInputConfigs {
 	relatedRangeFilterKey?: string;
 	publicActionId?: string;
 	disableResize?: boolean;
+	autoResize?: boolean;
+	maxRows?: number;
 }
 
 export interface Validations {
