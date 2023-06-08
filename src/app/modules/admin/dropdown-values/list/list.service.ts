@@ -35,7 +35,7 @@ export class ListService {
 				delete params[key];
 			}
 			if (key === 'name' && params[key]) {
-				params[key] = encodeURIComponent(params[key]?.toString() || '');
+				params[key] = params[key]?.toString() || '';
 			}
 		});
 		return this.http

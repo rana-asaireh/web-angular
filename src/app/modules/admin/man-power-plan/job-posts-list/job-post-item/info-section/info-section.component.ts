@@ -319,10 +319,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-				data.file_key,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
 		});
 	}
 
@@ -427,7 +424,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		};
 		this.jobPostListService.exportApplications(params).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
 		});
 	}
 

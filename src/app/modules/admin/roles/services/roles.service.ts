@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, FilterStatusOptions, Role } from '@shared/models/user.model';
+import { FilterOptions, Role } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -11,11 +11,7 @@ import { FilterOptions, FilterStatusOptions, Role } from '@shared/models/user.mo
 export class RolesService {
 	constructor(private http: HttpClient) {}
 	get(options: FilterOptions): Observable<any> {
-		return this.http.get(
-			`${apiPaths.admin.roles}${options?.id ? '/' + options.id : ''}?page=${options?.page || '1'}&status=${
-				options?.status || FilterStatusOptions.ACTIVE
-			}&name=${options.name || ''}`,
-		);
+		return this.http.get(`${apiPaths.admin.roles}`, { params: options as any });
 	}
 	delete(role: Role): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.roles}/${role._id}?_restore=${role.deleted}`);
