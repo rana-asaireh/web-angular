@@ -730,7 +730,9 @@
         "contractPeriod":"Contract period",
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
-        "contractPeriod_delete":"Contract period - Delete"
+        "contractPeriod_delete":"Contract period - Delete",
+        "Officer" : "Officer"
+
     },
     "evaluation_form": {
         "skip" : "Skip",
@@ -1227,6 +1229,8 @@
         "required_field": "Required field",
         "two_way_upload": "Two way upload",
         "recruiter": "Recruiter",
+        "hiring_manager":"Hiring Manager",
+        "multi_levels_approvers":"Multi Levels Approvers",
         "agency": "Agency",
         "candidate": "Candidate",
         "in_charge": "In charge",
@@ -1277,7 +1281,11 @@
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English"
-        }
+        },
+        "static_approvers":"Static Approvers",
+         "number_of_approvers":"Number Of Approvers",
+         "approver": "Approver",
+         "hiring manager":"Hiring Manager"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",

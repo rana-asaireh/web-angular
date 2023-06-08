@@ -11,6 +11,7 @@ export const IN_CHARGE = {
 	AGENCY: 'Agency',
 	CANDIDATE: 'Candidate',
 	OFFICER: 'Officer',
+	HIRING_MANAGER: 'Hiring Manager',
 };
 export const CALENDAR_AVAILABILITY = {
 	FREE: 0,

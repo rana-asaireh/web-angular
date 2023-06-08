@@ -103,11 +103,12 @@ export interface CheckListItem {
 	selectedProjectLocations?: any[];
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
-	can_confirm: string[];
+	can_confirm: Approver[];
 	incharge_officers?: User[];
-	officer_approvers?: User[];
 	hospital?: string;
 	document_upload?: { checked: boolean; file_key: string };
+	is_multi_levels_approvers: boolean;
+	current_approver: Approver;
 }
 
 export interface ActionCategory {
@@ -136,6 +137,16 @@ export interface StageTemplateList {
 	pagingCounter: number;
 	totalDocs: number;
 	totalPages: number;
+}
+export interface Approver {
+	order: number;
+	officer_approvers: User[];
+	approvers: string[];
+	approved: number;
+	reason: string;
+	action_by?: User;
+	action_at?: Date;
+	shared_at?: Date;
 }
 
 export interface StageDto {

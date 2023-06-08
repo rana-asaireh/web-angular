@@ -1,4 +1,4 @@
-# Master-web 
+# Master-web
 
 ## Git and Branching
 
@@ -17,7 +17,7 @@
 6. we will use angular-cli as much as we can, this will provide consistency .
    📦src
 
-┣ 📂app 
+┣ 📂app
 
 ┃ ┣ 📂layout
 

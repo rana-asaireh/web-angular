@@ -365,7 +365,7 @@
         "offer_approved_successfully": "تمت الموافقة على العرض بنجاح!",
         "offer_rejected_successfully": "تم رفض العرض بنجاح!",
         "requested_at": "مطلوب في:",
-        "waiting_to_offer_to_be_shared": "انتظار العرض ليتم مشاركته",
+        "waiting_to_be_shared": "انتظار ليتم مشاركته",
         "waiting_approver_action": "في انتظار إجراء المعتمد",
         "has_shared_offer": "شارك عرض",
         "has_shared_routing_doc": "شارك مستند توجيه",
@@ -621,6 +621,7 @@
         "following_interviewers_are_unavailable": "المقابلون التاليون غير متوفرين",
         "assessment_history": "تاريخ التقييم",
         "update_approvers" :"تحديث المعتمدين",
-        "update_and_share_approvers" : "تحديث و مشاركة المعتمدين"
+        "update_and_share_approvers" : "تحديث و مشاركة المعتمدين",
+        "show_approvers":"عرض المعتمدين"
     }
 }

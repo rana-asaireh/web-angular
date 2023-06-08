@@ -718,7 +718,8 @@
         "contractPeriod":"مدة العقد",
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
-        "contractPeriod_delete":"حذف مدة العقد"
+        "contractPeriod_delete":"حذف مدة العقد",
+         "Officer": "ضابط التهيئة"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1189,6 +1190,8 @@
             "required_field": "حقل مطلوب",
             "two_way_upload": "اتجاهين للتحميل",
             "recruiter": "مسؤول التوظيف",
+            "hiring_manager": "مدير التوظيف",
+            "multi_levels_approvers":"المعتمدون على مستويات متعددة",
             "agency": "وكالة",
             "candidate": "مرشح",
             "in_charge": "مسؤول عن",
@@ -1239,7 +1242,12 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية"
-            }
+            },
+         "static_approvers":"الموافقون الثابتون",
+          "number_of_approvers":"عدد الموافقين",
+           "approver": "الموافق",
+           "hiring manager":"مدير التوظيف"
+
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
