@@ -110,7 +110,7 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = false;
 		} else {
 			// weak password
-			this.errorMsg = 'password_strength_validation';
+			this.errorMsg = 'validation.password_strength_validation';
 			this.weakPassword = true;
 		}
 	}
