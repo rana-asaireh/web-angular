@@ -38,6 +38,7 @@ import { JobTemplate } from '@shared/models/job-template.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -99,6 +100,7 @@ export class JobSubmitComponent implements OnInit {
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private localStorageService: LocalStorageService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -533,13 +535,26 @@ export class JobSubmitComponent implements OnInit {
 			} else {
 				resolve({});
 				setTimeout(() => {
-					this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
-						queryParams: {
-							...this.activatedRoute.snapshot.queryParams,
-							page: '1',
-							scrollTop: true,
-						},
-					});
+					const routeToRedirect = this.localStorageService.getLocalStorageItem('path');
+					if (routeToRedirect) {
+						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
+						this.localStorageService.removeLocalStorageItem('path');
+						this.localStorageService.removeLocalStorageItem('queryParams');
+						this.router.navigate([routeToRedirect], {
+							queryParams: {
+								...queryParams,
+								scrollTop: true,
+							},
+						});
+					} else {
+						this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
+					}
 				}, REDIRECT_AFTER_TIME);
 			}
 		});
