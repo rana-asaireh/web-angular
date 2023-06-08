@@ -41,7 +41,6 @@ export class OfferLettersListComponent implements OnInit {
 	canEdit = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
-
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private currentUserService: CurrentUserService,
