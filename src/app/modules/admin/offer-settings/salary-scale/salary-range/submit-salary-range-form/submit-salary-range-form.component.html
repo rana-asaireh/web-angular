@@ -18,7 +18,7 @@
 					*ngIf="form.controls.salaryTo?.touched && form.controls.salaryTo?.errors?.lessThanFrom"
 				>
 					<div class="my-1">
-						{{ 'settings.offer_settings.to_should_be_grater_than_from' | translate }}
+						{{ salaryRangeErrorMsg }}
 					</div>
 				</div>
 			</div>

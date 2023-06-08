@@ -4,3 +4,7 @@
 .input-group-text {
 	background-color: $readonly-bg;
 }
+.no-resize {
+	resize: none;
+	overflow: hidden;
+}

@@ -21,7 +21,7 @@
 					<hyr-button
 						type="button"
 						classes="btn-primary mt-2 btn-sm mx-1"
-						label="job_seeker.preview_offer"
+						[label]="'job_seeker.preview_offer_stage' | translate: { stageName }"
 						(clicked)="previewOffer(OFFER_TYPE.OFFER_LETTER)"
 					></hyr-button>
 					<hyr-button
@@ -58,7 +58,7 @@
 				></hyr-button>
 				<div class="d-flex">
 					<hyr-button
-						label="talent_acquisition.re_generate_new_offer"
+						[label]="'talent_acquisition.re_generate_new_offer' | translate: {stageName}"
 						classes="btn-sm btn-primary mt-2 mx-1"
 						*ngIf="canGenerateNewOffer() && editableMode"
 						(clicked)="regenerateNewOffer()"

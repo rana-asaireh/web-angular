@@ -49,6 +49,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canCreateUniversity = false;
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
+	filterKey = 'custom_filter';
 	languages: any[] = [];
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -180,9 +181,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 		}
 	}
-	submitCitiesSearch({ query, filter }: any): void {
-		this.citySearchQuery.name = query;
-		this.citySearchQuery.status = filter;
+	submitCitiesSearch(data: { query: any; [key: string]: string }): void {
+		this.citySearchQuery.name = data.query;
+		this.citySearchQuery.status = data[this.filterKey];
 		this.citiesPagination.page = 1;
 		this.loadCountryCities();
 	}
@@ -297,10 +298,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 						.updateCountry(item._id, result.name, this.type, item.order, translations)
 						.subscribe(
 							() => {
-								this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.updated_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
 								this.loading = false;
 								this.loadCountries();
 							},

@@ -43,7 +43,7 @@ export class ListComponent implements OnInit, OnChanges {
 	@Input() loadItem = false;
 	@Input() isIconCard = false;
 	@Output() itemActionClicked = new EventEmitter<any>();
-
+	docsCopy: Item[] = [];
 	dndEffectAllowed: EffectAllowed = 'move';
 	newItemIndex: number | undefined;
 	objectToSave!: Item;
@@ -134,9 +134,15 @@ export class ListComponent implements OnInit, OnChanges {
 							return 0;
 						}),
 					};
+					if (this.isDragAndDrop) {
+						this.docsCopy = [...this.list.docs];
+					}
 					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
+					this.dndEffectAllowed = 'move';
 				},
-				() => {},
+				() => {
+					this.dndEffectAllowed = 'move';
+				},
 				() => {},
 			);
 	}
@@ -329,7 +335,9 @@ export class ListComponent implements OnInit, OnChanges {
 								);
 								this.loadItems();
 							},
-							_ => {},
+							_ => {
+								this.loadItems();
+							},
 							() => {},
 						);
 					},
@@ -414,17 +422,18 @@ export class ListComponent implements OnInit, OnChanges {
 			this.objectToSave = {
 				...item,
 				name: item[this.type],
-				order:
-					this.newItemIndex > oldItemIndex
+				order: this.docsCopy[
+					(this.newItemIndex > oldItemIndex
 						? this.newItemIndex
 						: oldItemIndex - this.newItemIndex === 1
 						? oldItemIndex
-						: this.newItemIndex + 1,
+						: this.newItemIndex + 1) - 1
+				].order,
 			};
-
+			this.dndEffectAllowed = 'none';
 			this.listService.updateItem(this.apiPathsObject, item._id, this.type, this.objectToSave).subscribe(
 				() => {
-					this.dndEffectAllowed = 'move';
+					this.loadItems();
 				},
 				() => {
 					this.dndEffectAllowed = 'move';

@@ -9,7 +9,7 @@ export interface WebsiteSettings {
 	_id: string;
 	company_name: string;
 	company_website: string;
-	company_domain: string;
+	company_domain: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -104,6 +104,8 @@ export interface WebsiteSettings {
 	hiring_manager_suggesting_job: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
+	enable_expired_system: boolean;
+	system_remaining_days: number;
 	multi_employer_enabled: boolean;
 }
 

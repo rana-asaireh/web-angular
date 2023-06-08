@@ -1,3 +1,6 @@
+<div *ngIf="isShowSystemExpirationDateMsg" class="w-100 text-center bg-warning text-white p-3 fs-14">
+	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
+</div>
 <nav class="navbar navbar-expand-lg navbar-light bg-white w-100 light-shadow px-2 py-0">
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<div class="d-flex align-items-center">
@@ -9,6 +12,7 @@
 			></hyr-button>
 			<hyr-logo></hyr-logo>
 		</div>
+
 		<div class="d-flex align-items-center justify-content-center">
 			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
 			<div class="seperator"></div>

@@ -100,7 +100,7 @@ export class JobTemplatesListComponent implements OnInit {
 					.subscribe((response: { file_key: string }) => {
 						response.file_key?.split('_').splice(0, 1).join('_');
 						downloadFile(
-							apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file_key)),
+							apiPaths.files.getFile.replace('{file_key}', response.file_key),
 							response.file_key,
 						);
 					});
@@ -153,7 +153,7 @@ export class JobTemplatesListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text'
-				: 'settings.job_templates.delete_form_modal_text',
+				: 'settings.job_templates.delete_form_modal_text_confirm',
 			{
 				template: template.title,
 			},

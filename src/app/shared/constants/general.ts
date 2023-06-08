@@ -97,6 +97,7 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	ACCEPT_OFFER: 'accept-offer',
 	REJECT_OFFER: 'reject-offer',
 	SHARE_OFFER: 'share-offer',
+	TEAM_FEEDS: 'team-feeds',
 };
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
@@ -171,4 +172,8 @@ export const MAX_DATE = 8640000000000000;
 export const EVALUATION_TYPE = {
 	EVALUATION_FORM: 'evaluation_form',
 	SURVEY_FORM: 'survey_form',
+};
+export const OFFER_LETTER_VARIABLE_TYPE = {
+	OFFER: 1,
+	ROUTING_DOC: 2,
 };

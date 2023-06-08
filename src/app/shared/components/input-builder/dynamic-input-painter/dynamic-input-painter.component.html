@@ -13,6 +13,7 @@
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
 	(fileUpdated)="uploadEnded.emit()"
+	(fileRemoved)="fileRemoved.emit($event)"
 	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
 ></hyr-form-input>

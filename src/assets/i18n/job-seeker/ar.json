@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "expired" : "منتهي",
         "offer_signed_on_site" : "تم الموافقة على العرض الوظيفي في مقر الشركة",
         "reason_is_required": "السبب مطلوب",
         "change": "تغيير",
@@ -118,6 +119,7 @@
         "add_certificate": "أضف شهادة",
         "months": "شهور",
         "years": "سنوات",
+        "year": "سنة",
         "current_job_type": "نوع الوظيفة الحالية",
         "notice_period": "فترة إشعار",
         "professional_information_update_success": "!تم تحديث المعلومات المهنية بنجاح",
@@ -189,6 +191,7 @@
         "health_certificates": "الشهادات الصحية",
         "preview": "معاينة",
         "preview_offer": "مراجعة عرض العمل",
+        "preview_offer_stage": "مراجعة {{stageName}}",
         "preview_routing_doc": "مراجعة مستند التوجيه",
         "offer_letter": "رسالة عرض الوظيفة",
         "accept_offer": "قبول عرض الوظيفة",

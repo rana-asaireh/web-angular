@@ -108,6 +108,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 							hideTopLabel: false,
 						};
 					}
+					if (extraField.type === INPUT_BUILDER_TYPES.FREE_TEXT) {
+						extraField.config = {
+							...extraField.config,
+							disableResize: true,
+						};
+					}
 					this.extraFieldsList.push(extraField);
 					this.extraFieldsListClone.push(extraField);
 				});
@@ -144,6 +150,12 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 					modalData.value.config = {
 						...modalData.value.config,
 						hideTopLabel: false,
+					};
+				}
+				if (modalData.value.type === INPUT_BUILDER_TYPES.FREE_TEXT) {
+					modalData.value.config = {
+						...modalData.value.config,
+						disableResize: true,
 					};
 				}
 				if (modalData.action === this.INPUT_ACTION.UPDATE && index >= 0) {
@@ -195,10 +207,21 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+	removeUnneededConfig(): void {
+		this.extraFieldsList.forEach((extraField: JobExtraFieldInput) => {
+			if (extraField.type === INPUT_BUILDER_TYPES.FREE_TEXT) {
+				extraField.config = {
+					...extraField.config,
+					disableResize: false,
+				};
+			}
+		});
+	}
 
 	submitExtraFieldsGroup(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		this.removeUnneededConfig();
 		if (this.action === this.INPUT_ACTION.CREATE) {
 			this.jobExtraFieldsService
 				.create({ job_extra_fields: this.extraFieldsList })

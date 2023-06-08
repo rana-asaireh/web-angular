@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, List } from '@shared/models/dropdown-values.model';
-import { Observable } from 'rxjs';
+import { List } from '@shared/models/dropdown-values.model';
+import { Observable, map } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,12 +10,15 @@ import { Observable } from 'rxjs';
 export class DepartmentsService {
 	constructor(private http: HttpClient) {}
 
-	getDepartmentsList(options: FilterOptions, type: string): Observable<List> {
-		return this.http.get<List>(
-			`${apiPaths.admin.dropdownValues.departments.list.replace('{type}', type)}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
-		);
+	getDepartmentsList(options: any, type: string): Observable<List> {
+		const url = `${apiPaths.admin.dropdownValues.departments.list.replace('{type}', type)}`;
+		return this.http
+			.get<List>(url, { params: options })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	getDepartmentData(id: string): Observable<any> {
