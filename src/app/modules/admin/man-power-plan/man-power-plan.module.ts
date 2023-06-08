@@ -40,6 +40,7 @@ import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/
 import { NominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nomination-form/nomination-form.component';
 import { InviewsJobsModalComponent } from './job-posts-list/job-submit/inviews-jobs-modal/inviews-jobs-modal.component';
 import { InviewsSliderCardComponent } from './job-posts-list/job-submit/inviews-slider-card/inviews-slider-card.component';
+import { InviewsSliderViewerComponent } from './job-posts-list/job-submit/inviews-slider-viewer/inviews-slider-viewer.component';
 
 const components = [
 	JobPostFieldComponent,
@@ -60,6 +61,7 @@ const components = [
 	JobSubmitComponent,
 	InviewsJobsModalComponent,
 	InviewsSliderCardComponent,
+	InviewsSliderViewerComponent,
 	VacancySubmitFormComponent,
 	NominatedCandidateItemWrapperComponent,
 	HiringManagerEvaluationResultsComponent,

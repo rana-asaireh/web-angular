@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
+import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-wild-slider',
@@ -13,7 +15,8 @@ export class WildSliderComponent implements OnInit, AfterViewInit {
 	@Output() valueChanged = new EventEmitter();
 	@ViewChild('slider') slider: ElementRef | undefined;
 	@ViewChild('tooltip') tooltip: ElementRef | undefined;
-
+	valueChangedEmitter: Subject<string> = new Subject<string>();
+	document = document;
 	constructor() {
 		this.input = {
 			value: '',
@@ -32,6 +35,15 @@ export class WildSliderComponent implements OnInit, AfterViewInit {
 	}
 
 	ngOnInit(): void {}
+
+	valueChange(event: any): void {
+		if (this.valueChangedEmitter.observers.length === 0) {
+			this.valueChangedEmitter.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(value => {
+				this.valueChanged.emit({ value, input: this.input });
+			});
+		}
+		this.valueChangedEmitter.next(event);
+	}
 
 	initializeEvents(): void {
 		const range = this.slider?.nativeElement;

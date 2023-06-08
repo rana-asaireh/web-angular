@@ -394,6 +394,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label,
 					value: this.inputData.answer?.[0] || '50',
 				});
+				this.addSchemaControl();
 				break;
 		}
 		this.ref.detectChanges();

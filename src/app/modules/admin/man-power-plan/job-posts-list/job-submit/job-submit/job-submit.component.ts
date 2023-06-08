@@ -38,6 +38,7 @@ import { JobTemplate } from '@shared/models/job-template.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { InviewsJob } from '@shared/models/inviews.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -78,6 +79,7 @@ export class JobSubmitComponent implements OnInit {
 	translations: FieldsTranslations = {};
 	isDisabled = false;
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
+	inviewsJobsToCreate: InviewsJob[] = [];
 
 	// This will store the number of in progress uploads (for extra fields)
 	inProgressFileUploads = 0;
@@ -239,6 +241,7 @@ export class JobSubmitComponent implements OnInit {
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
+
 			if (orgStructure) {
 				const levelsApprovers: UnitApprover[] = [];
 				const hiringManagers: any[] = [];
@@ -274,6 +277,7 @@ export class JobSubmitComponent implements OnInit {
 						}
 					}
 				});
+
 				if (this.id) {
 					this.fillExtraFieldsValuesFromForm();
 					if (!this.isCopy) {
@@ -359,7 +363,8 @@ export class JobSubmitComponent implements OnInit {
 		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
-
+		if (this.websiteSettings.inviews_settings.enabled) {
+		}
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
 			levelsApprovers,

@@ -1,7 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { InviewsJob, InviewsJobResponse, InviewsJobView, InviewsLookup } from '@shared/models/inviews.model';
+import {
+	BigFiveMapper,
+	InviewsJob,
+	InviewsJobResponse,
+	InviewsJobView,
+	InviewsLookup,
+} from '@shared/models/inviews.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable, map } from 'rxjs';
 
@@ -36,12 +42,19 @@ export class InviewsService {
 			apiPaths.integrations.inviews.getCities.replace('{api}', apiLink).replace('{countryId}', countryId),
 		);
 	}
+
 	getSectors(): Observable<InviewsLookup[]> {
 		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
 		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getSectors.replace('{api}', apiLink));
 	}
+
 	getLanguages(): Observable<InviewsLookup[]> {
 		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
 		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getLanguages.replace('{api}', apiLink));
+	}
+
+	getBigFiveMapping(): Observable<BigFiveMapper> {
+		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
+		return this.http.get<BigFiveMapper>(apiPaths.integrations.inviews.getBigFiveMappings.replace('{api}', apiLink));
 	}
 }

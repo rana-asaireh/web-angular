@@ -11,11 +11,11 @@ export interface InviewsJob {
 }
 
 export interface TargetProfile {
-	agreeableness: number;
-	conscientiousness: number;
-	extroversion: number;
-	neuroticism: number;
-	openness: number;
+	agreeableness: number | string;
+	conscientiousness: number | string;
+	extroversion: number | string;
+	neuroticism: number | string;
+	openness: number | string;
 }
 
 export interface CultureFit {
@@ -45,4 +45,47 @@ export interface InviewsLookup {
 	_id: string;
 	name: string;
 	translations?: Translation;
+}
+
+export interface BigFiveMapper {
+	_id: string;
+	version: string;
+	extroversion_low_min: number;
+	extroversion_low_max: number;
+	extroversion_Mid_min: number;
+	extroversion_Mid_max: number;
+	extroversion_High_min: number;
+	extroversion_High_max: number;
+	openness_low_min: number;
+	openness_low_max: number;
+	openness_Mid_min: number;
+	openness_Mid_max: number;
+	openness_High_min: number;
+	openness_High_max: number;
+	agreeableness_low_min: number;
+	agreeableness_low_max: number;
+	agreeableness_Mid_min: number;
+	agreeableness_Mid_max: number;
+	agreeableness_High_min: number;
+	agreeableness_High_max: number;
+	conscientiousness_low_min: number;
+	conscientiousness_low_max: number;
+	conscientiousness_Mid_min: number;
+	conscientiousness_Mid_max: number;
+	conscientiousness_High_min: number;
+	conscientiousness_High_max: number;
+	neuroticism_low_min: number;
+	neuroticism_low_max: number;
+	neuroticism_Mid_min: number;
+	neuroticism_Mid_max: number;
+	neuroticism_High_min: number;
+	neuroticism_High_max: number;
+}
+
+export interface calculationResult extends CultureFit {
+	agreeableness: string;
+	conscientiousness: string;
+	extroversion: string;
+	neuroticism: string;
+	openness: string;
 }

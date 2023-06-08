@@ -1,16 +1,90 @@
 {
     "man_power_plan": {
-        "city" : "City",
-        "interview_languages" :"Interview Language",
-        "create_inviews_job" : "Create Inviews Job",
-        "create_target_profile" : "Create Target Profile",
-        "personality" :"Personality",
-        "you_are_looking_for" : "Here you can determine which kind of personality profile you are looking for. Please think about a character in your head and how you would describe it. For example: I’m looking for a person who is…",
-        "agreeableness" : {
-            "agreeableness" : "Agreeableness",
-            "low"  :"This candidate is stubborn, finds it difficult to forgive mistakes, self-centered, and has less compassion for others. They also lack empathy and display a harsh, callous demeanor. They may come across as blunt, critical, and unwilling to compromise, sometimes leading to conflict in relationships.",
+        "based_on_your_target": "Based On Your Target Profile, You Would Expect The Following Cultural Fit Traits",
+        "city": "City",
+        "interview_languages": "Interview Language",
+        "create_inviews_job": "Create Inviews Job",
+        "create_target_profile": "Create Target Profile",
+        "personality": "Personality",
+        "you_are_looking_for": "Here you can determine which kind of personality profile you are looking for. Please think about a character in your head and how you would describe it. For example: I’m looking for a person who is…",
+        "agreeableness": {
+            "agreeableness": "Agreeableness",
+            "low": "This candidate is stubborn, finds it difficult to forgive mistakes, self-centered, and has less compassion for others. They also lack empathy and display a harsh, callous demeanor. They may come across as blunt, critical, and unwilling to compromise, sometimes leading to conflict in relationships.",
             "mid": "This candidate is ready to help only in extreme cases without being a proactive or an initiative taker, neutral towards working with people (can be indifferent), accessible, and willing to extend help if requested only, compatible, and can work with others without any friction or issues if the need is there.",
-            "high" : "This candidate is always ready to help out, caring, honest, interested in people, and believes the best about others. They are approachable, honest, and genuinely interested in helping others succeed. They often prioritize the needs of others before their own, while maintaining a positive outlook."
+            "high": "This candidate is always ready to help out, caring, honest, interested in people, and believes the best about others. They are approachable, honest, and genuinely interested in helping others succeed. They often prioritize the needs of others before their own, while maintaining a positive outlook."
+        },
+        "extroversion": {
+            "extroversion": "Extroversion",
+            "low": "This candidate may feel uncomfortable with social situations, finding it difficult to make small talk or introduce themselves. They may feel drained after socializing and prefer to avoid large groups, instead opting for more reserved activities. This can lead to a preference for introspection and solitude.",
+            "mid": "This candidate may enjoy socializing with others but may also appreciate some solitude. They are more comfortable in smaller groups where they can get to know people better. While they enjoy attention to a certain extent, they may feel uncomfortable with public speaking or being in the spotlight.",
+            "high": "This candidate thrives on social interaction and seeks out new and exciting experiences. They are highly sociable, making friends easily and often speaking without thinking. They enjoy being active with others and may find it challenging to be alone for extended periods."
+        },
+        "openness": {
+            "openness": "Openness",
+            "low": "This candidate is comfortable with routine, preferring the status quo over change. They tend to be traditional in their thinking and may have a critical mindset towards new ideas. This can limit their ability to adapt to new experiences and can hinder their creativity and innovation.",
+            "mid": "This candidate tends to approach new experiences with a balanced perspective. They are objective and enjoy exploring new ideas, but also like to debate them before accepting them. They are receptive to feedback and can handle change to an extent, but also prefer to stay within their comfort zones. ",
+            "high": "This candidate has a natural curiosity and a desire for creativity, often expressing himself/herself through the arts or other forms of self-expression. With their good imagination, they can be innovative problem solvers, open-minded, and willing to consider new perspectives and thrive on intellectual stimulation."
+        },
+        "conscientiousness": {
+            "conscientiousness": "Conscientiousness",
+            "low": "This candidate may have a more spontaneous and disorganized approach to tasks. They may complete tasks in a less structured way, be more impulsive and take things as they come, often resulting in last-minute work. This can lead to a lack of reliability and poor time management skills.",
+            "mid": "This candidate may have a somewhat disorganized approach to tasks. While they may not prioritize project planning, they can still get the job done. They may dislike overly structured setups and may not always pay close attention to quality, which can affect their reliability.",
+            "high": "This candidate tends to have a strong sense of organization, and is diligent in his/her work. They come prepared and goal-driven, working with persistence and a sense of responsibility. They tend to be dependable and reliable, and often excel in their chosen fields."
+        },
+        "neuroticism": {
+            "neuroticism": "Neuroticism",
+            "low": "This candidate tends to be more emotionally stable, keeping calm in stressful situations. They have a more optimistic outlook on life, worrying less about potential problems. Their mood is often more stable and less prone to extremes, enabling them to handle challenging situations with composure.",
+            "mid": "This candidate may experience some emotional instability, but are still able to maintain balance in tough situations. They may worry, but can manage their emotions and temper. They tend to be relaxed but neutral in rough situations, and work to re-establish their confidence when feeling stressed.",
+            "high": "This candidate may experience intense emotional responses, feeling insecure in many situations. They can become stressed easily and may struggle with difficult situations. Their mood can be highly variable, with swings between extreme highs and lows. This can lead to difficulty managing stress and may impact their personal and professional relationships."
+        },
+        "team_orientation": {
+            "team_orientation": "Team Orientation",
+            "high": "This candidate has the ability to prioritize corporate goals and achievements over their own. They like collaborating with colleagues, actively seeking feedback, and displaying empathy towards team members leading to increased communication, improved problem-solving, and a positive work environment. They are committed to the team's success and are likely to be team players. ",
+            "high_keyword": "Synergistic",
+            "low": "This candidate has a tendency to prioritize their own goals and achievements over those of the team. They may exhibit behaviors such as taking credit for team successes, being resistant to feedback or collaboration, or lacking empathy for team members, leading to decreased collaboration, communication breakdowns, and overall low morale.",
+            "low_keyword": "Individualistic"
+        },
+        "stability": {
+            "stability": "Stability",
+            "high": "This candidate is likely to have a steady work history and stable personal relationships, indicating a strong commitment and adaptability to change. He/she can be desirable for employers looking for dependable and reliable team members who are less likely to miss work, perform poorly, or cause workplace conflicts. ",
+            "high_keyword": "Dependable",
+            "low": "The candidate exhibits low stability, with inconsistency in job performance and personal life, and a history of job-hopping or unstable relationships, possibly indicating a lack of commitment or adaptability. This may result in absenteeism, poor performance, and conflicts, suggesting a lack of focus or direction in their career or personal life.\n\n\n",
+            "low_keyword": "Unreliable"
+        },
+        "supportiveness": {
+            "supportiveness": "Supportiveness",
+            "high": "This candidate tends to empathize and support others. They like helping colleagues, listening to others' opinions and ideas, and prioritizing the team's goals over their own. This can lead to a positive work environment, increased collaboration, and improved morale. They are committed to the team's success and are likely to be team players. ",
+            "high_keyword": "Helpful",
+            "low": "This candidate tends to lack empathy and support towards others. They may exhibit behaviors such as refusing to help colleagues, being dismissive of others' opinions or ideas, or prioritizing their own goals over the team's goals. This can lead to a lack of collaboration, decreased morale, and an overall negative work environment. ",
+            "low_keyword": "Unsupportive"
+        },
+        "innovation": {
+            "innovation": "Innovation",
+            "high": "This candidate is a risk-taker who enjoy experimenting and is resilient in the face of unforeseen events. They have a high tolerance for ambiguity and are adept at coming up with innovative solutions to complex problems. However, their approach may not be suitable for all industries or work environments.",
+            "high_keyword": "Creative",
+            "low": "This candidate tends to be traditional in his/her approach, preferring established methods over new ideas. While this can be effective in some cases, it can limit creativity and progress in fields requiring innovation. The industry expectations and job requirements should be considered when evaluating this trait.",
+            "low_keyword": "Traditional"
+        },
+        "competition": {
+            "competition": "Competition",
+            "high": "The candidate is highly ambitious, motivated by success, recognition, and status. They thrive in competitive work environments, striving to outperform their peers. However, this trait can lead to a more cut-throat work culture that may negatively impact team dynamics and may not suit all individuals.\n\n\n",
+            "high_keyword": "Ambitious",
+            "low": "This candidate tends to prioritize teamwork and mutual support, caring about others and being ready and willing to offer help. They are often loyal and friendly, and are concerned about the interests of those around them, which can foster positive and supportive work environments.",
+            "low_keyword": "Collaborative"
+        },
+        "attention_for_detail": {
+            "attention_for_detail": "Attention to Details",
+            "high": "The candidate has a meticulous approach to their work, paying close attention to details and striving for excellence. While this trait can lead to high-quality work, it may also result in a more time-consuming approach that may not be suitable for all work environments.",
+            "high_key_word": "Meticulous",
+            "low": "This candidate may procrastinate on important tasks, struggle to keep track of deadlines, and may not adhere to schedules. They may not prioritize organization or order, resulting in a more haphazard work style. This can lead to errors or oversights, and impact the quality of their work.",
+            "low_keyword": "Unsystematic"
+        },
+        "outcome_orientation": {
+            "outcome_orientation": "Outcome-orientation",
+            "high": "This candidate is results-driven, taking calculated risks and prioritizing achieving specific outcomes over following established procedures. While this can lead to success in many industries, it may also result in a focus on short-term gains over long-term sustainability. The job requirements and industry expectations should be considered when evaluating this trait.",
+            "high_keyword": "Results-Driven",
+            "low": "This candidate tends to prioritize adhering to established procedures over achieving specific outcomes. While this approach may be suitable in some fields, it can limit creativity and problem-solving abilities. The industry expectations and job requirements should be considered when evaluating this trait.",
+            "low_keyword": "Procedural"
         },
         "inviews_jobs" : "Inviews Jobs",
         "suggest_job" : "Suggest job",

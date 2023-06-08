@@ -118,3 +118,9 @@ export const SUBMISSION_STATUS = {
 	STARTED: 'started',
 	COMPLETED: 'completed',
 };
+
+export const INVIEWS_LEVEL = {
+	LOW: 'low',
+	MID: 'mid',
+	HIGH: 'high',
+};

@@ -3,8 +3,11 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { INVIEWS_LEVEL } from '@shared/constants/stages';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { BigFiveMapper, calculationResult } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { calculateCultureFits } from '@shared/utilities/inviews-big-five-calculation';
 import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
 
 @Component({
@@ -15,6 +18,7 @@ import { InviewsService } from 'src/app/modules/admin/talent-acquisition/service
 export class InviewsJobsModalComponent implements OnInit {
 	@Input() apiLink = '';
 	@Input() formGroup = new FormGroup({});
+	@Input() formInitialValue!: any;
 	language = '';
 	country: DynamicInput = {
 		key: 'country',
@@ -72,7 +76,7 @@ export class InviewsJobsModalComponent implements OnInit {
 		},
 	};
 	neuroticism: DynamicInput = {
-		key: 'nxtroversion',
+		key: 'neuroticism',
 		label: '',
 		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
 		config: {
@@ -87,6 +91,9 @@ export class InviewsJobsModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	bigFive: BigFiveMapper | undefined;
+	calculation!: calculationResult;
+	INVIEWS_LEVEL = INVIEWS_LEVEL;
 
 	constructor(
 		public translateService: TranslateService,
@@ -97,6 +104,10 @@ export class InviewsJobsModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		console.log(this.formInitialValue);
+		this.formGroup.patchValue(this.formInitialValue);
+		this.formGroup.enable();
+		this.loadBigFiveMapping();
 		this.loadCountries();
 		this.loadSectors();
 		this.loadLanguages();
@@ -110,7 +121,7 @@ export class InviewsJobsModalComponent implements OnInit {
 					option: country.translations?.[this.language]?.name || country.name,
 				};
 			});
-			this.country = { ...this.country };
+			this.country = { ...this.country, answer: [this.formGroup?.value?.country] };
 		});
 	}
 
@@ -132,7 +143,7 @@ export class InviewsJobsModalComponent implements OnInit {
 					option: city.translations?.[this.language]?.name || city.name,
 				};
 			});
-			this.city = { ...this.city };
+			this.city = { ...this.city, answer: [this.formGroup?.value?.city] };
 		});
 	}
 	loadSectors(): void {
@@ -143,7 +154,7 @@ export class InviewsJobsModalComponent implements OnInit {
 					option: sector.translations?.[this.language]?.name || sector.name,
 				};
 			});
-			this.sector = { ...this.sector };
+			this.sector = { ...this.sector, answer: [this.formGroup?.value?.sector] };
 		});
 	}
 	loadLanguages(): void {
@@ -154,14 +165,49 @@ export class InviewsJobsModalComponent implements OnInit {
 					option: language.translations?.[this.language]?.name || language.name,
 				};
 			});
-			this.interviewLanguage = { ...this.interviewLanguage };
+			setTimeout(() => {
+				console.log(this.formGroup.value);
+				this.interviewLanguage = {
+					...this.interviewLanguage,
+					answer: [this.formGroup?.value?.interview_language],
+				};
+			}, 3000);
 		});
 	}
 
+	get values() {
+		return this.formGroup.value;
+	}
+
+	loadBigFiveMapping(): void {
+		this.inviewsService.getBigFiveMapping().subscribe(data => {
+			this.bigFive = data;
+			this.calculateCultureFitsOnChange();
+		});
+	}
+
+	calculateCultureFitsOnChange(): void {
+		if (this.bigFive) {
+			this.calculation = calculateCultureFits(
+				this.values.agreeableness,
+				this.values.conscientiousness,
+				this.values.neuroticism,
+				this.values.extroversion,
+				this.values.openness,
+				this.bigFive,
+			);
+		}
+	}
+	cancel(): void {
+		this.formGroup.reset();
+		this.formGroup.disable();
+		this.activeModal.dismiss();
+	}
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			this.activeModal.close();
+			console.log(this.formGroup.value);
 		}
 	}
 }

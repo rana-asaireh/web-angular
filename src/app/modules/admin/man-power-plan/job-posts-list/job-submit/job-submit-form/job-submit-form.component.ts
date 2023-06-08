@@ -2205,6 +2205,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(InviewsJobsModalComponent, { size: 'xl' });
 		modalReference.componentInstance.apiLink = this.inviewsApiLink;
 		modalReference.componentInstance.formGroup = this.form.controls?.[controlName];
+		modalReference.componentInstance.formInitialValue = { ...this.form.controls?.[controlName]?.value };
 	}
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level

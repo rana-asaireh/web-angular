@@ -1,0 +1,112 @@
+.target-profile-slider-wrapper {
+	width: 100%;
+	position: relative;
+	margin: 0px auto;
+	display: flex;
+	align-items: center;
+}
+
+.target-profile-slider-container {
+	width: 100%;
+	background: linear-gradient(270deg, #4fa98a 1.41%, #f38484 100%);
+	border-radius: 35px;
+	position: relative;
+}
+
+.culture-fit-slider-level {
+	position: absolute;
+}
+
+.culture-fit-slider-line-marker {
+	width: 3px;
+	background-color: #fff;
+	position: relative;
+}
+
+.culture-fit-slider-line-marker .svg-first-arrow {
+	position: absolute;
+	left: 50%;
+	-webkit-transform: translate(-50%, -50%);
+	-ms-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+}
+
+.culture-fit-slider-line-marker .span-first-arrow-number {
+	position: absolute;
+	left: 50%;
+	-webkit-transform: translate(-50%, -50%);
+	-ms-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+}
+
+.culture-fit-slider-line-marker .svg-second-arrow {
+	position: absolute;
+	left: 50%;
+	-webkit-transform: translate(-50%, -50%);
+	-ms-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+}
+
+.culture-fit-slider-line-marker .span-second-arrow-number {
+	position: absolute;
+	left: 50%;
+	-webkit-transform: translate(-50%, -50%);
+	-ms-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+}
+
+.culture-fit-hint-candidate {
+	width: 16px;
+	height: 16px;
+	border-radius: 160px;
+	background-color: var(--candidate-color);
+}
+
+.culture-fit-hint-target {
+	width: 16px;
+	height: 16px;
+	border-radius: 160px;
+	background-color: var(--target-color);
+}
+
+.culture-fit-printed-hint-candidate {
+	background-color: var(--candidate-color);
+	width: 8px;
+	height: 8px;
+	transform: rotateZ(135deg);
+}
+
+.culture-fit-printed-hint-target {
+	background-color: var(--target-color);
+	width: 8px;
+	height: 8px;
+	transform: rotateZ(135deg);
+}
+
+@for $i from 0 through 100 {
+	.culture-fit-#{$i} {
+		left: #{$i}+ '%';
+	}
+}
+
+#rtl-layout {
+	@for $i from 0 through 100 {
+		.culture-fit-#{$i} {
+			left: #{100-$i}+ '%';
+		}
+	}
+
+	.target-profile-slider-container {
+		width: 100%;
+		background: linear-gradient(270deg, #f38484 1.41%, #4fa98a 100%);
+		border-radius: 35px;
+		position: relative;
+	}
+}
+
+.h-px-120 {
+	height: 120px;
+}
+.h-px-30 {
+	height: 30px;
+}

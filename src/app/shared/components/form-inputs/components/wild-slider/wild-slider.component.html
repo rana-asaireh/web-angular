@@ -1,45 +1,19 @@
-<div class="range-slider">
+<div class="range-slider ltr" [formGroup]="form">
 	<div #tooltip id="tooltip"></div>
 	<input
 		#slider
 		id="range"
 		type="range"
+		[name]="input.key"
+		[formControlName]="input.key"
 		step="1"
 		[value]="input.value || 0"
-		min="0"
-		max="100"
-		data-min="0%"
-		data-max="100%"
-		(input)="valueChanged.emit({$event , input})"
+		[min]="input.config?.min || 0"
+		[max]="input.config?.max || 100"
+		(input)="valueChange($event)"
 	/>
 </div>
-<div class="d-flex justify-content-between">
-	<span>0%</span>
-	<span>100%</span>
-</div>
-
-<div class="target-profile-slider-wrapper h-px-120">
-	<div class="mx-2">0%</div>
-	<div class="target-profile-slider-container h-px-30">
-		<div class="culture-fit-slider-level culture-fit-50">
-			<div class="culture-fit-slider-line-marker h-px-30">
-				<svg
-					class="svg-first-arrow"
-					width=" 30"
-					height="30"
-					viewBox="0 0 9 8"
-					fill="none"
-					xmlns="http://www.w3.org/2000/svg"
-					style="top: '50px'"
-				>
-					<path
-						d="M3.63393 0.500001C4.01883 -0.166666 4.98108 -0.166667 5.36598 0.5L8.39707 5.75C8.78197 6.41667 8.30085 7.25 7.53105 7.25H1.46887C0.699067 7.25 0.217942 6.41667 0.602842 5.75L3.63393 0.500001Z"
-						fill="#FDBA2C"
-					/>
-				</svg>
-				<span class="span-first-arrow-number" style="top: '74px'"> 50% </span>
-			</div>
-		</div>
-	</div>
-	<div class="mx-2">100%</div>
+<div class="d-flex justify-content-between ltr">
+	<span>{{ input.config?.min || 0 }}%</span>
+	<span>{{ input.config?.max || 100 }}%</span>
 </div>
