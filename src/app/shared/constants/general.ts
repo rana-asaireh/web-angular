@@ -173,3 +173,7 @@ export const EVALUATION_TYPE = {
 	EVALUATION_FORM: 'evaluation_form',
 	SURVEY_FORM: 'survey_form',
 };
+export const OFFER_LETTER_VARIABLE_TYPE = {
+	OFFER: 1,
+	ROUTING_DOC: 2,
+};

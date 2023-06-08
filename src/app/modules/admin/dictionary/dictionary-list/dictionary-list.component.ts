@@ -60,17 +60,13 @@ export class DictionaryListComponent implements OnInit {
 			this.route.queryParamMap.subscribe((params: ParamMap) => {
 				// read selected filter or search query from url if exist
 				const queryParams = this.route.snapshot.queryParams;
-				this.searchQuery = queryParams?.query || '';
+				this.searchQuery = queryParams?.query ? queryParams?.query : '';
 
 				this.paginationService.pagination.page = +(params.get('page') || '1');
 				this.loadDictionaryItems(this.paginationService.pagination.page);
 			});
 		});
 		this.getAllLanguages();
-	}
-
-	searchSubmitted({ query }: any): void {
-		this.searchQuery = query;
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {

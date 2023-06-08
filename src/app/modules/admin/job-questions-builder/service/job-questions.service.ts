@@ -21,9 +21,9 @@ export class JobQuestionsService {
 		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
 	): Observable<JobQuestions> {
 		return this.http
-			.get(
-				`${apiPaths.admin.jobQuestions.getAll}?status=${searchQuery.filter}&name=${searchQuery.query}&page=${page}`,
-			)
+			.get(`${apiPaths.admin.jobQuestions.getAll}?page=${page}`, {
+				params: { ...searchQuery, name: searchQuery.query },
+			})
 			.pipe(
 				map((data: any) => {
 					return data;

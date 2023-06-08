@@ -20,11 +20,7 @@ export class LocationsService {
 
 	getLocationsList(options: any): Observable<LocationList> {
 		return this.http
-			.get<LocationList>(
-				`${apiPaths.admin.dropdownValues.locations.list}?page=${options?.page || '1'}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
-			)
+			.get<LocationList>(`${apiPaths.admin.dropdownValues.locations.list}`, { params: options })
 			.pipe(
 				map((data: any) => {
 					const response = this.processFilterService.parseResponse({

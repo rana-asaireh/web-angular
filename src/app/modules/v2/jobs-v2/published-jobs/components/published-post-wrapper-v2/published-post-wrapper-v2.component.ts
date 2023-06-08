@@ -72,6 +72,10 @@ export class PublishedPostWrapperV2Component implements OnInit {
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				if (this.activatedRoute?.snapshot?.queryParams?.scrollTop) {
+					scrollTo();
+					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+				}
 			});
 	}
 

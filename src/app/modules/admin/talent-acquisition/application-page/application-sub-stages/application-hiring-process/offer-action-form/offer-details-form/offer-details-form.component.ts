@@ -13,7 +13,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobOffer } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ThemeService } from '../../../../../../settings/theme/theme.service';
@@ -42,6 +42,7 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -186,6 +187,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	isThereBenefits = false;
 	withRoutingDoc = false;
 	LANGUAGE = '';
+	currentStageName = '';
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
@@ -222,6 +224,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
 		}
+		this.currentStageName =
+			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
+			this.application?.current_stage?.stage?.name;
+		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
+			stageName: this.currentStageName,
+		});
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();
 		}
@@ -242,6 +250,27 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					convertedCurrencyInWords: this.application?.jobseeker?.preferred_currency?.translations,
 				},
 			};
+		}
+
+		const currentStageIndex = this.jobPost.stages_clone?.findIndex(
+			(stageClone: Stage) => stageClone._id === this.application.current_stage?.stage?._id,
+		);
+		if (currentStageIndex !== -1 && this.jobPost.stages_clone[currentStageIndex]?.salary_to_be_offered) {
+			const lastOfferStage = this.jobPost.stages_clone
+				.filter((_: Stage, index: number) => index < currentStageIndex)
+				.reverse()
+				.find((stageClone: Stage) => stageClone.actions?.[0]?.name === STAGE_ACTIONS.OFFER_CYCLE);
+			if (lastOfferStage) {
+				this.applicationDetailService
+					.getApplicationOffersHistory(this.applicationId, lastOfferStage._id, true)
+					.subscribe((offersList: JobOffer[]) => {
+						if (offersList.length) {
+							this.formGroup.patchValue({
+								[this.salaryToBeOffer.key]: offersList[0].salary_to_be_offered,
+							});
+						}
+					});
+			}
 		}
 	}
 
@@ -335,7 +364,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	getOfferLetters(name = ''): void {
 		this.applicationDetailService
-			.getOfferLetters({ name, salary_scale_units: this.salaryScaleUnits })
+			.getOfferLetters({
+				name,
+				salary_scale_units: this.salaryScaleUnits,
+				job_post: this.jobPost._id,
+				stage: this.application?.current_stage.stage._id,
+			})
 			.subscribe(data => {
 				const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
 				this.offerLettersList = data.docs;

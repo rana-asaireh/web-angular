@@ -37,6 +37,9 @@
 		class="col-lg-8 px-0"
 		*ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION"
 	>
-		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
+		<hyr-shared-approve-offer-info
+			[offer]="offer"
+			[currentStageName]="currentStageName"
+		></hyr-shared-approve-offer-info>
 	</div>
 </div>

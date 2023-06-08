@@ -98,7 +98,10 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 	getProfileImage(): void {
 		if (this.fields?.profile_picture) {
-			this.currentUserService.setProfilePicture(this.fields.profile_picture);
+			// Used to fix profile picture not updating when finishing registration form steps and redirecting to profile.
+			this.fields._id === this.currentUserService.getUserData().user._id
+				? this.currentUserService.setProfilePicture(this.fields.profile_picture)
+				: null;
 			this.filesService.getFile(this.fields?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);

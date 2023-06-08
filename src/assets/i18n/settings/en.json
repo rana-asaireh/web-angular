@@ -968,6 +968,8 @@
         "offer_type.text": "Text",
         "offer_type.document": "Word Document",
         "salary_range": "Salary Range",
+        "salary_range_from": "Salary Range from",
+        "salary_range_to": "Salary Range to",
         "create_new_offer_letter": "Create New Offer Letter",
         "update_offer_letter": "Update Offer Letter",
         "name_offer_letter": "Name of Offer Letter",
@@ -1108,8 +1110,8 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "edit_salary_range": "Edit Salary Range",
-        "generate_in_job_currency":"Generate in job currency"
-
+        "generate_in_job_currency":"Generate in job currency",
+        "approvers": "Approvers"
     },
     "email_templates": {
         "checklist_item": "Checklist Item",
@@ -1260,6 +1262,11 @@
         "on_site_candidate_signature": "on-site candidate signature",
         "allowed_joining_days": "Allowed Joining Dates",
         "is_hospital": "Is Hospital",
+        "offer_letters": "Offer Letters",
+        "skip_candidate_action": "Skip candidate action",
+        "salary_scale_approvers": "Salary scale approvers",
+        "all_approvers_signature_required": "All approvers signature required",
+        "salary_to_be_offered": "Salary to be Offered",
         "templates": {
             "header": "Stage Templates",
             "create": "Create new template",

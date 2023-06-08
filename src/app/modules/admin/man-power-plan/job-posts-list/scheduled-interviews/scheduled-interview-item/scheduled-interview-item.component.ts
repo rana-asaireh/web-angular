@@ -23,6 +23,7 @@ import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { getClickableLink } from '@shared/utilities/interview-utils';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -55,7 +56,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	timeZoneOffset?: string;
 	currentUserLanguage = '';
-
+	getClickableLink = getClickableLink;
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,

@@ -142,7 +142,7 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
 			class="my-1"
 		>
-			{{ input?.key?.split('_')?.join(' ') || '' }}
+			{{ input.label | translate }}
 			{{
 				input.config?.custom_error_msg || 'validation.should_be_valid_syntax'
 					| translate: { value: input.config?.custom_error_variable }
@@ -186,7 +186,7 @@
 			"
 			class="my-1"
 		>
-			{{ 'validation.should_match' | translate }} {{ input.validation?.shouldMatch | translate }}
+			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
 		<div

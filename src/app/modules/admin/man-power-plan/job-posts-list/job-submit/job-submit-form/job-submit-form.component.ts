@@ -2233,47 +2233,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 			if (hiringManagerSchema) {
 				this.filteredHiringManagers[level._id] = '';
-				if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
-					this.filteredHiringManagers[level._id] = 'ORG';
-					hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
-				} else {
-					hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
-
-					if (
-						!hiringManagerSchema.options?.length &&
-						(this.currentUserService.isSuperAdmin() ||
-							!this.currentUserService.getUserData().user.admin_org_structures?.length)
-					) {
-						// If no HMs are assigned to this unit
-						const parentUnit = (level.units as Array<Unit>).find(unit => {
-							return unit._id === selectedUnit.parent;
-						});
-
-						if (parentUnit?.hiring_managers?.length) {
-							hiringManagerSchema.options = this.convertAdminsToOptions(parentUnit.hiring_managers || []);
-						} else {
-							if (this.hiringManagersList?.docs?.length) {
-								this.filteredHiringManagers[level._id] = 'ORG';
-								hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList.docs);
-							} else {
-								this.filteredHiringManagers[level._id] = 'ALL';
-								this.usersService
-									.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-										{ name: 'status', value: 'active' },
-									])
-									.subscribe((allHiringManagers: AdminsList) => {
-										hiringManagerSchema.options = this.convertAdminsToOptions(
-											allHiringManagers.docs,
-										);
-										if (!firstCall) {
-											this.assignDefaultHiringManagers(level);
-										}
-									});
-							}
-						}
-					}
-				}
-
+				this.filteredHiringManagers[level._id] = 'ORG';
+				hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
 				if (!firstCall) {
 					this.assignDefaultHiringManagers(level);
 				}
@@ -2849,27 +2810,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
-		const fieldValue = this.form.getRawValue()?.[fieldName];
+		const fieldValue = this.form.getRawValue()?.[fieldName] as string | string[];
 		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
-			if (!options.find(item => fieldValue === item.key)) {
-				if (Array.isArray(fieldValue)) {
-					options.splice(
-						options.length,
-						0,
-						...this.formInitialValue[fieldName + 'Item']
-							.filter((fieldObject: any) => fieldObject._id !== ALL_OPTIONS_ID)
-							.map((fieldObject: any, index: number) => {
-								return {
-									id: index,
-									key: fieldObject._id,
-									value: fieldObject?.translations
-										? fieldObject?.translations?.[this.language].job_post
-										: fieldObject.job_post || fieldObject.name,
-								};
-							}),
-					);
-					options = this.removeDuplicatedOption(options, fieldValue[0]);
-				} else {
+			if (Array.isArray(fieldValue)) {
+				fieldValue.forEach((value, index) => {
+					if (!options.find(item => value === item.key)) {
+						const fieldObject = this.formInitialValue?.[fieldName + 'Item']?.[index];
+						options.push({
+							id: options.length,
+							key: fieldObject?._id,
+							value: fieldObject?.translations
+								? fieldObject?.translations?.[this.language].job_post
+								: fieldObject.job_post || fieldObject.name,
+						});
+					}
+				});
+			} else {
+				if (!options.find(item => fieldValue === item.key)) {
 					options.splice(
 						options.length,
 						0,
@@ -2885,31 +2842,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								};
 							}),
 					);
-					options = this.removeDuplicatedOption(options, fieldValue);
 				}
 			}
 		}
-	}
-
-	removeDuplicatedOption(
-		options: { id: string; key: string; value: string }[],
-		fieldValue: string,
-	): { id: string; key: string; value: string }[] {
-		let optionIndex = -1;
-		const optionsWithoutDuplication: { id: string; key: string; value: string }[] = [];
-		options.map(item => {
-			optionIndex = optionsWithoutDuplication.findIndex(
-				option => option.key === fieldValue || option.key === item.key,
-			);
-			if (!optionsWithoutDuplication.length) {
-				optionsWithoutDuplication.push(item);
-			} else if (optionIndex > -1) {
-				options.splice(optionIndex, 1);
-			} else {
-				optionsWithoutDuplication.push(item);
-			}
-		});
-		return optionsWithoutDuplication;
 	}
 
 	dropdownChanged(event: any, field: JobPostField): void {

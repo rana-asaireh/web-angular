@@ -335,7 +335,9 @@ export class ListComponent implements OnInit, OnChanges {
 								);
 								this.loadItems();
 							},
-							_ => {},
+							_ => {
+								this.loadItems();
+							},
 							() => {},
 						);
 					},
