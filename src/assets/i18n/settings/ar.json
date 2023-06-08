@@ -1082,7 +1082,8 @@
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
             "edit_salary_range": "تعديل نطاق الرواتب",
-            "generate_in_job_currency": "إنشاء بعملة الوظيفة"
+            "generate_in_job_currency": "إنشاء بعملة الوظيفة",
+            "approvers": "الموافقون"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
@@ -1217,6 +1218,11 @@
             "on_site_candidate_signature": "توقيع المرشح في الموقع",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
             "is_hospital": "هل هو مستشفى؟",
+            "offer_letters": "خطابات العرض",
+            "skip_candidate_action": "تخطي اجراء المرشح",
+            "salary_scale_approvers": "موافقو هيكلة الرواتب",
+            "all_approvers_signature_required": "جميع تواقيع الموافقون مطلوبة",
+            "salary_to_be_offered": "الراتب المعروض",
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
