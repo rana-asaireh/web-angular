@@ -266,6 +266,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		validations: {
 			isFloat: true,
 			exists: true,
+			min: 1,
 		},
 	};
 	choice: InputBase | undefined = undefined;
