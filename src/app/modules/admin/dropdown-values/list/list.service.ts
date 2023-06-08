@@ -109,8 +109,8 @@ export class ListService {
 			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
-					job_post: item.translations?.AR?.job_post,
-					job_seeker: item.translations?.AR?.job_seeker,
+					job_post: item.translations?.AR?.job_post || item.job_post,
+					job_seeker: item.translations?.AR?.job_seeker || item.job_seeker,
 				};
 			});
 		}
