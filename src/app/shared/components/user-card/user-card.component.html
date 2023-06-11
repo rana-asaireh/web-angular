@@ -25,7 +25,12 @@
 		</div>
 	</ng-template>
 
-	<div class="d-inline-block" ngbDropdown #dropdown="ngbDropdown" placement="bottom-end">
+	<div
+		class="d-inline-block"
+		ngbDropdown
+		#dropdown="ngbDropdown"
+		[placement]="document.dir === 'ltr' ? 'bottom-end' : 'bottom-start'"
+	>
 		<button class="btn btn-link mr-2 drop" id="dropdownManual" ngbDropdownToggle></button>
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="dropdownManual">
 			<button
