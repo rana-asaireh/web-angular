@@ -9,9 +9,10 @@ import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared
 })
 export class LanguageSelectorComponent implements OnInit {
 	// To use it on landing page editor instead of capital case use hyphens.For example: selector-type instead of selectorType
-	@Input() selectorType: 'dropdown' | 'button' = 'dropdown';
+	@Input() selectorType: 'dropdown' | 'button' | 'list' = 'dropdown';
 	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
 	@Input() showFullText: 'true' | 'false' | boolean = 'false';
+	@Input() withPaddingLeft = true;
 	isMenuActive = false;
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;

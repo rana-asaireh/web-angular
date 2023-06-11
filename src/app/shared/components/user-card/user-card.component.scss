@@ -4,8 +4,8 @@
 	min-height: 24px;
 }
 .user-image {
-	width: 40px;
-	height: 40px;
+	width: 2.2rem;
+	height: 2.2rem;
 	text-align: center;
 	color: var(--primary);
 	background-color: $light-bg;
@@ -27,7 +27,7 @@
 }
 
 ::ng-deep {
-	.user-card-container {
+	hyr-user-card {
 		.dropdown-item {
 			color: var(--text-color);
 			&:active {
@@ -39,4 +39,15 @@
 			}
 		}
 	}
+}
+
+.offCanvas-user-card-background {
+	width: 337px;
+	height: 164px;
+	background-color: var(--primary);
+}
+.offCanvas-user-img {
+	width: 60px;
+	height: 60px;
+	background-color: white;
 }

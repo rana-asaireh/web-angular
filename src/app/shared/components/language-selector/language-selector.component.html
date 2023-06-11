@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center pl-3">
+<div class="d-flex align-items-center" [ngClass]="[withPaddingLeft ? 'pl-3' : '']">
 	<div class="d-flex flex-column justify-content-center position-relative">
 		<div
 			ngbDropdown
@@ -49,6 +49,11 @@
 				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button"
 			>
 			</hyr-button>
+		</div>
+		<div class="language-list-container d-flex flex-column" *ngIf="selectorType === 'list'">
+			<p class="cursor-pointer p-0 m-0" (click)="currentUserService.switchLanguage(getNotSelectedLanguage())">
+				{{ 'others.' + getNotSelectedLanguage() | translate }}
+			</p>
 		</div>
 	</div>
 </div>

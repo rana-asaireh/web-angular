@@ -5,7 +5,8 @@ import { properCase, removeNonWord } from '../../utilities/string';
 import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
-
+import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
+import { BREAK_POINTS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-user-card',
 	templateUrl: './user-card.component.html',
@@ -19,6 +20,7 @@ export class UserCardComponent implements OnInit {
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
 	location = location;
+	showUserDrawer = false;
 	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 	ngOnInit(): void {
 		// Todo:: example to be removed
@@ -54,5 +56,13 @@ export class UserCardComponent implements OnInit {
 	logout(): void {
 		this.currentUserService.removeUserData();
 		this.router.navigateByUrl('/auth');
+	}
+
+	dropDownButtonClicked(dropdown: NgbDropdown): void {
+		if (document.documentElement.clientWidth > BREAK_POINTS.sm) {
+			dropdown.open();
+		} else {
+			this.showUserDrawer = true;
+		}
 	}
 }

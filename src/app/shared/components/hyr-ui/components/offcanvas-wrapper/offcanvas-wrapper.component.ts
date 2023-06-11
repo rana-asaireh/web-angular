@@ -22,6 +22,8 @@ export class OffcanvasWrapperComponent implements OnChanges {
 	@Input() isCanvasOpen!: boolean;
 	@Input() size: canvasSize = 'canvas-sm';
 	@Input() isFooterShown = false;
+	@Input() hideOfCanvasHeader = false;
+	@Input() withPadding = true;
 	@Output() offcanvasClicked = new EventEmitter<any>();
 	@Output() offcanvasScrolled = new EventEmitter<any>();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;

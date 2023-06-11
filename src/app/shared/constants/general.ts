@@ -206,3 +206,7 @@ export const EVALUATION_TYPE = {
 	EVALUATION_FORM: 'evaluation_form',
 	SURVEY_FORM: 'survey_form',
 };
+
+export const BREAK_POINTS = {
+	sm: 576,
+};
