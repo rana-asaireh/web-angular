@@ -34,8 +34,6 @@ export class CustomDatepickerI18nService extends NgbDatepickerI18n {
 	}
 
 	getMonthShortName(month: number): string {
-		console.log(I18N_VALUES[this.userService.getCurrentLanguage()].months?.[month - 1]);
-
 		return I18N_VALUES[this.userService.getCurrentLanguage()].months?.[month - 1];
 	}
 	getMonthFullName(month: number): string {
