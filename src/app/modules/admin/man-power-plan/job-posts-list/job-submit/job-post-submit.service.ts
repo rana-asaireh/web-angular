@@ -119,6 +119,7 @@ export class JobPostSubmitService {
 		jobExtraFields: JobExtraFieldInput[],
 		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
+		inviewsEnabled?: boolean,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
@@ -271,9 +272,22 @@ export class JobPostSubmitService {
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
+			...(isNotNullable(inviewsEnabled) && { inviews_job: this.addInviewsjobs(formData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
 		} as JobPost;
+	}
+
+	addInviewsjobs(formData: any): { stage_id: string; job_id: string }[] {
+		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
+			return !!formData?.[`inviews${stage}`];
+		});
+		return inviewsStages.map(inviewsStage => {
+			return {
+				stage_id: inviewsStage,
+				job_id: formData?.[`inviews${inviewsStage}`] as string,
+			};
+		});
 	}
 
 	fromAPIModelToFormModel(

@@ -371,6 +371,8 @@ export class JobSubmitComponent implements OnInit {
 			hiringManagers,
 			jobExtraFields,
 			translations,
+			false,
+			this.websiteSettings?.inviews_settings?.enabled,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -459,6 +461,8 @@ export class JobSubmitComponent implements OnInit {
 				hiringManagers,
 				jobExtraFields,
 				translations,
+				!!!this.isFullDetails,
+				this.websiteSettings?.inviews_settings?.enabled,
 			) as JobPost,
 		).subscribe(
 			() => {
