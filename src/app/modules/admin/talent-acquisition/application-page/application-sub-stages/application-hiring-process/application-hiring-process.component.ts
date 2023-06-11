@@ -666,8 +666,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						(time: UserScheduleStatus) => time.status === CALENDAR_AVAILABILITY.BUSY,
 					);
 					if (busyTimes.length) {
-						const modal = this.modalService.open(InterviewerAvailabilityModalComponent);
+						const modal = this.modalService.open(InterviewerAvailabilityModalComponent, {
+							size: 'xl',
+						});
 						modal.componentInstance.busyTimes = busyTimes;
+						modal.componentInstance.interviewers = formValue.interviewers;
 						modal.result
 							.then(() => {
 								this.inviteBtnDisabled = false;

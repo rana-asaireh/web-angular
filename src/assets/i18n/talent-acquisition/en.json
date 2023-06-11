@@ -639,6 +639,9 @@
         "assessment_history": "Assessment History",
         "update_approvers" :"Update Approvers",
         "update_and_share_approvers" : "Update and share with approvers",
-        "show_approvers":"Show Approvers"
+        "show_approvers":"Show Approvers",
+        "view_schedule": "View Schedule",
+        "today": "Today",
+        "schedule": "Schedule"
     }
 }

@@ -6,6 +6,9 @@ import spacetime from 'spacetime';
  * format date y-m-d
  */
 export function yearMonthDay(dateObject: any): string {
+	if (dateObject && dateObject instanceof Date) {
+		return dateObject.toJSON().split('T')[0];
+	}
 	if (dateObject?.year) {
 		return `${dateObject.year}-${('0' + dateObject.month).slice(-2)}-${('0' + dateObject.day).slice(-2)}`;
 	}

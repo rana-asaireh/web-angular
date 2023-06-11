@@ -4,8 +4,13 @@
 	</h5>
 </div>
 <div class="modal-body">
-	<div class="mb-2 font-weight-bold">
-		{{ 'talent_acquisition.following_interviewers_are_unavailable' | translate }}
+	<div class="mb-2 font-weight-bold d-flex align-items-center">
+		<span class="mr-2">{{ 'talent_acquisition.following_interviewers_are_unavailable' | translate }}</span>
+		<hyr-button
+			label="talent_acquisition.view_schedule"
+			classes="btn btn-sm btn-outline-primary"
+			(clicked)="viewSchedule()"
+		></hyr-button>
 	</div>
 	<ol>
 		<li *ngFor="let busyTime of busyTimes" class="font-italic">
