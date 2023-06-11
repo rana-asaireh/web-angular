@@ -124,9 +124,8 @@ export class WebsiteSettingsService {
 				(!show_email_icon || !this.currentUserService.isCurrentUserLoggedIn())
 			) {
 				return true;
-			} else {
-				return false;
 			}
+			return false;
 		}
 		return false;
 	}

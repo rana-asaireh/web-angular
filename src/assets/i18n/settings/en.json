@@ -945,11 +945,6 @@
         "organization_settings": "Organization Settings"
     },
     "offer_settings": {
-        "year" : {
-            "none" : "",
-            "singular" : "1 Year",
-            "plural" : "{{days}} Years"
-        },
         "only_ar" : " فقط لا غير",
         "only_en" : " only and nothing else",
         "monthly_en": "Monthly",

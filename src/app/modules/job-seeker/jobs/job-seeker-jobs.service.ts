@@ -117,8 +117,9 @@ export class JobSeekerJobsService {
 			this.mainInfoList.push({
 				label: name,
 				value: `${extraDetails?.years_of_experience_from} - 
-					${extraDetails?.years_of_experience_to} 
-					${this.translateService.instant(pluralTranslate.transform('job_seeker.year', extraDetails?.years_of_experience_to))}`,
+					${this.translateService.instant(pluralTranslate.transform('nouns.year', extraDetails?.years_of_experience_to), {
+						count: extraDetails?.years_of_experience_to,
+					})}`,
 			});
 		} else if (
 			name === 'monthly_salary_range' &&
