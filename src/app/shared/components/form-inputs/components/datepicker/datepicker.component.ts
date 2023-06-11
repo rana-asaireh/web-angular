@@ -8,17 +8,25 @@ import {
 	KeyValueDiffers,
 	DoCheck,
 } from '@angular/core';
-import { NgbCalendar, NgbDate, NgbDateParserFormatter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import {
+	NgbCalendar,
+	NgbDate,
+	NgbDateParserFormatter,
+	NgbDateStruct,
+	NgbDatepickerI18n,
+} from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { formInputSize } from '@shared/models/form-input.model';
+import { CustomDatepickerI18nService } from './datepicker-18n';
 
 @Component({
 	selector: 'hyr-datepicker',
 	templateUrl: './datepicker.component.html',
 	styleUrls: ['./datepicker.component.scss'],
+	providers: [{ provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService }],
 })
 export class DatepickerComponent implements OnInit, DoCheck {
 	dateModel: NgbDateStruct | null;
