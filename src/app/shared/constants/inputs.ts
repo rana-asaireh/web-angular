@@ -227,4 +227,5 @@ export const TIME_PICKER_KEYS = {
 	HOUR: 'hour',
 	MINUTE: 'minute',
 	SECOND: 'second',
+	HOUR_IN_12H: 'hourIn12Format',
 };

@@ -1,7 +1,6 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
-import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
-import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, TIME_PICKER_KEYS } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
@@ -11,7 +10,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	styleUrls: ['./time-picker.component.scss'],
 })
 export class TimePickerComponent implements OnInit {
-	@Input() input: InputBase<NgbTimeStruct>;
+	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	timePickerFormGroup = new FormGroup({});
@@ -19,8 +18,9 @@ export class TimePickerComponent implements OnInit {
 	isPM = false;
 	formKeyControl?: AbstractControl;
 	timePickerControls?: { [key: string]: AbstractControl };
+	valueIsFromCurrentTime = false;
 	hours: DynamicInput = {
-		key: TIME_PICKER_KEYS.HOUR,
+		key: TIME_PICKER_KEYS.HOUR_IN_12H,
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: '',
 		placeholder: 'talent_acquisition.HH',
@@ -48,7 +48,7 @@ export class TimePickerComponent implements OnInit {
 	constructor() {
 		this.initializeTimeModel();
 		this.input = {
-			value: this.timeModel,
+			value: '',
 			controlType: '',
 			key: '',
 			label: '',
@@ -61,10 +61,13 @@ export class TimePickerComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.input.config = { setCurrentTimeAsValueForTimePicker: true, ...this.input.config };
 		this.initializeConstantsAndFormGroup();
 		this.checkIfFormHasValueAndUpdateTimeModel();
-		this.isPM = this.timeModel.hour >= 12;
-		this.patchValue();
+		this.isPM = this.timeModel?.hour >= 12;
+		if (!this.valueIsFromCurrentTime) {
+			this.patchValue();
+		}
 	}
 
 	onHourChange(): void {
@@ -88,38 +91,37 @@ export class TimePickerComponent implements OnInit {
 	}
 
 	timeUpdated(key: string): void {
-		if (isNotNullable(this.timeModel?.[key])) {
-			if (key === TIME_PICKER_KEYS.HOUR) {
-				if (
-					Number(this.timePickerControls?.[key].value) !== 12 &&
-					Number(this.timePickerControls?.[key].value) !== 0
-				) {
-					this.timeModel[key] = this.isPM
-						? Number(this.timePickerControls?.[key].value) + 12
-						: Number(this.timePickerControls?.[key].value);
-				} else {
-					this.handle12Case(Number(this.timePickerControls?.[key].value));
+		if (isNotNullable(this.timeModel?.[key]) || this.timeModel?.[key] === '') {
+			if (key === TIME_PICKER_KEYS.HOUR && isNotNullable(this.timeModel?.[TIME_PICKER_KEYS.HOUR_IN_12H])) {
+				this.timeModel[TIME_PICKER_KEYS.HOUR_IN_12H] = Number(
+					this.timePickerControls?.[TIME_PICKER_KEYS.HOUR_IN_12H].value,
+				);
+				this.timeModel[key] = this.isPM
+					? Number(this.timePickerControls?.[TIME_PICKER_KEYS.HOUR_IN_12H].value) + 12
+					: Number(this.timePickerControls?.[TIME_PICKER_KEYS.HOUR_IN_12H].value);
+				if (!(Number(this.timeModel?.[key]) !== 12 && Number(this.timeModel?.[key]) !== 0)) {
+					this.handle12Case(Number(this.timeModel?.[key]));
 				}
-				this.timeModel.hourIn12Format =
-					Number(this.timePickerControls?.[key].value) > 12
-						? Number(this.timePickerControls?.[key].value) - 12
-						: Number(this.timePickerControls?.[key].value);
 			} else {
-				this.timeModel[key] = Number(this.timePickerControls?.[key].value);
+				this.timeModel[key] = this.timePickerControls?.[key].value.length
+					? Number(this.timePickerControls?.[key].value)
+					: this.timePickerControls?.[key].value;
 			}
 		}
-		this.patchValue();
+		this.patchValue(key);
 	}
 
-	patchValue(): void {
-		this.form.controls[this.input.key].patchValue(this.timeModel);
+	patchValue(keyToPatch?: string): void {
+		this.form.controls[this.input.key].patchValue(
+			keyToPatch ? { [keyToPatch]: this.timeModel?.[keyToPatch] } : this.timeModel,
+		);
 		this.hours.answer = [this.timeModel.hourIn12Format + ''];
 		this.minutes.answer = [this.timeModel.minute + ''];
 	}
 
 	convertTime(): void {
-		if (this.timeModel.hour !== 12 && this.timeModel.hour !== 0) {
-			this.timeModel.hour = this.isPM ? this.timeModel.hour + 12 : this.timeModel.hourIn12Format;
+		if (Number(this.timeModel.hour) !== 12 && Number(this.timeModel.hour) !== 0) {
+			this.timeModel.hour = this.isPM ? Number(this.timeModel.hour) + 12 : Number(this.timeModel.hourIn12Format);
 		} else {
 			this.handle12Case();
 		}
@@ -127,7 +129,7 @@ export class TimePickerComponent implements OnInit {
 
 	handle12Case(hour?: number): void {
 		// 12 has a special case that when it's pm it stays 12 and am will have a value of 0.
-		this.timeModel.hour = !this.isPM ? 0 : hour || this.timeModel.hourIn12Format;
+		this.timeModel.hour = !this.isPM ? 0 : Number(hour) || Number(this.timeModel.hourIn12Format);
 	}
 
 	initializeTimeModel(): void {
@@ -143,38 +145,31 @@ export class TimePickerComponent implements OnInit {
 	initializeConstantsAndFormGroup(): void {
 		this.formKeyControl = this.form.controls[this.input.key];
 		this.timePickerControls = this.timePickerFormGroup.controls;
-		const formGroup = new FormGroup({
-			[TIME_PICKER_KEYS.HOUR]: new FormControl(
-				this.formKeyControl?.value.hour ?? this.timeModel.hour,
-				Validators.required,
-			),
-			[TIME_PICKER_KEYS.MINUTE]: new FormControl(
-				this.formKeyControl?.value.minute ?? this.timeModel.minute,
-				Validators.required,
-			),
-			[TIME_PICKER_KEYS.SECOND]: new FormControl(
-				this.formKeyControl?.value.second ?? this.timeModel.second,
-				Validators.required,
-			),
-		});
-		this.form.setControl(this.input.key, formGroup);
+		this.timePickerFormGroup.addControl(
+			TIME_PICKER_KEYS.HOUR,
+			new FormControl(Number(this.formKeyControl?.value?.hour ?? this.timeModel.hour)),
+		);
+		this.timePickerFormGroup.addControl(
+			TIME_PICKER_KEYS.SECOND,
+			new FormControl(Number(this.formKeyControl?.value?.second ?? this.timeModel.second)),
+		);
+		this.form.setControl(this.input.key, this.timePickerFormGroup);
 	}
 
 	checkIfFormHasValueAndUpdateTimeModel(): void {
 		if (
-			isNotNullable(this.formKeyControl?.value.hour) &&
-			isNotNullable(this.formKeyControl?.value.minute) &&
-			isNotNullable(this.formKeyControl?.value.second)
+			isNotNullable(this.formKeyControl?.value?.hour) &&
+			isNotNullable(this.formKeyControl?.value?.minute) &&
+			isNotNullable(this.formKeyControl?.value?.second)
 		) {
-			this.timeModel = {
-				...this.formKeyControl?.value,
-				hourIn12Format:
-					this.formKeyControl?.value.hour > 12
-						? this.formKeyControl?.value.hour - 12
-						: this.formKeyControl?.value.hour,
-			};
+			Object.values(TIME_PICKER_KEYS).forEach(key => {
+				this.timeModel[key] = Number(this.formKeyControl?.value?.[key]);
+			});
 		} else {
 			this.initializeTimeModel();
+			if (!this.input?.config?.setCurrentTimeAsValueForTimePicker) {
+				this.valueIsFromCurrentTime = true;
+			}
 		}
 	}
 }

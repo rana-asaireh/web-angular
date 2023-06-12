@@ -86,6 +86,7 @@ export interface DynamicInputConfigs {
 	relatedRangeFilterKey?: string;
 	publicActionId?: string;
 	disableResize?: boolean;
+	setCurrentTimeAsValueForTimePicker?: boolean;
 }
 
 export interface Validations {

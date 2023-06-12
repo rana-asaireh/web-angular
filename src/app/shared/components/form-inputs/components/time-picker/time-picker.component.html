@@ -3,12 +3,14 @@
 		[inputData]="hours"
 		(textBoxChanged)="timeUpdated('hour')"
 		[formGroup]="timePickerFormGroup"
+		[disabled]="this.input.config?.isReadOnly"
 	></hyr-dynamic-input-painter>
 	<div class="colon-top-margin">:</div>
 	<hyr-dynamic-input-painter
 		[inputData]="minutes"
 		[formGroup]="timePickerFormGroup"
 		(textBoxChanged)="timeUpdated('minute')"
+		[disabled]="this.input.config?.isReadOnly"
 	></hyr-dynamic-input-painter>
 	<div class="pt-4 px-1">
 		<hyr-button
@@ -16,6 +18,7 @@
 			type="button"
 			classes="btn-outline-primary"
 			(clicked)="toggleTime()"
+			[disabled]="this.input.config?.isReadOnly"
 		></hyr-button>
 	</div>
 </div>

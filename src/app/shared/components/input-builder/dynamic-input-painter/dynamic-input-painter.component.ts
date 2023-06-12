@@ -381,6 +381,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					config: {
 						isReadOnly: this.disabled,
+						setCurrentTimeAsValueForTimePicker: true,
 						...this.inputData?.config,
 					},
 					value: this.inputData?.answer?.[0] || '',
