@@ -793,6 +793,7 @@ export const apiPaths = {
 			getSectors: `{api}/api/lookups/sector`,
 			getLanguages: `{api}/api/lookups/language`,
 			getBigFiveMappings: `{api}/api/lookups/big-5-mapping`,
+			inviewsSubscriptions: `${environment.apiPath}/integrations/inviews//subscription`,
 			createInviewsJob: `${environment.apiPath}/integrations/inviews/job`,
 			inviteCandidate: `${environment.apiPath}/integrations/inviews/invite-candidate`,
 			reInviteCandidate: `${environment.apiPath}/integrations/inviews/invitation/{id}/reinvite`,

@@ -125,6 +125,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	citizenResidencyStatusId = '';
 	inviewsOptions: { _id: string; option: string }[] | undefined;
+	canCreateInviewsJobs = false;
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -389,8 +390,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadCountryCities(1, false);
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
-				console.log(field);
-				console.log(this.countryOfTheJobJInfo);
 				if (field.lastRequestedPage === this.countryOfTheJobJInfo.countryOfTheJobList.totalPages) {
 					return;
 				}
@@ -1238,27 +1237,33 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 			if (this.websiteSettings?.inviews_settings?.enabled) {
 				this.loadInviewsJobs();
+				this.checkInviewsSubsicription();
 			}
 		});
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		this.inviewsDropdowns = currentStages.map(stage => {
-			this.form.addControl(`create_inviews${stage._id}`, new FormGroup({}));
 			return {
 				key: `inviews${stage._id}`,
 				label: stage.translations?.[this.language].name || stage.name,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				dropDownSearch: (input: DynamicInput) => {
-					this.loadInviewsJobs(input);
-				},
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
+		console.log('here');
 	}
 
-	// openInviewsModal(inviewsDropdown : DynamicInput) :void {
-	// }
+	checkInviewsSubsicription(): void {
+		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
+			this.canCreateInviewsJobs = !!(
+				!data.suspend &&
+				data.end_date &&
+				data.end_date >= new Date() &&
+				data.no_of_credits > data.used_credits
+			);
+		});
+	}
 
 	fillOrgStructValues(selected: string = ''): void {
 		let options = this.orgStructureList;
@@ -2202,7 +2207,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	openInviewsJobCreation(controlName: string): void {
-		const modalReference = this.modalService.open(InviewsJobsModalComponent, { size: 'xl' });
+		this.form.addControl(controlName, new FormGroup({}));
+		const modalReference = this.modalService.open(InviewsJobsModalComponent, {
+			size: 'xl',
+			backdrop: 'static',
+			keyboard: false,
+		});
 		modalReference.componentInstance.apiLink = this.inviewsApiLink;
 		modalReference.componentInstance.formGroup = this.form.controls?.[controlName];
 		modalReference.componentInstance.formInitialValue = { ...this.form.controls?.[controlName]?.value };
@@ -2841,6 +2851,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				input.options = inviewsJobsOptions;
 			} else {
 				this.inviewsOptions = inviewsJobsOptions;
+			}
+			if (
+				this.inviewsDropdowns?.[0] &&
+				!!!this.inviewsDropdowns?.[0]?.options?.length &&
+				this.inviewsOptions?.length
+			) {
+				this.inviewsDropdowns.forEach(inviewsDropDown => {
+					inviewsDropDown.options = this.inviewsOptions;
+				});
 			}
 		});
 	}

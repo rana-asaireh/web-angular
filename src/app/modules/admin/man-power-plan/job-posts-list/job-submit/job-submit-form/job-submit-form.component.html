@@ -395,7 +395,8 @@
 				{{ 'man_power_plan.inviews_jobs' | translate }}
 			</h2>
 		</div>
-		<div class="col-md-6 d-flex align-items-end" *ngFor="let input of inviewsDropdowns">
+
+		<div class="col-md-6 d-flex py-3 align-items-end" *ngFor="let input of inviewsDropdowns">
 			<hyr-dynamic-input-painter
 				[inputData]="input"
 				[formGroup]="form"

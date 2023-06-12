@@ -167,7 +167,6 @@ export function calculateCultureFits(
 					? randomHigh(conscientiousness, sum)
 					: randomLow(conscientiousness, sum),
 		};
-		console.log(obj);
 		return obj;
 	};
 	return calculate();

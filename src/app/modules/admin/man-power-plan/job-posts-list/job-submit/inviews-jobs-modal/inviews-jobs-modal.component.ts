@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -27,7 +27,7 @@ export class InviewsJobsModalComponent implements OnInit {
 		validations: { exists: true },
 	};
 	jobTitle: DynamicInput = {
-		key: 'jobTitle',
+		key: 'title',
 		label: 'man_power_plan.job_title',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
@@ -45,7 +45,7 @@ export class InviewsJobsModalComponent implements OnInit {
 		validations: { exists: true },
 	};
 	interviewLanguage: DynamicInput = {
-		key: 'interview_language',
+		key: 'interview_lang',
 		label: 'man_power_plan.interview_languages',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: { exists: true },
@@ -104,13 +104,23 @@ export class InviewsJobsModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		console.log(this.formInitialValue);
 		this.formGroup.patchValue(this.formInitialValue);
 		this.formGroup.enable();
+		this.addCultureFitControls();
 		this.loadBigFiveMapping();
 		this.loadCountries();
 		this.loadSectors();
 		this.loadLanguages();
+	}
+
+	addCultureFitControls(): void {
+		this.formGroup.addControl('attention_for_detail', new FormControl());
+		this.formGroup.addControl('competition', new FormControl());
+		this.formGroup.addControl('innovation', new FormControl());
+		this.formGroup.addControl('outcome_orientation', new FormControl());
+		this.formGroup.addControl('stability', new FormControl());
+		this.formGroup.addControl('supportiveness', new FormControl());
+		this.formGroup.addControl('team_orientation', new FormControl());
 	}
 
 	loadCountries(): void {
@@ -161,17 +171,15 @@ export class InviewsJobsModalComponent implements OnInit {
 		this.inviewsService.getLanguages().subscribe(languages => {
 			this.interviewLanguage.options = languages.map(language => {
 				return {
-					_id: language._id,
+					_id: language.key as string,
 					option: language.translations?.[this.language]?.name || language.name,
 				};
 			});
-			setTimeout(() => {
-				console.log(this.formGroup.value);
-				this.interviewLanguage = {
-					...this.interviewLanguage,
-					answer: [this.formGroup?.value?.interview_language],
-				};
-			}, 3000);
+
+			this.interviewLanguage = {
+				...this.interviewLanguage,
+				answer: [this.formGroup?.value?.interview_language],
+			};
 		});
 	}
 
@@ -206,8 +214,16 @@ export class InviewsJobsModalComponent implements OnInit {
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
+			this.formGroup.patchValue({
+				attention_for_detail: this.calculation.attention_for_detail,
+				competition: this.calculation.competition,
+				innovation: this.calculation.innovation,
+				outcome_orientation: this.calculation.outcome_orientation,
+				stability: this.calculation.stability,
+				supportiveness: this.calculation.supportiveness,
+				team_orientation: this.calculation.team_orientation,
+			});
 			this.activeModal.close();
-			console.log(this.formGroup.value);
 		}
 	}
 }

@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "created_inviews_jobs_successfully" : "تم إنشاء وظائف إنفيوز بنجاح",
+        "failed_to_create_inviews_jobs" : "تعذر انشاء وظائف إنفيوز",
         "based_on_your_target": "بناءً على ملفك الشخصي المستهدف، قد تتوقع مقاييس الانسجام المؤسسي التالية",
         "city": "المدينة",
         "interview_languages": "لغة المقابلة",

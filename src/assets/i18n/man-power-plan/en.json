@@ -1,5 +1,7 @@
 {
     "man_power_plan": {
+        "created_inviews_jobs_successfully" : "Created inviews jobs successfully",
+        "failed_to_create_inviews_jobs" : "Failed to create inviews jobs",
         "based_on_your_target": "Based On Your Target Profile, You Would Expect The Following Cultural Fit Traits",
         "city": "City",
         "interview_languages": "Interview Language",

@@ -7,6 +7,7 @@ import {
 	InviewsJobResponse,
 	InviewsJobView,
 	InviewsLookup,
+	InviewsSubscription,
 } from '@shared/models/inviews.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable, map } from 'rxjs';
@@ -17,8 +18,8 @@ import { Observable, map } from 'rxjs';
 export class InviewsService {
 	constructor(private http: HttpClient, private websiteSettingsService: WebsiteSettingsService) {}
 
-	createJob(body: InviewsJob): Observable<InviewsJobResponse> {
-		return this.http.post<InviewsJobResponse>(apiPaths.integrations.inviews.createInviewsJob, body);
+	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
+		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body);
 	}
 
 	getJobs(): Observable<{ docs: InviewsJobView[] }> {
@@ -56,5 +57,9 @@ export class InviewsService {
 	getBigFiveMapping(): Observable<BigFiveMapper> {
 		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
 		return this.http.get<BigFiveMapper>(apiPaths.integrations.inviews.getBigFiveMappings.replace('{api}', apiLink));
+	}
+
+	checkInviewsSubsicription(): Observable<InviewsSubscription> {
+		return this.http.get<InviewsSubscription>(apiPaths.integrations.inviews.inviewsSubscriptions);
 	}
 }

@@ -10,6 +10,14 @@ export interface InviewsJob {
 	culture_fit: CultureFit;
 }
 
+export interface InviewsJobForm extends TargetProfile, CultureFit {
+	title: string;
+	country: string;
+	city: string;
+	sector: string;
+	interview_lang: string;
+}
+
 export interface TargetProfile {
 	agreeableness: number | string;
 	conscientiousness: number | string;
@@ -44,6 +52,7 @@ export interface InviewsJobView {
 export interface InviewsLookup {
 	_id: string;
 	name: string;
+	key?: string;
 	translations?: Translation;
 }
 
@@ -88,4 +97,14 @@ export interface calculationResult extends CultureFit {
 	extroversion: string;
 	neuroticism: string;
 	openness: string;
+}
+
+export interface InviewsSubscription {
+	no_of_credits: number;
+	used_credits: number;
+	start_date: string;
+	end_date: Date | null;
+	suspend: boolean;
+	renewal: boolean;
+	plan_title: string;
 }
