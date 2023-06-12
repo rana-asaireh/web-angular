@@ -19,6 +19,7 @@ export class UserCardComponent implements OnInit {
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
 	location = location;
+	document = document;
 	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 	ngOnInit(): void {
 		// Todo:: example to be removed
