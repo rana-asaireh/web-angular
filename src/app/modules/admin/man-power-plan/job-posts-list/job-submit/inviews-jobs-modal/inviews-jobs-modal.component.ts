@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -100,17 +100,22 @@ export class InviewsJobsModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		public inviewsService: InviewsService,
 		public currentUserService: CurrentUserService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.formGroup.patchValue(this.formInitialValue);
-		this.formGroup.enable();
 		this.addCultureFitControls();
 		this.loadBigFiveMapping();
 		this.loadCountries();
 		this.loadSectors();
 		this.loadLanguages();
+		if (this.formInitialValue?.country) {
+			this.loadCities(this.formInitialValue.country);
+		}
+		this.ref.detectChanges();
+		this.formGroup.patchValue(this.formInitialValue);
+		this.formGroup.enable();
 	}
 
 	addCultureFitControls(): void {

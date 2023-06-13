@@ -98,6 +98,7 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	setStageToView($event: Stage): void {
+		console.log($event);
 		this.stageToView = $event;
 	}
 

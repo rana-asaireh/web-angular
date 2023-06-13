@@ -18,6 +18,29 @@ export interface InviewsJobForm extends TargetProfile, CultureFit {
 	interview_lang: string;
 }
 
+export interface InviewsJobIds {
+	stage_id: string;
+	job_id: string;
+}
+
+export interface InviewsInterviewResult {
+	status: InvitationStatus;
+	message: string;
+	result_data: {
+		report_link: string;
+	};
+}
+
+export enum InvitationStatus {
+	'invited',
+	'accepted',
+	'rejected',
+	'in_progress',
+	'submitted',
+	'incomplete',
+	'withdrawed',
+}
+
 export interface TargetProfile {
 	agreeableness: number | string;
 	conscientiousness: number | string;
@@ -26,6 +49,24 @@ export interface TargetProfile {
 	openness: number | string;
 }
 
+export interface InvitationResponse {
+	invitation_id: string;
+	status: string;
+}
+
+export interface InvitationBody {
+	job_post: string;
+	candidate: {
+		email: string;
+		first_name: string;
+		last_name: string;
+		date_of_birth: Date;
+		gender: string;
+		phone_number: string;
+		job_title: string;
+		profile_picture: string;
+	};
+}
 export interface CultureFit {
 	competition: number;
 	attention_for_detail: number;

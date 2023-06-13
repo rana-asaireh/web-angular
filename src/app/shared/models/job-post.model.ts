@@ -19,6 +19,7 @@ import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
+import { InviewsJobIds } from './inviews.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -360,6 +361,7 @@ export interface JobPostGETModel {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
 	};
 	show_nominee_section: boolean;
+	inviews_job: InviewsJobIds[];
 }
 
 export interface JobPosts {

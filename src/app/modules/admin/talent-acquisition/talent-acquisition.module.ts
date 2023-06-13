@@ -104,6 +104,7 @@ import { ChecklistItemProcessLogComponent } from './application-page/application
 import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
 import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
 import { AssessmentHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-history-modal/assessment-history-modal.component';
+import { InviewsModule } from '@v2/inviews/inviews.module';
 
 const declarations = [
 	StagesListComponent,
@@ -223,6 +224,7 @@ const declarations = [
 		AgencyModule,
 		AnalyticsModule,
 		SortingCriteriaModule,
+		InviewsModule,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

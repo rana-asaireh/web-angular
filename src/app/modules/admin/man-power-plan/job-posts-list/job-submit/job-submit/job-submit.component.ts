@@ -390,7 +390,7 @@ export class JobSubmitComponent implements OnInit {
 					this.toastService.show(
 						this.translateService.instant('man_power_plan.created_inviews_jobs_successfully'),
 						{
-							classname: 'bg-danger text-light',
+							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);

@@ -1246,6 +1246,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.inviewsDropdowns = currentStages.map(stage => {
 			return {
 				key: `inviews${stage._id}`,
+				answer: [this.form?.value?.[`inviews${stage._id}`]],
 				label: stage.translations?.[this.language].name || stage.name,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: this.inviewsOptions,

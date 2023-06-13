@@ -161,6 +161,7 @@ export interface CurrentStage {
 	actions: StageAction[];
 	comments: any[];
 	stage: Stage;
+	inviews_job: string;
 	by: string;
 	at: Date;
 }
@@ -225,6 +226,7 @@ export interface Applicant {
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;
+	inviews_invitations: { job_id: string; invitation_id: string };
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
 	org_structure?: string;
 	recruiter?: string[];

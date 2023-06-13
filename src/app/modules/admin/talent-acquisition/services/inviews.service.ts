@@ -8,6 +8,8 @@ import {
 	InviewsJobView,
 	InviewsLookup,
 	InviewsSubscription,
+	InvitationBody,
+	InvitationResponse,
 } from '@shared/models/inviews.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable, map } from 'rxjs';
@@ -61,5 +63,9 @@ export class InviewsService {
 
 	checkInviewsSubsicription(): Observable<InviewsSubscription> {
 		return this.http.get<InviewsSubscription>(apiPaths.integrations.inviews.inviewsSubscriptions);
+	}
+
+	sendInvitation(invitationBody: InvitationBody): Observable<InvitationResponse> {
+		return this.http.post<InvitationResponse>(apiPaths.integrations.inviews.inviteCandidate, invitationBody);
 	}
 }

@@ -505,6 +505,11 @@ export class JobPostSubmitService {
 				? queryParams?.applicants_names?.length
 				: jobPost.basic_details.applicants_names?.length,
 		};
+		if (websiteSettings?.inviews_settings?.enabled) {
+			jobPost.inviews_job.forEach(job => {
+				(jobPostFormModel as any)[`inviews${job.stage_id}`] = job.job_id;
+			});
+		}
 
 		return jobPostFormModel;
 	}
