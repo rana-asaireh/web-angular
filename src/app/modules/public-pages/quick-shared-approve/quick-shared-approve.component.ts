@@ -255,6 +255,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				.subscribe(data => {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(
@@ -422,6 +423,8 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	openAcceptOfferModal(offerId: string): void {
+		console.log('openAcceptOfferModalxxxx');
+
 		this.applicationDetailService
 			.requiredApproveOfferFields({
 				offerId,
@@ -429,6 +432,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			})
 			.subscribe(data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				console.log('dataq', data);
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
@@ -453,21 +457,29 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	openActionModal(actionType: string, action: boolean): void {
+		console.log('openActionModal', actionType);
+
 		this.initActionModal(actionType, action);
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
+				console.log('1');
 				this.openProfileActionModal(action).subscribe(() => {});
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION:
+				console.log('2');
 				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION:
+				console.log('3');
+
 				this.openJobRequisitionActionModal(action);
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION:
 				if (action) {
+					console.log('action', action);
 					this.openAcceptOfferModal(this.offer._id);
 				} else {
+					console.log('action', action);
 					this.openRejectModal();
 				}
 				break;
