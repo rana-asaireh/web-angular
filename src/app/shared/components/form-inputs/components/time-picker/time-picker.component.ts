@@ -4,13 +4,14 @@ import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, TIME_PICKER_KEYS } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
+import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 @Component({
 	selector: 'hyr-time-picker',
 	templateUrl: './time-picker.component.html',
 	styleUrls: ['./time-picker.component.scss'],
 })
 export class TimePickerComponent implements OnInit {
-	@Input() input: InputBase<any>;
+	@Input() input: InputBase<NgbTimeStruct | string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	timePickerFormGroup = new FormGroup({});
