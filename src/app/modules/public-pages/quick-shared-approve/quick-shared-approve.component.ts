@@ -462,24 +462,18 @@ export class QuickSharedApproveComponent implements OnInit {
 		this.initActionModal(actionType, action);
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
-				console.log('1');
 				this.openProfileActionModal(action).subscribe(() => {});
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION:
-				console.log('2');
 				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION:
-				console.log('3');
-
 				this.openJobRequisitionActionModal(action);
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION:
 				if (action) {
-					console.log('action', action);
 					this.openAcceptOfferModal(this.offer._id);
 				} else {
-					console.log('action', action);
 					this.openRejectModal();
 				}
 				break;
