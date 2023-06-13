@@ -423,8 +423,6 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	openAcceptOfferModal(offerId: string): void {
-		console.log('openAcceptOfferModalxxxx');
-
 		this.applicationDetailService
 			.requiredApproveOfferFields({
 				offerId,
@@ -432,7 +430,6 @@ export class QuickSharedApproveComponent implements OnInit {
 			})
 			.subscribe(data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-				console.log('dataq', data);
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
@@ -457,8 +454,6 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	openActionModal(actionType: string, action: boolean): void {
-		console.log('openActionModal', actionType);
-
 		this.initActionModal(actionType, action);
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
