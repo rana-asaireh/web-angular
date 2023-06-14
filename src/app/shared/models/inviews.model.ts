@@ -23,22 +23,22 @@ export interface InviewsJobIds {
 	job_id: string;
 }
 
+export interface InviewsInvitation {
+	invitation_id: string;
+	job_id: string;
+	stage_id: string;
+}
+
 export interface InviewsInterviewResult {
-	status: InvitationStatus;
-	message: string;
-	result_data: {
+	status?: string;
+	message?: string;
+	result_data?: {
 		report_link: string;
 	};
 }
 
-export enum InvitationStatus {
-	'invited',
-	'accepted',
-	'rejected',
-	'in_progress',
-	'submitted',
-	'incomplete',
-	'withdrawed',
+export interface InviewsStatusResponse {
+	status: string;
 }
 
 export interface TargetProfile {
@@ -56,6 +56,8 @@ export interface InvitationResponse {
 
 export interface InvitationBody {
 	job_post: string;
+	job_application: string;
+	stage_id: string;
 	candidate: {
 		email: string;
 		first_name: string;

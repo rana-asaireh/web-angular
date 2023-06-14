@@ -400,6 +400,7 @@
 			<hyr-dynamic-input-painter
 				[inputData]="input"
 				[formGroup]="form"
+				(dropDownChanged)="inviewsDropdownChanged($event)"
 				class="col-md-8"
 			></hyr-dynamic-input-painter>
 			<hyr-button

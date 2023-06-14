@@ -154,6 +154,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_ON_HOLD: 'jobPost_on_hold',
 	JOB_POST_PUBLISH: 'jobPost_publish',
 	JOB_POST_APPROVE: 'jobPost_Approve',
+	JOB_POST_INVIEWS_JOBS: 'jobPost_inviews_jobs',
 	JOB_POST_CHANGE_HIRING_MANAGERS: 'jobPost_change_hiring_managers',
 	JOB_POST_CHANGE_APPROVERS: 'jobPost_change_approvers',
 	JOB_POST_CHANGE_RECRUITERS: 'jobPost_change_recruiters',

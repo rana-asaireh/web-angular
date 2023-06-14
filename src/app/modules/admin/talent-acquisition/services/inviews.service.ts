@@ -3,10 +3,12 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import {
 	BigFiveMapper,
+	InviewsInterviewResult,
 	InviewsJob,
 	InviewsJobResponse,
 	InviewsJobView,
 	InviewsLookup,
+	InviewsStatusResponse,
 	InviewsSubscription,
 	InvitationBody,
 	InvitationResponse,
@@ -67,5 +69,26 @@ export class InviewsService {
 
 	sendInvitation(invitationBody: InvitationBody): Observable<InvitationResponse> {
 		return this.http.post<InvitationResponse>(apiPaths.integrations.inviews.inviteCandidate, invitationBody);
+	}
+
+	resendInvitation(invitationId: string): Observable<InvitationResponse> {
+		return this.http.post<InvitationResponse>(
+			apiPaths.integrations.inviews.reInviteCandidate.replace('{id}', invitationId),
+			{},
+		);
+	}
+
+	getInviewsStatus(invitationId: string): Observable<InviewsStatusResponse> {
+		return this.http.get<InviewsStatusResponse>(
+			apiPaths.integrations.inviews.getInvitationStatus.replace('{id}', invitationId),
+		);
+	}
+
+	getInterviewResult(invitationId: string, job_id: string): Observable<InviewsInterviewResult> {
+		return this.http.get<InviewsInterviewResult>(
+			apiPaths.integrations.inviews.getInterviewResult
+				.replace('{job_application}', invitationId)
+				.replace('{job_id}', job_id),
+		);
 	}
 }

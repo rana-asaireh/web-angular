@@ -1,5 +1,13 @@
 {
     "talent_acquisition": {
+        "generate_inviews_invitation" : "Generate Inviews invitation",
+        "resend_inviews_invitation" : "Resend Inviews invitation",
+        "refresh_status" : "Refresh Status",
+        "invited" : "Invited",
+        "in_progress" : "In Progress",
+        "submitted" : "Submitted",
+        "incomplete" : "Incomplete",
+        "withdrawed" : "Withdrawed",
         "free_questions_name_unique" : "Free questions names should be unique for each category",
         "uploaded_by": "Uploaded by",
         "agency": "Agency",

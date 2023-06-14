@@ -799,7 +799,8 @@ export const apiPaths = {
 			reInviteCandidate: `${environment.apiPath}/integrations/inviews/invitation/{id}/reinvite`,
 			getJobs: `${environment.apiPath}/integrations/inviews/jobs`,
 			getSubscriptions: `${environment.apiPath}/integrations/inviews/subscriptions`,
-			getInterviewsStatus: `${environment.apiPath}/integrations/inviews/invitation/{id}/status`,
+			getInvitationStatus: `${environment.apiPath}/integrations/inviews/invitation/{id}/status`,
+			getInterviewResult: `${environment.apiPath}/integrations/inviews/interview-result/{job_application}/{job_id}`,
 		},
 	},
 	notifications: {

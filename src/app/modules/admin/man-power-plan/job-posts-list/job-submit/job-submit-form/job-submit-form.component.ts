@@ -2839,7 +2839,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	loadInviewsJobs(input?: DynamicInput): void {
+	loadInviewsJobs(): void {
 		let inviewsJobsOptions: any[];
 		this.inviewsService.getJobs().subscribe(inviewsJobs => {
 			inviewsJobsOptions = inviewsJobs.docs.map(job => {
@@ -2848,11 +2848,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					option: job.title,
 				};
 			});
-			if (input) {
-				input.options = inviewsJobsOptions;
-			} else {
-				this.inviewsOptions = inviewsJobsOptions;
-			}
+
+			this.inviewsOptions = inviewsJobsOptions;
+
 			if (
 				this.inviewsDropdowns?.[0] &&
 				!!!this.inviewsDropdowns?.[0]?.options?.length &&
@@ -2863,6 +2861,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			}
 		});
+	}
+
+	inviewsDropdownChanged($event: any): void {
+		console.log($event);
 	}
 
 	get benefitsFormGroup(): FormGroup {

@@ -37,6 +37,7 @@ import { DYNAMIC_DOCUMENT, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
+	INVIEWS_INVITATION_STATUS,
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 	STAGE_ACTIONS,
@@ -45,7 +46,7 @@ import {
 } from '@shared/constants/stages';
 import { InterviewService } from '../../../services/interview.service';
 import { InviewsService } from '../../../services/inviews.service';
-import { InvitationBody, InvitationStatus } from '@shared/models/inviews.model';
+import { InviewsInterviewResult, InviewsInvitation, InvitationBody } from '@shared/models/inviews.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -76,7 +77,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	activeInterview: InterviewGETModel | undefined;
 	interviewsHistory: InterviewGETModel[] = [];
 	addSurveyClicked = 0;
-	invitationStatus!: InvitationStatus;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -112,6 +112,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
 	cuurentLanguage = '';
+	inviewsInvitationStatus = '';
+	inviewsInterviewResult: InviewsInterviewResult | undefined;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -290,6 +292,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				(this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INVIEWS) &&
 					this.websiteSettings?.inviews_settings?.enabled)
 			) {
+				this.inviewsInvitationStatus = '';
+				this.inviewsInterviewResult = undefined;
+
+				this.loadInviewsStatus();
 			}
 		}
 	}
@@ -341,27 +347,75 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadInviewsStatus(): void {
+		this.isInviewsActionVisible = true;
+		const inviewsInvitation = this.application.inviews_invitations.find(inviews => {
+			return inviews.stage_id === this.stageToView?._id;
+		});
+		if (inviewsInvitation) {
+			this.getInviewsStatus(inviewsInvitation);
+		}
+	}
+
+	getInviewsStatus(inviewsInvitation: InviewsInvitation): void {
+		this.inviewsService.getInviewsStatus(inviewsInvitation.invitation_id).subscribe(status => {
+			this.inviewsInvitationStatus = status.status;
+			if (status.status === INVIEWS_INVITATION_STATUS.SUBMITTED) {
+				this.inviewsService
+					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.job_id)
+					.subscribe(result => {
+						this.inviewsInterviewResult = result;
+					});
+			}
+		});
+	}
+
+	sendInviewsInvitation(resend: boolean): void {
+		if (!resend) {
+			this.sendInvitation();
+		} else {
+			this.resendInvitation();
+		}
+	}
+
 	sendInvitation(): void {
 		const jobSeeker = this.application?.jobseeker;
 		const invitationBody: InvitationBody = {
-			job_post: this.application?.current_stage.inviews_job,
+			job_post: this.application?.current_stage?.inviews_job,
+			job_application: this.application._id,
+			stage_id: this.application.current_stage.stage._id,
 			candidate: {
 				email: jobSeeker?.email,
 				first_name: jobSeeker?.first_name,
 				last_name: jobSeeker?.last_name,
 				date_of_birth: jobSeeker?.date_of_birth,
-				gender: jobSeeker?.gender.name,
+				gender: jobSeeker?.gender?.name,
 				phone_number: jobSeeker?.mobile_number,
-				job_title: this.jobPost.basic_details?.title,
+				job_title: this.jobPost?.basic_details?.title,
 				profile_picture: jobSeeker?.profile_picture,
 			},
 		};
-		this.inviewsService.sendInvitation(invitationBody).subscribe(data => {
-			console.log(data);
+		this.inviewsService.sendInvitation(invitationBody).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.invitation_generated_successfully'),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
+			this.refreshApplicant.emit();
 		});
 	}
 
-	resendInvitation(): void {}
+	resendInvitation(): void {
+		const currentInvitation = this.application.inviews_invitations.find(invitation => {
+			return invitation.job_id === this.application.current_stage.inviews_job;
+		});
+		if (currentInvitation) {
+			this.inviewsService.resendInvitation(currentInvitation?.invitation_id).subscribe(() => {
+				this.refreshApplicant.emit();
+			});
+		}
+	}
 
 	moveToUnsuccessful(reason: {
 		reason?: string;

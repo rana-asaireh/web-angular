@@ -1,0 +1,41 @@
+<div class="py-4 pl-3">
+	<div class="d-flex justify-content-between">
+		<div class="d-flex">
+			<hyr-button
+				*ngIf="
+					[STATUS.INVITED, STATUS.REJECTED, STATUS.INCOMPLETE, STATUS.WITHDRAWED, undefined].includes(
+						inviewsInvitationStatus
+					) && editableMode
+				"
+				[label]="
+					!inviewsInvitationStatus
+						? 'talent_acquisition.generate_inviews_invitation'
+						: 'talent_acquisition.resend_inviews_invitation'
+				"
+				classes="btn-primary btn-sm"
+				(clicked)="!inviewsInvitationStatus ? sendInviewsInvitation(false) : sendInviewsInvitation(true)"
+			></hyr-button>
+
+			<hyr-button
+				*ngIf="editableMode && inviewsInvitationStatus && !inviewsInterviewResult"
+				label="talent_acquisition.refresh_status"
+				(clicked)="refreshInviewsStatus()"
+				classes="btn-primary btn-sm ml-2"
+			></hyr-button>
+
+			<hyr-button
+				*ngIf="inviewsInterviewResult"
+				label="talent_acquisition.download_report"
+				(clicked)="downloadReport()"
+				classes="btn-primary btn-sm ml-2"
+			></hyr-button>
+		</div>
+		<div *ngIf="inviewsInvitationStatus" class="pr-3">
+			<div class="d-flex justify-content-end">
+				<span class="text-primary">
+					{{ 'talent_acquisition.' + inviewsInvitationStatus | translate }}
+				</span>
+			</div>
+		</div>
+	</div>
+</div>
