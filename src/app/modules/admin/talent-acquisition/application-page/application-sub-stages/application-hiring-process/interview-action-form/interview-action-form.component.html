@@ -78,20 +78,20 @@
 				{{ 'talent_acquisition.number_of_selected_interviewees' | translate }} {{ selectedInterviewees }}
 			</p>
 		</div>
-		<div
-			class="row"
-			[ngClass]="{ 'col-12': interviewsHistory.length >= 1, 'col-md-6': interviewsHistory.length <= 1 }"
-		>
+		<div class="row w-100">
 			<hyr-form-input
 				[input]="interviewersDropdown"
 				[form]="interviewForm"
-				class="mb-3 w-100 px-0"
-				[ngClass]="{ 'col-12': interviewsHistory.length <= 1, 'col-sm-6': interviewsHistory.length >= 1 }"
+				class="mb-3 w-100"
+				[ngClass]="{ 'col-6': interviewsHistory.length < 1, 'col-lg-3 col-12': interviewsHistory.length >= 1 }"
 				(dropdownCleared)="interviewersDropdownCleared()"
 				(dropDownSearch)="interviewersDropdownSearched($event)"
 				(dropdownChanged)="interviewersDropdownChanged()"
 			></hyr-form-input>
-			<div *ngIf="interviewsHistory.length >= 1" class="d-flex justify-content-end align-items-center col-sm-6">
+			<div
+				*ngIf="interviewsHistory.length >= 1"
+				class="d-flex justify-content-end align-items-center col-12 col-lg-3 ml-3 p-0"
+			>
 				<hyr-button
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
