@@ -13,6 +13,7 @@ import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general'
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -30,6 +31,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private toastService: ToastService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -50,7 +52,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 			this.searchQuery = { status: queryParams?.filter, name: queryParams?.term || '' };
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE);
+			this.getSalaryBenefits(this.searchQuery.status || FilterStatusOptions.ACTIVE, this.searchQuery.name);
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
@@ -69,9 +71,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
 	}
 
-	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, term?: string): void {
 		this.salaryBenefitsService
-			.getSalaryBenefits(status, this.paginationService.pagination.page)
+			.getSalaryBenefits(status, this.paginationService.pagination.page, term)
 			.subscribe((data: any) => {
 				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 				this.benefitsList = data;
@@ -119,5 +121,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 				})
 				.join(', ') || 'All'
 		);
+	}
+
+	searchReset(event: FormGroup): void {
+		this.filtersV2Service.resetFilters(event);
 	}
 }
