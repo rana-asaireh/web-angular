@@ -5,6 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, TIME_PICKER_KEYS } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { convertTo12HFormat } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-time-picker',
 	templateUrl: './time-picker.component.html',
@@ -139,7 +140,7 @@ export class TimePickerComponent implements OnInit {
 			hour: date.getHours(),
 			minute: date.getMinutes(),
 			second: date.getSeconds(),
-			hourIn12Format: date.getHours() > 12 ? date.getHours() - 12 : date.getHours(),
+			hourIn12Format: convertTo12HFormat(date.getHours()),
 		};
 	}
 
