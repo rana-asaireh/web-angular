@@ -23,7 +23,7 @@
 				<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
 				<div class="mt-2">
 					<hyr-button
-						*ngIf="interviewsHistory.length > 1"
+						*ngIf="interviewsHistory.length >= 1"
 						label="talent_acquisition.interviews_history"
 						(clicked)="openInterviewHistoryModal()"
 						classes="btn-sm btn-outline-primary mt-2"
@@ -80,18 +80,18 @@
 		</div>
 		<div
 			class="row"
-			[ngClass]="{ 'col-12': interviewsHistory.length > 1, 'col-md-6': interviewsHistory.length <= 1 }"
+			[ngClass]="{ 'col-12': interviewsHistory.length >= 1, 'col-md-6': interviewsHistory.length <= 1 }"
 		>
 			<hyr-form-input
 				[input]="interviewersDropdown"
 				[form]="interviewForm"
 				class="mb-3 w-100 px-0"
-				[ngClass]="{ 'col-12': interviewsHistory.length <= 1, 'col-sm-6': interviewsHistory.length > 1 }"
+				[ngClass]="{ 'col-12': interviewsHistory.length <= 1, 'col-sm-6': interviewsHistory.length >= 1 }"
 				(dropdownCleared)="interviewersDropdownCleared()"
 				(dropDownSearch)="interviewersDropdownSearched($event)"
 				(dropdownChanged)="interviewersDropdownChanged()"
 			></hyr-form-input>
-			<div *ngIf="interviewsHistory.length > 1" class="d-flex justify-content-end align-items-center col-sm-6">
+			<div *ngIf="interviewsHistory.length >= 1" class="d-flex justify-content-end align-items-center col-sm-6">
 				<hyr-button
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
