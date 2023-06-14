@@ -153,3 +153,14 @@ export function isURL(url: string): boolean {
 	}
 	return false;
 }
+
+export function replaceAllVariablesOccurrences(
+	content: string,
+	stringToBeReplaced: string,
+	valueToReplace: string,
+): string {
+	return content.replace(
+		new RegExp(stringToBeReplaced.charAt(0) === '$' ? '\\' + stringToBeReplaced : stringToBeReplaced, 'g'),
+		valueToReplace,
+	);
+}
