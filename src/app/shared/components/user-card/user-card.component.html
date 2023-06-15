@@ -6,10 +6,20 @@
 >
 	<ng-template #itemTemplate>
 		<div class="offCanvas-user-card-background w-100 p-4">
-			<ng-container
-				[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
-				[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
-			></ng-container>
+			<div class="d-flex justify-content-between">
+				<ng-container
+					[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
+					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
+				></ng-container>
+				<hyr-button
+					[curve]="true"
+					size="btn-md"
+					type="btn-darkness"
+					icon="ri-close-line"
+					(clicked)="showUserDrawer = false"
+				></hyr-button>
+			</div>
+
 			<ng-container
 				[ngTemplateOutlet]="userInfo"
 				[ngTemplateOutletContext]="{

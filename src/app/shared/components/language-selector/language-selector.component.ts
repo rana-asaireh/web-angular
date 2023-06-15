@@ -16,9 +16,11 @@ export class LanguageSelectorComponent implements OnInit {
 	isMenuActive = false;
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
+	listValue?: string;
 	constructor(public currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
+		this.listValue = this.currentUserService.getCurrentLanguage();
 		this.showTwoButtons = this.showTwoButtons === 'true';
 		this.showFullText = this.showFullText === 'true';
 	}
@@ -33,5 +35,9 @@ export class LanguageSelectorComponent implements OnInit {
 
 	matchTextType(): string {
 		return this.showFullText ? LANGUAGE_TEXT_TYPE.FULL_TEXT : LANGUAGE_TEXT_TYPE.ABBREVIATION;
+	}
+
+	selectChanged(value: string): void {
+		this.currentUserService.switchLanguage(value);
 	}
 }

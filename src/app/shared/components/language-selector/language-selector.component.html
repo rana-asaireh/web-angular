@@ -51,9 +51,14 @@
 			</hyr-button>
 		</div>
 		<div class="language-list-container d-flex flex-column" *ngIf="selectorType === 'list'">
-			<p class="cursor-pointer p-0 m-0" (click)="currentUserService.switchLanguage(getNotSelectedLanguage())">
-				{{ 'others.' + getNotSelectedLanguage() | translate }}
-			</p>
+			<select [ngModel]="listValue" (ngModelChange)="selectChanged($event)" class="border-0">
+				<option [value]="currentUserService.getCurrentLanguage()">
+					{{ 'others.' + currentUserService.getCurrentLanguage() | translate }}
+				</option>
+				<option [value]="getNotSelectedLanguage()">
+					{{ 'others.' + getNotSelectedLanguage() | translate }}
+				</option>
+			</select>
 		</div>
 	</div>
 </div>
