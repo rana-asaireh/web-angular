@@ -7,8 +7,7 @@ import { INVIEWS_LEVEL } from '@shared/constants/stages';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { BigFiveMapper, calculationResult } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { calculateCultureFits } from '@shared/utilities/inviews-big-five-calculation';
-import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
 	selector: 'hyr-inviews-jobs-modal',
@@ -201,7 +200,7 @@ export class InviewsJobsModalComponent implements OnInit {
 
 	calculateCultureFitsOnChange(): void {
 		if (this.bigFive) {
-			this.calculation = calculateCultureFits(
+			this.calculation = this.inviewsService.calculateCultureFits(
 				this.values.agreeableness,
 				this.values.conscientiousness,
 				this.values.neuroticism,

@@ -39,7 +39,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { InviewsJob, InviewsJobForm } from '@shared/models/inviews.model';
-import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
 	selector: 'hyr-job-submit',

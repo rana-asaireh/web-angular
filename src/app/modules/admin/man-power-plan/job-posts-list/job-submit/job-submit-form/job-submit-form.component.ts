@@ -71,10 +71,9 @@ import { LOOKUPS } from '@shared/constants/jobs';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { InviewsService } from 'src/app/modules/admin/talent-acquisition/services/inviews.service';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { InviewsJobsModalComponent } from '../inviews-jobs-modal/inviews-jobs-modal.component';
-// import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { InviewsJobsModalComponent } from '../../../../../v2/inviews/inviews-jobs-modal/inviews-jobs-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1252,7 +1251,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
-		console.log('here');
 	}
 
 	checkInviewsSubsicription(): void {
@@ -2850,7 +2848,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 
 			this.inviewsOptions = inviewsJobsOptions;
-
 			if (
 				this.inviewsDropdowns?.[0] &&
 				!!!this.inviewsDropdowns?.[0]?.options?.length &&

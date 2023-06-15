@@ -45,7 +45,7 @@ import {
 	SUBMISSION_STATUS,
 } from '@shared/constants/stages';
 import { InterviewService } from '../../../services/interview.service';
-import { InviewsService } from '../../../services/inviews.service';
+import { InviewsService } from '../../../../../v2/inviews/services/inviews.service';
 import { InviewsInterviewResult, InviewsInvitation, InvitationBody } from '@shared/models/inviews.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
