@@ -24,7 +24,7 @@
 		<hyr-form-input [input]="confirmPassword" [form]="form" class="my-5" id="confirmPassword"></hyr-form-input>
 	</div>
 
-	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
+	<span class="text-danger fs-12" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
 	<hyr-button
 		label="signup.signup"
 		type="submit"

@@ -56,7 +56,7 @@
 							<hyr-button
 								(click)="onDeleteCountry(country)"
 								classes="btn-delete p-1 primary-border"
-								*ngIf="!country[type + '_enabled'] && canDeleteCountry"
+								*ngIf="!country[type + '_enabled'] && canDeleteCountry && !isUniversity"
 								icon="restore"
 							>
 							</hyr-button>
@@ -101,6 +101,7 @@
 						[shouldReflectOnUrl]="false"
 						(formSubmitted)="submitCitiesSearch($event)"
 						[filter]="citiesSelectedFilter"
+						[filterKey]="filterKey"
 					></hyr-search-bar>
 				</div>
 			</div>

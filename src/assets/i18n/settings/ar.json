@@ -105,7 +105,9 @@
         "users.org_structures_title": "لقب الهيكل التنظيمي ",
         "users.delete_user_label": "حذف المستخدم",
         "users.delete_user_text": "هل أنت متأكد أنك تريد حذف {{user}}؟",
+        "users.delete_user_text_confirm": "هل أنت متأكد أنك تريد حذف {{user}}؟",
         "users.restore_user_text": "هل أنت متأكد أنك تريد استعادة {{user}}؟",
+        "users.restore_user_text_confirm": "هل أنت متأكد أنك تريد استعادة {{user}}؟",
         "users.deleted_user_success_header": "النجاح",
         "users.deleted_user_success_body": "تم حذف {{user}} بنجاح",
         "users.restored_user_success_body": "تمت استعادة {{user}} بنجاح",
@@ -115,9 +117,11 @@
         "users.user_details.edit": "تعديل بيانات المستخدم",
         "roles.super_admin": "المشرف العام",
         "roles.restore_text": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
+        "roles.restore_text_confirm": "هل أنت متأكد أنك تريد استعادة {{role}}؟",
         "roles.restored_success_body": "تمت استعادة {{role}} بنجاح",
         "roles.create_label": "إنشاء الأدوار",
         "roles.delete_text": "هل أنت متأكد أنك تريد حذف {{role}}؟",
+        "roles.delete_text_confirm": "هل أنت متأكد أنك تريد حذف {{role}}؟",
         "roles.deleted_success_body": "تم حذف {{role}} بنجاح",
         "roles.role_name": "اسم الدور",
         "user_status": "الحالة",
@@ -181,7 +185,7 @@
         "country": "دولة",
         "study_major": "التخصصات الدراسية",
         "experience_level": "مستوى الخبرة",
-        "from_value_should_be_less_than_to_value": "القيمة العليا يجب أن تكون أقل من الحد الأعلى",
+        "from_value_must_be_less_than_to_value": "يجب ان تكون قيمة ({{from_value}}) أقل من قيمة ({{to_value}})",
         "min_should_be_less_than_max": "القيمة الصغرى يجب أن تكون أقل من الحد الأعلى",
         "draged_tip": "قم بإجراء الطلب باستخدام (اضغط وحرّك)",
         "gender": "الجنس",
@@ -714,7 +718,8 @@
         "contractPeriod":"مدة العقد",
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
-        "contractPeriod_delete":"حذف مدة العقد"
+        "contractPeriod_delete":"حذف مدة العقد",
+         "Officer": "ضابط التهيئة"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -774,6 +779,7 @@
             "survey_theme_created_successfully": "تم انشاء التنسيق بنجاح؟",
             "active": "نشط",
             "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{form}}؟",
+            "delete_form_modal_text_confirm": "هل أنت متأكد أنك تريد حذف {{form}}؟",
             "delete_form_success": "تم حذف {{form}} بنجاح",
             "survey_layout_restored_successfully": "تم استرجاع تخطيط الاستبيان بنجاح",
             "survey_layout_deleted_successfully": "تم حذف تخطيط الاستبيان بنجاح",
@@ -957,6 +963,8 @@
             "routing_doc_type.document": "مستند",
             "routing_doc_document": "ملف مستند التوجيه",
             "salary_range": "نطاق الراتب",
+            "salary_range_from": "نطاق الراتب من",
+            "salary_range_to": "نطاق الراتب الى",
             "create_new_offer_letter": "إنشاء خطاب عرض جديد",
             "update_offer_letter": "تحديث خطاب العرض",
             "name_offer_letter": "اسم خطاب العرض",
@@ -1077,7 +1085,8 @@
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
             "edit_salary_range": "تعديل نطاق الرواتب",
-            "generate_in_job_currency": "إنشاء بعملة الوظيفة"
+            "generate_in_job_currency": "إنشاء بعملة الوظيفة",
+            "approvers": "الموافقون"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
@@ -1137,6 +1146,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
             "initial_candidate_signature" : "توقيع المرشح الأولي",
             "assessment": "تقييم",
@@ -1180,6 +1190,8 @@
             "required_field": "حقل مطلوب",
             "two_way_upload": "اتجاهين للتحميل",
             "recruiter": "مسؤول التوظيف",
+            "hiring_manager": "مدير التوظيف",
+            "multi_levels_approvers":"المعتمدون على مستويات متعددة",
             "agency": "وكالة",
             "candidate": "مرشح",
             "in_charge": "مسؤول عن",
@@ -1211,6 +1223,11 @@
             "on_site_candidate_signature": "توقيع المرشح في الموقع",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
             "is_hospital": "هل هو مستشفى؟",
+            "offer_letters": "خطابات العرض",
+            "skip_candidate_action": "تخطي اجراء المرشح",
+            "salary_scale_approvers": "موافقو هيكلة الرواتب",
+            "all_approvers_signature_required": "جميع تواقيع الموافقون مطلوبة",
+            "salary_to_be_offered": "الراتب المعروض",
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
@@ -1225,7 +1242,12 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية"
-            }
+            },
+         "static_approvers":"الموافقون الثابتون",
+          "number_of_approvers":"عدد الموافقين",
+           "approver": "الموافق",
+           "hiring manager":"مدير التوظيف"
+
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1607,6 +1629,7 @@
 
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",
+        "delete_value_modal_text_confirm": "هل أنت متأكد أنك تريد حذف {{value}}؟",
         "restore_value_modal_text": "هل أنت متأكد أنك تريد استعادة {{value}}؟",
         "delete_value_success": "تم حذف {{value}} بنجاح",
         "restore_value_success": "تمت استعادة {{value}} بنجاح",

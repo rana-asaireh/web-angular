@@ -43,6 +43,8 @@ export class JobPostFieldService {
 		'jobQuestionsGroups',
 		'salaryCurrency',
 		'contract_type',
+		'skills',
+		'languagesKnown',
 		'inviews_jobs',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];

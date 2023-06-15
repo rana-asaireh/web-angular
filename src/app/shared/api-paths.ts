@@ -34,6 +34,8 @@ export const apiPaths = {
 		resetMultiFactorAuthentication:
 			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
+		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
+		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 	},
 	admin: {
 		users: {
@@ -45,6 +47,7 @@ export const apiPaths = {
 			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 			myProfile: `${environment.apiPath}/users/profile`,
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
+			getSchedule: `${environment.apiPath}/users/schedule`,
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
@@ -778,6 +781,7 @@ export const apiPaths = {
 		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
+		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

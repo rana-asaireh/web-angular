@@ -20,7 +20,8 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -63,7 +64,8 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 	invalidStage = false;
 	websiteSettings!: WebsiteSettings;
-	isAcceptButtondisabled = false;
+	isActionButtonDisabled = false;
+	currentStageName!: string;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -75,6 +77,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -127,6 +130,14 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.approver = data?.approver;
 					this.actionType = data?.action;
 					this.showPublicAction = !!!data.action_status;
+					const currentStage = this.jobPost.stages_clone?.find(
+						(stageClone: Stage) => stageClone._id === this.offer.stage,
+					);
+					this.currentStageName =
+						currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]
+							?.name ||
+						currentStage?.name ||
+						'';
 				}
 			}
 		});
@@ -154,7 +165,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.showPublicAction = false;
 				},
 				_ => {
-					this.isAcceptButtondisabled = false;
+					this.isActionButtonDisabled = false;
 				},
 			);
 	}
@@ -167,16 +178,21 @@ export class QuickSharedApproveComponent implements OnInit {
 				offerId,
 				approverId: this.approver._id,
 			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				this.showPublicAction = false;
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.showPublicAction = false;
+				},
+				_ => {
+					this.isActionButtonDisabled = false;
+				},
+			);
 	}
 
 	openProfileActionModal(action: boolean): Observable<void> {
@@ -238,22 +254,18 @@ export class QuickSharedApproveComponent implements OnInit {
 				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
 				.subscribe(data => {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					// to make signature not required till the final approver
-					const offerApprovers = this.offer.approvers;
-					if (this.offer.approvers[offerApprovers.length - 1].approved === CHECKLIST_STATUS_CODE.PENDING) {
-						modal.componentInstance.isSignatureRequired = data.signature;
-					}
+					modal.componentInstance.isSignatureRequired = data.signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(
 						result => {
-							this.isAcceptButtondisabled = true;
+							this.isActionButtonDisabled = true;
 							if (result) {
 								this.acceptOffer(offerActionData.offerId, result);
 							}
 						},
 						() => {
-							this.isAcceptButtondisabled = false;
+							this.isActionButtonDisabled = false;
 						},
 					);
 				});
@@ -263,9 +275,12 @@ export class QuickSharedApproveComponent implements OnInit {
 			modalReference.componentInstance.enableNotifyCandidate = false;
 			modalReference.result.then(
 				data => {
+					this.isActionButtonDisabled = true;
 					this.rejectOffer(offerActionData.offerId, data.comment);
 				},
-				() => {},
+				() => {
+					this.isActionButtonDisabled = false;
+				},
 			);
 		}
 	}
@@ -350,7 +365,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.setupPageData(this.actionToken);
 				},
 				_ => {
-					this.isAcceptButtondisabled = false;
+					this.isActionButtonDisabled = false;
 				},
 			);
 	}
@@ -397,9 +412,12 @@ export class QuickSharedApproveComponent implements OnInit {
 		modalReference.componentInstance.config = this.modalConfigInput;
 		modalReference.result.then(
 			data => {
+				this.isActionButtonDisabled = true;
 				this.rejectOfferForJobSeeker(data?.comment);
 			},
-			() => {},
+			() => {
+				this.isActionButtonDisabled = false;
+			},
 		);
 	}
 
@@ -422,13 +440,13 @@ export class QuickSharedApproveComponent implements OnInit {
 
 				modal.result.then(
 					result => {
-						this.isAcceptButtondisabled = true;
+						this.isActionButtonDisabled = true;
 						if (result) {
 							this.acceptOfferForJobSeeker(result);
 						}
 					},
 					() => {
-						this.isAcceptButtondisabled = false;
+						this.isActionButtonDisabled = false;
 					},
 				);
 			});

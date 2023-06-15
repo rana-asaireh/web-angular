@@ -41,7 +41,6 @@ export class OfferLettersListComponent implements OnInit {
 	canEdit = false;
 	canDelete = false;
 	form: FormGroup = new FormGroup({});
-
 	constructor(
 		private offerLetterService: OfferLetterService,
 		private currentUserService: CurrentUserService,
@@ -117,7 +116,7 @@ export class OfferLettersListComponent implements OnInit {
 			);
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
-				'settings.offer_settings.delete_form_modal_text',
+				'settings.offer_settings.delete_form_modal_text_confirm',
 				{
 					form: name,
 				},

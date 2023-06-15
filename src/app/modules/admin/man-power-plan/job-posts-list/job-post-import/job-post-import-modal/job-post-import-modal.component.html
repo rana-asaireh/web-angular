@@ -17,7 +17,13 @@
 		</div>
 	</form>
 	<div class="d-flex justify-content-center">
-		<ngb-progressbar *ngIf="loading" type="success" [value]="progress * 100" class="job-bulk-loader">
+		<ngb-progressbar
+			*ngIf="loading"
+			type="success"
+			[value]="progress * 100"
+			[ngClass]="[document.dir === 'ltr' ? 'ltr' : 'rtl']"
+			class="job-bulk-loader"
+		>
 		</ngb-progressbar>
 	</div>
 	<div class="bg-danger rounded text-white p-2 overflow-auto error-log" *ngIf="errorsList?.length">

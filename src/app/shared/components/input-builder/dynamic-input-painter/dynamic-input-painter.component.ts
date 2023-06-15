@@ -36,7 +36,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
 	@Input() translationsPrefix = '';
-	@Input() showComment = true;
+	@Input() showComment!: boolean;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
@@ -47,6 +47,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	@Output() fileRemoved: EventEmitter<any> = new EventEmitter();
 	@Output() uploadFailed: EventEmitter<void> = new EventEmitter();
 	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
@@ -348,6 +349,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					validation: {
 						...this.inputData?.validations,
+						...(this.inputData?.validations?.minAge && { max: generateDateObject(new Date()) }),
 						required: this.inputData?.validations?.exists,
 					},
 				});

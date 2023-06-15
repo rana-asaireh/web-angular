@@ -1,8 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 
 @Component({
@@ -18,7 +21,12 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
 
-	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
+	constructor(
+		public activeModal: NgbActiveModal,
+		private dynamicDocumentService: DynamicDocumentService,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadDocumentContent();
@@ -54,6 +62,19 @@ export class DynamicDocumentModalComponent implements OnInit {
 		});
 	}
 
+	validateRequiredInputs(): boolean {
+		let inputsHasValue = true;
+		document
+			.querySelector('#dynamic-document form')
+			?.querySelectorAll('[required]')
+			.forEach((data: any) => {
+				if (data.validity.valueMissing) {
+					inputsHasValue = false;
+				}
+			});
+		return inputsHasValue;
+	}
+
 	saveDocument(submit = false): void {
 		const form = document.querySelector('#dynamic-document form') as HTMLFormElement;
 		const value = {};
@@ -66,6 +87,13 @@ export class DynamicDocumentModalComponent implements OnInit {
 		}
 
 		if (submit) {
+			if (!this.validateRequiredInputs()) {
+				this.toastService.show(this.translationService.instant('talent_acquisition.fill_required_fields'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
 			result.document_content = this.dynamicDocumentService.fillInputsWithValues(
 				document.getElementById('dynamic-document')?.outerHTML || '',
 				[value],

@@ -102,9 +102,12 @@
 									class="cursor-pointer btn-link"
 									*ngIf="!role.fixed"
 									[routerLink]="'/admin/roles/view/' + role._id"
-									>{{ role.name }}</span
+									>{{ role.translations?.[currentLang]?.name || role.name }}</span
 								>
-								<span *ngIf="role.fixed">{{ role.name }}</span>
+								<span
+									*ngIf="role.fixed"
+									>{{ role.translations?.[currentLang]?.name || role.name }}</span
+								>
 								<hyr-button
 									*ngIf="role.fixed && role.translations?.[currentLang]?.description"
 									classes="btn-link btn-sm p-0 mx-1"

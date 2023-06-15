@@ -139,6 +139,15 @@
         "rejected": "Rejected",
         "accepted": "Accepted",
         "waiting": "Waiting",
-        "pending": "Pending"
+        "pending": "Pending",
+        "proceed_anyway": "Proceed Anyway",
+        "alert": "Alert",
+        "no_items_found": "No items found",
+        "type_to_search":"Type to search",
+        "add_item":"Add item",
+        "clear_all":"Clear all",
+        "verify":"Verify",
+        "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
+        "renew":"Renew"
     }
 }

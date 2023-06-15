@@ -96,6 +96,7 @@ import { SharedOfferActionItemComponent } from './application-page/application-s
 import { SharedButtonsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-buttons/shared-buttons.component';
 import { SharedFilterActionsComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-filter-actions/shared-filter-actions.component';
 import { FolderModalComponent } from './candidate-search/folder-modal/folder-modal.component';
+import { InterviewerAvailabilityModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
 import { ProcessLogStageInfoComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/process-log-stage-info.component';
 import { InterviewProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/interview-process-log/interview-process-log.component';
 import { OfferProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/offer-process-log/offer-process-log.component';
@@ -104,6 +105,7 @@ import { ChecklistItemProcessLogComponent } from './application-page/application
 import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
 import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
 import { AssessmentHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-history-modal/assessment-history-modal.component';
+import { ChecklistItemApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { InviewsModule } from '@v2/inviews/inviews.module';
 
 const declarations = [
@@ -190,6 +192,7 @@ const declarations = [
 	ChecklistProcessLogComponent,
 	ChecklistItemProcessLogComponent,
 	ProfileApprovalProcessLogComponent,
+	ChecklistItemApproversModalComponent,
 ];
 @NgModule({
 	declarations: [
@@ -207,6 +210,7 @@ const declarations = [
 		ApplicationDocumentsModalComponent,
 		ApplicationDocumentsListComponent,
 		SharedOfferActionItemComponent,
+		InterviewerAvailabilityModalComponent,
 		AssessmentProcessLogComponent,
 		AssessmentHistoryModalComponent,
 	],

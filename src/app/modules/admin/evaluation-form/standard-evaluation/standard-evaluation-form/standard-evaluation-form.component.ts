@@ -36,6 +36,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() showTitle = false;
+	@Input() showComment!: boolean;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
 	@Input() evaluationFormName = '';
@@ -50,6 +51,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		label: '',
 		config: {
 			rows: 7,
+			autoResize: true,
+			maxRows: 15,
 		},
 	});
 	recommendationOptionsInput = new Radio({
@@ -160,7 +163,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 
 	ngAfterViewInit(): void {
 		if (this.formValue) {
-			this.form.patchValue(this.formValue);
+			this.form.patchValue(this.formValue, { emitEvent: true });
 			this.setRecommendationOptionsValue(this.formValue);
 			this.ref.detectChanges();
 		}

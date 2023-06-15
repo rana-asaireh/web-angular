@@ -113,7 +113,9 @@
         "users.org_structures_title": "Organization Structures",
         "users.delete_user_label": "delete user",
         "users.delete_user_text": "are you sure you want to delete {{user}} ?",
+        "users.delete_user_text_confirm": "Are you sure you want to delete {{user}} ?",
         "users.restore_user_text": "are you sure you want to restore {{user}} ?",
+        "users.restore_user_text_confirm": "Are you sure you want to restore {{user}} ?",
         "users.deleted_user_success_header": "Success",
         "users.deleted_user_success_body": "{{user}} was deleted successfully",
         "users.restored_user_success_body": "{{user}} was restored successfully",
@@ -123,9 +125,11 @@
         "users.user_details.edit": "user details",
         "roles.super_admin": "super admin",
         "roles.restore_text": "are you sure you want to restore {{role}} ?",
+        "roles.restore_text_confirm": "Are you sure you want to restore {{role}} ?",
         "roles.restored_success_body": "{{role}} was restored successfully",
         "roles.create_label": "Create Roles",
         "roles.delete_text": "are you sure you want to delete {{role}} ?",
+        "roles.delete_text_confirm": "Are you sure you want to delete {{role}} ?",
         "roles.deleted_success_body": "{{role}} was deleted successfully",
         "roles.role_name": "Role Name",
         "roles.created_success_message": "Role created successfully",
@@ -180,7 +184,7 @@
         "country": "Country",
         "study_major": "Study Majors",
         "experience_level": "Experience Level",
-        "from_value_should_be_less_than_to_value": "From value should be less than To value",
+        "from_value_must_be_less_than_to_value": "({{from_value}}) must be less than ({{to_value}})",
         "min_should_be_less_than_max": "Min should be less than Max",
         "draged_tip": "Make Order Using Click Hold And Move",
         "gender": "Gender",
@@ -726,7 +730,9 @@
         "contractPeriod":"Contract period",
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
-        "contractPeriod_delete":"Contract period - Delete"
+        "contractPeriod_delete":"Contract period - Delete",
+        "Officer" : "Officer"
+
     },
     "evaluation_form": {
         "skip" : "Skip",
@@ -879,6 +885,7 @@
         "survey_theme_created_successfully": "Survey theme created successfully",
         "active": "Active",
         "delete_form_modal_text":"Are you sure you want to delete {{form}}?",
+        "delete_form_modal_text_confirm":"Are you sure you want to delete {{form}}?",
         "delete_form_success":"{{form}} was deleted successfully",
         "survey_layout_restored_successfully": "Survey layout restored successfully",
         "survey_layout_deleted_successfully": "Survey layout deleted successfully",
@@ -961,6 +968,8 @@
         "offer_type.text": "Text",
         "offer_type.document": "Word Document",
         "salary_range": "Salary Range",
+        "salary_range_from": "Salary Range from",
+        "salary_range_to": "Salary Range to",
         "create_new_offer_letter": "Create New Offer Letter",
         "update_offer_letter": "Update Offer Letter",
         "name_offer_letter": "Name of Offer Letter",
@@ -1101,8 +1110,8 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "edit_salary_range": "Edit Salary Range",
-        "generate_in_job_currency":"Generate in job currency"
-
+        "generate_in_job_currency":"Generate in job currency",
+        "approvers": "Approvers"
     },
     "email_templates": {
         "checklist_item": "Checklist Item",
@@ -1172,6 +1181,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "document_file_upload" : "Document file upload",
         "officer" : "Officer",
         "optional": "Optional",
         "initial_candidate_signature" : "Initial Candidate Signiture",
@@ -1219,6 +1229,8 @@
         "required_field": "Required field",
         "two_way_upload": "Two way upload",
         "recruiter": "Recruiter",
+        "hiring_manager":"Hiring Manager",
+        "multi_levels_approvers":"Multi Levels Approvers",
         "agency": "Agency",
         "candidate": "Candidate",
         "in_charge": "In charge",
@@ -1250,6 +1262,11 @@
         "on_site_candidate_signature": "on-site candidate signature",
         "allowed_joining_days": "Allowed Joining Dates",
         "is_hospital": "Is Hospital",
+        "offer_letters": "Offer Letters",
+        "skip_candidate_action": "Skip candidate action",
+        "salary_scale_approvers": "Salary scale approvers",
+        "all_approvers_signature_required": "All approvers signature required",
+        "salary_to_be_offered": "Salary to be Offered",
         "templates": {
             "header": "Stage Templates",
             "create": "Create new template",
@@ -1264,7 +1281,11 @@
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English"
-        }
+        },
+        "static_approvers":"Static Approvers",
+         "number_of_approvers":"Number Of Approvers",
+         "approver": "Approver",
+         "hiring manager":"Hiring Manager"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
@@ -1650,6 +1671,7 @@
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
     "restore_value_success": "{{value}} was restored successfully",
     "delete_value_modal_text": "are you sure you want to delete {{value}}?",
+    "delete_value_modal_text_confirm": "Are you sure you want to delete {{value}}?",
     "delete_value_success": "{{value}} was deleted successfully",
     "agency_candidates" : "Agency Candidates",
     "delete": "Delete",

@@ -54,6 +54,7 @@ export class InputBuilderService {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
 				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
+				...(isNotNullable(formValues.dropdownValues) && { withDeleted: true }),
 				...(isNotNullable(formValues.can_accept_custom_values) && {
 					isTagMenu: true,
 					customTagHint: 'others.press_enter_to_add',

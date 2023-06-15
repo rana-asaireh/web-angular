@@ -18,12 +18,14 @@ import { StageActionCategoryFormComponent } from './stage-action-category-form/s
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
-import { isNotNullable } from '@shared/utilities/object';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
+import { OfferLetter } from '@shared/models/hiring-offer.model';
+import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -128,6 +130,48 @@ export class StageFormComponent implements OnInit {
 			days: true,
 		},
 	};
+	offerLetters: DynamicInput = {
+		key: 'offer_letters',
+		label: 'settings.stages_builder.offer_letters',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			multiple: true,
+		},
+	};
+	salaryScaleApprovers: DynamicInput = {
+		key: 'salary_scale_approvers',
+		label: 'settings.stages_builder.salary_scale_approvers',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	skipCandidateAction: DynamicInput = {
+		key: 'skip_candidate_action',
+		label: 'settings.stages_builder.skip_candidate_action',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	allApproversSignaturesRequired: DynamicInput = {
+		key: 'all_approvers_signature_required',
+		label: 'settings.stages_builder.all_approvers_signature_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	salaryToBeOffered: DynamicInput = {
+		key: 'salary_to_be_offered',
+		label: 'settings.stages_builder.salary_to_be_offered',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	offerLettersInputKeyRef = Math.random();
 
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
@@ -157,6 +201,7 @@ export class StageFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
+		private offerLetterService: OfferLetterService,
 	) {}
 
 	ngOnInit(): void {
@@ -204,9 +249,27 @@ export class StageFormComponent implements OnInit {
 			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
 		});
+		if (this.selectedAction?.name === this.ACTIONS.OFFER_CYCLE) {
+			this.loadofferLetters();
+		}
 		this.ref.detectChanges();
+		this.offerLetters.config = {
+			...this.offerLetters.config,
+			currentOption: stageDetails.offer_letters?.map((offerLetter: OfferLetter) => {
+				return {
+					id: offerLetter._id,
+					key: offerLetter._id,
+					value: offerLetter.name,
+				};
+			}),
+		};
 		this.form?.patchValue({
 			allowed_joining_days: stageDetails.allowed_joining_days,
+			offer_letters: stageDetails.offer_letters?.map((offerLetter: OfferLetter) => offerLetter._id),
+			salary_scale_approvers: stageDetails.salary_scale_approvers,
+			skip_candidate_action: stageDetails.skip_candidate_action,
+			all_approvers_signature_required: stageDetails.all_approvers_signature_required,
+			salary_to_be_offered: stageDetails.salary_to_be_offered,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -216,6 +279,18 @@ export class StageFormComponent implements OnInit {
 		} else if (this.stageDetails?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS) {
 			this.form?.get('skippable')?.patchValue(true);
 			this.form?.get('skippable')?.disable();
+		}
+		if (this.stageDetails?.skip_candidate_action) {
+			this.form?.get(this.initialCandidateSigniture.key)?.disable();
+			this.form?.get(this.candidateSignatureRequired.key)?.disable();
+		} else if (this.stageDetails?.initial_candidate_signature || this.stageDetails?.candidate_signature_required) {
+			this.form?.get(this.skipCandidateAction.key)?.disable();
+		}
+
+		if (this.stageDetails?.all_approvers_signature_required) {
+			this.form?.get(this.finalApproverSignatureRequired.key)?.disable();
+		} else if (this.stageDetails?.final_approver_signature_required) {
+			this.form?.get(this.allApproversSignaturesRequired.key)?.disable();
 		}
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
@@ -304,7 +379,9 @@ export class StageFormComponent implements OnInit {
 							required_field: item.required_field,
 							input_definition: item.input_definition,
 							incharge_officers: item.incharge_officers,
-							officer_approvers: item.officer_approvers,
+							officer_approvers: item.current_approver?.officer_approvers,
+							document_upload: item.document_upload,
+							is_multi_levels_approvers: item.is_multi_levels_approvers,
 						};
 					}),
 				};
@@ -316,27 +393,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: {
-					name: this.form.value.name.trim(),
-					translations: {
-						EN: { name: this.form.value.name.trim() },
-						AR: { name: this.form.value.translationName.trim() },
-					},
-					skippable: !!this.form.value.skippable,
-					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
-					final_stage: false,
-					joining_date_required: !!this.form.value.joining_date_required,
-					with_routing_doc: !!this.form.value.with_routing_doc,
-					candidate_signature_required: !!this.form.value.candidate_signature_required,
-					initial_candidate_signature: !!this.form.value.initial_candidate_signature,
-					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
-					action: this.form.value.action || undefined,
-					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
-					order: 3,
-					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
-					allowed_joining_days: this.form.value.allowed_joining_days || [],
-					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
-				},
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value, this.templateId),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -362,27 +419,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: {
-					name: this.form.value.name.trim(),
-					translations: {
-						EN: { name: this.form.value.name.trim() },
-						AR: { name: this.form.value.translationName.trim() },
-					},
-					skippable: !!this.form.value.skippable,
-					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
-					final_stage: false,
-					with_routing_doc: !!this.form.value.with_routing_doc,
-					joining_date_required: !!this.form.value.joining_date_required,
-					candidate_signature_required: !!this.form.value.candidate_signature_required,
-					initial_candidate_signature: !!this.form.value.initial_candidate_signature,
-					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
-					action: this.form.value.action,
-					order: this.stageDetails?.order || 3,
-					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
-					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
-					allowed_joining_days: this.form.value.allowed_joining_days || [],
-					...(isNotNullable(this.templateId) && { stage_template: this.templateId }),
-				},
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
@@ -398,12 +435,43 @@ export class StageFormComponent implements OnInit {
 	}
 
 	associatedActionDropdownChanged(event: any): void {
+		if (this.selectedAction && this.selectedAction.name === this.ACTIONS.OFFER_CYCLE) {
+			this.form?.patchValue({
+				joining_date_required: null,
+				allowed_joining_days: null,
+				with_routing_doc: null,
+				candidate_signature_required: null,
+				final_approver_signature_required: null,
+				on_site_candidate_signature: null,
+				initial_candidate_signature: null,
+				[this.skipCandidateAction.key]: null,
+				[this.salaryScaleApprovers.key]: null,
+				[this.allApproversSignaturesRequired.key]: null,
+				[this.salaryToBeOffered.key]: null,
+			});
+
+			this.form?.get(this.skipCandidateAction.key)?.enable();
+			this.form?.get(this.salaryScaleApprovers.key)?.enable();
+			this.form?.get(this.allApproversSignaturesRequired.key)?.enable();
+			this.form?.get(this.salaryToBeOffered.key)?.enable();
+			this.form?.get(this.candidateSignatureRequired.key)?.enable();
+			this.form?.get(this.finalApproverSignatureRequired.key)?.enable();
+			this.form?.get(this.initialCandidateSigniture.key)?.enable();
+			this.form?.get(this.onSiteCandidateSignature.key)?.enable();
+		}
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
-		if (this.selectedAction?.name === STAGE_ACTIONS.INVIEWS) {
-			this.form?.get('skippable')?.patchValue(true);
-			this.form?.get('skippable')?.disable();
+
+		if (this.selectedAction?.name !== this.ACTIONS.OFFER_CYCLE) {
+			if (this.selectedAction?.name === STAGE_ACTIONS.INVIEWS) {
+				this.form?.get('skippable')?.patchValue(true);
+				this.form?.get('skippable')?.disable();
+			} else {
+				this.form?.get('skippable')?.enable();
+			}
+			this.form?.removeControl(this.offerLetters.key);
+			this.form?.removeControl(this.salaryScaleApprovers.key);
 		} else {
-			this.form?.get('skippable')?.enable();
+			this.loadofferLetters();
 		}
 	}
 
@@ -640,5 +708,54 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;
+	}
+
+	offerLettersSearch($event?: SearchEvent): void {
+		this.loadofferLetters($event?.data?.term);
+	}
+
+	loadofferLetters(term?: string): void {
+		this.offerLetterService
+			.getAll({ name: term || '', status: FilterStatusOptions.ACTIVE })
+			.subscribe(offerLettersList => {
+				this.offerLetters.options = offerLettersList.docs.map((offerLetter: OfferLetter) => {
+					return {
+						_id: offerLetter._id,
+						option: offerLetter.name,
+					};
+				});
+				this.offerLettersInputKeyRef = Math.random();
+			});
+	}
+
+	toggleSkipCandidateAction(): void {
+		if (
+			!!this.form?.value[this.candidateSignatureRequired.key] ||
+			!!this.form?.value[this.initialCandidateSigniture.key]
+		) {
+			this.form?.get(this.skipCandidateAction.key)?.disable();
+		} else {
+			this.form?.get(this.skipCandidateAction.key)?.enable();
+		}
+	}
+
+	/**
+	 * This function checks the source input value and disabled the targeted inputs based on it
+	 * if the source input value is true the target input is disabled
+	 * if the target input value is false the target input is enabled
+	 *
+	 * @param sourceInputKey Source input key (the key of the changed input)
+	 * @param targetInputKey Target input key (the key of the targeted input to enable/disable)
+	 */
+	stageFlagValueChanged(sourceInputKey: string, ...targetInputKey: string[]): void {
+		if (!!this.form?.value[sourceInputKey]) {
+			targetInputKey.forEach((key: string) => {
+				this.form?.get(key)?.disable();
+			});
+		} else {
+			targetInputKey.forEach((key: string) => {
+				this.form?.get(key)?.enable();
+			});
+		}
 	}
 }

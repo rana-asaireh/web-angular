@@ -9,7 +9,9 @@
 		<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
 		<a routerLink="/auth/forget-password" id="forget-password" class="d-flex flex-column">
 			<span>{{ 'login.forget_password' | translate }}</span>
-			<span>{{ 'login.reset_multi_factor_code' | translate }}</span>
+			<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email">{{
+				'login.reset_multi_factor_code' | translate
+			}}</span>
 		</a>
 	</div>
 	<span class="text-danger fs-12" *ngIf="errorMsg && !isPasswordExpired">{{

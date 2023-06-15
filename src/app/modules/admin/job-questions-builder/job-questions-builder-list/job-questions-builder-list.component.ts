@@ -45,7 +45,10 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { query: queryParams?.query || '', filter: this.selectedFilter };
+			this.searchQuery = {
+				query: queryParams?.query ? queryParams?.query : '',
+				filter: this.selectedFilter,
+			};
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobQuestionGroupsList(this.paginationService.pagination.page);
@@ -83,7 +86,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	deleteModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
-			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+			!form.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',
 			{
 				value: form.name,
 			},

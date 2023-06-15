@@ -15,6 +15,7 @@
 			[interviewSlot]="interviewSlot"
 			[interviews]="interviews"
 			[documents]="documents"
+			[currentStageName]="currentStageName"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
@@ -59,6 +60,7 @@
 			type="button"
 			classes="btn-outline-danger px-3 mr-2"
 			label="others.reject"
+			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, false)"
 		>
 		</hyr-button>
@@ -66,7 +68,7 @@
 			type="button"
 			classes="btn-outline-success px-3"
 			label="others.accept"
-			[disabled]="isAcceptButtondisabled"
+			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, true)"
 		>
 		</hyr-button>

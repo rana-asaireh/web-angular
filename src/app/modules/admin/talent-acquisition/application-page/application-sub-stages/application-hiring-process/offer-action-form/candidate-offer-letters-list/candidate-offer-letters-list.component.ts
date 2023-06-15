@@ -1,7 +1,7 @@
 import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Approver, HireOfferModel, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { Stage } from '@shared/models/stages.model';
 import { apiPaths } from '@shared/api-paths';
@@ -11,9 +11,11 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
-import { SHARED_ITEM_STATUS } from '@shared/constants/general';
+import { SHARED_ITEM_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { ApplicationDetailService } from '../../../../application-detail.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -38,12 +40,20 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	selectedOfferId = '';
 	websiteSettings!: WebsiteSettings;
 	withRoutingDoc = false;
+	OFFER_TYPE = {
+		OFFER_LETTER: 'offer_file',
+		ROUTING_DOC: 'routing_doc_file',
+	};
+	stageName!: string;
 
 	constructor(
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private applicationDetailService: ApplicationDetailService,
+		private toastService: ToastService,
+		private translationService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -51,6 +61,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
+		this.stageName =
+			this.currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()].name ||
+			this.currentStageClone?.name ||
+			'';
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
 	}
@@ -70,10 +84,21 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		});
 	}
 
-	previewOffer(): void {
-		if (this.activeOffer.offer_file) {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)));
-		}
+	previewOffer(offerType: string): void {
+		this.applicationDetailService
+			.getApplicationOffersHistory(this.applicationId, this.currentStageId, true)
+			.subscribe((data: HireOfferModel[]) => {
+				if (data?.[0]?.[offerType]) {
+					downloadFile(
+						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data?.[0]?.[offerType])),
+					);
+				} else {
+					this.toastService.show(this.translationService.instant('talent_acquisition.no_' + offerType), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				}
+			});
 	}
 
 	isOfferWithRoutingDoc(): void {
@@ -82,15 +107,6 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		});
 
 		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
-	}
-
-	// TODO:: hide when routing doc disabled
-	previewRoutingDoc(): void {
-		if (this.activeOffer.routing_doc_file) {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.routing_doc_file)),
-			);
-		}
 	}
 
 	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
@@ -137,7 +153,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	canShareOfferToApprovers(): boolean {
 		return (
-			(this.activeOffer.approvers_first && !this.activeOffer.shared_with_approvers) ||
+			((this.activeOffer.approvers_first || this.currentStageClone?.skip_candidate_action) &&
+				!this.activeOffer.shared_with_approvers) ||
 			(!this.activeOffer.approvers_first &&
 				this.activeOffer.approved_by_jobseeker.approved === 1 &&
 				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
@@ -146,6 +163,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	canShareOfferToCandidate(): boolean {
+		if (this.currentStageClone?.skip_candidate_action) {
+			return false;
+		}
 		return (
 			(!this.activeOffer.approvers_first &&
 				this.activeOffer.approved_by_jobseeker.approved === SHARED_ITEM_STATUS.WAITING &&

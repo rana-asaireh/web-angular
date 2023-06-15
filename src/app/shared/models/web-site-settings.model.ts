@@ -9,7 +9,7 @@ export interface WebsiteSettings {
 	_id: string;
 	company_name: string;
 	company_website: string;
-	company_domain: string;
+	company_domain: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -79,6 +79,7 @@ export interface WebsiteSettings {
 	number_of_vacancies: number;
 	edit_job_on_publish: boolean;
 	notify_candidate_once_moved: boolean;
+	hide_comment_section_in_evaluation_form: boolean;
 	enable_contract_type: boolean;
 	show_unconfirmed_candidates: boolean;
 	comment_on_request_job: boolean;
@@ -101,6 +102,10 @@ export interface WebsiteSettings {
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
 	hiring_manager_suggesting_job: boolean;
+	enable_multi_factor_authentication_through_email: boolean;
+	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
+	enable_expired_system: boolean;
+	system_remaining_days: number;
 	inviews_settings: ActiveService;
 }
 

@@ -1,5 +1,5 @@
 <div
-	class="position-relative file-upload-component"
+	class="position-relative file-upload-component break-word"
 	[id]="input.key"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
 	(mouseenter)="showDeleteIcon = true"
@@ -33,7 +33,7 @@
 			<div class="dropzoneTemplate" id="dropzoneTemplate">
 				<!--Single file uploader container-->
 				<div
-					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border"
+					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border p-2"
 					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
 					[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 					[ngStyle]="{ background: input.config?.bg }"

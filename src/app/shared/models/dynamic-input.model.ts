@@ -43,6 +43,7 @@ export interface DynamicInput {
 export interface DynamicInputConfigs {
 	hideTopLabel?: boolean;
 	classes?: string;
+	addTag?: boolean;
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
@@ -72,6 +73,7 @@ export interface DynamicInputConfigs {
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
 	can_accept_custom_values?: boolean;
+	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
@@ -85,7 +87,9 @@ export interface DynamicInputConfigs {
 	disableAddTag?: boolean;
 	relatedRangeFilterKey?: string;
 	publicActionId?: string;
-	translationObject?: { [key: string]: string };
+	disableResize?: boolean;
+	autoResize?: boolean;
+	maxRows?: number;
 }
 
 export interface Validations {

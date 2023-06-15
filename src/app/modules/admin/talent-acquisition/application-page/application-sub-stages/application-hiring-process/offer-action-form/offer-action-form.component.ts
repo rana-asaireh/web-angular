@@ -128,13 +128,19 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 										return firstApprover.order - secondApprover.order;
 									},
 								);
+								const currentStageClone = this.jobPost.stages_clone?.find(
+									(stage: Stage) => stage._id === this.activeOffer.stage,
+								);
 								if (
 									this.activeOffer.approved_by_approvers === 1 ||
 									!this.activeOffer.approvers.length
 								) {
 									this.isOfferApprovedByApprovers = true;
 								}
-								if (this.activeOffer.approved_by_jobseeker.approved === 1) {
+								if (
+									this.activeOffer.approved_by_jobseeker.approved === 1 ||
+									currentStageClone?.skip_candidate_action
+								) {
 									this.isOfferApprovedByJobseeker = true;
 								}
 								if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {

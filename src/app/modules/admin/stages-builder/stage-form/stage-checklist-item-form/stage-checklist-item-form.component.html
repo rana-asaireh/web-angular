@@ -77,6 +77,11 @@
 						(checkboxUpdated)="inChargeCheckBoxUpdated()"
 					></hyr-form-input>
 					<hyr-form-input
+						[input]="uploadFromHiringManager"
+						[form]="form"
+						(checkboxUpdated)="inChargeCheckBoxUpdated()"
+					></hyr-form-input>
+					<hyr-form-input
 						[input]="uploadFromAgency"
 						[form]="form"
 						(checkboxUpdated)="inChargeCheckBoxUpdated()"
@@ -142,6 +147,22 @@
 				"
 				(checkboxUpdated)="availableForJobSeekerUpdated()"
 			></hyr-form-input>
+			<hyr-dynamic-input-painter
+				*ngIf="form.value.document && !form.value.two_way_upload"
+				[inputData]="documentFileCheckbox"
+				[formGroup]="form"
+				(checkboxUpdated)="documentFileCheckboxUpdated($event)"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				*ngIf="form.value.document && !form.value.two_way_upload && form.value.document_upload_checked"
+				[inputData]="documentFileUpload"
+				[formGroup]="form"
+				(uploadStarted)="isUploading = true"
+				(uploadFailed)="isUploading = false"
+				(uploadEnded)="isUploading = false"
+				(fileRemoved)="isUploading = false"
+				class="col-auto pt-1"
+			></hyr-dynamic-input-painter>
 		</div>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
@@ -178,36 +199,72 @@
 				>*</span
 			>
 		</label>
-		<div class="d-flex justify-content-between">
-			<hyr-form-input
-				[input]="recruiterCanConfirm"
-				[form]="form"
-				(checkboxUpdated)="canConfirmCheckboxUpdated()"
-			></hyr-form-input>
-			<hyr-form-input
-				[input]="agencyCanConfirm"
-				[form]="form"
-				(checkboxUpdated)="canConfirmCheckboxUpdated()"
-			></hyr-form-input>
-			<hyr-form-input
-				[input]="candidateCanConfirm"
-				[form]="form"
-				(checkboxUpdated)="canConfirmCheckboxUpdated()"
-				[ngbTooltip]="'settings.stages_builder.candidate_approve_tooltip' | translate"
-			></hyr-form-input>
-			<div class="d-flex">
+		<div class="d-flex align-items-center">
+			<span> {{ 'settings.stages_builder.static_approvers' | translate }} </span>
+			<div class="mx-3">
+				<hyr-dynamic-input-painter
+					class="col-auto px-0"
+					[inputData]="isMultiLevelApprovers"
+					[formGroup]="form"
+					(checkboxUpdated)="multiLevelApproversUpdated()"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+
+		<div>
+			<div class="col-md-6 col-lg-3 my-4" *ngIf="form.value.is_multi_levels_approvers">
 				<hyr-form-input
-					[input]="officerCanConfirm"
+					[input]="approversLevelsCounter"
+					(decrement)="removeLastLevel()"
+					(increment)="addLevel()"
 					[form]="form"
-					(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					classes="bg-white"
 				></hyr-form-input>
-				<hyr-form-input
-					class="officer-list"
-					[input]="officerApprovers"
-					[form]="form"
-					(dropdownChanged)="officersListUpdated()"
-					(dropDownSearch)="loadOfficers($event.data.term)"
-				></hyr-form-input>
+			</div>
+
+			<div class="col-md-6 col-lg-12">
+				<div *ngFor="let level of levels?.controls; let index = index; let last = last">
+					<div *ngIf="form.value.is_multi_levels_approvers">
+						{{ 'settings.stages_builder.approver' | translate }} {{ index + 1 }}
+					</div>
+					<div class="d-flex justify-content-between mb-2" [ngClass]="{ 'border-bottom ': !last }">
+						<hyr-form-input
+							[input]="recruiterCanConfirm"
+							[form]="levelGroup(index)"
+							(checkboxUpdated)="canConfirmCheckboxUpdated()"
+						></hyr-form-input>
+						<hyr-form-input
+							[input]="hiringManagerCanConfirm"
+							[form]="levelGroup(index)"
+							(checkboxUpdated)="canConfirmCheckboxUpdated()"
+						></hyr-form-input>
+						<hyr-form-input
+							[input]="agencyCanConfirm"
+							[form]="levelGroup(index)"
+							(checkboxUpdated)="canConfirmCheckboxUpdated()"
+						></hyr-form-input>
+						<hyr-form-input
+							[input]="candidateCanConfirm"
+							[form]="levelGroup(index)"
+							(checkboxUpdated)="canConfirmCheckboxUpdated()"
+						></hyr-form-input>
+						<div class="d-flex">
+							<hyr-form-input
+								[input]="officerCanConfirm"
+								[form]="levelGroup(index)"
+								(checkboxUpdated)="canConfirmCheckboxUpdated()"
+							></hyr-form-input>
+							<hyr-form-input
+								class="officer-list"
+								[input]="officerApprovers"
+								[form]="levelGroup(index)"
+								(dropdownChanged)="officersListUpdated()"
+								(dropDownSearch)="loadOfficers($event.data.term)"
+								*ngIf="form.value.levels[index].officerCanConfirm"
+							></hyr-form-input>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 		<div class="error-messages text-danger fs-11">
@@ -232,6 +289,7 @@
 					? 'settings.stages_builder.edit_check_list_item'
 					: 'settings.stages_builder.add_new_check_list_item'
 			"
+			[disabled]="isUploading"
 		>
 		</hyr-button>
 	</div>

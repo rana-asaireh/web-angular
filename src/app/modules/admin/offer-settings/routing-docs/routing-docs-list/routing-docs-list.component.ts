@@ -100,7 +100,7 @@ export class RoutingDocsListComponent implements OnInit {
 			);
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
-				'settings.offer_settings.delete_form_modal_text',
+				'settings.offer_settings.delete_form_modal_text_confirm',
 				{
 					form: name,
 				},

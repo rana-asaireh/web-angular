@@ -9,7 +9,11 @@
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
-			*ngIf="activeStage?._id && !activeStage?.final_stage && canBulkFeedback"
+			*ngIf="
+				activeStage?._id &&
+				canBulkFeedback &&
+				(!activeStage?.final_stage || websiteSettings.allow_move_to_previous_stage)
+			"
 			icon="app_registration"
 			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
@@ -23,7 +27,7 @@
 			(clicked)="showModal(uploadCvModal, 'xl')"
 		></hyr-button>
 		<hyr-button
-			*ngIf="canViewUploadedByAgency()"
+			*ngIf="canViewUploadedByAgency"
 			icon="app_registration"
 			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.uploaded_by_agency"

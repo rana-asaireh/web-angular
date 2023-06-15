@@ -58,6 +58,7 @@ export const CHECKLIST_STATUS_CODE = {
 	ACCEPTED: 1,
 	REJECTED: 0,
 	CONFIRMED: 4,
+	WAITING: 3,
 };
 export const STAGE_ORDER = {
 	APPLIED: 1,

@@ -71,7 +71,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			.getAll({
 				page: this.paginationService.pagination.page,
 				status: this.searchQuery.status,
-				name: encodeURIComponent(this.searchQuery.name) || '',
+				name: this.searchQuery.name || '',
 			})
 			.subscribe(
 				(forms: EvaluationForms) => {
@@ -111,7 +111,7 @@ export class EvaluationFormsListComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.body = this.translateService.instant(
-			!form.deleted ? 'settings.delete_value_modal_text' : 'settings.restore_value_modal_text',
+			!form.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',
 
 			{
 				value: name,
