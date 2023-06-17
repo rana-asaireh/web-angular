@@ -1112,7 +1112,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	constructor(
 		private modalService: NgbModal,
 		private inputsGenerator: InputsGeneratorService,
-		// private modalService: NgbModal,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
 		public jobPostSubmitService: JobPostSubmitService,
@@ -1237,7 +1236,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 			if (this.websiteSettings?.inviews_settings?.enabled) {
 				this.loadInviewsJobs();
-				this.checkInviewsSubsicription();
+				this.checkInviewsSubscription();
 			}
 		});
 	}
@@ -1254,13 +1253,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	checkInviewsSubsicription(): void {
+	checkInviewsSubscription(): void {
 		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
 			this.canCreateInviewsJobs = !!(
 				!data.suspend &&
 				data.end_date &&
 				data.end_date >= new Date() &&
-				data.no_of_credits > data.used_credits
+				(data.no_of_credits > data.used_credits || data.no_of_credits === 0)
 			);
 		});
 	}

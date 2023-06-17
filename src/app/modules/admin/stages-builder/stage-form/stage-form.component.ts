@@ -472,6 +472,7 @@ export class StageFormComponent implements OnInit {
 			this.form?.removeControl(this.salaryScaleApprovers.key);
 		} else {
 			this.loadofferLetters();
+			this.form?.get('skippable')?.enable();
 		}
 	}
 

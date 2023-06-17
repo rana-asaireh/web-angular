@@ -6,12 +6,16 @@ import { InviewsActionFormComponent } from './inviews-action-form/inviews-action
 import { InviewsJobsModalComponent } from './inviews-jobs-modal/inviews-jobs-modal.component';
 import { InviewsSliderViewerComponent } from './inviews-slider-viewer/inviews-slider-viewer.component';
 import { InviewsSliderCardComponent } from './inviews-slider-card/inviews-slider-card.component';
+import { InviewsSubscriptionHeaderComponent } from './inviews-subscription-header/inviews-subscription-header.component';
+import { InviewsPreviewReportModalComponent } from './inviews-preview-report-modal/inviews-preview-report-modal.component';
 
 const components = [
 	InviewsActionFormComponent,
 	InviewsJobsModalComponent,
 	InviewsSliderCardComponent,
 	InviewsSliderViewerComponent,
+	InviewsSubscriptionHeaderComponent,
+	InviewsPreviewReportModalComponent,
 ];
 @NgModule({
 	declarations: components,

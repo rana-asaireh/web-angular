@@ -32,9 +32,7 @@ export interface InviewsInvitation {
 export interface InviewsInterviewResult {
 	status?: string;
 	message?: string;
-	result_data?: {
-		report_link: string;
-	};
+	report_link?: string;
 }
 
 export interface InviewsStatusResponse {

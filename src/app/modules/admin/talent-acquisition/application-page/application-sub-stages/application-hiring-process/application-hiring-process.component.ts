@@ -50,7 +50,12 @@ import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InterviewerAvailabilityModalComponent } from './interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
 import { InviewsService } from '../../../../../v2/inviews/services/inviews.service';
-import { InviewsInterviewResult, InviewsInvitation, InvitationBody } from '@shared/models/inviews.model';
+import {
+	InviewsInterviewResult,
+	InviewsInvitation,
+	InviewsSubscription,
+	InvitationBody,
+} from '@shared/models/inviews.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -99,8 +104,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isOfferCycleActionVisible = false;
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
-	isInviewsStageActionVisible = false;
 	isInviewsActionVisible = false;
+	isInviewsLoading = true;
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
 	inviteBtnDisabled = false;
@@ -118,6 +123,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	cuurentLanguage = '';
 	inviewsInvitationStatus = '';
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
+	inviewsSubscription: InviewsSubscription | undefined;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -202,6 +208,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
+			this.setUpStageData();
 		});
 	}
 
@@ -211,7 +218,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isChecklistWithUploadActionVisible = false;
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
-		this.isInviewsStageActionVisible = false;
 		this.isAssessmentActionVisible = false;
 		this.isInviewsActionVisible = false;
 		const currentStage = this.application.current_stage.stage;
@@ -235,8 +241,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
-		this.isInviewsStageActionVisible = false;
-
+		this.isInviewsActionVisible = false;
 		// Reset interview form
 		this.resetInterviewToDefault();
 
@@ -293,13 +298,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.editableMode ? this.application.current_stage.stage._id : stageToViewId,
 				);
 			} else if (
-				this.checkActionVisible(STAGE_ACTIONS.INVIEWS, this.application.current_stage) ||
-				(this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INVIEWS) &&
-					this.websiteSettings?.inviews_settings?.enabled)
+				(this.checkActionVisible(STAGE_ACTIONS.INVIEWS, this.application.current_stage) ||
+					this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INVIEWS)) &&
+				this.websiteSettings?.inviews_settings?.enabled
 			) {
 				this.inviewsInvitationStatus = '';
 				this.inviewsInterviewResult = undefined;
-
+				this.loadInviewsSubscription();
 				this.loadInviewsStatus();
 			}
 		}
@@ -312,6 +317,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
 		}
+	}
+
+	loadInviewsSubscription(): void {
+		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
+			this.inviewsSubscription = data;
+		});
 	}
 
 	loadInterviews(application: Applicant, page = 1): Observable<ElasticResponse> {
@@ -354,11 +365,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	loadInviewsStatus(): void {
 		this.isInviewsActionVisible = true;
+		this.isInviewsLoading = true;
 		const inviewsInvitation = this.application.inviews_invitations.find(inviews => {
 			return inviews.stage_id === this.stageToView?._id;
 		});
 		if (inviewsInvitation) {
 			this.getInviewsStatus(inviewsInvitation);
+		} else {
+			this.isInviewsLoading = false;
 		}
 	}
 
@@ -370,7 +384,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.job_id)
 					.subscribe(result => {
 						this.inviewsInterviewResult = result;
+						this.isInviewsLoading = false;
 					});
+			} else {
+				this.isInviewsLoading = false;
 			}
 		});
 	}
@@ -417,6 +434,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 		if (currentInvitation) {
 			this.inviewsService.resendInvitation(currentInvitation?.invitation_id).subscribe(() => {
+				this.toastService.show(this.translateService.instant('talent_acquisition.re_invited_successfully'), {
+					classname: 'bg-success text-light',
+				});
 				this.refreshApplicant.emit();
 			});
 		}

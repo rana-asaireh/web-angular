@@ -187,7 +187,9 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		} else {
 			selectedStages = this.stageList;
 		}
-		this.changeInviewsStages(selectedStages);
+		if (this.InviewsEnabled) {
+			this.changeInviewsStages(selectedStages);
+		}
 
 		this.initializeForm(selectedStages.map(stage => stage._id));
 	}
