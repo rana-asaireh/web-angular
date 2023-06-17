@@ -1,0 +1,23 @@
+.bg_subscription_active {
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	background: rgb(223, 255, 216);
+	background: linear-gradient(117deg, rgba(223, 255, 216, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+.bg_subscription_expire {
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	background: rgb(255, 216, 216);
+	background: linear-gradient(117deg, rgba(255, 216, 216, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+.bg_subscription_nocredit {
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	background: rgb(255, 242, 216);
+	background: linear-gradient(117deg, rgba(255, 242, 216, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}

@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "you_need_to_renew" : "You need to renew your subscription",
         "move_back_header": "Move Back to Previous Stage",
         "move_back_body": "Are you sure you want to move candidates to {{stage}}",
         "created_inviews_jobs_successfully": "Created inviews jobs successfully",

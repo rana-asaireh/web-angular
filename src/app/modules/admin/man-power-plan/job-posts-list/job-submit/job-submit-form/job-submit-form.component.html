@@ -404,10 +404,12 @@
 				class="col-md-8"
 			></hyr-dynamic-input-painter>
 			<hyr-button
+				[ngbTooltip]="!canCreateInviewsJobs ? ('man_power_plan.you_need_to_renew' | translate) : ''"
 				[label]="'man_power_plan.create_inviews_job'"
 				(clicked)="openInviewsJobCreation('create_' + input.key)"
 				type="button"
 				classes="btn-primary ml-2 mb-1"
+				[disabled]="!canCreateInviewsJobs"
 			></hyr-button>
 		</div>
 	</div>

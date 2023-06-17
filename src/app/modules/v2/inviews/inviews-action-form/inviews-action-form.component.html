@@ -1,9 +1,10 @@
-<div class="py-4 pl-3">
+<hyr-inviews-subscription-header [subscription]="subscription"></hyr-inviews-subscription-header>
+<div *ngIf="!isInviewsLoading" class="py-4 pl-3">
 	<div class="d-flex justify-content-between">
 		<div class="d-flex">
 			<hyr-button
 				*ngIf="
-					[STATUS.INVITED, STATUS.REJECTED, STATUS.INCOMPLETE, STATUS.WITHDRAWED, undefined].includes(
+					[STATUS.INVITED, STATUS.REJECTED, STATUS.INCOMPLETE, STATUS.WITHDRAWED, ''].includes(
 						inviewsInvitationStatus
 					) && editableMode
 				"
@@ -17,16 +18,25 @@
 			></hyr-button>
 
 			<hyr-button
-				*ngIf="editableMode && inviewsInvitationStatus && !inviewsInterviewResult"
+				*ngIf="
+					(editableMode && inviewsInvitationStatus && !inviewsInterviewResult) ||
+					(inviewsInvitationStatus === STATUS.SUBMITTED && !inviewsInterviewResult?.report_link)
+				"
 				label="talent_acquisition.refresh_status"
 				(clicked)="refreshInviewsStatus()"
 				classes="btn-primary btn-sm ml-2"
 			></hyr-button>
 
 			<hyr-button
-				*ngIf="inviewsInterviewResult"
+				*ngIf="inviewsInterviewResult?.report_link"
 				label="talent_acquisition.download_report"
 				(clicked)="downloadReport()"
+				classes="btn-primary btn-sm ml-2"
+			></hyr-button>
+			<hyr-button
+				*ngIf="inviewsInterviewResult?.report_link"
+				label="talent_acquisition.preview_report"
+				(clicked)="previewReport()"
 				classes="btn-primary btn-sm ml-2"
 			></hyr-button>
 		</div>

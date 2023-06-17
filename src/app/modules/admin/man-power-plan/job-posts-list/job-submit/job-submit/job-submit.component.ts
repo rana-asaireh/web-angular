@@ -281,7 +281,7 @@ export class JobSubmitComponent implements OnInit {
 						}
 					}
 				});
-				if (this.websiteSettings.inviews_settings.enabled) {
+				if (this.websiteSettings?.inviews_settings?.enabled) {
 					this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
 				} else {
 					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
@@ -432,7 +432,7 @@ export class JobSubmitComponent implements OnInit {
 		translations: FieldsTranslations,
 	): void {
 		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
-		if (this.websiteSettings.inviews_settings.enabled) {
+		if (this.websiteSettings.inviews_settings?.enabled) {
 		}
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
