@@ -16,8 +16,8 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 
 	replaceOfferVariables(): void {
-		const approvers_reverse = this.offer.approvers.slice().reverse();
-		for (const approver of approvers_reverse) {
+		const approversReverse = this.offer.approvers.slice().reverse();
+		for (const approver of approversReverse) {
 			if (approver?.initial_pad_signature) {
 				this.offer.offer_letter_content = replaceAllTemplateVariablesOccurrences(
 					this.offer.offer_letter_content,
