@@ -96,7 +96,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 
 	getSelectedSection(MainNav: any, currentRout: string): any {
 		return MainNav.find((section: MainNavItem) => {
-			if (section.link && (currentRout.includes(section?.link) || currentRout.includes(section?.section))) {
+			if (section.link && currentRout.includes(section?.link) && currentRout.includes(section?.section)) {
 				return true;
 			} else if (section.children && section.children.length) {
 				return !!this.getSelectedChild(section, currentRout);
