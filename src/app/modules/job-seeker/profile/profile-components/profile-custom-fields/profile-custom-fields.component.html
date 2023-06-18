@@ -12,7 +12,7 @@
 		></hyr-registration-form-section-form>
 
 		<div
-			class="col-md-4 my-1 px-md-1 sectionField"
+			class="col-md-4 my-1 px-md-1 field-sections-container"
 			[ngClass]="{ 'd-none': !field.value, 'd-flex': field.value }"
 			*ngFor="let field of section.fields; let fieldIndex = index"
 		>
@@ -122,7 +122,7 @@
 									}}
 								</span>
 								<span
-									class="customFieldCenter"
+									class="custom-field-center"
 									*ngIf="
 										!profileData.custom_fields[field.key][compositeIndex][compositeField.key]
 											?._id &&
