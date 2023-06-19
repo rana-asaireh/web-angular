@@ -207,7 +207,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			const websiteSettingsIsCalled = !!this.websiteSettings;
 			this.websiteSettings = data;
+			if (!websiteSettingsIsCalled) {
+				this.setUpStageData();
+			}
 		});
 	}
 
