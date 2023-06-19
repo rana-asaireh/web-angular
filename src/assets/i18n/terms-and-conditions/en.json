@@ -1,7 +1,7 @@
 {
     "terms_and_conditions": {
         "terms_and_conditions": "Terms & Conditions",
-        "please_read_these_terms_and_conditions_carefully_before_using_our_website_these_terms_govern_your_use_of_the_website_and_the_services_offered_on_the_website": "Please read these Terms and Conditions ('Terms') carefully before using our website (the 'Website'). These Terms govern your use of the Website and the services offered on the Website.",
+        "please_read_these_terms_and_conditions_carefully": "Please read these Terms and Conditions ('Terms') carefully before using our website (the 'Website'). These Terms govern your use of the Website and the services offered on the Website.",
         "acceptance_of_terms": "Acceptance of Terms: ",
         "acceptance_of_terms_content": "By accessing or using the Website, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the Website.",
         "eligibility": "Eligibility: ",
@@ -34,6 +34,6 @@
         "severability_content": "If any provision of these Terms is found to be unenforceable or invalid, such provision shall be severed from these Terms, and the remaining provisions of these Terms shall remain in full force and effect.",
         "waiver": "Waiver: ",
         "waiver_content": "Our failure to enforce any right or provision of these Terms shall not constitute a waiver of such right or provision, unless acknowledged and agreed to by us in writing.",
-        "by_using_the_website_you_acknowledge_that_you_have_read_understood_and_agreed_to_these_terms_and_conditions_if_you_do_not_agree_to_these_terms_please_do_not_use_the_Website_your_continued_use_of_the_Website_constitutes_your_acceptance_of_these_terms_and_any_updates_or_modifications_to_these_terms_thank_you_for_visiting_our_website": "By using the Website, you acknowledge that you have read, understood, and agreed to these Terms and Conditions. If you do not agree to these Terms, please do not use the Website. Your continued use of the Website constitutes your acceptance of these Terms and any updates or modifications to these Terms. Thank you for visiting our Website."
+        "by_using_the_website_you_acknowledge_that": "By using the Website, you acknowledge that you have read, understood, and agreed to these Terms and Conditions. If you do not agree to these Terms, please do not use the Website. Your continued use of the Website constitutes your acceptance of these Terms and any updates or modifications to these Terms. Thank you for visiting our Website."
     }
 }
