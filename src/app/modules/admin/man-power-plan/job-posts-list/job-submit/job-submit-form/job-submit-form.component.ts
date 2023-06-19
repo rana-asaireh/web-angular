@@ -17,6 +17,8 @@ import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { Option as DynamicOption } from '@shared/models/dynamic-input.model';
+
 import { HiringManager, JobPostField } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { List } from '@shared/models/dropdown-values.model';
@@ -111,6 +113,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
+	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
@@ -123,7 +126,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	otherId = '';
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	citizenResidencyStatusId = '';
-	inviewsOptions: { _id: string; option: string }[] | undefined;
+	inviewsOptions: DynamicOption[] | undefined;
+	canEditInviewsJobs = false;
 	canCreateInviewsJobs = false;
 	editorConfig = {
 		allowedContent: true,
@@ -967,6 +971,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationForms: RegistrationForm[] = [];
 	contractTypesInfo!: { contractTypeList: List; term: string };
 	contractPeriodsInfo!: { contractPeriodList: List; term: string };
+	selectedInviewsJobs = new Map();
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -1234,6 +1239,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
 				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish) &&
 				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
+			this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 			if (this.websiteSettings?.inviews_settings?.enabled) {
 				this.loadInviewsJobs();
 				this.checkInviewsSubscription();
@@ -1243,22 +1249,37 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		this.inviewsDropdowns = currentStages.map(stage => {
+			const stageValue = this.form?.value?.[`inviews${stage._id}`];
+
+			if (stageValue) {
+				this.selectedInviewsJobs.set(`inviews${stage._id}`, stageValue);
+				this.modifyInviewsJobsOption(stageValue, true);
+			}
 			return {
 				key: `inviews${stage._id}`,
-				answer: [this.form?.value?.[`inviews${stage._id}`]],
 				label: stage.translations?.[this.language].name || stage.name,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
+		this.keyReference = Math.random();
+		this.inviewsDropdowns = [...this.inviewsDropdowns];
+	}
+
+	modifyInviewsJobsOption(stageValue: string, disabled: boolean): void {
+		const chosenOption = this.inviewsOptions?.find(option => {
+			return option._id === stageValue;
+		});
+		if (chosenOption) {
+			chosenOption.disabled = disabled;
+		}
 	}
 
 	checkInviewsSubscription(): void {
 		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
 			this.canCreateInviewsJobs = !!(
 				!data.suspend &&
-				data.end_date &&
-				data.end_date >= new Date() &&
+				(!data.end_date || (data.end_date && new Date(data.end_date) >= new Date())) &&
 				(data.no_of_credits > data.used_credits || data.no_of_credits === 0)
 			);
 		});
@@ -2215,6 +2236,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.apiLink = this.inviewsApiLink;
 		modalReference.componentInstance.formGroup = this.form.controls?.[controlName];
 		modalReference.componentInstance.formInitialValue = { ...this.form.controls?.[controlName]?.value };
+		modalReference.result.then((title: string) => {
+			this.inviewsOptions?.push({ _id: controlName, option: title, disabled: true });
+			this.keyReference = Math.random();
+			this.inviewsDropdowns = [...this.inviewsDropdowns];
+			this.form.get(controlName.replace('create_', ''))?.patchValue(controlName);
+		});
 	}
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
@@ -2807,7 +2834,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					option: job.title,
 				};
 			});
-
 			this.inviewsOptions = inviewsJobsOptions;
 			if (
 				this.inviewsDropdowns?.[0] &&
@@ -2818,11 +2844,33 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					inviewsDropDown.options = this.inviewsOptions;
 				});
 			}
+			this.keyReference = Math.random();
+			this.inviewsDropdowns = [...this.inviewsDropdowns];
 		});
 	}
 
-	inviewsDropdownChanged($event: any): void {
-		console.log($event);
+	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
+		const restoredOption = this.selectedInviewsJobs?.get(event?.input?.key);
+		if (restoredOption) {
+			this.modifyInviewsJobsOption(restoredOption, false);
+			this.selectedInviewsJobs.delete(event?.input?.key);
+		}
+		if (!clear) {
+			this.selectedInviewsJobs.set(event.input.key, event.event.id);
+			this.modifyInviewsJobsOption(event?.event?.id, true);
+		} else {
+			if (event.event?.id?.includes('create')) {
+				const index = this.inviewsOptions?.findIndex(data => {
+					return data._id === event.event?.id;
+				});
+				if (index && index !== -1) {
+					this.inviewsOptions?.splice(index, 1);
+				}
+			}
+			this.form.get(event.input.key)?.patchValue(undefined);
+		}
+		this.keyReference = Math.random();
+		this.inviewsDropdowns = [...this.inviewsDropdowns];
 	}
 
 	get benefitsFormGroup(): FormGroup {

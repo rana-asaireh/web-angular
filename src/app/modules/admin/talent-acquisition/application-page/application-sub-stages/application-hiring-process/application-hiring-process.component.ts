@@ -410,11 +410,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				email: jobSeeker?.email,
 				first_name: jobSeeker?.first_name,
 				last_name: jobSeeker?.last_name,
-				date_of_birth: jobSeeker?.date_of_birth,
-				gender: jobSeeker?.gender?.name,
-				phone_number: jobSeeker?.mobile_number,
 				job_title: this.jobPost?.basic_details?.title,
-				profile_picture: jobSeeker?.profile_picture,
 			},
 		};
 		this.inviewsService.sendInvitation(invitationBody).subscribe(() => {

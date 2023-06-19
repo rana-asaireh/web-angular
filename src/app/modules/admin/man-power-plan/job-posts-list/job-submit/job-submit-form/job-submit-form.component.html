@@ -401,6 +401,9 @@
 				[inputData]="input"
 				[formGroup]="form"
 				(dropDownChanged)="inviewsDropdownChanged($event)"
+				(dropDownCleared)="inviewsDropdownChanged($event, true)"
+				[keyReference]="keyReference"
+				[disabled]="!canEditInviewsJobs || !!numberOfApplications"
 				class="col-md-8"
 			></hyr-dynamic-input-painter>
 			<hyr-button
@@ -409,7 +412,7 @@
 				(clicked)="openInviewsJobCreation('create_' + input.key)"
 				type="button"
 				classes="btn-primary ml-2 mb-1"
-				[disabled]="!canCreateInviewsJobs"
+				[disabled]="!canCreateInviewsJobs || !canEditInviewsJobs"
 			></hyr-button>
 		</div>
 	</div>

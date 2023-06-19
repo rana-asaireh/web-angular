@@ -13,6 +13,7 @@
         "used_credits" : "الرصيد المستخدم",
         "remaining_credits" :"الرصيد المتبقي",
         "renewal" : "تجديد تلقائي",
+        "invitation_generated_successfully" : "تم إنشاء الدعوة بنجاح", 
         "fill_required_fields": "املأ الحقول المطلوبة",
         "download_template": "تحميل النموذج",
         "generate_inviews_invitation": "إنشاء دعوة إنفيوز",

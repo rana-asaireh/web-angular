@@ -227,7 +227,7 @@ export class InviewsJobsModalComponent implements OnInit {
 				supportiveness: this.calculation.supportiveness,
 				team_orientation: this.calculation.team_orientation,
 			});
-			this.activeModal.close();
+			this.activeModal.close(this.formGroup?.value?.title);
 		}
 	}
 }

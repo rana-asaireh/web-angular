@@ -60,11 +60,7 @@ export interface InvitationBody {
 		email: string;
 		first_name: string;
 		last_name: string;
-		date_of_birth: Date;
-		gender: string;
-		phone_number: string;
 		job_title: string;
-		profile_picture: string;
 	};
 }
 export interface CultureFit {

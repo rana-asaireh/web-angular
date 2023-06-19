@@ -355,7 +355,7 @@ export class JobSubmitComponent implements OnInit {
 
 	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
 		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
-			return !!formData[`create_inviews${stage}`] && !!!formData[`inviews${stage}`];
+			return !!formData[`inviews${stage}`]?.includes('create');
 		}) as string[];
 
 		const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {

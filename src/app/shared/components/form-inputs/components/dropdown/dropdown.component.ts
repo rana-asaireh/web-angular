@@ -88,8 +88,8 @@ export class DropdownComponent implements OnInit, OnChanges {
 		this.dropdownRemove.emit({ id });
 	}
 
-	cleared(id: string): void {
-		this.dropdownCleared.emit({ id, input: this.input });
+	cleared(data: { id: string }): void {
+		this.dropdownCleared.emit({ ...data, input: this.input });
 	}
 
 	opened(id: string): void {
