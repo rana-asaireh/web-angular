@@ -667,7 +667,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					);
 					if (busyTimes.length) {
 						const modal = this.modalService.open(InterviewerAvailabilityModalComponent, {
-							size: 'xl',
+							size: 'lg',
 						});
 						modal.componentInstance.busyTimes = busyTimes;
 						modal.componentInstance.interviewers = formValue.interviewers;

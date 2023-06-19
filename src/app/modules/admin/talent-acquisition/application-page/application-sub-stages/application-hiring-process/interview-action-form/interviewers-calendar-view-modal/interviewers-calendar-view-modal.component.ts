@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UserEvent, UserEventCalendar } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { yearMonthDay } from '@shared/utilities/dates';
+import spacetime from 'spacetime';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
@@ -74,26 +74,23 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 	}
 
 	loadCalendar(): void {
-		const currentDate = new Date();
 		this.userService
 			.getCalendarView({
-				start_date: yearMonthDay(this.startDate),
-				end_date: yearMonthDay(this.endDate),
+				start_date: this.startDate.toISOString(),
+				end_date: this.endDate.toISOString(),
 				'interviewers[]': this.interviewers,
 			})
 			.subscribe((data: UserEventCalendar[]) => {
 				const events: EventSourceInput = [];
 				data.forEach((userEventCalendar: UserEventCalendar) => {
 					userEventCalendar.calendar.forEach((userEvent: UserEvent) => {
-						// Substract the timezone offset to match the current timezone of the user
-						const start = new Date(userEvent.start.dateTime);
-						start.setMinutes(start.getMinutes() - currentDate.getTimezoneOffset());
-						const end = new Date(userEvent.end.dateTime);
-						end.setMinutes(end.getMinutes() - currentDate.getTimezoneOffset());
+						const start = spacetime(userEvent.start.dateTime, userEvent.start.timeZone);
+						const end = spacetime(userEvent.end.dateTime, userEvent.end.timeZone);
+
 						events.push({
 							title: userEventCalendar.interviewer.full_name,
-							start,
-							end,
+							start: start.toNativeDate(),
+							end: end.toNativeDate(),
 						});
 					});
 				});
