@@ -22,7 +22,8 @@
 	<div class="col-12 col-lg-6 d-flex flex-column">
 		<span class="text-body fs-14">
 			<span *ngIf="field?.city?.job_seeker">
-				{{ 'cities.' + field?.city?.job_seeker | translate: { Default: field?.city?.job_seeker } }},
+				{{ 'cities.' + field?.city?.job_seeker | translate: { Default: field?.city?.job_seeker }
+				}}{{ 'others.comma' | translate }}
 			</span>
 			<span *ngIf="field?.country?.job_seeker">
 				{{ 'countries.' + field?.country?.job_seeker | translate: { Default: field?.country?.job_seeker } }}

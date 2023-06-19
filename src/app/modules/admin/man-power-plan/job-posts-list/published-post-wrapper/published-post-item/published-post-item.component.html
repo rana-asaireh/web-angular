@@ -28,19 +28,21 @@
 					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 				>
 					{{ unit?.translations?.[lang]?.name  || 	 unit?.name }}
-					<span *ngIf="!last">,</span>
+					<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 				</span>
 			</div>
 			<div *ngIf="jobPost.extra_details?.sector" class="text-body fs-14">
 				{{ jobPost.extra_details?.sector?.job_post || '' }}
 			</div>
-			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
-				{{
-					(jobPost.extra_details.job_city?.length
-						? (jobPost.extra_details.job_city | joinArray) + ', '
-						: '') + jobPost.extra_details.job_country?.job_post
-				}}
-			</div>
+			<span *ngIf="jobPost.extra_details" class="text-body fs-14">
+				<span *ngIf="jobPost.extra_details.job_city?.length">
+					{{ jobPost.extra_details.job_city | joinArray
+					}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{
+						'others.comma' | translate
+					}}</span>
+				</span>
+				{{ jobPost.extra_details.job_country?.job_post }}</span
+			>
 			<div class="d-flex">
 				<span class="text-headings mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
 				<span class="text-body fs-14">{{ jobPost.created_by | fullName }}</span>
