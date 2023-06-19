@@ -805,6 +805,7 @@ export const apiPaths = {
 			getSubscriptions: `${environment.apiPath}/integrations/inviews/subscriptions`,
 			getInvitationStatus: `${environment.apiPath}/integrations/inviews/invitation/{id}/status`,
 			getInterviewResult: `${environment.apiPath}/integrations/inviews/interview-result/{job_application}/{job_id}`,
+			downloadInviewsReport: `${environment.apiPath}/integrations/inviews/pdf-report/{id}`,
 		},
 	},
 	notifications: {

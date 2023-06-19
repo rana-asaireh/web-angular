@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { InviewsSubscription } from '@shared/models/inviews.model';
 
 @Component({
@@ -6,9 +6,7 @@ import { InviewsSubscription } from '@shared/models/inviews.model';
 	templateUrl: './inviews-subscription-header.component.html',
 	styleUrls: ['./inviews-subscription-header.component.scss'],
 })
-export class InviewsSubscriptionHeaderComponent implements OnInit {
+export class InviewsSubscriptionHeaderComponent {
 	@Input() subscription: InviewsSubscription | undefined;
 	constructor() {}
-
-	ngOnInit(): void {}
 }

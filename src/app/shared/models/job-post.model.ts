@@ -127,6 +127,8 @@ export interface JobPost {
 	job_extra_fields?: JobExtraFieldInput[];
 	suggested?: boolean;
 	translations: FieldsTranslations;
+	inviews_job?: InviewsJobIds[];
+	stages_clone?: string[];
 }
 
 export interface JobPostField {

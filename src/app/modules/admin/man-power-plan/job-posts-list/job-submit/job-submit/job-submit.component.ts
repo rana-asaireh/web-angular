@@ -281,6 +281,7 @@ export class JobSubmitComponent implements OnInit {
 						}
 					}
 				});
+				this.loading = true;
 				if (this.websiteSettings?.inviews_settings?.enabled) {
 					this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
 				} else {
@@ -522,18 +523,20 @@ export class JobSubmitComponent implements OnInit {
 		formData.stages = formData.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
 		const updateFunction = this.isFullDetails ? 'update' : 'updateBasicDetails';
-		this.jobPostListService[updateFunction](
-			this.id,
-			this.jobPostSubmitService.fromFormModelToAPIModel(
-				formData,
-				levelsApprovers,
-				hiringManagers,
-				jobExtraFields,
-				translations,
-				!!!this.isFullDetails,
-				this.websiteSettings?.inviews_settings?.enabled,
-			) as JobPost,
-		).subscribe(
+		const payload = this.jobPostSubmitService.fromFormModelToAPIModel(
+			formData,
+			levelsApprovers,
+			hiringManagers,
+			jobExtraFields,
+			translations,
+			!!!this.isFullDetails,
+			this.websiteSettings?.inviews_settings?.enabled,
+		) as JobPost;
+
+		if (this.jobPost?.publishing_date && this.websiteSettings?.inviews_settings?.enabled) {
+			this.clearEmptyInviewsStages(formData, payload);
+		}
+		this.jobPostListService[updateFunction](this.id, payload).subscribe(
 			() => {
 				this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 					classname: 'bg-success text-light',
@@ -550,6 +553,12 @@ export class JobSubmitComponent implements OnInit {
 				this.loading = false;
 			},
 		);
+	}
+
+	clearEmptyInviewsStages(formData: any, payload: JobPost): void {
+		payload.stages_clone = payload?.stages_clone?.filter(stage => {
+			return !!!(`inviews${stage}` in formData) || formData[`inviews${stage}`];
+		});
 	}
 
 	seeFullDetails(): void {

@@ -412,7 +412,7 @@
 				(clicked)="openInviewsJobCreation('create_' + input.key)"
 				type="button"
 				classes="btn-primary ml-2 mb-1"
-				[disabled]="!canCreateInviewsJobs || !canEditInviewsJobs"
+				[disabled]="!canCreateInviewsJobs || !canEditInviewsJobs || !!numberOfApplications"
 			></hyr-button>
 		</div>
 	</div>

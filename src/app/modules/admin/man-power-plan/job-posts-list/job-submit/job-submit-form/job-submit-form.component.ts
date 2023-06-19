@@ -1257,13 +1257,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			return {
 				key: `inviews${stage._id}`,
+				answer: stageValue,
 				label: stage.translations?.[this.language].name || stage.name,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
-		this.keyReference = Math.random();
-		this.inviewsDropdowns = [...this.inviewsDropdowns];
+		this.refreshInviewsDropdownsOptions();
 	}
 
 	modifyInviewsJobsOption(stageValue: string, disabled: boolean): void {
@@ -1277,11 +1277,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	checkInviewsSubscription(): void {
 		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
-			this.canCreateInviewsJobs = !!(
-				!data.suspend &&
-				(!data.end_date || (data.end_date && new Date(data.end_date) >= new Date())) &&
-				(data.no_of_credits > data.used_credits || data.no_of_credits === 0)
-			);
+			this.canCreateInviewsJobs = this.inviewsService.checkSubscription(data);
 		});
 	}
 
@@ -2009,6 +2005,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadBenefits();
 			this.loadCurrencies({ loadDefault: true });
 			this.loadTargetedOrgStructures();
+			// if(this.websiteSettings?.inviews_settings.enabled){
+			// 	this.loadInviewsJobs();
+			// }
 		}
 		if (!this.stageTemplatesEnabled) {
 			this.getStages();
@@ -2238,10 +2237,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.formInitialValue = { ...this.form.controls?.[controlName]?.value };
 		modalReference.result.then((title: string) => {
 			this.inviewsOptions?.push({ _id: controlName, option: title, disabled: true });
-			this.keyReference = Math.random();
-			this.inviewsDropdowns = [...this.inviewsDropdowns];
+			this.refreshInviewsDropdownsOptions();
 			this.form.get(controlName.replace('create_', ''))?.patchValue(controlName);
 		});
+	}
+
+	refreshInviewsDropdownsOptions(): void {
+		this.keyReference = Math.random();
+		this.inviewsDropdowns.forEach(dropdown => {
+			dropdown.options = this.inviewsOptions;
+		});
+		this.inviewsDropdowns = [...this.inviewsDropdowns];
 	}
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
@@ -2835,17 +2841,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 			this.inviewsOptions = inviewsJobsOptions;
-			if (
-				this.inviewsDropdowns?.[0] &&
-				!!!this.inviewsDropdowns?.[0]?.options?.length &&
-				this.inviewsOptions?.length
-			) {
-				this.inviewsDropdowns.forEach(inviewsDropDown => {
-					inviewsDropDown.options = this.inviewsOptions;
-				});
-			}
-			this.keyReference = Math.random();
-			this.inviewsDropdowns = [...this.inviewsDropdowns];
+			this.inviewsDropdowns.forEach(dropdown => {
+				if (this.formInitialValue?.[dropdown.key]) {
+					this.selectedInviewsJobs.set(dropdown.key, this.formInitialValue?.[dropdown.key]);
+					this.modifyInviewsJobsOption(this.formInitialValue?.[dropdown.key], true);
+				}
+			});
+			this.refreshInviewsDropdownsOptions();
 		});
 	}
 
@@ -2869,8 +2871,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 			this.form.get(event.input.key)?.patchValue(undefined);
 		}
-		this.keyReference = Math.random();
-		this.inviewsDropdowns = [...this.inviewsDropdowns];
+		this.refreshInviewsDropdownsOptions();
 	}
 
 	get benefitsFormGroup(): FormGroup {

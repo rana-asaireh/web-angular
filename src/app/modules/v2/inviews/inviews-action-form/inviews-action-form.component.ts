@@ -1,17 +1,17 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
 import { InviewsInterviewResult, InviewsSubscription } from '@shared/models/inviews.model';
-import { downloadFile } from '@shared/utilities/download-file';
-import { InviewsPreviewReportModalComponent } from '../inviews-preview-report-modal/inviews-preview-report-modal.component';
+import { InviewsService } from '../services/inviews.service';
 
 @Component({
 	selector: 'hyr-inviews-action-form',
 	templateUrl: './inviews-action-form.component.html',
 	styleUrls: ['./inviews-action-form.component.scss'],
 })
-export class InviewsActionFormComponent {
+export class InviewsActionFormComponent implements OnChanges {
 	@Input() application!: Applicant;
 	@Input() editableMode = false;
 	@Input() inviewsInterviewResult: InviewsInterviewResult | undefined;
@@ -20,9 +20,24 @@ export class InviewsActionFormComponent {
 	@Input() subscription: InviewsSubscription | undefined;
 	@Output() sendInvitation = new EventEmitter();
 	@Output() refreshStatus = new EventEmitter();
+	@Output() downloadReport = new EventEmitter();
 	STATUS = INVIEWS_INVITATION_STATUS;
+	safeUrl!: SafeUrl;
+	canSendInvitation = false;
 
-	constructor(public modalService: NgbModal) {}
+	constructor(
+		public modalService: NgbModal,
+		public domSanitizer: DomSanitizer,
+		private inviewsService: InviewsService,
+	) {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.inviewsInterviewResult?.currentValue?.report_link) {
+			this.configureSafeUrl();
+		}
+		if (changes?.subscription?.currentValue) {
+			this.canSendInvitation = this.inviewsService.checkSubscription(this.subscription as InviewsSubscription);
+		}
+	}
 
 	sendInviewsInvitation(resend: boolean): void {
 		this.sendInvitation.emit(resend);
@@ -32,14 +47,15 @@ export class InviewsActionFormComponent {
 		this.refreshStatus.emit();
 	}
 
-	downloadReport(): void {
+	downloadInviewsReport(): void {
 		if (this.inviewsInterviewResult?.report_link) {
-			downloadFile(this.inviewsInterviewResult?.report_link);
+			this.downloadReport.emit();
 		}
 	}
 
-	previewReport(): void {
-		const modalReference = this.modalService.open(InviewsPreviewReportModalComponent, { size: 'xl' });
-		modalReference.componentInstance.link = this.inviewsInterviewResult?.report_link;
+	configureSafeUrl(): void {
+		if (this.inviewsInterviewResult?.report_link) {
+			this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.inviewsInterviewResult?.report_link);
+		}
 	}
 }

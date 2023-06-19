@@ -1,12 +1,15 @@
 <hyr-inviews-subscription-header [subscription]="subscription"></hyr-inviews-subscription-header>
-<div *ngIf="!isInviewsLoading" class="py-4 pl-3">
+<div *ngIf="!isInviewsLoading" class="py-4 px-3">
 	<div class="d-flex justify-content-between">
 		<div class="d-flex">
 			<hyr-button
 				*ngIf="
 					[STATUS.INVITED, STATUS.REJECTED, STATUS.INCOMPLETE, STATUS.WITHDRAWED, ''].includes(
 						inviewsInvitationStatus
-					) && editableMode
+					) &&
+					editableMode &&
+					canSendInvitation &&
+					this.application?.current_stage?.inviews_job
 				"
 				[label]="
 					!inviewsInvitationStatus
@@ -30,22 +33,19 @@
 			<hyr-button
 				*ngIf="inviewsInterviewResult?.report_link"
 				label="talent_acquisition.download_report"
-				(clicked)="downloadReport()"
-				classes="btn-primary btn-sm ml-2"
-			></hyr-button>
-			<hyr-button
-				*ngIf="inviewsInterviewResult?.report_link"
-				label="talent_acquisition.preview_report"
-				(clicked)="previewReport()"
+				(clicked)="downloadInviewsReport()"
 				classes="btn-primary btn-sm ml-2"
 			></hyr-button>
 		</div>
-		<div *ngIf="inviewsInvitationStatus" class="pr-3">
+		<div *ngIf="inviewsInvitationStatus">
 			<div class="d-flex justify-content-end">
 				<span class="text-primary">
 					{{ 'talent_acquisition.' + inviewsInvitationStatus | translate }}
 				</span>
 			</div>
 		</div>
+	</div>
+	<div *ngIf="safeUrl && this.inviewsInterviewResult?.report_link" class="mt-2">
+		<iframe [src]="safeUrl" frameborder="0" class="w-100 min-vh-100"></iframe>
 	</div>
 </div>

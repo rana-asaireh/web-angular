@@ -208,7 +208,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
-			this.setUpStageData();
 		});
 	}
 
@@ -435,6 +434,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				});
 				this.refreshApplicant.emit();
 			});
+		}
+	}
+
+	downloadInviewsReport(): void {
+		const currentIniewsStage = this.application.inviews_invitations.find(invitation => {
+			return invitation.stage_id === this.stageToView?._id;
+		});
+		if (currentIniewsStage) {
+			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe();
 		}
 	}
 

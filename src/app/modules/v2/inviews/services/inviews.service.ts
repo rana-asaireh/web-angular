@@ -94,6 +94,10 @@ export class InviewsService {
 		);
 	}
 
+	downloadInviewsReport(invitationId: string): Observable<string> {
+		return this.http.get<string>(apiPaths.integrations.inviews.downloadInviewsReport.replace('{id}', invitationId));
+	}
+
 	cultureFitLevel(value: number): string {
 		return value <= 40 ? INVIEWS_LEVEL.LOW : INVIEWS_LEVEL.HIGH;
 	}
@@ -134,21 +138,6 @@ export class InviewsService {
 		openness: number,
 		_levels: BigFiveMapper,
 	): TargetProfile {
-		if (agreeableness < 1) {
-			agreeableness = agreeableness * 100;
-		}
-		if (conscientiousness < 1) {
-			conscientiousness = conscientiousness * 100;
-		}
-		if (extroversion < 1) {
-			extroversion = extroversion * 100;
-		}
-		if (openness < 1) {
-			openness = openness * 100;
-		}
-		if (neuroticism < 1) {
-			neuroticism = neuroticism * 100;
-		}
 		/* eslint-disable */
 		const {
 			extroversion_low_min,
@@ -281,5 +270,13 @@ export class InviewsService {
 			return INVIEWS_LEVEL.MID;
 		}
 		return INVIEWS_LEVEL.HIGH;
+	}
+
+	checkSubscription(subscription: InviewsSubscription): boolean {
+		return !!(
+			!subscription.suspend &&
+			(!subscription.end_date || (subscription.end_date && new Date(subscription.end_date) >= new Date())) &&
+			(subscription.no_of_credits > subscription.used_credits || subscription.no_of_credits === 0)
+		);
 	}
 }
