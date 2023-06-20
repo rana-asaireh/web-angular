@@ -385,7 +385,6 @@
 			[canEditOnPublish]="canEditOnPublish"
 		></hyr-job-stage-list>
 	</div>
-
 	<div
 		class="bg-white primary-border primary-radius light-shadow mt-3"
 		*ngIf="isFullDetails && inviewsDropdowns?.length"
@@ -395,7 +394,6 @@
 				{{ 'man_power_plan.inviews_jobs' | translate }}
 			</h2>
 		</div>
-
 		<div class="col-md-6 d-flex py-3 align-items-end" *ngFor="let input of inviewsDropdowns">
 			<hyr-dynamic-input-painter
 				[inputData]="input"
@@ -403,7 +401,7 @@
 				(dropDownChanged)="inviewsDropdownChanged($event)"
 				(dropDownCleared)="inviewsDropdownChanged($event, true)"
 				[keyReference]="keyReference"
-				[disabled]="!canEditInviewsJobs || !!numberOfApplications"
+				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
 				class="col-md-8"
 			></hyr-dynamic-input-painter>
 			<hyr-button
@@ -412,7 +410,7 @@
 				(clicked)="openInviewsJobCreation('create_' + input.key)"
 				type="button"
 				classes="btn-primary ml-2 mb-1"
-				[disabled]="!canCreateInviewsJobs || !canEditInviewsJobs || !!numberOfApplications"
+				[disabled]="!canCreateInviewsJobs || !canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
 			></hyr-button>
 		</div>
 	</div>
