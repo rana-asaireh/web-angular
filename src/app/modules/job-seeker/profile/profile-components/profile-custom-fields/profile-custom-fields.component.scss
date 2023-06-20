@@ -5,16 +5,3 @@
 		max-width: 200px;
 	}
 }
-
-::ng-deep {
-	hyr-profile-custom-fields {
-		.field-sections-container {
-			min-width: 50%;
-		}
-		.custom-field-center {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-	}
-}
