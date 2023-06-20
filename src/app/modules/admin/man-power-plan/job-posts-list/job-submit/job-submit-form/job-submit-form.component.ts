@@ -1511,6 +1511,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
 				this.form?.disable();
 				this.canEditOnPublishChanged.emit(false);
+				this.form.get('jobStartDate')?.enable();
+				this.form.get('jobExpiryDate')?.enable();
+				this.form.get('joiningDate')?.enable();
+				this.form.get('immediately')?.enable();
 			} else {
 				// Basic will be disabled if  full details is not filled
 				this.form?.get('job_code')?.disable();
