@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "show_profile" : "عرض الملف الشخصي",
         "expired" : "منتهي",
         "offer_signed_on_site" : "تم الموافقة على العرض الوظيفي في مقر الشركة",
         "reason_is_required": "السبب مطلوب",

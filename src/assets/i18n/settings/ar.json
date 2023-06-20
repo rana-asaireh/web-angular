@@ -305,6 +305,7 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "interview_show_profile" : "عرض الملف الشخصي في المقابلات",
         "scoringCriteria": "معيار الترتيب",
         "jobApplication_update_approvers": "تحديث المعتمدين لطلب التوظيف",
         "agencies_employees_create": "انشاء موظفي الوكالات",

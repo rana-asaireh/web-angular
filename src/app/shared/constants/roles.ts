@@ -175,6 +175,7 @@ export const ADMIN_ROLES = {
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
+	INTERVIEW_SHOW_PROFILE: 'interview_show_profile',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',

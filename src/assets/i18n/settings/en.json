@@ -313,6 +313,7 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "interview_show_profile" : "Intervew Show Profile",
         "jobApplication_update_approvers": "Update Offer Approvers",
         "scoringCriteria": "Scoring Criteria",
         "agencies_employees_create": "Agencies employees create",

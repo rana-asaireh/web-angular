@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "show_profile" : "Show Profile",
         "expired": "Expired",
         "offer_signed_on_site" : "The job offer has been approved at the company office",
         "reason_is_required": "Reason is required",

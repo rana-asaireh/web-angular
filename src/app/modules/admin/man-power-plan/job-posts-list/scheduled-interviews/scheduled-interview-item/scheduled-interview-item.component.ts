@@ -13,7 +13,7 @@ import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/ser
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { Option } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
@@ -57,6 +57,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	timeZoneOffset?: string;
 	currentUserLanguage = '';
 	getClickableLink = getClickableLink;
+	hasShowProfilePermission = false;
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,
@@ -331,6 +332,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData().user._id,
 				)) ||
 			this.currentUserService.isSuperAdmin();
+		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
 	}
 
 	checkApproval(): void {
