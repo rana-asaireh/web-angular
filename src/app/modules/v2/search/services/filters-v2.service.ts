@@ -135,7 +135,7 @@ export class FiltersV2Service {
 		);
 	}
 
-	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
+	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute, formGroup: FormGroup = new FormGroup({})): void {
 		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
 		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
@@ -154,6 +154,11 @@ export class FiltersV2Service {
 				: filter.answer?.includes(routeParam[filter.key])
 				? ''
 				: filter.answer?.push(routeParam[filter.key]);
+
+			if (formGroup && formGroup.controls?.[filter.key]) {
+				console.log('filter.key', filter.key);
+				formGroup.controls?.[filter.key].patchValue(filter.answer);
+			}
 		} else {
 			filter.answer = [];
 		}

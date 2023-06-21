@@ -77,6 +77,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilter(): void {
+		this.formGroup.reset();
 		if (!this.thereIsDynamicFilters && this.withDynamicFilter) {
 			this.getDynamicFilterFields();
 		}
@@ -99,7 +100,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
-					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
 					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
