@@ -396,7 +396,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							officer => officer._id === this.lastAction?.created_by?._id,
 						) ||
 							false) &&
-						this.mapUserTypeToIncharge() === secondUploader)
+						this.mapUserTypeToIncharge().includes(secondUploader))
 				);
 			} else {
 				if (firstUploader === IN_CHARGE.OFFICER) {
@@ -406,7 +406,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						false
 					);
 				}
-				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge() === firstUploader;
+				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge().includes(firstUploader);
 			}
 		}
 		if (
@@ -692,22 +692,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		});
 	}
 
-	mapUserTypeToIncharge(): string {
+	mapUserTypeToIncharge(): string[] {
+		const userRoles = [];
 		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.officer.key)) {
-				return IN_CHARGE.OFFICER;
+				userRoles.push(IN_CHARGE.OFFICER);
 			}
 			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.hiring_manager.key)) {
-				return IN_CHARGE.HIRING_MANAGER;
+				userRoles.push(IN_CHARGE.HIRING_MANAGER);
 			}
-			return IN_CHARGE.RECRUITER;
+			userRoles.push(IN_CHARGE.RECRUITER);
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return IN_CHARGE.AGENCY;
+			userRoles.push(IN_CHARGE.AGENCY);
 		} else if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return IN_CHARGE.CANDIDATE;
+			userRoles.push(IN_CHARGE.CANDIDATE);
 		}
 
-		return '';
+		return userRoles;
 	}
 
 	isFieldStatusVisible(): boolean {
