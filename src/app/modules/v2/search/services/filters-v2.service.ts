@@ -156,7 +156,6 @@ export class FiltersV2Service {
 				: filter.answer?.push(routeParam[filter.key]);
 
 			if (formGroup && formGroup.controls?.[filter.key]) {
-				console.log('filter.key', filter.key);
 				formGroup.controls?.[filter.key].patchValue(filter.answer);
 			}
 		} else {
