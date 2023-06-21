@@ -7,7 +7,8 @@
 				'sectors.' + field.sector?.job_seeker | translate: { Default: field.sector?.job_seeker }
 			}}</span>
 			<span *ngIf="field.city?.job_seeker" class="text-body fs-14"
-				>{{ 'cities.' + field.city?.job_seeker | translate: { Default: field.city?.job_seeker } }},
+				>{{ 'cities.' + field.city?.job_seeker | translate: { Default: field.city?.job_seeker }
+				}}{{ 'others.comma' | translate }}
 			</span>
 			<span *ngIf="field.country?.job_seeker">{{
 				'countries.' + field.country?.job_seeker | translate: { Default: field.country?.job_seeker }

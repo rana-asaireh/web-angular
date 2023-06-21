@@ -200,7 +200,7 @@
 							<span class="mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
 							<span *ngFor="let item of checkListItem.incharge; let innerLast = last">
 								{{ 'settings.stages_builder.' + item?.toLowerCase() | translate: { Default: item }
-								}}<span class="mr-1" *ngIf="!innerLast">,</span>
+								}}<span class="mr-1" *ngIf="!innerLast">{{ 'others.comma' | translate }}</span>
 							</span>
 						</div>
 						<div class="d-flex fs-12">

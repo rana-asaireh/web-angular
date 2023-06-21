@@ -47,8 +47,8 @@
 								class="font-italic d-flex"
 								*ngFor="let approver of approver?.approvers; let last = last"
 							>
-								{{ 'settings.roles.' + approver | translate }}
-								<span *ngIf="!last">,</span>
+								{{ 'settings.roles.' + approver | translate
+								}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 							</span>
 						</ng-container>
 					</div>

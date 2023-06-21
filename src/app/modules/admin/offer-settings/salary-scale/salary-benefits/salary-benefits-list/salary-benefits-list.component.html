@@ -38,7 +38,9 @@
 								>
 								<span class="col-md-6 text-body px-3">
 									{{ benefit.city?.job_post || 'All'
-									}}<span *ngIf="benefit.city && benefit.country">,</span>
+									}}<span *ngIf="benefit.city && benefit.country">{{
+										'others.comma' | translate
+									}}</span>
 									{{ benefit.country?.job_post }}</span
 								>
 							</div>

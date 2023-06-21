@@ -18,8 +18,8 @@
 				[innerText]="getOrgStructureUnitsName()"
 			></span>
 			<span class=""
-				>{{ jobDetails?.extra_details?.job_city | joinArray }}
-				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
+				>{{ jobDetails?.extra_details?.job_city | joinArray
+				}}<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
 			<span *ngIf="jobDetails?.publishing_date"
