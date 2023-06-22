@@ -93,11 +93,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData.aggregations && !filterInput.dataSource) {
-					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
 					return;
 				} else if (filterInput.dataSource) {
 					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
-					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
@@ -228,7 +228,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					custom_hint_variable: '',
 				};
 
-				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
+				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route, this.formGroup);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,

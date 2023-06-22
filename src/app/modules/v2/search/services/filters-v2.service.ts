@@ -156,7 +156,11 @@ export class FiltersV2Service {
 				: filter.answer?.push(routeParam[filter.key]);
 
 			if (formGroup && formGroup.controls?.[filter.key]) {
-				formGroup.controls?.[filter.key].patchValue(filter.answer);
+				let answer = filter.answer;
+				if (filter.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST) {
+					answer = routeParam[filter.key];
+				}
+				formGroup.controls?.[filter.key].patchValue(answer);
 			}
 		} else {
 			filter.answer = [];
@@ -339,6 +343,7 @@ export class FiltersV2Service {
 				searchSchema.forEach(section => {
 					section.filter_inputs.forEach(filterInput => {
 						if (filterInput.key === affectedFilterKey) {
+							console.log('000121542');
 							this.deleteParamWithValue(filterInput, newParams);
 						}
 					});
