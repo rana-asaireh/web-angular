@@ -19,6 +19,8 @@ export class CertificatesFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
 	@Input() extendedFields: DynamicInput[] = [];
+	startDates: InputBase<string>[] = [];
+	endDates: InputBase<string>[] = [];
 	documentLink = {
 		name: '',
 		link: '',
@@ -86,12 +88,21 @@ export class CertificatesFormComponent implements OnInit {
 		if (this.sectionData && this.sectionData.value) {
 			const value = this.sectionData.value.map((item: any) => {
 				this.addNewForm();
+				this.startDates.push({
+					...this.startDate,
+					validation: { ...this.startDate.validation, max: generateDateObject(item.end_date) },
+				});
+				this.endDates.push({
+					...this.endDate,
+					validation: { ...this.endDate.validation, min: generateDateObject(item.start_date) },
+				});
 				return {
 					...item,
 					start_date: generateDateObject(item.start_date),
 					end_date: generateDateObject(item.end_date),
 				};
 			});
+			this.ref.detectChanges();
 			this.formGroup.get('certificates')?.patchValue(value);
 		} else {
 			this.addNewForm();
@@ -129,16 +140,15 @@ export class CertificatesFormComponent implements OnInit {
 		this.certificatesForms.removeAt(index);
 	}
 
-	dateUpdated(event: any): void {
+	dateUpdated(event: any, index: number): void {
 		const date = new Date(fromNgbDateToDate(event.date));
-
 		// update min max for start / end dates
 		if (event.input.key === 'start_date') {
 			date.setDate(date.getDate() + 2);
-			this.endDate.validation = { min: generateDateObject(date) };
+			this.endDates[index].validation = { min: generateDateObject(date) };
 		} else if (event.input.key === 'end_date') {
 			date.setDate(date.getDate());
-			this.startDate.validation = { max: generateDateObject(date) };
+			this.startDates[index].validation = { max: generateDateObject(date) };
 		}
 	}
 
