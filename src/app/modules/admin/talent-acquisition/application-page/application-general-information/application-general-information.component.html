@@ -88,12 +88,12 @@
 						</span>
 					</span>
 					<div class="d-flex social-links mt-2">
-						<div *ngFor="let social of socialLinks()">
+						<div *ngFor="let social of socials">
 							<a
 								target="_blank"
-								*ngIf="this.fields && this.fields[social[0]]"
-								[href]="this.fields[social[0]]"
-								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social[1].icon }} rounded"
+								*ngIf="this.fields && this.fields[social.key]"
+								href="{{ this.fields[social.key] }}"
+								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social.icon }} rounded"
 							></a>
 						</div>
 					</div>
