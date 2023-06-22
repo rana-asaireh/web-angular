@@ -307,9 +307,7 @@ export class AdvancedSearchComponent implements OnInit {
 	onOrgStructureRemoved(): void {
 		this.getOrgStructureList();
 		this.orgStructureLevelControlLevels?.reset();
-		this.orgStructureLevelSchemas?.forEach(levelSchema => {
-			levelSchema.options = [];
-		});
+		this.orgStructureLevelSchemas = [];
 	}
 
 	onOrgStructureLevelUnitRemoved(index: number): void {
