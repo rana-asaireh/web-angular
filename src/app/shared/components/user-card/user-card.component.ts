@@ -25,6 +25,7 @@ export class UserCardComponent implements OnInit {
 	ngOnInit(): void {
 		// Todo:: example to be removed
 		const userData = this.currentUserService.getUserData();
+		console.log(userData);
 		if (userData) {
 			this.user = userData.user;
 			this.userRole = (this.user.roles && this.user.roles.length && this.user.roles[0].name) || '';
