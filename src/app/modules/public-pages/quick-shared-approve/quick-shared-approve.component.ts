@@ -255,6 +255,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				.subscribe(data => {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(

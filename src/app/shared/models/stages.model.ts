@@ -23,7 +23,7 @@ export interface Stage {
 	candidate_signature_required?: boolean;
 	final_approver_signature_required?: boolean;
 	on_site_candidate_signature?: boolean;
-	initial_candidate_signature?: boolean;
+	initial_signature?: boolean;
 	order: number;
 	count: number;
 	cc_stakeholders_on_reject?: boolean;
@@ -158,7 +158,7 @@ export interface StageDto {
 	joining_date_required: boolean;
 	with_routing_doc: boolean;
 	candidate_signature_required: boolean;
-	initial_candidate_signature: boolean;
+	initial_signature: boolean;
 	final_approver_signature_required: boolean;
 	action: string;
 	on_site_candidate_signature: boolean;
