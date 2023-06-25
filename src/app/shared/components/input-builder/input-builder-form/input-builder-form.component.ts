@@ -269,6 +269,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			min: 1,
 		},
 	};
+	pattern: DynamicInput = {
+		key: 'pattern',
+		label: 'settings.form_builder.pattern',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -385,6 +390,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
+			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];

@@ -49,6 +49,7 @@ export class InputBuilderService {
 				...(!!(isNotNullable(formValues.minAge) && (formValues.inputLength || formValues.minAge)) && {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
+				pattern: formValues.pattern || '',
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),

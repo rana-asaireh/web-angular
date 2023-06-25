@@ -9,7 +9,7 @@ import { DndDropEvent, DropEffect, EffectAllowed } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
@@ -61,6 +61,7 @@ export class ListComponent implements OnInit, OnChanges {
 	languages: any[] = [];
 	isAgeGroup = false;
 	language = '';
+	nameValidations: Validations = {};
 
 	constructor(
 		private listService: ListService,
@@ -99,6 +100,7 @@ export class ListComponent implements OnInit, OnChanges {
 			this.languages = result;
 		});
 		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
+		this.initValidations();
 	}
 
 	initRoles(): void {
@@ -106,6 +108,17 @@ export class ListComponent implements OnInit, OnChanges {
 			this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_CREATE']);
 			this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_UPDATE']);
 			this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_DELETE']);
+		}
+	}
+
+	initValidations(): void {
+		this.nameValidations = {};
+		if (this.apiPathsObject === apiPaths.admin.dropdownValues.skills) {
+			this.nameValidations = {
+				pattern: /^[a-zA-Z0-9أ-ي]+$/,
+				min: 2,
+				max: 100,
+			};
 		}
 	}
 
@@ -173,6 +186,7 @@ export class ListComponent implements OnInit, OnChanges {
 				nameFields = {
 					inputName: 'translations',
 					inputValue: '',
+					validations: this.nameValidations,
 					fields: translationFields,
 				};
 			} else {
@@ -272,6 +286,7 @@ export class ListComponent implements OnInit, OnChanges {
 				nameFields = {
 					inputName: 'translations',
 					inputValue: '',
+					validations: this.nameValidations,
 					fields: translationFields,
 				};
 			} else {

@@ -6,7 +6,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
@@ -24,6 +24,7 @@ export class CreatePopupComponent implements OnInit {
 		inputName: string;
 		inputValue: string;
 		fields?: any;
+		validations?: Validations;
 	}[] = [];
 	@Input() extraFields?: DynamicInput[];
 
@@ -140,6 +141,10 @@ export class CreatePopupComponent implements OnInit {
 							key: field.inputName,
 							label: field.inputName,
 							value: field.inputValue,
+							validation: {
+								...this.translationInputSchema.validation,
+								...(input.validations || {}),
+							},
 						};
 					});
 					break;
@@ -155,6 +160,7 @@ export class CreatePopupComponent implements OnInit {
 					break;
 			}
 		});
+		console.log(this.translationInputs.map(inp => JSON.stringify(inp.validation)).join(','));
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
 		const extraValue = {};

@@ -52,8 +52,14 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.first_name',
 		placeholder: 'job_seeker.first_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 		validation: {
 			required: true,
+			pattern: /^[A-Za-zأ-ي\-]+\s?[A-Za-zأ-ي\-]+$/,
+			min: 2,
+			max: 50,
 		},
 	});
 	middleName: InputBase<string> = new TextBox({
@@ -69,8 +75,14 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.last_name',
 		placeholder: 'job_seeker.last_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 		validation: {
 			required: true,
+			pattern: /^[A-Za-zأ-ي\-]+\s?[A-Za-zأ-ي\-]+$/,
+			min: 2,
+			max: 50,
 		},
 	});
 	exEmployee: InputBase<string> = new TextBox({

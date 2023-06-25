@@ -35,13 +35,41 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() extendedFields: DynamicInput[] = [];
 	fieldsList = [];
 	workExperiencesList: any = [];
-	company = this.schemaGeneratorService.generateSchema('company');
-	job = this.schemaGeneratorService.generateSchema('job');
+	company = this.schemaGeneratorService.generateSchema(
+		'company',
+		true,
+		'',
+		'',
+		{ custom_hint: 'job_seeker.company_hint' },
+		{ pattern: /^[a-zA-Z0-9أ-ي]+$/, min: 4, max: 100 },
+	);
+	job = this.schemaGeneratorService.generateSchema(
+		'job',
+		true,
+		'',
+		'',
+		{ custom_hint: 'job_seeker.job_hint' },
+		{ pattern: /^[a-zA-Z0-9أ-ي]+$/, min: 4, max: 100 },
+	);
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');
 	rolesAndResponsibilities = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
-	startDate = this.schemaGeneratorService.generateSchema('start_date');
-	endDate = this.schemaGeneratorService.generateSchema('end_date');
+	startDate = this.schemaGeneratorService.generateSchema(
+		'start_date',
+		true,
+		'',
+		'',
+		{ is_birth_date: true },
+		{ max_date: 'now' },
+	);
+	endDate = this.schemaGeneratorService.generateSchema(
+		'end_date',
+		true,
+		'',
+		'',
+		{ is_birth_date: true },
+		{ max_date: 'now' },
+	);
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	default = this.schemaGeneratorService.generateSchema('default');
 	citiesInputArray: InputBase[] = [];

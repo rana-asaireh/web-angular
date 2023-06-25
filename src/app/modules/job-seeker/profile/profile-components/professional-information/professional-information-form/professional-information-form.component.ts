@@ -99,17 +99,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
-	yearOfExperience: InputBase<string> = new TextBox({
-		key: 'years_of_experience',
-		value: '',
-		type: 'number',
-		label: 'job_seeker.year_of_experience',
-		placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
-		validation: {
-			required: true,
-			min: 0,
-		},
-	});
 	lastMonthSalary: InputBase<string> = new TextBox({
 		key: 'last_month_salary',
 		value: '',
@@ -168,7 +157,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				sector_experience: this.inputsGenerator.generateFormControl(this.sector),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
-				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
 				last_month_salary: this.inputsGenerator.generateFormControl(this.lastMonthSalary),
 				highest_education: this.inputsGenerator.generateFormControl(this.highestEducation),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),

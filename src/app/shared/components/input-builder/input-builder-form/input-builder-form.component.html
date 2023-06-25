@@ -94,6 +94,12 @@
 						></hyr-form-input>
 					</div>
 				</div>
+				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
+					<hyr-dynamic-input-painter
+						[inputData]="pattern"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
 			</ng-container>
 			<div
 				[ngClass]="hideMainFields ? 'px-0' : ''"

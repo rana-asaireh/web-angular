@@ -376,6 +376,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 					{
 						inputName: 'translations',
 						inputValue: '',
+						...(this.isUniversity && { validations: { pattern: /^[a-zA-Z0-9أ-ي]+$/, min: 4, max: 100 } }),
 						fields: translationFields,
 					},
 				])

@@ -21,7 +21,14 @@ export class SchemaGeneratorService {
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 	textAreaFields = ['roles_and_responsibilities'];
-	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = '', config = {}): InputBase {
+	generateSchema(
+		key: string,
+		required: boolean = true,
+		moreInfo: any = '',
+		fieldLabel = '',
+		config = {},
+		validation = {},
+	): InputBase {
 		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
@@ -125,9 +132,11 @@ export class SchemaGeneratorService {
 				type: fieldLabel === 'grade' ? 'number' : 'text',
 				validation: {
 					required,
+					...validation,
 				},
 				config: {
 					isReadOnly: false,
+					...config,
 				},
 			});
 		}
