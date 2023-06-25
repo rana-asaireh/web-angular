@@ -178,11 +178,14 @@
 					{{ field.label | translate }}
 				</h6>
 				<hyr-dynamic-input-painter
-					*ngIf="field.type === inputBuilderTypes.UPLOAD"
+					*ngIf="field.type === inputBuilderTypes.UPLOAD || field.type === inputBuilderTypes.TIME_PICKER"
 					[inputData]="field"
 					[disabled]="true"
 				></hyr-dynamic-input-painter>
-				<span class="fs-14 text-capitalize" *ngIf="field.type !== inputBuilderTypes.UPLOAD">
+				<span
+					class="fs-14 text-capitalize"
+					*ngIf="field.type !== inputBuilderTypes.UPLOAD && field.type !== inputBuilderTypes.TIME_PICKER"
+				>
 					<div *ngFor="let value of field.values">
 						{{ value.value }}
 						<div class="px-2" *ngIf="value.comment">
