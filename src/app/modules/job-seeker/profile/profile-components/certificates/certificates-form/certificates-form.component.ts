@@ -87,15 +87,8 @@ export class CertificatesFormComponent implements OnInit {
 		this.ref.detectChanges();
 		if (this.sectionData && this.sectionData.value) {
 			const value = this.sectionData.value.map((item: any) => {
-				this.addNewForm();
-				this.startDates.push({
-					...this.startDate,
-					validation: { ...this.startDate.validation, max: generateDateObject(item.end_date) },
-				});
-				this.endDates.push({
-					...this.endDate,
-					validation: { ...this.endDate.validation, min: generateDateObject(item.start_date) },
-				});
+				this.addNewForm(item.start_date, item.end_date);
+
 				return {
 					...item,
 					start_date: generateDateObject(item.start_date),
@@ -122,7 +115,25 @@ export class CertificatesFormComponent implements OnInit {
 		return this.certificatesForms.controls[index] as FormGroup;
 	}
 
-	addNewForm(): void {
+	addNewForm(startDateString?: string, endDateString?: string): void {
+		const startDate = startDateString ? new Date(startDateString) : new Date();
+		const endDate = endDateString ? new Date(endDateString) : new Date();
+		startDate.setDate(startDate.getDate() + 1);
+		endDate.setDate(endDateString ? endDate.getDate() - 1 : endDate.getDate());
+
+		this.startDates.push({
+			...this.startDate,
+			validation: {
+				...this.startDate.validation,
+				max: generateDateObject(endDate),
+			},
+		});
+
+		this.endDates.push({
+			...this.endDate,
+			value: generateDateObject(startDate),
+			validation: { ...this.endDate.validation, min: generateDateObject(startDate) },
+		});
 		this.certificatesForms.push(this.generateNewGroup());
 	}
 
@@ -138,6 +149,8 @@ export class CertificatesFormComponent implements OnInit {
 
 	removeCertificate(index: number): void {
 		this.certificatesForms.removeAt(index);
+		this.startDates.splice(index, 1);
+		this.endDates.splice(index, 1);
 	}
 
 	dateUpdated(event: any, index: number): void {
