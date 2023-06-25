@@ -6,6 +6,7 @@
 				[form]="formGroup"
 				[filter]="searchQuery.status"
 				[hideInputSearch]="true"
+				(searchReset)="searchReset($event)"
 				class="w-lg-100"
 			></hyr-shared-filters>
 			<hyr-button
