@@ -14,6 +14,7 @@ import { compareObject } from '@shared/utilities/object';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { LocationStrategy } from '@angular/common';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',
@@ -44,7 +45,14 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
-	) {}
+		private location: LocationStrategy,
+	) {
+		// check if back or forward button is pressed.
+		history.pushState(null, '', window.location.href);
+		this.location.onPopState(() => {
+			this.checkCondition();
+		});
+	}
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -66,18 +74,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		or if t hey chooses to exit without saving these changes
 		*/
 		this.router.events.subscribe(event => {
-			if (event instanceof NavigationStart) {
-				this.extraFieldChanges = compareObject(this.extraFieldsList, this.extraFieldsListClone);
-				if (
-					!this.extraFieldChanges &&
-					!this.dismissChanges &&
-					!this.deleteAllExtraFields &&
-					!this.submitChangesClicked
-				) {
-					const currentRoute = this.router.routerState;
-					this.router.navigateByUrl(currentRoute.snapshot.url, { skipLocationChange: true });
-					this.showRedirectionConfirmation(event);
-				}
+			if (event instanceof NavigationStart && event.navigationTrigger !== 'popstate') {
+				this.checkCondition(event);
 			}
 		});
 	}
@@ -90,9 +88,11 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				this.dismissChanges = true;
-				this.router.navigateByUrl(event.url);
+				event ? this.router.navigateByUrl(event.url) : history.back();
 			},
-			() => {},
+			() => {
+				event ? '' : history.pushState(null, '', window.location.href);
+			},
 		);
 	}
 
@@ -295,5 +295,19 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	checkCondition(event?: NavigationStart): void {
+		this.extraFieldChanges = compareObject(this.extraFieldsList, this.extraFieldsListClone);
+		if (
+			!this.extraFieldChanges &&
+			!this.dismissChanges &&
+			!this.deleteAllExtraFields &&
+			!this.submitChangesClicked
+		) {
+			const currentRoute = this.router.routerState;
+			this.router.navigateByUrl(currentRoute.snapshot.url, { skipLocationChange: false });
+			this.showRedirectionConfirmation(event);
+		}
 	}
 }
