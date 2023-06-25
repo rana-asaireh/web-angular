@@ -75,6 +75,7 @@ export class RolesListComponent implements OnInit {
 								role.name,
 						};
 					});
+					this.roles.totalDocs = roles?.totalDocs;
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
 						roles.totalDocs,
