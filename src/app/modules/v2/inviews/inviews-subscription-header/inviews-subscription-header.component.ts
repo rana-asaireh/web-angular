@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { InviewsSubscription } from '@shared/models/inviews.model';
 
 @Component({
@@ -6,7 +6,40 @@ import { InviewsSubscription } from '@shared/models/inviews.model';
 	templateUrl: './inviews-subscription-header.component.html',
 	styleUrls: ['./inviews-subscription-header.component.scss'],
 })
-export class InviewsSubscriptionHeaderComponent {
+export class InviewsSubscriptionHeaderComponent implements OnChanges {
 	@Input() subscription: InviewsSubscription | undefined;
+	subscriptionClass = '';
 	constructor() {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.subscription?.currentValue) {
+			this.changeBackgroundClass();
+		}
+	}
+
+	changeBackgroundClass(): void {
+		if (this.subscription) {
+			const timeToEnd = this.timeBetweenTwoDates();
+			this.subscriptionClass = 'bg_subscription_active';
+
+			if (
+				(this.subscription.days !== 0 && timeToEnd < this.subscription.days / 3) ||
+				(this.subscription.no_of_credits !== 0 &&
+					this.subscription.no_of_credits / 3 < this.subscription.used_credits)
+			) {
+				this.subscriptionClass = 'bg_subscription_nocredit';
+			}
+			if (this.subscription?.status === 'NOT_ACTIVE') {
+				this.subscriptionClass = 'bg_subscription_expire';
+			}
+		}
+	}
+
+	timeBetweenTwoDates(): number {
+		if (this.subscription?.end_date) {
+			const date1 = new Date();
+			const date2 = new Date(this.subscription.end_date);
+			return (date2.getTime() - date1.getTime()) / 86400000;
+		}
+		return 999999999;
+	}
 }

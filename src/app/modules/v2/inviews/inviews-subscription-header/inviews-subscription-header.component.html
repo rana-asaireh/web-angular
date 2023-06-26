@@ -1,4 +1,4 @@
-<div *ngIf="subscription" class="p-3 bg_subscription_active">
+<div *ngIf="subscription" [class]="'p-3 ' + (subscriptionClass ? subscriptionClass : '')">
 	<div>
 		<span class="text-dark font-weight-bold">
 			{{ subscription?.plan_title || ('talent_acquisition.custom_plan' | translate) }}

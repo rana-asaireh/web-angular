@@ -2005,9 +2005,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadBenefits();
 			this.loadCurrencies({ loadDefault: true });
 			this.loadTargetedOrgStructures();
-			// if(this.websiteSettings?.inviews_settings.enabled){
-			// 	this.loadInviewsJobs();
-			// }
 		}
 		if (!this.stageTemplatesEnabled) {
 			this.getStages();

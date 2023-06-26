@@ -1,6 +1,6 @@
 {
     "man_power_plan": {
-        "you_need_to_renew" : "بحاجة إلى تجديد الاشتراك",
+        "you_need_to_renew" : "الاشتراك ليس فعال",
         "move_back_header": "الرجوع إلى المرحلة السابفة",
         "move_back_body": "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",
         "created_inviews_jobs_successfully": "تم إنشاء وظائف إنفيوز بنجاح",

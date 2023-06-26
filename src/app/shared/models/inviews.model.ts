@@ -140,8 +140,10 @@ export interface InviewsSubscription {
 	no_of_credits: number;
 	used_credits: number;
 	start_date: string;
-	end_date: Date | null;
+	end_date: string | null;
 	suspend: boolean;
 	renewal: boolean;
 	plan_title: string;
+	days: number;
+	status: string;
 }

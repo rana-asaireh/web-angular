@@ -218,16 +218,28 @@ export class StageFormComponent implements OnInit {
 	}
 
 	loadStageData(): void {
-		combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
+		combineLatest([
+			this.loadStageInfo(this.id),
+			this.loadActions(),
+			this.websiteSettingsService.websiteSettingsObservable$,
+		]).subscribe(([stageDetails, actions, webSiteSettings]) => {
 			this.stageDetails = stageDetails;
 			this.associatedActionsList = actions;
 			this.fillStageData(stageDetails, actions);
-		});
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.websiteSettings = webSiteSettings;
+			if (!this.websiteSettings?.inviews_settings?.enabled) {
+				const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
+				if (inviewsStage) {
+					const inviewsOption = this.associatedAction.options?.find(
+						action => action.key === inviewsStage._id,
+					);
+					if (inviewsOption) {
+						inviewsOption.disabled = true;
+					}
+				}
+			}
 		});
 	}
-
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
 		if (stageDetails.actions && stageDetails.actions[0]) {
 			this.selectedAction =
