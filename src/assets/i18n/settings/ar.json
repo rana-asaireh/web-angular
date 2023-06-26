@@ -533,6 +533,7 @@
         "jobOffer": "عرض العمل",
         "jobOffer_generate": "إنشاء عرض العمل",
         "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
+        "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
         "stageBuilder_create": "منشئ المراحل",
         "jobBenefits": "مزايا/ خصومات الوظيفة",
         "jobBenefits_create": "إنشاء المزايا/ الخصومات للوظيفة",
@@ -1148,7 +1149,7 @@
         "stages_builder": {
             "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
-            "initial_candidate_signature" : "توقيع المرشح الأولي",
+            "initial_signature" : "توقيع الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",

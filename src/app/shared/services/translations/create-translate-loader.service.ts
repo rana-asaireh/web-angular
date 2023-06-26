@@ -10,6 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 export class CreateTranslateLoader {
 	constructor() {}
 	static createTranslateLoader(http: HttpClient): TranslateHttpLoader | ModuleTranslateLoader {
+		return new TranslateHttpLoader(http, `${apiPaths.admin.dictionary.getAll}?lang=`, '');
 		if (window.location.origin.includes('localhost')) {
 			return moduleHttpLoaderFactory(http);
 		} else {
@@ -55,6 +56,8 @@ function moduleHttpLoaderFactory(http: HttpClient): any {
 			{ baseTranslateUrl, moduleName: 'assessment-builder', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'audit-log', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'career-fair-events', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'privacy', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'terms-and-conditions', pathTemplate },
 		],
 	};
 	return new ModuleTranslateLoader(http, options);
