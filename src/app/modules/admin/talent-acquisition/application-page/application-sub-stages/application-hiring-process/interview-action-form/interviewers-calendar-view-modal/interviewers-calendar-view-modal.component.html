@@ -14,7 +14,7 @@
 	</div>
 	<full-calendar *ngIf="calendarOptions" #calendar [options]="calendarOptions">
 		<ng-template #eventContent let-event>
-			<div class="fc-event-main-frame" [ngbTooltip]="event.timeText + ' - ' + event.event.title">
+			<div class="fc-event-main-frame" [ngbTooltip]="event.timeText + ' - ' + event.event.title" container="body">
 				<div class="fc-event-title-container">
 					<div class="fc-event-title fc-sticky text-center">
 						{{ event.event.extendedProps?.initials || event.event.title }}
