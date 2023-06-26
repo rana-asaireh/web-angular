@@ -4,6 +4,7 @@ import { CalendarOptions, EventSourceInput } from '@fullcalendar/core';
 import TimeGridPlugin from '@fullcalendar/timegrid';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { CALENDAR_EVENTS_COLORS } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UserEvent, UserEventCalendar } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -21,6 +22,7 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 	calendarOptions!: CalendarOptions;
 	startDate!: Date;
 	endDate!: Date;
+	loading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -74,28 +76,41 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 	}
 
 	loadCalendar(): void {
+		this.loading = true;
 		this.userService
 			.getCalendarView({
 				start_date: this.startDate.toISOString(),
 				end_date: this.endDate.toISOString(),
 				'interviewers[]': this.interviewers,
 			})
-			.subscribe((data: UserEventCalendar[]) => {
-				const events: EventSourceInput = [];
-				data.forEach((userEventCalendar: UserEventCalendar) => {
-					userEventCalendar.calendar.forEach((userEvent: UserEvent) => {
-						const start = spacetime(userEvent.start.dateTime, userEvent.start.timeZone);
-						const end = spacetime(userEvent.end.dateTime, userEvent.end.timeZone);
+			.subscribe(
+				(data: UserEventCalendar[]) => {
+					const events: EventSourceInput = [];
+					data.forEach((userEventCalendar: UserEventCalendar, index: number) => {
+						userEventCalendar.calendar.forEach((userEvent: UserEvent) => {
+							const start = spacetime(userEvent.start.dateTime, userEvent.start.timeZone);
+							const end = spacetime(userEvent.end.dateTime, userEvent.end.timeZone);
 
-						events.push({
-							title: userEventCalendar.interviewer.full_name,
-							start: start.toNativeDate(),
-							end: end.toNativeDate(),
+							events.push({
+								initials:
+									userEventCalendar.interviewer.first_name?.charAt(0) +
+									' ' +
+									userEventCalendar.interviewer.last_name?.charAt(0),
+								title: userEventCalendar.interviewer.full_name,
+								start: start.toNativeDate(),
+								end: end.toNativeDate(),
+								backgroundColor: CALENDAR_EVENTS_COLORS[index],
+								borderColor: CALENDAR_EVENTS_COLORS[index],
+							});
 						});
 					});
-				});
-				this.calendarOptions.events = events;
-			});
+					this.calendarOptions.events = events;
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	loadNextWeek(): void {

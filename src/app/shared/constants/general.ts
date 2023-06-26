@@ -177,3 +177,16 @@ export const OFFER_LETTER_VARIABLE_TYPE = {
 	OFFER: 1,
 	ROUTING_DOC: 2,
 };
+
+export const CALENDAR_EVENTS_COLORS = [
+	'#DB8A8A',
+	'#DBBB8A',
+	'#DBD38A',
+	'#C6DB8A',
+	'#96DB8A',
+	'#8ADBBE',
+	'#8AB4DB',
+	'#8C8ADB',
+	'#C18ADB',
+	'#DB8ABD',
+];
