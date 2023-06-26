@@ -8,6 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
+import { environment } from 'src/environments/environment';
 
 @Component({
 	selector: 'hyr-employer-signup',
@@ -79,27 +80,35 @@ export class EmployerSignupComponent implements OnInit {
 			...this.filledData,
 			mother_company_location: null,
 		};
-		this.authService
-			.signupEmployer({
-				step: this.activeStepNumber + 1,
-				...this.profileData,
-			})
-			.subscribe(
-				() => {
-					if (this.activeStepNumber === 1) {
-						this.isSuccessfullyRegistered = true;
-						return;
-					}
-					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-					this.activeStepNumber = this.activeStepNumber + 1;
-					this.registrationFormStep = employerRegistrationFromStepsSchema[this.activeStepNumber];
-					this.formSections = this.employerRegistrationFromStepsSchema[this.activeStepNumber].sections;
-					this.isSubmitDisabled = false;
-				},
-				() => {
-					this.isSubmitDisabled = false;
-				},
-			);
+
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: string) => {
+				this.authService
+					.signupEmployer({
+						step: this.activeStepNumber + 1,
+						...this.profileData,
+						token,
+					})
+					.subscribe(
+						() => {
+							if (this.activeStepNumber === 1) {
+								this.isSuccessfullyRegistered = true;
+								return;
+							}
+							this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+							this.activeStepNumber = this.activeStepNumber + 1;
+							this.registrationFormStep = employerRegistrationFromStepsSchema[this.activeStepNumber];
+							this.formSections = this.employerRegistrationFromStepsSchema[
+								this.activeStepNumber
+							].sections;
+							this.isSubmitDisabled = false;
+						},
+						() => {
+							this.isSubmitDisabled = false;
+						},
+					);
+			});
+		});
 	}
 
 	uploadStarted(): void {
