@@ -973,6 +973,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.ASSESSMENT)) {
 			return this.activeAssessment?.status === SUBMISSION_STATUS.COMPLETED;
 		}
+
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INVIEWS)) {
+			return true;
+		}
+
 		return false;
 	}
 
