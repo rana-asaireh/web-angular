@@ -179,11 +179,10 @@ export const OFFER_LETTER_VARIABLE_TYPE = {
 };
 
 export const CALENDAR_EVENTS_COLORS = [
-	'#DB8A8A',
-	'#DBBB8A',
-	'#DBD38A',
-	'#C6DB8A',
-	'#96DB8A',
+	'#3AA6B9',
+	'#98EECC',
+	'#C38154',
+	'#4F709C',
 	'#8ADBBE',
 	'#8AB4DB',
 	'#8C8ADB',

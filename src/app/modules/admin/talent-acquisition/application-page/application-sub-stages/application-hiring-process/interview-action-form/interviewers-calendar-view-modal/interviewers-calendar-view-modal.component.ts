@@ -42,6 +42,7 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 			initialView: 'timeGridWeek',
 			plugins: [TimeGridPlugin],
 			allDaySlot: false,
+			slotEventOverlap: false,
 			customButtons: {
 				prev: {
 					click: () => {
@@ -93,9 +94,9 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 
 							events.push({
 								initials:
-									userEventCalendar.interviewer.first_name?.charAt(0) +
+									userEventCalendar.interviewer.first_name?.substring(0, 2) +
 									' ' +
-									userEventCalendar.interviewer.last_name?.charAt(0),
+									userEventCalendar.interviewer.last_name?.substring(0, 2),
 								title: userEventCalendar.interviewer.full_name,
 								start: start.toNativeDate(),
 								end: end.toNativeDate(),
