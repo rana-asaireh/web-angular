@@ -94,8 +94,10 @@ export class InviewsService {
 		);
 	}
 
-	downloadInviewsReport(invitationId: string): Observable<string> {
-		return this.http.get<string>(apiPaths.integrations.inviews.downloadInviewsReport.replace('{id}', invitationId));
+	downloadInviewsReport(invitationId: string): Observable<Blob> {
+		return this.http.get(apiPaths.integrations.inviews.downloadInviewsReport.replace('{id}', invitationId), {
+			responseType: 'blob',
+		});
 	}
 
 	cultureFitLevel(value: number): string {

@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "candidate_report" : "Candidate Report",
         "report": "Report",
         "re_invited_successfully" : "Reinvited successfully",
         "preview_report" : "Preview Report",

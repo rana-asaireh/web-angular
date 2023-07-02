@@ -33,6 +33,7 @@ export interface InviewsInterviewResult {
 	status?: string;
 	message?: string;
 	report_link?: string;
+	report_data?: { candidate: { first_name: string; last_name: string } };
 }
 
 export interface InviewsStatusResponse {

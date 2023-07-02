@@ -56,6 +56,7 @@ import {
 	InviewsSubscription,
 	InvitationBody,
 } from '@shared/models/inviews.model';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -446,7 +447,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return invitation.stage_id === this.stageToView?._id;
 		});
 		if (currentIniewsStage) {
-			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe();
+			this.inviewsService.downloadInviewsReport(currentIniewsStage.invitation_id).subscribe((data: Blob) => {
+				const candidateInterview = this.inviewsInterviewResult?.report_data?.candidate;
+				const fileName = candidateInterview?.first_name
+					? `${candidateInterview.first_name} ${candidateInterview.last_name}`
+					: this.translateService.instant('talent_acquisition.candidate_report');
+				downloadFileUsingBlob(fileName, data);
+			});
 		}
 	}
 

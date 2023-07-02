@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "candidate_report" : "تقرير المرشح",
         "report": "التقرير",
         "re_invited_successfully" : "تم إعادة إرسال الدعوة بنجاح",
         "preview_report" : "عرض التقرير",
