@@ -1,6 +1,6 @@
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { JobTemplateService } from './../services/job-template.service';
+import { JobTemplateService } from '../services/job-template.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
