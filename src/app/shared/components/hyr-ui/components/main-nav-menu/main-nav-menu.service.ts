@@ -879,9 +879,8 @@ export class MainNavMenuService {
 		this.reloadDictionaryCategoriesEvent.emit();
 	}
 
-	triggerMainNavDisplay(): void {
-		this.showMainNav = !this.showMainNav;
-		this.triggerShowMainNavSubject.next(this.showMainNav);
+	triggerMainNavDisplay(showMainNav: boolean): void {
+		this.triggerShowMainNavSubject.next(showMainNav);
 	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());

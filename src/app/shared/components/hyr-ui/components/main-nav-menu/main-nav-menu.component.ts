@@ -74,6 +74,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.sidebar?.nativeElement?.classList.toggle('close');
 		this.isCollapsed = !!this.sidebar?.nativeElement.classList.contains('close');
 		localStorage.setItem('navbarStatus', this.isCollapsed.toString());
+		this.mainNavService.triggerMainNavDisplay(this.isCollapsed.toString() === 'true');
 	}
 
 	getMainNavSections(
