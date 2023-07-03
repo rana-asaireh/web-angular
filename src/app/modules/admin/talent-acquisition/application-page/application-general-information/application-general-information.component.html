@@ -33,7 +33,7 @@
 					<span class="text-body-color"
 						>{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
 					</span>
-					<div *ngIf="fields.blocked" class="text-danger">
+					<div *ngIf="fields.blacklisted" class="text-danger">
 						{{ 'talent_acquisition.blacklisted' | translate }}
 					</div>
 

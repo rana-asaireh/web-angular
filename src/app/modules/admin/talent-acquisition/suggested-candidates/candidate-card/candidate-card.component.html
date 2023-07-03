@@ -72,7 +72,7 @@
 					>{{ 'talent_acquisition.reference_id' | translate }}:
 					<span class="text-primary">{{ profile.job_seeker_sequential_id }}</span>
 				</span>
-				<span *ngIf="profile.blocked" class="text-danger"
+				<span *ngIf="profile.blacklisted" class="text-danger"
 					>{{ 'talent_acquisition.blacklisted' | translate }}
 				</span>
 			</div>

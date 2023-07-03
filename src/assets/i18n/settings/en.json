@@ -732,7 +732,8 @@
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
-        "Officer" : "Officer"
+        "Officer" : "Officer",
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
 
     },
     "evaluation_form": {

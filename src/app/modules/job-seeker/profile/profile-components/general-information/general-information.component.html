@@ -45,7 +45,7 @@
 						{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
 					</span>
 					<span
-						*ngIf="fields.blocked && currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER"
+						*ngIf="fields.blacklisted && currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER"
 						class="text-danger"
 					>
 						{{ 'talent_acquisition.blacklisted' | translate }}

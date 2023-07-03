@@ -144,13 +144,13 @@ export class PermissionsService {
 			return (
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
-				!additionalData?.applicationData?.jobseeker?.blocked
+				!additionalData?.applicationData?.jobseeker?.blacklisted
 			);
 		} else if (action === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_blacklist) {
 			return (
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
-				additionalData?.applicationData?.jobseeker?.blocked
+				additionalData?.applicationData?.jobseeker?.blacklisted
 			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {

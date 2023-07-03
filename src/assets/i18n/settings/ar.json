@@ -720,7 +720,9 @@
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
-         "Officer": "ضابط التهيئة"
+         "Officer": "ضابط التهيئة",
+          "candidateSearch_blacklist":"القائمة السوداء لبحث المرشح"
+
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

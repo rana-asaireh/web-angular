@@ -165,5 +165,5 @@ export interface Profile {
 	last_login_date?: Date;
 	preferred_currency?: Currency;
 	uploaded_by: UploadedBy;
-	blocked: boolean;
+	blacklisted: boolean;
 }

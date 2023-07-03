@@ -14,10 +14,8 @@
 					class="mr-2 text-body fs-14"
 					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 				>
-					{{ unit?.translations?.[lang]?.name || unit.name
-
-
-					}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
+					{{ unit?.translations?.[lang]?.name || unit.name}}
+					<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 				</span>
 			</div>
 			<div *ngIf="hiringMgrsStr !== ''">

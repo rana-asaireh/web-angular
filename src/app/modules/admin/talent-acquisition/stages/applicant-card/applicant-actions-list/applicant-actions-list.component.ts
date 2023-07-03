@@ -95,7 +95,12 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	isLoading = false;
 	generatedActions: ApplicantAction[] = [];
 
+	// to take the changes in some cases when some inputs change like in the prfoile when add to blacklist or remomve
 	ngOnChanges(): void {
+		this.ngAfterViewInit();
+	}
+
+	ngAfterViewInit(): void {
 		this.actionsList = [
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
@@ -318,21 +323,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 		];
 
-		// show only the required icons if actions input is passed
-		Promise.resolve().then(() => {
-			// if no actions were passed all action list will be assigned
-			if (!this.actions.length) {
-				this.generatedActions = this.actionsList;
-			} else {
-				// if actions were passed, only assign the ones passed.
-				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
-					this.actions.includes(action.key),
-				);
-			}
-		});
-	}
-
-	ngAfterViewInit(): void {
 		// check from settings if we able to apply candidate or invite him to the job
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.actionsList.push({
@@ -348,6 +338,19 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			});
+		});
+
+		// show only the required icons if actions input is passed
+		Promise.resolve().then(() => {
+			// if no actions were passed all action list will be assigned
+			if (!this.actions.length) {
+				this.generatedActions = this.actionsList;
+			} else {
+				// if actions were passed, only assign the ones passed.
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
+			}
 		});
 	}
 
