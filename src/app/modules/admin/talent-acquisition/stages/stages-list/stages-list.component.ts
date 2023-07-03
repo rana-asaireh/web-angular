@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Stage } from '@shared/models/stages.model';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,8 +8,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './stages-list.component.html',
 	styleUrls: ['./stages-list.component.scss'],
 })
-export class StagesListComponent {
+export class StagesListComponent implements AfterViewInit {
 	constructor(private currentUserService: CurrentUserService) {}
+
+	ngAfterViewInit(): void {
+		this.updateContainerWidth(window.outerWidth);
+	}
 
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
@@ -28,35 +32,19 @@ export class StagesListComponent {
 		count: 0,
 	};
 	@Output() stageSelected = new EventEmitter();
+	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
 
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	CURRENT_LANGUAGE = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 
-	getStageHeadClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.JUNK) {
-			return 'btn-danger';
-		} else if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'btn-primary';
-		} else {
-			return 'bg-light-blue-300';
-		}
+	onResize($event: any): void {
+		this.updateContainerWidth($event.target.outerWidth);
 	}
-
-	getStageClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.JUNK) {
-			return 'bg-light-danger';
-		} else if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'bg-primary';
-		} else {
-			return 'bg-light-blue-200';
-		}
-	}
-
-	getTextClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'text-white';
-		} else {
-			return 'text-primary';
+	updateContainerWidth(value: number): void {
+		const sidebar = document.querySelector('.sidebar');
+		const isSideBarClosed = localStorage.getItem('navbarStatus');
+		if (this.stagesListContainer && sidebar?.clientWidth) {
+			this.stagesListContainer.nativeElement.style.maxWidth = `${value - (80 + (isSideBarClosed ? 48 : 240))}px`;
 		}
 	}
 }

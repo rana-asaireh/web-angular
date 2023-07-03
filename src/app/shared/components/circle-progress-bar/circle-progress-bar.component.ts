@@ -25,11 +25,15 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 		const posX = canvas.width / 2;
 		const posY = canvas.height / 2;
 		const radius = this.size === 'md' ? 50 : 80;
-		const color = this.color
+		context.clearRect(0, 0, canvas.width, canvas.height);
+		const gradient = context.createLinearGradient(0, 0, 40, 40);
+		const primaryColor = this.color
 			? this.color
 			: getComputedStyle(document.documentElement).getPropertyValue('--primary');
-		context.clearRect(0, 0, canvas.width, canvas.height);
-
+		const primaryLightColor = primaryColor + '30';
+		gradient.addColorStop(1, primaryColor);
+		gradient.addColorStop(0.5, primaryLightColor);
+		gradient.addColorStop(0, primaryColor);
 		// draw main canvas circle
 		context.beginPath();
 		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 360));
@@ -39,7 +43,7 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 
 		// draw colored canvas value
 		context.beginPath();
-		context.strokeStyle = color;
+		context.strokeStyle = gradient;
 		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 3.6 * this.value));
 		context.stroke();
 	}

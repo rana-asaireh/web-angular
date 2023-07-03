@@ -50,8 +50,17 @@
 	[formGroup]="form"
 	*ngIf="input.config?.isNgbRadio"
 >
-	<div class="btn-group" ngbRadioGroup [formControlName]="input.key" [ngClass]="input.config?.classes">
-		<div ngbButtonLabel class="custom-control custom-radio" *ngFor="let radio of input?.config?.values; index as i">
+	<div
+		class="btn-group btn-group-toggle"
+		ngbRadioGroup
+		[formControlName]="input.key"
+		[ngClass]="[input.config?.classes ? input.config?.classes : '', block ? 'w-100' : '']"
+	>
+		<div
+			ngbButtonLabel
+			class="btn-outline-primary d-flex align-items-center justify-content-center"
+			*ngFor="let radio of input?.config?.values; index as i"
+		>
 			<input
 				class="custom-control-input"
 				ngbButton
@@ -61,8 +70,8 @@
 				[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
 				(change)="inputChanged(radio.value)"
 			/>
-			<label class="custom-control-label" [for]="input.key + i">
-				{{ radio.label | translate }}
+			<label class="m-0 cursor-pointer" [for]="input.key + i">
+				<span [ngClass]="radio.icon"></span> {{ radio.label | translate }}
 			</label>
 		</div>
 	</div>

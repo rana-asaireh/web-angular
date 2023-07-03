@@ -1,27 +1,49 @@
-<div class="row">
+<div class="row text-left">
 	<div class="col-12 mb-3">
-		<div class="d-flex justify-content-between border-bottom py-2">
+		<div class="d-flex flex-wrap justify-content-between row-gap-1 py-2">
 			<div class="d-flex flex-column">
-				<h2 class="fs-18 mb-0 text-headings">
+				<h2 class="mb-0 text-headings font-weight-bold">
 					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
 				</h2>
-				<span class="fs-14 text-body mt-3"
-					>{{ 'man_power_plan.org_structure' | translate }}:
+				<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0">
+					{{ 'man_power_plan.organization_structure' | translate }}
+				</h6>
+				<span *ngIf="jobDetails?.basic_details?.org_structure?.name" class="fs-14 text-body mt-1">
 					{{ jobDetails?.basic_details?.org_structure?.name }}</span
 				>
-				<div class="fs-14" *ngIf="jobDetails?.basic_details?.org_structure_units?.length">
-					<span>{{ 'man_power_plan.units' | translate }}:</span>
-					<span class="mr-2" *ngFor="let unit of jobDetails?.basic_details?.org_structure_units; let last">
-						{{ unit?.translations?.[lang]?.name ||  unit.name }}<span *ngIf="!last">,</span>
-					</span>
-				</div>
+				<span
+					*ngIf="jobDetails?._id"
+					class="text-links text-underlined cursor-pointer"
+					[routerLink]="'/jobs/details/' + jobDetails._id"
+				>
+					{{ 'man_power_plan.view_job_details' | translate }}
+				</span>
 			</div>
-			<hyr-back
-				class="mt-3 mt-md-0"
-				[url]="{
-					link: selectedStageInUrl ? undefined : 'admin/man-power-plan/published-jobs'
-				}"
-			></hyr-back>
+			<div class="d-flex gap-1 flex-wrap w-lg-100">
+				<hyr-applicants-top-bar
+					*ngIf="jobDetails"
+					buttonsToShow="besideBackButton"
+					[isLoading]="isLoading"
+					[jobId]="jobId"
+					[jobQuestionnaireId]="jobDetails?.questionnaire?._id"
+					[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
+					[activeStage]="activeStage"
+					(cvUploaded)="cvUploaded($event)"
+					(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
+					(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
+					(sortApplicantsClicked)="sortApplicantsClicked($event)"
+					(sortingCriteriaUpdated)="getJobDetails(jobId)"
+					[stagesList]="stagesList"
+					[websiteSettings]="websiteSettings"
+					class="w-lg-100"
+				></hyr-applicants-top-bar>
+				<hyr-back
+					class="mt-0 w-lg-100"
+					[url]="{
+						link: selectedStageInUrl ? undefined : 'admin/man-power-plan/published-jobs'
+					}"
+				></hyr-back>
+			</div>
 		</div>
 	</div>
 
@@ -50,20 +72,56 @@
 		<hyr-spinner></hyr-spinner>
 	</div>
 
-	<div class="col-lg-9" *ngIf="applicantsList">
+	<div class="col-12" *ngIf="applicantsList">
 		<div class="mb-3">
 			<div class="d-flex">
-				<hyr-search-input
+				<hyr-page-header-wrapper
+					class="w-100"
 					(resetSearch)="searchReset($event)"
 					[canShowFilter]="true"
 					[canShowSearch]="isSearchInputVisible"
 					(filterClicked)="isFilterShown = true"
-				></hyr-search-input>
+				>
+					<ng-template #item>
+						<hyr-applicants-top-bar
+							[isLoading]="isLoading"
+							buttonsToShow="besideSearchAndFilter"
+							[jobId]="jobId"
+							[jobQuestionnaireId]="jobDetails.questionnaire?._id"
+							[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
+							[activeStage]="activeStage"
+							(cvUploaded)="cvUploaded($event)"
+							(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
+							(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
+							(sortApplicantsClicked)="sortApplicantsClicked($event)"
+							(sortingCriteriaUpdated)="getJobDetails(jobId)"
+							[stagesList]="stagesList"
+							[websiteSettings]="websiteSettings"
+							*ngIf="jobDetails"
+							class="w-100"
+						></hyr-applicants-top-bar>
+					</ng-template>
+				</hyr-page-header-wrapper>
 			</div>
+		</div>
+		<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
+			<hyr-selection-bar
+				[activeStage]="activeStage"
+				[showSelectAllPages]="applicantsList.totalPages > 1"
+				[selectedItems]="selectedApplicantsIds"
+				[actions]="selectionActions"
+				[form]="formGroup"
+				(selectCurrentPage)="onSelectFirstPage($event)"
+				(selectAllPages)="onSelectAllPages($event)"
+				(actionSubmit)="selectionActionSubmit($event)"
+				class="col-6"
+			></hyr-selection-bar>
 			<hyr-applicants-top-bar
+				*ngIf="jobDetails"
 				[isLoading]="isLoading"
+				buttonsToShow="topBarButtons"
 				[jobId]="jobId"
-				[jobQuestionnaireId]="jobDetails.questionnaire?._id"
+				[jobQuestionnaireId]="jobDetails?.questionnaire?._id"
 				[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 				[activeStage]="activeStage"
 				(cvUploaded)="cvUploaded($event)"
@@ -74,18 +132,6 @@
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
-		</div>
-		<div class="mb-3" *ngIf="selectionActions?.length || activeStage?._id">
-			<hyr-selection-bar
-				[activeStage]="activeStage"
-				[showSelectAllPages]="applicantsList.totalPages > 1"
-				[selectedItems]="selectedApplicantsIds"
-				[actions]="selectionActions"
-				[form]="formGroup"
-				(selectCurrentPage)="onSelectFirstPage($event)"
-				(selectAllPages)="onSelectAllPages($event)"
-				(actionSubmit)="selectionActionSubmit($event)"
-			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
 			[interviewStage]="interviewStage"

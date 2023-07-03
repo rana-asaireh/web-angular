@@ -271,8 +271,9 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	// Check if the selected item is mongo id then it should be hidden
 	checkValue(value: any): string {
+		console.log(this.selectedItems);
 		const isMongoId = this.isMongoId(value);
-		return isMongoId ? '' : value;
+		return isMongoId ? value : value;
 	}
 
 	get selectedValues() {
@@ -611,7 +612,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (this._isComposing && !this.searchWhileComposing) {
 			return;
 		}
-
+		console.log('term', term);
 		this.searchTerm = term;
 		if (this._isTypeahead && (this._validTerm || this.minTermLength === 0)) {
 			this.typeahead.next(term);

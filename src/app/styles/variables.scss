@@ -45,7 +45,8 @@ $theme-colors: () !default;
 $body: #f2f3f9;
 $bg-light2-border-color: #e3d9ec;
 $bg-light2-background-color: #e9e2f0;
-
+$stage-header: #d2d4e5;
+$dark-green: #96b38a;
 $theme-colors: map-merge(
 	(
 		'primary': $primary,

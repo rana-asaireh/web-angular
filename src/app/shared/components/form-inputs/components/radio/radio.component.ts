@@ -10,6 +10,7 @@ import { FormGroup } from '@angular/forms';
 export class RadioComponent implements OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() block = false;
 	@Output() inputUpdated = new EventEmitter<any>();
 	// unique value for each radio button in group
 	@Input() controlName: any;

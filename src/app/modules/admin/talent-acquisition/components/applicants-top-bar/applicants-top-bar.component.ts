@@ -51,6 +51,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() jobQuestionnaireId: string | undefined;
 	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
+	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
@@ -92,9 +93,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
-				{ value: 'asc', label: this.translate.instant('others.asc') },
-				{ value: 'desc', label: this.translate.instant('others.desc') },
+				{ value: 'asc', label: this.translate.instant('others.asc'), icon: 'ri-arrow-up-line' },
+				{ value: 'desc', label: this.translate.instant('others.desc'), icon: 'ri-arrow-down-line' },
 			],
+			classes: 'h-md',
 		},
 		validations: { exists: true },
 	};
@@ -109,9 +111,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	splitAndSortApplicantsParams(params: ParamMap): void {
 		const sort_params = (params.get('sort') || '').split(':');
 		this.sortBy = sort_params[0] ? sort_params[0] : '';
-		this.sortApplicantsByList.answer = [this.sortBy];
-		this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
+
 		if (this.sortBy) {
+			this.sortApplicantsByList.answer = [this.sortBy];
+			this.formGroup.patchValue({ sort_applicants_by: this.sortBy });
 			this.sortType = sort_params[1] ? sort_params[1] : this.sortType;
 			this.sortTypeInput.answer = [this.sortType];
 			this.formGroup.patchValue({ sort_type: this.sortType });
@@ -125,7 +128,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			)?.length;
 		}
 
-		if (changes.websiteSettings.currentValue) {
+		if (changes?.websiteSettings?.currentValue) {
 			this.canViewUploadedByAgency =
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&

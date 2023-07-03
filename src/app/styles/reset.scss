@@ -90,3 +90,9 @@ hyr-job-seeker-layout {
 .paragraph-container > * {
 	margin: 0 !important;
 }
+
+button:focus,
+.btn:active:focus {
+	outline: none;
+	box-shadow: none;
+}

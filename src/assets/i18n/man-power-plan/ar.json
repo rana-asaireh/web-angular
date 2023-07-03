@@ -306,6 +306,9 @@
         "jobs_Stats":"احصائيات الوظائف",
         "date_closed_new":"اقفلت الوظيفة بتاريخ",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
-        "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف"
+        "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف",
+        "organization_structure":"الهيكل التنظيمي للمستخدم",
+        "view_job_details": "عرض تفاصيل الوظيفة"
+
     }
 }

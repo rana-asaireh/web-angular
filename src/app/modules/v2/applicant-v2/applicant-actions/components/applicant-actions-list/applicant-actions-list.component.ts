@@ -96,7 +96,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 		this.actionsList = [
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
-				icon: 'ri-eye-fill',
+				icon: 'ri-file-list-line',
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				label: 'talent_acquisition.view_documents',
@@ -104,7 +104,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
-				icon: 'arrow_forward',
+				icon: 'ri-share-forward-fill',
 				modal: this.moveCandidateToNextStageModal,
 				label: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction(
@@ -114,14 +114,14 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
-				icon: 'trending_up',
+				icon: 'ri-share-box-fill',
 				modal: this.rankApplicationModal,
 				label: 'talent_acquisition.rank_application',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF,
-				icon: 'picture_as_pdf',
+				icon: 'ri-download-line',
 				type: 'custom',
 				action: () => {
 					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
@@ -131,7 +131,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
-				icon: 'ri-user-fill',
+				icon: 'ri-eye-fill',
 				type: 'custom',
 				action: () => {
 					window.open(
@@ -143,7 +143,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
-				icon: 'ri-video-fill',
+				icon: 'ri-play-circle-fill',
 				modal: this.videoModal,
 				label: 'talent_acquisition.profile_video',
 				size: 'lg',
@@ -151,7 +151,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
-				icon: 'highlight_off',
+				icon: 'ri-spam-3-fill',
 				type: 'custom',
 				action: () => {
 					this.openRejectCandidateModal();
@@ -164,7 +164,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
-				icon: 'ri-file-text-line',
+				icon: 'ri-file-3-fill',
 				label: 'talent_acquisition.view_cv',
 				actionName: 'showCV',
 				type: 'link',
@@ -172,7 +172,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
-				icon: 'ri-price-tag-3-fill',
+				icon: 'ri-file-copy-line',
 				label: 'talent_acquisition.add_tags_key_new',
 				modal: this.addTagModal,
 				actionName: 'addTag',
@@ -190,7 +190,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
-				icon: 'ri-history-fill',
+				icon: 'ri-profile-line',
 				label: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
@@ -199,7 +199,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
-				icon: 'ri-folder-2-fill',
+				icon: 'ri-folder-3-line',
 				label: 'talent_acquisition.add_to_folder_key',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
@@ -270,7 +270,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
-				icon: 'feed',
+				icon: 'ri-article-line',
 				type: 'custom',
 				action: () => {
 					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
@@ -297,7 +297,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			this.actionsList.push({
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'ri-file-copy-line',
+				icon: 'ri-filter-fill',
 				label: settings.can_apply_candidate_to_job
 					? 'candidate_search.shortlist_against_job'
 					: 'candidate_search.invite_candidate_to_apply',
