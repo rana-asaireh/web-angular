@@ -174,12 +174,14 @@
 					*ngFor="let tag of applicantData.jobseeker.tags; let index = index"
 					class="rounded p-2 bg-primary-100 text-primary"
 				>
-					<span>#</span> <span class="pr-3">{{ tag.name }}</span>
-					<span
-						*ngIf="tag?.can_remove"
-						class="ri-delete-bin-fill border-left py-2 pl-2 cursor-pointer"
-						(click)="confirmRemoveTag(index)"
-					></span>
+					<div class="d-flex align-items-baseline">
+						<span>#</span> <span class="pr-3">{{ tag.name }}</span>
+						<span
+							*ngIf="tag?.can_remove"
+							class="ri-delete-bin-fill border-left py-2 pl-2 cursor-pointer"
+							(click)="confirmRemoveTag(index)"
+						></span>
+					</div>
 				</div>
 				<a class="cursor-pointer" (click)="showAddTagsModal()">{{
 					'talent_acquisition.add_new_tag' | translate
