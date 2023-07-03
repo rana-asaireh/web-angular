@@ -33,6 +33,10 @@
 					<span class="text-body-color"
 						>{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
 					</span>
+					<div *ngIf="fields.blocked" class="text-danger">
+						{{ 'talent_acquisition.blacklisted' | translate }}
+					</div>
+
 					<hyr-button
 						type="button"
 						(clicked)="getCv()"

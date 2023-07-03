@@ -52,6 +52,8 @@ export class ApplicationPageComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
 		APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_blacklist,
+		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_blacklist,
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;

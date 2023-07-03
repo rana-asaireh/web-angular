@@ -543,6 +543,25 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
 			},
+			{
+				config: { hideTopLabel: true, isFilterField: true },
+				key: 'blacklisted',
+				label: 'blacklisted',
+				options: [
+					{
+						_id: '1',
+						label: 'fields_list.yes',
+						option: 'yes',
+					},
+					{
+						_id: '2',
+						label: 'fields_list.no',
+						option: 'no',
+					},
+				],
+				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				answer: [],
+			},
 		] as DynamicInput[],
 	},
 	{
