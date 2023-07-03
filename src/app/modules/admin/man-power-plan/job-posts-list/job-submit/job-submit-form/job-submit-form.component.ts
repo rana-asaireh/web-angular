@@ -1589,6 +1589,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
 		}
+		if (changes?.formInitialValue.currentValue) {
+			this.initializeInviewsData();
+		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
@@ -2838,14 +2841,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 			this.inviewsOptions = inviewsJobsOptions;
-			this.inviewsDropdowns.forEach(dropdown => {
-				if (this.formInitialValue?.[dropdown.key]) {
-					this.selectedInviewsJobs.set(dropdown.key, this.formInitialValue?.[dropdown.key]);
-					this.modifyInviewsJobsOption(this.formInitialValue?.[dropdown.key], true);
-				}
-			});
-			this.refreshInviewsDropdownsOptions();
+			this.initializeInviewsData();
 		});
+	}
+
+	initializeInviewsData(): void {
+		this.inviewsDropdowns?.forEach(dropdown => {
+			if (this.formInitialValue?.[dropdown.key]) {
+				this.selectedInviewsJobs?.set(dropdown.key, this.formInitialValue?.[dropdown.key]);
+				this.modifyInviewsJobsOption(this.formInitialValue?.[dropdown.key], true);
+			}
+		});
+		this.refreshInviewsDropdownsOptions();
 	}
 
 	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
