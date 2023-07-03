@@ -54,8 +54,4 @@ export class ApplicantMainInfoComponent implements OnInit {
 		// or return no company
 		return {};
 	}
-
-	openProfile(): void {
-		window.open(`admin/talent-acquisition/candidate-search/profile/${this.jobSeekerData?._id}`);
-	}
 }
