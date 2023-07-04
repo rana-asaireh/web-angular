@@ -405,7 +405,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value, this.templateId),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.templateId),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -431,7 +431,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {

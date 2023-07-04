@@ -923,7 +923,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
-		console.log(currentStage);
 		// if current stage is Unsuccessful OR Successful, then no need to show the button
 		if (
 			currentStage.stage.order === STAGE_ORDER.UNSUCCESSFUL ||
@@ -983,8 +982,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INVIEWS)) {
-			console.log(currentStage.stage.skippable);
-			return currentStage?.stage?.skippable;
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				currentStage.stage.skippable ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES) ||
+				!currentStage.actions.length
+			);
 		}
 
 		return false;
