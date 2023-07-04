@@ -140,13 +140,13 @@ export class PermissionsService {
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM)
 			);
-		} else if (action === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_blacklist) {
+		} else if (action === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST) {
 			return (
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
 				!additionalData?.applicationData?.jobseeker?.blacklisted
 			);
-		} else if (action === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_blacklist) {
+		} else if (action === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST) {
 			return (
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&

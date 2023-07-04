@@ -87,21 +87,97 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
 		moveToInternalDatabase: () => this.moveToInternalDatabase(),
-		moveToblacklist: () => this.moveToblacklist(),
-		removeFromblacklist: () => this.removeFromblacklist(),
+		moveToBlacklist: () => this.moveToBlacklist(),
+		removeFromBlacklist: () => this.removeFromBlacklist(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
 	isLoading = false;
 	generatedActions: ApplicantAction[] = [];
+	isFirstLoad = true;
 
-	// to take the changes in some cases when some inputs change like in the prfoile when add to blacklist or remomve
+	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(): void {
-		this.ngAfterViewInit();
+		if (!this.isFirstLoad) {
+			this.updateBlacklistActions();
+		}
 	}
 
 	ngAfterViewInit(): void {
+		this.generateActionsList();
+		// check from settings if we able to apply candidate or invite him to the job
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.actionsList.push({
+				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+				icon: 'fact_check',
+				title: settings.can_apply_candidate_to_job
+					? 'candidate_search.shortlist_against_a_job'
+					: 'candidate_search.invite_candidate_to_apply',
+				message: settings.can_apply_candidate_to_job
+					? 'supre_to_move_this_candidate_to_applied'
+					: 'invite_candidate_to_apply',
+				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+			});
+		});
+		// show only the required icons if actions input is passed
+		Promise.resolve().then(() => {
+			// if no actions were passed all action list will be assigned
+			if (!this.actions.length) {
+				this.generatedActions = this.actionsList;
+			} else {
+				// if actions were passed, only assign the ones passed.
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
+			}
+		});
+		this.isFirstLoad = false;
+	}
+
+	updateBlacklistActions(): void {
+		[0, 1].forEach(index => {
+			this.generatedActions[index] = {
+				...this.generatedActions[index],
+				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index].key, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			};
+		});
+	}
+
+	generateActionsList(): void {
+		// we should keep the blacklist actions at the first
 		this.actionsList = [
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+				icon: 'no_accounts',
+				title: 'talent_acquisition.move_to_blacklist',
+				type: 'confirmation',
+				message: 'sure_to_move_this_candidate_to_blacklist',
+				actionName: 'moveToBlacklist',
+				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+				icon: 'account_circle',
+				title: 'talent_acquisition.remove_from_blacklist',
+				type: 'confirmation',
+				message: 'sure_to_remove_this_candidate_from_blacklist',
+				actionName: 'removeFromBlacklist',
+				isAllowed: this.permissionsService.isAllowedAction(
+					APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+					{
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					},
+				),
+			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 				icon: 'description',
@@ -294,64 +370,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM,
 				),
 			},
-			{
-				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_blacklist,
-				icon: 'no_accounts',
-				title: 'talent_acquisition.move_to_blacklist',
-				type: 'confirmation',
-				message: 'sure_to_move_this_candidate_to_blacklist',
-				actionName: 'moveToblacklist',
-				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_blacklist, {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
-			},
-			{
-				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_blacklist,
-				icon: 'account_circle',
-				title: 'talent_acquisition.remove_from_blacklist',
-				type: 'confirmation',
-				message: 'sure_to_remove_this_candidate_from_blacklist',
-				actionName: 'removeFromblacklist',
-				isAllowed: this.permissionsService.isAllowedAction(
-					APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_blacklist,
-					{
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					},
-				),
-			},
 		];
-
-		// check from settings if we able to apply candidate or invite him to the job
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.actionsList.push({
-				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'fact_check',
-				title: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_a_job'
-					: 'candidate_search.invite_candidate_to_apply',
-				message: settings.can_apply_candidate_to_job
-					? 'supre_to_move_this_candidate_to_applied'
-					: 'invite_candidate_to_apply',
-				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-			});
-		});
-
-		// show only the required icons if actions input is passed
-		Promise.resolve().then(() => {
-			// if no actions were passed all action list will be assigned
-			if (!this.actions.length) {
-				this.generatedActions = this.actionsList;
-			} else {
-				// if actions were passed, only assign the ones passed.
-				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
-					this.actions.includes(action.key),
-				);
-			}
-		});
 	}
 
 	canMoveCandidateToNextStage(): boolean {
@@ -373,6 +392,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		return true;
 	}
+
 	showModal(action: any): void {
 		if (action.key === 'move_candidate_to_next_stage') {
 			if (!this.canMoveCandidateToNextStage()) {
@@ -729,11 +749,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.closeModal();
 	}
 
-	moveToblacklist(): void {
+	moveToBlacklist(): void {
 		this.blacklistAction({ isBlacklist: true });
 	}
 
-	removeFromblacklist(): void {
+	removeFromBlacklist(): void {
 		this.blacklistAction({ isBlacklist: false });
 	}
 

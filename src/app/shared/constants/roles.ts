@@ -368,6 +368,6 @@ export const APPLICANT_ACTIONS_KEYS = {
 	SHOW_JOB_DETAILS: 'show_job_details',
 	APPLY_APPLICANT: 'apply_applicant',
 	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
-	MOVE_CANDIDATE_TO_blacklist: 'move_candidate_to_blacklist',
-	REMOVE_CANDIDATE_FROM_blacklist: 'remove_candidate_from_blacklist',
+	MOVE_CANDIDATE_TO_BLACKLIST: 'move_candidate_to_blacklist',
+	REMOVE_CANDIDATE_FROM_BLACKLIST: 'remove_candidate_from_blacklist',
 };

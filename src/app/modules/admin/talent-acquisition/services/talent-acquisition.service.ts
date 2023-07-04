@@ -184,11 +184,11 @@ export class TalentAcquisitionService {
 		isBlacklist: boolean;
 	}): Observable<JobSeeker> {
 		return this.http
-			.put(`${apiPaths.jobSeeker.blacklist.replace('{id}', jobSeekerId)}`, {
+			.put<JobSeeker>(`${apiPaths.jobSeeker.blacklist.replace('{id}', jobSeekerId)}`, {
 				blacklisted: isBlacklist,
 			})
 			.pipe(
-				map((data: any) => {
+				map((data: JobSeeker) => {
 					return data;
 				}),
 			);
