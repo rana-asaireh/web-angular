@@ -383,6 +383,11 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						label: 'fields_list.driving_license',
 						option: 'driving_license',
 					},
+					{
+						_id: '4',
+						label: 'fields_list.blacklisted',
+						option: 'blacklisted',
+					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
@@ -542,25 +547,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
-			},
-			{
-				config: { hideTopLabel: true, isFilterField: true },
-				key: 'blacklisted',
-				label: 'blacklisted',
-				options: [
-					{
-						_id: '1',
-						label: 'fields_list.yes',
-						option: 'yes',
-					},
-					{
-						_id: '2',
-						label: 'fields_list.no',
-						option: 'no',
-					},
-				],
-				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-				answer: [],
 			},
 		] as DynamicInput[],
 	},
