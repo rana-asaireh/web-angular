@@ -23,6 +23,7 @@ import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 @Component({
 	selector: 'hyr-job-interview-stage',
 	templateUrl: './job-interview-stage.component.html',
@@ -176,6 +177,15 @@ export class JobInterviewStageComponent implements OnInit {
 				this.interview.details.timezone,
 			);
 		}
+	}
+
+	rescheduleInterview(): void {
+		const modalReference = this.modalService.open(AcceptProfileModalComponent);
+		modalReference.componentInstance.fromCandidateSite = true;
+		modalReference.componentInstance.isApproveReasonRequired = true;
+		modalReference.result.then(data => {
+			console.log(data);
+		});
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
