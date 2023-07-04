@@ -305,6 +305,7 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "jobPost_inviews_jobs" : "وظائف إنفيوز",
         "scoringCriteria": "معيار الترتيب",
         "jobApplication_update_approvers": "تحديث المعتمدين لطلب التوظيف",
         "agencies_employees_create": "انشاء موظفي الوكالات",

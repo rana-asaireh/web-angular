@@ -1589,7 +1589,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
 		}
-		if (changes?.formInitialValue.currentValue) {
+		if (changes?.formInitialValue?.currentValue) {
 			this.initializeInviewsData();
 		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {

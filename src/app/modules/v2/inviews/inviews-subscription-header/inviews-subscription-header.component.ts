@@ -9,6 +9,7 @@ import { InviewsSubscription } from '@shared/models/inviews.model';
 export class InviewsSubscriptionHeaderComponent implements OnChanges {
 	@Input() subscription: InviewsSubscription | undefined;
 	subscriptionClass = '';
+	document = document;
 	constructor() {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.subscription?.currentValue) {

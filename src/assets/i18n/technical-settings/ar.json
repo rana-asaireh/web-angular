@@ -165,10 +165,10 @@
         "enable_expired_system": "تمكين النظام منتهي الصلاحية",
         "renew_system_remaining_days": "تجديد أيام النظام المتبقية",
         "inviews": {
-            "title": "Inviews Integration",
-            "enabled": "Enabled",
-            "api_link": "API Link",
-            "secret_key": "Secret Key"
+            "title": "إنفيوز",
+            "enabled": "مفعل",
+            "api_link": "لنك الAPI",
+            "secret_key": "المفتاح السري"
         }
     }
 }

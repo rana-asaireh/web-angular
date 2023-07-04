@@ -1,4 +1,9 @@
-<div *ngIf="subscription" [class]="'p-3 ' + (subscriptionClass ? subscriptionClass : '')">
+<div
+	*ngIf="subscription"
+	[class]="
+		'p-3 ' + (subscriptionClass ? (document.dir === 'rtl' ? subscriptionClass + '-rtl' : subscriptionClass) : '')
+	"
+>
 	<div>
 		<span class="text-dark font-weight-bold">
 			{{ subscription?.plan_title || ('talent_acquisition.custom_plan' | translate) }}
