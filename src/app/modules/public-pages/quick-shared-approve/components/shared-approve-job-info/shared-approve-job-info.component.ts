@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { JobSeeker } from '@shared/models/applicant';
-import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { Admin, JobPostGETModel, Recruiter } from '@shared/models/job-post.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { Router } from '@angular/router';
 import { USER_TYPES } from '@shared/constants/users';
@@ -14,6 +14,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class SharedApproveJobInfoComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() approver!: Admin | JobSeeker;
+	@Input() recruiters: Recruiter[] = [];
 	currentUserLanguage = '';
 
 	constructor(

@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { Admin, JobPostGETModel, Recruiter } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -31,6 +31,7 @@ export class SharedActionDataComponent implements OnInit {
 	};
 	@Input() currentStageName!: string;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
+	recruiters!: Recruiter[];
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
@@ -42,6 +43,15 @@ export class SharedActionDataComponent implements OnInit {
 		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			this.setPageDetails();
 		});
+		this.fillRecruiters();
+	}
+
+	fillRecruiters(): void {
+		if (this.actionType === this.pageActions.JOB_REQUISITION_ACTION) {
+			this.recruiters = this.jobPost?.basic_details?.recruiters;
+		} else if (this.actionType === this.pageActions.APPROVER_OFFER_ACTION) {
+			this.recruiters = this.jobItem.job_post?.basic_details?.recruiters;
+		}
 	}
 
 	actionClickedEvent(): void {
