@@ -99,6 +99,12 @@ export interface InterviewGETModel {
 	shared_with_approvers: boolean;
 }
 
+export interface RescheduleInterviewBody {
+	dates: Date[];
+	timeszone: string;
+	reason: string;
+}
+
 export interface InterviewGETModelPaginated extends PaginatedResponse {
 	docs: InterviewGETModel[];
 }

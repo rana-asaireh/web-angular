@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
         "reschedule_interview" : "Reschedule Interview",
         "expired": "Expired",
         "offer_signed_on_site" : "The job offer has been approved at the company office",

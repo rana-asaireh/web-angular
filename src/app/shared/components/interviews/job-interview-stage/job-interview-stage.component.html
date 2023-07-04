@@ -76,14 +76,19 @@
 		<hyr-button
 			type="button"
 			classes="mx-3 btn-primary"
-			label="job_seeker.reschedule_interview"
-			(clicked)="rescheduleInterview()"
+			label="job_seeker.accept_interview"
+			(clicked)="acceptInterview()"
 		></hyr-button>
+	</div>
+	<div
+		*ngIf="canRescheduleInterview && interview.details?.response?.accepted"
+		class="w-100 d-flex border-top mt-4 pt-4"
+	>
 		<hyr-button
 			type="button"
 			classes="mx-3 btn-primary"
-			label="job_seeker.accept_interview"
-			(clicked)="acceptInterview()"
+			label="job_seeker.reschedule_interview"
+			(clicked)="rescheduleInterview()"
 		></hyr-button>
 	</div>
 	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
