@@ -80,4 +80,19 @@ export class SocialButtonsContentComponent implements OnInit {
 	onSocialIconClicked(href: string): void {
 		window.open(href + this.url, '_blank');
 	}
+	shareLink(): void {
+		navigator.clipboard
+			.writeText(this.url)
+			.then(() => {
+				this.toastService.show(this.translateService.instant('settings.copied'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			})
+			.catch(() => {
+				this.toastService.show('settings.unable_to_copy_link', {
+					classname: 'bg-danger text-light',
+				});
+			});
+	}
 }

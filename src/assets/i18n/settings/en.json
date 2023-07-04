@@ -1679,5 +1679,7 @@
     "delete": "Delete",
     "convert_candidate": "Convert Candidate To Application",
     "accept_candidate" : "Accept",
-    "reject_candidate": "Reject"
+    "reject_candidate": "Reject",
+    "copied":"Copied",
+    "unable_to_copy_link":"Unable to copy url"
 }}

@@ -1639,6 +1639,8 @@
         "delete": "حذف",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
         "accept_candidate" : "قبول",
-        "reject_candidate": "رفض"
+        "reject_candidate": "رفض",
+        "copied":"نُسخ",
+        "unable_to_copy_link":"لا يمكن نسخ الربط"
 }
 }
