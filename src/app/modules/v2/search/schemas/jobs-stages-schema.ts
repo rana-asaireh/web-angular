@@ -200,7 +200,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				key: 'university',
-				label: 'university',
+				label: 'universities',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
