@@ -106,7 +106,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.generateActionsList();
 		// check from settings if we able to apply candidate or invite him to the job
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.actionsList.push({
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
@@ -137,6 +137,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	updateBlacklistActions(): void {
+		// generate the black list actions after action done and data refreshed from the parent
 		[0, 1].forEach(index => {
 			this.generatedActions[index] = {
 				...this.generatedActions[index],
@@ -149,7 +150,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	generateActionsList(): void {
-		// we should keep the blacklist actions at the first
+		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
