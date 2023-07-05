@@ -21,10 +21,6 @@ export class CertificatesFormComponent implements OnInit {
 	@Input() extendedFields: DynamicInput[] = [];
 	startDates: InputBase<string>[] = [];
 	endDates: InputBase<string>[] = [];
-	documentLink = {
-		name: '',
-		link: '',
-	};
 	startDate: InputBase<string> = new Datepicker({
 		key: 'start_date',
 		label: 'job_seeker.start_date',
@@ -84,7 +80,6 @@ export class CertificatesFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		this.ref.detectChanges();
 		if (this.sectionData && this.sectionData.value) {
 			const value = this.sectionData.value.map((item: any) => {
 				this.addNewForm(item.start_date, item.end_date);
