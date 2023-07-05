@@ -235,7 +235,8 @@
 								*ngFor="
 									let dateObject of selectedDatesAsAnArray;
 									trackBy: selectedDatesTrackByFunction;
-									index as dateObjectIndex
+									index as dateObjectIndex;
+									let first = first
 								"
 								[id]="dateObject.dateString"
 								class="mb-3"
@@ -243,6 +244,7 @@
 								<ng-template ngbPanelHeader let-opened="opened">
 									<button
 										class="text-headings text-capitalize font-weight-bold d-flex align-items-center justify-content-between w-100 border-0"
+										[ngClass]="{ 'mt-3': !first }"
 										ngbPanelToggle
 									>
 										<div class="mx-2 d-flex justify-content-center align-items-center">
