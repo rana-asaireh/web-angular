@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { UserData, User } from '@shared/models/user.model';
+import { UserData, User, EncryptedUserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
@@ -478,5 +478,17 @@ export class AuthService {
 		} else {
 			return throwError(new Error('userId and token is not valid'));
 		}
+	}
+
+	uaePassLogin(code: string): Observable<UserData> {
+		return this.http
+			.post<EncryptedUserData>(apiPaths.auth.uaePassLogin, { code })
+			.pipe(
+				map((encryptedUserData: EncryptedUserData) => {
+					const userData = this.prepareUserData(encryptedUserData);
+					this.currentUser.setUserData(userData, true);
+					return userData;
+				}),
+			);
 	}
 }

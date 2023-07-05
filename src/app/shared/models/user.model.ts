@@ -92,6 +92,11 @@ export interface UserData {
 	token: string;
 }
 
+export interface EncryptedUserData {
+	user: string;
+	token: string;
+}
+
 export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
