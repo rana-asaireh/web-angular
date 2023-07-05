@@ -1681,5 +1681,6 @@
     "accept_candidate" : "Accept",
     "reject_candidate": "Reject",
     "copied":"Copied",
-    "unable_to_copy_link":"Unable to copy url"
+    "unable_to_copy_link":"Unable to copy link",
+    "unable_to_copy":"Unable to copy"
 }}

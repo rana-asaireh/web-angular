@@ -1641,6 +1641,7 @@
         "accept_candidate" : "قبول",
         "reject_candidate": "رفض",
         "copied":"نُسخ",
-        "unable_to_copy_link":"لا يمكن نسخ الربط"
+        "unable_to_copy_link":"لا يمكن نسخ الربط",
+        "unable_to_copy":"غير قادر على النسخ"
 }
 }

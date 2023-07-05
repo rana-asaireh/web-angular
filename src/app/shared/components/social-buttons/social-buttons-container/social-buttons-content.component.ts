@@ -6,6 +6,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { CopyText } from '@shared/models/copy-text.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -40,6 +41,7 @@ export class SocialButtonsContentComponent implements OnInit {
 		show_email_icon: false,
 		show_gulf_icon: false,
 	};
+	copyLink!: CopyText;
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobPostListService: JobPostListService,
@@ -54,6 +56,10 @@ export class SocialButtonsContentComponent implements OnInit {
 			this.socialMediaSettings = data.social_media;
 			this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		});
+		this.copyLink = {
+			text: this.url,
+			msg: { error: 'settings.unable_to_copy_link', success: 'settings.copied' },
+		};
 	}
 	onEmailShareClicked(): void {
 		this.form.markAllAsTouched();
@@ -79,20 +85,5 @@ export class SocialButtonsContentComponent implements OnInit {
 
 	onSocialIconClicked(href: string): void {
 		window.open(href + this.url, '_blank');
-	}
-	shareLink(): void {
-		navigator.clipboard
-			.writeText(this.url)
-			.then(() => {
-				this.toastService.show(this.translateService.instant('settings.copied'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			})
-			.catch(() => {
-				this.toastService.show('settings.unable_to_copy_link', {
-					classname: 'bg-danger text-light',
-				});
-			});
 	}
 }
