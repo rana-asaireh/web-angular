@@ -66,7 +66,12 @@
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
 	<i class="ri-menu-3-line d-block d-sm-none mx-2"></i>
-	<div class="d-sm-inline-block d-none" ngbDropdown #dropdown="ngbDropdown">
+	<div
+		class="d-sm-inline-block d-none"
+		ngbDropdown
+		#dropdown="ngbDropdown"
+		[placement]="document.dir === 'ltr' ? 'bottom-end' : 'bottom-start'"
+	>
 		<button class="btn btn-link mr-2 drop" id="dropdownManual" ngbDropdownToggle></button>
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="dropdownManual">
 			<ng-container [ngTemplateOutlet]="userActions"></ng-container>

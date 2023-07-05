@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables';
+@import 'variables.scss';
 
 .user-name {
 	min-height: 24px;
@@ -21,7 +21,7 @@
 .user-card-container::after {
 	content: '';
 	width: 242px;
-	height: 200px;
+	height: 81px;
 	z-index: 1;
 	position: absolute;
 }
