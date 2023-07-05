@@ -11,5 +11,6 @@ export class PrimaryCardWrapperComponent {
 	@Input() withPadding = true;
 	@Input() showHeader = true;
 	@Input() background = 'bg-white';
+	@Input() fullHeight = false;
 	constructor() {}
 }
