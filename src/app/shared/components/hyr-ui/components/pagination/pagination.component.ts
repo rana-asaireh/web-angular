@@ -1,7 +1,7 @@
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Component, Input, OnChanges, OnDestroy, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { getPaginationInitials } from '@shared/constants/general';
+import { BREAK_POINTS, getPaginationInitials } from '@shared/constants/general';
 import { PaginationService } from './pagination.service';
 
 @Component({
@@ -15,9 +15,10 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	@Input() collectionSize = getPaginationInitials().collectionSize;
 	@Input() maxSize = getPaginationInitials().collectionSize;
 	@Input() size!: 'lg' | 'sm';
-
 	@Output() valueChange = new EventEmitter();
-
+	window = window;
+	BREAK_POINTS = BREAK_POINTS;
+	document = document;
 	constructor(private paginationService: PaginationService) {}
 
 	ngOnChanges(): void {}

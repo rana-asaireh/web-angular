@@ -47,7 +47,7 @@
 
 <a
 	*ngIf="user"
-	class="d-flex align-items-center user-card-container"
+	class="d-flex align-items-center user-card-container mx-2 mx-lg-0"
 	(mouseout)="dropdown.close()"
 	(mouseover)="dropdown.open()"
 	(click)="dropDownButtonClicked(dropdown)"
@@ -65,7 +65,6 @@
 		[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
-	<i class="ri-menu-3-line d-block d-sm-none mx-2"></i>
 	<div
 		class="d-sm-inline-block d-none"
 		ngbDropdown

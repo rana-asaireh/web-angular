@@ -7,6 +7,7 @@ import { MainNavItem } from '@shared/models/main-nav.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { MainNavMenuService } from './main-nav-menu.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { BREAK_POINTS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
@@ -24,7 +25,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
 	constructor(
-		private mainNavService: MainNavMenuService,
+		public mainNavService: MainNavMenuService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
@@ -67,7 +68,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	}
 
 	handleMenuToggle(): void {
-		if (window.innerWidth <= 992) {
+		if (window.innerWidth <= BREAK_POINTS.lg) {
 			return this.toggleSlider();
 		}
 
