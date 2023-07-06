@@ -67,9 +67,9 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	initialCandidateSigniture: InputBase<boolean> = new Checkbox({
-		key: 'initial_candidate_signature',
-		label: 'settings.stages_builder.initial_candidate_signature',
+	initialSigniture: InputBase<boolean> = new Checkbox({
+		key: 'initial_signature',
+		label: 'settings.stages_builder.initial_signature',
 		config: {
 			hideTopLabel: true,
 		},
@@ -243,7 +243,7 @@ export class StageFormComponent implements OnInit {
 			final_stage: stageDetails.fixed ? stageDetails.final_stage : false,
 			joining_date_required: stageDetails.joining_date_required,
 			candidate_signature_required: stageDetails.candidate_signature_required,
-			initial_candidate_signature: stageDetails.initial_candidate_signature,
+			initial_signature: stageDetails.initial_signature,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
 			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
@@ -278,9 +278,8 @@ export class StageFormComponent implements OnInit {
 			this.form?.get('inform_candidate_to_resign')?.disable();
 		}
 		if (this.stageDetails?.skip_candidate_action) {
-			this.form?.get(this.initialCandidateSigniture.key)?.disable();
 			this.form?.get(this.candidateSignatureRequired.key)?.disable();
-		} else if (this.stageDetails?.initial_candidate_signature || this.stageDetails?.candidate_signature_required) {
+		} else if (this.stageDetails?.initial_signature || this.stageDetails?.candidate_signature_required) {
 			this.form?.get(this.skipCandidateAction.key)?.disable();
 		}
 
@@ -308,7 +307,7 @@ export class StageFormComponent implements OnInit {
 			this.candidateSignatureRequired,
 			this.ccStakeholders,
 			this.onSiteCandidateSignature,
-			this.initialCandidateSigniture,
+			this.initialSigniture,
 		]);
 	}
 
@@ -376,8 +375,9 @@ export class StageFormComponent implements OnInit {
 							required_field: item.required_field,
 							input_definition: item.input_definition,
 							incharge_officers: item.incharge_officers,
-							officer_approvers: item.officer_approvers,
+							officer_approvers: item.current_approver?.officer_approvers,
 							document_upload: item.document_upload,
+							is_multi_levels_approvers: item.is_multi_levels_approvers,
 						};
 					}),
 				};
@@ -439,7 +439,7 @@ export class StageFormComponent implements OnInit {
 				candidate_signature_required: null,
 				final_approver_signature_required: null,
 				on_site_candidate_signature: null,
-				initial_candidate_signature: null,
+				initial_signature: null,
 				[this.skipCandidateAction.key]: null,
 				[this.salaryScaleApprovers.key]: null,
 				[this.allApproversSignaturesRequired.key]: null,
@@ -452,7 +452,7 @@ export class StageFormComponent implements OnInit {
 			this.form?.get(this.salaryToBeOffered.key)?.enable();
 			this.form?.get(this.candidateSignatureRequired.key)?.enable();
 			this.form?.get(this.finalApproverSignatureRequired.key)?.enable();
-			this.form?.get(this.initialCandidateSigniture.key)?.enable();
+			this.form?.get(this.initialSigniture.key)?.enable();
 			this.form?.get(this.onSiteCandidateSignature.key)?.enable();
 		}
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
@@ -718,10 +718,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	toggleSkipCandidateAction(): void {
-		if (
-			!!this.form?.value[this.candidateSignatureRequired.key] ||
-			!!this.form?.value[this.initialCandidateSigniture.key]
-		) {
+		if (!!this.form?.value[this.candidateSignatureRequired.key]) {
 			this.form?.get(this.skipCandidateAction.key)?.disable();
 		} else {
 			this.form?.get(this.skipCandidateAction.key)?.enable();

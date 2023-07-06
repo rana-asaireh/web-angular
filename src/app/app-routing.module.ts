@@ -20,6 +20,8 @@ import { IsNotEmployerGuard } from './modules/admin/guards/is-not-employer.guard
 import { IsSiteManagerGuard } from './app-guards/is-site-manager-guard/is-site-manager-guard.guard';
 import { IsNotSiteManagerAndIsNotEmployerGuard } from './app-guards/not-siteManager-not-employer-guard/not-siteManager-not-employer-guard.guard';
 import { CareerFairGuard } from './app-guards/career-fair-guard/career-fair-guard.guard';
+import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
+import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
 
 const routes: Routes = [
 	{
@@ -31,6 +33,16 @@ const routes: Routes = [
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
+	},
+	{
+		path: 'privacy',
+		component: UnauthenticatedLayoutComponent,
+		children: [{ path: '', component: PrivacyComponent }],
+	},
+	{
+		path: 'terms-and-conditions',
+		component: UnauthenticatedLayoutComponent,
+		children: [{ path: '', component: TermsOfServiceComponent }],
 	},
 	{
 		path: 'admin',

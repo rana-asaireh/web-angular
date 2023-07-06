@@ -23,7 +23,7 @@ export interface Stage {
 	candidate_signature_required?: boolean;
 	final_approver_signature_required?: boolean;
 	on_site_candidate_signature?: boolean;
-	initial_candidate_signature?: boolean;
+	initial_signature?: boolean;
 	order: number;
 	count: number;
 	cc_stakeholders_on_reject?: boolean;
@@ -103,11 +103,12 @@ export interface CheckListItem {
 	selectedProjectLocations?: any[];
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
-	can_confirm: string[];
+	can_confirm: Approver[];
 	incharge_officers?: User[];
-	officer_approvers?: User[];
 	hospital?: string;
 	document_upload?: { checked: boolean; file_key: string };
+	is_multi_levels_approvers: boolean;
+	current_approver: Approver;
 }
 
 export interface ActionCategory {
@@ -137,6 +138,16 @@ export interface StageTemplateList {
 	totalDocs: number;
 	totalPages: number;
 }
+export interface Approver {
+	order: number;
+	officer_approvers: User[];
+	approvers: string[];
+	approved: number;
+	reason: string;
+	action_by?: User;
+	action_at?: Date;
+	shared_at?: Date;
+}
 
 export interface StageDto {
 	name: string;
@@ -147,7 +158,7 @@ export interface StageDto {
 	joining_date_required: boolean;
 	with_routing_doc: boolean;
 	candidate_signature_required: boolean;
-	initial_candidate_signature: boolean;
+	initial_signature: boolean;
 	final_approver_signature_required: boolean;
 	action: string;
 	on_site_candidate_signature: boolean;

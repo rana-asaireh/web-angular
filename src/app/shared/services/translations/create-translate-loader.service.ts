@@ -56,6 +56,8 @@ function moduleHttpLoaderFactory(http: HttpClient): any {
 			{ baseTranslateUrl, moduleName: 'audit-log', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'career-fair-events', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'multi-employer', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'privacy', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'terms-and-conditions', pathTemplate },
 		],
 	};
 	return new ModuleTranslateLoader(http, options);

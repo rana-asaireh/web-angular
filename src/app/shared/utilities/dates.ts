@@ -91,3 +91,7 @@ export function UTCToTimezone(
 		(addTimezone ? ` ${timeZone}` : '')
 	);
 }
+
+export function convertTo12HFormat(hour: number): number {
+	return hour > 12 ? hour - 12 : hour;
+}

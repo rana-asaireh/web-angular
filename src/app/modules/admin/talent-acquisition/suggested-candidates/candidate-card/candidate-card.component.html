@@ -37,7 +37,9 @@
 				<span class="fs-14">{{ currentExperience?.company }}</span>
 				<span class="fs-14">
 					{{ profile.current_city_of_residence?.job_seeker
-					}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
+					}}<span *ngIf="profile?.current_country_of_residence?.job_seeker">{{
+						'others.comma' | translate
+					}}</span>
 					{{ profile?.current_country_of_residence?.job_seeker }}
 				</span>
 				<span class="fs-14">

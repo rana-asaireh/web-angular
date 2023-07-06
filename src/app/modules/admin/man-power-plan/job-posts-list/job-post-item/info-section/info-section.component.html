@@ -29,8 +29,7 @@
 					unit.translations &&
 						unit.translations[currentUserLanguage] &&
 						unit.translations[currentUserLanguage].name
-				}}
-				<span *ngIf="!last">,</span>
+				}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 			</span>
 		</div>
 		<div *ngIf="recruiterStr">

@@ -193,7 +193,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;
 			modal.componentInstance.initialSignatureRequired =
-				this.application?.current_stage?.stage?.initial_candidate_signature || false;
+				this.application?.current_stage?.stage?.initial_signature || false;
 			modal.result.then(
 				() => {
 					this.offerUpdated.emit();

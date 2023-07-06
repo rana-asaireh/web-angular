@@ -363,6 +363,7 @@
         "offer_rejected_successfully": "Offer Rejected Successfully",
         "requested_at": "Requested at:",
         "waiting_to_offer_to_be_shared": "Waiting offer to be shared",
+        "waiting_to_be_shared": "Waiting to be shared",
         "waiting_approver_action": "Waiting approver action",
         "has_shared_offer": "has shared an offer",
         "has_shared_routing_doc": "has shared a routing doc",
@@ -638,6 +639,10 @@
         "assessment_history": "Assessment History",
         "update_approvers" :"Update Approvers",
         "update_and_share_approvers" : "Update and share with approvers",
-        "admin":"Admin"
+        "admin":"Admin",
+        "show_approvers":"Show Approvers",
+        "view_schedule": "View Schedule",
+        "today": "Today",
+        "schedule": "Schedule"
     }
 }

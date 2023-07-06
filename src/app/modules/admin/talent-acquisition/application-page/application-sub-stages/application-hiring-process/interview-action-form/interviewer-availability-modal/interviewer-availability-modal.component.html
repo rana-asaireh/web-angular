@@ -1,32 +1,37 @@
 <div class="modal-header border-0">
 	<h5 class="modal-title m-auto text-nowrap" id="modal-title">
-		{{ 'others.alert' | translate }}
+		{{ 'others.warning' | translate }}
 	</h5>
 </div>
 <div class="modal-body">
-	<div class="mb-2 font-weight-bold">
-		{{ 'talent_acquisition.following_interviewers_are_unavailable' | translate }}
+	<div class="mb-2 font-weight-bold d-flex align-items-center">
+		<span class="mr-2">{{ 'talent_acquisition.following_interviewers_are_unavailable' | translate }}</span>
+		<hyr-button
+			label="talent_acquisition.view_schedule"
+			classes="btn btn-sm btn-outline-primary"
+			(clicked)="viewSchedule()"
+		></hyr-button>
 	</div>
 	<ol>
 		<li *ngFor="let busyTime of busyTimes" class="font-italic">
-			{{ busyTime.interviewer }} - {{ busyTime.time | localizedDate: 'd/MM/y  h:mm a' }}
+			{{ busyTime.interviewer }} - {{ busyTime.time | date: 'd/MM/y  h:mm a' }}
 		</li>
 	</ol>
 </div>
 <div class="modal-footer justify-content-center border-0">
 	<hyr-button
 		type="button"
-		classes="btn-outline-primary px-2"
-		(clicked)="modal.dismiss()"
-		[label]="'others.cancel' | translate"
-		ngbAutofocus
+		classes="btn-primary px-4"
+		(clicked)="modal.close()"
+		[label]="'others.proceed_anyway' | translate"
 	>
 	</hyr-button>
 	<hyr-button
 		type="button"
-		classes="btn-primary px-4"
-		(clicked)="modal.close()"
-		[label]="'others.proceed_anyway' | translate"
+		classes="btn-outline-primary px-2"
+		(clicked)="modal.dismiss()"
+		[label]="'others.cancel' | translate"
+		ngbAutofocus
 	>
 	</hyr-button>
 </div>

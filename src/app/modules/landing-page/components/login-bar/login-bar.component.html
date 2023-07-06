@@ -9,8 +9,9 @@
 		<a
 			[routerLink]="this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'"
 			class="btn btn-primary-outline signup-btn"
-			>{{ 'login.sign_up' | translate }}</a
 		>
+			{{ 'signup.register' | translate }}
+		</a>
 	</li>
 </ul>
 <hyr-user-card *ngIf="isUserLoggedIn"></hyr-user-card>

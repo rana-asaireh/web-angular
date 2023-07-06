@@ -1,0 +1,86 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'talent_acquisition.approvers' | translate }}
+	</h6>
+</div>
+<div class="modal-body">
+	<div class="d-flex flex-wrap offer-approver-container">
+		<div class="w-100" *ngIf="generatedApprovers">
+			<div class="d-flex w-100 mb-4" *ngFor="let approver of generatedApprovers; index as i">
+				<div class="d-flex flex-column">
+					<div class="d-flex align-items-center" *ngIf="approver.approved === CHECKLIST_STATUS_CODE.REJECTED">
+						<span class="d-flex align-items-center">
+							<span class="material-icons text-danger fs-18"> cancel </span>
+
+							<span class="font-weight-bold text-danger">
+								{{ 'talent_acquisition.rejected' | translate }}
+							</span>
+						</span>
+						<span *ngIf="approver?.reason" class="fs-12 text-primary px-3" [ngbTooltip]="approver.reason">
+							{{ 'talent_acquisition.reason' | translate }}
+						</span>
+					</div>
+					<div
+						class="d-flex align-items-center text-success"
+						*ngIf="approver.approved === CHECKLIST_STATUS_CODE.ACCEPTED"
+					>
+						<span class="material-icons fs-18"> check_circle </span>
+
+						<span class="font-weight-bold">
+							{{ 'talent_acquisition.approved' | translate }}
+						</span>
+						<span *ngIf="approver?.reason" class="fs-12 text-primary px-3" [ngbTooltip]="approver.reason">
+							{{ 'talent_acquisition.reason' | translate }}
+						</span>
+					</div>
+					<div
+						class="d-flex align-items-center text-warning"
+						*ngIf="approver.approved === CHECKLIST_STATUS_CODE.PENDING"
+					>
+						<span class="material-icons fs-18"> pending_actions </span>
+						<span class="font-weight-bold fs-16">
+							{{ 'talent_acquisition.waiting_approver_action' | translate }}
+						</span>
+						<ng-container *ngIf="approver?.approvers?.length">
+							<span>:</span>
+							<span
+								class="font-italic d-flex"
+								*ngFor="let approver of approver?.approvers; let last = last"
+							>
+								{{ 'settings.roles.' + approver | translate
+								}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
+							</span>
+						</ng-container>
+					</div>
+					<div
+						class="d-flex align-items-center text-black"
+						*ngIf="approver.approved === CHECKLIST_STATUS_CODE.WAITING"
+					>
+						<span class="material-icons fs-18"> hourglass_top </span>
+						<span class="font-weight-bold">
+							{{ 'talent_acquisition.waiting_to_be_shared' | translate }}
+						</span>
+					</div>
+					<div class="d-flex mx-1" *ngIf="approver?.action_by">
+						{{ 'talent_acquisition.by' | translate }}
+						<span class="mx-1">{{ approver?.action_by?.full_name }}</span>
+						{{ 'others.at' | translate }}
+						<span class="mx-1">{{ approver?.action_at | localizedDate: 'd MMM, y h:mm a' }}</span>
+					</div>
+					<div class="d-flex align-items-center mt-1" *ngIf="approver?.shared_at">
+						<span class="font-weight-bold">{{ 'job_seeker.shared_at' | translate }}</span>
+						<span class="mx-1">{{ approver.shared_at | localizedDate: 'd MMM, y h:mm a' }}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		(clicked)="activeModal.dismiss()"
+		type="button"
+		classes="btn-outline-primary"
+		label="others.cancel"
+	></hyr-button>
+</div>

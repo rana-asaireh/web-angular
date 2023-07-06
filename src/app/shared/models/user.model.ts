@@ -2,6 +2,7 @@ import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Employer } from './employer.model';
+import { Admin } from './admin.model';
 
 export interface User {
 	roles: Role[];
@@ -111,4 +112,20 @@ export interface UserScheduleStatus {
 	interviewer: string;
 	time: string;
 	status: number;
+}
+
+export interface UserEventCalendar {
+	interviewer: Admin;
+	calendar: UserEvent[];
+}
+
+export interface UserEvent {
+	start: {
+		dateTime: string;
+		timeZone: string;
+	};
+	end: {
+		dateTime: string;
+		timeZone: string;
+	};
 }

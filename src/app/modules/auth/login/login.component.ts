@@ -280,7 +280,8 @@ export class LoginComponent implements OnInit {
 	checkMFA(data: { userData: any; rememberMe: boolean }): boolean {
 		if (
 			data.userData.qr_code ||
-			data.userData.user.multi_factor_authentication_enabled ||
+			(data.userData.user.multi_factor_authentication_enabled &&
+				!this.websiteSettings.enable_multi_factor_authentication_through_email) ||
 			(this.websiteSettings.enable_multi_factor_authentication_through_email &&
 				this.websiteSettings?.multi_factor_authentication_excluded_users?.findIndex(
 					item => item?.user?.email === data?.userData?.user?.email,

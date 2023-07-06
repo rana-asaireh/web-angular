@@ -1,4 +1,4 @@
-<div class="card-body">
+<div class="card-body pb-2">
 	<hyr-dynamic-input-painter
 		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER"
 		[formGroup]="formGroup"
@@ -21,7 +21,6 @@
 			[toValue]="searchData.filterConfig?.max"
 			[to]="searchData.config?.max"
 			[max]="searchData.config?.max"
-			[min]="searchData.config?.min"
 			class="w-100"
 			(changed)="sliderRangeUpdated($event, searchData)"
 		></hyr-slider-range>

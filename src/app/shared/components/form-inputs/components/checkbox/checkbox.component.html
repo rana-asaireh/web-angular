@@ -112,7 +112,7 @@
 <div *ngIf="input.config?.values && input.config?.values.length">
 	<div *ngFor="let checkBox of input.config?.values">
 		<div
-			class="btn-group form-check form-switch d-flex flex-wrap"
+			class="btn-group form-check form-switch d-flex"
 			[ngClass]="input.config?.checkboxListClasses"
 			[formGroup]="form"
 			*ngIf="checkBox?.isCheckBoxShown"

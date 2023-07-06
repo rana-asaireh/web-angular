@@ -498,6 +498,7 @@
         "jobApplication_reject_applicant": "Job Application - Reject Application",
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
+        "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
         "stageBuilder_create": "Stage Builder - Create",
         "stageBuilder_forJobPost": "Stage Builder - List for Job Post",
         "jobBenefits_create": "Job Benefits/Deductions - Create",
@@ -730,7 +731,9 @@
         "contractPeriod":"Contract period",
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
-        "contractPeriod_delete":"Contract period - Delete"
+        "contractPeriod_delete":"Contract period - Delete",
+        "Officer" : "Officer"
+
     },
     "evaluation_form": {
         "skip" : "Skip",
@@ -1182,7 +1185,7 @@
         "document_file_upload" : "Document file upload",
         "officer" : "Officer",
         "optional": "Optional",
-        "initial_candidate_signature" : "Initial Candidate Signiture",
+        "initial_signature" : "Initial Signiture",
         "checklist_with_upload": "Checklist with upload",
         "profile_approval": "Profile approval",
         "offer_cycle": "Offer cycle",
@@ -1227,6 +1230,8 @@
         "required_field": "Required field",
         "two_way_upload": "Two way upload",
         "recruiter": "Recruiter",
+        "hiring_manager":"Hiring Manager",
+        "multi_levels_approvers":"Multi Levels Approvers",
         "agency": "Agency",
         "candidate": "Candidate",
         "in_charge": "In charge",
@@ -1277,7 +1282,11 @@
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English"
-        }
+        },
+        "static_approvers":"Static Approvers",
+         "number_of_approvers":"Number Of Approvers",
+         "approver": "Approver",
+         "hiring manager":"Hiring Manager"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
@@ -1443,7 +1452,8 @@
         "minimum_age":"Minimum Age",
         "is_birth_date":"Is Birth Date",
         "are_you_sure_you_want_to_copy_this_registration_form": "Are you sure you want to copy this registration form?",
-        "registration_form_copied_successfully": "Registration form copied successfully!"
+        "registration_form_copied_successfully": "Registration form copied successfully!",
+        "timePicker" : "Time Picker"
     },
     "dictionary": {
         "Jobpost" : "JobPost Toast Errors",
