@@ -25,7 +25,7 @@ export interface InviewsJobIds {
 
 export interface InviewsInvitation {
 	invitation_id: string;
-	job_id: string;
+	inviews_job_post: string;
 	stage_id: string;
 }
 

@@ -385,7 +385,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.inviewsInvitationStatus = status.status;
 			if (status.status === INVIEWS_INVITATION_STATUS.SUBMITTED) {
 				this.inviewsService
-					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.job_id)
+					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.inviews_job_post)
 					.subscribe(result => {
 						this.inviewsInterviewResult = result;
 						this.isInviewsLoading = false;
@@ -426,7 +426,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	resendInvitation(): void {
 		const currentInvitation = this.application.inviews_invitations.find(invitation => {
-			return invitation.job_id === this.application.current_stage.inviews_job;
+			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
 		});
 		if (currentInvitation) {
 			this.inviewsService.resendInvitation(currentInvitation?.invitation_id).subscribe(() => {
