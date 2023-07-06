@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INVIEWS_LEVEL } from '@shared/constants/stages';
+import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({

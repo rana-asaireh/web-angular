@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { INVIEWS_INVITATION_STATUS } from '@shared/constants/stages';
 import { Applicant } from '@shared/models/applicant';
 import { InviewsInterviewResult, InviewsSubscription } from '@shared/models/inviews.model';
 import { InviewsService } from '../services/inviews.service';
+import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 
 @Component({
 	selector: 'hyr-inviews-action-form',
@@ -35,7 +35,18 @@ export class InviewsActionFormComponent implements OnChanges {
 			this.configureSafeUrl();
 		}
 		if (changes?.subscription?.currentValue) {
-			this.canSendInvitation = this.inviewsService.checkSubscription(this.subscription as InviewsSubscription);
+			this.canSendInvitation = !!(
+				this.inviewsService.checkSubscription(this.subscription as InviewsSubscription) &&
+				[
+					this.STATUS.INVITED,
+					this.STATUS.REJECTED,
+					this.STATUS.INCOMPLETE,
+					this.STATUS.WITHDRAWED,
+					'',
+				].includes(this.inviewsInvitationStatus) &&
+				this.editableMode &&
+				this.application?.current_stage?.inviews_job
+			);
 		}
 	}
 

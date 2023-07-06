@@ -119,7 +119,7 @@ export class JobPostSubmitService {
 		jobExtraFields: JobExtraFieldInput[],
 		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
-		inviewsEnabled?: boolean,
+		isInviewsEnabled?: boolean,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
@@ -272,20 +272,20 @@ export class JobPostSubmitService {
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
-			...(isNotNullable(inviewsEnabled) && { inviews_job: this.addInviewsjobs(formData) }),
+			...(isNotNullable(isInviewsEnabled) && { inviews_job: this.generateInviewsJobsData(formData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
 		} as JobPost;
 	}
 
-	addInviewsjobs(formData: any): { stage_id: string; job_id: string }[] {
+	generateInviewsJobsData(formData: any): { stage_id: string; inviews_job_post: string }[] {
 		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
 			return !!formData?.[`inviews${stage}`];
 		});
 		return inviewsStages.map(inviewsStage => {
 			return {
 				stage_id: inviewsStage,
-				job_id: formData?.[`inviews${inviewsStage}`] as string,
+				inviews_job_post: formData?.[`inviews${inviewsStage}`] as string,
 			};
 		});
 	}
@@ -507,7 +507,7 @@ export class JobPostSubmitService {
 		};
 		if (websiteSettings?.inviews_settings?.enabled) {
 			jobPost?.inviews_job?.forEach(job => {
-				(jobPostFormModel as any)[`inviews${job.stage_id}`] = job.job_id;
+				(jobPostFormModel as any)[`inviews${job.stage_id}`] = job.inviews_job_post;
 			});
 		}
 

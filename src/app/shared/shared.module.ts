@@ -225,10 +225,11 @@ const components = [
 	FilesViewerComponent,
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
+	WildSliderComponent,
 ];
 
 @NgModule({
-	declarations: [components, WildSliderComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

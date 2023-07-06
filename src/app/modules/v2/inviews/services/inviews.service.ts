@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { INVIEWS_LEVEL } from '@shared/constants/stages';
+import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import {
 	BigFiveMapper,
 	InviewsInterviewResult,
@@ -266,7 +266,7 @@ export class InviewsService {
 	}
 
 	levelComparison(value: number, lowMin: number, lowMax: number, midMin: number, midMax: number): string {
-		if (Number(value) > Number(lowMin) && Number(value) <= Number(lowMax)) {
+		if ((Number(value) > Number(lowMin) && Number(value) <= Number(lowMax)) || Number(value) === 0) {
 			return INVIEWS_LEVEL.LOW;
 		} else if (Number(value) > Number(midMin) && Number(value) <= Number(midMax)) {
 			return INVIEWS_LEVEL.MID;
@@ -275,9 +275,11 @@ export class InviewsService {
 	}
 
 	checkSubscription(subscription: InviewsSubscription): boolean {
+		const currentDate = new Date();
+		currentDate.setHours(3, 0, 0, 0);
 		return !!(
 			!subscription.suspend &&
-			(!subscription.end_date || (subscription.end_date && new Date(subscription.end_date) >= new Date())) &&
+			(!subscription.end_date || (subscription.end_date && new Date(subscription.end_date) >= currentDate)) &&
 			(subscription.no_of_credits > subscription.used_credits || subscription.no_of_credits === 0)
 		);
 	}

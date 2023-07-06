@@ -51,7 +51,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	stagesTemplate?: DynamicInput;
 	isCopy = false;
 	stageTemplateEnabled = false;
-	InviewsEnabled = false;
+	isInviewsEnabled = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -68,7 +68,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
-			this.InviewsEnabled = websiteSettings?.inviews_settings?.enabled;
+			this.isInviewsEnabled = websiteSettings?.inviews_settings?.enabled;
 			if (websiteSettings.stage_templates_enabled) {
 				this.buildTemplatesInput();
 			}
@@ -187,7 +187,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		} else {
 			selectedStages = this.stageList;
 		}
-		if (this.InviewsEnabled) {
+		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(selectedStages);
 		}
 
@@ -205,7 +205,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed,
 		);
 
-		if (this.InviewsEnabled) {
+		if (this.isInviewsEnabled) {
 			this.changeInviewsStages(orderedSelected);
 		}
 

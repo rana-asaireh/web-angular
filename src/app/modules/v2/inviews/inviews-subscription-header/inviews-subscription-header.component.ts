@@ -20,17 +20,17 @@ export class InviewsSubscriptionHeaderComponent implements OnChanges {
 	changeBackgroundClass(): void {
 		if (this.subscription) {
 			const timeToEnd = this.timeBetweenTwoDates();
-			this.subscriptionClass = 'bg_subscription_active';
+			this.subscriptionClass = 'bg-subscription-active';
 
 			if (
 				(this.subscription.days !== 0 && timeToEnd < this.subscription.days / 3) ||
 				(this.subscription.no_of_credits !== 0 &&
 					this.subscription.no_of_credits / 3 < this.subscription.used_credits)
 			) {
-				this.subscriptionClass = 'bg_subscription_nocredit';
+				this.subscriptionClass = 'bg-subscription-nocredit';
 			}
 			if (this.subscription?.status === 'NOT_ACTIVE') {
-				this.subscriptionClass = 'bg_subscription_expire';
+				this.subscriptionClass = 'bg-subscription-expire';
 			}
 		}
 	}

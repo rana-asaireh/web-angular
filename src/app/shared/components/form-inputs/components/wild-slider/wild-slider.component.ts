@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
@@ -9,7 +9,7 @@ import { DEBOUNCE_TIME } from '@shared/constants/general';
 	templateUrl: './wild-slider.component.html',
 	styleUrls: ['./wild-slider.component.scss'],
 })
-export class WildSliderComponent implements OnInit, AfterViewInit {
+export class WildSliderComponent implements AfterViewInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() valueChanged = new EventEmitter();
@@ -33,8 +33,6 @@ export class WildSliderComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.initializeEvents();
 	}
-
-	ngOnInit(): void {}
 
 	valueChange(event: any): void {
 		if (this.valueChangedEmitter.observers.length === 0) {

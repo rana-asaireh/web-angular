@@ -3,18 +3,11 @@
 	<div class="d-flex justify-content-between">
 		<div class="d-flex">
 			<hyr-button
-				*ngIf="
-					[STATUS.INVITED, STATUS.REJECTED, STATUS.INCOMPLETE, STATUS.WITHDRAWED, ''].includes(
-						inviewsInvitationStatus
-					) &&
-					editableMode &&
-					canSendInvitation &&
-					this.application?.current_stage?.inviews_job
-				"
+				*ngIf="canSendInvitation"
 				[label]="
 					!inviewsInvitationStatus
-						? 'talent_acquisition.generate_inviews_invitation'
-						: 'talent_acquisition.resend_inviews_invitation'
+						? 'inviews.generate_inviews_invitation'
+						: 'inviews.resend_inviews_invitation'
 				"
 				classes="btn-primary btn-sm"
 				(clicked)="!inviewsInvitationStatus ? sendInviewsInvitation(false) : sendInviewsInvitation(true)"
@@ -25,27 +18,25 @@
 					(editableMode && inviewsInvitationStatus && !inviewsInterviewResult) ||
 					(inviewsInvitationStatus === STATUS.SUBMITTED && !inviewsInterviewResult?.report_link)
 				"
-				label="talent_acquisition.refresh_status"
+				label="inviews.refresh_status"
 				(clicked)="refreshInviewsStatus()"
 				classes="btn-primary btn-sm ml-2"
 			></hyr-button>
 
 			<hyr-button
 				*ngIf="inviewsInterviewResult?.report_link"
-				label="talent_acquisition.download_report"
+				label="inviews.download_report"
 				(clicked)="downloadInviewsReport()"
-				classes="btn-primary btn-sm ml-2"
+				classes="btn-primary btn-sm"
 			></hyr-button>
 		</div>
-		<div *ngIf="inviewsInvitationStatus">
-			<div class="d-flex justify-content-end">
-				<span class="text-primary">
-					{{ 'talent_acquisition.' + inviewsInvitationStatus | translate }}
-				</span>
-			</div>
+		<div *ngIf="inviewsInvitationStatus" class="d-flex justify-content-end">
+			<span class="text-primary">
+				{{ 'inviews.' + inviewsInvitationStatus | translate }}
+			</span>
 		</div>
 	</div>
-	<div *ngIf="safeUrl && this.inviewsInterviewResult?.report_link" class="mt-2">
+	<div *ngIf="safeUrl && this.inviewsInterviewResult?.report_link" class="mt-4">
 		<iframe [src]="safeUrl" frameborder="0" class="w-100 min-vh-100"></iframe>
 	</div>
 </div>

@@ -38,7 +38,6 @@ import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
-	INVIEWS_INVITATION_STATUS,
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 	STAGE_ACTIONS,
@@ -49,7 +48,7 @@ import { InterviewService } from '../../../services/interview.service';
 import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InterviewerAvailabilityModalComponent } from './interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
-import { InviewsService } from '../../../../../v2/inviews/services/inviews.service';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
 import {
 	InviewsInterviewResult,
 	InviewsInvitation,
@@ -57,6 +56,7 @@ import {
 	InvitationBody,
 } from '@shared/models/inviews.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -303,7 +303,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				);
 			} else if (
 				(this.checkActionVisible(STAGE_ACTIONS.INVIEWS, this.application.current_stage) ||
-					this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INVIEWS)) &&
+					this.stageToView?.actions?.find((action: StageAction) => action.name === STAGE_ACTIONS.INVIEWS)) &&
 				this.websiteSettings?.inviews_settings?.enabled
 			) {
 				this.inviewsInvitationStatus = '';
@@ -397,11 +397,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	sendInviewsInvitation(resend: boolean): void {
-		if (!resend) {
-			this.sendInvitation();
-		} else {
-			this.resendInvitation();
-		}
+		resend ? this.resendInvitation() : this.sendInvitation();
 	}
 
 	sendInvitation(): void {
@@ -451,7 +447,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				const candidateInterview = this.inviewsInterviewResult?.report_data?.candidate;
 				const fileName = candidateInterview?.first_name
 					? `${candidateInterview.first_name} ${candidateInterview.last_name}`
-					: this.translateService.instant('talent_acquisition.candidate_report');
+					: this.translateService.instant('inviews.candidate_report');
 				downloadFileUsingBlob(fileName, data);
 			});
 		}

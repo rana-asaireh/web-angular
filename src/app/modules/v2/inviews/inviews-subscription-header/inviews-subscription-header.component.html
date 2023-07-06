@@ -6,28 +6,21 @@
 >
 	<div>
 		<span class="text-dark font-weight-bold">
-			{{ subscription?.plan_title || ('talent_acquisition.custom_plan' | translate) }}
+			{{ subscription?.plan_title || ('inviews.custom_plan' | translate) }}
 		</span>
 		<span *ngIf="subscription?.end_date" class="fs-13">
 			(
-			{{
-				'talent_acquisition.expires_on'
-					| translate: { date: subscription?.end_date | localizedDate: 'd MMMM, y' }
-			}}
+			{{ 'inviews.expires_on' | translate: { date: subscription?.end_date | localizedDate: 'd MMMM, y' } }}
 			)</span
 		>
-		<span *ngIf="!subscription?.end_date" class="fs-13"
-			>({{ 'talent_acquisition.unlimited_date' | translate }})
-		</span>
-		<span *ngIf="subscription?.suspend" class="fs-13 text-danger">
-			({{ 'talent_acquisition.suspended' | translate }})</span
-		>
+		<span *ngIf="!subscription?.end_date" class="fs-13">({{ 'inviews.unlimited_date' | translate }}) </span>
+		<span *ngIf="subscription?.suspend" class="fs-13 text-danger"> ({{ 'inviews.suspended' | translate }})</span>
 	</div>
 	<div class="d-flex flex-wrap">
 		<div>
-			<span class="fs-13"> {{ 'talent_acquisition.no_of_credits' | translate }}: </span>
+			<span class="fs-13"> {{ 'inviews.no_of_credits' | translate }}: </span>
 			<span *ngIf="!subscription.no_of_credits" class="fs-13 text-warning font-weight-bold">
-				{{ 'talent_acquisition.unlimited' | translate }}</span
+				{{ 'inviews.unlimited' | translate }}</span
 			>
 			<span *ngIf="subscription.no_of_credits" class="fs-13 text-warning font-weight-bold">
 				{{ subscription.no_of_credits }}</span
@@ -35,22 +28,22 @@
 			<span class="fs-13 font-weight-bold"> |</span>
 		</div>
 		<div class="ml-lg-1">
-			<span class="fs-13"> {{ 'talent_acquisition.used_credits' | translate }}: </span>
+			<span class="fs-13"> {{ 'inviews.used_credits' | translate }}: </span>
 			<span class="fs-13 text-primary font-weight-bold"> {{ subscription.used_credits || 0 }}</span>
 			<span class="fs-13 font-weight-bold"> |</span>
 		</div>
 		<div class="ml-lg-1">
-			<span class="fs-13"> {{ 'talent_acquisition.remaining_credits' | translate }}: </span>
+			<span class="fs-13"> {{ 'inviews.remaining_credits' | translate }}: </span>
 			<span *ngIf="subscription.no_of_credits" class="fs-13 text-success font-weight-bold">
 				{{ subscription.no_of_credits - subscription.used_credits || 0 }}</span
 			>
 			<span *ngIf="!subscription.no_of_credits" class="fs-13 text-success font-weight-bold">
-				{{ 'talent_acquisition.unlimited' | translate }}</span
+				{{ 'inviews.unlimited' | translate }}</span
 			>
 			<span class="fs-13 font-weight-bold"> |</span>
 		</div>
 		<div class="ml-lg-1">
-			<span *ngIf="subscription.renewal" class="fs-13"> {{ 'talent_acquisition.renewal' | translate }}</span>
+			<span *ngIf="subscription.renewal" class="fs-13"> {{ 'inviews.renewal' | translate }}</span>
 		</div>
 	</div>
 </div>

@@ -20,7 +20,7 @@ export interface InviewsJobForm extends TargetProfile, CultureFit {
 
 export interface InviewsJobIds {
 	stage_id: string;
-	job_id: string;
+	inviews_job_post: string;
 }
 
 export interface InviewsInvitation {

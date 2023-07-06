@@ -228,18 +228,21 @@ export class StageFormComponent implements OnInit {
 			this.fillStageData(stageDetails, actions);
 			this.websiteSettings = webSiteSettings;
 			if (!this.websiteSettings?.inviews_settings?.enabled) {
-				const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
-				if (inviewsStage) {
-					const inviewsOption = this.associatedAction.options?.find(
-						action => action.key === inviewsStage._id,
-					);
-					if (inviewsOption) {
-						inviewsOption.disabled = true;
-					}
-				}
+				this.disableInviewsOption(actions);
 			}
 		});
 	}
+
+	disableInviewsOption(actions: StageAction[]): void {
+		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
+		if (inviewsStage) {
+			const inviewsOption = this.associatedAction.options?.find(action => action.key === inviewsStage._id);
+			if (inviewsOption) {
+				inviewsOption.disabled = true;
+			}
+		}
+	}
+
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
 		if (stageDetails.actions && stageDetails.actions[0]) {
 			this.selectedAction =
@@ -289,6 +292,7 @@ export class StageFormComponent implements OnInit {
 			this.form?.get('skippable')?.disable();
 			this.form?.get('inform_candidate_to_resign')?.disable();
 		} else if (this.stageDetails?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS) {
+			// disabled skippable and make it always selected
 			this.form?.get('skippable')?.patchValue(true);
 			this.form?.get('skippable')?.disable();
 		}

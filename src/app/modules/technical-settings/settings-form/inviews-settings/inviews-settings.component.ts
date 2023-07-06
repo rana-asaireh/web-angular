@@ -52,12 +52,14 @@ export class InviewsSettingsComponent implements OnChanges {
 	}
 
 	inviewsEnabledChanged(value: boolean): void {
+		const inviewsApiLink = this.formGroup.controls[this.inviewsApiLink.key];
+		const inviewsClientId = this.formGroup.controls[this.inviewsClientId.key];
 		if (value) {
-			this.formGroup.controls[this.inviewsApiLink.key].enable();
-			this.formGroup.controls[this.inviewsClientId.key].enable();
+			inviewsApiLink.enable();
+			inviewsClientId.enable();
 		} else {
-			this.formGroup.controls[this.inviewsApiLink.key].disable();
-			this.formGroup.controls[this.inviewsClientId.key].disable();
+			inviewsApiLink.disable();
+			inviewsClientId.disable();
 		}
 	}
 }

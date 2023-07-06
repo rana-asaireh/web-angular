@@ -20,6 +20,7 @@ import {
 	EXTENDED_INPUT_BUILDER_TYPES,
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
+	WILD_SLIDER,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
 import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
@@ -390,7 +391,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				this.addSchemaControl();
 				break;
-			case this.inputBuilderTypes.WILD_SLIDER:
+			case WILD_SLIDER:
 				this.inputSchema = new WildSlider({
 					key: this.inputData.key,
 					label: this.inputData.label,

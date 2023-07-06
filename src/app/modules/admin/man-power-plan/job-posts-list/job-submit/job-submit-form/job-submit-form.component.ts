@@ -75,7 +75,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { InviewsJobsModalComponent } from '../../../../../v2/inviews/inviews-jobs-modal/inviews-jobs-modal.component';
+import { InviewsJobsModalComponent } from '@v2/inviews/inviews-jobs-modal/inviews-jobs-modal.component';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -117,7 +117,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
-	inviewsApiLink = '';
 	jobRecruiters: Admin[] = [];
 	today = new Date();
 	dayOfTommorow = this.today.getDate() + 1;
@@ -127,6 +126,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	citizenResidencyStatusId = '';
 	inviewsOptions: DynamicOption[] | undefined;
+	inviewsApiLink = '';
 	canEditInviewsJobs = false;
 	canCreateInviewsJobs = false;
 	editorConfig = {
@@ -393,7 +393,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadCountryCities(1, false);
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
-				if (field.lastRequestedPage === this.countryOfTheJobJInfo.countryOfTheJobList.totalPages) {
+				if (field.lastRequestedPage === this.countryOfTheJobJInfo.countryOfTheJobList.nextPage) {
 					return;
 				}
 				if (this.countryOfTheJobJInfo.countryOfTheJobList.hasNextPage) {
@@ -1266,6 +1266,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.refreshInviewsDropdownsOptions();
 	}
 
+	// disable/enable to prevent selection again for same job
 	modifyInviewsJobsOption(stageValue: string, disabled: boolean): void {
 		const chosenOption = this.inviewsOptions?.find(option => {
 			return option._id === stageValue;
@@ -2832,7 +2833,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadInviewsJobs(): void {
-		let inviewsJobsOptions: any[];
+		let inviewsJobsOptions: DynamicOption[];
 		this.inviewsService.getJobs().subscribe(inviewsJobs => {
 			inviewsJobsOptions = inviewsJobs.docs.map(job => {
 				return {

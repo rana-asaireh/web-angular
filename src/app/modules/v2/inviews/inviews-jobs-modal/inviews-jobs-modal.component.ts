@@ -2,8 +2,8 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { INVIEWS_LEVEL } from '@shared/constants/stages';
+import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
+import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { BigFiveMapper, calculationResult } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -33,7 +33,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	};
 	city: DynamicInput = {
 		key: 'city',
-		label: 'man_power_plan.city',
+		label: 'inviews.city',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: { exists: true },
 	};
@@ -45,7 +45,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	};
 	interviewLanguage: DynamicInput = {
 		key: 'interview_lang',
-		label: 'man_power_plan.interview_languages',
+		label: 'inviews.interview_languages',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: { exists: true },
 	};
@@ -53,7 +53,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	agreeableness: DynamicInput = {
 		key: 'agreeableness',
 		label: '',
-		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
+		type: WILD_SLIDER,
 		config: {
 			hideTopLabel: true,
 		},
@@ -61,7 +61,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	conscientiousness: DynamicInput = {
 		key: 'conscientiousness',
 		label: '',
-		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
+		type: WILD_SLIDER,
 		config: {
 			hideTopLabel: true,
 		},
@@ -69,7 +69,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	extroversion: DynamicInput = {
 		key: 'extroversion',
 		label: '',
-		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
+		type: WILD_SLIDER,
 		config: {
 			hideTopLabel: true,
 		},
@@ -77,7 +77,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	neuroticism: DynamicInput = {
 		key: 'neuroticism',
 		label: '',
-		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
+		type: WILD_SLIDER,
 		config: {
 			hideTopLabel: true,
 		},
@@ -85,7 +85,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	openness: DynamicInput = {
 		key: 'openness',
 		label: '',
-		type: INPUT_BUILDER_TYPES.WILD_SLIDER,
+		type: WILD_SLIDER,
 		config: {
 			hideTopLabel: true,
 		},
@@ -105,12 +105,12 @@ export class InviewsJobsModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.addCultureFitControls();
-		this.loadBigFiveMapping();
-		this.loadCountries();
-		this.loadSectors();
-		this.loadLanguages();
+		this.loadInviewsBigFiveMapping();
+		this.loadInviewsCountries();
+		this.loadInviewsSectors();
+		this.loadInviewsLanguages();
 		if (this.formInitialValue?.country) {
-			this.loadCities(this.formInitialValue.country);
+			this.loadInviewsCities(this.formInitialValue.country);
 		}
 		this.ref.detectChanges();
 		this.formGroup.patchValue(this.formInitialValue);
@@ -127,7 +127,7 @@ export class InviewsJobsModalComponent implements OnInit {
 		this.formGroup.addControl('team_orientation', new FormControl());
 	}
 
-	loadCountries(): void {
+	loadInviewsCountries(): void {
 		this.inviewsService.getCountries().subscribe(countries => {
 			this.country.options = countries.map(country => {
 				return {
@@ -143,13 +143,13 @@ export class InviewsJobsModalComponent implements OnInit {
 		this.formGroup.controls.city.patchValue(null);
 		this.city.options = [];
 		if (event.event.id) {
-			this.loadCities(event.event.id);
+			this.loadInviewsCities(event.event.id);
 		} else {
 			this.city = { ...this.city };
 		}
 	}
 
-	loadCities(countryId: string): void {
+	loadInviewsCities(countryId: string): void {
 		this.inviewsService.getCities(countryId).subscribe(cities => {
 			this.city.options = cities.map(city => {
 				return {
@@ -160,7 +160,7 @@ export class InviewsJobsModalComponent implements OnInit {
 			this.city = { ...this.city, answer: [this.formGroup?.value?.city] };
 		});
 	}
-	loadSectors(): void {
+	loadInviewsSectors(): void {
 		this.inviewsService.getSectors().subscribe(sectors => {
 			this.sector.options = sectors.map(sector => {
 				return {
@@ -171,7 +171,7 @@ export class InviewsJobsModalComponent implements OnInit {
 			this.sector = { ...this.sector, answer: [this.formGroup?.value?.sector] };
 		});
 	}
-	loadLanguages(): void {
+	loadInviewsLanguages(): void {
 		this.inviewsService.getLanguages().subscribe(languages => {
 			this.interviewLanguage.options = languages.map(language => {
 				return {
@@ -191,7 +191,7 @@ export class InviewsJobsModalComponent implements OnInit {
 		return this.formGroup.value;
 	}
 
-	loadBigFiveMapping(): void {
+	loadInviewsBigFiveMapping(): void {
 		this.inviewsService.getBigFiveMapping().subscribe(data => {
 			this.bigFive = data;
 			this.calculateCultureFitsOnChange();

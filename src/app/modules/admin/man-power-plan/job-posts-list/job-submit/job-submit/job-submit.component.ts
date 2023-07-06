@@ -391,22 +391,16 @@ export class JobSubmitComponent implements OnInit {
 					inviewsStages.forEach((stage, index) => {
 						formData[`inviews${stage}`] = data[index]._id;
 					});
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.created_inviews_jobs_successfully'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
+					this.toastService.show(this.translateService.instant('inviews.created_inviews_jobs_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
 				},
 				() => {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.failed_to_create_inviews_jobs'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
+					this.toastService.show(this.translateService.instant('inviews.failed_to_create_inviews_jobs'), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
 				},
 				() => {
 					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
