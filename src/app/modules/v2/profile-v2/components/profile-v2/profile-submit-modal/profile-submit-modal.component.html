@@ -1,9 +1,4 @@
-<hyr-modal-wrapper
-	[modalSchema]="modalSchema"
-	(submitClicked)="submitSection()"
-	[isLoading]="isLoading"
-	[isDisabled]="!sectionFormArray.valid"
->
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitSection()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
 		<div class="mx-n3">
 			<hyr-registration-form-section-form
