@@ -396,11 +396,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	sendInviewsInvitation(resend: boolean): void {
-		resend ? this.resendInvitation() : this.sendInvitation();
-	}
-
-	sendInvitation(): void {
+	sendInvitation(resendInvitation: boolean): void {
 		const jobSeeker = this.application?.jobseeker;
 		const invitationBody: InvitationBody = {
 			job_post: this.application?.current_stage?.inviews_job,
@@ -413,28 +409,32 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				job_title: this.jobPost?.basic_details?.title,
 			},
 		};
-		this.inviewsService.sendInvitation(invitationBody).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.invitation_generated_successfully'),
-				{
-					classname: 'bg-success text-light',
-				},
-			);
-			this.refreshApplicant.emit();
-		});
-	}
-
-	resendInvitation(): void {
-		const currentInvitation = this.application.inviews_invitations.find(invitation => {
-			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
-		});
-		if (currentInvitation) {
-			this.inviewsService.resendInvitation(currentInvitation?.invitation_id).subscribe(() => {
-				this.toastService.show(this.translateService.instant('talent_acquisition.re_invited_successfully'), {
-					classname: 'bg-success text-light',
-				});
+		if (!resendInvitation) {
+			this.inviewsService.sendInvitation(invitationBody).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.invitation_generated_successfully'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
 				this.refreshApplicant.emit();
 			});
+		} else {
+			const currentInvitation = this.application.inviews_invitations.find(invitation => {
+				return invitation.inviews_job_post === this.application.current_stage.inviews_job;
+			});
+
+			if (currentInvitation) {
+				this.inviewsService.resendInvitation(currentInvitation?.invitation_id, invitationBody).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.re_invited_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.refreshApplicant.emit();
+				});
+			}
 		}
 	}
 

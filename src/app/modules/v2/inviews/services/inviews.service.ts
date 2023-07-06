@@ -73,10 +73,10 @@ export class InviewsService {
 		return this.http.post<InvitationResponse>(apiPaths.integrations.inviews.inviteCandidate, invitationBody);
 	}
 
-	resendInvitation(invitationId: string): Observable<InvitationResponse> {
+	resendInvitation(invitationId: string, invitationBody: InvitationBody): Observable<InvitationResponse> {
 		return this.http.post<InvitationResponse>(
 			apiPaths.integrations.inviews.reInviteCandidate.replace('{id}', invitationId),
-			{},
+			invitationBody,
 		);
 	}
 
