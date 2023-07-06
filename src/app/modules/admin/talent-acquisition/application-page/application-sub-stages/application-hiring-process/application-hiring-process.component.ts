@@ -29,11 +29,17 @@ import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/m
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
-import { dateToTimeZoneUTC, generateDateObject, hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import {
+	convertTo12HFormat,
+	dateToTimeZoneUTC,
+	generateDateObject,
+	hoursMinutesSeconds,
+	yearMonthDay,
+} from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { DYNAMIC_DOCUMENT, VISA_MANAGEMENT } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
 	INTERVIEW_CHANNEL,
@@ -787,8 +793,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						(time: UserScheduleStatus) => time.status === CALENDAR_AVAILABILITY.BUSY,
 					);
 					if (busyTimes.length) {
-						const modal = this.modalService.open(InterviewerAvailabilityModalComponent);
+						const modal = this.modalService.open(InterviewerAvailabilityModalComponent, {
+							size: 'lg',
+						});
 						modal.componentInstance.busyTimes = busyTimes;
+						modal.componentInstance.interviewers = formValue.interviewers;
 						modal.result
 							.then(() => {
 								this.inviteBtnDisabled = false;
@@ -1132,12 +1141,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.interviewForm.removeControl('evaluationForms');
 		}
 		this.interviewForm.reset();
+		const date = new Date();
 		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
-		this.interviewForm?.get('date')?.setValue(generateDateObject(new Date()));
-		this.interviewForm?.get('time')?.setValue({
-			hour: new Date().getHours(),
-			minute: new Date().getMinutes(),
+		this.interviewForm?.get('date')?.setValue(generateDateObject(date));
+		this.interviewForm?.get('time')?.patchValue({
+			[TIME_PICKER_KEYS.HOUR]: date.getHours(),
+			[TIME_PICKER_KEYS.MINUTE]: date.getMinutes(),
+			[TIME_PICKER_KEYS.SECOND]: date.getSeconds(),
+			[TIME_PICKER_KEYS.HOUR_IN_12H]: convertTo12HFormat(date.getHours()),
 		});
 	}
 

@@ -668,7 +668,7 @@ export class JobSubmitComponent implements OnInit {
 			let controlInputValues = formInputValue?.[field.key];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
-					// change time object to String
+					// change date object to String
 					controlInputValues = yearMonthDay(controlInputValues);
 				}
 				// get comments if exists

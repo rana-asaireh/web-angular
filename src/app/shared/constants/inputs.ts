@@ -227,3 +227,10 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'Residant Visa - Non Transferable',
 	CITIZEN: 'Citizen',
 };
+
+export const TIME_PICKER_KEYS = {
+	HOUR: 'hour',
+	MINUTE: 'minute',
+	SECOND: 'second',
+	HOUR_IN_12H: 'hourIn12Format',
+};

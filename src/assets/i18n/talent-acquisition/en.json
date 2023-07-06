@@ -11,7 +11,7 @@
         "uploaded_by": "Uploaded by",
         "agency": "Agency",
         "uploaded_by_agency": "Uploaded By Agency",
-        "accept_candidate_header": "Accpet Candidate",
+        "accept_candidate_header": "Accept Candidate",
         "accept_candidate_body": "Are you sure you want to accept this candidate ?",
         "candidate_accepted_successfully": "Candidate accepted successfully",
         "reject_candidate_header": "Reject Candidate",
@@ -644,6 +644,9 @@
         "assessment_history": "Assessment History",
         "update_approvers": "Update Approvers",
         "update_and_share_approvers": "Update and share with approvers",
-        "show_approvers": "Show Approvers"
+        "show_approvers":"Show Approvers",
+        "view_schedule": "View Schedule",
+        "today": "Today",
+        "schedule": "Schedule"
     }
 }
