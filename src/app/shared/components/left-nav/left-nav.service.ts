@@ -48,6 +48,7 @@ export class LeftNavService {
 				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/admin/man-power-plan',
+				otherIncludedLinksInsideSection: ['/admin/talent-acquisition'],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
