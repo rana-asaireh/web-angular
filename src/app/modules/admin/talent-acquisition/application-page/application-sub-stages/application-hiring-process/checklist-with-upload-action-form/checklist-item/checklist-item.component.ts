@@ -469,25 +469,26 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	// return true if the current user role is listed in the "incharge" roles
 	isCurrentUserIncharge(): boolean {
+		const allowed_users: string[] = [];
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return this.item.incharge.includes(IN_CHARGE.RECRUITER);
+			allowed_users.push(IN_CHARGE.RECRUITER);
 		}
 		// check if candidate
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return this.item.incharge.includes(IN_CHARGE.CANDIDATE);
+			allowed_users.push(IN_CHARGE.CANDIDATE);
 		}
 		// check if agency
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return this.item.incharge.includes(IN_CHARGE.AGENCY);
+			allowed_users.push(IN_CHARGE.AGENCY);
 		}
 
 		// check if hiring manager
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
-			return this.item.incharge.includes(IN_CHARGE.HIRING_MANAGER);
+			allowed_users.push(IN_CHARGE.HIRING_MANAGER);
 		}
 
-		return false;
+		return !!this.item.incharge.find((incharge: string) => allowed_users.includes(incharge));
 	}
 
 	isCurrentUserCanConfirm(): boolean {
