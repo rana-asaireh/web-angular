@@ -39,7 +39,8 @@ export class NotificationPanelComponent implements OnInit {
 		}
 	}
 
-	showNotification(notification: Notification): void {
+	showNotification($event: Event, notification: Notification): void {
+		$event.stopPropagation();
 		const modalInstance = this.modalService.open(ModalComponent, { size: 'lg' });
 		modalInstance.componentInstance.header = notification.notification_title;
 		modalInstance.componentInstance.body = notification.notification_content;
@@ -55,10 +56,8 @@ export class NotificationPanelComponent implements OnInit {
 			});
 		}
 	}
-	clickedOutside($event: MouseEvent): void {
-		if (($event.target as HTMLElement)?.classList.contains('notification-panel-container')) {
-			this.showNotificationPanelClicked.emit();
-		}
+	clickedOutside(): void {
+		this.showNotificationPanelClicked.emit();
 	}
 
 	onNotificationsScroll($event: { target: EventTarget | null }): void {
@@ -73,7 +72,8 @@ export class NotificationPanelComponent implements OnInit {
 		}
 	}
 
-	onMarkAllRead(): void {
+	onMarkAllRead($event: Event): void {
+		$event.stopPropagation();
 		this.notificationsService.markAllAsSeen().subscribe(() => {
 			this.loadNotifications();
 		});
