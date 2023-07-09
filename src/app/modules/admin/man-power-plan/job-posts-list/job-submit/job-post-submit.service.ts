@@ -272,7 +272,7 @@ export class JobPostSubmitService {
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
-			...(isNotNullable(isInviewsEnabled) && { inviews_job: this.generateInviewsJobsData(formData) }),
+			...(!!isInviewsEnabled && { inviews_job: this.generateInviewsJobsData(formData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
 		} as JobPost;
