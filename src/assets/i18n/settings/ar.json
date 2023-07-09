@@ -1639,6 +1639,8 @@
         "delete": "حذف",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
         "accept_candidate" : "قبول",
-        "reject_candidate": "رفض"
+        "reject_candidate": "رفض",
+        "mark_all_as_read":"تحديد الكل كمقروء",
+        "notifications":"الإشعارات"
 }
 }

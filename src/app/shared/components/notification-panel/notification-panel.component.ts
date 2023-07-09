@@ -10,6 +10,7 @@ import { ModalComponent } from '../modal/modal.component';
 })
 export class NotificationPanelComponent implements OnInit {
 	@Input() isNotificationPanelShown = false;
+	@Input() unseenNotificationsCount!: number;
 	@Output() showNotificationPanelClicked = new EventEmitter();
 	notifications!: NotificationsList;
 
@@ -43,6 +44,7 @@ export class NotificationPanelComponent implements OnInit {
 		modalInstance.componentInstance.header = notification.notification_title;
 		modalInstance.componentInstance.body = notification.notification_content;
 		modalInstance.componentInstance.showCancelButton = false;
+		this.showNotificationPanelClicked.emit();
 		if (!notification.seen) {
 			this.notificationsService.markAsSeen(notification._id).subscribe(() => {
 				notification.seen = true;
@@ -52,6 +54,11 @@ export class NotificationPanelComponent implements OnInit {
 					append: false,
 				});
 			});
+		}
+	}
+	clickedOutside($event: MouseEvent): void {
+		if (($event.target as HTMLElement)?.classList.contains('notification-panel-container')) {
+			this.showNotificationPanelClicked.emit();
 		}
 	}
 
@@ -65,5 +72,11 @@ export class NotificationPanelComponent implements OnInit {
 				this.loadNextPage();
 			}
 		}
+	}
+
+	onMarkAllRead(): void {
+		this.notificationsService.markAllAsSeen().subscribe(() => {
+			this.loadNotifications();
+		});
 	}
 }
