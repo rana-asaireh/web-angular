@@ -1051,4 +1051,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 		return false;
 	}
+
+	acceptRejectRescheduleInterviewAction(accept: boolean): void {
+		this.interviewService
+			.acceptRejectRescheduleInterview(this.activeInterview?._id as string, accept)
+			.subscribe(() => {
+				this.refreshApplicant.emit();
+			});
+	}
 }

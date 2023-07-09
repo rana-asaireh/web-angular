@@ -15,7 +15,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -43,6 +43,7 @@ import {
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 } from '@shared/constants/stages';
+import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -67,6 +68,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
+	@Output() rescheduleInterviewAction = new EventEmitter();
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
@@ -144,7 +146,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
-	suggestedDates?: { dates: Date[]; by: string; timezone: string; stage: string; _id: string };
+	suggestedDates?: SuggestedDate;
 
 	approvers: DynamicInput = {
 		key: 'approvers',
@@ -952,10 +954,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = this.interviewersForActiveInterview;
 		modal.componentInstance.application = this.application;
+	}
 
-		modal.result.then(
-			() => {},
-			() => {},
-		);
+	openRescheduleRequestModal(): void {
+		const modal = this.modalService.open(RescheduleInterviewRequestModalComponent, {
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modal.componentInstance.suggestedDates = this.activeInterview?.reschedule_suggestions.slice(-1)[0];
+		modal.result.then((accept: boolean) => {
+			this.rescheduleInterviewAction.emit(accept);
+		});
 	}
 }

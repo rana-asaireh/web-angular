@@ -1,0 +1,8 @@
+<h3 class="my-3 fs-20 text-headings">Suggested Date ({{ suggestedDates?.timezone }})</h3>
+<div class="d-flex w-100 flex-wrap">
+	<div *ngFor="let date of suggestedDates?.dates">
+		<label class="px-3 py-2 bg-info rounded text-white mr-1">
+			{{ date | localizedDate: 'd/MM/y  h:mm a':'GMT+' }}</label
+		>
+	</div>
+</div>

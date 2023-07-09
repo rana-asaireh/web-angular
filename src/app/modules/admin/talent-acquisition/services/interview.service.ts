@@ -14,6 +14,7 @@ import { InterviewListHistoryModalComponent } from '../application-page/applicat
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
+import { ACTIONS } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -153,5 +154,12 @@ export class InterviewService {
 
 	rescheduleInterview(interviewId: string, body: RescheduleInterviewBody): Observable<Applicant> {
 		return this.http.put<Applicant>(apiPaths.jobSeeker.rescheduleInterview.replace('{id}', interviewId), body);
+	}
+
+	acceptRejectRescheduleInterview(interviewId: string, accept: boolean): Observable<Applicant> {
+		return this.http.put<Applicant>(
+			apiPaths.admin.talentAcquisition.rescheduleInterviewAction.replace('{id}', interviewId),
+			{ action: accept ? ACTIONS.ACCEPT : ACTIONS.REJECT },
+		);
 	}
 }

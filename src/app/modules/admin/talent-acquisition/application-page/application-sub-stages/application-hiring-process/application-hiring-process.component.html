@@ -13,6 +13,7 @@
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
 		(refreshApplicant)="refreshApplicant.emit({})"
+		(rescheduleInterviewAction)="acceptRejectRescheduleInterviewAction($event)"
 	></hyr-interview-action-form>
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action

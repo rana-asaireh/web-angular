@@ -100,6 +100,12 @@ export const ASSESSMENT_ACTIONS = {
 	START: 'start',
 	NEXT_QUESTION: 'next_question',
 };
+
+export const ACTIONS = {
+	ACCEPT: 'accept',
+	REJECT: 'reject',
+};
+
 export const ACTION_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',

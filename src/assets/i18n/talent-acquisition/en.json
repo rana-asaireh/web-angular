@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "accept_confirmation" : "Accept Confirmation",
+        "accept_body": "Are you sure you want to accept rescheduled interview ?",
+        "reject_confirmation" :"Reject Confirmation",
+        "reject_body": "Are you sure you want to reject rescheduled interview ?",
+        "reschedule_request"  : "Reschedule request",
         "request" : "Request",
         "fill_required_fields" : "Fill the required fields",
         "download_template" : "Download template",
