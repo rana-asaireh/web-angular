@@ -44,7 +44,6 @@ export class NotificationPanelComponent implements OnInit {
 		modalInstance.componentInstance.header = notification.notification_title;
 		modalInstance.componentInstance.body = notification.notification_content;
 		modalInstance.componentInstance.showCancelButton = false;
-		this.showNotificationPanelClicked.emit();
 		if (!notification.seen) {
 			this.notificationsService.markAsSeen(notification._id).subscribe(() => {
 				notification.seen = true;
