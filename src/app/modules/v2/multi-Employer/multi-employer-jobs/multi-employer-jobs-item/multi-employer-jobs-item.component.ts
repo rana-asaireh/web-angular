@@ -19,6 +19,7 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 	daysToclose = 0;
 	JOB_STATUS = JOB_STATUS;
 	EMPLOYER_JOBS_ACTIONS = EMPLOYER_JOBS_ACTIONS;
+	canApproveReject = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -28,6 +29,7 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getStatsAndDaysToClose();
+		this.initRoles();
 	}
 
 	getStatsAndDaysToClose(): void {
@@ -41,6 +43,12 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 				[item.name.toLowerCase()]: item.applications_count.toString(),
 			};
 		}, {});
+	}
+
+	initRoles(): void {
+		this.canApproveReject =
+			this.jobPostItem?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING &&
+			this.daysToclose > 0;
 	}
 
 	viewJobDetails(): void {
