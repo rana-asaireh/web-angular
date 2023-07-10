@@ -41,7 +41,7 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'start_date',
-			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || true,
 			startDate,
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
