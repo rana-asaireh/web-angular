@@ -40,6 +40,7 @@ export interface User {
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
+	uae_pass_profile_id?: string;
 }
 export interface UsersList {
 	docs?: User[];
