@@ -3,15 +3,6 @@
 		<div>
 			<div class="d-flex align-items-center">
 				<div>{{ '#' + jobPostItem.job_post_number }}</div>
-				<div class="mx-2">
-					<hyr-button
-						type="button"
-						classes="btn-primary btn-sm"
-						label="multi_employer.view_details"
-						(clicked)="viewJobDetails()"
-					>
-					</hyr-button>
-				</div>
 			</div>
 			<div class="font-weight-bold text-dark">
 				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
@@ -42,19 +33,14 @@
 		</div>
 
 		<div class="d-flex flex-column">
-			<div
-				class="d-flex mb-3"
-				*ngIf="
-					jobPostItem?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING &&
-					daysToclose > 0
-				"
-			>
+			<div class="d-flex mb-3">
 				<hyr-button
 					type="button"
 					classes="btn-outline-success btn-sm"
 					label="talent_acquisition.approve"
 					class="fit-height-content"
 					(clicked)="approveJob()"
+					*ngIf="canApproveReject"
 				>
 				</hyr-button>
 				<hyr-button
@@ -63,6 +49,14 @@
 					label="talent_acquisition.reject"
 					class="fit-height-content"
 					(clicked)="openRejectModal()"
+					*ngIf="canApproveReject"
+				>
+				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="btn-primary btn-sm"
+					label="multi_employer.view_details"
+					(clicked)="viewJobDetails()"
 				>
 				</hyr-button>
 			</div>
@@ -75,72 +69,64 @@
 		</div>
 	</div>
 
-	<div class="d-flex flex-wrap mx-n2">
-		<div class="p-1">
-			<div
-				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">
-					{{ jobPostItem.basic_details.number_of_vacancies }}
-				</div>
-				<div class="fs-14 text-body">
-					{{ 'multi_employer.number_vacancies' | translate }}
-				</div>
+	<div class="d-flex flex-column flex-lg-row stats-container">
+		<div
+			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
+		>
+			<div class="font-weight-bold text-headings f-16">
+				{{ jobPostItem.basic_details.number_of_vacancies }}
+			</div>
+			<div class="fs-14 text-body">
+				{{ 'multi_employer.number_vacancies' | translate }}
 			</div>
 		</div>
 
-		<div class="p-1">
-			<div
-				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">{{ jobPostItem?.applicants_count }}</div>
-				<div class="fs-14 text-body">
-					{{ 'multi_employer.number_applications' | translate }}
-				</div>
+		<div
+			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
+		>
+			<div class="font-weight-bold text-headings f-16">{{ jobPostItem?.applicants_count }}</div>
+			<div class="fs-14 text-body">
+				{{ 'multi_employer.number_applications' | translate }}
 			</div>
 		</div>
 
-		<div class="p-1">
-			<div
-				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">{{ stats?.reviewed }}</div>
-				<div class="fs-14 text-body">
-					{{ 'multi_employer.number_reviewed' | translate }}
-				</div>
+		<div
+			*ngIf="stats?.reviewed"
+			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
+		>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.reviewed }}</div>
+			<div class="fs-14 text-body">
+				{{ 'multi_employer.number_reviewed' | translate }}
 			</div>
 		</div>
 
-		<div class="p-1" *ngIf="stats?.interview">
-			<div
-				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">{{ stats?.interview }}</div>
-				<div class="fs-14 text-body">
-					{{ 'multi_employer.number_interviewed' | translate }}
-				</div>
+		<div
+			*ngIf="stats?.interview"
+			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
+		>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.interview }}</div>
+			<div class="fs-14 text-body">
+				{{ 'multi_employer.number_interviewed' | translate }}
 			</div>
 		</div>
 
-		<div class="p-1" *ngIf="stats?.selectd">
-			<div
-				class="stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">{{ stats?.selectd }}</div>
-				<div class="fs-14 text-body">
-					{{ 'multi_employer.number_selected' | translate }}
-				</div>
+		<div
+			*ngIf="stats?.selectd"
+			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
+		>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.selectd }}</div>
+			<div class="fs-14 text-body">
+				{{ 'multi_employer.number_selected' | translate }}
 			</div>
 		</div>
 
-		<div class="p-1">
-			<div
-				class="stats-card primary-border mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">{{ stats?.successful }}</div>
-				<div class="fs-14 text-body">
-					{{ 'multi_employer.number_hired' | translate }}
-				</div>
+		<div
+			*ngIf="stats?.successful"
+			class="w-100 stats-card primary-border mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
+		>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.successful }}</div>
+			<div class="fs-14 text-body">
+				{{ 'multi_employer.number_hired' | translate }}
 			</div>
 		</div>
 	</div>
