@@ -5,7 +5,7 @@
 			<h2 class="fs-18" [ngClass]="unseenNotificationsCount ? ' d-none d-md-block' : ''">
 				{{ 'settings.notifications' | translate }}
 			</h2>
-			<a class="cursor-pointer" (click)="onMarkAllRead($event)" *ngIf="unseenNotificationsCount">
+			<a class="cursor-pointer" (click)="onMarkAllRead()" *ngIf="unseenNotificationsCount">
 				<span class="text-blue fs-12">
 					{{ 'settings.mark_all_as_read' | translate }}
 				</span>
@@ -24,7 +24,7 @@
 					class="border-bottom p-3 cursor-pointer"
 					[ngClass]="{ 'opacity-3': notification.seen }"
 					*ngFor="let notification of notifications?.docs || []"
-					(click)="showNotification($event, notification)"
+					(click)="showNotification(notification)"
 				>
 					<div class="d-flex">
 						<div

@@ -39,8 +39,7 @@ export class NotificationPanelComponent implements OnInit {
 		}
 	}
 
-	showNotification($event: Event, notification: Notification): void {
-		$event.stopPropagation();
+	showNotification(notification: Notification): void {
 		const modalInstance = this.modalService.open(ModalComponent, { size: 'lg' });
 		modalInstance.componentInstance.header = notification.notification_title;
 		modalInstance.componentInstance.body = notification.notification_content;
@@ -72,8 +71,7 @@ export class NotificationPanelComponent implements OnInit {
 		}
 	}
 
-	onMarkAllRead($event: Event): void {
-		$event.stopPropagation();
+	onMarkAllRead(): void {
 		this.notificationsService.markAllAsSeen().subscribe(() => {
 			this.loadNotifications();
 		});
