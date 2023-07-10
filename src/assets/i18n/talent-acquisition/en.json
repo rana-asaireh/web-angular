@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "suggested_date" : "Suggested Date ({{time}})",
+        "candidate_suggested_date" : "Candidate Suggested Date ({{time}})",
+        "candidate_rescheduled_interview" : "Candidate requested reshcedule Interview",
+        "accepted_reschedule_interview" : "Accepted reschedule interview request",
+        "rejected_reschedule_interview" : "Rejected reschedule interview request",
         "accept_confirmation" : "Accept Confirmation",
         "accept_body": "Are you sure you want to accept rescheduled interview ?",
         "reject_confirmation" :"Reject Confirmation",

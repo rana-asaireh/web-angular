@@ -7,6 +7,7 @@ import { SuggestedDate } from '@shared/models/interview.model';
 	styleUrls: ['./interview-suggested-dates.component.scss'],
 })
 export class InterviewSuggestedDatesComponent {
+	@Input() title = '';
 	@Input() suggestedDates?: SuggestedDate;
 
 	constructor() {}

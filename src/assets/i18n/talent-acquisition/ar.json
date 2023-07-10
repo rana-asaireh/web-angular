@@ -1,5 +1,10 @@
 {
     "talent_acquisition": {
+        "suggested_date" : "التواريخ المقترحة ({{time}})",
+        "candidate_suggested_date" : "التواريخ المقترحة من المرشح ({{time}})",
+        "candidate_rescheduled_interview" : "المرشح قدم طلب إعادة تحديد موعد المقابلة",
+        "accepted_reschedule_interview" : "تم قبول طلب إعادة تحديد المقابلة",
+        "rejected_reschedule_interview" : "تم رفض طلب إعادة تحديد المقابلة",
         "accept_confirmation" : "تأكيد الموافقة",
         "accept_body": "هل أنت متأكد أنك تريد الموافقة على إعادة تحديد موعد المقابلة ؟",
         "reject_confirmation" :"تأكيد الرفض",

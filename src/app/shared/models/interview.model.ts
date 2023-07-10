@@ -92,7 +92,7 @@ export interface InterviewGETModel {
 		middle_name: string;
 		last_name: string;
 	};
-	reschedule_suggestions: SuggestedDate[];
+	reschedule_suggestions: SuggestedDate;
 	evaluation: Evaluation[];
 	active: boolean;
 	stage: string;
