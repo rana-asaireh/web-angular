@@ -1637,6 +1637,7 @@
         "restore_value_success": "تمت استعادة {{value}} بنجاح",
         "agency_candidates" : "المرشحون من الوكالة",
         "delete": "حذف",
+        "reset": "إعادة تعيين",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
         "accept_candidate" : "قبول",
         "reject_candidate": "رفض"

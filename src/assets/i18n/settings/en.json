@@ -1118,7 +1118,6 @@
         "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
-        "reset": "Reset",
         "reset_all_emails": "Reset All Email Templates",
         "reset_email_confirmation_header": "Reset Email Template",
         "reset_email_confirmation_body": "Are you sure you want to reset email template?",
@@ -1677,6 +1676,7 @@
     "delete_value_success": "{{value}} was deleted successfully",
     "agency_candidates" : "Agency Candidates",
     "delete": "Delete",
+    "reset": "Reset",
     "convert_candidate": "Convert Candidate To Application",
     "accept_candidate" : "Accept",
     "reject_candidate": "Reject"
