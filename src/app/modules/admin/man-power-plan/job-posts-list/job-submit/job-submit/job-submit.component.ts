@@ -684,10 +684,9 @@ export class JobSubmitComponent implements OnInit {
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();
-		this.formInitialValue = {
-			...this.form.getRawValue(),
-			...this.translations[language],
-		};
+		this.formInitialValue.title = this.translations[this.selectedLanguage]?.title;
+		this.formInitialValue.job_description = this.translations[this.selectedLanguage]?.job_description;
+		this.formInitialValue.job_requirements = this.translations[this.selectedLanguage]?.job_requirements;
 	}
 
 	templateChanged(template: JobTemplate): void {
