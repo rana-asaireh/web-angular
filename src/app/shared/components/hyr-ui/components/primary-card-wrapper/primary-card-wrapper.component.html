@@ -1,4 +1,4 @@
-<div class="rounded-lg shadow-sm" [ngClass]="background">
+<div class="rounded-lg shadow-sm" [ngClass]="[background, fullHeight ? 'h-100' : '']">
 	<div
 		class="border-bottom d-flex justify-content-between p-3 align-items-center flex-wrap"
 		[ngClass]="[headerBackground]"
