@@ -191,6 +191,7 @@
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",
+        "marital_status_v1": "الحالة الإجتماعية",
         "skill": "مهارة",
         "language": "لغة",
         "benefit": "ميزة",

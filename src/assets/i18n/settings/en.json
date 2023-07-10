@@ -191,6 +191,7 @@
         "genders": "Genders",
         "visa_status": "Visa Status",
         "marital_status": "Marital Status",
+        "marital_status_v1": "Marital Status",
         "skills": "Skills",
         "languages": "Languages",
         "nationalities": "Nationalities",

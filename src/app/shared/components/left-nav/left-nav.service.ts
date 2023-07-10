@@ -208,7 +208,7 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.marital_status',
+										title: 'settings.dropdown_values.marital_status_v1',
 										link: '/admin/dropdown-values/job-seeker/marital-status',
 										hasPermission: true,
 									},
@@ -308,7 +308,7 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.marital_status',
+										title: 'settings.dropdown_values.marital_status_v1',
 										link: '/admin/dropdown-values/job-post/marital-status',
 										hasPermission: true,
 									},
