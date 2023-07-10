@@ -84,6 +84,6 @@
 
 @for $i from 1 through 9 {
 	.bg-primary-#{$i*10} {
-		background-color: rgba($primary, ($i / 10));
+		background-color: rgba($primary, calc($i / 10));
 	}
 }
