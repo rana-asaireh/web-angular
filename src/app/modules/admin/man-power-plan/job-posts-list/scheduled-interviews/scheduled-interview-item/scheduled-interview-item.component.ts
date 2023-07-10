@@ -261,7 +261,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	viewEvaluation(): void {
-		if (this.currentApprover) {
+		if (this.currentApprover && this.interview.shared_with_approvers) {
 			// If user approver
 			const modalReference = this.modalService.open(ModalComponent);
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
