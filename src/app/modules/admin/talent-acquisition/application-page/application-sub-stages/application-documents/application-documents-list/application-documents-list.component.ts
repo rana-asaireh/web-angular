@@ -5,6 +5,7 @@ import { formatDate } from '@angular/common';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-application-documents-list',
@@ -26,13 +27,15 @@ export class ApplicationDocumentsListComponent implements OnInit {
 			? document?.created_by?.roles[0]?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
 					.name
 			: document?.created_by?.roles[0]?.name;
+		const newDocumentRole =
+			documentRole && document?.created_by?.type !== USER_TYPES.JOB_SEEKER ? `(${documentRole})` : '';
 		return `<div class='fs-16 text-headings'>
       				${document.name}
     			</div>
 				<div >
     				<div class=' fs-12 text-body '>
       					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
-						${document.created_by.name} (${documentRole})
+						${document.created_by.name} ${newDocumentRole}
     				</div>
     				<div class=' fs-12  date-label text-body'>
     					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>
