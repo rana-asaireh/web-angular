@@ -115,6 +115,7 @@ export interface AverageNumbers {
 	days_to_hire?: string;
 	total_job_applications?: number;
 	total_number_of_views?: number;
+	total_number_of_rejected_offers?: number;
 }
 
 export interface Percentage {
@@ -168,6 +169,7 @@ export interface JobApplicationDataElastic {
 	jobAnalysis: JobAnalysis;
 	jobPostCount: JobPostsCount;
 	jobPostingStats: MonthlyDataElastic;
+	total_number_of_rejected_offers?: number;
 }
 
 export interface StagesElasticResponse {

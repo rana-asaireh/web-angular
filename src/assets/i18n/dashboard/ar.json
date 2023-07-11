@@ -118,6 +118,11 @@
         "transfer_applications": "الطلبات المحولة",
         "search_by_email": "البحث بالايميل",
         "search_by_job_title":"البحث بعنوان الوظيفة",
-        "no_records_found": "لا يوجد بيانات"
-    }
+        "no_records_found": "لا يوجد بيانات",
+        "rejected_by":"رفض من قبل",
+        "rejection_date":"تاريخ الرفض",
+        "rejection_reason": "سبب الرفض",
+        "rejected_offers":"العروض المرفوضة",
+        "shared_offer": "عرض مشارك"
+        }
 }

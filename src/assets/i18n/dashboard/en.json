@@ -119,6 +119,11 @@
     "transfer_applications": "Transfer Applications",
     "search_by_email": "Search by email",
     "search_by_job_title":"Search by job title",
-    "no_records_found": "No Records Found"
+    "no_records_found": "No Records Found",
+    "rejected_by":"Rejected By",
+    "rejection_date":"Rejection Date",
+    "rejection_reason":"Rejection Reason",
+    "rejected_offers":"Rejected Offers",
+    "shared_offer":"Shared Offer"
 }
 }

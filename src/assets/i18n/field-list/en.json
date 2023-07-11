@@ -252,6 +252,8 @@
         "registration_date_from": "Registration Date From",
         "sign_up_date": "Sign Up Date",
         "basic information": "Basic Information",
-        "Enter Your Employment Number": "Enter Your Employment Number "
+        "Enter Your Employment Number": "Enter Your Employment Number ",
+        "rejection_date_to":"rejection date to",
+        "rejection_date_from":"rejection date from "
     }
 }

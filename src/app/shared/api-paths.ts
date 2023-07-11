@@ -767,6 +767,7 @@ export const apiPaths = {
 		DelayedVacancies: `${environment.apiPath}/dashboard/delayed-vacancies`,
 		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
 		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
+		getRjectedOffers: `${environment.apiPath}/dashboard/rejected-offers`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
