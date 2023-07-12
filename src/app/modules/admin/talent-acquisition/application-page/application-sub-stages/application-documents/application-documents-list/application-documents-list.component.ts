@@ -23,19 +23,24 @@ export class ApplicationDocumentsListComponent implements OnInit {
 	}
 
 	renderLabel(document: ApplicantDocument): string {
+		console.log(document?.created_by);
 		const documentRole = document?.created_by?.roles[0]?.translations
-			? document?.created_by?.roles[0]?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-					.name
-			: document?.created_by?.roles[0]?.name;
-		const newDocumentRole =
-			documentRole && document?.created_by?.type !== USER_TYPES.JOB_SEEKER ? `(${documentRole})` : '';
+			? `(${
+					document?.created_by?.roles[0]?.translations?.[
+						this.currentUserService.getCurrentLanguage().toUpperCase()
+					].name
+			  })`
+			: document?.created_by?.roles[0]?.name && document?.created_by?.type !== USER_TYPES.JOB_SEEKER
+			? `(${document?.created_by?.roles[0]?.name})`
+			: '';
+
 		return `<div class='fs-16 text-headings'>
       				${document.name}
     			</div>
 				<div >
     				<div class=' fs-12 text-body '>
       					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
-						${document.created_by.name} ${newDocumentRole}
+						${document.created_by.name} ${documentRole}
     				</div>
     				<div class=' fs-12  date-label text-body'>
     					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>
