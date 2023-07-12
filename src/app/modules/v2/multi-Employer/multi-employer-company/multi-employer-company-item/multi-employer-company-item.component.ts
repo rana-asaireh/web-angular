@@ -1,25 +1,36 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { Employer } from '@shared/models/employer.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { FilesService } from '@shared/services/files.service';
+import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 
 @Component({
 	selector: 'hyr-multi-employer-company-item',
 	templateUrl: './multi-employer-company-item.component.html',
 	styleUrls: ['./multi-employer-company-item.component.scss'],
 })
-export class MultiEmployerCompanyItemComponent implements OnInit {
+export class MultiEmployerCompanyItemComponent implements OnChanges {
 	@Input() employerData!: Employer;
 	@Input() currentUserLanguage = '';
-	@Input() isLoading = false;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Output() takeAction = new EventEmitter<any>();
+	@Output() updateEmployersList = new EventEmitter<any>();
 	actions: { key: string; buttonType: string; disabled: boolean }[] = [];
 	city = '';
 	country = '';
+	isLoading = false;
+	profileImage: any;
 
-	ngOnInit(): void {
+	constructor(
+		private multiEmployerService: MultiEmployerService,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+	) {}
+
+	ngOnChanges(): void {
 		this.initEmployerActionsAndData();
+		this.getProfileImage();
 	}
 
 	initEmployerActionsAndData(): void {
@@ -95,8 +106,25 @@ export class MultiEmployerCompanyItemComponent implements OnInit {
 			employerCompanyInfo?.country?.job_post;
 	}
 
+	getProfileImage(): void {
+		if (this.employerData?.employer_info?.employer_company?.profile_picture) {
+			this.filesService
+				.getFile(this.employerData?.employer_info?.employer_company?.profile_picture)
+				.subscribe(res => {
+					const objectURL = URL.createObjectURL(res);
+					this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				});
+		}
+	}
 	takeActionClicked({ actionKey }: { actionKey: string }): void {
 		this.isLoading = true;
-		this.takeAction.emit({ employerId: this.employerData._id, action: actionKey });
+		this.multiEmployerService.employerAction({ employerId: this.employerData._id, action: actionKey }).subscribe(
+			() => {
+				this.updateEmployersList.emit();
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }
