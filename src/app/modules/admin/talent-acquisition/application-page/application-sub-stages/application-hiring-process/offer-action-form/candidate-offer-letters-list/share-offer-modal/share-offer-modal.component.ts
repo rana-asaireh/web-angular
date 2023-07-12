@@ -95,13 +95,9 @@ export class ShareOfferModalComponent implements OnInit {
 			this.approversSchemas[index].answer?.push(id);
 		});
 		const allUsers = [...this.approversListClone[index].approver, ...this.users];
-		this.approversListClone[index].approver = allUsers
-			.filter((currentUser, userIndex) => {
-				return userIndex === allUsers.findIndex(admin => currentUser._id === admin._id);
-			})
-			.filter(user => {
-				return $event.event.id.includes(user._id);
-			});
+		this.approversListClone[index].approver = allUsers.filter(user => {
+			return $event.event.id.includes(user._id);
+		});
 	}
 
 	initDropDownsOptions(index: number): void {
