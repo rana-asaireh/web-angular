@@ -37,7 +37,7 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
 	templateId?: string;
-	activatedQueryParam!: Subscription;
+	activatedQueryParamsSubscription!: Subscription;
 
 	constructor(
 		private stagesBuilderService: StagesBuilderService,
@@ -52,7 +52,7 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.activatedQueryParam = this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+		this.activatedQueryParamsSubscription = this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.activatedRoute.paramMap.subscribe((param: ParamMap) => {
 				// read selected filter or search query from url if exist
 				const queryParams = this.activatedRoute.snapshot.queryParams;
@@ -195,6 +195,6 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.activatedQueryParam.unsubscribe();
+		this.activatedQueryParamsSubscription.unsubscribe();
 	}
 }
