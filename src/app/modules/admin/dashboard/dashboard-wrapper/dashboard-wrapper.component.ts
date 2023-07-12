@@ -306,9 +306,9 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	openRjectedOffersModal(): void {
-		this.modal = this.dashboardService.openRjectedOffersModal();
+		this.modal = this.dashboardService.openRejectedOffersModal();
 		this.modal.componentInstance.pagination = this.pagination;
-		this.loadRjectedOffers({ page: 1 });
+		this.loadRejectedOffers({ page: 1 });
 		this.modal.componentInstance.searchButtonClicked.subscribe(
 			({
 				job_title,
@@ -316,8 +316,8 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 				rejection_date_to,
 			}: {
 				job_title: string;
-				rejection_date_from: any;
-				rejection_date_to: any;
+				rejection_date_from: { [key in string]: number };
+				rejection_date_to: { [key in string]: number };
 			}) => {
 				const params = {
 					job_title,
@@ -326,17 +326,17 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 					}),
 					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
 				};
-				this.loadRjectedOffers(objectWithoutNullableDataV2(params));
+				this.loadRejectedOffers(objectWithoutNullableDataV2(params));
 			},
 		);
 	}
 
-	loadRjectedOffers(params: { page?: number; job_title?: string }): void {
+	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.formGroup).toString();
 		this.modal.componentInstance.loading = true;
-		this.dashboardService.getRjectedOffersData({ params, dashboardFilterQueryString }).subscribe(data => {
+		this.dashboardService.getRejectedOffersData({ params, dashboardFilterQueryString }).subscribe(data => {
 			if (this.modal) {
-				this.modal.componentInstance.rows = this.dashboardService.mapRjectedOffersToDashboardColumns(data);
+				this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
 				this.modal.componentInstance.loading = false;
 				this.pagination.page = params.page || 1;
 				this.pagination.collectionSize = data.hits.total.value;

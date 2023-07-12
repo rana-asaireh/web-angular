@@ -268,7 +268,7 @@ export class DashboardService {
 		return this.http.get(`${apiPaths.dashboard.getApplicantsByCountryDetails.replace('/{id}', '')}?${query}`);
 	}
 
-	getRjectedOffersData({
+	getRejectedOffersData({
 		dashboardFilterQueryString,
 		params,
 	}: {
@@ -283,7 +283,7 @@ export class DashboardService {
 				}),
 			);
 	}
-	openRjectedOffersModal(): NgbModalRef {
+	openRejectedOffersModal(): NgbModalRef {
 		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = 'dashboard.rejected_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title';
@@ -359,39 +359,39 @@ export class DashboardService {
 		return modal;
 	}
 
-	mapRjectedOffersToDashboardColumns(rejectedOffersData: ElasticResponse): DashboardTableRow[] {
+	mapRejectedOffersToDashboardColumns(rejectedOffersData: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 
 		return rejectedOffersData.hits.hits.map((rejectedOfferData: Hit) => {
-			const activeOffer = rejectedOfferData._source.job_offers.find(
+			const rejectedOfferDataSource = rejectedOfferData?._source;
+			const activeOffer = rejectedOfferDataSource?.job_offers?.find(
 				(offer: JobOffer) => offer.active_offer,
 			) as JobOffer;
-			const rejectedapprover = activeOffer?.approvers?.find(approver => approver.approved === 0);
-
+			const rejectedApprover = activeOffer?.approvers?.find(approver => !approver.approved);
 			return {
-				job_number: rejectedOfferData._source?.job_post?.job_post_number,
-				job_title: rejectedOfferData?._source?.job_post?.basic_details?.title,
+				job_number: rejectedOfferDataSource?.job_post?.job_post_number,
+				job_title: rejectedOfferDataSource?.job_post?.basic_details?.title,
 				country:
-					rejectedOfferData._source?.job_post?.extra_details?.job_country?.translations?.[currentLang]
+					rejectedOfferDataSource?.job_post?.extra_details?.job_country?.translations?.[currentLang]
 						?.job_post,
-				city: rejectedOfferData._source?.job_post?.extra_details?.job_city
+				city: rejectedOfferDataSource?.job_post?.extra_details?.job_city
 					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
 					?.join(','),
-				org_structure: rejectedOfferData._source?.job_post?.basic_details.org_structure?.name,
-				ref_number: rejectedOfferData?._source?.jobseeker?.job_seeker_sequential_id,
-				candidate_name: rejectedOfferData?._source?.jobseeker?.full_name,
-				candidate_email: rejectedOfferData?._source?.jobseeker?.email,
+				org_structure: rejectedOfferDataSource?.job_post?.basic_details.org_structure?.name,
+				ref_number: rejectedOfferDataSource?.jobseeker?.job_seeker_sequential_id,
+				candidate_name: rejectedOfferDataSource?.jobseeker?.full_name,
+				candidate_email: rejectedOfferDataSource?.jobseeker?.email,
 				rejected_by:
-					(rejectedapprover
-						? rejectedapprover?.action_by?.full_name
-						: rejectedOfferData._source?.jobseeker?.full_name) || '',
+					(rejectedApprover
+						? rejectedApprover?.action_by?.full_name
+						: rejectedOfferDataSource?.jobseeker?.full_name) || '',
 				rejection_date: formatDate(
-					rejectedapprover?.action_at || activeOffer.approved_by_jobseeker.action_at || '',
+					rejectedApprover?.action_at || activeOffer.approved_by_jobseeker.action_at || '',
 					'dd MMM, yyyy',
 					'en-US',
 				),
 				rejection_reason:
-					(rejectedapprover ? rejectedapprover?.reason : activeOffer.approved_by_jobseeker?.reason) || '',
+					(rejectedApprover ? rejectedApprover?.reason : activeOffer.approved_by_jobseeker?.reason) || '',
 				shared_offer: {
 					isButton: true,
 					icon: 'file_download',
