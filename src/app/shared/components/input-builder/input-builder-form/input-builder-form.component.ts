@@ -83,11 +83,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		label: 'settings.form_builder.accepted_types',
 		value: '',
 		options: [
-			{ id: 1, key: 'image/*', value: 'image' },
-			{ id: 2, key: 'video/*', value: 'video' },
-			{ id: 3, key: '.pdf', value: 'pdf' },
-			{ id: 4, key: '.doc', value: 'doc' },
-			{ id: 5, key: '.docx', value: 'docx' },
+			{ id: 1, key: 'image/*', value: 'Image' },
+			{ id: 2, key: 'video/*', value: 'Video' },
+			{ id: 3, key: '.pdf', value: 'PDF' },
+			{ id: 4, key: '.doc', value: 'Doc' },
+			{ id: 5, key: '.docx', value: 'Docx' },
 		],
 		config: {
 			multiple: true,
