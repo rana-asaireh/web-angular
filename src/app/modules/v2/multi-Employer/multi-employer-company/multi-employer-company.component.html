@@ -43,6 +43,10 @@
 					(updateEmployersList)="getEmployersList()"
 				></hyr-multi-employer-company-item>
 			</div>
+			<hyr-no-results-found
+				wraperClasses="h-100"
+				[noResultsFound]="!employerList.docs.length"
+			></hyr-no-results-found>
 		</div>
 	</div>
 
