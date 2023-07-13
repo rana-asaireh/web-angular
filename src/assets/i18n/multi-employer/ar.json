@@ -1,6 +1,6 @@
 {
     "multi_employer": {
-		"multi_employer":"Multi Employer",
+		"multi_employer":"متعدد اصحاب العمل",
 		"deactivate_employer":"إلغاء تنشيط صاحب العمل",
 		"grant_ability_to_publish":"منح القدرة على النشر",
 		"revoke_ability_to_publish":"إلغاء القدرة على النشر",

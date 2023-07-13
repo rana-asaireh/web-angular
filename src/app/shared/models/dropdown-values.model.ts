@@ -23,6 +23,7 @@ export interface Item {
 	name: string;
 	job_post: string;
 	job_seeker: string;
+	employer?: string;
 	is_other?: boolean;
 	type?: string;
 	created_at?: string;

@@ -435,6 +435,28 @@ export class LeftNavService {
 									},
 								],
 							},
+							{
+								title: 'settings.dropdown_values.multi_employer',
+								link: '/admin/dropdown-values/multi-employer',
+								hasPermission: this.currentUserService.isSiteManager(),
+								children: [
+									{
+										title: 'settings.dropdown_values.company_sizes',
+										link: '/admin/dropdown-values/multi-employer/company-sizes',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.company_classifications',
+										link: '/admin/dropdown-values/multi-employer/company-classifications',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.company_types',
+										link: '/admin/dropdown-values/multi-employer/company-types',
+										hasPermission: true,
+									},
+								],
+							},
 						],
 					},
 					{

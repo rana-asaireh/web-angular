@@ -288,6 +288,15 @@ export const ADMIN_ROLES = {
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
 	CAREER_FAIR_EVENTS_DELETE: 'careerFairEvent_delete',
 	CAREER_FAIR_EVENTS_DETAILS: 'careerFairEvent_details',
+	COMPANY_TYPE_CREATE: 'companyType_create',
+	COMPANY_TYPE_UPDATE: 'companyType_update',
+	COMPANY_TYPE_DELETE: 'companyType_delete',
+	COMPANY_SIZE_CREATE: 'companySize_create',
+	COMPANY_SIZE_UPDATE: 'companySize_update',
+	COMPANY_SIZE_DELETE: 'companySize_delete',
+	COMPANY_CLASSIFICATION_CREATE: 'companyClassification_create',
+	COMPANY_CLASSIFICATION_UPDATE: 'companyClassification_update',
+	COMPANY_CLASSIFICATION_DELETE: 'companyClassification_delete',
 };
 
 export const FIXED_ROLES = {
