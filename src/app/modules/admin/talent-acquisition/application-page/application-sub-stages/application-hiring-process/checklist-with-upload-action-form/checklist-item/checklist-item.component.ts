@@ -379,8 +379,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isEnabledChecklistItem(): boolean {
 		if (this.item.two_way_upload) {
-			const firstUploader = this.inchargeSortedByPriority[this.lastAction ? 1 : 0];
-			const secondUploader = this.inchargeSortedByPriority[this.lastAction ? 0 : 1];
+			const firstUploader = this.inchargeSortedByPriority[0];
+			const secondUploader = this.inchargeSortedByPriority[1];
+
 			if (this.lastAction) {
 				return (
 					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
@@ -396,16 +397,36 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 							officer => officer._id === this.lastAction?.created_by?._id,
 						) ||
 							false) &&
+						this.mapUserTypeToIncharge().includes(secondUploader)) ||
+					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
+						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
 						this.mapUserTypeToIncharge().includes(secondUploader))
 				);
 			} else {
-				if (firstUploader === IN_CHARGE.OFFICER) {
+				if (firstUploader === IN_CHARGE.RECRUITER && this.currentUserService.isRecruiter()) {
+					return true;
+				}
+
+				if (firstUploader === IN_CHARGE.OFFICER && this.currentUserService.isOnBoarding()) {
 					// make sure that current user is the same user that can do upload
 					return (
 						this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
 						false
 					);
 				}
+				if (firstUploader === IN_CHARGE.HIRING_MANAGER && this.currentUserService.isHiringManager()) {
+					return true;
+				}
+				if (firstUploader === IN_CHARGE.AGENCY && this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+					return true;
+				}
+				if (
+					firstUploader === IN_CHARGE.CANDIDATE &&
+					this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+				) {
+					return true;
+				}
+
 				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge().includes(firstUploader);
 			}
 		}
@@ -701,7 +722,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.hiring_manager.key)) {
 				userRoles.push(IN_CHARGE.HIRING_MANAGER);
 			}
-			userRoles.push(IN_CHARGE.RECRUITER);
+			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.recruiter.key)) {
+				userRoles.push(IN_CHARGE.RECRUITER);
+			}
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			userRoles.push(IN_CHARGE.AGENCY);
 		} else if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
