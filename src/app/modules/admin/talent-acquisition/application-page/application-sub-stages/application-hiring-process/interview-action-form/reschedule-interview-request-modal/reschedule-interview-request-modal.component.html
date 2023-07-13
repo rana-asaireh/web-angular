@@ -5,7 +5,14 @@
 	<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
 </div>
 <div class="modal-body">
-	<hyr-interview-suggested-dates [suggestedDates]="suggestedDates"></hyr-interview-suggested-dates>
+	<hyr-interview-suggested-dates
+		[suggestedDates]="suggestedDates"
+		title="talent_acquisition.candidate_suggested_date"
+		headerClass="fs-16"
+	></hyr-interview-suggested-dates>
+	<span class="d-block"
+		>{{ 'talent_acquisition.requested_from' | translate }} : {{ application?.jobseeker?.full_name }}</span
+	>
 	<span>{{ 'talent_acquisition.reason' | translate }} : {{ suggestedDates?.reason }}</span>
 
 	<div class="d-flex mt-3">

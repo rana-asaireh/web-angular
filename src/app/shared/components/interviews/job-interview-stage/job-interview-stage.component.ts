@@ -19,7 +19,7 @@ import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-pla
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
+import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
@@ -39,6 +39,8 @@ export class JobInterviewStageComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() easyApproval = false;
 	@Input() canRescheduleInterview = false;
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isLoading = false;
 	interviewEndTime!: Date;
 	reasonForm: FormGroup = new FormGroup({});
 	slotForm: FormGroup = new FormGroup({});
@@ -145,6 +147,7 @@ export class JobInterviewStageComponent implements OnInit {
 				if (this.interview) {
 					this.fillInterviewData();
 				}
+				this.isLoading = false;
 			});
 	}
 
@@ -187,11 +190,13 @@ export class JobInterviewStageComponent implements OnInit {
 		modalReference.componentInstance.fromCandidateSite = true;
 		modalReference.componentInstance.isApproveReasonRequired = true;
 		modalReference.result.then((data: RescheduleInterviewBody) => {
+			this.isLoading = true;
 			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(() => {
 				this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
+				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 			});
 		});
 	}

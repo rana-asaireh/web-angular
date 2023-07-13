@@ -31,11 +31,12 @@
 					<hyr-button
 						*ngIf="
 							websiteSettings?.job_seeker_can_reschedule_interview &&
-							activeInterview?.reschedule_suggestions
+							activeInterview?.reschedule_suggestions &&
+							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
 						"
 						label="talent_acquisition.reschedule_request"
-						(clicked)="openRescheduleRequestModal()"
 						classes="btn-sm btn-outline-primary mt-2"
+						(clicked)="openRescheduleRequestModal()"
 					></hyr-button>
 				</div>
 			</div>
@@ -302,7 +303,10 @@
 					</div>
 				</div>
 				<div *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
-					<hyr-interview-suggested-dates [suggestedDates]="suggestedDates"></hyr-interview-suggested-dates>
+					<hyr-interview-suggested-dates
+						[suggestedDates]="suggestedDates"
+						headerClass="fs-20"
+					></hyr-interview-suggested-dates>
 				</div>
 				<div
 					*ngIf="
@@ -312,6 +316,7 @@
 					<hyr-interview-suggested-dates
 						[suggestedDates]="candidateSuggestedDates"
 						title="talent_acquisition.candidate_suggested_date"
+						headerClass="fs-20"
 					></hyr-interview-suggested-dates>
 				</div>
 				<div *ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.FIXED" class="row">

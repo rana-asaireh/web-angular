@@ -101,9 +101,15 @@ export const ASSESSMENT_ACTIONS = {
 	NEXT_QUESTION: 'next_question',
 };
 
-export const ACTIONS = {
+export const RESCHEDULE_INTERVIEW_ACTIONS = {
 	ACCEPT: 'accept',
 	REJECT: 'reject',
+};
+
+export const RESCHEDULE_INTERVIEW_STATUS = {
+	PENDING: 2,
+	ACCEPT: 1,
+	REJECT: 0,
 };
 
 export const ACTION_STATUS = {

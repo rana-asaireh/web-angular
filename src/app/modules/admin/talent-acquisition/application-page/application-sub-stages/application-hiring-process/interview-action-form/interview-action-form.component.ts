@@ -42,6 +42,7 @@ import {
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
+	RESCHEDULE_INTERVIEW_STATUS,
 } from '@shared/constants/stages';
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
@@ -68,7 +69,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
-	@Output() rescheduleInterviewAction = new EventEmitter();
+	@Output() rescheduleInterviewRequested = new EventEmitter();
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
@@ -270,6 +272,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 	}
 
+	// to load dates he requested from reschecule interview requests
 	loadCandidateSuggestedDatesCurrentStage(currentStageId: string): void {
 		this.candidateSuggestedDates = this.application.interview_suggested_dates.find(dates => {
 			return dates.stage === currentStageId;
@@ -972,9 +975,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			scrollable: true,
 			windowClass: 'modal-dialog-scrollable',
 		});
+		modal.componentInstance.application = this.application;
 		modal.componentInstance.suggestedDates = this.activeInterview?.reschedule_suggestions;
-		modal.result.then((accept: boolean) => {
-			this.rescheduleInterviewAction.emit(accept);
+		modal.result.then((result: { accept: boolean; reason?: string }) => {
+			this.rescheduleInterviewRequested.emit(result);
 		});
 	}
 }

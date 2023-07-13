@@ -81,15 +81,30 @@
 		></hyr-button>
 	</div>
 	<div
-		*ngIf="canRescheduleInterview && interview.details?.response?.accepted"
-		class="w-100 d-flex border-top mt-4 pt-4"
+		*ngIf="
+			canRescheduleInterview &&
+			interview.details?.response?.accepted &&
+			(!interview?.reschedule_suggestions ||
+				interview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.PENDING)
+		"
+		class="w-100 border-top mt-4 pt-4"
 	>
 		<hyr-button
 			type="button"
 			classes="mx-3 btn-primary"
 			label="job_seeker.reschedule_interview"
+			[disabled]="isLoading"
 			(clicked)="rescheduleInterview()"
 		></hyr-button>
+		<div
+			*ngIf="
+				interview?.reschedule_suggestions?.status === RESCHEDULE_INTERVIEW_STATUS.REJECT &&
+				interview?.reschedule_suggestions?.reason
+			"
+			class="mx-3 mt-2"
+		>
+			{{ 'job_seeker.rejection_reason' | translate }} : {{ interview?.reschedule_suggestions?.reason }}
+		</div>
 	</div>
 	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>
