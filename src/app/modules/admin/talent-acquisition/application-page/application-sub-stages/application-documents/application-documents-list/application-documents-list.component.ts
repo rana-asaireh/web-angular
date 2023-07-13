@@ -23,16 +23,16 @@ export class ApplicationDocumentsListComponent implements OnInit {
 	}
 
 	renderLabel(document: ApplicantDocument): string {
-		console.log(document?.created_by);
-		const documentRole = document?.created_by?.roles[0]?.translations
-			? `(${
-					document?.created_by?.roles[0]?.translations?.[
-						this.currentUserService.getCurrentLanguage().toUpperCase()
-					].name
-			  })`
-			: document?.created_by?.roles[0]?.name && document?.created_by?.type !== USER_TYPES.JOB_SEEKER
-			? `(${document?.created_by?.roles[0]?.name})`
-			: '';
+		const documentRole =
+			document?.created_by?.type !== USER_TYPES.JOB_SEEKER
+				? document?.created_by?.roles[0]?.translations
+					? `(${
+							document?.created_by?.roles[0]?.translations?.[
+								this.currentUserService.getCurrentLanguage().toUpperCase()
+							].name
+					  })`
+					: `(${document?.created_by?.roles[0]?.name})`
+				: '';
 
 		return `<div class='fs-16 text-headings'>
       				${document.name}
