@@ -153,7 +153,7 @@ export class LoginComponent implements OnInit {
 						this.isLoading = false;
 					},
 					() => {
-						this.isLoading = false;
+						this.authService.uaePassLogout(this.websiteSettings);
 					},
 				);
 			} else if (queryParams.error_description) {

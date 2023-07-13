@@ -11,6 +11,7 @@ import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import { throwError } from 'rxjs';
 import * as crypto from 'crypto';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -490,5 +491,9 @@ export class AuthService {
 					return userData;
 				}),
 			);
+	}
+
+	uaePassLogout(websiteSettings: WebsiteSettings): void {
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
 	}
 }

@@ -7,6 +7,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -28,6 +29,7 @@ export class UserCardComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,7 +74,7 @@ export class UserCardComponent implements OnInit {
 		const user = this.currentUserService.getUserData();
 		this.currentUserService.removeUserData();
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
-			window.location.href = `${this.websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
+			this.authService.uaePassLogout(this.websiteSettings);
 		} else {
 			this.router.navigateByUrl('/auth');
 		}
