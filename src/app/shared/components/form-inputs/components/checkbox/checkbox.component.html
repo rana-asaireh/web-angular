@@ -109,7 +109,11 @@
 </div>
 
 <!--for group pf related set of checkboxes -->
-<div *ngIf="input.config?.values && input.config?.values.length">
+<div
+	*ngIf="input.config?.values && input.config?.values.length"
+	class="d-flex"
+	[ngClass]="input.config?.checkboxListClasses"
+>
 	<div *ngFor="let checkBox of input.config?.values">
 		<div
 			class="btn-group form-check form-switch d-flex"

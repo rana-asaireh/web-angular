@@ -166,9 +166,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
-							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
-								? 'flex-row'
-								: 'flex-column',
+							this.inputData?.config?.vertical && !this.inputData?.config?.with_bar
+								? 'flex-column'
+								: 'flex-row',
 						values: this.inputData.options?.map((inputOption: Option) => {
 							return { value: inputOption.option, label: inputOption?.label || inputOption.option };
 						}),
@@ -186,7 +186,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label,
 					value: this.inputData.value ? this.inputData.value : false,
 					config: {
-						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-row' : 'flex-column',
+						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-column' : 'flex-row',
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {

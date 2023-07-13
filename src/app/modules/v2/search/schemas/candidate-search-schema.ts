@@ -207,7 +207,12 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
+				config: {
+					hideTopLabel: true,
+					relatedRangeFilterKey: 'education_grade',
+					isFilterField: true,
+					vertical: true,
+				},
 				key: 'grading_system',
 				label: 'grading_system',
 				options: [
@@ -521,7 +526,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, vertical: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
