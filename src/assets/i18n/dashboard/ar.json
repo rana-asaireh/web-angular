@@ -55,7 +55,7 @@
         "sections": "الأقسام",
         "offer": "عرض",
         "on_boarding": "عملية التهيئة",
-        "country": "الدولة",
+        "country_v2": "الدولة",
         "position": "مركز",
         "project": "مشروع",
         "no_statistics_available": "لا توجد إحصائيات متاحة",
@@ -107,7 +107,7 @@
         "sourcing_jobs": "الوظائف قيد العمل",
         "balance_jobs": "الوظائف النشطة",
         "ref_number": "الرقم المرجعي",
-        "candidate_name": "اسم المرشح",
+        "candidate_name_v2": "اسم المرشح",
         "candidate_email": "ايميل المرشح",
         "years_of_experience": "سنوات الخبرة",
         "nationality": "الجنسية",
@@ -117,12 +117,12 @@
         "highest_education": "أعلى تعليم",
         "transfer_applications": "الطلبات المحولة",
         "search_by_email": "البحث بالايميل",
-        "search_by_job_title":"البحث بواسطة عنوان الوظيفة",
+        "search_by_job_title_v2":"البحث بواسطة عنوان الوظيفة",
         "no_records_found": "لا يوجد بيانات",
-        "rejected_by":"رفض من قِبل",
+        "rejected_by_v2":"رفض من قِبل",
         "rejection_date":"تاريخ الرفض",
         "rejection_reason": "سبب الرفض",
         "rejected_offers":"العروض المرفوضة",
-        "shared_offer": "العرض المشارك"
+        "shared_offer_v2": "العرض المُشارَك"
         }
 }

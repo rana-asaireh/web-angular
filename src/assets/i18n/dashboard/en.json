@@ -55,7 +55,7 @@
     "sections": "Sections",
     "offer": "Offer",
     "on_boarding": "On Boarding",
-    "country": "Country",
+    "country_v2": "Country",
     "position": "Position",
     "project": "Project",
     "no_statistics_available": "No Statistics Available",
@@ -107,7 +107,7 @@
     "sourcing_jobs": "Sourcing Jobs",
     "balance_jobs": "Balance Jobs",
     "ref_number": "Reference Number",
-    "candidate_name": "Candidate Name",
+    "candidate_name_v2": "Candidate Name",
     "candidate_email": "Candidate Email",
     "years_of_experience": "Years of Experience",
     "nationality": "Nationality",
@@ -118,12 +118,12 @@
     "candidate_profile": "Candidate Profile",
     "transfer_applications": "Transfer Applications",
     "search_by_email": "Search by email",
-    "search_by_job_title":"Search by job title",
+    "search_by_job_title_v2":"Search by job title",
     "no_records_found": "No Records Found",
-    "rejected_by":"Rejected By",
+    "rejected_by_v2":"Rejected By",
     "rejection_date":"Rejection Date",
     "rejection_reason":"Rejection Reason",
     "rejected_offers":"Rejected Offers",
-    "shared_offer":"Shared Offer"
+    "shared_offer_v2":"Shared Offer"
 }
 }

@@ -147,7 +147,7 @@ export class DashboardService {
 				key: 'ref_number',
 			},
 			{
-				header: 'dashboard.candidate_name',
+				header: 'dashboard.candidate_name_v2',
 				key: 'candidate_name',
 			},
 			{
@@ -286,21 +286,21 @@ export class DashboardService {
 	openRejectedOffersModal(): NgbModalRef {
 		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = 'dashboard.rejected_offers';
-		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title';
+		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';
 
 		modal.componentInstance.inputsFilterSchema = [
 			{
 				config: { hideTopLabel: true },
 				key: 'rejection_date_from',
-				label: 'fields_list.rejection_date_from',
+				label: 'fields_list.rejection_date_from_v2',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
 			{
 				config: { hideTopLabel: true },
 				key: 'rejection_date_to',
-				label: 'fields_list.rejection_date_to',
+				label: 'fields_list.rejection_date_to_v2',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
@@ -315,7 +315,7 @@ export class DashboardService {
 				key: 'job_title',
 			},
 			{
-				header: 'dashboard.country',
+				header: 'dashboard.country_v2',
 				key: 'country',
 			},
 			{
@@ -327,7 +327,7 @@ export class DashboardService {
 				key: 'org_structure',
 			},
 			{
-				header: 'dashboard.candidate_name',
+				header: 'dashboard.candidate_name_v2',
 				key: 'candidate_name',
 			},
 			{
@@ -340,11 +340,11 @@ export class DashboardService {
 				key: 'candidate_email',
 			},
 			{
-				header: 'dashboard.shared_offer',
+				header: 'dashboard.shared_offer_v2',
 				key: 'shared_offer',
 			},
 			{
-				header: 'dashboard.rejected_by',
+				header: 'dashboard.rejected_by_v2',
 				key: 'rejected_by',
 			},
 			{
