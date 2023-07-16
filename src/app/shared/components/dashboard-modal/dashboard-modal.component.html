@@ -37,7 +37,10 @@
 				<td
 					class="text-center fs-12 p-2 align-middle word-break-all"
 					*ngFor="let column of columns"
-					[ngStyle]="{ 'max-width': column.key === 'job_title' ? '200px' : '' }"
+					[ngStyle]="{
+						'max-width': column.key === 'job_title' ? '200px' : '',
+						'min-width': column.key === 'rejection_date' ? '100px' : ''
+					}"
 				>
 					<span *ngIf="!row[column.key]?.isButton">{{ row[column.key] }}</span>
 					<div class="d-flex justify-content-center" *ngIf="row[column.key]?.isButton">

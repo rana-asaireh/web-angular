@@ -314,13 +314,16 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 				job_title,
 				rejection_date_from,
 				rejection_date_to,
+				page,
 			}: {
 				job_title: string;
 				rejection_date_from: { [key in string]: number };
 				rejection_date_to: { [key in string]: number };
+				page: number;
 			}) => {
 				const params = {
 					job_title,
+					page,
 					...(rejection_date_from?.day && {
 						rejection_date_from: yearMonthDay(rejection_date_from),
 					}),
