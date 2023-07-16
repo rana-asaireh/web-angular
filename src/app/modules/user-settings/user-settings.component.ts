@@ -13,6 +13,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class UserSettingsComponent implements OnInit {
 	USER_TYPES = USER_TYPES;
 	websiteSettings!: WebsiteSettings;
+	isEmployer = false;
+
 	constructor(
 		public router: Router,
 		public currentUserService: CurrentUserService,
@@ -23,5 +25,6 @@ export class UserSettingsComponent implements OnInit {
 		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
 		});
+		this.isEmployer = this.currentUserService.isEmployer();
 	}
 }

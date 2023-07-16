@@ -31,6 +31,10 @@
 				(takeAction)="takeAction($event)"
 			></hyr-multi-employer-jobs-item>
 		</div>
+		<hyr-no-results-found
+			wraperClasses="h-100"
+			[noResultsFound]="!jobPostList?.docs?.length"
+		></hyr-no-results-found>
 	</div>
 </div>
 

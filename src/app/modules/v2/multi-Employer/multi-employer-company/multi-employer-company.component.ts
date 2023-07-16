@@ -63,7 +63,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.employerList = {
 					...this.filtersV2Service.formatElasticHits(data.hits),
-					num_of_active_companies: data.num_of_all_companies,
+					num_of_active_companies: data.num_of_active_companies,
 					num_of_all_companies: data.num_of_all_companies,
 					num_of_inactive_companies: data.num_of_inactive_companies,
 				};
