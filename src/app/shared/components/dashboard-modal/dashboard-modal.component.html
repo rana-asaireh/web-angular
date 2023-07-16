@@ -26,7 +26,7 @@
 					*ngFor="let column of columns"
 					[ngStyle]="{ 'max-width': column.key === 'job_title' ? '200px' : '' }"
 				>
-					<span *ngIf="!row[column.key]?.isButton">{{ row[column.key] }}</span>
+					<span *ngIf="!row[column.key]?.isButton" class="word-break">{{ row[column.key] }}</span>
 					<div class="d-flex justify-content-center" *ngIf="row[column.key]?.isButton">
 						<hyr-button
 							classes="border btn-sm"
