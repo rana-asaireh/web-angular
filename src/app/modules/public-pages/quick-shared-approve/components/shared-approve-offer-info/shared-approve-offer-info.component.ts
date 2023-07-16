@@ -52,11 +52,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		const approversReverse = this.offer.approvers.slice().reverse();
 		for (const approver of approversReverse) {
 			if (approver?.initial_pad_signature) {
-				const image_tag = `<img width="120" src="${approver?.initial_pad_signature}" alt="initial signature"/>`;
 				this.offer.offer_letter_content = replaceAllTemplateVariablesOccurrences(
 					this.offer.offer_letter_content,
 					'${Initial_Signature}',
-					image_tag,
+					`<img width="120" src="${approver?.initial_pad_signature}" alt="initial signature"/>`,
 				);
 				break;
 			}
