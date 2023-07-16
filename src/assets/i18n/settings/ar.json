@@ -250,7 +250,11 @@
         "hospitals": "المستشفيات",
         "email": "الإيميل",
         "contract_types": "نوع العقود",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "multi_employer":"متعدد اصحاب العمل",
+        "company_types":"انواع الشركة",
+        "company_sizes":"احجام الشركة",
+        "company_classifications":"اصناف الشركة"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",

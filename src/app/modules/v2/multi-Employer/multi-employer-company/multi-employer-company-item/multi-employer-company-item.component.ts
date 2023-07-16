@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { Employer } from '@shared/models/employer.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -20,7 +20,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 	city = '';
 	country = '';
 	isLoading = false;
-	profileImage: any;
+	profileImage: SafeUrl | undefined;
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,

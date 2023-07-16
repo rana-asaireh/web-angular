@@ -33,8 +33,12 @@
 					[iconPath]="item.icon"
 					[canRestore]="canDelete"
 					[canDelete]="canDelete"
-					[canEdit]="item[type + '_enabled'] && canUpdate && (!isAgeGroup || item[type] !== 'Any')"
-					[deleted]="!item[type + '_enabled']"
+					[canEdit]="
+						(isEmployer ? !item.deleted : item[type + '_enabled']) &&
+						canUpdate &&
+						(!isAgeGroup || item[type] !== 'Any')
+					"
+					[deleted]="isEmployer ? !!item.deleted : !item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
 		</div>

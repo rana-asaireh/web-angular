@@ -14,6 +14,7 @@ export const CONTROLLER_TYPES = {
 export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_SEEKER: 'job-seeker',
 	JOB_POST: 'job-post',
+	EMPLOYER: 'employer',
 };
 export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_SEEKER: 'job_seeker',

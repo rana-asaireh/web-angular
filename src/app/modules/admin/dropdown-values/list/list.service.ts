@@ -83,6 +83,7 @@ export class ListService {
 			...body,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: body.name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: body.name,
+			[DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER]: body.name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
@@ -111,6 +112,7 @@ export class ListService {
 					...item,
 					job_post: item.translations?.AR?.job_post || item.job_post,
 					job_seeker: item.translations?.AR?.job_seeker || item.job_seeker,
+					employer: item.translations?.AR?.employer || item.employer,
 				};
 			});
 		}

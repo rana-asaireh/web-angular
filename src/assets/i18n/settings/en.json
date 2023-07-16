@@ -259,7 +259,13 @@
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",
-        "contract_periods":"Contract Periods"
+        "contract_periods":"Contract Periods",
+        "multi_employer":"Multi Employer",
+        "company_types":"Company Types",
+        "company_sizes":"Company Sizes",
+        "company_classifications":"Company Classifications"
+
+
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
