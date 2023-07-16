@@ -4,6 +4,7 @@ import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shar
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -22,6 +23,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
+	@Input() offerStage?: Stage;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
 		APPROVER_OFFER_ACTION: string;
