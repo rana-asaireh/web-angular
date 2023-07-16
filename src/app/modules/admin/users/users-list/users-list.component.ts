@@ -274,7 +274,7 @@ export class UsersListComponent implements OnInit {
 					return {
 						id: index,
 						key: role?._id,
-						value: role?.translations
+						value: role.fixed
 							? role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name
 							: role?.name,
 					};
