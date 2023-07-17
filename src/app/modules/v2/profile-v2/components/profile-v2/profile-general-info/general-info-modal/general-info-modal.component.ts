@@ -29,7 +29,7 @@ export class GeneralInfoModalComponent implements OnInit {
 
 	formGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
-		submitLabel: 'others.save_changes',
+		submitLabel: 'others.submit',
 		size: '',
 		type: 'submit',
 		isSubmitButtonDisabled: false,
