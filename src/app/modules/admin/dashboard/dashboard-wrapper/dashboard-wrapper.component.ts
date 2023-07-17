@@ -315,15 +315,18 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 				rejection_date_from,
 				rejection_date_to,
 				page,
+				active,
 			}: {
 				job_title: string;
 				rejection_date_from: { [key in string]: number };
 				rejection_date_to: { [key in string]: number };
 				page: number;
+				active: boolean;
 			}) => {
 				const params = {
 					job_title,
 					page,
+					active,
 					...(rejection_date_from?.day && {
 						rejection_date_from: yearMonthDay(rejection_date_from),
 					}),
@@ -342,7 +345,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 				this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
 				this.modal.componentInstance.loading = false;
 				this.pagination.page = params.page || 1;
-				this.pagination.collectionSize = data.hits.total.value;
+				this.pagination.collectionSize = data.totalDocs;
 				this.pagination.pageSize = 10;
 			}
 		});

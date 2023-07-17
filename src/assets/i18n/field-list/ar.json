@@ -253,7 +253,8 @@
         "sign_up_date": "تاريخ التسجيل",
         "basic information": "المعلومات الأساسية",
         "Enter Your Employment Number": "أدخل رقمك الوظيفي",
-        "rejection_date_to_v2":"تاريخ الرفض إلى",
-        "rejection_date_from_v2":"تاريخ الرفض من"
+        "active_offers":"العروض الفعالة",
+        "rejection_date_to":"تاريخ الرفض إلى",
+        "rejection_date_from":"تاريخ الرفض من"
     }
 }
