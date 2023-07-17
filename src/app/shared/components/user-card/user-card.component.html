@@ -6,7 +6,7 @@
 >
 	<ng-template #itemTemplate>
 		<div class="offCanvas-user-card-background w-100 p-4">
-			<div class="d-flex justify-content-between">
+			<div class="d-flex justify-content-between px-2">
 				<ng-container
 					[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
 					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
@@ -23,7 +23,7 @@
 			<ng-container
 				[ngTemplateOutlet]="userInfo"
 				[ngTemplateOutletContext]="{
-					containerClass: 'text-left mt-3 d-flex flex-column',
+					containerClass: 'text-left mt-3 d-flex flex-column px-2',
 					nameClass: 'fs-16 text-white',
 					roleClass: 'fs-14 text-white-50'
 				}"
@@ -32,7 +32,7 @@
 		<div class="p-4">
 			<ng-container
 				[ngTemplateOutlet]="userActions"
-				[ngTemplateOutletContext]="{ actionsClass: 'mb-4 font-weight-bold' }"
+				[ngTemplateOutletContext]="{ actionsClass: 'mb-4 font-weight-bold', iconClass: 'fs-20' }"
 			></ng-container>
 			<div class="pl-2">
 				<hyr-language-selector
@@ -55,7 +55,7 @@
 	<ng-container
 		[ngTemplateOutlet]="userInfo"
 		[ngTemplateOutletContext]="{
-			containerClass: 'col text-right d-none d-sm-block',
+			containerClass: 'col text-right d-none d-lg-block',
 			nameClass: 'text-dark fs-14',
 			roleClass: 'fs-14 text-secondary'
 		}"
@@ -66,7 +66,7 @@
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
 	<div
-		class="d-sm-inline-block d-none"
+		class="d-lg-inline-block d-none"
 		ngbDropdown
 		#dropdown="ngbDropdown"
 		[placement]="document.dir === 'ltr' ? 'bottom-end' : 'bottom-start'"
@@ -97,11 +97,11 @@
 <ng-template #userInfo let-containerClass="containerClass" let-nameClass="nameClass" let-roleClass="roleClass">
 	<div [ngClass]="containerClass">
 		<div class="font-weight-bold" [ngClass]="nameClass">{{ user?.full_name }}</div>
-		<div class="user-role" [ngClass]="roleClass">{{ userRole }}</div>
+		<div class="user-role text-truncate" [ngClass]="roleClass">{{ userRole }}</div>
 	</div>
 </ng-template>
 
-<ng-template #userActions let-actionsClass="actionsClass">
+<ng-template #userActions let-actionsClass="actionsClass" let-iconClass="iconClass">
 	<button
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"
@@ -109,7 +109,7 @@
 		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 		[routerLink]="currentUserService.getUserDefaultPage()"
 	>
-		<i class="ri-home-3-line fs-16 px-2"></i>
+		<i class="ri-home-3-line fs-16 px-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2">{{ 'others.to_the_system' | translate }}</span>
 	</button>
 	<button
@@ -119,7 +119,7 @@
 		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
 		[routerLink]="currentUserService.getUserDefaultPage()"
 	>
-		<i class="ri-briefcase-4-fill fs-16 px-2 py-2"></i>
+		<i class="ri-briefcase-4-fill fs-16 px-2 py-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
 	</button>
 	<button
@@ -129,7 +129,7 @@
 		*ngIf="currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 		routerLink="/user-settings/change-password"
 	>
-		<i class="ri-settings-4-line fs-16 px-2"></i>
+		<i class="ri-settings-4-line fs-16 px-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 text-body px-2">{{ 'others.settings' | translate }}</span>
 	</button>
 	<button
@@ -138,7 +138,7 @@
 		[ngClass]="actionsClass"
 		(click)="logout()"
 	>
-		<i class="ri-logout-circle-line px-2"></i>
+		<i class="ri-logout-circle-line px-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 text-body px-2">{{ 'others.sign_out' | translate }}</span>
 	</button>
 </ng-template>

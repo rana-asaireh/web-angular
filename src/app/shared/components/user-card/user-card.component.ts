@@ -39,8 +39,6 @@ export class UserCardComponent implements OnInit {
 						currentUser.roles.length &&
 						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
-				//TODO : role user with ...
-				this.userRole = this.userRole.substr(0, this.userRole.indexOf(','));
 			}
 		});
 

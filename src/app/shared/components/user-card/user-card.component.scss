@@ -56,3 +56,9 @@
 	height: 60px;
 	background-color: white;
 }
+
+@media (min-width: $lg) {
+	.user-role {
+		width: 129px;
+	}
+}
