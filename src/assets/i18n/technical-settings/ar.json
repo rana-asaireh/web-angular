@@ -156,7 +156,10 @@
             "api_link": "لنك الAPI",
             "scope": "المجال",
             "client_id": "رقم العميل",
-            "client_secret": "سر العميل"
+            "client_secret": "سر العميل",
+            "send_interview_time": "وقت أرسال المقابلة",
+            "after_candidate_acceptance": "بعد قبول المرشح",
+            "after_interview_creation": "بعد انشاء المقابلة"
         },
         "enable_multi_factor_authentication_through_email":"تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني",
         "multi_factor_authentication_through_email_excluded_users":"مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين ",

@@ -1158,6 +1158,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
 			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
 			formValue.microsoft_client_secret = websiteSettings.microsoft_settings?.required_fields?.client_secret;
+			formValue.microsoft_send_interview_time =
+				websiteSettings.microsoft_settings?.required_fields?.send_interview_time;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
@@ -1462,6 +1464,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
+				microsoft_send_interview_time: this.formGroup.value.microsoft_send_interview_time,
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 			};

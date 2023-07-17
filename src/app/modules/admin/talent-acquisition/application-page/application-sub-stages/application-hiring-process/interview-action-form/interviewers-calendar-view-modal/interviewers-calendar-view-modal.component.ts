@@ -18,6 +18,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 })
 export class InterviewersCalendarViewModalComponent implements OnInit {
 	@Input() interviewers: string[] = [];
+	@Input() initialDate?: Date;
 	@ViewChild('calendar') calendarComponent!: FullCalendarComponent;
 	calendarOptions!: CalendarOptions;
 	startDate!: Date;
@@ -43,6 +44,7 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 			plugins: [TimeGridPlugin],
 			allDaySlot: false,
 			slotEventOverlap: false,
+			initialDate: this.initialDate,
 			customButtons: {
 				prev: {
 					click: () => {
@@ -69,10 +71,15 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 	}
 
 	initCalendarDates(): void {
-		this.startDate = new Date();
+		if (this.initialDate) {
+			this.startDate = new Date(this.initialDate.getTime());
+			this.endDate = new Date(this.initialDate.getTime());
+		} else {
+			this.startDate = new Date();
+			this.endDate = new Date();
+		}
 		this.startDate.setDate(this.startDate.getDate() - this.startDate.getDay());
 
-		this.endDate = new Date();
 		this.endDate.setDate(this.endDate.getDate() + (6 - this.endDate.getDay()));
 	}
 
