@@ -28,7 +28,6 @@ import { Translation } from '@shared/models/translations.model';
 import { CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { downloadFile } from '@shared/utilities/download-file';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
@@ -899,10 +898,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offerLetter._id === $event.id;
 		});
 		this.currentOfferLetter = offer;
-		if (!offer?.is_document) {
-			this.offerEditorContent =
-				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
-		}
+		this.offerEditorContent =
+			offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
 		this.resetOfferOnChangeAfterReplacement();
 	}
 
@@ -912,8 +909,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (routingDoc) {
 			this.currentRoutingDoc = routingDoc;
-		}
-		if (!routingDoc?.is_document) {
 			this.routingDocEditorContent =
 				routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) ||
 				'';
@@ -993,20 +988,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 	}
 
-	previewDocumentBasedOffer(): void {
-		if (this.currentOfferLetter?.is_document) {
-			this.applicationDetailService
-				.previewOfferLetterDocument(this.applicationId, {
-					document: this.currentOfferLetter?.document,
-					salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
-					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
-				})
-				.subscribe((response: any) => {
-					downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)));
-				});
-		}
-	}
-
 	onSubmit(): void {
 		this.submitted = true;
 		this.formGroup.markAllAsTouched();
@@ -1020,8 +1001,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.isGeneratingNewOfferLabel = true;
 			this.isGenerateNewOfferDisabled = true;
 			this.formSubmitted.emit({
-				is_document: this.currentOfferLetter?.is_document || false,
-				document: this.currentOfferLetter?.document,
 				offer_letter: this.formGroup.value.offerLetters,
 				routing_doc: this.formGroup.value.routingDocs,
 				salary_scale_units: this.salaryScaleUnits,
