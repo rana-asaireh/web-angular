@@ -4,13 +4,21 @@
 </div>
 <div [ngClass]="{ 'd-flex': !inputsFilterSchema.length }">
 	<div class="d-flex align-items-center px-2 mt-2">
-		<div class="mx-2">
+		<div class="mx-2" *ngIf="isShowSearchInput">
 			<hyr-dynamic-input-painter
 				*ngIf="searchInput"
 				[formGroup]="formGroup"
 				[inputData]="searchInput"
 			></hyr-dynamic-input-painter>
 		</div>
+		<div *ngIf="isShowJobTitleInput && jobTitle" class="mx-2">
+			<hyr-dynamic-input-painter
+				[inputData]="jobTitle"
+				[formGroup]="formGroup"
+				(dropDownSearch)="jobTitleList($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+
 		<div *ngFor="let input of inputsFilterSchema" class="mx-2">
 			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
 		</div>

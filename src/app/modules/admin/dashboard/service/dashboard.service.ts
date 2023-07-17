@@ -290,6 +290,8 @@ export class DashboardService {
 		modal.componentInstance.title = 'dashboard.rejected_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';
+		modal.componentInstance.isShowJobTitleInput = true;
+		modal.componentInstance.isShowSearchInput = false;
 
 		modal.componentInstance.inputsFilterSchema = [
 			{

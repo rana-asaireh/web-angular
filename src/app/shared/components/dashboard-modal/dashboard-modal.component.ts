@@ -6,6 +6,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DashboardTableColumn } from '@shared/models/dashboard-data.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -25,10 +26,14 @@ export class DashboardModalComponent implements OnInit {
 	@Output() pageChanged: EventEmitter<[number, string]> = new EventEmitter();
 	@Output() searchChanged: EventEmitter<string> = new EventEmitter();
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
+	@Input() isShowSearchInput = true;
+	@Input() isShowJobTitleInput = false;
+
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
+	jobTitle: DynamicInput | undefined;
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
 
 	ngOnInit(): void {
 		this.searchInput = {
@@ -40,6 +45,9 @@ export class DashboardModalComponent implements OnInit {
 				classes: 'form-control-md fs-14',
 			},
 		};
+		if (this.isShowJobTitleInput) {
+			this.jobTitleList();
+		}
 	}
 
 	changePage($event: number): void {
@@ -50,5 +58,26 @@ export class DashboardModalComponent implements OnInit {
 	searchClicked(): void {
 		this.searchChanged.emit(this.formGroup.value.search || '');
 		this.searchButtonClicked.emit(objectWithoutNullableDataV2(this.formGroup.value));
+	}
+
+	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
+		this.jobListService
+			.getOfferJobTitles({ term: event?.data?.term || '', rejected: true })
+			.subscribe((data: { docs: { title: string }[] }) => {
+				this.jobTitle = {
+					key: 'job_title',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					label: 'dashboard.job_title',
+					config: {
+						hideTopLabel: true,
+					},
+					options: data.docs.map((option: { title: string }) => {
+						return {
+							_id: option.title,
+							option: option.title,
+						};
+					}),
+				};
+			});
 	}
 }
