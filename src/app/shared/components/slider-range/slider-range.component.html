@@ -1,6 +1,6 @@
 <div class="range-group d-flex justify-content-center position-relative">
-	<span class="tooltip position-absolute left">{{ from }}</span>
-	<span class="tooltip position-absolute right">{{ to }}+</span>
+	<span class="tooltip position-absolute tooltip-left" #tooltipLeft>{{ from }}</span>
+	<span class="tooltip position-absolute tooltip-right" #tooltipRight>{{ to }}+</span>
 	<label class="range-thumb">
 		<input
 			class="form-control-range position-absolute border-0"
@@ -9,8 +9,9 @@
 			[max]="max"
 			[step]="step"
 			type="range"
-			[(ngModel)]="from"
-			(change)="sliderChanged()"
+			[ngModel]="from"
+			(ngModelChange)="updateProgressBarAndToolTipPosition({ key: 'from', event: $event, tooltipType: 'Left' })"
+			(change)="sliderChanged({ key: 'from', tooltipType: 'Left' })"
 			(input)="valueChanged()"
 		/>
 	</label>
@@ -22,9 +23,11 @@
 			[max]="max"
 			[step]="step"
 			type="range"
-			[(ngModel)]="to"
-			(change)="sliderChanged()"
+			[ngModel]="to"
+			(ngModelChange)="updateProgressBarAndToolTipPosition({ key: 'to', event: $event, tooltipType: 'Right' })"
+			(change)="sliderChanged({ key: 'to', tooltipType: 'Right' })"
 			(input)="valueChanged()"
 		/>
 	</label>
+	<div class="position-absolute bg-primary progress" #progress></div>
 </div>
