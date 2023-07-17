@@ -58,7 +58,7 @@ export class UserCardComponent implements OnInit {
 	}
 
 	dropDownButtonClicked(dropdown: NgbDropdown): void {
-		if (document.documentElement.clientWidth > BREAK_POINTS.sm) {
+		if (document.documentElement.clientWidth > BREAK_POINTS.lg) {
 			dropdown.open();
 		} else {
 			this.showUserDrawer = true;

@@ -209,5 +209,6 @@ export const EVALUATION_TYPE = {
 
 export const BREAK_POINTS = {
 	sm: 576,
+	md: 768,
 	lg: 992,
 };
