@@ -24,7 +24,7 @@ export class InviewsActionFormComponent implements OnChanges {
 	STATUS = INVIEWS_INVITATION_STATUS;
 	safeUrl!: SafeUrl;
 	canSendInvitation = false;
-
+	isSubscriptionActive = false;
 	constructor(
 		public modalService: NgbModal,
 		public domSanitizer: DomSanitizer,
@@ -35,18 +35,16 @@ export class InviewsActionFormComponent implements OnChanges {
 			this.configureSafeUrl();
 		}
 		if (changes?.subscription?.currentValue) {
-			this.canSendInvitation = !!(
-				this.inviewsService.checkSubscription(this.subscription as InviewsSubscription) &&
-				[
-					this.STATUS.INVITED,
-					this.STATUS.REJECTED,
-					this.STATUS.INCOMPLETE,
-					this.STATUS.WITHDRAWED,
-					'',
-				].includes(this.inviewsInvitationStatus) &&
-				this.editableMode &&
-				this.application?.current_stage?.inviews_job
-			);
+			this.isSubscriptionActive = this.inviewsService.checkSubscription(this.subscription as InviewsSubscription);
+		}
+		if (changes?.inviewsInvitationStatus) {
+			this.canSendInvitation = [
+				this.STATUS.INVITED,
+				this.STATUS.REJECTED,
+				this.STATUS.INCOMPLETE,
+				this.STATUS.WITHDRAWED,
+				'',
+			].includes(this.inviewsInvitationStatus);
 		}
 	}
 

@@ -112,6 +112,8 @@
         "in_progress": "In Progress",
         "submitted": "Submitted",
         "incomplete": "Incomplete",
-        "withdrawed": "Withdrawed"
+        "withdrawed": "Withdrawed",
+        "accepted" : "Accepted",
+        "rejected" : "Rejected"
     }
 }

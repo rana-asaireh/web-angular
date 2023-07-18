@@ -312,9 +312,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.stageToView?.actions?.find((action: StageAction) => action.name === STAGE_ACTIONS.INVIEWS)) &&
 				this.websiteSettings?.inviews_settings?.enabled
 			) {
-				this.inviewsInvitationStatus = '';
-				this.inviewsInterviewResult = undefined;
-				this.loadInviewsSubscription();
 				this.loadInviewsStatus();
 			}
 		}
@@ -376,6 +373,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	loadInviewsStatus(): void {
 		this.isInviewsActionVisible = true;
 		this.isInviewsLoading = true;
+		this.inviewsInvitationStatus = '';
+		this.inviewsInterviewResult = undefined;
+		this.loadInviewsSubscription();
 		const inviewsInvitation = this.application.inviews_invitations.find(inviews => {
 			return inviews.stage_id === this.stageToView?._id;
 		});
@@ -417,12 +417,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		};
 		if (!resendInvitation) {
 			this.inviewsService.sendInvitation(invitationBody).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.invitation_generated_successfully'),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
+				this.toastService.show(this.translateService.instant('inviews.invitation_generated_successfully'), {
+					classname: 'bg-success text-light',
+				});
 				this.refreshApplicant.emit();
 			});
 		} else {
@@ -432,12 +429,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 			if (currentInvitation) {
 				this.inviewsService.resendInvitation(currentInvitation?.invitation_id, invitationBody).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.re_invited_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
+					this.toastService.show(this.translateService.instant('inviews.re_invited_successfully'), {
+						classname: 'bg-success text-light',
+					});
 					this.refreshApplicant.emit();
 				});
 			}

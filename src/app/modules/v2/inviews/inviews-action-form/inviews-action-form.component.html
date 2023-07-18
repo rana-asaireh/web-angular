@@ -2,8 +2,14 @@
 <div *ngIf="!isInviewsLoading" class="py-4 px-3">
 	<div class="d-flex justify-content-between">
 		<div class="d-flex">
+			{{ canSendInvitation }} {{ isSubscriptionActive }}
 			<hyr-button
-				*ngIf="canSendInvitation"
+				*ngIf="
+					canSendInvitation &&
+					isSubscriptionActive &&
+					this.editableMode &&
+					this.application?.current_stage?.inviews_job
+				"
 				[label]="
 					!inviewsInvitationStatus
 						? 'inviews.generate_inviews_invitation'
