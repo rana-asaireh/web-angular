@@ -18,11 +18,17 @@
 		*ngIf="socialMediaSettings.show_linkedIn_icon"
 	></a>
 	<a
-		class="btn-link icomoon-whatsapp fs-40 primary-radius d-block overflow-hidden cursor-pointer"
+		class="btn-link icomoon-whatsapp fs-40 mr-3 primary-radius d-block overflow-hidden cursor-pointer"
 		(click)="onSocialIconClicked('https://api.whatsapp.com/send?text=')"
 		[ngbTooltip]="'job_seeker.whatsapp_url' | translate"
 		*ngIf="socialMediaSettings.show_whatsapp_icon"
 	></a>
+	<hyr-copy
+		class="mr-3"
+		[ngbTooltip]="'job_seeker.copy_link' | translate"
+		[copyText]="copyLink"
+		icon="link"
+	></hyr-copy>
 </div>
 <div class="mt-3 justify-content-center" *ngIf="socialMediaSettings.show_email_icon && isLoggedIn">
 	<div class="justify-content-center align-items-center mb-1 mx-2">
@@ -30,6 +36,7 @@
 	</div>
 	<div class="d-flex justify-content-center align-items-center mt-3 mx-2">
 		<hyr-button
+			ngbautofocus
 			type="button"
 			classes="btn-outline-primary"
 			label="man_power_plan.share_via_email"

@@ -1500,7 +1500,7 @@
             "Webhook" : "رسائل أخطاء الويبهوك",
             "Website" : "رسائل أخطاء الموقع الألكتروني",
             "Zoom" : "رسائل أخطاء زوم",
-            "Tags" : "رسائل أخطاء العلامات",           
+            "Tags" : "رسائل أخطاء العلامات",
             "Assessment builder": "منشئ التقييمات",
             "Candidate search": "بحث المرشح",
             "Data translations": "ترجمة البيانات",
@@ -1643,6 +1643,9 @@
         "accept_candidate" : "قبول",
         "reject_candidate": "رفض",
         "mark_all_as_read":"تحديد الكل كمقروء",
-        "notifications":"الإشعارات"
+        "notifications":"الإشعارات",
+        "copied":"نُسخ",
+        "unable_to_copy_link":"لا يمكن نسخ الربط",
+        "unable_to_copy":"غير قادر على النسخ"
 }
 }

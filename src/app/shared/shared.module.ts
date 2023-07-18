@@ -119,6 +119,7 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { SignatureFormComponent } from '../modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/signature-form/signature-form.component';
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
+import { CopyComponent } from './components/copy/copy.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -224,6 +225,7 @@ const components = [
 	FilesViewerComponent,
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
+	CopyComponent,
 ];
 
 @NgModule({
