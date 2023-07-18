@@ -115,10 +115,10 @@ export class TimePickerComponent implements OnInit {
 
 	patchValue(keyToPatch?: string): void {
 		this.form.controls[this.input.key].patchValue(
-			keyToPatch ? { [keyToPatch]: this.timeModel?.[keyToPatch] } : this.timeModel,
+			keyToPatch ? { [keyToPatch]: `${this.timeModel?.[keyToPatch]}`.padStart(2, '0') } : this.timeModel,
 		);
-		this.hours.answer = [this.timeModel.hourIn12Format + ''];
-		this.minutes.answer = [this.timeModel.minute + ''];
+		this.hours.answer = [`${this.timeModel.hourIn12Format}`.padStart(2, '0')];
+		this.minutes.answer = [`${this.timeModel.minute}`.padStart(2, '0')];
 	}
 
 	convertTime(): void {
@@ -173,5 +173,9 @@ export class TimePickerComponent implements OnInit {
 				this.valueIsFromCurrentTime = true;
 			}
 		}
+	}
+	onBlur(key: string): void {
+		const keyToPatch = key === this.hours.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
+		this.form.controls?.[this.input.key].patchValue({ [key]: `${keyToPatch}`.padStart(2, '0') });
 	}
 }
