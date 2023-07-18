@@ -19,4 +19,5 @@ export interface LeftNavItem {
 	userType?: string;
 	hasPermission?: boolean;
 	title?: string;
+	otherIncludedLinksInsideSection?: string[];
 }

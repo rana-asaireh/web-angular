@@ -48,6 +48,7 @@ export class LeftNavService {
 				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/admin/man-power-plan',
+				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -104,6 +105,7 @@ export class LeftNavService {
 				icon: '<span class="material-icons">business</span>',
 				children: [],
 				link: '/admin/agency/list',
+				otherIncludedLinksInsideSection: ['agency/details'],
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
