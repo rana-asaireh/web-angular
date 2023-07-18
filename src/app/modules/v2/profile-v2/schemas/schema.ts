@@ -762,6 +762,10 @@ export const schema: Schema[] = [
 							accept: '.pdf',
 							extensions: PDF_EXTENSIONS,
 							icon: 'upload_file',
+							fileMaxSize: '3',
+						},
+						schemaConfig: {
+							fullWidth: true,
 						},
 						validations: { exists: true },
 					},

@@ -162,7 +162,8 @@
 								<div
 									[ngClass]="{
 										'w-100': field.flat_field,
-										'col-lg-6': !field.flat_field,
+										'col-lg-6': !field.flat_field && !subField?.schemaConfig?.fullWidth,
+										'col-lg-12': subField?.schemaConfig?.fullWidth,
 										'mb-3': !field.is_card,
 										'd-none':
 											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
