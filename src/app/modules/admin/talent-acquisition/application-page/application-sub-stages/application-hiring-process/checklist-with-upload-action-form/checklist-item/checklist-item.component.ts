@@ -400,7 +400,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						this.mapUserTypeToIncharge().includes(secondUploader)) ||
 					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
 						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
-						this.mapUserTypeToIncharge().includes(secondUploader))
+						this.mapUserTypeToIncharge().includes(secondUploader)) ||
+					this.currentUserService.isSuperAdmin()
 				);
 			} else {
 				if (firstUploader === IN_CHARGE.RECRUITER && this.currentUserService.isRecruiter()) {
