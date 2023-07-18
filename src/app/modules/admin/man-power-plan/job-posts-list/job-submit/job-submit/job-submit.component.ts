@@ -163,6 +163,7 @@ export class JobSubmitComponent implements OnInit {
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
 					this.jobPost = response;
+					this.translations = response.translations;
 					this.isFullDetails =
 						!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 					this.orgStructureService
