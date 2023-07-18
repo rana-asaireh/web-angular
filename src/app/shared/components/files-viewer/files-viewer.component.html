@@ -5,7 +5,7 @@
 	</div>
 
 	<div [ngClass]="{ 'd-flex justify-content-center align-items-center': !documentLoaded }">
-		<div class="spinner-border text-primary" role="status" *ngIf="!documentLoaded">
+		<div class="spinner-border text-primary position-absolute" role="status" *ngIf="!documentLoaded">
 			<span class="sr-only">{{ 'others.loading' | translate }}</span>
 		</div>
 		<ngx-doc-viewer class="vh-100" [url]="fileUrl" viewer="google" (loaded)="onDocumentLoaded()"></ngx-doc-viewer>
