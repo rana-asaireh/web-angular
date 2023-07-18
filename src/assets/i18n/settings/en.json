@@ -1680,5 +1680,7 @@
     "delete": "Delete",
     "convert_candidate": "Convert Candidate To Application",
     "accept_candidate" : "Accept",
-    "reject_candidate": "Reject"
+    "reject_candidate": "Reject",
+    "mark_all_as_read":"Mark All as Read",
+    "notifications":"Notifications"
 }}

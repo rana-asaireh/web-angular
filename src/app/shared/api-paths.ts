@@ -798,6 +798,7 @@ export const apiPaths = {
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,
 		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
+		markAllAsSeen: `${environment.apiPath}/notifications/seen`,
 	},
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,
