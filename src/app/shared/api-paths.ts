@@ -690,6 +690,7 @@ export const apiPaths = {
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
+		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

@@ -252,6 +252,7 @@
         "registration_date_from": "تاريخ التسجيل من",
         "sign_up_date": "تاريخ التسجيل",
         "basic information": "المعلومات الأساسية",
-        "Enter Your Employment Number": "أدخل رقمك الوظيفي"
+        "Enter Your Employment Number": "أدخل رقمك الوظيفي",
+         "blacklisted":"مدرج في قائمة الحجب"
     }
 }

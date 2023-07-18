@@ -383,6 +383,11 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						label: 'fields_list.driving_license',
 						option: 'driving_license',
 					},
+					{
+						_id: '4',
+						label: 'fields_list.blacklisted',
+						option: 'blacklisted',
+					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],

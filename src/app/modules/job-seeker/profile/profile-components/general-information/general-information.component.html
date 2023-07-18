@@ -44,6 +44,12 @@
 					<span class="text-body">
 						{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
 					</span>
+					<span
+						*ngIf="fields.blacklisted && currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER"
+						class="text-danger"
+					>
+						{{ 'talent_acquisition.blacklisted' | translate }}
+					</span>
 					<hyr-button
 						type="button"
 						(clicked)="getCv()"

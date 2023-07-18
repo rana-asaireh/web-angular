@@ -67,5 +67,8 @@
 		<span class="flex-auto-basis mt-1 fs-14 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
 		</span>
+		<span *ngIf="jobSeekerData.blacklisted" class="text-danger">
+			{{ 'talent_acquisition.blacklisted' | translate }}
+		</span>
 	</div>
 </div>

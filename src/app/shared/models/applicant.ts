@@ -101,6 +101,7 @@ export interface JobSeeker {
 	custom_fields?: any;
 	country_of_issue: Item;
 	uploaded_by: UploadedBy;
+	blacklisted: boolean;
 }
 
 export interface AgencyCandidate extends JobSeeker {
