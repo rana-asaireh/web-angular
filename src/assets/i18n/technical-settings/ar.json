@@ -95,7 +95,14 @@
             "app_id": "رقم التطبيق",
             "issuer": "المزود",
             "login_url": "رابط تسجيل الدخول",
-            "logout_url": "رابط تسجيل الخروج"
+            "logout_url": "رابط تسجيل الخروج",
+            "url": "الرابط",
+            "password": "كلمة السر",
+            "username": "اسم المستخدم",
+            "uaepass": "الهوية الرقمية",
+            "linkedin": "لينكد ان",
+            "facebook" :"فيسبوك",
+            "sso": "تسجيل الدخول الأحادي"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
