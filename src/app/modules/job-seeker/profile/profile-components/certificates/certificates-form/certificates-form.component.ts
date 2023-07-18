@@ -19,10 +19,8 @@ export class CertificatesFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
 	@Input() extendedFields: DynamicInput[] = [];
-	documentLink = {
-		name: '',
-		link: '',
-	};
+	startDates: InputBase<string>[] = [];
+	endDates: InputBase<string>[] = [];
 	startDate: InputBase<string> = new Datepicker({
 		key: 'start_date',
 		label: 'job_seeker.start_date',
@@ -82,16 +80,17 @@ export class CertificatesFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		this.ref.detectChanges();
 		if (this.sectionData && this.sectionData.value) {
 			const value = this.sectionData.value.map((item: any) => {
-				this.addNewForm();
+				this.addNewForm(item.start_date, item.end_date);
+
 				return {
 					...item,
 					start_date: generateDateObject(item.start_date),
 					end_date: generateDateObject(item.end_date),
 				};
 			});
+			this.ref.detectChanges();
 			this.formGroup.get('certificates')?.patchValue(value);
 		} else {
 			this.addNewForm();
@@ -111,7 +110,25 @@ export class CertificatesFormComponent implements OnInit {
 		return this.certificatesForms.controls[index] as FormGroup;
 	}
 
-	addNewForm(): void {
+	addNewForm(startDateString?: string, endDateString?: string): void {
+		const startDate = startDateString ? new Date(startDateString) : new Date();
+		const endDate = endDateString ? new Date(endDateString) : new Date();
+		startDate.setDate(startDate.getDate() + 1);
+		endDate.setDate(endDateString ? endDate.getDate() - 1 : endDate.getDate());
+
+		this.startDates.push({
+			...this.startDate,
+			validation: {
+				...this.startDate.validation,
+				max: generateDateObject(endDate),
+			},
+		});
+
+		this.endDates.push({
+			...this.endDate,
+			value: generateDateObject(startDate),
+			validation: { ...this.endDate.validation, min: generateDateObject(startDate) },
+		});
 		this.certificatesForms.push(this.generateNewGroup());
 	}
 
@@ -127,18 +144,19 @@ export class CertificatesFormComponent implements OnInit {
 
 	removeCertificate(index: number): void {
 		this.certificatesForms.removeAt(index);
+		this.startDates.splice(index, 1);
+		this.endDates.splice(index, 1);
 	}
 
-	dateUpdated(event: any): void {
+	dateUpdated(event: any, index: number): void {
 		const date = new Date(fromNgbDateToDate(event.date));
-
 		// update min max for start / end dates
 		if (event.input.key === 'start_date') {
 			date.setDate(date.getDate() + 2);
-			this.endDate.validation = { min: generateDateObject(date) };
+			this.endDates[index].validation = { min: generateDateObject(date) };
 		} else if (event.input.key === 'end_date') {
 			date.setDate(date.getDate());
-			this.startDate.validation = { max: generateDateObject(date) };
+			this.startDates[index].validation = { max: generateDateObject(date) };
 		}
 	}
 
