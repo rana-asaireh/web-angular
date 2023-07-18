@@ -230,6 +230,7 @@
         "locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
         "locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
         "locations.show_on_map": "أظهر على الخريطة",
+        "locations.show_the_address_on_the_map": "أظهِر العنوان على الخريطة",
         "current_statuses": "الحالات الحالية",
         "performance_results": "نتائج الأداء",
         "key_talents": "المواهب الرئيسية",
