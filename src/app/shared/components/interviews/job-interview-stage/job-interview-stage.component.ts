@@ -23,6 +23,8 @@ import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
+import { getClickableLink } from '@shared/utilities/interview-utils';
+
 @Component({
 	selector: 'hyr-job-interview-stage',
 	templateUrl: './job-interview-stage.component.html',
@@ -64,6 +66,7 @@ export class JobInterviewStageComponent implements OnInit {
 	});
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
+	getClickableLink = getClickableLink;
 
 	constructor(
 		private jobsService: JobsService,
