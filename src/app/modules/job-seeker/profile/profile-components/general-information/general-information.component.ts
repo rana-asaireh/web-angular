@@ -64,6 +64,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	listCurrentWorkExperience: WorkExperience[] | undefined;
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 
 	ngOnChanges(): void {
 		this.getCurrentWork();
@@ -72,7 +73,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.socialLinks();
+		this.initSocialLinks();
 	}
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');
@@ -131,9 +132,15 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			viewFile(file, fileKey, this.route, this.router);
 		}
 	}
-	socialLinks(): any[] {
-		return Object.entries(this.schema).filter(
-			(item: any[]) => item[1].type === 'social' && item[1].existed === true,
-		);
+
+	initSocialLinks(): void {
+		this.socials = Object.entries(this.schema)
+			.filter(value => value[1].type === 'social' && value[1].existed)
+			.map(value => {
+				return {
+					key: value[0],
+					...value[1],
+				};
+			});
 	}
 }
