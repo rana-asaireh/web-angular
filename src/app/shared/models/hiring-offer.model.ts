@@ -21,6 +21,7 @@ export interface Approver {
 	reason?: string;
 	shared_at: Date;
 	order: number;
+	initial_pad_signature?: string;
 	action_by: string;
 	action_at: Date;
 }

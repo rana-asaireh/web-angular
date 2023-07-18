@@ -35,7 +35,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
 	@Input() translationsPrefix = '';
-	@Input() showComment!: boolean;
+	@Input() showComment = true;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
@@ -347,6 +347,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					validation: {
 						...this.inputData?.validations,
+						...(this.inputData?.validations?.minAge && { max: generateDateObject(new Date()) }),
 						required: this.inputData?.validations?.exists,
 					},
 				});
@@ -381,9 +382,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					config: {
 						isReadOnly: this.disabled,
-						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
+						setCurrentTimeAsValueForTimePicker: true,
 						...this.inputData?.config,
 					},
+					value: this.inputData?.answer?.[0] || '',
 				});
 				this.addSchemaControl();
 				break;

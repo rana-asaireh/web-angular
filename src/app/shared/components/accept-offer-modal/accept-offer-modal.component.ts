@@ -34,7 +34,7 @@ export class AcceptOfferModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		options: [],
 		validations: {
-			min: 10,
+			min: 1,
 		},
 	};
 	joiningDate: DynamicInput = {
@@ -63,6 +63,7 @@ export class AcceptOfferModalComponent implements OnInit {
 	checkIfReasonRequired(): void {
 		if (this.reason?.validations) {
 			this.reason.validations.exists = this.isApproveReasonRequired;
+			this.reason.validations.min = this.isApproveReasonRequired ? 10 : 1;
 		}
 	}
 

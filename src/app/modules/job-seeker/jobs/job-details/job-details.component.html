@@ -18,8 +18,8 @@
 				[innerText]="getOrgStructureUnitsName()"
 			></span>
 			<span class=""
-				>{{ jobDetails?.extra_details?.job_city | joinArray }}
-				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
+				>{{ jobDetails?.extra_details?.job_city | joinArray
+				}}<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
 			<span *ngIf="jobDetails?.publishing_date"
@@ -34,15 +34,23 @@
 				<hyr-button
 					label="job_seeker.apply_now"
 					[loading]="isLoading"
-					[disabled]="isLoading"
+					[disabled]="isLoading || !canApply"
 					classes="btn-primary"
 					(clicked)="applyJob()"
 					*ngIf="
-						canApply &&
+						!currentUserService.isCurrentUserLoggedIn() ||
+						(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
+					"
+				></hyr-button>
+				<span
+					*ngIf="
+						!canApply &&
 						(!currentUserService.isCurrentUserLoggedIn() ||
 							(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))
 					"
-				></hyr-button>
+					class="text-danger cursor-default ml-2 fs-14"
+					>{{ 'job_seeker.expired' | translate }}</span
+				>
 				<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails.applied">{{
 					'job_seeker.applied' | translate
 				}}</label>
@@ -170,11 +178,14 @@
 					{{ field.label | translate }}
 				</h6>
 				<hyr-dynamic-input-painter
-					*ngIf="field.type === inputBuilderTypes.UPLOAD"
+					*ngIf="field.type === inputBuilderTypes.UPLOAD || field.type === inputBuilderTypes.TIME_PICKER"
 					[inputData]="field"
 					[disabled]="true"
 				></hyr-dynamic-input-painter>
-				<span class="fs-14 text-capitalize" *ngIf="field.type !== inputBuilderTypes.UPLOAD">
+				<span
+					class="fs-14 text-capitalize"
+					*ngIf="field.type !== inputBuilderTypes.UPLOAD && field.type !== inputBuilderTypes.TIME_PICKER"
+				>
 					<div *ngFor="let value of field.values">
 						{{ value.value }}
 						<div class="px-2" *ngIf="value.comment">

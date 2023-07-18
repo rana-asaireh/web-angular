@@ -21,7 +21,6 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	@Input() action = 'create';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-
 	isExportable: InputBase<string | boolean> = new Checkbox({
 		key: 'is_exportable',
 		label: 'settings.extra_fields.is_exportable',

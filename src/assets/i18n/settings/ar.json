@@ -191,6 +191,7 @@
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",
+        "marital_status_v1": "الحالة الإجتماعية",
         "skill": "مهارة",
         "language": "لغة",
         "benefit": "ميزة",
@@ -533,6 +534,7 @@
         "jobOffer": "عرض العمل",
         "jobOffer_generate": "إنشاء عرض العمل",
         "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
+        "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
         "stageBuilder_create": "منشئ المراحل",
         "jobBenefits": "مزايا/ خصومات الوظيفة",
         "jobBenefits_create": "إنشاء المزايا/ الخصومات للوظيفة",
@@ -718,7 +720,8 @@
         "contractPeriod":"مدة العقد",
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
-        "contractPeriod_delete":"حذف مدة العقد"
+        "contractPeriod_delete":"حذف مدة العقد",
+         "Officer": "ضابط التهيئة"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -962,6 +965,8 @@
             "routing_doc_type.document": "مستند",
             "routing_doc_document": "ملف مستند التوجيه",
             "salary_range": "نطاق الراتب",
+            "salary_range_from": "نطاق الراتب من",
+            "salary_range_to": "نطاق الراتب الى",
             "create_new_offer_letter": "إنشاء خطاب عرض جديد",
             "update_offer_letter": "تحديث خطاب العرض",
             "name_offer_letter": "اسم خطاب العرض",
@@ -1082,7 +1087,8 @@
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
             "edit_salary_range": "تعديل نطاق الرواتب",
-            "generate_in_job_currency": "إنشاء بعملة الوظيفة"
+            "generate_in_job_currency": "إنشاء بعملة الوظيفة",
+            "approvers": "الموافقون"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
@@ -1144,7 +1150,7 @@
         "stages_builder": {
             "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
-            "initial_candidate_signature" : "توقيع المرشح الأولي",
+            "initial_signature" : "توقيع الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
@@ -1186,6 +1192,8 @@
             "required_field": "حقل مطلوب",
             "two_way_upload": "اتجاهين للتحميل",
             "recruiter": "مسؤول التوظيف",
+            "hiring_manager": "مدير التوظيف",
+            "multi_levels_approvers":"المعتمدون على مستويات متعددة",
             "agency": "وكالة",
             "candidate": "مرشح",
             "in_charge": "مسؤول عن",
@@ -1217,6 +1225,11 @@
             "on_site_candidate_signature": "توقيع المرشح في الموقع",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
             "is_hospital": "هل هو مستشفى؟",
+            "offer_letters": "خطابات العرض",
+            "skip_candidate_action": "تخطي اجراء المرشح",
+            "salary_scale_approvers": "موافقو هيكلة الرواتب",
+            "all_approvers_signature_required": "جميع تواقيع الموافقون مطلوبة",
+            "salary_to_be_offered": "الراتب المعروض",
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
@@ -1231,7 +1244,12 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية"
-            }
+            },
+         "static_approvers":"الموافقون الثابتون",
+          "number_of_approvers":"عدد الموافقين",
+           "approver": "الموافق",
+           "hiring manager":"مدير التوظيف"
+
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1398,7 +1416,8 @@
             "minimum_age": "الحد الإدنى للعمر",
             "is_birth_date": "تاريح ميلاد",
             "are_you_sure_you_want_to_copy_this_registration_form": "هل أنت متأكد أنك تريد نسخ نموذج التسجيل؟",
-            "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح"
+            "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح",
+            "timePicker" : "منتقي الوقت"
         },
         "dictionary": {
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",

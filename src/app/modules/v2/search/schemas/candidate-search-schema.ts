@@ -358,6 +358,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				validations: { isFloat: true },
 			},
 			{
 				config: {
@@ -572,6 +573,28 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
+			},
+		] as DynamicInput[],
+	},
+	{
+		key: 'registration_date',
+		label: 'Registration Date',
+		filter_inputs: [
+			{
+				config: { hideTopLabel: true },
+				key: 'registration_date_from',
+				label: 'registration_date_from',
+				placeholder: 'fields_list.registration_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'registration_date_to',
+				label: 'registration_date_to',
+				placeholder: 'fields_list.registration_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
 			},
 		] as DynamicInput[],
 	},

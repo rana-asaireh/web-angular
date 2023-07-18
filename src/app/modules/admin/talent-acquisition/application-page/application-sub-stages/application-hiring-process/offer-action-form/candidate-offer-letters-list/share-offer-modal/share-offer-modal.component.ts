@@ -27,6 +27,7 @@ export class ShareOfferModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	users = [];
 	keyReference = 0;
+	approversListClone: Approvers[] = [];
 	selectedUsers: any[] = [];
 	canUpdateApprovers = false;
 	approversLevelsCounter = new Counter({
@@ -67,6 +68,7 @@ export class ShareOfferModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.loadUsers();
+		this.approversListClone = JSON.parse(JSON.stringify(this.approversList));
 		this.formGroup.addControl(
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
@@ -88,8 +90,13 @@ export class ShareOfferModalComponent implements OnInit {
 
 	setApprover($event: any, index: number): void {
 		this.approversSchemas[index].answer = [];
-		($event.event?.id as Array<any>).forEach((id: string) => {
+
+		($event.event?.id as string[]).forEach((id: string) => {
 			this.approversSchemas[index].answer?.push(id);
+		});
+		const allUsers = [...this.approversListClone[index].approver, ...this.users];
+		this.approversListClone[index].approver = allUsers.filter(user => {
+			return $event.event.id.includes(user._id);
 		});
 	}
 
@@ -104,10 +111,13 @@ export class ShareOfferModalComponent implements OnInit {
 		});
 
 		if (index > -1) {
+			const currentOption = this.approversListClone[index].approver.map(approver => {
+				return { key: approver._id, value: approver.full_name };
+			});
 			this.approversSchemas[index].options = [...this.approvers.options];
 			this.approversSchemas[index].config = {
 				...this.approvers.config,
-				currentOption: [],
+				currentOption,
 			};
 			this.approversSchemas[index].keyReference = Math.random();
 			this.keyReference = Math.random();

@@ -9,7 +9,7 @@ import { OfferLetterService } from '../../../offer-letter/service/offer-letter.s
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INPUT_ACTION, OFFER_LETTER_VARIABLE_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',
@@ -72,15 +72,17 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 	}
 
 	getVariables(): void {
-		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
-			this.offerLetterVariables = data.map((item: any) => {
-				return {
-					_id: item._id,
-					name: '${' + item.name + '}',
-					description: item.description,
-				} as OfferLetterVariables;
+		this.offerLetterService
+			.getVariables(OFFER_LETTER_VARIABLE_TYPE.ROUTING_DOC)
+			.subscribe((data: OfferLetterVariables[]) => {
+				this.offerLetterVariables = data.map((item: any) => {
+					return {
+						_id: item._id,
+						name: '${' + item.name + '}',
+						description: item.description,
+					} as OfferLetterVariables;
+				});
 			});
-		});
 	}
 
 	editorInputChanged(editorContent: string): void {

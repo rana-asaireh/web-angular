@@ -1,18 +1,22 @@
 import { Injectable } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { populateDropDownItem } from '@shared/utilities/drop-down-items';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class FillFieldsService {
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	fillDropDownValues(inputField: InputBase, formData: any[], dropDownValues: any[], keepSelected = true): void {
+		const language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 		inputField?.options?.splice(
 			0,
 			inputField.options?.length || 0,
-			...(dropDownValues?.map((item: any, index: number) => populateDropDownItem(item, index)) || []),
+			...(dropDownValues?.map((item: any, index: number) =>
+				populateDropDownItem(item, index, undefined, language),
+			) || []),
 		);
 		if (keepSelected) {
 			this.pushPreSelectedItemToOptions(inputField, formData);
@@ -20,12 +24,18 @@ export class FillFieldsService {
 	}
 
 	pushPreSelectedItemToOptions(inputField: InputBase, formData: any[]): void {
+		const language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 		const item = formData.find((sectionData: any) => sectionData.name === inputField.key)?.value;
 		if (item && inputField.options?.findIndex((option: any) => option.key === item._id) === -1) {
 			inputField?.options?.unshift({
 				id: inputField?.options.length,
 				key: item._id,
-				value: item.job_seeker || item.job_post || '',
+				value:
+					item.translations?.[language]?.job_seeker ||
+					item?.job_seeker ||
+					item.translations?.[language]?.job_post ||
+					item?.job_post ||
+					'',
 			});
 		}
 	}

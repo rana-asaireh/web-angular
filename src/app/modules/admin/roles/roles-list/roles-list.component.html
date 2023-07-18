@@ -57,7 +57,6 @@
 			[canEdit]="canEdit && !role.deleted && !role.fixed"
 			[canDelete]="canDelete && !role.fixed"
 			[deleted]="role.deleted"
-			[canRestore]="true"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found
@@ -65,7 +64,7 @@
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="roles.docs"
+		*ngIf="roles.docs && roles.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

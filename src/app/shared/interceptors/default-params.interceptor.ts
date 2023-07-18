@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
+import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -8,18 +8,36 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+		const params = request.params;
+		let clonedHttpParams = new HttpParams();
+		params?.keys()?.forEach((key: string) => {
+			if (key === 'email') {
+				return;
+			}
+			params.getAll(key)?.forEach((value: string) => {
+				clonedHttpParams = value?.toString()?.includes('%')
+					? clonedHttpParams.append(key, encodeURIComponent(encodeURIComponent(value)))
+					: clonedHttpParams.append(key, encodeURIComponent(value));
+			});
+		});
+
 		const urlObject = new URL(request.urlWithParams);
+		const defaultParams: { [key: string]: string } = {};
 		const containsLangParam = urlObject.searchParams.get('lang');
 		if (!containsLangParam) {
-			return next.handle(this.addLanguageParam(request));
+			defaultParams.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		}
-		return next.handle(request);
+		return next.handle(this.addParams(request, defaultParams, clonedHttpParams));
 	}
-	addLanguageParam(request: HttpRequest<unknown>): HttpRequest<unknown> {
+
+	addParams(
+		request: HttpRequest<unknown>,
+		params: { [key: string]: string },
+		clonedHttpParams: HttpParams,
+	): HttpRequest<unknown> {
 		return request.clone({
-			setParams: {
-				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
-			},
+			setParams: params,
+			params: clonedHttpParams,
 		});
 	}
 }

@@ -35,7 +35,7 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 		previousDate.setDate(previousDate.getDate() - 1);
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'start_date',
-			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || true,
 			{
 				year: previousDate.getFullYear(),
 				month: previousDate.getMonth() + 1,

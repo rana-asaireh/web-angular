@@ -210,7 +210,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			})
 			.subscribe((fileKey: string) => {
 				const fileName = fileKey.split('_').splice(0, 1).join('_');
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileName);
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileName);
 			});
 	}
 

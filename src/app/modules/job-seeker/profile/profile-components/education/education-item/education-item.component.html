@@ -22,7 +22,8 @@
 	<div class="col-12 col-lg-6 d-flex flex-column">
 		<span class="text-body fs-14">
 			<span *ngIf="field?.city?.job_seeker">
-				{{ 'cities.' + field?.city?.job_seeker | translate: { Default: field?.city?.job_seeker } }},
+				{{ 'cities.' + field?.city?.job_seeker | translate: { Default: field?.city?.job_seeker }
+				}}{{ 'others.comma' | translate }}
 			</span>
 			<span *ngIf="field?.country?.job_seeker">
 				{{ 'countries.' + field?.country?.job_seeker | translate: { Default: field?.country?.job_seeker } }}
@@ -32,11 +33,11 @@
 			<span *ngIf="field?.start_date">
 				{{ field?.start_date | localizedDate: 'mediumDate' }}
 			</span>
-			<span *ngIf="field?.start_date"> - </span>
+			<span *ngIf="field?.currently_studying || field?.end_date"> - </span>
 			<span *ngIf="!field?.currently_studying">{{ field?.end_date | localizedDate: 'mediumDate' }}</span>
 			<span *ngIf="field?.currently_studying">{{ 'others.present' | translate }}</span>
 
-			<span *ngFor="let sec of field | period: (field?.currently_studying ? true : false)">
+			<span *ngFor="let sec of field | period: !!field?.currently_studying">
 				<span *ngIf="sec">( {{ sec | translate }} )</span>
 			</span>
 		</span>

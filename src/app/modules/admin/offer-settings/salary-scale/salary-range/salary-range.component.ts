@@ -98,9 +98,9 @@ export class SalaryRangeComponent implements OnInit {
 		this.salaryRangeService
 			.getSalaryRanges({
 				page: this.paginationService.pagination.page,
-				name: this.searchQuery.name,
-				rangeFrom: this.searchQuery.rangeFrom,
-				rangeTo: this.searchQuery.rangeTo,
+				...(this.searchQuery.name && { unit_name: this.searchQuery.name || '' }),
+				rangeFrom: this.searchQuery.rangeFrom || '',
+				rangeTo: this.searchQuery.rangeTo || '',
 			})
 			.subscribe(
 				(salaryRanges: SalaryRangesList) => {
@@ -194,11 +194,20 @@ export class SalaryRangeComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				this.salaryRangeService.delete(salaryRange?._id).subscribe(() => {
-					this.toastService.show('Deleted Successfully', {
+					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.rows.splice(index, 1);
+					if (
+						this.paginationService.pagination.page > 1 &&
+						this.paginationService.pagination.collectionSize ===
+							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
+								(this.paginationService.pagination.pageSize - 1)
+					) {
+						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
+					}
+					this.loadSalaryRanges();
 				});
 				modalReference.close();
 			},
@@ -210,6 +219,7 @@ export class SalaryRangeComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+		this.searchQuery.page = this.paginationService.pagination.page;
 		this.paginationService.updateURL();
 	}
 }

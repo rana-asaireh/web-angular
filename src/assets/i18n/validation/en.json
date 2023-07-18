@@ -7,6 +7,7 @@
         "This_title_is_already_used" : "This title : {{value}} is already used",
         "this_job_code_is_already_used" : "This job code: {{value}} is already used",
         "is_required": "Required Field",
+        "maximum_rows": "The maximum number of rows should be",
         "should_less_than": "should be less than",
         "should_more_than": "should be more than",
         "invalid_credentials": "Invalid Credentials",
@@ -20,10 +21,10 @@
         "no_spaces_only": "Spaces only not allowed",
         "please_confirm_your_account": "Please confirm your account from email already sent",
         "email_unique_validation": "Email should be unique",
-        "minimum_value_should_be": "Minimum value should be ",
-        "maximum_value_should_be": "Maximum value should be ",
-        "minimum_value_should_less_than": "Minimum value should be less than",
-        "maximum_value_should_more_than": "Maximum value should be more than",
+        "minimum_value_should_be_v1": "Minimum value should be ",
+        "maximum_value_should_be_v1": "Maximum value should be ",
+        "minimum_value_should_be_or_more": "Minimum value should be {{value}} or more",
+        "maximum_value_should_be_or_less": "Maximum value should be {{value}} or less",
         "password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
         "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
@@ -37,6 +38,7 @@
         "should_be_num_characters":"should be {{value}} characters",
         "should_be_a_valid_national_id":"Should be a valid national ID",
         "should_be_greater_than_num_characters":"should be greater than {{value}} characters",
+        "password":  "password",
         "expired_system":"Your system license is expired please contact the administrator"
     }
 }

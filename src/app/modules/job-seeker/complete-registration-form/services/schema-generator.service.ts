@@ -98,7 +98,9 @@ export class SchemaGeneratorService {
 				},
 				config: {
 					isTagMenu: true,
-					canClearAll: false,
+					canClearAll: true,
+					can_accept_custom_values: true,
+					submitNewValueOnInsert: true,
 					customTagHint: 'others.press_enter_to_add',
 					...config,
 				},

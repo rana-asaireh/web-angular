@@ -28,7 +28,9 @@
 					<span class="material-icons opacity-3"> view_module </span>
 				</div>
 				<div>
-					<div class="text-headings fs-16">{{ agency.city?.job_post }}, {{ agency.country?.job_post }}</div>
+					<div class="text-headings fs-16">
+						{{ agency.city?.job_post }}{{ 'others.comma' | translate }} {{ agency.country?.job_post }}
+					</div>
 					<div class="text-headings fs-16">
 						{{ agency.email }}
 					</div>

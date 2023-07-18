@@ -9,7 +9,7 @@ export interface WebsiteSettings {
 	_id: string;
 	company_name: string;
 	company_website: string;
-	company_domain: string;
+	company_domain: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;

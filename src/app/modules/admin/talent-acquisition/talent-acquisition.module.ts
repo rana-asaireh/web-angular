@@ -105,6 +105,9 @@ import { ChecklistItemProcessLogComponent } from './application-page/application
 import { ProfileApprovalProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/profile-approval-process-log/profile-approval-process-log.component';
 import { AssessmentProcessLogComponent } from './application-page/application-sub-stages/application-process-logs/process-log-stage-info/assessment-process-log/assessment-process-log.component';
 import { AssessmentHistoryModalComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-history-modal/assessment-history-modal.component';
+import { ChecklistItemApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item-approvers-modal/checklist-item-approvers-modal.component';
+import { FullCalendarModule } from '@fullcalendar/angular';
+import { InterviewersCalendarViewModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -190,6 +193,7 @@ const declarations = [
 	ChecklistProcessLogComponent,
 	ChecklistItemProcessLogComponent,
 	ProfileApprovalProcessLogComponent,
+	ChecklistItemApproversModalComponent,
 ];
 @NgModule({
 	declarations: [
@@ -210,6 +214,7 @@ const declarations = [
 		InterviewerAvailabilityModalComponent,
 		AssessmentProcessLogComponent,
 		AssessmentHistoryModalComponent,
+		InterviewersCalendarViewModalComponent,
 	],
 	imports: [
 		CommonModule,
@@ -225,6 +230,7 @@ const declarations = [
 		AgencyModule,
 		AnalyticsModule,
 		SortingCriteriaModule,
+		FullCalendarModule,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

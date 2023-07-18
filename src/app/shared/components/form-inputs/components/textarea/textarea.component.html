@@ -18,6 +18,9 @@
 		[readOnly]="input.config?.isReadOnly"
 		[class.no-resize]="input.config?.disableResize"
 		(ngModelChange)="onChange()"
+		(input)="autoResizing($event)"
+		[class.no-resize]="input.config?.autoResize"
+		(paste)="onPaste($event)"
 	>
 	</textarea>
 </div>

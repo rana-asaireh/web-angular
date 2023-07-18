@@ -102,9 +102,12 @@
 									class="cursor-pointer btn-link"
 									*ngIf="!role.fixed"
 									[routerLink]="'/admin/roles/view/' + role._id"
-									>{{ role.name }}</span
+									>{{ role.translations?.[currentLang]?.name || role.name }}</span
 								>
-								<span *ngIf="role.fixed">{{ role.name }}</span>
+								<span
+									*ngIf="role.fixed"
+									>{{ role.translations?.[currentLang]?.name || role.name }}</span
+								>
 								<hyr-button
 									*ngIf="role.fixed && role.translations?.[currentLang]?.description"
 									classes="btn-link btn-sm p-0 mx-1"
@@ -138,7 +141,7 @@
 
 	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="usersList && usersList.page"
+		*ngIf="usersList && usersList.totalDocs"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

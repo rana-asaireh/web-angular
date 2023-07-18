@@ -342,7 +342,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			this.isCreateBtnDisabled = true;
 			const formSchema: RegistrationForm = {
 				_id: this.registrationFormId,
-				name: this.mainRegistrationFormGroup.value.formName,
+				name: this.mainRegistrationFormGroup.value.formName.trim(),
 				icon: this.advancedSettings?.icon || '',
 				image: this.advancedSettings?.image || '',
 				is_background: this.advancedSettings?.is_background || false,
@@ -351,7 +351,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 						name: this.advancedSettings?.arabic_name || '',
 					},
 					EN: {
-						name: this.mainRegistrationFormGroup.value.formName,
+						name: this.mainRegistrationFormGroup.value.formName.trim(),
 					},
 				},
 				steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {

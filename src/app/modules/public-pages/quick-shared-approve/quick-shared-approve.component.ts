@@ -20,7 +20,8 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
+import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -64,6 +65,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	invalidStage = false;
 	websiteSettings!: WebsiteSettings;
 	isActionButtonDisabled = false;
+	currentStageName!: string;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -75,6 +77,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -127,6 +130,14 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.approver = data?.approver;
 					this.actionType = data?.action;
 					this.showPublicAction = !!!data.action_status;
+					const currentStage = this.jobPost.stages_clone?.find(
+						(stageClone: Stage) => stageClone._id === this.offer.stage,
+					);
+					this.currentStageName =
+						currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]
+							?.name ||
+						currentStage?.name ||
+						'';
 				}
 			}
 		});
@@ -243,11 +254,8 @@ export class QuickSharedApproveComponent implements OnInit {
 				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
 				.subscribe(data => {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					// to make signature not required till the final approver
-					const offerApprovers = this.offer.approvers;
-					if (this.offer.approvers[offerApprovers.length - 1].approved === CHECKLIST_STATUS_CODE.PENDING) {
-						modal.componentInstance.isSignatureRequired = data.signature;
-					}
+					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(

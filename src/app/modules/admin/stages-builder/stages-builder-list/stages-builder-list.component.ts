@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,13 +15,14 @@ import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/ge
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
 	templateUrl: './stages-builder-list.component.html',
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
-export class StagesBuilderListComponent implements OnInit {
+export class StagesBuilderListComponent implements OnInit, OnDestroy {
 	@Input() hideDragPlaceholder = false;
 	list: StagesList | null = null;
 	canCreate = false;
@@ -36,6 +37,7 @@ export class StagesBuilderListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
 	templateId?: string;
+	activatedQueryParamsSubscription!: Subscription;
 
 	constructor(
 		private stagesBuilderService: StagesBuilderService,
@@ -50,7 +52,7 @@ export class StagesBuilderListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+		this.activatedQueryParamsSubscription = this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.activatedRoute.paramMap.subscribe((param: ParamMap) => {
 				// read selected filter or search query from url if exist
 				const queryParams = this.activatedRoute.snapshot.queryParams;
@@ -190,5 +192,9 @@ export class StagesBuilderListComponent implements OnInit {
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;
+	}
+
+	ngOnDestroy(): void {
+		this.activatedQueryParamsSubscription.unsubscribe();
 	}
 }
