@@ -8,9 +8,6 @@ export interface Employer extends Admin {
 
 export interface EmployerList extends PaginatedResponse {
 	docs: Employer[];
-	num_of_active_companies: number;
-	num_of_all_companies: number;
-	num_of_inactive_companies: number;
 }
 
 export interface Employer {

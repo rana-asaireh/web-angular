@@ -48,7 +48,15 @@
 		"inactive":"غير فعال",
 		"ability_to_create_taqs_msg":"ليس لديك حق الوصول لإضافة اشارات إلى المرشحين ، اطلب من مدير الموقع الخاص بك الحصول على الإذن.",
 		"ability_to_search_job_seekers_msg":"ليس لديك حق الوصول إلى البحث عن المرشح ، اطلب من مدير الموقع الخاص بك الحصول على الإذن.",
-	    "view_details":"عرض التفاصيل"
-
+	    "view_details":"عرض التفاصيل",
+		"notify_deactivate_employer":"لقد تم إلغاء تنشيط حسابك",
+		"notify_grant_ability_to_publish":"لديك القدرة على النشر",
+		"notify_revoke_ability_to_publish":"لقد تم تعطيل القدرة على النشر",
+		"notify_grant_ability_to_create_tags":"لقد تم منح القدرة على إنشاء الاشارات",
+	    "notify_revoke_ability_to_create_tags":"لقد تم إبطال القدرة على إنشاء الاشارات",
+	    "notify_grant_ability_to_search_job_seekers":"لقد تم منح القدرة على البحث عن الباحثين عن عمل",
+        "notify_revoke_ability_to_search_job_seekers":"لقد تم إبطال القدرة على البحث عن عمل",
+		"notify_enable_career_fair_feature":"لقد تم تنشيط معرض الوظائف",
+		"notify_disable_career_fair_feature":"لقد تم تعطيل معرض الوظائف"
 	}
 }

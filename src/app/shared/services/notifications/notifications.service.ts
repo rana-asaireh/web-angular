@@ -6,6 +6,11 @@ import { Observable, Subject } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
 import { CurrentUserService } from '../current-user/current-user.service';
+import { ToastService } from '../toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,7 +20,14 @@ export class NotificationsService {
 	notificationsObservable$ = this.notificationsObservable.asObservable();
 	socket?: Socket;
 
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private router: Router,
+		private authService: AuthService,
+	) {
 		this.initializeSocket();
 	}
 
@@ -29,6 +41,10 @@ export class NotificationsService {
 			});
 			this.socket.on('notification', () => {
 				this.loadNotifications();
+			});
+
+			this.socket.on('internals', data => {
+				this.handleInternalMessages({ actionName: data.message_content.action });
 			});
 		}
 	}
@@ -45,5 +61,33 @@ export class NotificationsService {
 
 	markAsSeen(id: string): Observable<void> {
 		return this.http.put<void>(apiPaths.notifications.markAsSeen.replace('{id}', id), {});
+	}
+
+	handleInternalMessages({ actionName }: { actionName: string }): void {
+		if (!this.currentUserService.isCurrentUserLoggedIn()) {
+			return;
+		}
+		this.toastService.show(this.translateService.instant(`multi_employer.notify_${actionName}`), {
+			classname: 'bg-success text-light',
+		});
+
+		if (actionName === EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER) {
+			this.currentUserService.removeUserData();
+			this.router.navigateByUrl('/auth');
+			this.socket?.close();
+			return;
+		}
+		this.authService.getUserData().subscribe(data => {
+			this.currentUserService.setUserData(
+				{
+					token: data.token,
+					user: {
+						...this.currentUserService.getUserData().user,
+						...data.user,
+					},
+				},
+				true,
+			);
+		});
 	}
 }

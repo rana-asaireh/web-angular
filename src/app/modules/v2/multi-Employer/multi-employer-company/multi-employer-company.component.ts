@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer.service';
 import { EmployerList } from '@shared/models/employer.model';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
@@ -24,6 +24,9 @@ export class MultiEmployerCompanyComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isLoading = false;
 	currentUserLanguage = '';
+	numOfActiveCompanies = 0;
+	numOfAllCompanies = 0;
+	numOfInactiveCompanies = 0;
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -60,18 +63,22 @@ export class MultiEmployerCompanyComponent implements OnInit {
 			})
 			.subscribe(data => {
 				this.searchData = data;
-				this.filtersV2Service.allAggregations = data?.all_aggregations;
-				this.employerList = {
-					...this.filtersV2Service.formatElasticHits(data.hits),
-					num_of_active_companies: data.num_of_active_companies,
-					num_of_all_companies: data.num_of_all_companies,
-					num_of_inactive_companies: data.num_of_inactive_companies,
-				};
+				this.filtersV2Service.allAggregations = data?.aggregations;
+				this.employerList = this.filtersV2Service.formatElasticHits(data.hits);
 				this.paginationService.setPagination(
 					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
 					this.paginationService.pagination.pageSize,
 				);
+				this.numOfAllCompanies = data.hits.total.value;
+
+				const activatedBuckets = data?.aggregations?.activated?.buckets;
+				this.numOfActiveCompanies =
+					activatedBuckets.find((bucket: AggregationBucket) => bucket.key.toString() === '1').doc_count || 0;
+
+				this.numOfInactiveCompanies =
+					activatedBuckets.find((bucket: AggregationBucket) => bucket.key.toString() === '0').doc_count || 0;
+
 				this.isLoading = false;
 			});
 	}

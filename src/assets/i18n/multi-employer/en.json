@@ -48,7 +48,15 @@
 		"inactive":"Inactive",
 		"ability_to_create_taqs_msg":"You don't have the access to add tags to candidates, ask your Site Manager to get the permission.",
 		"ability_to_search_job_seekers_msg":"You don't have the access to candidate search, ask your Site Manager to get the permission.",
-		"view_details":"View Details"
-
+		"view_details":"View Details",
+		"notify_deactivate_employer":"You have been deactivated",
+		"notify_grant_ability_to_publish":"You have the ability to Publish",
+		"notify_revoke_ability_to_publish":"You have been Disabled from Publish",
+		"notify_grant_ability_to_create_tags":"You have the ability to Create Taqs",
+	    "notify_revoke_ability_to_create_tags":"You have been Disabled from Create Taqs",
+	    "notify_grant_ability_to_search_job_seekers":"You have the ability to Search Jobeekers",
+        "notify_revoke_ability_to_search_job_seekers":"You have been Disabled from Search Jobseekers",
+		"notify_enable_career_fair_feature":"You have the ability to Career Fair",
+		"notify_disable_career_fair_feature":"You have been Disabled from Career Fair"
 	}
 }
