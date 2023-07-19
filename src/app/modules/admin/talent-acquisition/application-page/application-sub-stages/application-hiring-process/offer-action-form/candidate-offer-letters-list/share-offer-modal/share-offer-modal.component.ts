@@ -27,7 +27,7 @@ export class ShareOfferModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	users = [];
 	keyReference = 0;
-	approversListClone: Approvers[] = [];
+	approversListClone: Admin[][] = [];
 	selectedUsers: any[] = [];
 	canUpdateApprovers = false;
 	approversLevelsCounter = new Counter({
@@ -68,7 +68,13 @@ export class ShareOfferModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.loadUsers();
-		this.approversListClone = JSON.parse(JSON.stringify(this.approversList));
+		this.approversListClone = JSON.parse(
+			JSON.stringify(
+				this.approversList.map(approvers => {
+					return approvers?.approver;
+				}),
+			),
+		);
 		this.formGroup.addControl(
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
@@ -94,8 +100,8 @@ export class ShareOfferModalComponent implements OnInit {
 		($event.event?.id as string[]).forEach((id: string) => {
 			this.approversSchemas[index].answer?.push(id);
 		});
-		const allUsers = [...this.approversListClone[index].approver, ...this.users];
-		this.approversListClone[index].approver = allUsers.filter(user => {
+		const allUsers = [...this.approversListClone[index], ...this.users];
+		this.approversListClone[index] = allUsers.filter(user => {
 			return $event.event.id.includes(user._id);
 		});
 	}
@@ -111,7 +117,7 @@ export class ShareOfferModalComponent implements OnInit {
 		});
 
 		if (index > -1) {
-			const currentOption = this.approversListClone[index].approver.map(approver => {
+			const currentOption = this.approversListClone[index]?.map(approver => {
 				return { key: approver._id, value: approver.full_name };
 			});
 			this.approversSchemas[index].options = [...this.approvers.options];
@@ -165,14 +171,15 @@ export class ShareOfferModalComponent implements OnInit {
 
 	addLevel(): void {
 		this.approversSchemas.push({ ...this.approvers, answer: [] });
+		this.approversListClone.push([]);
 		this.levels.push(new FormGroup({}));
-
 		this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
 	}
 
 	removeLastLevel(): void {
 		this.levels.controls[this.levels.length - 1].reset();
 		this.approversSchemas.splice(this.levels.length - 1, 1);
+		this.approversListClone.splice(this.levels.length - 1, 1);
 		this.levels.removeAt(this.levels.length - 1);
 	}
 
