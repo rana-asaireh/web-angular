@@ -77,8 +77,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	inChargePriorityRankMatrix = {
 		[IN_CHARGE.OFFICER]: 4,
 		[IN_CHARGE.RECRUITER]: 3,
-		[IN_CHARGE.AGENCY]: 2,
-		[IN_CHARGE.CANDIDATE]: 1,
+		[IN_CHARGE.HIRING_MANAGER]: 2,
+		[IN_CHARGE.AGENCY]: 1,
+		[IN_CHARGE.CANDIDATE]: 0,
 	};
 	inchargeSortedByPriority: string[] = [];
 	isVisaDropdown = false;
@@ -381,20 +382,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.item.two_way_upload) {
 			const firstUploader = this.inchargeSortedByPriority[0];
 			const secondUploader = this.inchargeSortedByPriority[1];
-
 			if (this.lastAction) {
 				return (
 					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
 						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
-						this.currentUserObject?._id === this.lastAction.created_by._id) ||
+						this.currentUserObject?._id === this.lastAction.created_by._id?._id) ||
 					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
 						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
 						(this.currentUserObject?.type === USER_TYPES.JOB_SEEKER ||
 							this.currentUserObject?.type === USER_TYPES.AGENCY)) ||
 					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
-						this.currentUserObject?._id !== this.lastAction.created_by._id &&
+						this.currentUserObject?._id !== this.lastAction.created_by._id?._id &&
 						(this.item?.current_approver?.officer_approvers?.some(
-							officer => officer._id === this.lastAction?.created_by?._id,
+							officer => officer._id === this.lastAction?.created_by?._id?._id,
 						) ||
 							false) &&
 						this.mapUserTypeToIncharge().includes(secondUploader)) ||
@@ -442,13 +442,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						return (
 							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 								this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-								this.lastAction.created_by._id === this.currentUserObject?._id) ||
+								this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					} else {
 						return (
 							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-								this.lastAction.created_by._id === this.currentUserObject?._id) ||
+								this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
 						);
 					}
@@ -468,20 +468,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					return (
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-							this.lastAction.created_by._id === this.currentUserObject?._id) ||
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
 					);
 				} else {
 					return (
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-							this.lastAction.created_by._id === this.currentUserObject?._id) ||
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
 						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
 					);
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
-					this.lastAction.created_by._id === this.currentUserObject?._id ||
+					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
 					!this.lastAction?.input_definition?.answer?.length
 				);
 			}
@@ -564,8 +564,37 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return this.item.two_way_upload && !this.lastAction;
 	}
 
+	isSecondUploaderDone(): boolean {
+		if (this.lastAction?.created_by.type === USER_TYPES.OFFICER) {
+			// If last action is created by officer, its LV 1
+			return false;
+		}
+
+		if (this.lastAction?.created_by.type === USER_TYPES.ADMIN) {
+			// If user type is admin
+			// if he is hiring manager (LV 2)
+			// if he isnt hiring manager (LV 1)
+			return (
+				this.currentUserService.hasFixedRole(
+					FIXED_ROLES_KEYS.HIRING_MANAGER,
+					this.lastAction.created_by?._id,
+				) ||
+				(this.currentUserService.isSuperAdmin(this.lastAction.created_by?._id) &&
+					!!this.itemValue?.actions?.length &&
+					this.itemValue?.actions?.length >= 2)
+			);
+		}
+
+		return true;
+	}
+
 	getTwoWayUploadCurrentIncharge(): string {
-		const role: string = this.inchargeSortedByPriority[this.lastAction ? 1 : 0];
+		let inchargeIndex = 0;
+		// If seond uploader isnt done yet, show the second incharge user (Second uploader)
+		if (this.lastAction && !this.isSecondUploaderDone()) {
+			inchargeIndex = 1;
+		}
+		const role: string = this.inchargeSortedByPriority[inchargeIndex];
 		if (role === IN_CHARGE.OFFICER) {
 			return this.item?.incharge_officers?.map(officer => officer.full_name).join(', ') || role;
 		}
@@ -573,7 +602,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return role;
 		}
 		return this.translateService.instant(
-			`settings.stages_builder.${this.inchargeSortedByPriority[this.lastAction ? 1 : 0]?.toLowerCase()}`,
+			`settings.stages_builder.${this.inchargeSortedByPriority[inchargeIndex]?.toLowerCase()}`,
 		);
 	}
 
@@ -613,8 +642,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					userRoleInCanApprove ||
 					officerApproversTurn) &&
 				lastAction?.file &&
-				beforeLastAction?.file &&
-				lastAction.created_by.type !== beforeLastAction.created_by.type
+				beforeLastAction?.file
 			);
 		}
 		if (
