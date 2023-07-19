@@ -533,7 +533,7 @@ export const schema: Schema[] = [
 				{ fields: ['sector'], formatterKey: 'text' },
 				{
 					fields: ['country', 'city'],
-					separator: ',',
+					separator: 'others.comma',
 					withSpacing: 'mr-1',
 					formatterKey: 'text',
 				},
@@ -612,6 +612,13 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.UNIVERSITIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						config: {
+							isTagMenu: true,
+							canClearAll: true,
+							can_accept_custom_values: true,
+							submitNewValueOnInsert: true,
+							customTagHint: 'others.press_enter_to_add',
+						},
 					},
 					{
 						key: 'field_of_study',
@@ -701,7 +708,7 @@ export const schema: Schema[] = [
 				{ fields: ['field_of_study'], formatterKey: 'text' },
 				{
 					fields: ['city', 'country'],
-					separator: ',',
+					separator: 'others.comma',
 					withSpacing: 'mr-1',
 					formatterKey: 'text',
 				},

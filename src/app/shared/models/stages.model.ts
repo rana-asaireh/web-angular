@@ -1,6 +1,7 @@
 import { DynamicInput } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
+import { OfferLetter } from './hiring-offer.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -22,13 +23,18 @@ export interface Stage {
 	candidate_signature_required?: boolean;
 	final_approver_signature_required?: boolean;
 	on_site_candidate_signature?: boolean;
-	initial_candidate_signature?: boolean;
+	initial_signature?: boolean;
 	order: number;
 	count: number;
 	cc_stakeholders_on_reject?: boolean;
 	translations?: Translation;
 	allowed_joining_days?: number[];
 	clickable?: boolean;
+	offer_letters?: OfferLetter[];
+	salary_scale_approvers?: boolean;
+	skip_candidate_action?: boolean;
+	all_approvers_signature_required?: boolean;
+	salary_to_be_offered?: boolean;
 }
 
 export interface StagesList {
@@ -97,11 +103,12 @@ export interface CheckListItem {
 	selectedProjectLocations?: any[];
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
-	can_confirm: string[];
+	can_confirm: Approver[];
 	incharge_officers?: User[];
-	officer_approvers?: User[];
 	hospital?: string;
 	document_upload?: { checked: boolean; file_key: string };
+	is_multi_levels_approvers: boolean;
+	current_approver: Approver;
 }
 
 export interface ActionCategory {
@@ -130,4 +137,38 @@ export interface StageTemplateList {
 	pagingCounter: number;
 	totalDocs: number;
 	totalPages: number;
+}
+export interface Approver {
+	order: number;
+	officer_approvers: User[];
+	approvers: string[];
+	approved: number;
+	reason: string;
+	action_by?: User;
+	action_at?: Date;
+	shared_at?: Date;
+}
+
+export interface StageDto {
+	name: string;
+	translations: Translation;
+	skippable: boolean;
+	inform_candidate_to_resign: boolean;
+	final_stage: boolean;
+	joining_date_required: boolean;
+	with_routing_doc: boolean;
+	candidate_signature_required: boolean;
+	initial_signature: boolean;
+	final_approver_signature_required: boolean;
+	action: string;
+	on_site_candidate_signature: boolean;
+	order: number;
+	cc_stakeholders_on_reject: boolean;
+	allowed_joining_days: boolean;
+	stage_template?: string;
+	offer_letters: string[];
+	salary_scale_approvers: boolean;
+	skip_candidate_action: boolean;
+	all_approvers_signature_required: boolean;
+	salary_to_be_offered: boolean;
 }

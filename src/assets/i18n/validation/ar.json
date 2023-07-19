@@ -7,6 +7,7 @@
         "This_title_is_already_used" : "عنوان النموذج : {{value}} مستخدم بالفعل",
         "this_job_code_is_already_used" : "الكود الوظيفي : {{value}} مستخدم بالفعل",
         "is_required": "حقل اجباري",
+        "maximum_rows": "يجب أن يكون الحد الأقصى لعدد الصفوف",
         "should_less_than": "يجب أن يكون أقل من",
         "should_more_than": "يجب أن يكون أكثر من",
         "invalid_credentials": "بيانات الاعتماد غير صالحة",
@@ -22,8 +23,8 @@
         "email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
         "minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
         "maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
-        "minimum_value_should_less_than": "يجب أن تكون القيمة الدنيا أقل من",
-        "maximum_value_should_more_than": "يجب أن تكون القيمة القصوى أكثر من",
+        "minimum_value_should_be_or_more": "يجب أن تكون القيمة الدنيا {{value}} أو أكثر",
+        "maximum_value_should_be_or_less": "يجب أن تكون القيمة القصوى {{value}} أو أقل",
         "password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
         "email already exists": "البريد الالكتروني موجود بالفعل",
         "file_max_size": "الملف الذي قمت باختياره تجاوز الحجم المسموح ({{size}} MB)",
@@ -38,6 +39,7 @@
         "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
         "one_level_is_required_at_least":"مستوى واحد مطلوب على الأقل",
         "please_check_section_fields_value":"يرجى التأكد من قيم حقول {{section}} ",
+        "password":  "كلمة السر",
          "expired_system":"انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام"
     }
 }

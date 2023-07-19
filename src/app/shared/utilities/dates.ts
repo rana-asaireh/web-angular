@@ -107,3 +107,7 @@ export function getMinutes(ms: number): number {
 export function getSeconds(ms: number): number {
 	return Math.floor((ms / 1000) % 60);
 }
+
+export function convertTo12HFormat(hour: number): number {
+	return hour > 12 ? hour - 12 : hour;
+}

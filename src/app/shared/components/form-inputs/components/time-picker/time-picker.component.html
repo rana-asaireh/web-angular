@@ -20,14 +20,28 @@
 	</div>
 
 	<ng-template #timePicker>
-		<ngb-timepicker
-			[formControlName]="input['key']"
-			[meridian]="input.config?.meridian"
-			[(ngModel)]="timeModel"
-			(ngModelChange)="onTimeChange($event)"
-			aria-label="Time picker"
-			[spinners]="input.config?.spinners"
-			[disabled]="input.config?.isDisabled"
-		></ngb-timepicker>
+		<div class="d-flex flex-row gap mt-n4">
+			<hyr-dynamic-input-painter
+				[inputData]="hours"
+				(textBoxChanged)="timeUpdated('hour')"
+				[formGroup]="timePickerFormGroup"
+				[disabled]="this.input.config?.isReadOnly"
+			></hyr-dynamic-input-painter>
+			<div class="colon-top-margin">:</div>
+			<hyr-dynamic-input-painter
+				[inputData]="minutes"
+				[formGroup]="timePickerFormGroup"
+				(textBoxChanged)="timeUpdated('minute')"
+				[disabled]="this.input.config?.isReadOnly"
+			></hyr-dynamic-input-painter>
+			<div class="pt-4 px-1">
+				<hyr-button
+					[label]="!isPM ? 'others.am' : 'others.pm'"
+					type="btn-outline-primary"
+					(clicked)="toggleTime()"
+					[disabled]="this.input.config?.isReadOnly"
+				></hyr-button>
+			</div>
+		</div>
 	</ng-template>
 </div>

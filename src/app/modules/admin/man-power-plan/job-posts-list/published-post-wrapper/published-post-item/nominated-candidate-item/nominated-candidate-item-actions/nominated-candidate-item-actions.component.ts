@@ -69,7 +69,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	}
 	downloadCandidateCV(): void {
 		const fileKey = this.nominatedCandidate.cv;
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)));
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey));
 	}
 
 	openApplyToJobModal(): void {

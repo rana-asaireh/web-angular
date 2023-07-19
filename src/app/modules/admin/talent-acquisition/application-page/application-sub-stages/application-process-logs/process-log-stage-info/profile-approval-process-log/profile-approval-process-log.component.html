@@ -11,8 +11,8 @@
 			"</span
 		>
 		<span *ngIf="shared.accepted === false" class="font-italic opacity-4"
-			>"{{ 'talent_acquisition.rejected' | translate }}, {{ 'talent_acquisition.reason' | translate }}:
-			{{ shared.reason }}"
+			>"{{ 'talent_acquisition.rejected' | translate }}{{ 'others.comma' | translate }}
+			{{ 'talent_acquisition.reason' | translate }}: {{ shared.reason }}"
 		</span>
 	</div>
 </div>

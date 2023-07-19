@@ -193,6 +193,7 @@ export interface JobOffer {
 	shared_with_candidate: boolean;
 	active_offer: boolean;
 	stage: string;
+	salary_to_be_offered?: number;
 }
 
 export interface Applicant {

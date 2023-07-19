@@ -12,7 +12,7 @@
 			*ngIf="applicant.current_city_of_residence?.job_post || applicant.current_country_of_residence?.job_post"
 		>
 			{{ applicant.current_city_of_residence?.job_post
-			}}<span *ngIf="applicant.current_country_of_residence?.job_post">,</span>
+			}}<span *ngIf="applicant.current_country_of_residence?.job_post">{{ 'others.comma' | translate }}</span>
 			{{ applicant.current_country_of_residence?.job_post }}
 		</span>
 		<span class="fs-14" *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.at">

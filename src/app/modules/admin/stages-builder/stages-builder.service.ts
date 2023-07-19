@@ -2,8 +2,16 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { Stage, StagesList, StageTemplate, StageTemplateList, UpdateStageRequest } from '@shared/models/stages.model';
+import {
+	Stage,
+	StageDto,
+	StagesList,
+	StageTemplate,
+	StageTemplateList,
+	UpdateStageRequest,
+} from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { isNotNullable } from '@shared/utilities/object';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -135,5 +143,34 @@ export class StagesBuilderService {
 		return this.http.delete<StageTemplate>(
 			apiPaths.admin.stagesBuilder.templates.delete.replace('{id}', id) + '?_restore=' + restore,
 		);
+	}
+
+	formatFormModelToAPIModel(formValue: any, templateId?: string): StageDto {
+		return {
+			name: formValue.name.trim(),
+			translations: {
+				EN: { name: formValue.name.trim() },
+				AR: { name: formValue.translationName.trim() },
+			},
+			skippable: !!formValue.skippable,
+			inform_candidate_to_resign: !!formValue.inform_candidate_to_resign,
+			final_stage: false,
+			joining_date_required: !!formValue.joining_date_required,
+			with_routing_doc: !!formValue.with_routing_doc,
+			candidate_signature_required: !!formValue.candidate_signature_required,
+			initial_signature: !!formValue.initial_signature,
+			final_approver_signature_required: !!formValue.final_approver_signature_required,
+			action: formValue.action || undefined,
+			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
+			order: 3,
+			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
+			allowed_joining_days: formValue.allowed_joining_days || [],
+			...(isNotNullable(templateId) && { stage_template: templateId }),
+			offer_letters: formValue.offer_letters,
+			salary_scale_approvers: !!formValue.salary_scale_approvers,
+			skip_candidate_action: !!formValue.skip_candidate_action,
+			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
+			salary_to_be_offered: !!formValue.salary_to_be_offered,
+		};
 	}
 }

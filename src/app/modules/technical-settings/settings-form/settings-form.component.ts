@@ -472,9 +472,11 @@ export class SettingsFormComponent implements OnInit {
 	companyDomain: DynamicInput = {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
 		},
 	};
 	internalDatabase: DynamicInput = {
@@ -1095,7 +1097,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
-			formValue.company_domain = websiteSettings?.company_domain || '';
+			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
@@ -1170,6 +1172,15 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
+			this.companyDomain = {
+				...this.companyDomain,
+				options: websiteSettings?.company_domain?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
 			if (formValue.job_post_country_of_residence) {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
@@ -1371,7 +1382,14 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				currency_exchange_url: this.formGroup.value.currency_exchange_url,
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
-				company_domain: this.formGroup.getRawValue().company_domain,
+				company_domain: this.formGroup
+					.getRawValue()
+					.company_domain?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,

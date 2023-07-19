@@ -59,7 +59,8 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.disabled) {
 			if (this.disabled) {
-				this.formGroup.disable();
+				this.formGroup.get('requisition_type')?.disable();
+				this.formGroup.get('number_of_applicants')?.disable();
 			}
 		}
 

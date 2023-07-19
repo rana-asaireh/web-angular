@@ -61,7 +61,9 @@
 						}}</span>
 						<span *ngIf="profile.current_city_of_residence?.job_seeker" class="text-color mt-1"
 							>{{ profile.current_city_of_residence?.job_seeker
-							}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
+							}}{{
+								profile?.current_country_of_residence?.job_seeker ? ('others.comma' | translate) : ''
+							}}
 							{{ profile?.current_country_of_residence?.job_seeker }}
 						</span>
 					</div>

@@ -87,7 +87,7 @@
 </div>
 
 <ng-template #checkboxLabel let-checkBox>
-	<span class="fs-14">
+	<span class="d-flex fs-14">
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{
 				(checkBox.label
@@ -96,7 +96,7 @@
 				) | translate
 			}}
 		</span>
-		<span *ngIf="!input?.config?.translationsPrefix">
+		<span *ngIf="!input?.config?.translationsPrefix" class="word-break-all" style="max-width: 81%">
 			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 		</span>
 		<span class="text-primary" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">

@@ -29,6 +29,7 @@ export class SharedActionDataComponent implements OnInit {
 		INTERVIEW_ACTION: string;
 		CANDIDATE_OFFER_ACTION: string;
 	};
+	@Input() currentStageName!: string;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;
@@ -61,7 +62,9 @@ export class SharedActionDataComponent implements OnInit {
 				title: this.translateService.instant('talent_acquisition.profile_approval'),
 			},
 			[this.pageActions.APPROVER_OFFER_ACTION]: {
-				title: this.translateService.instant('talent_acquisition.offer_approval'),
+				title: this.translateService.instant('talent_acquisition.offer_approval_stage', {
+					stageName: this.currentStageName,
+				}),
 			},
 			[this.pageActions.INTERVIEW_ACTION]: {
 				title: this.translateService.instant('talent_acquisition.interview_invitation'),

@@ -34,11 +34,11 @@
 				</h4>
 				<div
 					class="text-left text-truncate"
-					ngbTooltip="{{ jobPost.extra_details?.job_city | joinArray }}, {{
+					ngbTooltip="{{ jobPost.extra_details?.job_city | joinArray }}{{ 'others.comma' | translate }} {{
 						jobPost.extra_details?.job_country?.job_post
 					}}"
 				>
-					{{ jobPost.extra_details?.job_city | joinArray }},
+					{{ jobPost.extra_details?.job_city | joinArray }}{{ 'others.comma' | translate }}
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
 				<div class="text-left">{{ jobPost?.publishing_date | localizedDate: 'd MMM, y' }}</div>

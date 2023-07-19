@@ -1510,6 +1510,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.isFullDetails && this.formInitialValue && this.formInitialValue?.jobExpiryDate) {
 				this.form?.disable();
 				this.canEditOnPublishChanged.emit(false);
+				this.form.get('jobStartDate')?.enable();
+				this.form.get('jobExpiryDate')?.enable();
+				this.form.get('joiningDate')?.enable();
+				this.form.get('immediately')?.enable();
 			} else {
 				// Basic will be disabled if  full details is not filled
 				this.form?.get('job_code')?.disable();
@@ -2232,47 +2236,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 			if (hiringManagerSchema) {
 				this.filteredHiringManagers[level._id] = '';
-				if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
-					this.filteredHiringManagers[level._id] = 'ORG';
-					hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
-				} else {
-					hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
-
-					if (
-						!hiringManagerSchema.options?.length &&
-						(this.currentUserService.isSuperAdmin() ||
-							!this.currentUserService.getUserData().user.admin_org_structures?.length)
-					) {
-						// If no HMs are assigned to this unit
-						const parentUnit = (level.units as Array<Unit>).find(unit => {
-							return unit._id === selectedUnit.parent;
-						});
-
-						if (parentUnit?.hiring_managers?.length) {
-							hiringManagerSchema.options = this.convertAdminsToOptions(parentUnit.hiring_managers || []);
-						} else {
-							if (this.hiringManagersList?.docs?.length) {
-								this.filteredHiringManagers[level._id] = 'ORG';
-								hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList.docs);
-							} else {
-								this.filteredHiringManagers[level._id] = 'ALL';
-								this.usersService
-									.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-										{ name: 'status', value: 'active' },
-									])
-									.subscribe((allHiringManagers: AdminsList) => {
-										hiringManagerSchema.options = this.convertAdminsToOptions(
-											allHiringManagers.docs,
-										);
-										if (!firstCall) {
-											this.assignDefaultHiringManagers(level);
-										}
-									});
-							}
-						}
-					}
-				}
-
+				this.filteredHiringManagers[level._id] = 'ORG';
+				hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
 				if (!firstCall) {
 					this.assignDefaultHiringManagers(level);
 				}

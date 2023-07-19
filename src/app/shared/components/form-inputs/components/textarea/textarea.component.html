@@ -17,6 +17,9 @@
 		[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 		[class.no-resize]="input.config?.disableResize || input.config?.isDisabled"
 		(ngModelChange)="onChange()"
+		(input)="autoResizing($event)"
+		[class.no-resize]="input.config?.autoResize"
+		(paste)="onPaste($event)"
 	>
 	</textarea>
 </div>

@@ -986,6 +986,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											apiPaths.admin.dropdownValues[registrationFormField.dropdown_values_key],
 											affectingFieldTargetValue as string,
 											DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+											!!registrationFormField.config?.withDeleted,
 										)
 										.subscribe(data => {
 											if (registrationFormField) {

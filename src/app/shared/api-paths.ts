@@ -48,6 +48,7 @@ export const apiPaths = {
 			myProfile: `${environment.apiPath}/users/profile`,
 			updateMicrosoftAuth: `${environment.apiPath}/users/microsoft-auth/{action}`,
 			getSchedule: `${environment.apiPath}/users/schedule`,
+			getCalendarView: `${environment.apiPath}/users/calendar`,
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,

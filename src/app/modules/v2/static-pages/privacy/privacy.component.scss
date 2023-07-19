@@ -1,0 +1,18 @@
+* {
+	background-color: rgb(255, 255, 255) !important;
+}
+.banner {
+	background-color: var(--primary) !important;
+	font-size: 34px;
+	color: white;
+	font-weight: 600;
+	text-align: center;
+}
+
+.wrapper {
+	max-width: 1370px;
+	margin: 0 auto;
+	line-height: 1.4;
+	text-align: justify;
+	color: rgba(0, 0, 0, 0.87);
+}

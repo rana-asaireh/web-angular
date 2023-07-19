@@ -61,8 +61,8 @@ export class RolesListComponent implements OnInit {
 		this.rolesService
 			.get({
 				page: this.paginationService.pagination.page,
-				status: this.searchQuery.status,
-				name: this.searchQuery.name,
+				status: this.searchQuery.status || FilterStatusOptions.ACTIVE,
+				name: this.searchQuery.name || '',
 			})
 			.subscribe(
 				roles => {
@@ -77,6 +77,7 @@ export class RolesListComponent implements OnInit {
 								role.name,
 						};
 					});
+					this.roles.totalDocs = roles?.totalDocs;
 					this.paginationService.setPagination(roles.page, roles.totalDocs, roles.limit);
 					this.isLoading = false;
 				},

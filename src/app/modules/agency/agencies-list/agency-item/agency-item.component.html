@@ -20,7 +20,10 @@
 		<div class="d-flex flex-column mx-3">
 			<h6 class="font-weight-bold fs-15">{{ agency.name }}</h6>
 			<span class="fs-14">
-				{{ agency.city?.job_post }}<span *ngIf="agency.city?.job_post && agency.country?.job_post">,</span>
+				{{ agency.city?.job_post
+				}}<span *ngIf="agency.city?.job_post && agency.country?.job_post">{{
+					'others.comma' | translate
+				}}</span>
 				{{ agency.country?.job_post }}</span
 			>
 			<span class="fs-14">{{ agency.email }}</span>

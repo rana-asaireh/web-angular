@@ -1,6 +1,7 @@
 {
     "job_seeker": {
         "requisition_status":"حالة الطلب",
+        "expired" : "منتهي",
         "offer_signed_on_site" : "تم الموافقة على العرض الوظيفي في مقر الشركة",
         "reason_is_required": "السبب مطلوب",
         "change": "تغيير",
@@ -192,6 +193,7 @@
         "health_certificates": "الشهادات الصحية",
         "preview": "معاينة",
         "preview_offer": "مراجعة عرض العمل",
+        "preview_offer_stage": "مراجعة {{stageName}}",
         "preview_routing_doc": "مراجعة مستند التوجيه",
         "offer_letter": "رسالة عرض الوظيفة",
         "accept_offer": "قبول عرض الوظيفة",

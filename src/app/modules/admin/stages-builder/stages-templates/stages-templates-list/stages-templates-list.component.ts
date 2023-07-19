@@ -159,8 +159,4 @@ export class StagesTemplatesListComponent implements OnInit {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
 	}
-
-	searchSubmitted($event: { query: string; filter: string }): void {
-		this.filter = $event;
-	}
 }

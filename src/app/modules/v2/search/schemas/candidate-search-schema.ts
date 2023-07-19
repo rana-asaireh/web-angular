@@ -564,6 +564,28 @@ export const candidateSearchSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
+		key: 'registration_date',
+		label: 'Registration Date',
+		filter_inputs: [
+			{
+				config: { hideTopLabel: true },
+				key: 'registration_date_from',
+				label: 'registration_date_from',
+				placeholder: 'fields_list.registration_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'registration_date_to',
+				label: 'registration_date_to',
+				placeholder: 'fields_list.registration_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+		] as DynamicInput[],
+	},
+	{
 		key: 'performance_measurement',
 		label: 'Performance Measurement',
 		filter_inputs: [
