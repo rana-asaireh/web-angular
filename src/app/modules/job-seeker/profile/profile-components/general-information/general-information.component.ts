@@ -15,6 +15,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
 import { viewFile } from '@shared/utilities/download-file';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -65,6 +66,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
+	USER_TYPES = USER_TYPES;
 
 	ngOnChanges(): void {
 		this.getCurrentWork();

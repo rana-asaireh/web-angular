@@ -734,7 +734,8 @@
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
-        "Officer" : "Officer"
+        "Officer" : "Officer",
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
 
     },
     "evaluation_form": {
@@ -1680,5 +1681,10 @@
     "delete": "Delete",
     "convert_candidate": "Convert Candidate To Application",
     "accept_candidate" : "Accept",
-    "reject_candidate": "Reject"
+    "reject_candidate": "Reject",
+    "mark_all_as_read":"Mark All as Read",
+    "notifications":"Notifications",
+    "copied":"Copied",
+    "unable_to_copy_link":"Unable to copy link",
+    "unable_to_copy":"Unable to copy"
 }}

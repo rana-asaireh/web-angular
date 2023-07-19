@@ -112,6 +112,7 @@ export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',
 	SSO: 'sso',
+	UAE_PASS: 'uaepass',
 };
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const EXPORTABLE_FIELD_TYPE = {

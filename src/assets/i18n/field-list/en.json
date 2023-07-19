@@ -17,6 +17,7 @@
         "profile_pic": "Profile Picture",
         "elevator_pitch": "Elevator Pitch",
         "other_search": "Others",
+        "universities":"Universities",
         "shared_jobs": "Shared Jobs",
         "shared_applications": "Shared Applications",
         "employees": "Employees",
@@ -252,6 +253,7 @@
         "registration_date_from": "Registration Date From",
         "sign_up_date": "Sign Up Date",
         "basic information": "Basic Information",
-        "Enter Your Employment Number": "Enter Your Employment Number "
+        "Enter Your Employment Number": "Enter Your Employment Number ",
+        "blacklisted":"Blacklisted"
     }
 }

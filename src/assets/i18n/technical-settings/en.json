@@ -100,7 +100,14 @@
             "app_id": "App id",
             "issuer": "Issuer",
             "login_url": "Login URL",
-            "logout_url": "Logout URL"
+            "logout_url": "Logout URL",
+            "url": "URL",
+            "password": "Password",
+            "username": "Username",
+            "uaepass": "UAE PASS",
+            "linkedin": "LinkedIn",
+            "facebook" :"Facebook",
+            "sso": "Single sign-on"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
