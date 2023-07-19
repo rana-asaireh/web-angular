@@ -108,6 +108,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		},
 	};
 	isLoading = false;
+	haveApprovers = false;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -158,10 +159,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
-	}
-
-	isShowApprovers(): boolean {
-		return !!(this.itemValue && this.currentUserObject?.type !== USER_TYPES.JOB_SEEKER);
 	}
 
 	loadWaitingMessage(): void {
@@ -215,6 +212,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}, 1000);
 			}
 			this.loadWaitingMessage();
+		}
+		if (changes.item.currentValue) {
+			this.haveApprovers = this.item?.can_confirm?.some(approvers => {
+				return !!approvers?.approvers?.length;
+			});
 		}
 	}
 
