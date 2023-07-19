@@ -68,7 +68,13 @@ export class ShareOfferModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.loadUsers();
-		this.approversListClone = JSON.parse(JSON.stringify(this.approversList));
+		this.approversListClone = JSON.parse(
+			JSON.stringify(
+				this.approversList.map(approvers => {
+					return approvers?.approver;
+				}),
+			),
+		);
 		this.formGroup.addControl(
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
