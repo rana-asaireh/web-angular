@@ -25,7 +25,7 @@ export class TimePickerComponent implements OnInit {
 		key: TIME_PICKER_KEYS.HOUR_IN_12H,
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: '',
-		placeholder: 'talent_acquisition.HH',
+		placeholder: 'talent_acquisition.hh',
 		validations: {
 			min: 1,
 			max: 12,
@@ -38,7 +38,7 @@ export class TimePickerComponent implements OnInit {
 		key: TIME_PICKER_KEYS.MINUTE,
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: '',
-		placeholder: 'talent_acquisition.MM',
+		placeholder: 'talent_acquisition.mm',
 		validations: {
 			min: 0,
 			max: 59,

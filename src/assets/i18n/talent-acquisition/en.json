@@ -650,6 +650,8 @@
          "remove_from_blacklist":"remove from blacklist",
          "moved_to_blacklist_successfully":"moved to blacklist successfully",
          "removed_from_blacklist_successfully":"removed from blacklist successfully",
-         "blacklisted":"Blacklisted"
+         "blacklisted":"Blacklisted",
+         "hh":"HH",
+         "mm":"MM"
     }
 }
