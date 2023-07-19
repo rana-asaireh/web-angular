@@ -7,6 +7,7 @@
 			classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
 			(clicked)="item.type !== 'custom' ? showModal(item) : item.action?.()"
 			[ngbTooltip]="item.title | translate"
+			container="body"
 		></hyr-button>
 	</div>
 	<!--Profile video modal-->
