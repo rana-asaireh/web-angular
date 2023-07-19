@@ -68,6 +68,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
+	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;

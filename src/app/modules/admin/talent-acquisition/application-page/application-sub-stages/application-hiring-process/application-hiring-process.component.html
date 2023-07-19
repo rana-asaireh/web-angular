@@ -12,6 +12,7 @@
 		[selectedDates]="selectedDates"
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
+		[isLoading]="isLoading"
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 	></hyr-interview-action-form>

@@ -36,6 +36,7 @@
 						"
 						label="talent_acquisition.reschedule_request"
 						classes="btn-sm btn-outline-primary mt-2"
+						[disabled]="isLoading"
 						(clicked)="openRescheduleRequestModal()"
 					></hyr-button>
 				</div>
