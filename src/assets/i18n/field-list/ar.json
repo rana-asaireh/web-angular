@@ -254,6 +254,9 @@
         "sign_up_date": "تاريخ التسجيل",
         "basic information": "المعلومات الأساسية",
         "Enter Your Employment Number": "أدخل رقمك الوظيفي",
-         "blacklisted":"مدرج في قائمة الحجب"
+         "blacklisted":"مدرج في قائمة الحجب",
+        "active_offers":"العروض الفعالة",
+        "rejection_date_to":"تاريخ الرفض إلى",
+        "rejection_date_from":"تاريخ الرفض من"
     }
 }

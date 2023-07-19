@@ -58,7 +58,7 @@ export class AdvancedSearchComponent implements OnInit {
 	});
 	country: InputBase<string> = new Dropdown({
 		key: 'country',
-		label: 'dashboard.country',
+		label: 'dashboard.country_v2',
 		config: {
 			isSearchable: true,
 		},
