@@ -651,7 +651,7 @@
          "moved_to_blacklist_successfully":"moved to blacklist successfully",
          "removed_from_blacklist_successfully":"removed from blacklist successfully",
          "blacklisted":"Blacklisted",
-         "HH":"HH",
-         "MM":"MM"
+         "hh":"HH",
+         "mm":"MM"
     }
 }

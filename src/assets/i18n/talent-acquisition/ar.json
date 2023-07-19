@@ -634,7 +634,7 @@
          "moved_to_blacklist_successfully":"نمت عملية النقل إلى قائمة الحجب",
          "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",
          "blacklisted":"مدرج في قائمة الحجب",
-         "HH":"س س",
-         "MM":"د د"
+         "hh":"س س",
+         "mm":"د د"
     }
 }
