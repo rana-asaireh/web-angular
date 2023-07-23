@@ -142,7 +142,8 @@ export class UsersListComponent implements OnInit {
 					options: roles.docs?.map((role: Role) => {
 						return {
 							_id: role._id,
-							option: role.fixed ? role.translations?.[userLanguage]?.name : role.name,
+							option:
+								role?.fixed && role?.translations ? role.translations?.[userLanguage]?.name : role.name,
 						};
 					}),
 				};
@@ -274,9 +275,10 @@ export class UsersListComponent implements OnInit {
 					return {
 						id: index,
 						key: role?._id,
-						value: role.fixed
-							? role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name
-							: role?.name,
+						value:
+							role?.fixed && role?.translations
+								? role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name
+								: role?.name,
 					};
 				});
 			});
