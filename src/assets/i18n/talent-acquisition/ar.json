@@ -626,6 +626,7 @@
         "show_approvers":"عرض المعتمدين",
         "view_schedule": "عرض الجدول",
         "today": "اليوم",
-        "schedule": "جدول المواعيد"
+        "schedule": "جدول المواعيد",
+        "reason?": "السبب؟"
     }
 }

@@ -74,10 +74,12 @@ export class MultiEmployerCompanyComponent implements OnInit {
 
 				const activatedBuckets = data?.aggregations?.activated?.buckets;
 				this.numOfActiveCompanies =
-					activatedBuckets.find((bucket: AggregationBucket) => bucket.key.toString() === '1').doc_count || 0;
+					activatedBuckets?.find((bucket: AggregationBucket) => bucket.key.toString() === '1')?.doc_count ||
+					0;
 
 				this.numOfInactiveCompanies =
-					activatedBuckets.find((bucket: AggregationBucket) => bucket.key.toString() === '0').doc_count || 0;
+					activatedBuckets?.find((bucket: AggregationBucket) => bucket.key.toString() === '0')?.doc_count ||
+					0;
 
 				this.isLoading = false;
 			});
