@@ -15,7 +15,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -42,7 +42,9 @@ import {
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
+	RESCHEDULE_INTERVIEW_STATUS,
 } from '@shared/constants/stages';
+import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -66,7 +68,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
+	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
+	@Output() rescheduleInterviewRequested = new EventEmitter();
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
@@ -144,7 +149,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
-	suggestedDates?: { dates: Date[]; by: string; timezone: string; stage: string; _id: string };
+	suggestedDates?: SuggestedDate;
+	candidateSuggestedDates?: SuggestedDate;
 
 	approvers: DynamicInput = {
 		key: 'approvers',
@@ -243,6 +249,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			const currentStageId = this.editableMode
 				? this.application.current_stage.stage?._id
 				: this.stageToView?._id;
+			if (currentStageId) {
+				this.loadCandidateSuggestedDatesCurrentStage(currentStageId);
+			}
 			/* This function itrates in reverse to look for nearest profile share stage without any interview between them,
 			 in order to use the profile share suggested dates */
 			let foundCurrentStage = false;
@@ -262,6 +271,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				}
 			}
 		}
+	}
+
+	// to load dates he requested from reschecule interview requests
+	loadCandidateSuggestedDatesCurrentStage(currentStageId: string): void {
+		this.candidateSuggestedDates = this.application.interview_suggested_dates.find(dates => {
+			return dates.stage === currentStageId;
+		});
 	}
 
 	resetInterviewForm(): void {
@@ -952,10 +968,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = this.interviewersForActiveInterview;
 		modal.componentInstance.application = this.application;
+	}
 
-		modal.result.then(
-			() => {},
-			() => {},
-		);
+	openRescheduleRequestModal(): void {
+		const modal = this.modalService.open(RescheduleInterviewRequestModalComponent, {
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modal.componentInstance.application = this.application;
+		modal.componentInstance.suggestedDates = this.activeInterview?.reschedule_suggestions;
+		modal.result.then((result: { accept: boolean; reason?: string }) => {
+			this.rescheduleInterviewRequested.emit(result);
+		});
 	}
 }

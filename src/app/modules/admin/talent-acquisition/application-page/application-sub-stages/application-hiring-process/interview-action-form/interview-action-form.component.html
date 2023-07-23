@@ -28,6 +28,17 @@
 						(clicked)="openInterviewHistoryModal()"
 						classes="btn-sm btn-outline-primary mt-2"
 					></hyr-button>
+					<hyr-button
+						*ngIf="
+							websiteSettings?.job_seeker_can_reschedule_interview &&
+							activeInterview?.reschedule_suggestions &&
+							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
+						"
+						label="talent_acquisition.reschedule_request"
+						classes="btn-sm btn-outline-primary mt-2"
+						[disabled]="isLoading"
+						(clicked)="openRescheduleRequestModal()"
+					></hyr-button>
 				</div>
 			</div>
 			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
@@ -294,14 +305,21 @@
 					</div>
 				</div>
 				<div *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
-					<h3 class="my-3 fs-20 text-headings">Suggested Date ({{ suggestedDates?.timezone }})</h3>
-					<div class="d-flex w-100 flex-wrap">
-						<div *ngFor="let date of suggestedDates?.dates">
-							<label class="px-3 py-2 bg-info rounded text-white mr-1">
-								{{ date | localizedDate: 'd/MM/y  h:mm a':'GMT+' }}</label
-							>
-						</div>
-					</div>
+					<hyr-interview-suggested-dates
+						[suggestedDates]="suggestedDates"
+						headerClass="fs-20"
+					></hyr-interview-suggested-dates>
+				</div>
+				<div
+					*ngIf="
+						websiteSettings?.job_seeker_can_reschedule_interview && candidateSuggestedDates?.dates?.length
+					"
+				>
+					<hyr-interview-suggested-dates
+						[suggestedDates]="candidateSuggestedDates"
+						title="talent_acquisition.candidate_suggested_date"
+						headerClass="fs-20"
+					></hyr-interview-suggested-dates>
 				</div>
 				<div *ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.FIXED" class="row">
 					<hyr-form-input [input]="date" [form]="interviewForm" class="mt-3 col-md-12"></hyr-form-input>
