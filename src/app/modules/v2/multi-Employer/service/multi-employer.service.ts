@@ -3,7 +3,6 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { JobPostDataElastic } from '@shared/models/dashboard-data.model';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 
 @Injectable({
@@ -60,19 +59,6 @@ export class MultiEmployerService {
 					return data;
 				}),
 			);
-	}
-
-	/**
-	 *get Job Post Data
-	 * @return Observable
-	 */
-
-	getJobPostData(query: {} = {}): Observable<JobPostDataElastic> {
-		return this.http.get<JobPostDataElastic>(`${apiPaths.dashboard.getJobPostData}?${query}`).pipe(
-			map(data => {
-				return data;
-			}),
-		);
 	}
 
 	/**

@@ -33,7 +33,7 @@
 		</div>
 		<hyr-no-results-found
 			wraperClasses="h-100"
-			[noResultsFound]="!jobPostList?.docs?.length"
+			[noResultsFound]="!isLoading && !jobPostList?.docs?.length"
 		></hyr-no-results-found>
 	</div>
 </div>
