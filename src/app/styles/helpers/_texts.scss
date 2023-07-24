@@ -1,4 +1,4 @@
-@import '../variables.scss';
+@import 'variables.scss';
 .heading-color {
 	color: var(--heading) !important;
 }
@@ -51,4 +51,16 @@
 
 .text-color {
 	color: var(--body-color) !important;
+}
+
+@each $name, $value in $break-points {
+	@media (min-width: $value) {
+		.text-#{$name}-truncate {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			white-space-collapse: collapse;
+			text-wrap: nowrap;
+		}
+	}
 }

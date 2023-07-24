@@ -1,16 +1,17 @@
-.list-card {
-	height: 70px;
-}
+@import 'variables.scss';
 .content-max-width {
 	width: calc(100% - 110px);
 }
-.label-max-width {
-	max-width: calc(100% - 30px);
-}
+
 .image-container {
 	height: 45px;
 	img {
 		height: 100%;
 		width: 45px;
+	}
+}
+@media (min-width: $lg) {
+	.label-width {
+		width: 500px;
 	}
 }
