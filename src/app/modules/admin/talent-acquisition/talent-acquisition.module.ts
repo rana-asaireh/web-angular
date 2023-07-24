@@ -1,4 +1,3 @@
-import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
@@ -130,7 +129,6 @@ const declarations = [
 	OffersListHistoryComponent,
 	ShareOfferModalComponent,
 	EvaluationResultsComponent,
-	CandidateProfileComponent,
 	ChecklistItemComponent,
 	ChecklistCategoryComponent,
 	ChecklistModalComponent,

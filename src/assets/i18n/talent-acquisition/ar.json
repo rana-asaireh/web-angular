@@ -203,6 +203,7 @@
         "job_id": "معرّف الوظيفة",
         "hiring_manager": "مدير التوظيف",
         "recruiter": "مسؤول التوظيف",
+        "recruiters": "مسؤولين التوظيف",
         "feeds": "يزوّد",
         "add_new_notes": "أضف ملاحظات جديدة",
         "press_enter_to_post": "للنشر إضغط على إدخال",
@@ -664,6 +665,15 @@
         "show_approvers":"عرض المعتمدين",
         "view_schedule": "عرض الجدول",
         "today": "اليوم",
-        "schedule": "جدول المواعيد"
+        "schedule": "جدول المواعيد",
+         "sure_to_move_this_candidate_to_blacklist": "هل أنت متأكد أنك تريد من نقل هذا المرشح إلى قائمة الحجب",
+         "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
+         "move_to_blacklist":"نقل إلى قائمة الحجب",
+         "remove_from_blacklist":"إزالة من قائمة الحجب",
+         "moved_to_blacklist_successfully":"نمت عملية النقل إلى قائمة الحجب",
+         "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",
+         "blacklisted":"مدرج في قائمة الحجب",
+         "hh":"س س",
+         "mm":"د د"
     }
 }

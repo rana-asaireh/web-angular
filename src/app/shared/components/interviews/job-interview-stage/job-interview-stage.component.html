@@ -26,7 +26,7 @@
 				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
 					<div class="mb-1">
 						{{ 'talent_acquisition.interview_link' | translate }}:
-						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+						<a [href]="getClickableLink(interview.details.online_meetings[0].link)" target="_blank">
 							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>

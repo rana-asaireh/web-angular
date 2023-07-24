@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
+import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -166,6 +166,29 @@ export class TalentAcquisitionService {
 			.put(`${apiPaths.admin.talentAcquisition.rateCandidate.replace('{id}', jobSeekerId)}`, ratingData)
 			.pipe(
 				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * blacklist Candidate Action candidate
+	 * @return Observable
+	 */
+
+	blacklistCandidateAction({
+		jobSeekerId,
+		isBlacklist,
+	}: {
+		jobSeekerId: string;
+		isBlacklist: boolean;
+	}): Observable<JobSeeker> {
+		return this.http
+			.put<JobSeeker>(`${apiPaths.jobSeeker.blacklist.replace('{id}', jobSeekerId)}`, {
+				blacklisted: isBlacklist,
+			})
+			.pipe(
+				map((data: JobSeeker) => {
 					return data;
 				}),
 			);

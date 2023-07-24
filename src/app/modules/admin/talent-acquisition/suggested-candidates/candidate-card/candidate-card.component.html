@@ -10,6 +10,7 @@
 				(removedFromFolder)="removedFromFolder.emit()"
 				(movedToInternalDatabase)="movedToInternalDatabase.emit()"
 				size="btn-md"
+				(searchSubmitted)="searchSubmitted.emit()"
 			></hyr-applicant-actions-list>
 		</div>
 	</ng-template>
@@ -46,6 +47,9 @@
 					<div class="text-capitalize my-1 fs-15 font-weight-bold">
 						<span class="text-dark"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
 						<span class="text-dark">{{ profile.job_seeker_sequential_id }}</span>
+					</div>
+					<div *ngIf="profile.blacklisted">
+						<span class="text-danger">{{ 'talent_acquisition.blacklisted' | translate }} </span>
 					</div>
 					<div
 						class="my-3 d-flex flex-column text-capitalize"

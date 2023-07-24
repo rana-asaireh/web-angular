@@ -676,22 +676,20 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		const twoWayUpload = formValue[this.twoWayUpload.key];
 
 		if (twoWayUpload) {
-			// INCHARGE -> 1- (Officer Or Rec) AND (Agency OR Candidate)
-			const recAndOfficerCondition =
-				!formValue[this.uploadFromOfficer.key] || !formValue[this.uploadFromRecruiter.key];
+			// INCHARGE -> 1- (Officer Or Rec) AND (Agency OR Candidate OR Hiring Manager)
 			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.uploadFromOfficer.key]);
 			this.enableDisableControl(this.uploadFromOfficer.key, !formValue[this.uploadFromRecruiter.key]);
 			this.enableDisableControl(
-				this.uploadFromAgency.key,
-				!formValue.levels[0]?.[this.agencyCanConfirm.key] &&
-					!formValue[this.uploadFromCandidate.key] &&
-					recAndOfficerCondition,
+				this.uploadFromCandidate.key,
+				!formValue[this.uploadFromAgency.key] && !formValue[this.uploadFromHiringManager.key],
 			);
 			this.enableDisableControl(
-				this.uploadFromCandidate.key,
-				!formValue.levels[0]?.[this.candidateCanConfirm.key] &&
-					!formValue[this.uploadFromAgency.key] &&
-					recAndOfficerCondition,
+				this.uploadFromAgency.key,
+				!formValue[this.uploadFromCandidate.key] && !formValue[this.uploadFromHiringManager.key],
+			);
+			this.enableDisableControl(
+				this.uploadFromHiringManager.key,
+				!formValue[this.uploadFromAgency.key] && !formValue[this.uploadFromCandidate.key],
 			);
 
 			this.enableDisableCanApprovers({
@@ -700,6 +698,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			});
 			this.enableDisableControl(this.agencyCanConfirm.key, false);
 			this.enableDisableControl(this.candidateCanConfirm.key, false);
+			this.enableDisableControl(this.hiringManagerCanConfirm.key, false);
 			this.enableDisableCanApprovers({
 				key: this.officerApprovers.key,
 				dependingOnKey: this.recruiterCanConfirm.key,

@@ -187,6 +187,18 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
+				key: 'university',
+				label: 'universities',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
 				options: [],
@@ -353,6 +365,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				validations: { isFloat: true },
 			},
 			{
 				config: {
@@ -377,6 +390,11 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						_id: 'driving_license',
 						label: 'fields_list.driving_license',
 						option: 'driving_license',
+					},
+					{
+						_id: '4',
+						label: 'fields_list.blacklisted',
+						option: 'blacklisted',
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,

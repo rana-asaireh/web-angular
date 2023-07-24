@@ -22,8 +22,10 @@ export class OffcanvasWrapperComponent implements OnChanges {
 	@Input() isCanvasOpen!: boolean;
 	@Input() size: canvasSize = 'canvas-sm';
 	@Input() isFooterShown = false;
+	@Input() canShowMarkAllAsRead = false;
 	@Output() offcanvasClicked = new EventEmitter<any>();
 	@Output() offcanvasScrolled = new EventEmitter<any>();
+	@Output() markAllAsReadClicked = new EventEmitter<any>();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	@ContentChild('footerTemplate') footerTemplateRef!: TemplateRef<any>;
 
@@ -35,10 +37,8 @@ export class OffcanvasWrapperComponent implements OnChanges {
 		}
 	}
 
-	clicked($event: MouseEvent): void {
-		if (($event.target as HTMLElement)?.classList.contains('offcanvas-container')) {
-			this.offcanvasClicked.emit();
-		}
+	clicked(): void {
+		this.offcanvasClicked.emit();
 	}
 
 	onCanvasScroll($event: { target: EventTarget | null }): void {
@@ -48,5 +48,8 @@ export class OffcanvasWrapperComponent implements OnChanges {
 				this.offcanvasScrolled.emit();
 			}
 		}
+	}
+	clickedOutside(): void {
+		this.offcanvasClicked.emit();
 	}
 }

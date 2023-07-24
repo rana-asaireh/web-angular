@@ -19,7 +19,9 @@
 					(click)="changeTab('website_social_media')"
 					*ngIf="canListThemeSettings"
 				>
-					<a ngbNavLink>{{ 'settings.theme.website_social_media' | translate }}</a>
+					<a ngbNavLink class="text-transform-none">{{
+						'settings.theme.website_social_media' | translate
+					}}</a>
 					<ng-template ngbNavContent>
 						<hyr-website-social-media-form
 							(formSubmitted)="updateWebsiteSettings($event)"

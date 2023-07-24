@@ -36,6 +36,7 @@ export const apiPaths = {
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
+		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 	},
 	admin: {
 		users: {
@@ -690,6 +691,7 @@ export const apiPaths = {
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
 		summary: `${environment.apiPath}/job-seeker/summary`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
+		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -768,6 +770,7 @@ export const apiPaths = {
 		DelayedVacancies: `${environment.apiPath}/dashboard/delayed-vacancies`,
 		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
 		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
+		getRjectedOffers: `${environment.apiPath}/dashboard/rejected-offers`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
@@ -797,6 +800,7 @@ export const apiPaths = {
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,
 		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
+		markAllAsSeen: `${environment.apiPath}/notifications/seen`,
 	},
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,

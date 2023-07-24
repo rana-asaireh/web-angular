@@ -17,6 +17,7 @@
         "profile_pic": "الصورة الشخصية",
         "elevator_pitch": "الخطوة التالية",
         "other_search": "أخرى",
+        "universities":"جامعات",
         "shared_jobs": "الوظائف المشاركة",
         "shared_applications": "الطلبات المشاركة",
         "employees": "الموظفين",
@@ -280,6 +281,10 @@
         "performance_result":"نتيجة الأداء",
         "education":"مجال الدراسة",
         "fields_of_study":"أعلى مستوى تعليمي",
-        "enter":"أدخل"
+        "enter":"أدخل",
+         "blacklisted":"مدرج في قائمة الحجب",
+        "active_offers":"العروض الفعالة",
+        "rejection_date_to":"تاريخ الرفض إلى",
+        "rejection_date_from":"تاريخ الرفض من"
 }
 }

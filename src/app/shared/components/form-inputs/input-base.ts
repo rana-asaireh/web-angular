@@ -33,7 +33,7 @@ export interface FormInputConfig<T> {
 	isSwitch?: boolean;
 	dateType?: dateType;
 	filterStyle?: boolean;
-	custom_error_msg?: string;
+	custom_error_msg?: string[];
 	custom_error_variable?: number | string;
 	isFilterField?: boolean;
 	isCropEnabled?: boolean;

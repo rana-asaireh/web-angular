@@ -22,8 +22,8 @@
 		></hyr-application-details>
 	</div>
 	<div class="row px-2">
-		<div class="col-lg-3 col-md-6 p-2">
-			<div class="p-4 bg-white primary-radius light-shadow h-100">
+		<div class="col-lg-4 col-md-6 p-2 d-flex flex-column justify-content-between">
+			<div class="p-3 bg-white primary-radius light-shadow">
 				<hyr-skeleton-loader *ngIf="analytics.total_number_of_views === undefined"></hyr-skeleton-loader>
 				<hyr-simple-info-card
 					*ngIf="analytics.total_number_of_views !== undefined"
@@ -31,22 +31,8 @@
 					[value]="analytics.total_number_of_views"
 				></hyr-simple-info-card>
 			</div>
-		</div>
-		<div class="col-lg-3 col-md-6 p-2">
-			<div class="p-4 bg-white primary-radius light-shadow h-100">
-				<hyr-skeleton-loader *ngIf="analytics.total_job_applications === undefined"></hyr-skeleton-loader>
-
-				<hyr-simple-info-card
-					*ngIf="analytics.total_job_applications !== undefined"
-					label="dashboard.total_to_of_job_applications"
-					[value]="analytics.total_job_applications"
-				></hyr-simple-info-card>
-			</div>
-		</div>
-		<div class="col-lg-3 col-md-6 p-2">
-			<div class="p-4 bg-white primary-radius light-shadow h-100">
+			<div class="p-3 bg-white primary-radius light-shadow">
 				<hyr-skeleton-loader *ngIf="analytics.average_application_ratio === undefined"></hyr-skeleton-loader>
-
 				<hyr-simple-info-card
 					*ngIf="analytics.average_application_ratio !== undefined"
 					label="dashboard.average_application_ratio"
@@ -54,7 +40,26 @@
 				></hyr-simple-info-card>
 			</div>
 		</div>
-		<div class="col-lg-3 col-md-6 p-2">
+		<div class="col-lg-4 col-md-6 p-2 d-flex flex-column justify-content-between">
+			<div class="p-3 bg-white primary-radius light-shadow">
+				<hyr-skeleton-loader *ngIf="analytics.total_job_applications === undefined"></hyr-skeleton-loader>
+				<hyr-simple-info-card
+					*ngIf="analytics.total_job_applications !== undefined"
+					label="dashboard.total_to_of_job_applications"
+					[value]="analytics.total_job_applications"
+				></hyr-simple-info-card>
+			</div>
+			<div class="p-3 bg-white primary-radius light-shadow cursor-pointer" (click)="openRjectedOffersModal()">
+				<hyr-skeleton-loader *ngIf="analytics.total_number_of_rejected_offers === undefined">
+				</hyr-skeleton-loader>
+				<hyr-simple-info-card
+					*ngIf="analytics.total_number_of_rejected_offers !== undefined"
+					label="dashboard.rejected_offers"
+					[value]="analytics.total_number_of_rejected_offers"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+		<div class="col-lg-4 col-md-6 p-2">
 			<div
 				*ngIf="analytics.percentages?.applications?.applicants_by_locations === undefined"
 				class="p-4 bg-white primary-radius light-shadow h-100"

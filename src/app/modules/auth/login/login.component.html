@@ -10,7 +10,7 @@
 				<span class="fs-18 mt-3"
 					>{{ 'login.login_note' | translate }}
 					<span routerLink="/auth/signup" class="text-primary cursor-pointer">{{
-						'login.register_here' | translate
+						'signup.register' | translate
 					}}</span></span
 				>
 			</ng-template>
@@ -46,7 +46,11 @@
 			<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
 				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
 				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-none">
-					<span class="fs-16 text-primary">{{ 'login.reset_multi_factor_code' | translate }}</span>
+					<span
+						*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
+						class="fs-16 text-primary"
+						>{{ 'login.reset_multi_factor_code' | translate }}</span
+					>
 				</a>
 			</div>
 			<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{
@@ -79,7 +83,9 @@
 					*ngFor="let loginProvider of loginProviders"
 					[ngClass]="[
 						'btn border social-login-btn  d-flex bg-white align-items-center justify-content-center w-100 ' +
-							loginProvider.name
+							loginProvider.name +
+							' ' +
+							currentLanguage
 					]"
 					(click)="loginByProvider(loginProvider)"
 				>

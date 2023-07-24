@@ -26,14 +26,7 @@
 						"polyfills": "src/polyfills.ts",
 						"tsConfig": "tsconfig.app.json",
 						"assets": ["src/favicon.ico", "src/assets"],
-						"styles": [
-							"src/styles.scss",
-							{
-								"input": "src/assets/styles.rtl.css",
-								"inject": false
-							},
-							"node_modules/intl-tel-input/build/css/intlTelInput.css"
-						],
+						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
 						"scripts": [
 							"node_modules/intl-tel-input/build/js/utils.js",
 							"src/app/shared/scripts/ResizeSensor.js",

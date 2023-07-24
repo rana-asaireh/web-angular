@@ -57,7 +57,7 @@ export class AdvancedSearchComponent implements OnInit {
 	});
 	country: InputBase<string> = new Dropdown({
 		key: 'country',
-		label: 'dashboard.country',
+		label: 'dashboard.country_v2',
 		config: {
 			isSearchable: true,
 		},
@@ -306,9 +306,7 @@ export class AdvancedSearchComponent implements OnInit {
 	onOrgStructureRemoved(): void {
 		this.getOrgStructureList();
 		this.orgStructureLevelControlLevels?.reset();
-		this.orgStructureLevelSchemas?.forEach(levelSchema => {
-			levelSchema.options = [];
-		});
+		this.orgStructureLevelSchemas = [];
 	}
 
 	onOrgStructureLevelUnitRemoved(index: number): void {

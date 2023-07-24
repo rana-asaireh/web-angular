@@ -41,11 +41,12 @@ $facebook-color: #60a4f5;
 $twitter-color: #2aa2ef;
 $linkedin-color: #2c69af;
 $transparent: transparent;
+$uaepass-hover: rgba(0, 172, 117, 0.3);
 $theme-colors: () !default;
 $body: #f2f3f9;
 $bg-light2-border-color: #e3d9ec;
 $bg-light2-background-color: #e9e2f0;
-
+$squid-ink: #2d2f39;
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
@@ -58,6 +59,7 @@ $theme-colors: map-merge(
 		'links': $links,
 		'gray': $gray,
 		'dark': $gray-700,
+		'squid-ink': $squid-ink,
 	),
 	$theme-colors
 );

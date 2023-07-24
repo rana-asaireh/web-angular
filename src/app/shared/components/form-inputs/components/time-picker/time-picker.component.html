@@ -26,6 +26,7 @@
 				(textBoxChanged)="timeUpdated('hour')"
 				[formGroup]="timePickerFormGroup"
 				[disabled]="this.input.config?.isReadOnly"
+				(focusout)="onBlur(hours.key)"
 			></hyr-dynamic-input-painter>
 			<div class="colon-top-margin">:</div>
 			<hyr-dynamic-input-painter
@@ -33,6 +34,7 @@
 				[formGroup]="timePickerFormGroup"
 				(textBoxChanged)="timeUpdated('minute')"
 				[disabled]="this.input.config?.isReadOnly"
+				(focusout)="onBlur(minutes.key)"
 			></hyr-dynamic-input-painter>
 			<div class="pt-4 px-1">
 				<hyr-button

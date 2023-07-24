@@ -29,6 +29,7 @@ export class CandidateCardComponent implements OnInit {
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	@Output() searchSubmitted = new EventEmitter<any>();
 	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
@@ -53,6 +54,8 @@ export class CandidateCardComponent implements OnInit {
 		'view_internal_database_fields',
 		'edit_internal_database_fields',
 		'move_to_internal_database',
+		'move_candidate_to_blacklist',
+		'remove_candidate_from_blacklist',
 	];
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;

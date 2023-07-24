@@ -62,3 +62,9 @@
 .marker {
 	background-color: yellow;
 }
+.text-blue {
+	color: var(--blue);
+}
+.text-transform-none {
+	text-transform: none !important;
+}

@@ -17,6 +17,7 @@
 					{{ unit?.translations?.[lang]?.name || unit.name
 
 
+
 					}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 				</span>
 			</div>
@@ -50,6 +51,7 @@
 				*ngIf="isAdmin && jobPost"
 				[actions]="actions"
 				(tagsAdded)="addTags($event)"
+				(loadCandidateData)="loadApplication()"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>
