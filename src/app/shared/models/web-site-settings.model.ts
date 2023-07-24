@@ -1,5 +1,5 @@
 import { DropdownListItem } from './dropdown-list-item.model';
-import { ActiveService } from './service-provider.model';
+import { ActiveService, ServiceProvider } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
@@ -9,7 +9,7 @@ export interface WebsiteSettings {
 	_id: string;
 	company_name: string;
 	company_website: string;
-	company_domain: string;
+	company_domain: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -106,6 +106,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	uae_pass_settings?: ServiceProvider;
 }
 
 export interface WebsiteSettingsDefaultValues {

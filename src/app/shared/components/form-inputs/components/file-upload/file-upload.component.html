@@ -1,5 +1,5 @@
 <div
-	class="position-relative file-upload-component"
+	class="position-relative file-upload-component break-word"
 	[id]="input.key"
 	[ngClass]="[
 		input.config?.multiple ? 'multi' : 'single',
@@ -8,7 +8,10 @@
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="row flex-row mx-0 position-relative" [ngClass]="{ 'read-only': isButtonDisabled }">
+	<div
+		class="row flex-row mx-0 position-relative"
+		[ngClass]="{ 'read-only': isButtonDisabled, 'no-dropzone': input.config?.fileUploadType === 'with-button' }"
+	>
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
 			*ngIf="isButtonDisabled || input.config?.isReadOnly"
@@ -99,7 +102,7 @@
 												: (input['label'] | translate)
 									  }
 						"
-						class="ml-4 mt-2"
+						class="ml-4 mt-2 upload-btn"
 					></hyr-button>
 				</div>
 			</div>
@@ -189,15 +192,11 @@
 					>
 					<div class="d-flex mt-2">
 						<hyr-button
-							label="others.change_key_new"
+							label="others.change_key"
 							type="btn-link"
 							(clicked)="showUploadFileDialog()"
 						></hyr-button>
-						<hyr-button
-							label="others.remove_new"
-							type="btn-link-danger"
-							(clicked)="removeFiles()"
-						></hyr-button>
+						<hyr-button label="others.remove" type="btn-link-danger" (clicked)="removeFiles()"></hyr-button>
 					</div>
 				</div>
 			</div>
@@ -330,7 +329,7 @@
 			>
 		</label>
 		<span class="drag-drop-text drag-drop-title">
-			{{ 'others.drag' | translate }} <u class="text-primary">{{ 'others.browse' | translate }}</u>
+			{{ 'others.drag' | translate }} <span class="text-">{{ 'others.browse' | translate }}</span>
 			{{ 'others.your_files' | translate }}</span
 		>
 		<span class="drag-drop-text drag-drop-hint"
@@ -353,12 +352,17 @@
 	>
 		<div class="rounded-lg p-5 border d-flex flex-column align-items-center justify-content-center">
 			<i class="ri-image-line fs-30 file-upload"></i>
-			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image">{{
-				'others.upload_key' | translate:{label:input?.config?.translationsPrefix
-						? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-						: (input['label'] | translate)}"
-
-			}}</span>
+			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image"
+				>{{
+					'others.upload_key'
+						| translate
+							: {
+									label: input?.config?.translationsPrefix
+										? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+										: (input['label'] | translate)
+							  }
+				}}
+			</span>
 		</div>
 	</div>
 </ng-template>

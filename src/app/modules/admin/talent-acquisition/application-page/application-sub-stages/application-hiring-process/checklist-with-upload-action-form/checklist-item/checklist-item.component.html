@@ -142,9 +142,7 @@
 		*ngIf="
 			((item.document && !isFileUploaded()) ||
 				(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
-				(item.document &&
-					item.two_way_upload &&
-					(!itemValue?.actions?.length || (itemValue?.actions || []).length < 2)) ||
+				(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
 				!lastAction) &&
 			(!isVisaDropdown || (needsVisa && !isCandidate))
 		"
@@ -210,3 +208,10 @@
 		</label>
 	</div>
 </ng-container>
+<div class="mt-2" *ngIf="isShowApprovers()">
+	<hyr-button
+		label="talent_acquisition.show_approvers"
+		classes="mx-1 btn-primary"
+		(clicked)="showApprovers()"
+	></hyr-button>
+</div>

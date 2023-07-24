@@ -134,9 +134,11 @@
 											>
 												{{ schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field]) | translate	 }}</span
 											>
-											<span *ngIf="!last" [ngClass]="[fields?.withSpacing??'']">{{
-												fields?.separator
-											}}</span>
+											<span
+												*ngIf="!last && fields.separator"
+												[ngClass]="[fields?.withSpacing??'']"
+												>{{ fields.separator | translate }}</span
+											>
 										</ng-container>
 									</div>
 								</ng-container>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
@@ -9,12 +9,21 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { snakeCase } from '@shared/utilities/string';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class FieldsBuilderService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+	) {}
+
+	refreshTranslationObservable = new BehaviorSubject<boolean>(false);
+	refreshTranslationObservable$ = this.refreshTranslationObservable.asObservable();
+
 	fieldTypes = {
 		composite: 'composite',
 		single: 'single',
@@ -149,5 +158,19 @@ export class FieldsBuilderService {
 					return data;
 				}),
 			);
+	}
+
+	refreshTranslations({ label }: { label: string }): void {
+		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
+			this.translateService.setTranslation(
+				this.translateService.currentLang,
+				{
+					...res,
+					[`fields_list.${label}`]: label,
+				},
+				true,
+			);
+			this.refreshTranslationObservable.next(true);
+		});
 	}
 }

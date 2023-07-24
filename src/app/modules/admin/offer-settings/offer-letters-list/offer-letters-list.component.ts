@@ -122,7 +122,7 @@ export class OfferLettersListComponent implements OnInit {
 			);
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
-				'settings.offer_settings.delete_form_modal_text_confirm',
+				'settings.survey.delete_form_modal_text_confirm',
 				{
 					form: name,
 				},

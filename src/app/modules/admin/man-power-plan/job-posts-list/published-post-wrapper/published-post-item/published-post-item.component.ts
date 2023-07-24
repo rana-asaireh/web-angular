@@ -22,6 +22,7 @@ import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -66,6 +67,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
+		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -192,6 +194,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.localStorageService.setLocalStorageItem('path', location.pathname);
+		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
 		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 

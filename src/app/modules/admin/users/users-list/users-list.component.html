@@ -53,7 +53,7 @@
 		</div>
 
 		<hyr-pagination
-			*ngIf="usersList && usersList.page"
+			*ngIf="usersList && usersList.totalDocs"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

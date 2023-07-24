@@ -32,7 +32,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (this.isCopy) {
+		if (this.isCopy && this.formInitialValue) {
 			this.formInitialValue.nominated_candidates = [];
 		}
 		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {

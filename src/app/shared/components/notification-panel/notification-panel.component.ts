@@ -11,8 +11,9 @@ import { ModalComponent } from '../modal/modal.component';
 })
 export class NotificationPanelComponent implements OnInit {
 	@Input() isNotificationPanelShown = false;
+	@Input() unseenNotificationsCount!: number;
 	@Output() showNotificationPanelClicked = new EventEmitter();
-	offcanvasSchema: OffcanvasWrapper = { title: 'others.notification' };
+	offcanvasSchema: OffcanvasWrapper = { title: 'settings.notifications' };
 	notifications!: NotificationsList;
 
 	constructor(private notificationsService: NotificationsService, private modalService: NgbModal) {}
@@ -56,8 +57,17 @@ export class NotificationPanelComponent implements OnInit {
 			});
 		}
 	}
+	clickedOutside(): void {
+		this.showNotificationPanelClicked.emit();
+	}
 
 	onNotificationsScroll(): void {
 		this.loadNextPage();
+	}
+
+	onMarkAllRead(): void {
+		this.notificationsService.markAllAsSeen().subscribe(() => {
+			this.loadNotifications();
+		});
 	}
 }

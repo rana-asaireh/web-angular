@@ -47,6 +47,7 @@ export interface DynamicInput {
 export interface DynamicInputConfigs {
 	hideTopLabel?: boolean;
 	classes?: string;
+	addTag?: boolean;
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
@@ -77,6 +78,7 @@ export interface DynamicInputConfigs {
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
 	can_accept_custom_values?: boolean;
+	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
 	closeOnSelect?: boolean;
 	rows?: number;
@@ -95,7 +97,6 @@ export interface DynamicInputConfigs {
 	isCropEnabled?: boolean;
 	isFilterField?: boolean;
 	isSearchable?: boolean;
-	addTag?: boolean;
 	canClearAll?: boolean;
 	isDisabled?: boolean;
 	isTagMenu?: boolean;
@@ -103,6 +104,10 @@ export interface DynamicInputConfigs {
 	fileMaxSize?: string;
 	uploadButtonLabel?: string;
 	disableResize?: boolean;
+	autoResize?: boolean;
+	maxRows?: number;
+	setCurrentTimeAsValueForTimePicker?: boolean;
+	customTagHint?: string;
 }
 
 export interface Validations {

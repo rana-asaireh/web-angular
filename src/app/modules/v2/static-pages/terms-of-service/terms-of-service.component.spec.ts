@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CandidateProfileComponent } from './candidate-profile.component';
+import { TermsOfServiceComponent } from './terms-of-service.component';
 
-describe('CandidateProfileComponent', () => {
-	let component: CandidateProfileComponent;
-	let fixture: ComponentFixture<CandidateProfileComponent>;
+describe('TermsOfServiceComponent', () => {
+	let component: TermsOfServiceComponent;
+	let fixture: ComponentFixture<TermsOfServiceComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [CandidateProfileComponent],
+			declarations: [TermsOfServiceComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(CandidateProfileComponent);
+		fixture = TestBed.createComponent(TermsOfServiceComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

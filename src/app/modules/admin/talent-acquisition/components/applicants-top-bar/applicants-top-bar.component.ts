@@ -125,7 +125,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			)?.length;
 		}
 
-		if (changes.websiteSettings.currentValue) {
+		if (changes?.websiteSettings?.currentValue) {
 			this.canViewUploadedByAgency =
 				(this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&

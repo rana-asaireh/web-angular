@@ -28,12 +28,12 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { LocationsService } from '../../../../dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
-import { getClickableLink } from '@shared/utilities/interview-utils';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 import { ReminderFormModalComponent } from '@v2/reminder-v2/components/reminder-form-modal/reminder-form-modal.component';
 import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
 import { Reminder } from '@shared/models/reminders.model';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { getClickableLink } from '@shared/utilities/interview-utils';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -98,7 +98,6 @@ export class InterviewItemComponent implements OnInit {
 	showTimer = false;
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	currentUserLanguage = '';
-
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,

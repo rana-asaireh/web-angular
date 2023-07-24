@@ -3,7 +3,9 @@
 		<div class="col-12 col-xl-3 py-3 border-right border-bottom">
 			<div class="mx-3">
 				<div class="font-weight-bold">
-					<h5 class="fs-16">{{ 'talent_acquisition.offer_information' | translate }}</h5>
+					<h5 class="fs-16">
+						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName: currentStageName } }}
+					</h5>
 					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
 						<div class="form-group" *ngIf="salaryScaleLevelInputs && salaryScaleLevelInputs[index]">
 							<label class="col-12 px-0">
@@ -25,7 +27,9 @@
 					</div>
 
 					<div>
-						<h5 class="fs-16">{{ 'talent_acquisition.offer_details' | translate }}</h5>
+						<h5 class="fs-16">
+							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: currentStageName } }}
+						</h5>
 						<hyr-form-input
 							[input]="offerLettersInput"
 							[form]="formGroup"
@@ -161,8 +165,8 @@
 				</hyr-button>
 				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
 					{{
-						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
-							| translate
+						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode'
+							| translate: { stageName: currentStageName }
 					}}
 				</label>
 			</div>
@@ -182,7 +186,9 @@
 						<a ngbNavLink *ngIf="withRoutingDoc">{{ 'talent_acquisition.offer_letter' | translate }}</a>
 						<ng-template ngbNavContent>
 							<h4 class="text-center my-3 mx-2 fs-18">
-								{{ 'talent_acquisition.offer_letter' | translate }}
+								{{
+									'talent_acquisition.offer_letter_stage' | translate: { stageName: currentStageName }
+								}}
 							</h4>
 							<div *ngIf="currentOfferLetter?.is_document" class="text-center my-3">
 								{{ 'talent_acquisition.word_document_hint' | translate }}

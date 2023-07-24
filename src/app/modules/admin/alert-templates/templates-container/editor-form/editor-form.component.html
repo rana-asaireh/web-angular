@@ -55,11 +55,7 @@
 				</div>
 			</div>
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
-				<hyr-button
-					*ngIf="canResetTemplate"
-					label="settings.email_templates.reset"
-					(clicked)="resetEmailTemplate()"
-				></hyr-button>
+				<hyr-button *ngIf="canResetTemplate" label="others.reset" (clicked)="resetEmailTemplate()"></hyr-button>
 				<hyr-button
 					label="settings.email_templates.preview"
 					(clicked)="preview()"

@@ -239,6 +239,18 @@
 			padding: 0 !important;
 			max-width: none !important;
 		}
+
+		.no-dropzone {
+			&::after {
+				content: '';
+				position: absolute;
+				width: 100%;
+				height: 100%;
+			}
+			.upload-btn {
+				z-index: 10;
+			}
+		}
 	}
 
 	.file-preview-thumbnail .img-preview-thumbnail img {

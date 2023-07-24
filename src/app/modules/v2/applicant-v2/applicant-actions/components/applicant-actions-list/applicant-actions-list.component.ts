@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -38,7 +38,7 @@ import { buttonSize } from '@shared/models/button.model';
 	templateUrl: './applicant-actions-list.component.html',
 	styleUrls: ['./applicant-actions-list.component.scss'],
 })
-export class ApplicantActionsListComponent implements AfterViewInit {
+export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	constructor(
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
@@ -56,6 +56,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
 	) {}
+
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() size: buttonSize = 'btn-sm';
@@ -65,6 +66,8 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 	@Output() applicationRanked = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@Output() candidateMovedToNextStage = new EventEmitter();
+	@Output() searchSubmitted = new EventEmitter();
+	@Output() loadCandidateData = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -87,13 +90,98 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
 		moveToInternalDatabase: () => this.moveToInternalDatabase(),
+		moveToBlacklist: () => this.moveToBlacklist(),
+		removeFromBlacklist: () => this.removeFromBlacklist(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
 	isLoading = false;
+	generatedActions: ApplicantAction[] = [];
+	isFirstLoad = true;
+
+	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
+	ngOnChanges(): void {
+		if (!this.isFirstLoad) {
+			this.updateBlacklistActions();
+		}
+	}
 
 	ngAfterViewInit(): void {
+		this.generateActionsList();
+		// check from settings if we able to apply candidate or invite him to the job
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.actionsList.push({
+				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+				icon: 'fact_check',
+				title: settings.can_apply_candidate_to_job
+					? 'candidate_search.shortlist_against_a_job'
+					: 'candidate_search.invite_candidate_to_apply',
+				message: settings.can_apply_candidate_to_job
+					? 'supre_to_move_this_candidate_to_applied'
+					: 'invite_candidate_to_apply',
+				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+			});
+		});
+		// show only the required icons if actions input is passed
+		Promise.resolve().then(() => {
+			// if no actions were passed all action list will be assigned
+			if (!this.actions.length) {
+				this.generatedActions = this.actionsList;
+			} else {
+				// if actions were passed, only assign the ones passed.
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
+			}
+		});
+		this.isFirstLoad = false;
+	}
+
+	updateBlacklistActions(): void {
+		// generate the black list actions after action done and data refreshed from the parent
+		[0, 1].forEach(index => {
+			this.generatedActions[index] = {
+				...this.generatedActions[index],
+				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index].key, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			};
+		});
+	}
+
+	generateActionsList(): void {
+		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+				icon: 'no_accounts',
+				title: 'talent_acquisition.move_to_blacklist',
+				type: 'confirmation',
+				message: 'sure_to_move_this_candidate_to_blacklist',
+				actionName: 'moveToBlacklist',
+				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+				icon: 'account_circle',
+				title: 'talent_acquisition.remove_from_blacklist',
+				type: 'confirmation',
+				message: 'sure_to_remove_this_candidate_from_blacklist',
+				actionName: 'removeFromBlacklist',
+				isAllowed: this.permissionsService.isAllowedAction(
+					APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+					{
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					},
+				),
+			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 				icon: 'ri-eye-fill',
@@ -320,6 +408,7 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 			}
 		});
 	}
+
 	canMoveCandidateToNextStage(): boolean {
 		if (
 			this.applicantData.current_stage.stage.order === STAGE_ORDER.JUNK ||
@@ -699,6 +788,33 @@ export class ApplicantActionsListComponent implements AfterViewInit {
 	addTags($event: any): void {
 		this.tagsAdded.emit($event);
 		this.closeModal();
+	}
+
+	moveToBlacklist(): void {
+		this.blacklistAction({ isBlacklist: true });
+	}
+
+	removeFromBlacklist(): void {
+		this.blacklistAction({ isBlacklist: false });
+	}
+
+	blacklistAction({ isBlacklist }: { isBlacklist: boolean }): void {
+		this.talentAcquisitionService
+			.blacklistCandidateAction({ jobSeekerId: this.applicantData.jobseeker._id, isBlacklist })
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant(
+						isBlacklist
+							? 'talent_acquisition.moved_to_blacklist_successfully'
+							: 'talent_acquisition.removed_from_blacklist_successfully',
+					),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.searchSubmitted.emit();
+				this.loadCandidateData.emit();
+			});
 	}
 
 	openRejectCandidateModal(): void {

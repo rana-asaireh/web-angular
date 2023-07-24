@@ -16,7 +16,7 @@
 			<span class="font-weight-bold fs-14">{{ jobPost?.basic_details?.org_structure?.name }}</span>
 			<span class="fs-14">
 				{{ jobPost?.extra_details?.job_city | joinArray
-				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">,</span>
+				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
 				{{ jobPost?.extra_details?.job_country?.job_post }}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"

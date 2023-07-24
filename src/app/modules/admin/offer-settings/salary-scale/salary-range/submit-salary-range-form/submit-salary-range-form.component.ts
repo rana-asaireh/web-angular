@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { removeSpaces } from '@shared/utilities/string';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-submit-salary-range-form',
@@ -18,6 +19,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
+	salaryRangeErrorMsg = '';
 
 	salaryFrom: InputBase<number> = new TextBox({
 		key: 'salaryFrom',
@@ -51,7 +53,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	levelSchemas: Dropdown<{}>[] = [];
 	currentLang = '';
 
-	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
+		private translate: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.buildForm();
@@ -105,6 +111,13 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				});
 			});
 		}
+		this.salaryRangeErrorMsg = this.translate.instant(
+			'settings.dropdown_values.from_value_must_be_less_than_to_value',
+			{
+				from_value: this.translate.instant('settings.offer_settings.salary_range_from'),
+				to_value: this.translate.instant('settings.offer_settings.salary_range_to'),
+			},
+		);
 	}
 
 	populateSalaryRangeData(salaryRange: SalaryRange): void {
