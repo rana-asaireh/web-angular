@@ -39,6 +39,7 @@
 					[isCandidateSearch]="isCandidateSearch"
 					(tagsAdded)="addTags($event, candidate)"
 					(movedToInternalDatabase)="moveToInternal()"
+					(searchSubmitted)="searchSubmitted.emit()"
 				></hyr-candidate-card>
 				<div
 					class="row justify-content-between"

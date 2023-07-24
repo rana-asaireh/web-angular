@@ -2824,7 +2824,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							id: options.length,
 							key: fieldObject?._id,
 							value: fieldObject?.translations
-								? fieldObject?.translations?.[this.language].job_post
+								? fieldObject?.translations?.[this.language].job_post ||
+								  fieldObject?.translations?.[this.language].name
 								: fieldObject.job_post || fieldObject.name,
 						});
 					}
@@ -2841,7 +2842,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 									id: index,
 									key: fieldObject._id,
 									value: fieldObject?.translations
-										? fieldObject?.translations?.[this.language].job_post
+										? fieldObject?.translations?.[this.language].job_post ||
+										  fieldObject?.translations?.[this.language].name
 										: fieldObject.job_post || fieldObject.name,
 								};
 							}),

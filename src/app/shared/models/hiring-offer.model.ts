@@ -36,6 +36,8 @@ export interface ApproversData extends WithFullName {
 	shared_at: Date;
 	order: number;
 	approver: Admin;
+	action_by?: Admin;
+	action_at?: Date;
 }
 
 // when there is more than one Approver

@@ -1,5 +1,4 @@
 @import 'variables.scss';
-$modal-font-color: #2d2f39;
 
 .modal-header {
 	padding: 20px 60px 10px 60px;
@@ -20,9 +19,11 @@ $modal-font-color: #2d2f39;
 }
 
 .modal-body {
-	color: $modal-font-color;
+	color: var(--squid-ink);
 }
-
+.material-icons-link {
+	background-color: var(--primary);
+}
 .modal-close {
 	padding: 8px;
 	font-size: 16px;

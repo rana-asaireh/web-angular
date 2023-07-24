@@ -209,8 +209,8 @@
 					*ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.CALENDER"
 					class="mt-3"
 				>
-					<div class="d-flex flex-wrap">
-						<div class="mr-3">
+					<div class="d-flex flex-wrap flex-xl-nowrap">
+						<div class="w-100">
 							<ngb-datepicker
 								#dp
 								(dateSelect)="onDateSelection($event)"
@@ -229,13 +229,14 @@
 							#a="ngbAccordion"
 							[activeIds]="expandedDates"
 							[destroyOnHide]="false"
-							class="flex-grow-1"
+							class="flex-grow-1 w-100 mt-3 mt-xl-0"
 						>
 							<ngb-panel
 								*ngFor="
 									let dateObject of selectedDatesAsAnArray;
 									trackBy: selectedDatesTrackByFunction;
-									index as dateObjectIndex
+									index as dateObjectIndex;
+									let first = first
 								"
 								[id]="dateObject.dateString"
 								class="mb-3"
@@ -243,6 +244,7 @@
 								<ng-template ngbPanelHeader let-opened="opened">
 									<button
 										class="text-headings text-capitalize font-weight-bold d-flex align-items-center justify-content-between w-100 border-0"
+										[ngClass]="{ 'mt-3': !first }"
 										ngbPanelToggle
 									>
 										<div class="mx-2 d-flex justify-content-center align-items-center">
@@ -254,16 +256,6 @@
 								</ng-template>
 								<ng-template ngbPanelContent>
 									<div class="w-100">
-										<div class="d-flex justify-content-between">
-											<hyr-button
-												classes="btn-primary"
-												type="button"
-												label="talent_acquisition.add"
-												icon="add"
-												(clicked)="addTimeSlot(dateObject)"
-											>
-											</hyr-button>
-										</div>
 										<div *ngFor="let control of dateObject.slots.controls; index as i">
 											<div class="d-flex justify-content-between">
 												<hyr-form-input
@@ -281,6 +273,15 @@
 												</div>
 											</div>
 										</div>
+
+										<hyr-button
+											classes="btn-primary btn-block mt-3"
+											type="button"
+											label="talent_acquisition.add"
+											icon="add"
+											(clicked)="addTimeSlot(dateObject)"
+										>
+										</hyr-button>
 									</div>
 								</ng-template>
 							</ngb-panel>

@@ -14,6 +14,7 @@
 					<span class="mr-2" *ngFor="let unit of jobDetails?.basic_details?.org_structure_units; let last">
 						{{ unit?.translations?.[lang]?.name ||  unit.name
 
+
 						}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 					</span>
 				</div>
