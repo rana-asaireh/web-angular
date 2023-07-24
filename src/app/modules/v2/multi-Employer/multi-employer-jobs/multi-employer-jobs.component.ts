@@ -25,7 +25,8 @@ export class MultiEmployerJobsComponent implements OnInit {
 	jobPostList: any = {};
 	postCount = 0;
 	currentUserLanguage = '';
-	stats: { count: string; label: string }[] = [];
+	stats: { count: number; label: string }[] = [];
+	isLoading = false;
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -39,7 +40,6 @@ export class MultiEmployerJobsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.getJobPostData();
 		this.getJobsList();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
@@ -53,6 +53,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 	}
 
 	getJobsList(): void {
+		this.isLoading = true;
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				page: this.paginationService.pagination.page,
@@ -60,35 +61,42 @@ export class MultiEmployerJobsComponent implements OnInit {
 				activity_status: JOB_POST_GENERAL.PUBLISHED,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe(data => {
-				this.searchData = data;
-				this.filtersV2Service.allAggregations = data?.all_aggregations;
-				this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
-				this.postCount = data?.hits?.total?.value;
-				this.paginationService.setPagination(
-					this.paginationService.pagination?.page,
-					data?.hits?.total?.value,
-					this.paginationService.pagination.pageSize,
-				);
-			});
-	}
-
-	getJobPostData(): void {
-		this.multiEmployerService.getJobPostData({}).subscribe(data => {
-			this.stats = [
-				{ count: data.multi_employer_module_total_number_of_jobs, label: 'multi_employer.total_number_jobs' },
-				{
-					count: data.multi_employer_module_total_number_of_published_jobs,
-					label: 'multi_employer.total_number_published_jobs',
+			.subscribe(
+				data => {
+					this.searchData = data;
+					this.filtersV2Service.allAggregations = data?.all_aggregations;
+					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
+					this.postCount = data?.hits?.total?.value;
+					this.paginationService.setPagination(
+						this.paginationService.pagination?.page,
+						data?.hits?.total?.value,
+						this.paginationService.pagination.pageSize,
+					);
+					this.stats = [
+						{
+							count: data.multi_employer_module_total_number_of_jobs || 0,
+							label: 'multi_employer.total_number_jobs',
+						},
+						{
+							count: data.multi_employer_module_total_number_of_published_jobs || 0,
+							label: 'multi_employer.total_number_published_jobs',
+						},
+						{
+							count: data.multi_employer_module_total_number_of_pending_jobs || 0,
+							label: 'multi_employer.total_number_pending_approval_jobs',
+						},
+						{
+							count: data.total_expired_count || 0,
+							label: 'multi_employer.total_number_expired_jobs',
+						},
+						{ count: data.total_job_applications || 0, label: 'multi_employer.total_number_applications' },
+					];
+					this.isLoading = false;
 				},
-				{
-					count: data.multi_employer_module_total_number_of_pending_jobs,
-					label: 'multi_employer.total_number_pending_approval_jobs',
+				() => {
+					this.isLoading = false;
 				},
-				{ count: data.job_analysis.total.expired_count, label: 'multi_employer.total_number_expired_jobs' },
-				{ count: data.total_job_applications, label: 'multi_employer.total_number_applications' },
-			];
-		});
+			);
 	}
 
 	takeAction({ jobId, action, reason }: { jobId: string; action: string; reason?: string }): void {
