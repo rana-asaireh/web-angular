@@ -47,7 +47,7 @@
 
 ┃ ┃ ┃ ┣ 📜admin-routing.module.ts
 
-┃ ┃ ┃ ┣ 📜admin.component.html
+┃ ┃ ┃ ┣ 📜admin.component.html 
 
 ┃ ┃ ┃ ┣ 📜admin.component.ts
 
