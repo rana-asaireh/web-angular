@@ -482,16 +482,4 @@ export class AuthService {
 			return throwError(new Error('userId and token is not valid'));
 		}
 	}
-	/**
-	 * get user data
-	 * @return Observable
-	 */
-
-	getUserData(): Observable<UserData> {
-		return this.http.get<UserData>(apiPaths.auth.me).pipe(
-			map((userData: UserData) => {
-				return userData;
-			}),
-		);
-	}
 }

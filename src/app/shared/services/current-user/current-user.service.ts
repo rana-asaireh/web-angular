@@ -363,4 +363,17 @@ export class CurrentUserService {
 		const rememberMe = !!currentUserData;
 		this.setUserData(currentUserData, rememberMe);
 	}
+
+	/**
+	 * get user data
+	 * @return Observable
+	 */
+
+	getCurrentUserDataAPI(): Observable<UserData> {
+		return this.http.get<UserData>(apiPaths.auth.me).pipe(
+			map((userData: UserData) => {
+				return userData;
+			}),
+		);
+	}
 }

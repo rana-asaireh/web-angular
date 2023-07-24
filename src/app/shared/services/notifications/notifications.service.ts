@@ -10,7 +10,6 @@ import { ToastService } from '../toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
-import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,7 +25,6 @@ export class NotificationsService {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private router: Router,
-		private authService: AuthService,
 	) {
 		this.initializeSocket();
 	}
@@ -77,7 +75,7 @@ export class NotificationsService {
 			this.socket?.close();
 			return;
 		}
-		this.authService.getUserData().subscribe(data => {
+		this.currentUserService.getCurrentUserDataAPI().subscribe(data => {
 			this.currentUserService.setUserData(
 				{
 					token: data.token,
