@@ -355,11 +355,11 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
-		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
+		const inviewsStages: string[] = formData?.stages?.filter((stage: string) => {
 			return !!formData[`inviews${stage}`]?.includes('create');
 		}) as string[];
 
-		const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
+		const inviewsJobsCreation: InviewsJob[] = inviewsStages?.map(stage => {
 			const data = formData[`create_inviews${stage}`] as InviewsJobForm;
 			return {
 				title: data.title,
@@ -385,7 +385,7 @@ export class JobSubmitComponent implements OnInit {
 				},
 			};
 		});
-		if (inviewsJobsCreation.length) {
+		if (inviewsJobsCreation?.length) {
 			this.inviewsService.createJob(inviewsJobsCreation).subscribe(
 				data => {
 					inviewsStages.forEach((stage, index) => {
