@@ -499,10 +499,14 @@ export class JobPostSubmitService {
 				? queryParams?.requisition_type
 				: jobPost.basic_details.requisition_type || REQUISITION_TYPES.NEW_VACANCY,
 			applicants_names: queryParams?.requisition_type
-				? queryParams?.applicants_names
+				? Array.isArray(queryParams?.applicants_names)
+					? queryParams?.applicants_names
+					: [queryParams?.applicants_names]
 				: jobPost.basic_details.applicants_names,
 			number_of_applicants: queryParams?.requisition_type
-				? queryParams?.applicants_names?.length
+				? Array.isArray(queryParams?.applicants_names)
+					? queryParams?.applicants_names?.length
+					: 1
 				: jobPost.basic_details.applicants_names?.length,
 		};
 		if (websiteSettings?.inviews_settings?.enabled) {

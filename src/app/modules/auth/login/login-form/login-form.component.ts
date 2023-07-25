@@ -15,6 +15,8 @@ import {
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { LOGIN_PROVIDERS } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-login-form',
@@ -55,12 +57,14 @@ export class LoginFormComponent implements OnInit {
 	};
 	websiteSettings!: WebsiteSettings;
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
+	currentLanguage = LANGUAGE.EN;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private authService: AuthService,
 		private modalService: NgbModal,
 		private websiteSettingService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -69,6 +73,7 @@ export class LoginFormComponent implements OnInit {
 		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
+		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
 
 	// on submit login form will send the data to login page
@@ -104,6 +109,12 @@ export class LoginFormComponent implements OnInit {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
 			this.authService.loginToSSO();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.UAE_PASS) {
+			this.loginWithUaePass(loginProvider);
 		}
+	}
+
+	loginWithUaePass(loginProvider: ServiceProvider): void {
+		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${loginProvider.required_fields?.client_id}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${window.location.origin}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low`;
 	}
 }

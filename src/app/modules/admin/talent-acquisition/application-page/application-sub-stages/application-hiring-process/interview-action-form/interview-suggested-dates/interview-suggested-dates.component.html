@@ -1,0 +1,10 @@
+<h3 class="my-2 text-headings" [ngClass]="headerClass">
+	{{ (title ? title : 'talent_acquisition.suggested_date') | translate: { time: suggestedDates?.timezone } }}
+</h3>
+<div class="d-flex w-100 flex-wrap">
+	<div *ngFor="let date of suggestedDates?.dates">
+		<label class="px-3 py-2 bg-info rounded text-white mr-1">
+			{{ date | localizedDate: 'd/MM/y  h:mm a':'GMT+' }}</label
+		>
+	</div>
+</div>

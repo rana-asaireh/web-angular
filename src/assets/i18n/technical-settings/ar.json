@@ -95,7 +95,14 @@
             "app_id": "رقم التطبيق",
             "issuer": "المزود",
             "login_url": "رابط تسجيل الدخول",
-            "logout_url": "رابط تسجيل الخروج"
+            "logout_url": "رابط تسجيل الخروج",
+            "url": "الرابط",
+            "password": "كلمة السر",
+            "username": "اسم المستخدم",
+            "uaepass": "الهوية الرقمية",
+            "linkedin": "لينكد ان",
+            "facebook" :"فيسبوك",
+            "sso": "تسجيل الدخول الأحادي"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
@@ -158,17 +165,19 @@
             "client_id": "رقم العميل",
             "client_secret": "سر العميل"
         },
-        "enable_multi_factor_authentication_through_email": "تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني",
-        "multi_factor_authentication_through_email_excluded_users": "مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين ",
-        "system_expiration_date": "تاريخ انتهاء صلاحية النظام",
-        "system_remaining_days": "الايام المتبقية للنظام",
-        "enable_expired_system": "تمكين النظام منتهي الصلاحية",
-        "renew_system_remaining_days": "تجديد أيام النظام المتبقية",
+        "enable_multi_factor_authentication_through_email":"تفعيل المصادقة متعددة العوامل من خلال البريد الالكتروني",
+        "multi_factor_authentication_through_email_excluded_users":"مصادقة متعددة العوامل من خلال البريد الإلكتروني المستخدمين المستبعدين ",
+        "system_expiration_date":"تاريخ انتهاء صلاحية النظام",
+        "system_remaining_days":"الايام المتبقية للنظام",
+        "enable_expired_system":"تمكين النظام منتهي الصلاحية",
+        "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
+        "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "inviews": {
             "title": "إنفيوز",
             "enabled": "مفعل",
-            "api_link": "لنك الAPI",
+            "api_link": "لينك الAPI",
             "secret_key": "المفتاح السري"
         }
+
     }
 }

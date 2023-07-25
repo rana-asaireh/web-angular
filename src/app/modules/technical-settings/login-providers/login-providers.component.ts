@@ -61,6 +61,7 @@ export class LoginProvidersComponent implements OnInit {
 					key: field,
 					label: `technical_settings.login_providers.${field}`,
 					value: loginProvider.required_fields[field],
+					type: field === 'password' ? 'password' : 'text',
 					validation: {
 						required: true,
 					},

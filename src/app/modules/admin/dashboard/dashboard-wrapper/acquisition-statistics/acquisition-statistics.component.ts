@@ -15,7 +15,7 @@ export class AcquisitionStatisticsComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	country: InputBase<string> = new Dropdown({
 		key: 'country',
-		label: 'dashboard.country',
+		label: 'dashboard.country_v2',
 	});
 	project: InputBase<string> = new Dropdown({
 		key: 'project',

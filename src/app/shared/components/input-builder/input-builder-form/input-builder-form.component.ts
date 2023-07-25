@@ -83,11 +83,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		label: 'settings.form_builder.accepted_types',
 		value: '',
 		options: [
-			{ id: 1, key: 'image/*', value: 'image' },
-			{ id: 2, key: 'video/*', value: 'video' },
-			{ id: 3, key: '.pdf', value: 'pdf' },
-			{ id: 4, key: '.doc', value: 'doc' },
-			{ id: 5, key: '.docx', value: 'docx' },
+			{ id: 1, key: 'image/*', value: 'Image' },
+			{ id: 2, key: 'video/*', value: 'Video' },
+			{ id: 3, key: '.pdf', value: 'PDF' },
+			{ id: 4, key: '.doc', value: 'Doc' },
+			{ id: 5, key: '.docx', value: 'Docx' },
 		],
 		config: {
 			multiple: true,
@@ -456,7 +456,24 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.removeControl('inputValues');
 		this.formGroup.removeControl('dropdownValues');
 	}
+	resetInputValidations(): void {
+		this.formGroup.patchValue({ isRequired: true });
+		this.formGroup.patchValue({ isFloat: false });
+		this.formGroup.patchValue({ isEmail: false });
+		this.formGroup.patchValue({ isUnique: false });
+		this.formGroup.patchValue({ inputLength: false });
+		this.formGroup.patchValue({ min_date: false });
+		this.formGroup.patchValue({ max_date: false });
+		this.formGroup.patchValue({ is_birth_date: false });
+		this.formGroup.patchValue({ minAge: false });
+		this.formGroup.patchValue({ multiple: false });
+		this.formGroup.patchValue({ vertical: false });
+		this.resetInputLength();
+	}
 
+	EmailUpdated(): void {
+		this.formGroup.patchValue({ isUnique: false });
+	}
 	// list of answer options
 	get inputValues(): FormArray {
 		return this.formGroup.get('inputValues') as FormArray;
@@ -513,11 +530,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	removeInputValue(index: number): void {
 		this.inputValues.removeAt(index);
 	}
+	resetInputLength(): void {
+		this.min.value = TEXT_INPUT_DEFAULT_MIN_MAX.min;
+		this.max.value = TEXT_INPUT_DEFAULT_MIN_MAX.max;
+		this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
+		this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+	}
 
 	inputLengthUpdated($event: any): void {
 		if ($event.control.value) {
-			this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
-			this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+			this.resetInputLength();
 		}
 	}
 
@@ -546,6 +568,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		} else if (!this.inputValues?.length) {
 			this.insertAnswer();
 		}
+		this.resetInputValidations();
 		this.inputTypeChanged.emit($event);
 	}
 

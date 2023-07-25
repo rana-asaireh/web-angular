@@ -102,6 +102,7 @@ export interface JobSeeker {
 	custom_fields?: any;
 	country_of_issue: Item;
 	uploaded_by: UploadedBy;
+	blacklisted: boolean;
 }
 
 export interface AgencyCandidate extends JobSeeker {
@@ -184,6 +185,8 @@ export interface ApprovedByJobSeeker {
 	signature_image: string;
 	initial_pad_signature: string;
 	initial_signature_image: string;
+	reason?: string;
+	action_at?: Date;
 }
 
 export interface JobOffer {
@@ -196,6 +199,7 @@ export interface JobOffer {
 	active_offer: boolean;
 	stage: string;
 	salary_to_be_offered?: number;
+	approvers?: ApproversData[];
 }
 
 export interface Applicant {

@@ -1,12 +1,13 @@
 <div class="d-flex flex-wrap align-self-end">
-	<div *ngFor="let item of actions">
+	<div *ngFor="let item of generatedActions">
 		<hyr-button
 			*ngIf="item.isAllowed"
 			[icon]="item.icon"
 			[disabled]="!item.isAllowed || (item.actionName === 'shareToAgency' && !!applicantData.shared_with)"
 			classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
-			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
+			(clicked)="item.type !== 'custom' ? showModal(item) : item.action?.()"
 			[ngbTooltip]="item.title | translate"
+			container="body"
 		></hyr-button>
 	</div>
 	<!--Profile video modal-->

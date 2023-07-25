@@ -1,5 +1,5 @@
 import { DropdownListItem } from './dropdown-list-item.model';
-import { ActiveService } from './service-provider.model';
+import { ActiveService, ServiceProvider } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
@@ -91,6 +91,7 @@ export interface WebsiteSettings {
 	matching_score_enabled: boolean;
 	connect_org_structure_with_job_template: boolean;
 	job_seeker_can_update_joining_date: boolean;
+	job_seeker_can_reschedule_interview: boolean;
 	show_applications_by_hiring_manager: boolean;
 	career_fair_enabled: boolean;
 	password_life_time_excluded_users: { user: UserEmail }[];
@@ -106,6 +107,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	uae_pass_settings?: ServiceProvider;
 	inviews_settings: ActiveService;
 }
 

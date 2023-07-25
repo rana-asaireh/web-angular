@@ -14,6 +14,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class SharedApproveJobInfoComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() approver!: Admin | JobSeeker;
+	@Input() recruiters = '';
 	currentUserLanguage = '';
 
 	constructor(

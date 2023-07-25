@@ -166,6 +166,7 @@ export class JobSubmitComponent implements OnInit {
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
 					this.jobPost = response;
+					this.translations = response.translations;
 					this.isFullDetails =
 						!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 					this.orgStructureService
@@ -763,10 +764,9 @@ export class JobSubmitComponent implements OnInit {
 		this.generateTranslations();
 		this.selectedLanguage = language?.toUpperCase();
 		this.fillTranslations();
-		this.formInitialValue = {
-			...this.form.getRawValue(),
-			...this.translations[language],
-		};
+		this.formInitialValue.title = this.translations[this.selectedLanguage]?.title;
+		this.formInitialValue.job_description = this.translations[this.selectedLanguage]?.job_description;
+		this.formInitialValue.job_requirements = this.translations[this.selectedLanguage]?.job_requirements;
 	}
 
 	templateChanged(template: JobTemplate): void {

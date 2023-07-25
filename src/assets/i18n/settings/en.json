@@ -191,6 +191,7 @@
         "genders": "Genders",
         "visa_status": "Visa Status",
         "marital_status": "Marital Status",
+        "marital_status_v1": "Marital Status",
         "skills": "Skills",
         "languages": "Languages",
         "nationalities": "Nationalities",
@@ -235,6 +236,7 @@
         "locations.delete_confirmation": "Are you sure you want to delete this location?",
         "locations.restore_confirmation": "Are you sure you want to restore this location?",
         "locations.show_on_map": "Show On Map",
+        "locations.show_the_address_on_the_map": "Show the address on the map",
         "education_levels": "Education Levels",
         "study_majors": "Study Majors",
         "experience_levels": "Experience Levels",
@@ -275,10 +277,10 @@
         "theme_updated_successfully": "Theme updated successfully",
         "error_happened": "Error happened, while updating the theme",
         "update": "Update",
-        "background_and_buttons": "Background And Buttons",
+        "background_and_buttons": "Background and Buttons",
         "text_heading_color": "Text Heading Color",
         "global_text_colors": "Global Text Colors",
-        "active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links",
+        "active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons and Links",
         "evaluation_form_layouts": "Evaluation Form Layouts",
         "evaluation_form_layout": "Evaluation Form Layout",
         "name_of_layout": "Name Of Layout",
@@ -733,7 +735,8 @@
         "contractPeriod_create":"Contract period - Create",
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
-        "Officer" : "Officer"
+        "Officer" : "Officer",
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
 
     },
     "evaluation_form": {
@@ -1119,7 +1122,6 @@
         "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
-        "reset": "Reset",
         "reset_all_emails": "Reset All Email Templates",
         "reset_email_confirmation_header": "Reset Email Template",
         "reset_email_confirmation_body": "Are you sure you want to reset email template?",
@@ -1680,5 +1682,10 @@
     "delete": "Delete",
     "convert_candidate": "Convert Candidate To Application",
     "accept_candidate" : "Accept",
-    "reject_candidate": "Reject"
+    "reject_candidate": "Reject",
+    "mark_all_as_read":"Mark All as Read",
+    "notifications":"Notifications",
+    "copied":"Copied",
+    "unable_to_copy_link":"Unable to copy link",
+    "unable_to_copy":"Unable to copy"
 }}
