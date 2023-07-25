@@ -397,7 +397,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.educationLevels,
-				{ name: term, page },
+				{ name: term, page, sort: 'order:asc' },
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe(response => {
