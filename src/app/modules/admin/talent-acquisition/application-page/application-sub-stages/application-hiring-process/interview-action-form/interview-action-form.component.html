@@ -125,7 +125,16 @@
 				class="d-flex align-items-center w-100 mb-3 px-0"
 				*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 			>
-				<label class="w-50 mb-0">{{ interviewersLabels[i] }}</label>
+				<div class="w-50 d-flex">
+					<label class="col-lg-3 mb-0">{{ interviewersLabels[i] }}</label>
+					<hyr-dynamic-input-painter
+						[inputData]="interviewListenersFormInputs[i]"
+						[formGroup]="evaluationFromGroup"
+						class="w-100"
+						(checkboxUpdated)="interviewListenerChanged($event, i)"
+						[disabled]="!editableMode"
+					></hyr-dynamic-input-painter>
+				</div>
 				<hyr-dynamic-input-painter
 					[inputData]="evaluationFormInput"
 					[formGroup]="evaluationFromGroup"

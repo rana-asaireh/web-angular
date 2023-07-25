@@ -704,11 +704,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitInviteInterview(formValue: any): void {
-		const interviewers: { evaluation_form: string; interviewer: string }[] = [];
+		const interviewers: { evaluation_form: string; interviewer: string; listener: boolean }[] = [];
 		formValue.interviewers.forEach((interviewer: string) => {
 			interviewers.push({
 				interviewer,
-				evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+				listener: formValue?.evaluationForms?.[`listener${interviewer}`],
 			});
 		});
 		this.inviteBtnDisabled = true;
