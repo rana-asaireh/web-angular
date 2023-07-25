@@ -17,6 +17,7 @@
     "cancel": "إلغاء",
     "created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيد",
     "national_id": "الرقم الوطني",
-    "national_id_placeholder": "أدخل الرقم الوطني"
+    "national_id_placeholder": "أدخل الرقم الوطني",
+    "by_clicking_signup_You_agree_to_our":"بالنقر على تسجيل ، فإنك توافق على"
 }
 }
