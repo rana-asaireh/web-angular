@@ -2,7 +2,7 @@
 	<h6 class="modal-title w-100 fs-17 font-weight-bold gray-text-600 mb-3 text-center">
 		{{ 'talent_acquisition.reschedule_request' | translate }}
 	</h6>
-	<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
+	<hyr-button icon="close" (clicked)="modal.dismiss()"></hyr-button>
 </div>
 <div class="modal-body">
 	<hyr-interview-suggested-dates
@@ -16,17 +16,7 @@
 	<span>{{ 'talent_acquisition.reason' | translate }} : {{ suggestedDates?.reason }}</span>
 
 	<div class="d-flex mt-3">
-		<hyr-button
-			type="button"
-			classes="btn-outline-danger btn-sm px-3 mr-2"
-			label="talent_acquisition.reject"
-			(clicked)="openActionModal(false)"
-		></hyr-button>
-		<hyr-button
-			type="button"
-			classes="btn-outline-success btn-sm px-3 "
-			label="talent_acquisition.accept"
-			(clicked)="openActionModal(true)"
-		></hyr-button>
+		<hyr-button label="talent_acquisition.reject" (clicked)="openActionModal(false)"></hyr-button>
+		<hyr-button label="talent_acquisition.accept" (clicked)="openActionModal(true)"></hyr-button>
 	</div>
 </div>
