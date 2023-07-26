@@ -938,7 +938,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				interviewers.push({
 					interviewer,
 					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
-					listener: formValue?.evaluationForms?.[`listener${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				});
 			});
 			formValue.interviewers = interviewers;
