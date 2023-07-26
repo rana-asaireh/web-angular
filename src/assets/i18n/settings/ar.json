@@ -1407,7 +1407,7 @@
             "icon": "الايقونة",
             "accepted_types": "الانواع المقبولة",
             "with_bar": "مع شريط",
-            "vertical": "أفقي",
+            "vertical_key": "عامودي",
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
