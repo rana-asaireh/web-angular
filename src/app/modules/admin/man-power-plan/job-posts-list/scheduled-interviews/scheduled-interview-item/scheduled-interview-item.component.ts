@@ -346,7 +346,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.hasPermission =
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
 				!!this.interview.interviewers.find(
-					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData().user._id,
+					interviewer =>
+						interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
+						!interviewer.listener,
 				)) ||
 			this.currentUserService.isSuperAdmin();
 	}
