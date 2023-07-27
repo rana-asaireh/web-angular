@@ -38,6 +38,7 @@ export const apiPaths = {
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		me: environment.apiPath + '/me',
+		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 	},
 	admin: {
 		users: {
@@ -500,6 +501,7 @@ export const apiPaths = {
 			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
 			acceptRejectInterview: `${environment.apiPath}/interviews/{id}/accept-reject`,
 			shareInterviewWithApprovers: `${environment.apiPath}/interviews/{id}/share-with-approvers`,
+			rescheduleInterviewAction: `${environment.apiPath}/interviews/{id}/reschedule-action`,
 			shareOfferWithApprovers: environment.apiPath + '/job-offer/{id}/share-with-approvers',
 			shareOfferWithCandidate: environment.apiPath + '/job-offer/{id}/share-with-candidate',
 			getApplicationOffersHistory: environment.apiPath + '/job-offer/{id}/history',
@@ -703,6 +705,7 @@ export const apiPaths = {
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
 		interview: `${environment.apiPath}/interviews`,
+		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
@@ -715,6 +718,7 @@ export const apiPaths = {
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
+		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -793,6 +797,7 @@ export const apiPaths = {
 		DelayedVacancies: `${environment.apiPath}/dashboard/delayed-vacancies`,
 		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
 		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
+		getRjectedOffers: `${environment.apiPath}/dashboard/rejected-offers`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
@@ -822,6 +827,7 @@ export const apiPaths = {
 	notifications: {
 		getAll: `${environment.apiPath}/notifications`,
 		markAsSeen: `${environment.apiPath}/notifications/{id}/seen`,
+		markAllAsSeen: `${environment.apiPath}/notifications/seen`,
 	},
 	auditLog: {
 		getAll: `${environment.apiPath}/audit`,

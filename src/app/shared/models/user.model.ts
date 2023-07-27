@@ -43,6 +43,7 @@ export interface User {
 	microsoft_authentication?: MicrosoftUserAuthentication;
 	employer_info?: Employer;
 	is_site_manager: boolean;
+	uae_pass_profile_id?: string;
 }
 export interface UsersList {
 	docs?: User[];
@@ -92,6 +93,11 @@ export interface RouteParams {
 
 export interface UserData {
 	user: User;
+	token: string;
+}
+
+export interface EncryptedUserData {
+	user: string;
 	token: string;
 }
 

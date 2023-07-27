@@ -61,6 +61,10 @@ export class NotificationsService {
 		return this.http.put<void>(apiPaths.notifications.markAsSeen.replace('{id}', id), {});
 	}
 
+	markAllAsSeen(): Observable<void> {
+		return this.http.put<void>(apiPaths.notifications.markAllAsSeen, {});
+	}
+
 	handleInternalMessages({ actionName }: { actionName: string }): void {
 		if (!this.currentUserService.isCurrentUserLoggedIn()) {
 			return;

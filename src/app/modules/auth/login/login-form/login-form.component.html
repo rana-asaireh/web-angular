@@ -43,7 +43,9 @@
 			*ngFor="let loginProvider of loginProviders"
 			[ngClass]="
 				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
-				loginProvider.name
+				loginProvider.name +
+				' ' +
+				currentLanguage
 			"
 			(click)="loginByProvider(loginProvider)"
 			type="button"

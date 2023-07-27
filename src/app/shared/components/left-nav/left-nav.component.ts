@@ -89,7 +89,10 @@ export class LeftNavComponent implements OnInit {
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
 		return leftNav.find((section: LeftNavItem) => {
-			if (section.link && (currentRout.includes(section?.link) || currentRout.includes(section?.section))) {
+			if (
+				(section.link && currentRout.includes(section?.link) && currentRout.includes(section?.section)) ||
+				section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection))
+			) {
 				return true;
 			} else if (section.children && section.children.length) {
 				return !!this.getSelectedChild(section, currentRout);

@@ -55,7 +55,9 @@
 .ltr {
 	direction: ltr;
 }
-
+.text-transform-none {
+	text-transform: none !important;
+}
 /*this shouldn't be here cause its not helper*/
 ngb-pagination {
 	.page-item {
@@ -66,7 +68,9 @@ ngb-pagination {
 		}
 	}
 }
-
+.text-blue {
+	color: var(--blue);
+}
 .gray-text {
 	color: $text-color;
 }

@@ -13393,9 +13393,12 @@ ngb-pagination .page-item.active .page-link {
 }
 
 .modal-body {
-	color: #2d2f39;
+	color: var(--squid-ink);;
 }
 
+.material-icons-link {
+	background-color: var(--squid-ink);
+}
 .modal-close {
 	padding: 8px;
 	font-size: 16px;

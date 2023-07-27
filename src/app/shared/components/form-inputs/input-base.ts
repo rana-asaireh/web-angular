@@ -12,7 +12,7 @@ export interface FormInputConfig<T> {
 	withDelete?: boolean;
 	custom_hint?: string;
 	custom_hint_variable?: any;
-	custom_error_msg?: string;
+	custom_error_msg?: string[];
 	custom_error_variable?: number | string;
 	isFilterField?: boolean;
 }

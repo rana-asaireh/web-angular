@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { UserData } from '@shared/models/user.model';
+import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -110,11 +110,13 @@ export class CurrentUserService {
 		// TODO: read from user data then from local storage
 		return this.localStorageService.getLocalStorageItem('language') || this.defaultLanguage || LANGUAGE.EN;
 	}
-	getUserPermissions(): string[] {
-		const userData = this.getUserData();
+	getUserPermissions(user?: User): string[] {
+		if (!user) {
+			user = this.getUserData()?.user;
+		}
 		let permissions: Array<string> = [];
-		if (userData && !this.permissions.length && userData.user.roles) {
-			for (const role of userData.user.roles) {
+		if (user && !this.permissions.length && user?.roles) {
+			for (const role of user.roles) {
 				permissions = permissions.concat(role.permissions.map((perm: any) => perm.name.toLocaleLowerCase()));
 			}
 			return permissions;
@@ -137,8 +139,8 @@ export class CurrentUserService {
 		return false;
 	}
 
-	isSuperAdmin(): boolean {
-		const userPermissions = this.getUserPermissions();
+	isSuperAdmin(user?: User): boolean {
+		const userPermissions = this.getUserPermissions(user);
 		return this.hasSuperAdminPermission(userPermissions);
 	}
 
@@ -150,11 +152,14 @@ export class CurrentUserService {
 		return this.getUserData().user?.is_site_manager;
 	}
 
-	getUserRoles(): string[] {
+	getUserRoles(user?: User): string[] {
 		const userData = this.getUserData();
 		const fixedRoles: Array<string> = [];
-		if (userData && userData.user.roles) {
-			for (const role of userData.user.roles) {
+		if (!user) {
+			user = userData?.user;
+		}
+		if (user && user.roles) {
+			for (const role of user.roles) {
 				if (role.fixed && role.key) {
 					fixedRoles.push(role.key);
 				}
@@ -163,8 +168,8 @@ export class CurrentUserService {
 		return fixedRoles;
 	}
 
-	hasFixedRole(role: string): boolean {
-		const fixedRoles = this.getUserRoles();
+	hasFixedRole(role: string, user?: User): boolean {
+		const fixedRoles = this.getUserRoles(user);
 		return fixedRoles.indexOf(role) > -1;
 	}
 
@@ -326,8 +331,8 @@ export class CurrentUserService {
 	 * check if the current user roles has hiring manager
 	 * @returns boolean
 	 */
-	isHiringManager(): boolean {
-		return this.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
+	isHiringManager(user?: User): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER, user);
 	}
 
 	/**

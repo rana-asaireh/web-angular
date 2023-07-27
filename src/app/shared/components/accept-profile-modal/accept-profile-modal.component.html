@@ -1,6 +1,9 @@
 <div class="modal-header">
 	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.accept_profile' | translate }}
+		{{
+			(!fromCandidateSite ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reschedule_interview')
+				| translate
+		}}
 	</h6>
 </div>
 <div class="modal-body">
@@ -10,7 +13,7 @@
 			[inputData]="comment"
 			[formGroup]="formGroup"
 		></hyr-dynamic-input-painter>
-		<ng-container *ngIf="websiteSettings.suggest_interview_date">
+		<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
 			<div
 				*ngFor="let suggestDate of suggestedDates?.controls; let index = index"
 				class="d-flex flex-column mt-2 border-bottom"
@@ -68,7 +71,7 @@
 	<hyr-button
 		type="button"
 		classes="btn-primary"
-		label="talent_acquisition.save"
+		[label]="!fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request'"
 		(clicked)="confirmClicked()"
 	></hyr-button>
 </div>

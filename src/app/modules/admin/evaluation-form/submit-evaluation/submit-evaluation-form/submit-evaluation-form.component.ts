@@ -37,6 +37,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Input() action = 'create';
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	@Input() evaluationFormScore = 100;
+	@Input() enableLineScore = true;
 	@Output() removeSectionClicked = new EventEmitter<any>();
 	@Output() moveUpSectionClicked = new EventEmitter<any>();
 	@Output() moveDownSectionClicked = new EventEmitter<any>();

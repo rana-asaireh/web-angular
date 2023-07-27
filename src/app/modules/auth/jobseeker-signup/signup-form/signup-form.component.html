@@ -9,7 +9,13 @@
 		<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
 	</div>
 	<div class="my-3" *ngIf="showNationalIdInput && nationalId">
-		<hyr-form-input [input]="nationalId" [form]="form" class="my-5" id="nationalId"></hyr-form-input>
+		<hyr-form-input
+			[input]="nationalId"
+			[form]="form"
+			class="my-5"
+			id="nationalId"
+			(textBoxUpdated)="validateNationalId($event)"
+		></hyr-form-input>
 	</div>
 	<div class="my-3">
 		<hyr-form-input

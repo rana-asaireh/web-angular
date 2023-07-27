@@ -17,6 +17,7 @@
         "profile_pic": "الصورة الشخصية",
         "elevator_pitch": "الخطوة التالية",
         "other_search": "أخرى",
+        "universities":"جامعات",
         "shared_jobs": "الوظائف المشاركة",
         "shared_applications": "الطلبات المشاركة",
         "employees": "الموظفين",
@@ -277,6 +278,10 @@
        "owner_first_name":"الاسم الاول للمالك",
        "owner_second_name":"الاسم الثاني للمالك",
          "registered_date":"تاريخ التسجيل",
-         "activity_status":"حالة النشاط"
+         "activity_status":"حالة النشاط",
+         "blacklisted":"مدرج في قائمة الحجب",
+        "active_offers":"العروض الفعالة",
+        "rejection_date_to":"تاريخ الرفض إلى",
+        "rejection_date_from":"تاريخ الرفض من"
     }
 }

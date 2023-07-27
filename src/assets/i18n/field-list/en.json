@@ -17,6 +17,7 @@
         "profile_pic": "Profile Picture",
         "elevator_pitch": "Elevator Pitch",
         "other_search": "Others",
+        "universities":"Universities",
         "shared_jobs": "Shared Jobs",
         "shared_applications": "Shared Applications",
         "employees": "Employees",
@@ -277,6 +278,10 @@
         "owner_first_name":"Owner First Name",
          "owner_second_name":"Owner Second Name",
          "registered_date":"Registered Date",
-        "activity_status":"Activity Status"
+        "activity_status":"Activity Status",
+        "active_offers":"Active offers",
+        "rejection_date_to":"Rejection date to",
+        "rejection_date_from":"Rejection date from",
+        "blacklisted":"Blacklisted"
     }
 }

@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { SurveyGetModel } from '@shared/models/survey.model';
-
+import { DEFAULT_EVALUATION_FORM_SCORE } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-marking-criteria-form',
 	templateUrl: './marking-criteria-form.component.html',
@@ -21,6 +21,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	@Input() valuesDuplicated = false;
 	@Input() fromSurvey = false;
 	@Input() evaluationFormScore!: number;
+	@Input() enableLineScore!: boolean;
 	markingCriteria: FormArray = new FormArray([]);
 	markingCriterionName = new TextBox({
 		key: 'name',
@@ -55,7 +56,9 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 				validation: {
 					required: true,
 					min: 1,
-					max: this.evaluationFormScore,
+					...((this.evaluationFormScore === DEFAULT_EVALUATION_FORM_SCORE || this.enableLineScore) && {
+						max: this.evaluationFormScore,
+					}),
 				},
 			});
 		}

@@ -191,6 +191,7 @@
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",
+        "marital_status_v1": "الحالة الإجتماعية",
         "skill": "مهارة",
         "language": "لغة",
         "benefit": "ميزة",
@@ -229,6 +230,7 @@
         "locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
         "locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
         "locations.show_on_map": "أظهر على الخريطة",
+        "locations.show_the_address_on_the_map": "أظهِر العنوان على الخريطة",
         "current_statuses": "الحالات الحالية",
         "performance_results": "نتائج الأداء",
         "key_talents": "المواهب الرئيسية",
@@ -724,7 +726,9 @@
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
-         "Officer": "ضابط التهيئة"
+        "Officer": "ضابط التهيئة",
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
+
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1502,7 +1506,7 @@
             "Webhook" : "رسائل أخطاء الويبهوك",
             "Website" : "رسائل أخطاء الموقع الألكتروني",
             "Zoom" : "رسائل أخطاء زوم",
-            "Tags" : "رسائل أخطاء العلامات",           
+            "Tags" : "رسائل أخطاء العلامات",
             "Assessment builder": "منشئ التقييمات",
             "Candidate search": "بحث المرشح",
             "Data translations": "ترجمة البيانات",
@@ -1643,6 +1647,11 @@
         "delete": "حذف",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
         "accept_candidate" : "قبول",
-        "reject_candidate": "رفض"
+        "reject_candidate": "رفض",
+        "mark_all_as_read":"تحديد الكل كمقروء",
+        "notifications":"الإشعارات",
+        "copied":"نُسخ",
+        "unable_to_copy_link":"لا يمكن نسخ الربط",
+        "unable_to_copy":"غير قادر على النسخ"
 }
 }

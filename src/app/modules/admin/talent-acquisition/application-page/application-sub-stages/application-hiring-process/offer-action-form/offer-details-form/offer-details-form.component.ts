@@ -220,9 +220,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
-		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
-			this.getRoutingDocs();
+
+		if (this.websiteSettings?.show_routing_docs) {
 			this.isOfferWithRoutingDoc();
+			if (this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
 		}
 		this.currentStageName =
 			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
@@ -311,9 +314,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
-			this.getRoutingDocs();
+		if (this.websiteSettings?.show_routing_docs) {
 			this.isOfferWithRoutingDoc();
+			if (this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
 		} else {
 			this.withRoutingDoc = false;
 		}

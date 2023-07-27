@@ -36,7 +36,7 @@
 					[canEdit]="
 						(isEmployer ? !item.deleted : item[type + '_enabled']) &&
 						canUpdate &&
-						(!isAgeGroup || item[type] !== 'Any')
+						(!isAgeGroup || (item[type] !== 'Any' && item[type] !== 'أي'))
 					"
 					[deleted]="isEmployer ? !!item.deleted : !item[type + '_enabled']"
 				></hyr-list-card>
