@@ -46,6 +46,7 @@ export class EvaluationResultsService {
 		modal.componentInstance.content = evaluationFormLayoutContent;
 		modal.componentInstance.showComment = evaluationResult.evaluation_form.show_comment;
 		modal.componentInstance.candidateName = `${application.jobseeker.first_name} ${application.jobseeker.last_name}`;
+		modal.componentInstance.candidate_refrance_no = `${application.jobseeker.job_seeker_sequential_id}`;
 		modal.componentInstance.layoutVariables = {
 			position: application.job_post.basic_details.title,
 			full_name: `${application.jobseeker.first_name} ${application.jobseeker.last_name}`,
