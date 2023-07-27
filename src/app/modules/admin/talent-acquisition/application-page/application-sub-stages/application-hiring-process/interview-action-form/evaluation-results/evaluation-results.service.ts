@@ -2,12 +2,15 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { Interviewer } from '@shared/models/interview.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class EvaluationResultsService {
+	fullNamePipe = new FullNamePipe();
 	constructor(private modalService: NgbModal) {}
 
 	viewEvaluationForm(
@@ -16,6 +19,7 @@ export class EvaluationResultsService {
 		disableForm: boolean,
 		evaluationFormLayoutContent: string,
 		application: Applicant,
+		interviewers: Interviewer[],
 	): void {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
@@ -46,6 +50,9 @@ export class EvaluationResultsService {
 		modal.componentInstance.content = evaluationFormLayoutContent;
 		modal.componentInstance.showComment = evaluationResult.evaluation_form.show_comment;
 		modal.componentInstance.candidateName = `${application.jobseeker.first_name} ${application.jobseeker.last_name}`;
+		modal.componentInstance.interviewers = interviewers
+			?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
+			?.join(', ');
 		modal.componentInstance.layoutVariables = {
 			position: application.job_post.basic_details.title,
 			full_name: `${application.jobseeker.first_name} ${application.jobseeker.last_name}`,

@@ -69,22 +69,26 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / this.evaluationResults.length;
 			this.averageScore = (this.averageScore / 100.0) * this.scoreFullMark;
 		}
-		this.interviewers.forEach(interviewer => {
-			if (
-				!this.evaluationResults.find(
-					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
-				)
-			) {
-				// add the interviewers that didn't submit any evaluation yet
-				this.allEvaluationResults.push({
-					by: {
-						first_name: interviewer.interviewer.first_name,
-						middle_name: interviewer.interviewer.middle_name,
-						last_name: interviewer.interviewer.last_name,
-					},
-				} as any);
-			}
-		});
+		this.interviewers
+			.filter(interviewer => {
+				return !interviewer?.listener;
+			})
+			.forEach(interviewer => {
+				if (
+					!this.evaluationResults.find(
+						evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
+					)
+				) {
+					// add the interviewers that didn't submit any evaluation yet
+					this.allEvaluationResults.push({
+						by: {
+							first_name: interviewer.interviewer.first_name,
+							middle_name: interviewer.interviewer.middle_name,
+							last_name: interviewer.interviewer.last_name,
+						},
+					} as any);
+				}
+			});
 	}
 
 	getActiveLayout(): void {

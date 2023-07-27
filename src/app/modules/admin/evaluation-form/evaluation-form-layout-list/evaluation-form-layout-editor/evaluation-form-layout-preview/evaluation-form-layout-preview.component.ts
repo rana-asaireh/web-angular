@@ -22,6 +22,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() totalScore = 0;
 	@Input() content = '';
 	@Input() candidateName = '';
+	@Input() interviewers = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -54,6 +55,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\$\{company_name\}/g, settings.company_name)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
 				.replace(/\$\{candidate_name\}/g, this.candidateName)
+				.replace(/\$\{interviewers\}/g, this.interviewers)
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template

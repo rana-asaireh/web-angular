@@ -21,7 +21,7 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/gene
 })
 export class EvaluationFormLayoutEditorComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	layoutVariables = ['${logo}', '${company_name}', '${content}', '${candidate_name}'];
+	layoutVariables = ['${logo}', '${company_name}', '${content}', '${candidate_name}', '${interviewers}'];
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
