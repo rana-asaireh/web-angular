@@ -894,7 +894,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	interviewListenerChanged($event: any, index: number): void {
 		const evaluationFormControl = this.evaluationFormsFormGroup.get(this.evaluationFormInputs[index].key);
-		$event.event?.control?.value ? evaluationFormControl?.disable() : evaluationFormControl?.enable();
+		$event.event?.control?.value
+			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
+			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {
