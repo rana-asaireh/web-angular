@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_EVALUATION_FORM_SCORE } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
 
@@ -33,10 +34,13 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
+	hideQuestionWeight = false;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,6 +67,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
 				});
 			}
+			this.hideQuestionWeight =
+				settings.hide_comment_section_in_evaluation_form && this.currentUserService.isInterviewer();
 			this.contentToBeViewed = {
 				content: this.content,
 				inputs: {
@@ -80,6 +86,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					scoreFullMark: this.scoreFullMark,
 					evaluationFormScore: this.evaluationFormScore,
 					showComment: this.showComment,
+					hideQuestionWeight: this.hideQuestionWeight,
 				},
 			};
 		});
