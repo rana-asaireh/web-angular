@@ -38,6 +38,8 @@ export interface InviewsInterviewResult {
 
 export interface InviewsStatusResponse {
 	status: string;
+	invited_on?: Date;
+	invitation_link?: string;
 }
 
 export interface TargetProfile {
@@ -147,4 +149,14 @@ export interface InviewsSubscription {
 	plan_title: string;
 	days: number;
 	status: string;
+}
+
+export interface inviewsInvitationStatus {
+	status: string;
+	invited_on?: Date;
+	invitation_link?: string;
+}
+
+export interface InviewsJobDetails {
+	name: string;
 }

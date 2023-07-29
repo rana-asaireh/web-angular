@@ -6,6 +6,7 @@ import {
 	BigFiveMapper,
 	InviewsInterviewResult,
 	InviewsJob,
+	InviewsJobDetails,
 	InviewsJobResponse,
 	InviewsJobView,
 	InviewsLookup,
@@ -94,10 +95,20 @@ export class InviewsService {
 		);
 	}
 
+	withdrawInvitation(data: { invitationId: string }): Observable<any> {
+		return this.http.post(apiPaths.integrations.inviews.withdrawInvitation.replace('{id}', data.invitationId), {});
+	}
+
 	downloadInviewsReport(invitationId: string): Observable<Blob> {
 		return this.http.get(apiPaths.integrations.inviews.downloadInviewsReport.replace('{id}', invitationId), {
 			responseType: 'blob',
 		});
+	}
+
+	getInviewsJobDetails(data: { inviewsJobId: string }): Observable<InviewsJobDetails> {
+		return this.http.get<InviewsJobDetails>(
+			apiPaths.integrations.inviews.inviewsJobDetails.replace('{id}', data.inviewsJobId),
+		);
 	}
 
 	cultureFitLevel(value: number): string {

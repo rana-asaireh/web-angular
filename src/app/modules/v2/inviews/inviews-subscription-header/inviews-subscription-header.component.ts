@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { InviewsSubscription } from '@shared/models/inviews.model';
+import { InviewsService } from '../services/inviews.service';
 
 @Component({
 	selector: 'hyr-inviews-subscription-header',
@@ -9,8 +10,9 @@ import { InviewsSubscription } from '@shared/models/inviews.model';
 export class InviewsSubscriptionHeaderComponent implements OnChanges {
 	@Input() subscription: InviewsSubscription | undefined;
 	subscriptionClass = '';
+	expired = false;
 	document = document;
-	constructor() {}
+	constructor(private inviewsService: InviewsService) {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.subscription?.currentValue) {
 			this.changeBackgroundClass();
@@ -29,7 +31,11 @@ export class InviewsSubscriptionHeaderComponent implements OnChanges {
 			) {
 				this.subscriptionClass = 'bg-subscription-nocredit';
 			}
-			if (this.subscription?.status === 'NOT_ACTIVE') {
+			if (
+				this.subscription?.status === 'NOT_ACTIVE' ||
+				!this.inviewsService.checkSubscription(this.subscription)
+			) {
+				this.expired = true;
 				this.subscriptionClass = 'bg-subscription-expire';
 			}
 		}

@@ -1,5 +1,13 @@
 {
     "inviews": {
+        "job_name" : "اسم الوظيفة",
+        "invited_on" : "تم دعوته بتاريخ",
+        "invalid_subscription" : "هذه الوظيفة غير مرتبطة مع انفيوز",
+        "copy_link" : "نسخ رابط الدعوة",
+        "withdraw_the_invitation" : "سحب الدعوة",
+        "withdrawed_invitation_successfully" : "تم سحب دعوة إنفيوز بنجاح",
+        "no_job" : "هذه المرحلة غير مرتبطة بأي وظيفة من إنفيوز",
+        "inviews_result" : "نتيجة إنفيوز",
         "you_need_to_renew": "الاشتراك ليس فعال",
         "move_back_header": "الرجوع إلى المرحلة السابفة",
         "move_back_body": "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",

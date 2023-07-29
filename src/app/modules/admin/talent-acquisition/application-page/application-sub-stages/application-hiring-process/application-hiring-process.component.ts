@@ -58,8 +58,10 @@ import { InviewsService } from '@v2/inviews/services/inviews.service';
 import {
 	InviewsInterviewResult,
 	InviewsInvitation,
+	InviewsJobDetails,
 	InviewsSubscription,
 	InvitationBody,
+	inviewsInvitationStatus,
 } from '@shared/models/inviews.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
@@ -128,9 +130,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
 	cuurentLanguage = '';
-	inviewsInvitationStatus = '';
+	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
+	inviewsJobDetails: InviewsJobDetails | undefined;
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
+	hasInviewsJob = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -373,12 +377,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	loadInviewsStatus(): void {
 		this.isInviewsActionVisible = true;
 		this.isInviewsLoading = true;
-		this.inviewsInvitationStatus = '';
+		this.inviewsInvitationStatus = { status: '' };
 		this.inviewsInterviewResult = undefined;
 		this.loadInviewsSubscription();
 		const inviewsInvitation = this.application.inviews_invitations.find(inviews => {
 			return inviews.stage_id === this.stageToView?._id;
 		});
+		const inviewJobId =
+			this.application.current_stage.stage._id === this.stageToView?._id
+				? this.application.current_stage.inviews_job
+				: inviewsInvitation
+				? inviewsInvitation.inviews_job_post
+				: '';
+		inviewJobId
+			? (this.loadInviewsJobDetails(inviewJobId), (this.hasInviewsJob = true))
+			: (this.hasInviewsJob = false);
+		console.log(this.hasInviewsJob);
 		if (inviewsInvitation) {
 			this.getInviewsStatus(inviewsInvitation);
 		} else {
@@ -386,9 +400,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
+	loadInviewsJobDetails(inviewsJobId: string): void {
+		this.inviewsService.getInviewsJobDetails({ inviewsJobId }).subscribe(result => {
+			this.inviewsJobDetails = result;
+		});
+	}
+
 	getInviewsStatus(inviewsInvitation: InviewsInvitation): void {
 		this.inviewsService.getInviewsStatus(inviewsInvitation.invitation_id).subscribe(status => {
-			this.inviewsInvitationStatus = status.status;
+			this.inviewsInvitationStatus = status;
 			if (status.status === INVIEWS_INVITATION_STATUS.SUBMITTED) {
 				this.inviewsService
 					.getInterviewResult(inviewsInvitation.invitation_id, inviewsInvitation.inviews_job_post)
@@ -399,6 +419,24 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			} else {
 				this.isInviewsLoading = false;
 			}
+		});
+	}
+
+	withdrawInviewsInvitation(): void {
+		const currentInvitation = this.currentInviewsInvitation;
+		if (currentInvitation) {
+			this.inviewsService.withdrawInvitation({ invitationId: currentInvitation.invitation_id }).subscribe(() => {
+				this.toastService.show(this.translateService.instant('inviews.withdrawed_invitation_successfully'), {
+					classname: 'bg-success text-light',
+				});
+				this.refreshApplicant.emit();
+			});
+		}
+	}
+
+	get currentInviewsInvitation(): InviewsInvitation | undefined {
+		return this.application.inviews_invitations.find(invitation => {
+			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
 		});
 	}
 
@@ -423,9 +461,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.refreshApplicant.emit();
 			});
 		} else {
-			const currentInvitation = this.application.inviews_invitations.find(invitation => {
-				return invitation.inviews_job_post === this.application.current_stage.inviews_job;
-			});
+			const currentInvitation = this.currentInviewsInvitation;
 
 			if (currentInvitation) {
 				this.inviewsService.resendInvitation(currentInvitation?.invitation_id, invitationBody).subscribe(() => {

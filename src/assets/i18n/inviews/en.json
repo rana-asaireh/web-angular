@@ -1,5 +1,13 @@
 {
     "inviews": {
+        "job_name" : "Job Name",
+        "invited_on" : "Invited on",
+        "invalid_subscription" : "You don't have a valid subscription",
+        "copy_link" : "Copy Link",
+        "withdraw_the_invitation" : "Withdraw the invitation",
+        "withdrawed_invitation_successfully" : "Withdrawed inviews invitation successfully",
+        "no_job" : "This stage is not associated with any inviews posts",
+        "inviews_result" : "Inviews Result",
         "you_need_to_renew": "Your subscription is not active",
         "move_back_header": "Move Back to Previous Stage",
         "move_back_body": "Are you sure you want to move candidates to {{stage}}",
@@ -106,7 +114,7 @@
         "renewal" : "Auto Renewal",
         "invitation_generated_successfully" : "Invitation generated successfully",
         "generate_inviews_invitation": "Generate Inviews invitation",
-        "resend_inviews_invitation": "Resend Inviews invitation",
+        "resend_inviews_invitation_v1": "Re-invite",
         "refresh_status": "Refresh Status",
         "invited": "Invited",
         "in_progress": "In Progress",

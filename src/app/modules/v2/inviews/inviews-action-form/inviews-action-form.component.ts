@@ -1,8 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
-import { InviewsInterviewResult, InviewsSubscription } from '@shared/models/inviews.model';
+import {
+	InviewsInterviewResult,
+	InviewsJobDetails,
+	InviewsSubscription,
+	inviewsInvitationStatus,
+} from '@shared/models/inviews.model';
 import { InviewsService } from '../services/inviews.service';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 
@@ -14,13 +19,18 @@ import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 export class InviewsActionFormComponent implements OnChanges {
 	@Input() application!: Applicant;
 	@Input() editableMode = false;
+	@Input() inviewsJobDetails: InviewsJobDetails | undefined;
 	@Input() inviewsInterviewResult: InviewsInterviewResult | undefined;
-	@Input() inviewsInvitationStatus!: string;
+	@Input() inviewsInvitationStatus!: inviewsInvitationStatus;
 	@Input() isInviewsLoading = true;
+	@Input() hasInviewsJob = false;
 	@Input() subscription: InviewsSubscription | undefined;
 	@Output() sendInvitation = new EventEmitter();
+	@Output() invitationWithdrawed = new EventEmitter();
 	@Output() refreshStatus = new EventEmitter();
 	@Output() downloadReport = new EventEmitter();
+	@ViewChild('myIframe') public myIframe: any;
+
 	STATUS = INVIEWS_INVITATION_STATUS;
 	safeUrl!: SafeUrl;
 	canSendInvitation = false;
@@ -30,6 +40,13 @@ export class InviewsActionFormComponent implements OnChanges {
 		public domSanitizer: DomSanitizer,
 		private inviewsService: InviewsService,
 	) {}
+	test(): void {
+		console.log(this.myIframe);
+		if (this.myIframe) {
+			const iframDoc = this.myIframe.nativeElement.contentWindow.document as any;
+			iframDoc.querySelector('.css-hs2rr0').style.backgroundColor = 'red';
+		}
+	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.inviewsInterviewResult?.currentValue?.report_link) {
 			this.configureSafeUrl();
@@ -39,12 +56,11 @@ export class InviewsActionFormComponent implements OnChanges {
 		}
 		if (changes?.inviewsInvitationStatus) {
 			this.canSendInvitation = [
-				this.STATUS.INVITED,
 				this.STATUS.REJECTED,
 				this.STATUS.INCOMPLETE,
 				this.STATUS.WITHDRAWED,
 				'',
-			].includes(this.inviewsInvitationStatus);
+			].includes(this.inviewsInvitationStatus.status);
 		}
 	}
 
