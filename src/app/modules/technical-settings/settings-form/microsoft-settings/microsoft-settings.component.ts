@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { MICROSOFT_SEND_INTERVIEW_TIME } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -58,6 +59,21 @@ export class MicrosoftSettingsComponent implements OnChanges {
 		key: 'microsoft_client_secret',
 		label: 'technical_settings.microsoft.client_secret',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+
+	microsoftSendInterviewTime: DynamicInput = {
+		key: 'microsoft_send_interview_time',
+		label: 'technical_settings.microsoft.send_interview_time',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: Object.values(MICROSOFT_SEND_INTERVIEW_TIME).map((value: string) => {
+			return {
+				_id: value,
+				option: `technical_settings.microsoft.${value}`,
+			};
+		}),
 		validations: {
 			exists: true,
 		},
