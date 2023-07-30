@@ -44,3 +44,8 @@ export const ALL_LANGUAGES_NAMES_TYPES = {
 		[LANGUAGE_TEXT_TYPE.FULL_TEXT]: LANGUAGE_FULL_TEXT.AR,
 	},
 };
+
+export const MICROSOFT_SEND_INTERVIEW_TIME = {
+	AFTER_CANDIDATE_ACCEPTANCE: 'after_candidate_acceptance',
+	AFTER_INTERVIEW_CREATION: 'after_interview_creation',
+};

@@ -168,7 +168,10 @@
             "api_link": "API Link",
             "scope": "Scope",
             "client_id": "Client id",
-            "client_secret": "Client Secret"
+            "client_secret": "Client Secret",
+            "send_interview_time": "Send interview time",
+            "after_candidate_acceptance": "After candidate acceptance",
+            "after_interview_creation": "After interview creation"
         },
         "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email",
         "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users",
