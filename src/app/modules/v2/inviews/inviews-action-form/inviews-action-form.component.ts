@@ -35,6 +35,7 @@ export class InviewsActionFormComponent implements OnChanges {
 	safeUrl!: SafeUrl;
 	canSendInvitation = false;
 	isSubscriptionActive = false;
+	showInvitationDate = false;
 	constructor(
 		public modalService: NgbModal,
 		public domSanitizer: DomSanitizer,
@@ -60,6 +61,9 @@ export class InviewsActionFormComponent implements OnChanges {
 				this.STATUS.WITHDRAWED,
 				'',
 			].includes(this.inviewsInvitationStatus.status);
+			this.showInvitationDate = ![this.STATUS.INCOMPLETE, this.STATUS.WITHDRAWED].includes(
+				this.inviewsInvitationStatus.status,
+			);
 		}
 	}
 
