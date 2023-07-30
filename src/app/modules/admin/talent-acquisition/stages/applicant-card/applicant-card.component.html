@@ -10,6 +10,7 @@
 					(applicationRated)="reloadApplication.emit()"
 					(applicationRanked)="reloadApplication.emit()"
 					(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
+					(searchSubmitted)="reloadApplication.emit()"
 				></hyr-applicant-actions-list>
 				<span class="text-primary font-weight-bold">
 					{{ currentStageName?.translations?.[currentLanguage]?.name || currentStageName?.name }}</span

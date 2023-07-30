@@ -57,6 +57,7 @@ export const CHECKLIST_STATUS_CODE = {
 	ACCEPTED: 1,
 	REJECTED: 0,
 	CONFIRMED: 4,
+	WAITING: 3,
 };
 export const STAGE_ORDER = {
 	APPLIED: 1,
@@ -99,6 +100,18 @@ export const ASSESSMENT_ACTIONS = {
 	START: 'start',
 	NEXT_QUESTION: 'next_question',
 };
+
+export const RESCHEDULE_INTERVIEW_ACTIONS = {
+	ACCEPT: 'accept',
+	REJECT: 'reject',
+};
+
+export const RESCHEDULE_INTERVIEW_STATUS = {
+	PENDING: 2,
+	ACCEPT: 1,
+	REJECT: 0,
+};
+
 export const ACTION_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',

@@ -68,7 +68,7 @@ export class ThemeComponent implements OnInit {
 				this.isDisabled = false;
 				// trigger update theme
 				this.websiteSettingsService.getWebsiteSettings().subscribe(() => {});
-				this.toastService.show(this.translateService.instant('settings.dropdown_values.created_successfully'), {
+				this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
 					classname: 'bg-success text-light',
 				});
 			},

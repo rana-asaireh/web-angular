@@ -54,9 +54,8 @@ export class DictionaryService {
 	}
 
 	getItemsByCategory(category: string, options: any): Observable<CategoryDictionaryItemsGetModel> {
-		const url = `${apiPaths.admin.dictionary.getByCategory.replace('{name}', category)}
-		?sort=${options.sort || ''}&page=${options.page || ''}&term=${options.term || ''}`;
-		return this.http.get(url).pipe(
+		const url = `${apiPaths.admin.dictionary.getByCategory.replace('{name}', category)}`;
+		return this.http.get(url, { params: options }).pipe(
 			map((data: any) => {
 				return data;
 			}),

@@ -16,6 +16,7 @@ import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { GeneralInfoModalComponent } from './general-info-modal/general-info-modal.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -40,7 +41,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		private tagsService: TagsService,
 		private router: Router,
 		private route: ActivatedRoute,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 	) {}
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
@@ -51,10 +52,16 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
 		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
 	];
+	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
+	USER_TYPES = USER_TYPES;
 	ngOnChanges(): void {
 		this.getProfileImage();
 		this.getCurrentWork();
+		// ::TODO: implement it with social media for profiles
+		// this.initSocialLinks()
 	}
 
 	getProfileImage(): void {
@@ -139,4 +146,16 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		generalModal.componentInstance.profile = this.profile;
 		generalModal.result.then(() => this.profileUpdated.emit());
 	}
+
+	// ::TODO: implement it with social media for profile
+	// initSocialLinks(): void {
+	// 	this.socials = Object.entries(this.schema)
+	// 		.filter(value => value[1].type === 'social' && value[1].existed)
+	// 		.map(value => {
+	// 			return {
+	// 				key: value[0],
+	// 				...value[1],
+	// 			};
+	// 		});
+	// }
 }

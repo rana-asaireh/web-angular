@@ -26,10 +26,10 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 
-	<div *ngIf="!isLoading && offerLettersList?.docs?.length" class="d-flex flex-column">
+	<div *ngIf="!isLoading && offerLettersList?.totalDocs" class="d-flex flex-column">
 		<div
 			class="d-flex flex-wrap row-cols-sm-2 my-3 row-cols-xl-3 mx-n2"
-			*ngIf="!isLoading && offerLettersList?.docs?.length"
+			*ngIf="!isLoading && offerLettersList?.totalDocs"
 		>
 			<hyr-offer-letters-item
 				[canUpdate]="canUpdate"
@@ -46,7 +46,7 @@
 	</div>
 
 	<hyr-no-results-found
-		[noResultsFound]="!isLoading && !offerLettersList?.docs?.length"
+		[noResultsFound]="!isLoading && !offerLettersList?.totalDocs"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 

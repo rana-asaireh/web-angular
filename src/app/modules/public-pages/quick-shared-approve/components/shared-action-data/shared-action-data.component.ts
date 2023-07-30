@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -29,18 +30,37 @@ export class SharedActionDataComponent implements OnInit {
 		INTERVIEW_ACTION: string;
 		CANDIDATE_OFFER_ACTION: string;
 	};
+	@Input() currentStageName!: string;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
+	recruiters = '';
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
+	language = '';
 
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.showCandidateDetails = this.canShowCandidateDetails();
-		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+		this.language = this.currentUserService.getCurrentLanguage();
+		this.translateService.getTranslation(this.language).subscribe(() => {
 			this.setPageDetails();
 		});
+		this.fillRecruiters();
+	}
+
+	fillRecruiters(): void {
+		const recruitersObject =
+			this.actionType === this.pageActions.JOB_REQUISITION_ACTION
+				? this.jobPost?.basic_details?.recruiters
+				: this.actionType === this.pageActions.APPROVER_OFFER_ACTION
+				? this.jobItem?.job_post?.basic_details?.recruiters
+				: undefined;
+		if (recruitersObject) {
+			this.recruiters = recruitersObject
+				.map(recruiter => recruiter.full_name)
+				.join(this.language === LANGUAGE.AR ? ' ، ' : ' , ');
+		}
 	}
 
 	actionClickedEvent(): void {
@@ -61,7 +81,9 @@ export class SharedActionDataComponent implements OnInit {
 				title: this.translateService.instant('talent_acquisition.profile_approval'),
 			},
 			[this.pageActions.APPROVER_OFFER_ACTION]: {
-				title: this.translateService.instant('talent_acquisition.offer_approval'),
+				title: this.translateService.instant('talent_acquisition.offer_approval_stage', {
+					stageName: this.currentStageName,
+				}),
 			},
 			[this.pageActions.INTERVIEW_ACTION]: {
 				title: this.translateService.instant('talent_acquisition.interview_invitation'),

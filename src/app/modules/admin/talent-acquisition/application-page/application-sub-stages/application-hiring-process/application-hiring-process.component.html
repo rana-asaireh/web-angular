@@ -12,7 +12,9 @@
 		[selectedDates]="selectedDates"
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
+		[isLoading]="isLoading"
 		(refreshApplicant)="refreshApplicant.emit({})"
+		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 	></hyr-interview-action-form>
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action

@@ -54,6 +54,7 @@ export class InputBuilderService {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
 				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
+				...(isNotNullable(formValues.dropdownValues) && { withDeleted: true }),
 				...(isNotNullable(formValues.can_accept_custom_values) && {
 					isTagMenu: true,
 					customTagHint: 'others.press_enter_to_add',
@@ -66,6 +67,9 @@ export class InputBuilderService {
 				}),
 				...(isNotNullable(formValues.is_birth_date) && {
 					is_birth_date: formValues.is_birth_date,
+				}),
+				...(formValues.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
+					setCurrentTimeAsValueForTimePicker: false,
 				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {

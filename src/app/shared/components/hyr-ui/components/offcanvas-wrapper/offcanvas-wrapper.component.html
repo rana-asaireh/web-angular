@@ -1,13 +1,20 @@
-<div class="offcanvas-container" (click)="clicked($event)" [ngClass]="isCanvasOpen ? 'open' : ''">
+<div class="offcanvas-container" [ngClass]="isCanvasOpen ? 'open' : ''">
+	<div class="backdrop-container" [ngClass]="isCanvasOpen ? 'open' : ''" (click)="clickedOutside()"></div>
+
 	<aside
 		class="position-fixed bg-white h-100 d-flex flex-column right-0 overflow-auto"
 		[ngClass]="isCanvasOpen ? size : ''"
 	>
 		<div class="offcanvas-header py-3 px-4 d-flex justify-content-between align-items-center">
-			<h5 class="fs-18 m-0">
+			<h5 class="fs-18 m-0" [ngClass]="canShowMarkAllAsRead ? ' d-none d-md-block' : ''">
 				{{ offcanvasSchema.title ? (offcanvasSchema.title | translate) : '' }}
 			</h5>
-			<div class="offcanvas-close">
+			<a class="cursor-pointer" (click)="markAllAsReadClicked.emit()" *ngIf="canShowMarkAllAsRead">
+				<span class="text-blue fs-12">
+					{{ 'settings.mark_all_as_read' | translate }}
+				</span>
+			</a>
+			<div class="offcanvas-close" [ngClass]="canShowMarkAllAsRead ? 'd-block  d-md-none  ' : ''">
 				<hyr-button
 					[curve]="true"
 					type="btn-light"

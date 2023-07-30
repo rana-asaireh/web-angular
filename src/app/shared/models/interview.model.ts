@@ -93,6 +93,7 @@ export interface InterviewGETModel {
 		middle_name: string;
 		last_name: string;
 	};
+	reschedule_suggestions: SuggestedDate;
 	evaluation: Evaluation[];
 	active: boolean;
 	stage: string;
@@ -101,7 +102,23 @@ export interface InterviewGETModel {
 	reminder?: string;
 }
 
+export interface RescheduleInterviewBody {
+	dates: Date[];
+	timeszone: string;
+	reason: string;
+}
+
 export interface InterviewGETModelPaginated extends PaginatedResponse {
 	docs: InterviewGETModel[];
 }
 export type interviewType = 'upcoming' | 'scheduled' | 'completed' | 'cancelled';
+
+export interface SuggestedDate {
+	status?: number;
+	dates: Date[];
+	by: string;
+	timezone: string;
+	stage: string;
+	_id: string;
+	reason?: string;
+}

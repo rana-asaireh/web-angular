@@ -203,6 +203,7 @@
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",
+        "marital_status_v1": "الحالة الإجتماعية",
         "skill": "مهارة",
         "language": "لغة",
         "benefit": "ميزة",
@@ -241,6 +242,7 @@
         "locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
         "locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
         "locations.show_on_map": "أظهر على الخريطة",
+        "locations.show_the_address_on_the_map": "أظهِر العنوان على الخريطة",
         "current_statuses": "الحالات الحالية",
         "performance_results": "نتائج الأداء",
         "key_talents": "المواهب الرئيسية",
@@ -550,6 +552,7 @@
         "jobOffer": "عرض العمل",
         "jobOffer_generate": "إنشاء عرض العمل",
         "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
+        "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
         "stageBuilder_create": "منشئ المراحل",
         "jobBenefits": "مزايا/ خصومات الوظيفة",
         "jobBenefits_create": "إنشاء المزايا/ الخصومات للوظيفة",
@@ -735,7 +738,10 @@
         "contractPeriod":"مدة العقد",
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
-        "contractPeriod_delete":"حذف مدة العقد"
+        "contractPeriod_delete":"حذف مدة العقد",
+        "Officer": "ضابط التهيئة",
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
+
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -982,6 +988,8 @@
             "routing_doc_type.document": "مستند",
             "routing_doc_document": "ملف مستند التوجيه",
             "salary_range": "نطاق الراتب",
+            "salary_range_from": "نطاق الراتب من",
+            "salary_range_to": "نطاق الراتب الى",
             "create_new_offer_letter": "إنشاء خطاب عرض جديد",
             "update_offer_letter": "تحديث خطاب العرض",
             "name_offer_letter": "اسم خطاب العرض",
@@ -1113,7 +1121,8 @@
             "list_of_levels":"قائمة المستويات",
             "name_units":"وحدات {{index}}"   ,
              "approvers_list":"قائمة المعتمدين",
-             "add_variable":"أضف {{variable}}"
+             "add_variable":"أضف {{variable}}",
+            "approvers": "الموافقون"
         },
         "email_templates": {
             "checklist_item": "عنصر القائمة",
@@ -1175,7 +1184,7 @@
         "stages_builder": {
             "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
-            "initial_candidate_signature" : "توقيع المرشح الأولي",
+            "initial_signature" : "توقيع الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
@@ -1217,6 +1226,8 @@
             "required_field": "حقل مطلوب",
             "two_way_upload": "اتجاهين للتحميل",
             "recruiter": "مسؤول التوظيف",
+            "hiring_manager": "مدير التوظيف",
+            "multi_levels_approvers":"المعتمدون على مستويات متعددة",
             "agency": "وكالة",
             "candidate": "مرشح",
             "in_charge": "مسؤول عن",
@@ -1248,6 +1259,11 @@
             "on_site_candidate_signature": "توقيع المرشح في الموقع",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
             "is_hospital": "هل هو مستشفى؟",
+            "offer_letters": "خطابات العرض",
+            "skip_candidate_action": "تخطي اجراء المرشح",
+            "salary_scale_approvers": "موافقو هيكلة الرواتب",
+            "all_approvers_signature_required": "جميع تواقيع الموافقون مطلوبة",
+            "salary_to_be_offered": "الراتب المعروض",
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
@@ -1262,7 +1278,12 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية"
-            }
+            },
+         "static_approvers":"الموافقون الثابتون",
+          "number_of_approvers":"عدد الموافقين",
+           "approver": "الموافق",
+           "hiring manager":"مدير التوظيف"
+
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1431,7 +1452,8 @@
             "is_birth_date": "تاريح ميلاد",
             "are_you_sure_you_want_to_copy_this_registration_form": "هل أنت متأكد أنك تريد نسخ نموذج التسجيل؟",
             "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح",
-            "select": "اختر"
+            "select": "اختر",
+            "timePicker" : "منتقي الوقت"
         },
         "dictionary": {
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",
@@ -1663,6 +1685,11 @@
         "delete": "حذف",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
         "accept_candidate" : "قبول",
-        "reject_candidate": "رفض"
+        "reject_candidate": "رفض",
+        "mark_all_as_read":"تحديد الكل كمقروء",
+        "notifications":"الإشعارات",
+        "copied":"نُسخ",
+        "unable_to_copy_link":"لا يمكن نسخ الربط",
+        "unable_to_copy":"غير قادر على النسخ"
 }
 }

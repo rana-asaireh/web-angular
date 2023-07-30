@@ -17,6 +17,7 @@
         "profile_pic": "Profile Picture",
         "elevator_pitch": "Elevator Pitch",
         "other_search": "Others",
+        "universities":"Universities",
         "shared_jobs": "Shared Jobs",
         "shared_applications": "Shared Applications",
         "employees": "Employees",
@@ -280,6 +281,10 @@
         "performance_result":"Performance Result",
         "education":"Education",
         "fields_of_study":"Fields Of Study",
-        "enter":"Enter"
+        "enter":"Enter",
+        "active_offers":"Active offers",
+        "rejection_date_to":"Rejection date to",
+        "rejection_date_from":"Rejection date from",
+        "blacklisted":"Blacklisted"
     }
 }

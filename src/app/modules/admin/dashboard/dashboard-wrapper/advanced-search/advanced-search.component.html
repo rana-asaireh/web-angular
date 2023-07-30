@@ -84,7 +84,10 @@
 		</form>
 		<div class="d-flex justify-content-md-start">
 			<hyr-button label="others.search" (clicked)="onSubmit()"></hyr-button>
-			<hyr-button label="others.reset" (clicked)="formGroup.reset(); onSubmit()"></hyr-button>
+			<hyr-button
+				label="others.reset"
+				(clicked)="onOrgStructureRemoved(); formGroup.reset(); onSubmit()"
+			></hyr-button>
 		</div>
 	</div>
 </div>

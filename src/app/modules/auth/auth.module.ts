@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { LoginComponent } from './login/login.component';
 import { AuthRoutingModule } from './auth-routing.module';
 import { SharedModule } from '@shared/shared.module';
-import { LoginFormComponent } from './login/login-form/login-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from './auth.service';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
@@ -21,7 +20,6 @@ import { MultiFactorAuthComponent } from './components/multi-factor-auth/multi-f
 @NgModule({
 	declarations: [
 		LoginComponent,
-		LoginFormComponent,
 		ForgetPasswordComponent,
 		ForgetPasswordFormComponent,
 		ResetPasswordComponent,

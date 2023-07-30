@@ -26,7 +26,7 @@
 				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
 					<div class="mb-1">
 						{{ 'talent_acquisition.interview_link' | translate }}:
-						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+						<a [href]="getClickableLink(interview.details.online_meetings[0].link)" target="_blank">
 							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
@@ -69,6 +69,31 @@
 	<div *ngIf="!interview.details.response" class="w-100 d-flex border-top mt-4 pt-4">
 		<hyr-button label="job_seeker.reject_interview" (clicked)="rejectInterview()"></hyr-button>
 		<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
+	</div>
+	<div
+		*ngIf="
+			canRescheduleInterview &&
+			interview.details?.response?.accepted &&
+			(!interview?.reschedule_suggestions ||
+				interview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.PENDING) &&
+			!interview?.evaluation?.length
+		"
+		class="w-100 border-top mt-4 pt-4"
+	>
+		<hyr-button
+			label="job_seeker.reschedule_interview"
+			[disabled]="isLoading"
+			(clicked)="rescheduleInterview()"
+		></hyr-button>
+		<div
+			*ngIf="
+				interview?.reschedule_suggestions?.status === RESCHEDULE_INTERVIEW_STATUS.REJECT &&
+				interview?.reschedule_suggestions?.reason
+			"
+			class="mx-3 mt-2"
+		>
+			{{ 'job_seeker.rejection_reason' | translate }} : {{ interview?.reschedule_suggestions?.reason }}
+		</div>
 	</div>
 	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
 		<hyr-interview-action-details [interview]="interview"></hyr-interview-action-details>

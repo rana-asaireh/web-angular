@@ -63,10 +63,16 @@ export class ForgetPasswordFormComponent implements OnInit {
 				this.emailType.config
 			) {
 				// Push reset MFA option to email type when mfa through email is disabled.
-				this.emailType.config.values = [
-					{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
-					...this.emailType.config.values,
-				];
+				if (
+					!this.emailType.config.values?.some((option: { value: string }) => {
+						return option.value === 'resetMFA';
+					})
+				) {
+					this.emailType.config.values = [
+						{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
+						...this.emailType.config.values,
+					];
+				}
 				// Used to reset the value of emailType incase websiteSettings at first is empty and executed the else clause
 				this.form.controls.emailType.reset();
 				this.emailType = { ...this.emailType };

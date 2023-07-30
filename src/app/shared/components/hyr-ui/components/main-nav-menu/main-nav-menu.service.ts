@@ -47,6 +47,8 @@ export class MainNavMenuService {
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
 				link: '/admin/man-power-plan/budget-vacancies',
+				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
+
 				children: [
 					{
 						title: 'fields_list.budget_vacancies',

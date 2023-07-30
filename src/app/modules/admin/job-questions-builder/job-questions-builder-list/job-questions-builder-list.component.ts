@@ -47,7 +47,10 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.searchQuery = { query: queryParams?.term || '', filter: this.selectedFilter };
+			this.searchQuery = {
+				query: queryParams?.term ? queryParams?.query : '',
+				filter: this.selectedFilter,
+			};
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobQuestionGroupsList(this.paginationService.pagination.page);

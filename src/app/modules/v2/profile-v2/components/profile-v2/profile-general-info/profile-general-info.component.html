@@ -6,6 +6,12 @@
 			<p class="fs-20 mb-2 font-weight-bold">{{ profile?.full_name }}</p>
 			<p class="mb-2 fs-20">{{ currentWorkExperience?.job }}</p>
 			<p class="m-0 fs-20">{{ 'job_seeker.reference' | translate }} {{ profile?.job_seeker_sequential_id }}</p>
+			<span
+				*ngIf="profile?.blacklisted && currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER"
+				class="text-danger"
+			>
+				{{ 'talent_acquisition.blacklisted' | translate }}
+			</span>
 		</div>
 		<img
 			*ngIf="!profileImageError && profileImage"
@@ -34,6 +40,7 @@
 				[applicantData]="applicantObject"
 				[actions]="actions"
 				(tagsAdded)="addTags($event)"
+				(loadCandidateData)="this.profileUpdated.emit()"
 				size="btn-md"
 			></hyr-applicant-actions-list>
 		</div>
@@ -108,6 +115,18 @@
 			<hyr-internal-database-section [candidateData]="profile"></hyr-internal-database-section>
 		</ng-template>
 	</hyr-primary-card-wrapper>
+
+	<!-- ::TODO: implement it with social media for profile -->
+	<!-- <div class="d-flex social-links mt-2">
+		<div *ngFor="let social of socials">
+			<a
+				target="_blank"
+				*ngIf="this.fields && this.fields[social.key]"
+				href="{{ this.fields[social.key] }}"
+				class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social.icon }} rounded"
+			></a>
+		</div>
+	</div> -->
 </div>
 <ng-template #empty>
 	<span>{{ 'others.not_found' | translate }}</span>

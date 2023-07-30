@@ -79,6 +79,7 @@
 				"
 				aria-label="text-box"
 				(keyup)="keyup()"
+				(blur)="onBlur()"
 				aria-describedby="ats-text-input"
 			/>
 		</div>
@@ -87,10 +88,10 @@
 </div>
 
 <ng-template #errorMsg>
-	<label *ngIf="minErrorMsg"
-		>{{ 'validation.maximum_value_should_more_than' | translate }} {{ input?.validation?.min }}</label
-	>
-	<label *ngIf="maxErrorMsg"
-		>{{ 'validation.minimum_value_should_less_than' | translate }} {{ input?.validation?.max }}</label
-	>
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
+		>{{ 'validation.minimum_value_should_be_or_more' | translate: { value: this.input?.validation?.min } }}
+	</label>
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">{{
+		'validation.maximum_value_should_be_or_less' | translate: { value: this.input?.validation?.max }
+	}}</label>
 </ng-template>

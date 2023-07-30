@@ -34,6 +34,7 @@ import { ProfileSubmitModalComponent } from './profile-submit-modal/profile-subm
 import { Translation } from '@shared/models/translations.model';
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { USER_TYPES } from '@shared/constants/users';
+import { Location } from '@angular/common';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -174,6 +175,7 @@ export class ProfileV2Component implements OnInit {
 		private currentUser: CurrentUserService,
 		private tagsService: TagsService,
 		private router: Router,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -355,6 +357,7 @@ export class ProfileV2Component implements OnInit {
 					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 						classname: 'bg-success text-light',
 					});
+					this.location.back();
 				});
 		} else if (this.applicationId) {
 			// reject
@@ -364,6 +367,7 @@ export class ProfileV2Component implements OnInit {
 					this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 						classname: 'bg-success text-light',
 					});
+					this.location.back();
 				});
 		}
 	}

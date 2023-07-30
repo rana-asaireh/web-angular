@@ -52,3 +52,19 @@
 .text-color {
 	color: var(--body-color) !important;
 }
+
+.word-break-all {
+	word-break: break-all;
+}
+.break-word {
+	word-break: break-word;
+}
+.marker {
+	background-color: yellow;
+}
+.text-blue {
+	color: var(--blue);
+}
+.text-transform-none {
+	text-transform: none !important;
+}

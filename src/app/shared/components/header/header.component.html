@@ -37,6 +37,7 @@
 		*ngIf="isAuthenticated"
 		[isNotificationPanelShown]="isNotificationPanelShown"
 		(showNotificationPanelClicked)="isNotificationPanelShown = false"
+		[unseenNotificationsCount]="unseenNotificationsCount"
 	></hyr-notification-panel>
 	<hyr-help-panel
 		*ngIf="isAuthenticated"

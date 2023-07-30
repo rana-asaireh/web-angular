@@ -313,9 +313,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 						.updateCountry(item._id, result.name, this.type, item.order, translations)
 						.subscribe(
 							() => {
-								this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
-									classname: 'bg-success text-light',
-								});
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.updated_successfully'),
+									{
+										classname: 'bg-success text-light',
+									},
+								);
 								this.loading = false;
 								this.loadCountries();
 							},

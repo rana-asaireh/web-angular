@@ -3,6 +3,8 @@
 	(offcanvasClicked)="showNotificationPanelClicked.emit()"
 	[isCanvasOpen]="isNotificationPanelShown"
 	(offcanvasScrolled)="onNotificationsScroll()"
+	[canShowMarkAllAsRead]="!!unseenNotificationsCount"
+	(markAllAsReadClicked)="onMarkAllRead()"
 >
 	<ng-template #itemTemplate>
 		<ul class="p-0 list-unstyled">

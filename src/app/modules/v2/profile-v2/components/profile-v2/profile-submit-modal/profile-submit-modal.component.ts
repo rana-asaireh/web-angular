@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Profile } from '@shared/models/profile.model';
@@ -18,7 +18,6 @@ export class ProfileSubmitModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	isLoading = false;
 	sectionFormArray = new FormArray([]);
-	formGroup = new FormGroup({});
 	RegistrationFormStep!: RegistrationFormStep;
 	websiteSettings!: WebsiteSettings;
 

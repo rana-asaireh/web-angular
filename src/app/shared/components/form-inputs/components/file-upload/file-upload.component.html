@@ -1,5 +1,5 @@
 <div
-	class="position-relative file-upload-component"
+	class="position-relative file-upload-component break-word"
 	[id]="input.key"
 	[ngClass]="[
 		input.config?.multiple ? 'multi' : 'single',
@@ -329,7 +329,7 @@
 			>
 		</label>
 		<span class="drag-drop-text drag-drop-title">
-			{{ 'others.drag' | translate }} <u class="text-primary">{{ 'others.browse' | translate }}</u>
+			{{ 'others.drag' | translate }} <span class="text-">{{ 'others.browse' | translate }}</span>
 			{{ 'others.your_files' | translate }}</span
 		>
 		<span class="drag-drop-text drag-drop-hint"

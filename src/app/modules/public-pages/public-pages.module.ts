@@ -13,6 +13,7 @@ import { SharedActionDataComponent } from './quick-shared-approve/components/sha
 import { SharedApprverApproverInfoComponent } from './quick-shared-approve/components/shared-approve-approver-info/shared-approve-approver-info.component';
 import { JobsV2Module } from '@v2/jobs-v2/jobs-v2.module';
 import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [
@@ -25,6 +26,14 @@ import { CareerFairEventRegistrationComponent } from './career-fair-event-regist
 		SharedApprverApproverInfoComponent,
 		CareerFairEventRegistrationComponent,
 	],
-	imports: [CommonModule, PublicPagesRoutingModule, JobsV2Module, SharedModule, JobsModule, SurveyBuilderModule],
+	imports: [
+		CommonModule,
+		PublicPagesRoutingModule,
+		JobsV2Module,
+		SharedModule,
+		JobsModule,
+		SurveyBuilderModule,
+		NgbTooltipModule,
+	],
 })
 export class PublicPagesModule {}

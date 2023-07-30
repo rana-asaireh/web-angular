@@ -1,5 +1,5 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
+import { ActionCategory, Approver, CheckListItem, Stage } from '@shared/models/stages.model';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -33,13 +33,28 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	}
 
 	fillItems(): void {
-		this.category.check_list =
-			this.category?.check_list?.filter(item => {
-				if (item && item.input_definition) {
-					item.input_definition.value = item.input_definition.answer;
-				}
-				return this.showChecklistItem(item);
-			}) || [];
+		const checkListWithCurrentApprover = this.category?.check_list?.map((checkListItem: CheckListItem) => {
+			const checklist = this.checklistValues?.find(
+				checklistValuesItem => checklistValuesItem?.checklist?._id === checkListItem?._id,
+			)?.checklist;
+
+			return {
+				...checkListItem,
+				current_approver: checklist?.current_approver as Approver,
+				can_confirm: checklist?.can_confirm as Approver[],
+			};
+		});
+
+		this.category = {
+			...this.category,
+			check_list:
+				checkListWithCurrentApprover?.filter(item => {
+					if (item && item.input_definition) {
+						item.input_definition.value = item.input_definition.answer;
+					}
+					return this.showChecklistItem(item);
+				}) || [],
+		};
 	}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {
@@ -90,14 +105,17 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return item?.incharge?.includes(USER_TYPES.AGENCY) || item?.can_confirm?.includes(IN_CHARGE.AGENCY);
+				return (
+					item?.incharge?.includes(USER_TYPES.AGENCY) ||
+					item?.current_approver?.approvers?.includes(IN_CHARGE.AGENCY)
+				);
 			}
 			// check for jobseeker
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 				return (
 					item.available_for_job_seeker ||
 					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
-					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE)
+					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.CANDIDATE)
 				);
 			}
 			// check for officer
@@ -107,10 +125,17 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 						!!item?.incharge_officers?.some(
 							officer => officer._id === this.currentUserService.getUserData().user._id,
 						)) ||
-					(item?.can_confirm?.includes(IN_CHARGE.OFFICER) &&
-						!!item?.officer_approvers?.some(
+					(item?.current_approver?.approvers?.includes(IN_CHARGE.OFFICER) &&
+						!!item?.current_approver?.officer_approvers?.some(
 							officer => officer._id === this.currentUserService.getUserData().user._id,
 						))
+				);
+			}
+			// check for hiring manager
+			if (this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+				return (
+					item?.incharge?.some(incharge => incharge === IN_CHARGE.HIRING_MANAGER) ||
+					item?.current_approver?.approvers?.some(approver => approver === IN_CHARGE.HIRING_MANAGER)
 				);
 			}
 		}

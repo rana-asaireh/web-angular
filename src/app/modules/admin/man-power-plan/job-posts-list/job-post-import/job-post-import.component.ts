@@ -34,7 +34,7 @@ export class JobPostImportComponent implements OnInit {
 					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })
 					.subscribe((fileData: { file_key: string }) => {
 						downloadFile(
-							apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+							apiPaths.files.getFile.replace('{file_key}', fileData.file_key),
 							fileData.file_key,
 						);
 					});

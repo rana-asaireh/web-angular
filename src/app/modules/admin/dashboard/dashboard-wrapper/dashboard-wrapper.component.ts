@@ -2,12 +2,14 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { HIDDEN_FIELDS, getPaginationInitials } from '@shared/constants/general';
 import { Subject } from 'rxjs';
 import { DashboardDataModel, MonthlyDashboard, MonthlyData } from '@shared/models/dashboard-data.model';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -32,6 +34,9 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	formGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
 	isDestroyed = new Subject();
+	modal!: NgbModalRef;
+	pagination = getPaginationInitials();
+
 	constructor(
 		private dashboardService: DashboardService,
 		public websiteSettingsService: WebsiteSettingsService,
@@ -297,6 +302,53 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 			},
 		};
 		apis[name]();
+	}
+
+	openRjectedOffersModal(): void {
+		this.modal = this.dashboardService.openRejectedOffersModal();
+		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.isShowSearchInput = false;
+		this.loadRejectedOffers({ page: 1 });
+		this.modal.componentInstance.searchButtonClicked.subscribe(
+			({
+				job_title,
+				rejection_date_from,
+				rejection_date_to,
+				page,
+				active,
+			}: {
+				job_title: string;
+				rejection_date_from: { [key in string]: number };
+				rejection_date_to: { [key in string]: number };
+				page: number;
+				active: boolean;
+			}) => {
+				const params = {
+					job_title,
+					page,
+					active,
+					...(rejection_date_from?.day && {
+						rejection_date_from: yearMonthDay(rejection_date_from),
+					}),
+					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+				};
+				this.loadRejectedOffers(objectWithoutNullableDataV2(params));
+			},
+		);
+	}
+
+	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
+		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.formGroup).toString();
+		this.modal.componentInstance.loading = true;
+		this.dashboardService.getRejectedOffersData({ params, dashboardFilterQueryString }).subscribe(data => {
+			if (this.modal) {
+				this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
+				this.modal.componentInstance.loading = false;
+				this.pagination.page = params.page || 1;
+				this.pagination.collectionSize = data.totalDocs;
+				this.pagination.pageSize = 10;
+			}
+		});
 	}
 
 	ngOnDestroy(): void {

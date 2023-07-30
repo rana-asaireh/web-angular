@@ -13,11 +13,7 @@
 		</div>
 	</div>
 	<div class="p-3 col-4">
-		<hyr-shared-filters
-			(formSubmitted)="searchSubmitted($event)"
-			[hideFilter]="true"
-			[form]="form"
-		></hyr-shared-filters>
+		<hyr-shared-filters [hideFilter]="true" [form]="form"></hyr-shared-filters>
 	</div>
 	<div class="p-3 border-top">
 		<hyr-spinner *ngIf="!dictionaryItemsList"></hyr-spinner>

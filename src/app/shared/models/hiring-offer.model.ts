@@ -21,6 +21,7 @@ export interface Approver {
 	reason?: string;
 	shared_at: Date;
 	order: number;
+	initial_pad_signature?: string;
 	action_by: string;
 	action_at: Date;
 }
@@ -35,6 +36,8 @@ export interface ApproversData extends WithFullName {
 	shared_at: Date;
 	order: number;
 	approver: Admin;
+	action_by?: Admin;
+	action_at?: Date;
 }
 
 // when there is more than one Approver

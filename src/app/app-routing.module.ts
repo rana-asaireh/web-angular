@@ -16,6 +16,8 @@ import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component';
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
+import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
+import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
 
 const routes: Routes = [
 	{
@@ -27,6 +29,16 @@ const routes: Routes = [
 		path: 'auth',
 		component: AuthLayoutComponent,
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
+	},
+	{
+		path: 'privacy',
+		component: AuthLayoutComponent,
+		children: [{ path: '', component: PrivacyComponent }],
+	},
+	{
+		path: 'terms-and-conditions',
+		component: AuthLayoutComponent,
+		children: [{ path: '', component: TermsOfServiceComponent }],
 	},
 	{
 		path: 'admin',

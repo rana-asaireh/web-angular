@@ -26,7 +26,7 @@ export class CountriesAndCitiesService {
 			}
 		});
 		if (options.name) {
-			options.name = encodeURIComponent(options.name).toString();
+			options.name = options.name;
 		}
 		if (!options.page) {
 			options.page = 1;

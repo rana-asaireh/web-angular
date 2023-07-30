@@ -166,4 +166,5 @@ export interface Profile {
 	preferred_currency?: Currency;
 	uploaded_by: UploadedBy;
 	from_internal_database?: boolean;
+	blacklisted: boolean;
 }
