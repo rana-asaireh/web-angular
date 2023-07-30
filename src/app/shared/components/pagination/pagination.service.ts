@@ -24,7 +24,6 @@ export class PaginationService {
 			this.pagination.collectionSize = collectionSize || this.pagination.collectionSize;
 			this.pagination.pageSize = pageSize || this.pagination.pageSize;
 		}
-		this.updateURL(this.pagination.page);
 	}
 
 	changePage(page: number): void {
