@@ -22,6 +22,7 @@ export type buttonType =
 	| 'btn-outline-dark'
 	| 'btn-outline-gold'
 	| 'btn-outline-dark-primary'
+	| 'btn-outline-dark-border-primary-icon'
 	| 'btn-dark-green';
 
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';

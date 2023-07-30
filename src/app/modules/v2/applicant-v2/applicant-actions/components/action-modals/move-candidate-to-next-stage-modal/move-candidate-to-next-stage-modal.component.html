@@ -1,8 +1,8 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
 		<div>
 			{{ modalBody }}
-			<div class="d-flex w-100" *ngIf="hideNotifyCandidate() && alertTemplate?.email_enabled">
+			<div class="d-flex w-100 mt-4" *ngIf="hideNotifyCandidate() && alertTemplate?.email_enabled">
 				<hyr-dynamic-input-painter
 					[inputData]="notifyCandidate"
 					[formGroup]="formGroup"
@@ -10,7 +10,7 @@
 			</div>
 		</div>
 		<ng-template #buttonsTemplate>
-			<hyr-button label="others.no" (clicked)="closeModalFunction()"></hyr-button>
+			<hyr-button type="btn-secondary" label="others.no" (clicked)="closeModalFunction()"></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

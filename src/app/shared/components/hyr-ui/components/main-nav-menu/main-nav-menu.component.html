@@ -27,8 +27,9 @@
 						<a
 							ngbNavLink
 							[routerLink]="!!section.link ? section.link : null"
-							class="d-flex align-items-center w-100 text-decoration-none p-2 nav-anchor-tag gap-2 text-gray-light2"
+							class="d-flex align-items-center text-decoration-none p-2 nav-anchor-tag gap-2 text-gray-light2"
 							[class.justify-content-center]="isCollapsed"
+							[class.w-100]="!isCollapsed"
 						>
 							<i class="fs-24" [ngClass]="section.icon ? section.icon : ''"></i>
 							<span *ngIf="!isCollapsed" id="nav-label" class="font-weight-bold fs-16">{{

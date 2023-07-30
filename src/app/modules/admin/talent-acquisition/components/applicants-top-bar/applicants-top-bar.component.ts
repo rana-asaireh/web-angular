@@ -75,6 +75,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canBulkFeedback = false;
 	canAccessApplicantAnalysis = false;
 	canUpdateScoringCriteria = false;
+	canShowBulkFeedBack = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
@@ -165,7 +166,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateScoringCriteria(): void {
-		this.showModal(this.sortingCriteriaModal, 'xl');
+		this.showModal(this.sortingCriteriaModal, 'md');
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
@@ -196,6 +197,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.canAccessApplicantAnalysis =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
+		this.canShowBulkFeedBack = !!(
+			this.activeStage?._id &&
+			this.canBulkFeedback &&
+			(!this.activeStage?.final_stage || this.websiteSettings.allow_move_to_previous_stage)
+		);
 	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(

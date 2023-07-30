@@ -2,9 +2,9 @@
 	<div class="col-12 mb-3">
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 py-2">
 			<div class="d-flex flex-column">
-				<h2 class="mb-0 text-headings font-weight-bold">
+				<h5 class="mb-0 text-headings font-weight-bold">
 					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
-				</h2>
+				</h5>
 				<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0">
 					{{ 'man_power_plan.organization_structure' | translate }}
 				</h6>
@@ -13,7 +13,7 @@
 				>
 				<span
 					*ngIf="jobDetails?._id"
-					class="text-links text-underlined cursor-pointer"
+					class="fs-13 text-links text-underlined cursor-pointer"
 					[routerLink]="'/jobs/details/' + jobDetails._id"
 				>
 					{{ 'man_power_plan.view_job_details' | translate }}
@@ -114,7 +114,7 @@
 				(selectCurrentPage)="onSelectFirstPage($event)"
 				(selectAllPages)="onSelectAllPages($event)"
 				(actionSubmit)="selectionActionSubmit($event)"
-				class="col-6"
+				class="col-12 col-lg-6"
 			></hyr-selection-bar>
 			<hyr-applicants-top-bar
 				*ngIf="jobDetails"

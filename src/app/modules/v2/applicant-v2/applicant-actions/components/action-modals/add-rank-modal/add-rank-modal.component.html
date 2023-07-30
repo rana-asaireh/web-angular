@@ -1,8 +1,8 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitRank()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitRank()" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
 		<hyr-form-input [input]="rank" [form]="formGroup"></hyr-form-input>
 		<ng-template #buttonsTemplate>
-			<hyr-button label="others.cancel" (clicked)="closeModal.emit()"></hyr-button>
+			<hyr-button type="btn-secondary" label="others.cancel" (clicked)="closeModal.emit()"></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

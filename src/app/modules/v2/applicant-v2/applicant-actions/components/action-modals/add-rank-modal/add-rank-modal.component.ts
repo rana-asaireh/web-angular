@@ -23,6 +23,7 @@ export class AddRankModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.rank_application',
 		isCloseButtonShown: false,
+		submitLabel: 'others.update',
 	};
 	formGroup: FormGroup = new FormGroup({});
 	rank = new TextBox({

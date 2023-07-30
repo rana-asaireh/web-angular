@@ -192,7 +192,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
-				icon: 'ri-share-forward-fill',
+				icon: 'ri-arrow-right-line',
 				modal: this.moveCandidateToNextStageModal,
 				label: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction(
@@ -202,14 +202,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
-				icon: 'ri-share-box-fill',
+				icon: 'ri-arrow-right-up-line',
 				modal: this.rankApplicationModal,
 				label: 'talent_acquisition.rank_application',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF,
-				icon: 'ri-download-line',
+				icon: 'ri-file-pdf-fill',
 				type: 'custom',
 				action: () => {
 					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
@@ -219,7 +219,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
-				icon: 'ri-eye-fill',
+				icon: 'ri-user-2-fill',
 				type: 'custom',
 				action: () => {
 					window.open(
@@ -231,7 +231,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
-				icon: 'ri-play-circle-fill',
+				icon: 'ri-live-fill',
 				modal: this.videoModal,
 				label: 'talent_acquisition.profile_video',
 				size: 'lg',
@@ -239,7 +239,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
-				icon: 'ri-spam-3-fill',
+				icon: 'ri-user-unfollow-fill',
 				type: 'custom',
 				action: () => {
 					this.openRejectCandidateModal();
@@ -252,7 +252,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
-				icon: 'ri-file-3-fill',
+				icon: 'ri-attachment-2',
 				label: 'talent_acquisition.view_cv',
 				actionName: 'showCV',
 				type: 'link',
@@ -260,11 +260,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
-				icon: 'ri-file-copy-line',
+				icon: 'ri-price-tag-3-fill',
 				label: 'talent_acquisition.add_tags_key_new',
 				modal: this.addTagModal,
 				actionName: 'addTag',
-				size: 'lg',
+				size: 'md',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
 			},
 			{
@@ -273,12 +273,12 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				label: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				size: 'lg',
+				size: 'md',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
-				icon: 'ri-profile-line',
+				icon: 'ri-history-fill',
 				label: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
@@ -385,9 +385,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			this.actionsList.push({
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'ri-filter-fill',
+				icon: 'ri-user-shared-2-fill',
 				label: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_job'
+					? 'candidate_search.shortlist_against_another_job'
 					: 'candidate_search.invite_candidate_to_apply',
 				message: settings.can_apply_candidate_to_job
 					? 'supre_to_move_this_candidate_to_applied'

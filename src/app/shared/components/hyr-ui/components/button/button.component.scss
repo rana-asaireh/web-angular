@@ -82,6 +82,12 @@ $types: primary, success, danger, warning, dark, 'gold';
 	@extend .btn-outline-dark;
 	color: var(--primary) !important;
 }
+.btn-outline-dark-border-primary-icon {
+	@extend .btn-outline-dark;
+	& .btn-icon {
+		color: var(--primary);
+	}
+}
 
 .btn-darkness {
 	background: rgba(0, 0, 0, 0.2);

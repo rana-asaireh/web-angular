@@ -224,3 +224,8 @@ export const CALENDAR_EVENTS_COLORS = [
 	'#C18ADB',
 	'#DB8ABD',
 ];
+
+export const BREAK_POINTS = {
+	lg: 992,
+	md: 768,
+};
