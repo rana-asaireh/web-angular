@@ -5,9 +5,9 @@ import { catchError } from 'rxjs/operators';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { INACTIVE_INVIEWS_ACCOUNT, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Injectable()
@@ -39,14 +39,24 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
 				// to handle when user session is interrupted or expired system
-				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
+				if (
+					['session_interrupted', 'Invalid token', 'expired_system', INACTIVE_INVIEWS_ACCOUNT].includes(
+						error?.error?.message,
+					)
+				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
+					const queryParams: Params = {};
+					if (['session_interrupted', 'Invalid token'].includes(error?.error?.message)) {
+						queryParams.isSessionInterrupted = true;
+					}
+					if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
+						queryParams.isInviewsAccountInactive = true;
+						suppressErrors = true;
+					}
 					this.router
 						.navigate(['auth'], {
 							relativeTo: this.activatedRoute,
-							...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
-								queryParams: { ['isSessionInterrupted']: true },
-							}),
+							queryParams,
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time

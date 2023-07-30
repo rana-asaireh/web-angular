@@ -392,7 +392,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		inviewJobId
 			? (this.loadInviewsJobDetails(inviewJobId), (this.hasInviewsJob = true))
 			: (this.hasInviewsJob = false);
-		console.log(this.hasInviewsJob);
 		if (inviewsInvitation) {
 			this.getInviewsStatus(inviewsInvitation);
 		} else {

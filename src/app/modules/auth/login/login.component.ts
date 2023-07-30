@@ -33,6 +33,7 @@ export class LoginComponent implements OnInit {
 	returnUrl = '';
 	loginProviders: ServiceProvider[] = [];
 	sessionInterruptedError = false;
+	InviewsAccountInActiveError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
@@ -55,6 +56,7 @@ export class LoginComponent implements OnInit {
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
+			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';

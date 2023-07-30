@@ -8,6 +8,7 @@
         "withdrawed_invitation_successfully" : "Withdrawed inviews invitation successfully",
         "no_job" : "This stage is not associated with any inviews posts",
         "inviews_result" : "Inviews Result",
+        "inviews_account_inactive":"Unable to connect to Inviews, invalid token provided",
         "you_need_to_renew": "Your subscription is not active",
         "move_back_header": "Move Back to Previous Stage",
         "move_back_body": "Are you sure you want to move candidates to {{stage}}",

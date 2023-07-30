@@ -41,7 +41,6 @@ export class InviewsActionFormComponent implements OnChanges {
 		private inviewsService: InviewsService,
 	) {}
 	test(): void {
-		console.log(this.myIframe);
 		if (this.myIframe) {
 			const iframDoc = this.myIframe.nativeElement.contentWindow.document as any;
 			iframDoc.querySelector('.css-hs2rr0').style.backgroundColor = 'red';
