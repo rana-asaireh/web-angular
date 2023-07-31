@@ -58,8 +58,9 @@ export class MultiEmployerJobsComponent implements OnInit {
 			.getPublicJobsList({
 				page: this.paginationService.pagination.page,
 				...this.activatedRoute?.snapshot?.queryParams,
-				activity_status: JOB_POST_GENERAL.PUBLISHED,
 				sort: JOB_POST_GENERAL.CREATED_AT,
+				requested: true,
+				sent: true,
 			})
 			.subscribe(
 				data => {

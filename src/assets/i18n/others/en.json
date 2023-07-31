@@ -153,6 +153,8 @@
         "renew":"Renew",
         "continue":"Continue",
         "warning": "Warning",
-        "comma":","
+        "comma":",",
+        "Reload":"Reload",
+        "permissions_change":"Your permissions was changed please reload"
     }
 }

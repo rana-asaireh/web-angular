@@ -15,19 +15,19 @@
 						: '') + jobPostItem?.extra_details?.job_country?.job_post
 				}}
 			</div>
-			<div class="d-flex align-items-center">
+			<div class="d-flex align-items-center" *ngIf="jobPostItem?.publishing_date">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.posted_date' | translate }}:</div>
 				<div class="mx-2">
 					{{ jobPostItem.publishing_date | localizedDate: 'd MMMM, y' }}
 				</div>
 			</div>
-			<div class="d-flex align-items-center">
+			<div class="d-flex align-items-center" *ngIf="jobPostItem?.extra_details?.expiry_date">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.days_to_close' | translate }}:</div>
 				<div class="d-flex mx-2">
 					<span *ngIf="daysToclose > 0">{{ daysToclose }}</span>
-					<span *ngIf="daysToclose <= 0" class="text-danger font-weight-bold">{{
-						'multi_employer.expired' | translate
-					}}</span>
+					<span *ngIf="daysToclose <= 0" class="text-danger font-weight-bold"
+						>{{ 'multi_employer.expired' | translate }}
+					</span>
 				</div>
 			</div>
 		</div>

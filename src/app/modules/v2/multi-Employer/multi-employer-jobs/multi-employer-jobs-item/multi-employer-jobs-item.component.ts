@@ -47,8 +47,7 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 
 	initRoles(): void {
 		this.canApproveReject =
-			this.jobPostItem?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING &&
-			this.daysToclose > 0;
+			this.jobPostItem?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_PENDING;
 	}
 
 	viewJobDetails(): void {

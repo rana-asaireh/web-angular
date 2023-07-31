@@ -139,6 +139,19 @@ export class LeftNavService {
 				children: [],
 			},
 			{
+				section: 'multi_employer',
+				title: 'multi_employer.multi_employer',
+				id: '17',
+				icon: '<span class="material-icons-outlined">group</span>',
+				children: [],
+				link: '/admin/multi-employer',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					this.currentUserService.isSuperAdmin() &&
+					websiteSettings?.multi_employer_enabled &&
+					!this.currentUserService.isEmployer(),
+			},
+			{
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
@@ -729,19 +742,6 @@ export class LeftNavService {
 				link: '/system-admin/languages',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
-			},
-			{
-				section: 'multi_employer',
-				title: 'multi_employer.multi_employer',
-				id: '17',
-				icon: '<span class="material-icons-outlined">group</span>',
-				children: [],
-				link: '/admin/multi-employer',
-				userType: USER_TYPES.ADMIN,
-				hasPermission:
-					this.currentUserService.isSuperAdmin() &&
-					websiteSettings?.multi_employer_enabled &&
-					!this.currentUserService.isEmployer(),
 			},
 		];
 	}

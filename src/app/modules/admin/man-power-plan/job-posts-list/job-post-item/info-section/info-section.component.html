@@ -138,9 +138,7 @@
 				></hyr-job-post-pretty-status>
 
 				<hyr-job-post-pretty-status
-					*ngIf="
-						status?.name === JOB_STATUS.PUBLISHED_ACTIVE && jobPost?.site_manager_approval?.status?.status
-					"
+					*ngIf="status && jobPost?.site_manager_approval?.status?.status"
 					class="d-md-flex justify-content-md-start"
 					[status]="jobPost.site_manager_approval.status.status"
 					[reason]="jobPost?.site_manager_approval?.status?.reason"

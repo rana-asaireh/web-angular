@@ -120,6 +120,7 @@ import { SignatureFormComponent } from '../modules/admin/talent-acquisition/appl
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
 import { CopyComponent } from './components/copy/copy.component';
+import { ReloadModalComponent } from './components/reload-modal/reload-modal.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -226,6 +227,7 @@ const components = [
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
 	CopyComponent,
+	ReloadModalComponent,
 ];
 
 @NgModule({
