@@ -7,10 +7,10 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class SanitizerService {
 	constructor(private sanitizer: DomSanitizer) {}
 
-	sanitize(text: string, withEscape = false): string {
-		const sanitizerSearch = this.sanitizer.sanitize(SecurityContext.HTML, text);
+	sanitize(data: { text: string; withEscape?: boolean }): string {
+		const sanitizerSearch = this.sanitizer.sanitize(SecurityContext.HTML, data.text);
 
-		return withEscape ? this.escapeHtml(sanitizerSearch || '') : sanitizerSearch || '';
+		return data?.withEscape ? this.escapeHtml(sanitizerSearch || '') : sanitizerSearch || '';
 	}
 
 	escapeHtml(text: string): string {
