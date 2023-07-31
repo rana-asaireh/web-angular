@@ -37,11 +37,25 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 			expiryDate: this.jobPostItem?.extra_details?.expiry_date || '',
 		});
 
-		this.stats = this.jobPostItem?.stages_clone?.reduce((accStats, item) => {
-			return {
-				...accStats,
-				[item.name.toLowerCase()]: item.applications_count.toString(),
-			};
+		const stagesClone = this.jobPostItem?.stages_clone;
+		const cumulativeStagesCount = stagesClone?.filter(stage =>
+			['reviewed', 'interview'].includes(stage.name.toLowerCase()),
+		);
+		this.stats = this.jobPostItem?.stages_clone?.reduce((accStats, stage) => {
+			const stageCount = Number(stage.applications_count);
+			const stageName = stage.name.toLowerCase();
+			accStats = { ...accStats, [stageName]: stageCount };
+
+			if (stageName !== 'junk') {
+				cumulativeStagesCount?.forEach(cumulativeStage => {
+					if (stage.order > cumulativeStage.order) {
+						const name = cumulativeStage.name.toLowerCase();
+						accStats[name] = accStats[name] + stageCount;
+					}
+				});
+			}
+
+			return accStats;
 		}, {});
 	}
 
