@@ -1,6 +1,6 @@
 <div class="bg-body pb-4">
 	<hyr-inviews-subscription-header [subscription]="subscription"></hyr-inviews-subscription-header>
-	<ng-container *ngIf="!isInviewsLoading && hasInviewsJob">
+	<ng-container *ngIf="!isInviewsLoading && inviewsJobDetails">
 		<div class="mt-2" *ngIf="inviewsJobDetails?.name">
 			<span class="text-dark">
 				<strong>{{ 'inviews.job_name' | translate }} :</strong> {{ inviewsJobDetails?.name }}
@@ -30,7 +30,7 @@
 								? 'inviews.generate_inviews_invitation'
 								: 'inviews.resend_inviews_invitation_v1'
 						"
-						classes="btn-outline-primary btn"
+						classes="btn-outline-primary btn-sm"
 						(clicked)="
 							!inviewsInvitationStatus?.status
 								? sendInviewsInvitation(false)
@@ -72,12 +72,12 @@
 				></hyr-button>
 			</div>
 			<div class="mt-4">
-				<iframe [src]="safeUrl" frameborder="0" class="w-100 min-vh-100" (load)="test()"></iframe>
+				<iframe [src]="safeUrl" frameborder="0" class="w-100 min-vh-100"></iframe>
 			</div>
 		</div>
 	</ng-container>
 	<div
-		*ngIf="!hasInviewsJob"
+		*ngIf="!inviewsJobDetails"
 		class="d-flex justify-content-center align-items-center mt-2 bg-white rounded min-vh-50"
 	>
 		{{ 'inviews.no_job' | translate }}

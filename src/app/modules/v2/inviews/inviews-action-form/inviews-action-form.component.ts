@@ -23,7 +23,6 @@ export class InviewsActionFormComponent implements OnChanges {
 	@Input() inviewsInterviewResult: InviewsInterviewResult | undefined;
 	@Input() inviewsInvitationStatus!: inviewsInvitationStatus;
 	@Input() isInviewsLoading = true;
-	@Input() hasInviewsJob = false;
 	@Input() subscription: InviewsSubscription | undefined;
 	@Output() sendInvitation = new EventEmitter();
 	@Output() invitationWithdrawed = new EventEmitter();
@@ -41,12 +40,7 @@ export class InviewsActionFormComponent implements OnChanges {
 		public domSanitizer: DomSanitizer,
 		private inviewsService: InviewsService,
 	) {}
-	test(): void {
-		if (this.myIframe) {
-			const iframDoc = this.myIframe.nativeElement.contentWindow.document as any;
-			iframDoc.querySelector('.css-hs2rr0').style.backgroundColor = 'red';
-		}
-	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.inviewsInterviewResult?.currentValue?.report_link) {
 			this.configureSafeUrl();

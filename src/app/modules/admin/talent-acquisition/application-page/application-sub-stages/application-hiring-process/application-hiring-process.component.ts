@@ -131,10 +131,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	canShareInterview = false;
 	cuurentLanguage = '';
 	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
-	inviewsJobDetails: InviewsJobDetails | undefined;
+	inviewsJobDetails: InviewsJobDetails | undefined = { name: '' };
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
-	hasInviewsJob = false;
+	currentInviewsInvitation: InviewsInvitation | undefined;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -378,23 +378,26 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isInviewsActionVisible = true;
 		this.isInviewsLoading = true;
 		this.inviewsInvitationStatus = { status: '' };
+		this.inviewsJobDetails = { name: '' };
 		this.inviewsInterviewResult = undefined;
+		this.currentInviewsInvitation = this.application.inviews_invitations.find(invitation => {
+			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
+		});
 		this.loadInviewsSubscription();
-		const inviewsInvitation = this.application.inviews_invitations.find(inviews => {
+		const currentInviewsStageInvitation = this.application.inviews_invitations.find(inviews => {
 			return inviews.stage_id === this.stageToView?._id;
 		});
-		const inviewJobId =
+		const inviewsJobId =
 			this.application.current_stage.stage._id === this.stageToView?._id
 				? this.application.current_stage.inviews_job
-				: inviewsInvitation
-				? inviewsInvitation.inviews_job_post
+				: currentInviewsStageInvitation
+				? currentInviewsStageInvitation.inviews_job_post
 				: '';
-		inviewJobId
-			? (this.loadInviewsJobDetails(inviewJobId), (this.hasInviewsJob = true))
-			: (this.hasInviewsJob = false);
-		if (inviewsInvitation) {
-			this.getInviewsStatus(inviewsInvitation);
+		if (inviewsJobId && currentInviewsStageInvitation) {
+			this.getInviewsStatus(currentInviewsStageInvitation);
+			this.loadInviewsJobDetails(inviewsJobId);
 		} else {
+			this.inviewsJobDetails = undefined;
 			this.isInviewsLoading = false;
 		}
 	}
@@ -421,22 +424,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	withdrawInviewsInvitation(): void {
-		const currentInvitation = this.currentInviewsInvitation;
-		if (currentInvitation) {
-			this.inviewsService.withdrawInvitation({ invitationId: currentInvitation.invitation_id }).subscribe(() => {
-				this.toastService.show(this.translateService.instant('inviews.withdrawed_invitation_successfully'), {
-					classname: 'bg-success text-light',
+	withdrawInviewsInvitation(currentInviewsInvitation: InviewsInvitation | undefined): void {
+		if (currentInviewsInvitation?.invitation_id) {
+			this.inviewsService
+				.withdrawInvitation({ invitationId: currentInviewsInvitation.invitation_id })
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('inviews.withdrawed_invitation_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.refreshApplicant.emit();
 				});
-				this.refreshApplicant.emit();
-			});
 		}
-	}
-
-	get currentInviewsInvitation(): InviewsInvitation | undefined {
-		return this.application.inviews_invitations.find(invitation => {
-			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
-		});
 	}
 
 	sendInvitation(resendInvitation: boolean): void {
@@ -460,15 +461,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.refreshApplicant.emit();
 			});
 		} else {
-			const currentInvitation = this.currentInviewsInvitation;
-
-			if (currentInvitation) {
-				this.inviewsService.resendInvitation(currentInvitation?.invitation_id, invitationBody).subscribe(() => {
-					this.toastService.show(this.translateService.instant('inviews.re_invited_successfully'), {
-						classname: 'bg-success text-light',
+			if (this.currentInviewsInvitation?.invitation_id) {
+				this.inviewsService
+					.resendInvitation(this.currentInviewsInvitation?.invitation_id, invitationBody)
+					.subscribe(() => {
+						this.toastService.show(this.translateService.instant('inviews.re_invited_successfully'), {
+							classname: 'bg-success text-light',
+						});
+						this.refreshApplicant.emit();
 					});
-					this.refreshApplicant.emit();
-				});
 			}
 		}
 	}

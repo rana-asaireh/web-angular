@@ -121,7 +121,7 @@
         "submitted": "مكتملة",
         "incomplete": "غير مكتملة",
         "withdrawed": "مسحوبة",
-        "accepted" : "Accepted",
-        "rejected" : "Rejected"
+        "accepted" : "مقبولة",
+        "rejected" : "مرفوضة"
     }
 }

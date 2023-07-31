@@ -64,7 +64,6 @@
 		*ngIf="isInviewsActionVisible"
 		[editableMode]="editableMode"
 		[application]="application"
-		[hasInviewsJob]="hasInviewsJob"
 		[inviewsInterviewResult]="inviewsInterviewResult"
 		[inviewsJobDetails]="inviewsJobDetails"
 		[inviewsInvitationStatus]="inviewsInvitationStatus"
@@ -73,7 +72,7 @@
 		(sendInvitation)="sendInvitation($event)"
 		(refreshStatus)="loadInviewsStatus()"
 		(downloadReport)="downloadInviewsReport()"
-		(invitationWithdrawed)="withdrawInviewsInvitation()"
+		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
 
 	<div class="row no-gutters p-3">
