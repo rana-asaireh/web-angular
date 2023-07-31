@@ -120,7 +120,7 @@
         "invited": "Invited",
         "in_progress": "In Progress",
         "submitted": "Submitted",
-        "incomplete": "Uncomplete Interview",
+        "incomplete": "Uncompleted Interview",
         "withdrawed": "Invitation Withdrawn",
         "accepted" : "Accepted",
         "rejected" : "Rejected"
