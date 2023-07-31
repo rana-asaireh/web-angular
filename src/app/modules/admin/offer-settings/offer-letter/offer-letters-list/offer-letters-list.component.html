@@ -59,14 +59,14 @@
 			[noResultsFound]="!offerLettersList?.totalDocs"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
-		<hyr-pagination
-			*ngIf="offerLettersList.docs && offerLettersList.totalDocs"
-			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			[maxSize]="5"
-		></hyr-pagination>
 	</div>
+	<hyr-pagination
+		*ngIf="offerLettersList"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

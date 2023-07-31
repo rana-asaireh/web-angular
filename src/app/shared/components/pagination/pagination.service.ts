@@ -21,14 +21,15 @@ export class PaginationService {
 	setPagination(page: number = 1, collectionSize?: number, pageSize?: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize || this.pagination.collectionSize;
-			this.pagination.pageSize = pageSize || this.pagination.pageSize;
+			this.pagination.collectionSize = collectionSize ?? this.pagination.collectionSize;
+			this.pagination.pageSize = pageSize ?? this.pagination.pageSize;
 		}
 	}
 
 	changePage(page: number): void {
 		this.selectedPage = page;
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
+		this.updateURL(page);
 	}
 
 	updateURL(page?: number): void {

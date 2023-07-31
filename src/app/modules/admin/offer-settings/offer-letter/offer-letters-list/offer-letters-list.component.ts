@@ -99,7 +99,6 @@ export class OfferLettersListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDelete(form: any): void {

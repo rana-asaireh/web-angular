@@ -1,6 +1,6 @@
 <hyr-spinner *ngIf="loading"></hyr-spinner>
 <div
-	*ngIf="loaded && !roles.docs.length && !searchQuery.name && !searchQuery.status"
+	*ngIf="loaded && !roles?.docs?.length && !searchQuery.name && !searchQuery.status"
 	class="user-list-container h-100 d-flex flex-column"
 >
 	<div class="d-flex align-items-center justify-content-center h-100">
@@ -23,7 +23,7 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status" class="h-100 d-flex flex-column">
+<div *ngIf="(loaded && roles?.docs?.length) || searchQuery.name || searchQuery.status" class="h-100 d-flex flex-column">
 	<div class="page-head">
 		<h2 class="fs-20 m-0 font-weight-bold text-headings">{{ 'settings.roles.list.header_text' | translate }}</h2>
 		<div
@@ -48,7 +48,7 @@
 	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 		<hyr-list-card
 			class="w-100 p-1 d-block"
-			*ngFor="let role of roles.docs; index as i"
+			*ngFor="let role of roles?.docs; index as i"
 			[label]="role.name"
 			[id]="role._id"
 			(delete)="onDelete(role)"
@@ -63,13 +63,13 @@
 		[noResultsFound]="!this.roles?.docs?.length"
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
-	<hyr-pagination
-		*ngIf="roles.docs && roles.totalDocs"
-		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-		[maxSize]="5"
-	></hyr-pagination>
 </div>
+<hyr-pagination
+	*ngIf="roles"
+	class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+	(valueChange)="changePage($event)"
+	[page]="paginationService.pagination.page"
+	[collectionSize]="paginationService.pagination.collectionSize"
+	[pageSize]="paginationService.pagination.pageSize"
+	[maxSize]="5"
+></hyr-pagination>

@@ -29,7 +29,7 @@
 				</hyr-published-post-item>
 			</div>
 			<hyr-pagination
-				*ngIf="jobPostsList && jobPostsList.totalPages > 1"
+				*ngIf="jobPostsList"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"

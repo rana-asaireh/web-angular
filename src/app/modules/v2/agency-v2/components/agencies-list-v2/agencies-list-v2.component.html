@@ -44,7 +44,7 @@
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="agenciesList && agenciesList.totalPages && agenciesList.totalPages > 1"
+			*ngIf="agenciesList"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"

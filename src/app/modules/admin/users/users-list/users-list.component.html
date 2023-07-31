@@ -141,7 +141,7 @@
 
 	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="usersList && usersList.totalDocs"
+		*ngIf="usersList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

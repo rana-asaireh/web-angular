@@ -247,7 +247,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

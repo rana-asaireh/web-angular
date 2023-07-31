@@ -140,7 +140,6 @@ export class EvaluationFormThemeListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {

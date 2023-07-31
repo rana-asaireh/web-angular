@@ -206,7 +206,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	changePage(event: any): void {
 		if (event > 0) {
 			this.paginationService.changePage(event);
-			this.paginationService.updateURL();
 		}
 	}
 

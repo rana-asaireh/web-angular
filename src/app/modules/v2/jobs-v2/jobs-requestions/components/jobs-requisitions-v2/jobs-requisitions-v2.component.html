@@ -68,7 +68,7 @@
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination
-				*ngIf="jobPostList && jobPostList.totalPages > 1"
+				*ngIf="jobPostList"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"

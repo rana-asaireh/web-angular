@@ -35,7 +35,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -255,7 +255,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

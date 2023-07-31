@@ -53,7 +53,6 @@ export class AgencyCandidatesComponent implements OnInit {
 		this.params.page = event;
 		if (this.isAgencyUser) {
 			scrollTo();
-			this.paginationService.updateURL();
 		} else {
 			this.loadCandidates();
 		}

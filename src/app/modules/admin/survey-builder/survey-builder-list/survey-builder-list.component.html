@@ -1,4 +1,4 @@
-<div *ngIf="loaded && !forms.docs.length && !searchQuery.name" class="h-100 bg-white">
+<div *ngIf="loaded && !forms?.docs?.length && !searchQuery.name" class="h-100 bg-white">
 	<div class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize">
 		<div class="fs-20 mb-5 text-headings">{{ 'settings.survey.surveys' | translate }}</div>
 		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
@@ -24,7 +24,7 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="(loaded && forms.docs.length) || searchQuery.name" class="h-100 d-flex flex-column">
+<div *ngIf="(loaded && forms?.docs?.length) || searchQuery.name" class="h-100 d-flex flex-column">
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.survey.survey_builder' | translate }}
@@ -57,13 +57,13 @@
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
-	<hyr-pagination
-		*ngIf="forms.docs && forms.totalDocs"
-		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-		[maxSize]="5"
-	></hyr-pagination>
 </div>
+<hyr-pagination
+	*ngIf="forms"
+	class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+	(valueChange)="changePage($event)"
+	[page]="paginationService.pagination.page"
+	[collectionSize]="paginationService.pagination.collectionSize"
+	[pageSize]="paginationService.pagination.pageSize"
+	[maxSize]="5"
+></hyr-pagination>

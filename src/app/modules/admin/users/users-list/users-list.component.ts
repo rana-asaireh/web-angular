@@ -244,7 +244,6 @@ export class UsersListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.searchQuery.page = this.paginationService.pagination.page;
-		this.paginationService.updateURL();
 	}
 
 	showFixedRoleDescription(role: Role): void {

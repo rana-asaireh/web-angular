@@ -69,7 +69,6 @@ export class CareerFairEventsListComponent implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	createEvent(): void {

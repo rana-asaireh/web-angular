@@ -24,7 +24,7 @@
 				(offerUpdated)="loadMyJobs(paginationService.pagination.page)"
 			></hyr-my-job-item>
 			<hyr-pagination
-				*ngIf="myJobsList && myJobsList.totalPages > 1"
+				*ngIf="myJobsList"
 				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"

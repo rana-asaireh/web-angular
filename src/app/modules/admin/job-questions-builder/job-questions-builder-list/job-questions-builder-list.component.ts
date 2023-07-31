@@ -67,6 +67,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 				this.paginationService.setPagination(page, data.totalDocs, data.limit);
 				this.loaded = true;
 				this.jobQuestionGroupsList = data;
+				console.log(data);
 			},
 			() => {
 				this.loaded = true;
@@ -80,7 +81,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	deleteModal(form: JobQuestionsGroup): void {

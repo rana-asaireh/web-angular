@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./survey-builder-list.component.scss'],
 })
 export class SurveyBuilderListComponent implements OnInit {
-	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
+	forms!: Surveys;
 	loading = false;
 	searchQuery: any = {
 		name: '',
