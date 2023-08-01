@@ -1,7 +1,7 @@
 <section class="bg-white p-4 border-top h-100">
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="h-100">
 		<div class="row justify-content-between h-100">
-			<div class="col-12 col-md-4 border-right">
+			<div class="col-12 col-lg-6 border-right">
 				<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
 				<div class="mt-5">
 					<label>{{ 'settings.offer_settings.list_of_variables' | translate }}</label>
@@ -13,7 +13,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-12 col-md-8 pt-3">
+			<div class="col-12 col-lg-6 pt-3">
 				<h4 class="text-center my-5 fs-18">{{ 'settings.offer_settings.offer_letter' | translate }}</h4>
 				<div class="d-flex justify-content-start">
 					<hyr-form-input [input]="templateType" [form]="formGroup"></hyr-form-input>
