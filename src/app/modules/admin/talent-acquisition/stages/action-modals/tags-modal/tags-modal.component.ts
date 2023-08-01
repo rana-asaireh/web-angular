@@ -1,11 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { Tag } from '@shared/models/tag.model';
 import { JobSeeker } from '@shared/models/applicant';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-candidate-tags-modal',
@@ -13,14 +12,14 @@ import { JobSeeker } from '@shared/models/applicant';
 	styleUrls: ['./tags-modal.component.scss'],
 })
 export class TagsModalComponent implements OnInit {
-	constructor(private inputsGeneratorService: InputsGeneratorService, private tagsService: TagsService) {}
+	constructor(private tagsService: TagsService, private ref: ChangeDetectorRef) {}
 
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
-	tags: InputBase<string> | undefined;
+	tags: DynamicInput | undefined;
 
 	ngOnInit(): void {
 		this.initTagsInput();
@@ -32,31 +31,24 @@ export class TagsModalComponent implements OnInit {
 			// and to prevent duplication
 			const tagsNames = new Set(tags.map((d: Tag) => d.name));
 			const allTags: any = [...tags, ...this.jobSeekerData.tags.filter(d => !tagsNames.has(d.name))];
-
-			this.tags = new Dropdown({
+			this.tags = {
 				key: 'tags',
 				label: 'job_seeker.tags_label',
-				value: '',
 				placeholder: 'job_seeker.tags_placeholder',
-				validation: {
-					required: true,
-				},
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				config: {
 					multiple: true,
-					isSearchable: true,
 					addTag: true,
-					canClearAll: false,
 				},
 				options: allTags.map((tag: Tag) => {
 					return {
-						_id: tag._id,
-						key: tag.name,
-						value: tag.name,
+						_id: tag.name,
+						option: tag.name,
 					};
 				}),
-			});
-
-			this.formGroup.addControl('tags', this.inputsGeneratorService.generateFormControl(this.tags));
+			};
+			this.ref.detectChanges();
+			this.formGroup.patchValue({ tags: this.jobSeekerData.tags.map(tag => tag.name) });
 		});
 	}
 
@@ -65,9 +57,8 @@ export class TagsModalComponent implements OnInit {
 			if (this.tags?.options) {
 				this.tags.options = data.map((tag: Tag) => {
 					return {
-						_id: tag._id,
-						key: tag.name,
-						value: tag.name,
+						_id: tag.name,
+						option: tag.name,
 					};
 				});
 			}
