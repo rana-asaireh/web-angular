@@ -45,7 +45,7 @@
 	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 		<hyr-list-card
 			class="p-1 w-100 d-block"
-			*ngFor="let form of forms.docs; index as i"
+			*ngFor="let form of forms?.docs; index as i"
 			[label]="form.name"
 			[id]="form._id"
 			(delete)="deleteModal(form)"

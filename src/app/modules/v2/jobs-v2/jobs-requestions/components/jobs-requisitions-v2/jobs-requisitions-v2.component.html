@@ -33,7 +33,7 @@
 			</div>
 		</div>
 		<hyr-job-post-selection
-			*ngIf="received && jobPostList.docs?.length"
+			*ngIf="received && jobPostList?.docs?.length"
 			[websiteSettings]="websiteSettings"
 			[totalPages]="jobPostList.totalPages"
 			[selectedJobs]="selectedJobs"
@@ -51,7 +51,7 @@
 				label="man_power_plan.no_results_found"
 			>
 			</hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostList.docs">
+			<div *ngFor="let jobPost of jobPostList?.docs">
 				<hyr-job-post-item
 					[jobPost]="jobPost"
 					[form]="postsFormGroup"
