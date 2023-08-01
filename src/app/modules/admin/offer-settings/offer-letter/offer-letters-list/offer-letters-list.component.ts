@@ -23,13 +23,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./offer-letters-list.component.scss'],
 })
 export class OfferLettersListComponent implements OnInit {
-	offerLettersList: OfferLetters = {
-		_id: '',
-		name: '',
-		docs: [{ _id: '', name: '', content: '', deleted: false }],
-		totalDocs: 0,
-		limit: 0,
-	};
+	offerLettersList!: OfferLetters;
 	loading = false;
 	searchQuery: any = {
 		name: '',

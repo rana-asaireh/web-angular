@@ -23,7 +23,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-	usersList: UsersList = { page: 0, limit: 0, totalDocs: 0 };
+	usersList!: UsersList;
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;

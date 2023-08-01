@@ -54,7 +54,10 @@
 		</div>
 	</div>
 	<div class="w-100 p-4" *ngIf="units">
-		<hyr-no-results-found [label]="'settings.offer_settings.no_units_found'" [noResultsFound]="!units.docs.length">
+		<hyr-no-results-found
+			[label]="'settings.offer_settings.no_units_found'"
+			[noResultsFound]="!units?.docs?.length"
+		>
 		</hyr-no-results-found>
 	</div>
 	<hyr-pagination
