@@ -58,12 +58,10 @@ export class VisaManagementListComponent implements OnInit {
 					response.totalDocs,
 					response.limit,
 				);
-				console.log({ ...this.paginationService.pagination });
 			});
 	}
 
 	changePage(event: any): void {
-		console.log(event);
 		this.paginationService.changePage(event);
 	}
 
