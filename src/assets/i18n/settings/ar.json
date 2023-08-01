@@ -1098,6 +1098,7 @@
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
+            "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
