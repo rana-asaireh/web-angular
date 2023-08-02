@@ -82,9 +82,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
-				if (filterInput?.key === 'mobile_number') {
-					console.log('filterInput', filterInput);
-				}
 				// to hide deleted items on reset
 				if (
 					filterInput?.filterConfig?.abilityToShowDeletedItems &&

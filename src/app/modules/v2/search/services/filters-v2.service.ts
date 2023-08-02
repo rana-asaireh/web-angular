@@ -335,7 +335,6 @@ export class FiltersV2Service {
 				searchSchema.forEach(section => {
 					section.filter_inputs.forEach(filterInput => {
 						if (filterInput.key === affectedFilterKey) {
-							console.log('000121542');
 							this.deleteParamWithValue(filterInput, newParams);
 						}
 					});
