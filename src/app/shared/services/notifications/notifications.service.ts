@@ -10,6 +10,8 @@ import { ToastService } from '../toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReloadModalComponent } from '@shared/components/reload-modal/reload-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,6 +20,7 @@ export class NotificationsService {
 	public notificationsObservable = new Subject<{ notifications: NotificationsList; append: boolean }>();
 	notificationsObservable$ = this.notificationsObservable.asObservable();
 	socket?: Socket;
+	isModalOpened = false;
 
 	constructor(
 		private http: HttpClient,
@@ -25,6 +28,7 @@ export class NotificationsService {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private router: Router,
+		private modalService: NgbModal,
 	) {
 		this.initializeSocket();
 	}
@@ -91,5 +95,13 @@ export class NotificationsService {
 				true,
 			);
 		});
+		if (!this.isModalOpened) {
+			this.modalService.dismissAll();
+			const modalReference = this.modalService.open(ReloadModalComponent, {
+				centered: true,
+				backdrop: 'static',
+			});
+			modalReference.componentInstance.message = 'others.permissions_change';
+		}
 	}
 }

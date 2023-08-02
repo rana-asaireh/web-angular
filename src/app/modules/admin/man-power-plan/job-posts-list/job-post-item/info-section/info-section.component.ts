@@ -159,6 +159,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		}
 		if (this.websiteSettings?.multi_employer_enabled) {
 			this.actions = this.actions.filter(action => {
+				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
+					return this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
+				}
 				return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
 			});
 		}
