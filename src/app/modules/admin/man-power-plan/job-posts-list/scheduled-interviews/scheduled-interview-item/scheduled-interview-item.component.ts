@@ -365,7 +365,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					evaluation =>
 						evaluation.submitted &&
 						this.isInterviewerSubmittedEvalution(this.interview.interviewers, evaluation),
-				).length >= this.interview?.interviewers?.length;
+				).length >= this.interview?.interviewers?.filter(interviewers => !interviewers.listener)?.length;
 		}
 	}
 
