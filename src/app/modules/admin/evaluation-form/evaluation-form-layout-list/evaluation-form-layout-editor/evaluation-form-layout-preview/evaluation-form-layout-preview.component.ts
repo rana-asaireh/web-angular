@@ -9,6 +9,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -24,7 +25,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() totalScore = 0;
 	@Input() content = '';
 	@Input() candidateName = '';
-	@Input() interviewers = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -33,11 +33,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() showComment!: boolean;
 	@Input() layoutVariables: { [key: string]: string } = {};
 	@Input() interviewers: Interviewer[] = [];
-	logoFullPath: any;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
 	hideQuestionWeight = false;
+	fullNamePipe = new FullNamePipe();
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -61,7 +61,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\$\{company_name\}/g, settings.company_name)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
 				.replace(/\$\{candidate_name\}/g, this.candidateName)
-				.replace(/\$\{interviewers\}/g, this.interviewers)
+				.replace(
+					/\$\{interviewers\}/g,
+					this.interviewers
+						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
+						?.join(this.translateService.instant('others.comma') + ' '),
+				)
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
