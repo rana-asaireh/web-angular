@@ -185,6 +185,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
+		this.checkAndFillInterviewStageActions();
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -201,6 +202,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	}
 
 	stageSelected(stage: Stage): void {
+		// if it's the same stage don't do anything as it's not new.
+		if (this.activeStage === stage) {
+			return;
+		}
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
@@ -209,13 +214,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		if (this.interviewStage) {
-			this.selectionActions.push({
-				key: BULK_ACTIONS.INTERVIEW,
-				label: 'talent_acquisition.bulk_interview',
-				roles: [FIXED_ROLES.recruiter.key],
-			});
-		}
+		this.checkAndFillInterviewStageActions();
 		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
 	}
 
@@ -597,6 +596,17 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			});
 			this.reset();
 		});
+	}
+
+	checkAndFillInterviewStageActions(): void {
+		const interviewBulkFeedbackObject = {
+			key: BULK_ACTIONS.INTERVIEW,
+			label: 'talent_acquisition.bulk_interview',
+			roles: [FIXED_ROLES.recruiter.key],
+		};
+		if (this.interviewStage && !this.selectionActions.includes(interviewBulkFeedbackObject)) {
+			this.selectionActions.push(interviewBulkFeedbackObject);
+		}
 	}
 
 	ngOnDestroy(): void {
