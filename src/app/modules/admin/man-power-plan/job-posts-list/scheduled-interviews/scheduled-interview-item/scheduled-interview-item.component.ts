@@ -260,6 +260,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.evaluationFormName = evaluationForm?.name;
 		modal.componentInstance.interviewId = this.interview._id;
 		modal.componentInstance.showComment = !!evaluationForm?.show_comment;
+		modal.componentInstance.interviewers = this.interview.interviewers;
+
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
 		}

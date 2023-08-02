@@ -4,7 +4,9 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_EVALUATION_FORM_SCORE } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import { Interviewer } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
 
@@ -30,14 +32,18 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() themeContent = '';
 	@Input() showComment!: boolean;
 	@Input() layoutVariables: { [key: string]: string } = {};
+	@Input() interviewers: Interviewer[] = [];
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
+	hideQuestionWeight = false;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -65,6 +71,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
 				});
 			}
+			this.hideQuestionWeight =
+				settings.hide_evaluation_question_weight &&
+				!!this.interviewers.find(
+					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
+				);
 			this.contentToBeViewed = {
 				content: this.content,
 				inputs: {
@@ -82,6 +93,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					scoreFullMark: this.scoreFullMark,
 					evaluationFormScore: this.evaluationFormScore,
 					showComment: this.showComment,
+					hideQuestionWeight: this.hideQuestionWeight,
 				},
 			};
 		});
