@@ -1,4 +1,5 @@
 {    "settings": {
+    "comma": ",",
     "help": "Help",
     "sorting_criteria": {
         "sorting_criteria": "Sorting Criteria",

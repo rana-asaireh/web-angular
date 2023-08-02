@@ -123,19 +123,18 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
-		const isInterviewerNotlistener = !!(
+		const canInterviewerCheckEvaluation =
 			this.currentUserService.isSuperAdmin() ||
 			this.interview.interviewers.some(interviewer => {
 				return (
 					interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
-					!interviewer.listener
+					!interviewer?.listener
 				);
-			})
-		);
+			});
 		if (
 			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
 			!this.evaluationFilled &&
-			isInterviewerNotlistener
+			canInterviewerCheckEvaluation
 		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
@@ -177,6 +176,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				} else {
 					const availableEvaluationForms: { [key: string]: Option } = {};
 					this.interview.interviewers.forEach((interviewer: Interviewer) => {
+						// In case if the interviewer is listener
 						if (interviewer.evaluation_form) {
 							availableEvaluationForms[interviewer.evaluation_form._id] = {
 								_id: interviewer.evaluation_form._id,
@@ -184,7 +184,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 							};
 						}
 					});
-					// If super admin show list of available forms
+					// If super admin show list of available forms. Note : the First evaluation form is for non listener interviewer
 					const firstEvaluationForm = this.interview.interviewers?.find(
 						interviewer => !interviewer?.listener,
 					);
@@ -247,7 +247,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
 		modal.componentInstance.interviewers = this.interview?.interviewers
 			?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-			?.join(', ');
+			?.join(this.translateService.instant('settings.comma') + ' ');
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +
