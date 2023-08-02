@@ -99,7 +99,7 @@
 			[label]="'multi_employer.' + action.key"
 			type="button"
 			[disabled]="action.disabled || isLoading"
-			(clicked)="takeActionClicked({ actionKey: action.key })"
+			(clicked)="openActionsModal({ actionKey: action.key })"
 			[classes]="action.buttonType + ' btn-sm'"
 		>
 		</hyr-button>

@@ -57,6 +57,9 @@
 	    "notify_grant_ability_to_search_job_seekers":"You have the ability to Search Jobeekers",
         "notify_revoke_ability_to_search_job_seekers":"You have been Disabled from Search Jobseekers",
 		"notify_enable_career_fair_feature":"You have the ability to Career Fair",
-		"notify_disable_career_fair_feature":"You have been Disabled from Career Fair"
+		"notify_disable_career_fair_feature":"You have been Disabled from Career Fair",
+		"edit_employer_permission_confirmation":"Are you sure you want to {{actionName}}?",
+		"edit_employer_permissions":"Edit Employer Permissions"
+
 	}
 }
