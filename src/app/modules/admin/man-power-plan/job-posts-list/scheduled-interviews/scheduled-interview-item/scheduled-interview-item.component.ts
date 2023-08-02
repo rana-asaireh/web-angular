@@ -247,7 +247,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
 		modal.componentInstance.interviewers = this.interview?.interviewers
 			?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-			?.join(this.translateService.instant('settings.comma') + ' ');
+			?.join(this.translateService.instant('others.comma') + ' ');
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +

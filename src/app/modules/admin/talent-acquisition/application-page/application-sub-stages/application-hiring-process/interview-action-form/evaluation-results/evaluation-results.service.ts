@@ -53,7 +53,7 @@ export class EvaluationResultsService {
 		modal.componentInstance.candidateName = `${application.jobseeker.first_name} ${application.jobseeker.last_name}`;
 		modal.componentInstance.interviewers = interviewers
 			?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-			?.join(this.translateService.instant('settings.comma') + ' ');
+			?.join(this.translateService.instant('others.comma') + ' ');
 		modal.componentInstance.layoutVariables = {
 			position: application.job_post.basic_details.title,
 			full_name: `${application.jobseeker.first_name} ${application.jobseeker.last_name}`,
