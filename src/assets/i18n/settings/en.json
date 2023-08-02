@@ -1288,7 +1288,9 @@
         "static_approvers":"Static Approvers",
          "number_of_approvers":"Number Of Approvers",
          "approver": "Approver",
-         "hiring manager":"Hiring Manager"
+         "hiring manager":"Hiring Manager",
+         "level1_incharge": "Level 1",
+         "level2_incharge": "Level 2"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",

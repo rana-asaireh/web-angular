@@ -74,14 +74,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	currentUserObject: User | undefined;
 	lastAction: ChecklistAction | undefined;
 	USER_TYPES = USER_TYPES;
-	inChargePriorityRankMatrix = {
-		[IN_CHARGE.OFFICER]: 4,
-		[IN_CHARGE.RECRUITER]: 3,
-		[IN_CHARGE.HIRING_MANAGER]: 2,
-		[IN_CHARGE.AGENCY]: 1,
-		[IN_CHARGE.CANDIDATE]: 0,
-	};
-	inchargeSortedByPriority: string[] = [];
 	isVisaDropdown = false;
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
@@ -269,7 +261,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareForm(): void {
 		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
 		const inputsArray: InputBase[] = [];
 		if (this.item) {
 			if (
@@ -380,55 +371,47 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isEnabledChecklistItem(): boolean {
 		if (this.item.two_way_upload) {
-			const firstUploader = this.inchargeSortedByPriority[0];
-			const secondUploader = this.inchargeSortedByPriority[1];
 			if (this.lastAction) {
-				return (
-					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
-						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
-						this.currentUserObject?._id === this.lastAction.created_by._id?._id) ||
-					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
-						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
-						(this.currentUserObject?.type === USER_TYPES.JOB_SEEKER ||
-							this.currentUserObject?.type === USER_TYPES.AGENCY)) ||
-					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
-						this.currentUserObject?._id !== this.lastAction.created_by._id?._id &&
-						(this.item?.current_approver?.officer_approvers?.some(
-							officer => officer._id === this.lastAction?.created_by?._id?._id,
-						) ||
-							false) &&
-						this.mapUserTypeToIncharge().includes(secondUploader)) ||
-					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
-						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
-						this.mapUserTypeToIncharge().includes(secondUploader)) ||
-					this.currentUserService.isSuperAdmin()
-				);
-			} else {
-				if (firstUploader === IN_CHARGE.RECRUITER && this.currentUserService.isRecruiter()) {
-					return true;
-				}
-
-				if (firstUploader === IN_CHARGE.OFFICER && this.currentUserService.isOnBoarding()) {
-					// make sure that current user is the same user that can do upload
-					return (
-						this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
-						false
-					);
-				}
-				if (firstUploader === IN_CHARGE.HIRING_MANAGER && this.currentUserService.isHiringManager()) {
-					return true;
-				}
-				if (firstUploader === IN_CHARGE.AGENCY && this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-					return true;
+				if (
+					this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
+					this.item.can_confirm.some(approver => approver?.approvers?.length)
+				) {
+					return false;
 				}
 				if (
-					firstUploader === IN_CHARGE.CANDIDATE &&
-					this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+					this.currentUserObject?._id === this.lastAction.created_by?._id?._id ||
+					this.currentUserService.isSuperAdmin()
 				) {
 					return true;
 				}
+			}
 
-				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge().includes(firstUploader);
+			if (this.currentUserService.isSuperAdmin()) {
+				return true;
+			}
+
+			const uploader = this.lastAction ? this.item.level2_incharge : this.item.level1_incharge;
+
+			if (uploader?.includes(IN_CHARGE.RECRUITER) && this.currentUserService.isRecruiter()) {
+				return true;
+			}
+
+			if (uploader?.includes(IN_CHARGE.HIRING_MANAGER) && this.currentUserService.isHiringManager()) {
+				return true;
+			}
+			if (uploader?.includes(IN_CHARGE.AGENCY) && this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+				return true;
+			}
+			if (
+				uploader?.includes(IN_CHARGE.CANDIDATE) &&
+				this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+			) {
+				return true;
+			}
+
+			if (uploader?.includes(IN_CHARGE.OFFICER) && this.currentUserService.isOnBoarding()) {
+				// make sure that current user is the same user that can do upload
+				return !!this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id);
 			}
 		}
 		if (
@@ -565,45 +548,59 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isSecondUploaderDone(): boolean {
-		if (this.lastAction?.created_by.type === USER_TYPES.OFFICER) {
-			// If last action is created by officer, its LV 1
-			return false;
+		if (
+			this.currentUserService.isSuperAdmin(this.lastAction?.created_by?._id) &&
+			this.itemValue?.actions?.length &&
+			this.itemValue?.actions?.length >= 2
+		) {
+			return true;
 		}
 
-		if (this.lastAction?.created_by.type === USER_TYPES.ADMIN) {
-			// If user type is admin
-			// if he is hiring manager (LV 2)
-			// if he isnt hiring manager (LV 1)
-			return (
-				this.currentUserService.hasFixedRole(
-					FIXED_ROLES_KEYS.HIRING_MANAGER,
-					this.lastAction.created_by?._id,
-				) ||
-				(this.currentUserService.isSuperAdmin(this.lastAction.created_by?._id) &&
-					!!this.itemValue?.actions?.length &&
-					this.itemValue?.actions?.length >= 2)
-			);
+		const secondUploader = this.item.level2_incharge;
+		if (
+			secondUploader?.includes(IN_CHARGE.OFFICER) &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.OFFICER, this.lastAction?.created_by?._id)
+		) {
+			return true;
 		}
 
-		return true;
+		if (
+			secondUploader?.includes(IN_CHARGE.CANDIDATE) &&
+			this.lastAction?.created_by?.type === USER_TYPES.JOB_SEEKER
+		) {
+			return true;
+		}
+
+		if (
+			secondUploader?.includes(IN_CHARGE.RECRUITER) &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER, this.lastAction?.created_by?._id)
+		) {
+			return true;
+		}
+
+		if (
+			secondUploader?.includes(IN_CHARGE.HIRING_MANAGER) &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER, this.lastAction?.created_by?._id)
+		) {
+			return true;
+		}
+
+		return false;
 	}
 
 	getTwoWayUploadCurrentIncharge(): string {
-		let inchargeIndex = 0;
-		// If seond uploader isnt done yet, show the second incharge user (Second uploader)
-		if (this.lastAction && !this.isSecondUploaderDone()) {
-			inchargeIndex = 1;
+		let incharge =
+			this.lastAction && !this.isSecondUploaderDone() ? this.item.level2_incharge : this.item.level1_incharge;
+
+		if (incharge?.includes(IN_CHARGE.OFFICER)) {
+			incharge = incharge
+				.filter(value => value !== IN_CHARGE.OFFICER)
+				.map(value => this.translateService.instant(`settings.stages_builder.${value.toLowerCase()}`));
+			this.item?.incharge_officers?.forEach(officer => {
+				incharge?.push(officer.full_name || '');
+			});
 		}
-		const role: string = this.inchargeSortedByPriority[inchargeIndex];
-		if (role === IN_CHARGE.OFFICER) {
-			return this.item?.incharge_officers?.map(officer => officer.full_name).join(', ') || role;
-		}
-		if (!role) {
-			return role;
-		}
-		return this.translateService.instant(
-			`settings.stages_builder.${this.inchargeSortedByPriority[inchargeIndex]?.toLowerCase()}`,
-		);
+		return incharge?.join(', ') || '';
 	}
 
 	canApproveReject(): boolean {
@@ -682,7 +679,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			);
 			if (jobSeekerCanConfirm) {
 				const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-				return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+				if (this.item.two_way_upload) {
+					return this.isSecondUploaderDone() && lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+				} else {
+					return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+				}
 			}
 		}
 
@@ -736,12 +737,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return array[0];
 	}
 
-	getInchargeSortedByPriority(inchargeArray: string[]): string[] {
-		return inchargeArray.sort((inchargeA, inchargeB) => {
-			return this.inChargePriorityRankMatrix[inchargeB] - this.inChargePriorityRankMatrix[inchargeA];
-		});
-	}
-
 	mapUserTypeToIncharge(): string[] {
 		const userRoles = [];
 		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
@@ -768,7 +763,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
 		const whoDidTheLastAction = this.lastAction?.created_by;
 		// don't show the status if the user who did the action and approved the action
-		if (whoDidTheLastAction?._id === this.lastAction?.response?.by?._id) {
+		if (whoDidTheLastAction?._id?._id === this.lastAction?.response?.by?._id) {
 			return false;
 		}
 		if (this.lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED) {
@@ -825,7 +820,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.can_confirm?.length &&
 				this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
 				this.getFieldStatus() === CHECKLIST_STATUS.CONFIRMED) &&
-			this.lastAction?.created_by?._id !== this.lastAction?.response?.by?._id
+			this.lastAction?.created_by?._id?._id !== this.lastAction?.response?.by?._id
 		) {
 			return true;
 		}
