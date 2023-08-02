@@ -154,7 +154,7 @@
         "continue":"Continue",
         "warning": "Warning",
         "comma":",",
-        "Reload":"Reload",
+        "reload":"Reload",
         "permissions_change":"Your permissions was changed please reload"
     }
 }
