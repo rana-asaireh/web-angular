@@ -218,9 +218,10 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
 				key: 'grading_system',
 				label: 'grading_system',
+				searchable: true,
 				options: [
 					{
 						_id: '1',
@@ -504,7 +505,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -519,6 +520,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						option: 'no',
 					},
 				],
+				searchable: true,
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 				filterConfig: {

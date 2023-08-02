@@ -32,7 +32,6 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 			{
 				config: {
 					hideTopLabel: true,
-					isFilterField: true,
 				},
 				key: 'status',
 				label: 'status',
@@ -48,6 +47,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 						option: 'scheduled',
 					},
 				],
+				searchable: true,
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},

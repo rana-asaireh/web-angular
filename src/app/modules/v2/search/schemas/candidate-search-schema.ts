@@ -208,9 +208,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
 				key: 'grading_system',
 				label: 'grading_system',
+				searchable: true,
 				options: [
 					{
 						_id: '1',
@@ -532,7 +533,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -548,6 +549,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					},
 				],
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+				searchable: true,
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],

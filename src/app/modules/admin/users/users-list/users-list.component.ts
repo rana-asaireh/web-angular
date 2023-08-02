@@ -102,6 +102,7 @@ export class UsersListComponent implements OnInit {
 			this.searchQuery = { ...this.searchQuery, roles: param?.roles };
 			this.extraFilters[0].answer = Array.isArray(param?.roles) ? param?.roles : [param?.roles];
 		} else {
+			//reset role input
 			this.extraFilters[0].answer = [];
 		}
 		if (param?.org_structures) {
@@ -110,6 +111,7 @@ export class UsersListComponent implements OnInit {
 				? param?.org_structures
 				: [param?.org_structures];
 		} else {
+			//reset organization input
 			this.extraFilters[1].answer = [];
 		}
 	}
