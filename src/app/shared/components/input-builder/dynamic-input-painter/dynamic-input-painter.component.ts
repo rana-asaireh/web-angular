@@ -66,6 +66,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		type: undefined,
 		validation: undefined,
 		value: undefined,
+		searchable: undefined,
 	};
 	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -132,6 +133,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						...this.inputData?.config,
 					},
+					...(!!this.inputData?.searchable && {
+						searchable: this.inputData?.searchable,
+					}),
 					type: this.inputData?.validations?.isFloat
 						? 'number'
 						: this.inputData?.validations?.isEmail
@@ -256,6 +260,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isSearchable: true,
 						...this.inputData?.config,
 					},
+					...(!!this.inputData?.searchable && {
+						searchable: this.inputData?.searchable,
+					}),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -292,6 +299,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						canClearAll: this.inputData.multiple ? false : true,
 						...this.inputData?.config,
 					},
+					...(!!this.inputData?.searchable && {
+						searchable: this.inputData?.searchable,
+					}),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -368,6 +378,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 							? this.inputData.answer?.[0]
 							: this.inputData.answer?.toString()
 						: '',
+					...(!!this.inputData?.searchable && {
+						searchable: this.inputData?.searchable,
+					}),
 					validation: { required: this.inputData?.validations?.exists },
 				});
 				this.addSchemaControl();

@@ -77,12 +77,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	formatFilter(): void {
-		this.formGroup.reset();
 		if (!this.thereIsDynamicFilters && this.withDynamicFilter) {
 			this.getDynamicFilterFields();
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				if (filterInput?.key === 'mobile_number') {
+					console.log('filterInput', filterInput);
+				}
 				// to hide deleted items on reset
 				if (
 					filterInput?.filterConfig?.abilityToShowDeletedItems &&
@@ -93,14 +95,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				this.expandedPanelsIds.push(filterInput.key);
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData.aggregations && !filterInput.dataSource) {
-					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 					return;
 				} else if (filterInput.dataSource) {
 					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);
-					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 				} else {
 					const aggregation = this.searchData?.aggregations[filterInput.key];
-					this.filtersV2Service.fillFilterAnswers(filterInput, this.route, this.formGroup);
+					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
 					if (aggregation && filterInput.key !== this.filtersV2Service.latestActiveFilter) {
 						this.handleFilterOptionsTypes(aggregation, filterInput);
 						this.filtersV2Service.filterOptionsCountController(filterInput);
@@ -228,7 +230,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					custom_hint_variable: '',
 				};
 
-				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route, this.formGroup);
+				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
 				const filter: FiltersSchema = {
 					key: dynamicFilter.key,
 					label: dynamicFilter.label,
