@@ -1059,7 +1059,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Highest_Education}',
-				value: this.application?.jobseeker?.highest_education?.translations?.[this.LANGUAGE]?.job_seeker,
+				value: 'this.application?.jobseeker?.highest_education?.translations?.[this.LANGUAGE]?.job_seeker,',
 			},
 			{
 				name: '${Company_Name}',
@@ -1261,15 +1261,31 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Candidate_Highest_Education_Degree}',
 				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+							?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
 				name: '${Candidate_Major}',
 				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+							?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
+			},
+			{
+				name: '${Job_Title_Ar}',
+				value: this.jobPost?.translations?.[LANGUAGE.AR.toUpperCase()]?.title || '',
+			},
+			{
+				name: '${Job_Unit_Ar}',
+				value: this.application?.jobseeker?.education_information?.length
+					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
+							?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
+					: '',
+			},
+
+			{
+				name: '${Applicant_Name_Ar}',
+				value: this.application?.jobseeker?.custom_fields?._full_name_text_input || '',
 			},
 		];
 
@@ -1300,10 +1316,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return highestEducationalInformation;
 	}
 
-	getOrgStructureUnit(): string {
+	getOrgStructureUnit(language?: string): string {
 		const orgStructureUnit = this.jobPost?.basic_details?.org_structure_units[
 			this.jobPost?.basic_details?.org_structure_units?.length - 1
 		];
+
+		if (language === LANGUAGE.AR) {
+			return orgStructureUnit.translations?.[LANGUAGE.AR.toUpperCase()].name || '';
+		}
 		const unit = this.translateFieldService.translateField(
 			{
 				translations: orgStructureUnit.translations,
