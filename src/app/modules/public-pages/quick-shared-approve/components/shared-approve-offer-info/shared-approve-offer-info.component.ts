@@ -15,34 +15,18 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	ngOnInit(): void {
 		this.replaceOfferVariables();
 	}
-	offer_letter_content(offer_letter_content: string): string {
-		offer_letter_content = replaceAllTemplateVariablesOccurrences(
-			offer_letter_content,
+	offer_letter_content(offerLetterContent: string): string {
+		return [
 			'${Candidate_Joining_Date}',
-			'',
-		);
-		offer_letter_content = replaceAllTemplateVariablesOccurrences(
-			offer_letter_content,
 			'${Long_Candidate_Joining_Date}',
-			'',
-		);
-		offer_letter_content = replaceAllTemplateVariablesOccurrences(
-			offer_letter_content,
 			'${Candidate_Signature}',
-			'',
-		);
-		offer_letter_content = replaceAllTemplateVariablesOccurrences(
-			offer_letter_content,
 			'${Final_Approver_Signature}',
-			'',
-		);
-		offer_letter_content = replaceAllTemplateVariablesOccurrences(offer_letter_content, '${Initial_Signature}', '');
-		offer_letter_content = replaceAllTemplateVariablesOccurrences(
-			offer_letter_content,
+			'${Initial_Signature}',
 			'${Approver[0-9]+_Signature}',
-			'',
+		].reduce(
+			(content, varibale) => replaceAllTemplateVariablesOccurrences(content, varibale, ''),
+			offerLetterContent,
 		);
-		return offer_letter_content;
 	}
 
 	replaceInitialSignature(): void {
@@ -51,6 +35,9 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		}
 		const approversReverse = this.offer.approvers.slice().reverse();
 		for (const approver of approversReverse) {
+			console.log('approver?.initial_pad_signature', approver?.initial_pad_signature);
+			console.log('approver', approver);
+
 			if (approver?.initial_pad_signature) {
 				this.offer.offer_letter_content = replaceAllTemplateVariablesOccurrences(
 					this.offer.offer_letter_content,
