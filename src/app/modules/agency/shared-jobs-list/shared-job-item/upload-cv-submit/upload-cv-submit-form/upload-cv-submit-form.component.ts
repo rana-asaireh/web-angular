@@ -17,6 +17,7 @@ import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { TranslateService } from '@ngx-translate/core';
 import {
 	DOC_EXTENSIONS,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -238,6 +239,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private ref: ChangeDetectorRef,
 		public websiteSettingsService: WebsiteSettingsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -451,6 +453,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	populateDropdownValues(response: any, fieldName: string): void {
+		const currentLang = this.translateService.currentLang.toUpperCase();
 		const fieldIndex = this.schemas.findIndex(field => {
 			return field.key === fieldName;
 		});
@@ -463,7 +466,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.job_post,
+						value: fieldObject.translations[currentLang]?.job_seeker,
 					};
 				}),
 			);
