@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "full_name" : "الاسم الكامل بالعربية",
         "show_deleted": "اظهار المحذوف",
         "hide_deleted": "اخفاء المحذوف",
         "agency_applications" : "تطبيقات الوكالة",
