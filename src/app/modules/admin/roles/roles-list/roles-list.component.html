@@ -23,53 +23,57 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="(loaded && roles?.docs?.length) || searchQuery.name || searchQuery.status" class="h-100 d-flex flex-column">
-	<div class="page-head">
-		<h2 class="fs-20 m-0 font-weight-bold text-headings">{{ 'settings.roles.list.header_text' | translate }}</h2>
-		<div
-			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-		>
-			<hyr-search-bar
-				class="mr-1"
-				[isLoading]="false"
-				[hideFilter]="false"
-				[filter]="searchQuery?.status"
-			></hyr-search-bar>
-			<hyr-button
-				classes="btn-primary text-capitalize rounded px-4 my-1"
-				label="settings.admin.users.create_new"
-				routerLink="./create"
-				*ngIf="canCreate"
+<div class="h-100 d-flex flex-column">
+	<ng-container *ngIf="(loaded && roles?.docs?.length) || searchQuery.name || searchQuery.status">
+		<div class="page-head">
+			<h2 class="fs-20 m-0 font-weight-bold text-headings">
+				{{ 'settings.roles.list.header_text' | translate }}
+			</h2>
+			<div
+				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 			>
-			</hyr-button>
+				<hyr-search-bar
+					class="mr-1"
+					[isLoading]="false"
+					[hideFilter]="false"
+					[filter]="searchQuery?.status"
+				></hyr-search-bar>
+				<hyr-button
+					classes="btn-primary text-capitalize rounded px-4 my-1"
+					label="settings.admin.users.create_new"
+					routerLink="./create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
 		</div>
-	</div>
 
-	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
-		<hyr-list-card
-			class="w-100 p-1 d-block"
-			*ngFor="let role of roles?.docs; index as i"
-			[label]="role.name"
-			[id]="role._id"
-			(delete)="onDelete(role)"
-			(edit)="onEdit(role._id)"
-			[canRestore]="canDelete && !role.fixed && role.deleted"
-			[canEdit]="canEdit && !role.deleted && !role.fixed"
-			[canDelete]="canDelete && !role.fixed"
-			[deleted]="role.deleted"
-		></hyr-list-card>
-	</div>
-	<hyr-no-results-found
-		[noResultsFound]="!this.roles?.docs?.length"
-		wraperClasses="min-vh-100"
-	></hyr-no-results-found>
+		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
+			<hyr-list-card
+				class="w-100 p-1 d-block"
+				*ngFor="let role of roles?.docs; index as i"
+				[label]="role.name"
+				[id]="role._id"
+				(delete)="onDelete(role)"
+				(edit)="onEdit(role._id)"
+				[canRestore]="canDelete && !role.fixed && role.deleted"
+				[canEdit]="canEdit && !role.deleted && !role.fixed"
+				[canDelete]="canDelete && !role.fixed"
+				[deleted]="role.deleted"
+			></hyr-list-card>
+		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!this.roles?.docs?.length"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
+	</ng-container>
+	<hyr-pagination
+		*ngIf="roles"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>
-<hyr-pagination
-	*ngIf="roles"
-	class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-	(valueChange)="changePage($event)"
-	[page]="paginationService.pagination.page"
-	[collectionSize]="paginationService.pagination.collectionSize"
-	[pageSize]="paginationService.pagination.pageSize"
-	[maxSize]="5"
-></hyr-pagination>

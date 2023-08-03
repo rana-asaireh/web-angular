@@ -24,6 +24,7 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 
 	pageChange(event: any): void {
 		scrollTo();
+		console.log(event);
 		if (this.page !== event) {
 			this.page = event;
 			this.valueChange.emit(this.page);

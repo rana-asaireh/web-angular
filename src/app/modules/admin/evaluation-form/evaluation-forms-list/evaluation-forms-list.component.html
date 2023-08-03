@@ -24,47 +24,51 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="(loaded && forms?.docs?.length) || searchQuery.name" class="h-100 d-flex flex-column">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.evaluation_form.list.header_text' | translate }}
-		</h2>
-		<div
-			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-		>
-			<hyr-search-bar class="mr-1" [isLoading]="false" [filter]="searchQuery.status"></hyr-search-bar>
-			<hyr-button
-				classes="btn-primary text-capitalize rounded px-4 my-1"
-				label="settings.admin.users.create_new"
-				routerLink="./create"
-				*ngIf="canCreate"
+<div class="h-100 d-flex flex-column">
+	<ng-container *ngIf="(loaded && forms?.docs?.length) || searchQuery.name">
+		<div class="page-head">
+			<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+				{{ 'settings.evaluation_form.list.header_text' | translate }}
+			</h2>
+			<div
+				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 			>
-			</hyr-button>
+				<hyr-search-bar class="mr-1" [isLoading]="false" [filter]="searchQuery.status"></hyr-search-bar>
+				<hyr-button
+					classes="btn-primary text-capitalize rounded px-4 my-1"
+					label="settings.admin.users.create_new"
+					routerLink="./create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
 		</div>
-	</div>
-	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
-	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
-		<hyr-list-card
-			class="p-1 w-100 d-block"
-			*ngFor="let form of forms?.docs; index as i"
-			[label]="form.translations ? form.translations[translateService.currentLang.toUpperCase()].name : form.name"
-			[id]="form._id"
-			(delete)="deleteModal(form)"
-			(edit)="onEdit(form._id)"
-			[deleted]="form.deleted || false"
-			[canEdit]="canUpdate && !form.deleted"
-			[canDelete]="canDelete"
-			[canRestore]="canDelete"
-		></hyr-list-card>
-	</div>
-	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
+			<hyr-list-card
+				class="p-1 w-100 d-block"
+				*ngFor="let form of forms?.docs; index as i"
+				[label]="
+					form.translations ? form.translations[translateService.currentLang.toUpperCase()].name : form.name
+				"
+				[id]="form._id"
+				(delete)="deleteModal(form)"
+				(edit)="onEdit(form._id)"
+				[deleted]="form.deleted || false"
+				[canEdit]="canUpdate && !form.deleted"
+				[canDelete]="canDelete"
+				[canRestore]="canDelete"
+			></hyr-list-card>
+		</div>
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	</ng-container>
+	<hyr-pagination
+		*ngIf="forms"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>
-<hyr-pagination
-	*ngIf="forms"
-	class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-	(valueChange)="changePage($event)"
-	[page]="paginationService.pagination.page"
-	[collectionSize]="paginationService.pagination.collectionSize"
-	[pageSize]="paginationService.pagination.pageSize"
-	[maxSize]="5"
-></hyr-pagination>
