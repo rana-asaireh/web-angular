@@ -188,6 +188,18 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
+				key: 'university',
+				label: 'universities',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
 				options: [],
@@ -358,6 +370,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				validations: { isFloat: true },
 			},
 			{
 				config: {
@@ -382,6 +395,11 @@ export const candidateSearchSchema: FiltersSchema[] = [
 						_id: '3',
 						label: 'fields_list.driving_license',
 						option: 'driving_license',
+					},
+					{
+						_id: '4',
+						label: 'fields_list.blacklisted',
+						option: 'blacklisted',
 					},
 				],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -572,6 +590,28 @@ export const candidateSearchSchema: FiltersSchema[] = [
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
+			},
+		] as DynamicInput[],
+	},
+	{
+		key: 'registration_date',
+		label: 'Registration Date',
+		filter_inputs: [
+			{
+				config: { hideTopLabel: true },
+				key: 'registration_date_from',
+				label: 'registration_date_from',
+				placeholder: 'fields_list.registration_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'registration_date_to',
+				label: 'registration_date_to',
+				placeholder: 'fields_list.registration_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
 			},
 		] as DynamicInput[],
 	},

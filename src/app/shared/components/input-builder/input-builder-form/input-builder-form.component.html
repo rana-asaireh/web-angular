@@ -58,7 +58,11 @@
 					></hyr-form-input>
 				</div>
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
-					<hyr-form-input [form]="formGroup" [input]="isEmail"></hyr-form-input>
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="isEmail"
+						(checkboxUpdated)="EmailUpdated()"
+					></hyr-form-input>
 				</div>
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="formGroup.value.isEmail">
 					<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>

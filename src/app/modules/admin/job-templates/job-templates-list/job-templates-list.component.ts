@@ -1,6 +1,6 @@
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { JobTemplateService } from './../services/job-template.service';
+import { JobTemplateService } from '../services/job-template.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -153,9 +153,9 @@ export class JobTemplatesListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text'
-				: 'settings.job_templates.delete_form_modal_text_confirm',
+				: 'settings.survey.delete_form_modal_text_confirm',
 			{
-				template: template.title,
+				form: template.title,
 			},
 		);
 

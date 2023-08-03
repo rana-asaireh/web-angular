@@ -1,6 +1,7 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
+import { Admin } from './admin.model';
 
 export interface User {
 	roles: Role[];
@@ -39,6 +40,7 @@ export interface User {
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
+	uae_pass_profile_id?: string;
 }
 export interface UsersList {
 	docs?: User[];
@@ -91,6 +93,11 @@ export interface UserData {
 	token: string;
 }
 
+export interface EncryptedUserData {
+	user: string;
+	token: string;
+}
+
 export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
@@ -108,4 +115,20 @@ export interface UserScheduleStatus {
 	interviewer: string;
 	time: string;
 	status: number;
+}
+
+export interface UserEventCalendar {
+	interviewer: Admin;
+	calendar: UserEvent[];
+}
+
+export interface UserEvent {
+	start: {
+		dateTime: string;
+		timeZone: string;
+	};
+	end: {
+		dateTime: string;
+		timeZone: string;
+	};
 }

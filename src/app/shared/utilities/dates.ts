@@ -16,9 +16,9 @@ export function yearMonthDay(dateObject: any): string {
  * format date hh:mm:ss
  */
 export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
-	const minutes = timeObject.minute < 10 ? `0${timeObject.minute}` : timeObject.minute;
-	const seconds = timeObject.second < 10 ? `0${timeObject.second}` : timeObject.second;
-	const hours = timeObject.hour < 10 ? `0${timeObject.hour}` : timeObject.hour;
+	const minutes = Number(timeObject.minute) < 10 ? `0${Number(timeObject.minute)}` : timeObject.minute;
+	const seconds = Number(timeObject.second) < 10 ? `0${Number(timeObject.second)}` : timeObject.second;
+	const hours = Number(timeObject.hour) < 10 ? `0${Number(timeObject.hour)}` : timeObject.hour;
 	return `${hours}:${minutes}:${seconds}`;
 }
 
@@ -90,4 +90,8 @@ export function UTCToTimezone(
 		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT' + timeZoneOffset) as string) +
 		(addTimezone ? ` ${timeZone}` : '')
 	);
+}
+
+export function convertTo12HFormat(hour: number): number {
+	return hour > 12 ? hour - 12 : hour;
 }

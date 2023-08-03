@@ -4,7 +4,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
 import { Router } from '@angular/router';
 import { CurrentStage } from '@shared/models/process-logs.model';
-import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 
@@ -139,6 +139,18 @@ export class PermissionsService {
 			return (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM)
+			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST) {
+			return (
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
+				!additionalData?.applicationData?.jobseeker?.blacklisted
+			);
+		} else if (action === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST) {
+			return (
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
+				additionalData?.applicationData?.jobseeker?.blacklisted
 			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {

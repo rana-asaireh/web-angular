@@ -24,7 +24,7 @@
 			</div>
 			<div class="text-capitalize fs-14">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
 			<div class="fs-14">
-				{{ sharedJob.job_post.extra_details.job_city | joinArray }},
+				{{ sharedJob.job_post.extra_details.job_city | joinArray }}{{ 'others.comma' | translate }}
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
 			<div class="fs-14">

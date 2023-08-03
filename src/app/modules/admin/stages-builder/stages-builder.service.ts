@@ -158,7 +158,7 @@ export class StagesBuilderService {
 			joining_date_required: !!formValue.joining_date_required,
 			with_routing_doc: !!formValue.with_routing_doc,
 			candidate_signature_required: !!formValue.candidate_signature_required,
-			initial_candidate_signature: !!formValue.initial_candidate_signature,
+			initial_signature: !!formValue.initial_signature,
 			final_approver_signature_required: !!formValue.final_approver_signature_required,
 			action: formValue.action || undefined,
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,

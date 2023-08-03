@@ -131,7 +131,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.actionType = data?.action;
 					this.showPublicAction = !!!data.action_status;
 					const currentStage = this.jobPost.stages_clone?.find(
-						(stageClone: Stage) => stageClone._id === this.offer.stage,
+						(stageClone: Stage) => stageClone._id === this.offer?.stage,
 					);
 					this.currentStageName =
 						currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]
@@ -255,6 +255,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				.subscribe(data => {
 					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
 					modal.result.then(

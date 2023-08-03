@@ -1,5 +1,16 @@
 {
     "talent_acquisition": {
+        "suggested_date" : "التواريخ المقترحة ({{time}})",
+        "candidate_suggested_date" : "التواريخ المقترحة من المرشح ({{time}})",
+        "candidate_rescheduled_interview" : "المرشح قدم طلب إعادة تعيين موعد المقابلة",
+        "accepted_reschedule_interview" : "تم قبول طلب إعادة تعيين المقابلة",
+        "rejected_reschedule_interview" : "تم رفض طلب إعادة تعيين المقابلة",
+        "accept_confirmation" : "تأكيد الموافقة",
+        "accept_body": "هل أنت متأكد أنك تريد الموافقة على طلب إعادة تعيين موعد المقابلة ؟",
+        "reject_confirmation" :"تأكيد الرفض",
+        "reschedule_request"  : "طلب إعادة تعيين مقابلة",
+        "requested_from": "طلب من قبل",
+        "request" : "طلب",
         "fill_required_fields" : "املأ الحقول المطلوبة",
         "download_template" : "تحميل النموذج",
         "free_questions_name_unique" : "يجب أن تكون أسماء الأسئلة الحرة غير متكررة لكل مجموعة ",
@@ -202,6 +213,7 @@
         "job_id": "معرّف الوظيفة",
         "hiring_manager": "مدير التوظيف",
         "recruiter": "مسؤول التوظيف",
+        "recruiters": "مسؤولين التوظيف",
         "feeds": "يزوّد",
         "add_new_notes": "أضف ملاحظات جديدة",
         "press_enter_to_post": "للنشر إضغط على إدخال",
@@ -269,7 +281,7 @@
         "invite_to_interview": "دعوة لإجراء مقابلة",
         "invitation_to_interview_sent": "تم إرسال دعوة لإجراء مقابلة",
         "candidate_moved_to_next_stage_successfully": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
-        "reschedule_interview": "إعادة تحديد موعد المقابلة",
+        "reschedule_interview": "طلب إعادة تعيين موعد المقابلة",
         "one_date_should_be_selected_at_least": "يجب تحديد موعد واحد على الأقل",
         "interview_date_and_time": "تاريخ ووقت المقابلة",
         "invite_candidate": "دعوة المرشح",
@@ -622,6 +634,18 @@
         "assessment_history": "تاريخ التقييم",
         "update_approvers" :"تحديث المعتمدين",
         "update_and_share_approvers" : "تحديث و مشاركة المعتمدين",
-        "show_approvers":"عرض المعتمدين"
+        "show_approvers":"عرض المعتمدين",
+        "view_schedule": "عرض الجدول",
+        "today": "اليوم",
+        "schedule": "جدول المواعيد",
+         "sure_to_move_this_candidate_to_blacklist": "هل أنت متأكد أنك تريد من نقل هذا المرشح إلى قائمة الحجب",
+         "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
+         "move_to_blacklist":"نقل إلى قائمة الحجب",
+         "remove_from_blacklist":"إزالة من قائمة الحجب",
+         "moved_to_blacklist_successfully":"نمت عملية النقل إلى قائمة الحجب",
+         "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",
+         "blacklisted":"مدرج في قائمة الحجب",
+         "hh":"س س",
+         "mm":"د د"
     }
 }

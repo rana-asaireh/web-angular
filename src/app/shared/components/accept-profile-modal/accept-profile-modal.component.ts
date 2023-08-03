@@ -20,6 +20,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
+	fromCandidateSite = false;
 	date: DynamicInput = {
 		key: 'date',
 		label: 'talent_acquisition.interview_suggested_date',
@@ -98,8 +99,8 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	initialComment(): void {
 		this.comment = {
-			key: 'comment',
-			label: 'talent_acquisition.comment',
+			key: !this.fromCandidateSite ? 'comment' : 'reason',
+			label: !this.fromCandidateSite ? 'talent_acquisition.comment' : 'talent_acquisition.reason',
 			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			config: {
 				rows: 5,

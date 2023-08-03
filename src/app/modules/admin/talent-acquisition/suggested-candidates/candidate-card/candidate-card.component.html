@@ -9,6 +9,7 @@
 				(tagsAdded)="tagsAdded.emit($event)"
 				(removedFromFolder)="removedFromFolder.emit()"
 				(movedToInternalDatabase)="movedToInternalDatabase.emit()"
+				(searchSubmitted)="searchSubmitted.emit()"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>
@@ -37,7 +38,9 @@
 				<span class="fs-14">{{ currentExperience?.company }}</span>
 				<span class="fs-14">
 					{{ profile.current_city_of_residence?.job_seeker
-					}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
+					}}<span *ngIf="profile?.current_country_of_residence?.job_seeker">{{
+						'others.comma' | translate
+					}}</span>
 					{{ profile?.current_country_of_residence?.job_seeker }}
 				</span>
 				<span class="fs-14">
@@ -68,6 +71,9 @@
 				<span class="fs-14 text-primary"
 					>{{ 'talent_acquisition.reference_id' | translate }}:
 					<span class="text-primary">{{ profile.job_seeker_sequential_id }}</span>
+				</span>
+				<span *ngIf="profile.blacklisted" class="text-danger"
+					>{{ 'talent_acquisition.blacklisted' | translate }}
 				</span>
 			</div>
 		</div>

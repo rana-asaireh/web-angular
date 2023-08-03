@@ -31,18 +31,24 @@
 					<span class="text-body" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
 					<span class="text-body" *ngIf="currentWorkExperience">{{ currentWorkExperience?.company }}</span>
 					<span class="text-body" *ngIf="currentWorkExperience"
-						>{{ currentWorkExperience?.city?.job_seeker }}
-						<span
+						>{{ currentWorkExperience?.city?.job_seeker
+						}}<span
 							*ngIf="
 								currentWorkExperience?.city?.job_seeker && currentWorkExperience?.country?.job_seeker
 							"
-							>,</span
+							>{{ 'others.comma' | translate }}</span
 						>
 						{{ currentWorkExperience?.country?.job_seeker }}</span
 					>
 					<span>{{ fields?.registration_form?.name }}</span>
 					<span class="text-body">
 						{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
+					</span>
+					<span
+						*ngIf="fields.blacklisted && currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER"
+						class="text-danger"
+					>
+						{{ 'talent_acquisition.blacklisted' | translate }}
 					</span>
 					<hyr-button
 						type="button"
@@ -62,13 +68,13 @@
 					<span
 						class="text-body"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
-						>{{ fields?.current_city_of_residence?.job_seeker }}
-						<span
+						>{{ fields?.current_city_of_residence?.job_seeker
+						}}<span
 							*ngIf="
 								fields?.current_city_of_residence?.job_seeker &&
 								fields?.current_country_of_residence?.job_seeker
 							"
-							>,</span
+							>{{ 'others.comma' | translate }}</span
 						>
 						{{ fields?.current_country_of_residence?.job_seeker }}</span
 					>
@@ -97,12 +103,12 @@
 						</span>
 					</span>
 					<div class="d-flex social-links mt-2">
-						<div *ngFor="let social of socialLinks()">
+						<div *ngFor="let social of socials">
 							<a
 								target="_blank"
-								*ngIf="this.fields && this.fields[social[0]]"
-								href="{{ this.fields[social[0]] }}"
-								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social[1].icon }} rounded"
+								*ngIf="this.fields && this.fields[social.key]"
+								href="{{ this.fields[social.key] }}"
+								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social.icon }} rounded"
 							></a>
 						</div>
 					</div>

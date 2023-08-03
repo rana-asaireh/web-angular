@@ -36,4 +36,10 @@
 		>
 		<input disabled type="text" class="form-control" id="OrgStructureUnit" [value]="getFieldTranslation(unit)" />
 	</div>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="recruiters" [ngbTooltip]="recruiters">
+		<label for="OrgStructureUnit" class="form-label text-headings">{{
+			'talent_acquisition.recruiters' | translate
+		}}</label>
+		<input disabled type="text" class="form-control text-truncate" [value]="recruiters" />
+	</div>
 </div>

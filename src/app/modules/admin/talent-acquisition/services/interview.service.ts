@@ -9,9 +9,12 @@ import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constan
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, RescheduleInterviewBody } from '@shared/models/interview.model';
 import { InterviewListHistoryModalComponent } from '../application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-list-history-modal/interview-list-history-modal.component';
 import { Applicant } from '@shared/models/applicant';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import { RESCHEDULE_INTERVIEW_ACTIONS } from '@shared/constants/stages';
 
 @Injectable({
 	providedIn: 'root',
@@ -23,6 +26,7 @@ export class InterviewService {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private authService: AuthService,
+		private http: HttpClient,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
@@ -146,5 +150,22 @@ export class InterviewService {
 				},
 			);
 		}
+	}
+
+	rescheduleInterview(interviewId: string, body: RescheduleInterviewBody): Observable<Applicant> {
+		return this.http.put<Applicant>(apiPaths.jobSeeker.rescheduleInterview.replace('{id}', interviewId), body);
+	}
+
+	acceptRejectRescheduleInterview(
+		interviewId: string,
+		body: { accept: boolean; reason?: string },
+	): Observable<Applicant> {
+		return this.http.put<Applicant>(
+			apiPaths.admin.talentAcquisition.rescheduleInterviewAction.replace('{id}', interviewId),
+			{
+				action: body.accept ? RESCHEDULE_INTERVIEW_ACTIONS.ACCEPT : RESCHEDULE_INTERVIEW_ACTIONS.REJECT,
+				...(body.reason && { reason: body.reason }),
+			},
+		);
 	}
 }

@@ -22,6 +22,7 @@
     "continue_with_facebook": "Continue with Facebook",
     "continue_with_linkedin": "Continue with Linkedin",
     "continue_with_sso": "Continue with SSO",
+    "continue_with_uaepass": "Continue with UAE PASS",
     "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email",
     "mfa_header": "Multi-factor Authentication",
     "scan_qr_Code": "Scan Qr code and enter the code using google authenticators app",

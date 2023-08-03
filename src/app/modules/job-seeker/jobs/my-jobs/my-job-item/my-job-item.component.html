@@ -9,7 +9,9 @@
 
 			<span class="fs-14">
 				{{ jobItem.job_post.extra_details.job_city | joinArray
-				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">,</span>
+				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">{{
+					'others.comma' | translate
+				}}</span>
 				{{ jobItem.job_post.extra_details.job_country.job_post }}
 			</span>
 			<span class="fs-14"
@@ -98,7 +100,10 @@
 				<hyr-button classes="btn-primary px-4" label="job_seeker.take_test"></hyr-button>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.INTERVIEW)">
-				<hyr-job-interview-stage [jobItem]="jobItem"></hyr-job-interview-stage>
+				<hyr-job-interview-stage
+					[jobItem]="jobItem"
+					[canRescheduleInterview]="canRescheduleInterview"
+				></hyr-job-interview-stage>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 				<hyr-my-job-selected-stage [jobItem]="jobItem"></hyr-my-job-selected-stage>

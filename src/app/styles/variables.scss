@@ -29,9 +29,10 @@ $link-hover-color: $headings-color;
 $gold: #edb249;
 $facebook: #1877f2;
 $linkedin: #0077b5;
+$uaepass-hover: rgba(0, 172, 117, 0.3);
 $theme-colors: () !default;
 $placeholder-color: #999;
-
+$squid-ink: #2d2f39;
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
@@ -48,6 +49,7 @@ $theme-colors: map-merge(
 		'body-color': $body-color,
 		'gold': $gold,
 		'placeholder-color': $placeholder-color,
+		'squid-ink': $squid-ink,
 	),
 	$theme-colors
 );
