@@ -212,9 +212,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.interviewStage =
-			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		this.checkAndFillInterviewStageActions();
 		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
 	}
 
