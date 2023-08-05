@@ -54,10 +54,10 @@ export class DynamicDocumentModalComponent implements OnInit {
 	}
 
 	disableInputs(): void {
-		const inputs = document.querySelectorAll(
-			'#dynamic-document form input,#dynamic-document form textarea,#dynamic-document form select',
-		);
-		inputs.forEach(input => {
+		const inputs = document
+			.querySelector('hyr-html-preview')
+			?.shadowRoot?.querySelectorAll('form input,form textarea,form select');
+		inputs?.forEach(input => {
 			input.setAttribute('disabled', 'disabled');
 		});
 	}
@@ -65,7 +65,8 @@ export class DynamicDocumentModalComponent implements OnInit {
 	validateRequiredInputs(): boolean {
 		let inputsHasValue = true;
 		document
-			.querySelector('#dynamic-document form')
+			.querySelector('hyr-html-preview')
+			?.querySelector('form')
 			?.querySelectorAll('[required]')
 			.forEach((data: any) => {
 				if (data.validity.valueMissing) {
@@ -76,7 +77,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	}
 
 	saveDocument(submit = false): void {
-		const form = document.querySelector('#dynamic-document form') as HTMLFormElement;
+		const form = document.querySelector('hyr-html-preview')?.shadowRoot?.querySelector('form') as HTMLFormElement;
 		const value = {};
 		const result: { answer: any; document_content?: string } = { answer: [] };
 		if (form) {
@@ -95,7 +96,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 				return;
 			}
 			result.document_content = this.dynamicDocumentService.fillInputsWithValues(
-				document.getElementById('dynamic-document')?.outerHTML || '',
+				(document.querySelector('hyr-html-preview')?.shadowRoot as any)?.outerHTML || '',
 				[value],
 			);
 		}
