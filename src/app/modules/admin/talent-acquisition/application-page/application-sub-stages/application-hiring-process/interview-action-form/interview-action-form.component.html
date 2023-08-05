@@ -122,15 +122,15 @@
 				{{ 'interview.no_interviewers_selected' | translate }}
 			</p>
 			<div
-				class="d-flex align-items-center w-100 mb-3 px-0"
+				class="d-flex align-items-center w-100 mb-3 px-0 flex-wrap"
 				*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 			>
-				<div class="d-flex col-12 col-md-6 px-0">
-					<label class="mb-0">{{ interviewersLabels[i] }}</label>
+				<div class="d-flex w-50">
+					<label class="mb-0 col-6">{{ interviewersLabels[i] }}</label>
 					<hyr-dynamic-input-painter
 						[inputData]="interviewListenersFormInputs[i]"
 						[formGroup]="evaluationFromGroup"
-						class="ml-2"
+						class="ml-2 col-6"
 						(checkboxUpdated)="interviewListenerChanged($event, i)"
 						[disabled]="!editableMode"
 					></hyr-dynamic-input-painter>
@@ -138,7 +138,7 @@
 				<hyr-dynamic-input-painter
 					[inputData]="evaluationFormInput"
 					[formGroup]="evaluationFromGroup"
-					class="col-12 col-md-6 px-0"
+					class="w-50"
 					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
 					[disabled]="!editableMode"
