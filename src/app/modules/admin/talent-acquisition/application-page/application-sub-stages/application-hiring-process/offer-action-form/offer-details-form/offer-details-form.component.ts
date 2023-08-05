@@ -219,7 +219,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
-		this.getVariables();
+		this.getOfferLetterVariables();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 
 		if (this.websiteSettings?.show_routing_docs) {
@@ -1039,15 +1039,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	getVariables(): void {
+	getOfferLetterVariables(): void {
 		this.offerLetterService
 			.getVariables(OFFER_LETTER_VARIABLE_TYPE.OFFER)
 			.subscribe((offerVariables: OfferLetterVariables[]) => {
 				this.hasApplicantNameArVariable = offerVariables.some((variable: OfferLetterVariables) => {
 					return variable.name === 'Applicant_Name_Ar';
 				});
-
-				console.log(this.hasApplicantNameArVariable);
 			});
 	}
 
