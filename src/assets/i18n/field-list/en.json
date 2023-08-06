@@ -1,6 +1,8 @@
 {
     "fields_list": {
-        "full_name" : "Full Name in Arabic",
+        "full_name_in_ar" :"Arabic Full Name",
+        "first_name_ar" :"First Name Arabic",
+        "last_name_ar" :"Last Name Arabic",
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
         "agency_applications" : "Applications",
