@@ -1305,12 +1305,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		if (offer) {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
-				offer = replaceAllTemplateVariablesOccurrences(
-					offer,
-					item.name,
-					item.value,
-					item.replace === undefined ? true : item.replace,
-				);
+				if (item.replace === undefined || item.replace) {
+					offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
+				}
 			});
 			return offer;
 		}

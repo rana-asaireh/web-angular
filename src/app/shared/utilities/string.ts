@@ -122,9 +122,8 @@ export function replaceAllTemplateVariablesOccurrences(
 	content: string,
 	stringToBeReplaced: string,
 	valueToReplace: any,
-	replace = true,
 ): string {
-	if (stringToBeReplaced && replace) {
+	if (stringToBeReplaced) {
 		return content.replace(
 			new RegExp(stringToBeReplaced.charAt(0) === '$' ? '\\' + stringToBeReplaced : stringToBeReplaced, 'g'),
 			valueToReplace,
