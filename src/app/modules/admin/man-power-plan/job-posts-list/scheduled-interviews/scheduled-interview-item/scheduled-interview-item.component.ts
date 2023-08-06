@@ -57,6 +57,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	timeZoneOffset?: string;
 	currentUserLanguage = '';
 	getClickableLink = getClickableLink;
+	isApproverView = false;
+
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,
@@ -258,6 +260,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.interviewId = this.interview._id;
 		modal.componentInstance.showComment = !!evaluationForm?.show_comment;
 		modal.componentInstance.interviewers = this.interview.interviewers;
+		modal.componentInstance.isApproverView = this.isApproverView;
 
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
@@ -311,6 +314,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					const form = this.interview.evaluation.find(
 						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
 					)?.evaluation_form;
+					this.isApproverView = true;
 					this.viewEvaluationForm(form);
 				})
 				.catch(() => {});
