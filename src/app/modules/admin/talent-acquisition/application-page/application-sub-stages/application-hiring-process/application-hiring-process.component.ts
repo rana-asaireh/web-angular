@@ -393,8 +393,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				: currentInviewsStageInvitation
 				? currentInviewsStageInvitation.inviews_job_post
 				: '';
-		if (inviewsJobId && currentInviewsStageInvitation) {
-			this.getInviewsStatus(currentInviewsStageInvitation);
+		if (inviewsJobId) {
+			if (currentInviewsStageInvitation) {
+				this.getInviewsStatus(currentInviewsStageInvitation);
+			}
 			this.loadInviewsJobDetails(inviewsJobId);
 		} else {
 			this.inviewsJobDetails = undefined;
@@ -405,6 +407,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	loadInviewsJobDetails(inviewsJobId: string): void {
 		this.inviewsService.getInviewsJobDetails({ inviewsJobId }).subscribe(result => {
 			this.inviewsJobDetails = result;
+			this.isInviewsLoading = false;
 		});
 	}
 
