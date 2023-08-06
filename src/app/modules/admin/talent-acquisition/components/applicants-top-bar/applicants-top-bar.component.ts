@@ -127,6 +127,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.interviewStage = !!this.activeStage?.actions?.filter(
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
+			this.initRoles();
+			this.canShowBulkFeedBack = !!(
+				this.activeStage?._id &&
+				this.canBulkFeedback &&
+				(!this.activeStage?.final_stage || this.websiteSettings.allow_move_to_previous_stage)
+			);
 		}
 
 		if (changes?.websiteSettings?.currentValue) {
@@ -197,11 +203,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.canAccessApplicantAnalysis =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
-		this.canShowBulkFeedBack = !!(
-			this.activeStage?._id &&
-			this.canBulkFeedback &&
-			(!this.activeStage?.final_stage || this.websiteSettings.allow_move_to_previous_stage)
-		);
 	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(
@@ -214,7 +215,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	// this used to customize the data which will be sent through request query.
 	// remove not needed params.
 	formatData(data: JobQuestionsFilterResult): JobQuestionsFilterResult {
-		delete data.name;
 		data.filters = data.filters.map(filter => {
 			return { label: filter.label, answer: filter.answer };
 		});

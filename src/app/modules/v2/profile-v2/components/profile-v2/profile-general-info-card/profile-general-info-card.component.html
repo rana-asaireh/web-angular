@@ -33,11 +33,16 @@
             applicantData.current_city_of_residence?.job_post
 
 
+
+
 			}}<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
 				>,</span
 			>
 			{{ applicantData.current_country_of_residence?.translations?.[currentLanguage]?.job_post
             ||applicantData.current_country_of_residence?.job_post }}
+		</span>
+		<span *ngIf="applicantData.blacklisted" class="text-danger">
+			{{ 'talent_acquisition.blacklisted' | translate }}
 		</span>
 		<hyr-user-tag [profile]="applicantData"> </hyr-user-tag>
 	</div>

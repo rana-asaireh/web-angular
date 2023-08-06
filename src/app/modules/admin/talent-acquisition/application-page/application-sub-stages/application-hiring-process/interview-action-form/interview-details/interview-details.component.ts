@@ -11,6 +11,7 @@ import { getClickableLink, listToHtmlTable } from '@shared/utilities/interview-u
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-interview-details',
@@ -30,6 +31,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
 	interviewLink?: string;
+	Interviewers?: Admin[];
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
@@ -50,6 +52,9 @@ export class InterviewDetailsComponent implements OnChanges {
 			if (this.interview.details.online_meetings?.length) {
 				this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 			}
+			this.Interviewers = this.interview.interviewers.map(interview => {
+				return { ...interview.interviewer, full_name: this.fullNamePipe.transform(interview.interviewer) };
+			});
 		}
 	}
 

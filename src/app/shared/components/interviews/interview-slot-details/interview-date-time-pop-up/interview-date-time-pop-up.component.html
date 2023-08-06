@@ -1,0 +1,13 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.close()">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column" *ngIf="timeSlots?.length">
+			<p
+				[ngClass]="{ 'border-bottom': !last }"
+				class="font-weight-bolder py-3"
+				*ngFor="let timeSlot of timeSlots; let last = last"
+			>
+				{{ timeSlot[0] }}
+			</p>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

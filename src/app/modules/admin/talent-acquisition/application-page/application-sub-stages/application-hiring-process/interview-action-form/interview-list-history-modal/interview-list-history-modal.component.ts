@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
@@ -13,18 +13,22 @@ import { EvaluationResultsModalComponent } from '../evaluation-results/evaluatio
 	templateUrl: './interview-list-history-modal.component.html',
 	styleUrls: ['./interview-list-history-modal.component.scss'],
 })
-export class InterviewListHistoryModalComponent {
+export class InterviewListHistoryModalComponent implements OnInit {
 	@Input() interviewsHistory: InterviewGETModel[] | undefined;
 	@Input() evaluationResults!: Evaluation[];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;
-	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.interviews_history_list',
-		isSubmitButtonShown: false,
-	};
+	@Input() isEvaluation = false;
+	modalSchema!: ModalWrapper;
 
 	constructor(public modalService: NgbModal, public modal: NgbActiveModal) {}
+	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.isEvaluation ? 'talent_acquisition.evaluation' : 'talent_acquisition.interviews_history_list',
+			isSubmitButtonShown: false,
+		};
+	}
 
 	viewEvaluationForms(interview: InterviewGETModel): void {
 		const modal = this.modalService.open(EvaluationResultsModalComponent, {

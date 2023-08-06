@@ -22,6 +22,7 @@ import {
 	INPUT_BUILDER_TYPES,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
+import { formInputSize } from '@shared/models/form-input.model';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -40,6 +41,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
 	@Input() block = false;
+	@Input() size: formInputSize = 'lg';
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropdownValueAssignedOnLoad = new EventEmitter();

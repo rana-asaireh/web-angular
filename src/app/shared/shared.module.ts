@@ -127,7 +127,6 @@ import { AgencyCandidatesListItemComponent } from '../modules/agency/agency-cand
 import { AgencyCandidatesComponent } from '../modules/agency/agency-candidates/agency-candidates.component';
 import { AgencySharedButtonsComponent } from '../modules/agency/agency-shared-buttons/agency-shared-buttons.component';
 import { AgencyCandidatesFilterComponent } from '../modules/agency/agency-candidates-filter/agency-candidates-filter.component';
-import { ProfileImageComponent } from './profile-image/profile-image.component';
 import { AgencyApplicantInfoComponent } from '../modules/agency/agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
 import { LanguagesTabsComponent } from './components/languages-tabs/languages-tabs.component';
 import { FilesViewerComponent } from './components/files-viewer/files-viewer.component';
@@ -138,6 +137,8 @@ import { TextTimerComponent } from './components/text-timer/text-timer.component
 import { ScrollableContainerWrapperComponent } from './components/hyr-ui/components/scrollable-container-wrapper/scrollable-container-wrapper.component';
 import { FolderShapedButtonComponent } from './components/folder-shaped-button/folder-shaped-button.component';
 import { IconCardComponent } from './components/icon-card/icon-card.component';
+import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
+import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -267,7 +268,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, InterviewDateTimePopUpComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

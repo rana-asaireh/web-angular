@@ -1,5 +1,12 @@
 <div class="form-inputs-container text-left" *ngIf="input">
-	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
+	<label
+		[attr.for]="input.key"
+		[ngClass]="[
+			input?.config?.labelSize ? input?.config?.labelSize : '',
+			input?.config?.boldLabel ? 'font-weight-bolder' : ''
+		]"
+		*ngIf="!input?.config?.hideTopLabel"
+	>
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}
 		</span>

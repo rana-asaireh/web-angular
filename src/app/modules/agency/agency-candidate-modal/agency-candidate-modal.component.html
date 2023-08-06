@@ -1,9 +1,5 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 text-center">
-		{{ 'settings.agency_candidates' | translate }}
-	</h6>
-	<hyr-button icon="close" (clicked)="closeModal.emit()"></hyr-button>
-</div>
-<div class="modal-body">
-	<hyr-agency-candidates [jobInfo]="{jobId}"></hyr-agency-candidates>
-</div>
+<hyr-modal-wrapper [modalSchema]="modelSchema" (closeButtonClicked)="closeModal.emit()">
+	<ng-template #itemTemplate>
+		<hyr-agency-candidates [jobInfo]="{jobId}"></hyr-agency-candidates>
+	</ng-template>
+</hyr-modal-wrapper>

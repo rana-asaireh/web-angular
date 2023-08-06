@@ -57,3 +57,11 @@
 	top: 0;
 	left: 0;
 }
+.individual-background {
+	.custom-control-label::before {
+		display: none;
+	}
+	.custom-control-label::after {
+		display: none;
+	}
+}

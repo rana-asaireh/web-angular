@@ -31,4 +31,15 @@
 			>
 		</div>
 	</div>
+	<div
+		class="d-flex p-0 flex-wrap"
+		*ngIf="allSelected || (selectedCount && selectFirstPage.value) || selectedItems?.length"
+	>
+		<hyr-button
+			*ngFor="let action of actions"
+			classes="btn-outline-primary btn-sm mx-1"
+			[label]="action.label"
+			(clicked)="performAction(action)"
+		></hyr-button>
+	</div>
 </div>

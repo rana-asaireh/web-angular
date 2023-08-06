@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
@@ -25,6 +25,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
+	@Output() averageScoreCalculated = new EventEmitter();
 	canViewEvaluation = false;
 	allEvaluationResults: Evaluation[] = [];
 	averageScore = 0;
@@ -69,6 +70,7 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / this.evaluationResults.length;
 			this.averageScore = (this.averageScore / 100.0) * this.scoreFullMark;
 		}
+		this.averageScoreCalculated.emit({ score: this.averageScore, scoreFullMark: this.scoreFullMark });
 		this.interviewers.forEach(interviewer => {
 			if (
 				!this.evaluationResults.find(

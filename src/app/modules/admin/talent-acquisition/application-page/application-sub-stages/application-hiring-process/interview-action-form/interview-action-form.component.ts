@@ -46,6 +46,7 @@ import {
 } from '@shared/constants/stages';
 import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -128,6 +129,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		config: {
 			radioListClasses: 'flex-row',
+			radioStyle: 'containerBackground',
 		},
 		validations: {
 			exists: true,
@@ -152,7 +154,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
-
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.bulk_interview',
+		submitLabel: 'others.ok',
+		closeLabel: 'others.cancel',
+	};
 	approvers: DynamicInput = {
 		key: 'approvers',
 		label: 'talent_acquisition.approvers',
@@ -405,6 +411,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
 				],
+				radioStyle: 'containerBackground',
 			},
 			validation: { required: true },
 		});
@@ -553,6 +560,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						label: 'talent_acquisition.other',
 					},
 				],
+				radioStyle: 'individualBackground',
 			},
 			validation: { required: true },
 		});
@@ -850,14 +858,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersDropdownChanged(): void {
 		const evaluationFormInput: DynamicInput = {
 			key: '',
-			label: '',
+			label: 'talent_acquisition.evaluation_form',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.evaluationFormOptions,
 			validations: {
 				exists: true,
 			},
 			config: {
-				hideTopLabel: true,
 				classes: 'w-100',
 			},
 		};

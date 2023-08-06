@@ -17,6 +17,7 @@ export class RadioComponent implements OnChanges {
 	// this is used to make sure we always get a unique id for the radio buttons
 	id = Date.now();
 	document = document;
+	currentActive? = null;
 	constructor() {
 		this.input = {
 			value: '',
@@ -58,6 +59,9 @@ export class RadioComponent implements OnChanges {
 	}
 
 	inputChanged(value: any): void {
+		if (this.input.config?.radioStyle === 'individualBackground') {
+			this.currentActive = value;
+		}
 		this.inputUpdated.emit({ input: this.input, value });
 	}
 }

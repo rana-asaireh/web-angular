@@ -124,7 +124,11 @@ export class InterviewService {
 		);
 	}
 
-	openEvaluationFormsModal(application: Applicant, interviews?: InterviewGETModel[]): void {
+	openEvaluationFormsModal(
+		application: Applicant,
+		interviews?: InterviewGETModel[],
+		isEvaluationModal = false,
+	): void {
 		if (interviews?.length) {
 			const activeInterview = interviews.find(interivew => interivew.active);
 
@@ -132,9 +136,9 @@ export class InterviewService {
 				centered: true,
 				size: 'xl',
 				scrollable: true,
-				windowClass: 'modal-dialog-scrollable',
 			});
 			modal.componentInstance.application = application;
+			modal.componentInstance.isEvaluation = isEvaluationModal;
 			modal.componentInstance.jobPost = application.job_post;
 			modal.componentInstance.interviewers = activeInterview?.interviewers;
 			modal.componentInstance.evaluationResults = activeInterview?.evaluation;

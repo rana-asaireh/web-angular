@@ -113,9 +113,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			this.actionsList.push({
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'fact_check',
-				title: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_a_job'
+				icon: 'ri-user-shared-2-fill',
+				label: settings.can_apply_candidate_to_job
+					? 'candidate_search.shortlist_against_job'
 					: 'candidate_search.invite_candidate_to_apply',
 				message: settings.can_apply_candidate_to_job
 					? 'supre_to_move_this_candidate_to_applied'
@@ -143,8 +143,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		// generate the black list actions after action done and data refreshed from the parent
 		[0, 1].forEach(index => {
 			this.generatedActions[index] = {
-				...this.generatedActions[index],
-				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index].key, {
+				...this.generatedActions?.[index],
+				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index]?.key, {
 					applicationData: this.applicantData,
 					websiteSettings: this.websiteSettings,
 				}),
@@ -157,7 +157,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.actionsList = [
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
-				icon: 'no_accounts',
+				icon: 'ri-user-forbid-fill',
 				title: 'talent_acquisition.move_to_blacklist',
 				type: 'confirmation',
 				message: 'sure_to_move_this_candidate_to_blacklist',
@@ -169,7 +169,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
-				icon: 'account_circle',
+				icon: 'ri-user-follow-line',
 				title: 'talent_acquisition.remove_from_blacklist',
 				type: 'confirmation',
 				message: 'sure_to_remove_this_candidate_from_blacklist',
@@ -306,7 +306,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			{
 				actionName: 'shareToAgency',
 				key: APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY,
-				icon: 'ios_share',
+				icon: 'ri-building-4-line',
 				action: () => {
 					this.shareToAgency();
 				},
@@ -379,23 +379,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				),
 			},
 		];
-
-		// check from settings if we able to apply candidate or invite him to the job
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.actionsList.push({
-				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'ri-user-shared-2-fill',
-				label: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_another_job'
-					: 'candidate_search.invite_candidate_to_apply',
-				message: settings.can_apply_candidate_to_job
-					? 'supre_to_move_this_candidate_to_applied'
-					: 'invite_candidate_to_apply',
-				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-			});
-		});
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
@@ -837,7 +820,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
 			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
 				.docs as InterviewGETModel[];
-			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
+			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews, true);
 		});
 	}
 

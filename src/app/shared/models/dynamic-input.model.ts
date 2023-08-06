@@ -108,6 +108,8 @@ export interface DynamicInputConfigs {
 	maxRows?: number;
 	setCurrentTimeAsValueForTimePicker?: boolean;
 	customTagHint?: string;
+	boldLabel?: boolean;
+	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
 }
 
 export interface Validations {

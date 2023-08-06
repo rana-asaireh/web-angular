@@ -187,6 +187,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
+		this.checkIfInterviewStage();
+		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -203,6 +205,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	}
 
 	stageSelected(stage: Stage): void {
+		if (this.activeStage === stage) {
+			return;
+		}
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
@@ -211,13 +216,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		if (this.interviewStage) {
-			this.selectionActions.push({
-				key: BULK_ACTIONS.INTERVIEW,
-				label: 'talent_acquisition.bulk_interview',
-				roles: [FIXED_ROLES.recruiter.key],
-			});
-		}
 		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
 	}
 
@@ -327,6 +325,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (this.leftSideFilterFormValue) {
 			this.leftSideFilterFormValue.isOnLoad = false;
 		}
+		console.log(this.questionnaireFilters);
 	}
 
 	closeModal(): void {
@@ -503,6 +502,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			centered: true,
+			size: 'lg',
 		});
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
@@ -598,5 +598,16 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
+	}
+
+	checkIfInterviewStage(): void {
+		const bulkInterviewObject = {
+			key: BULK_ACTIONS.INTERVIEW,
+			label: 'talent_acquisition.bulk_interview_scheduling',
+			roles: [FIXED_ROLES.recruiter.key],
+		};
+		if (this.interviewStage && !this.selectionActions.includes(bulkInterviewObject)) {
+			this.selectionActions.push(bulkInterviewObject);
+		}
 	}
 }
