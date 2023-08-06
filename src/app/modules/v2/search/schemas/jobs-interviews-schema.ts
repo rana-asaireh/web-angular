@@ -64,6 +64,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -73,6 +74,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 		] as DynamicInput[],
 	},
