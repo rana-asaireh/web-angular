@@ -1297,7 +1297,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 			{
 				name: '${Applicant_Name_Ar}',
-				value: this.application?.jobseeker?.custom_fields?._full_name_text_input || '',
+				value:
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input ||
+						'') +
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input
+						? ' '
+						: '') +
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._last_name_ar_text_input || ''),
 				replace: this.hasApplicantNameArVariable,
 			},
 		];
