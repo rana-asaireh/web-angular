@@ -8,7 +8,6 @@ import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, LIMIT_10 } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -105,12 +104,13 @@ export class ListService {
 	translateDropDown(list: any): any {
 		const lang = this.currentUserService.getCurrentLanguage();
 
-		if (lang !== LANGUAGE.EN) {
+		if (lang) {
 			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
-					job_post: item.translations?.AR?.job_post || item.job_post,
-					job_seeker: item.translations?.AR?.job_seeker || item.job_seeker,
+					job_post: item.translations?.[lang]?.job_post || item.job_post,
+					job_seeker: item.translations?.[lang]?.job_seeker || item.job_seeker,
+					job_seeker_value: item.job_seeker,
 				};
 			});
 		}

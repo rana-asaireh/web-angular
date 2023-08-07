@@ -167,15 +167,12 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 	educationQualificationChanged($event: any): void {
 		this.selectedEducationQualification = $event.input.options.find((option: any) => {
 			return option.key === $event.id;
-		})?.value;
+		})?.job_seeker_value;
 		this.updateUniversityAndFieldOfStudyValidation();
 	}
 
 	updateUniversityAndFieldOfStudyValidation(): void {
-		if (
-			this.selectedEducationQualification === 'High School' ||
-			this.selectedEducationQualification === 'المدرسة الثانوية'
-		) {
+		if (this.selectedEducationQualification === 'High School') {
 			this.educationForm.get('university_or_school')?.clearValidators();
 			this.educationForm.get('university_or_school')?.updateValueAndValidity();
 			this.educationForm.get('field_of_study')?.clearValidators();
