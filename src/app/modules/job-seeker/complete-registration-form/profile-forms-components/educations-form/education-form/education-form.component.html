@@ -31,9 +31,7 @@
 	*ngIf="
 		checkFieldAvailable('university_or_school') &&
 		selectedHighestEducation &&
-		selectedHighestEducation.job_seeker !== 'High School' &&
-		selectedEducationQualification !== 'High School' &&
-		selectedEducationQualification !== 'المدرسة الثانوية'
+		selectedHighestEducation.job_seeker !== 'High School'
 	"
 >
 	<hyr-form-input
